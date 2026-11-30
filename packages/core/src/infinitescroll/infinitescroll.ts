@@ -507,7 +507,9 @@ export class InfiniteScroll extends BaseComponent {
         if (!scroller) {
             return;
         }
-        if (this.filling || this.anchor?.atEnd) {
+        // the first pages fill the container from its end: without more to load, only the reader at the end is kept there
+        const filling = this.filling && this.hasMore() && !this.disabled();
+        if (filling || this.anchor?.atEnd) {
             this.scrollToEnd();
         } else if (this.anchor && this.anchor.element !== scroller && this.anchor.element.isConnected) {
             const delta = this.anchor.element.getBoundingClientRect().top - this.rootTop() - this.anchor.top;

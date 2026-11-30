@@ -34,6 +34,9 @@ export * as CarouselStyle from '@exhaustive-ui/styles/carousel';
 // CascadeSelect
 export * as CascadeSelectStyle from '@exhaustive-ui/styles/cascadeselect';
 
+// Chat
+export * as ChatStyle from '@exhaustive-ui/styles/chat';
+
 // Checkbox
 export * as CheckboxStyle from '@exhaustive-ui/styles/checkbox';
 

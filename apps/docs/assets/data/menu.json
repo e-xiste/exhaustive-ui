@@ -489,6 +489,10 @@
                             "routerLink": "/blockui"
                         },
                         {
+                            "name": "Chat",
+                            "routerLink": "/chat"
+                        },
+                        {
                             "name": "Chip",
                             "routerLink": "/chip"
                         },

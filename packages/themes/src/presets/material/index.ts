@@ -12,6 +12,7 @@ import button from '@exhaustive-ui/themes/material/button';
 import card from '@exhaustive-ui/themes/material/card';
 import carousel from '@exhaustive-ui/themes/material/carousel';
 import cascadeselect from '@exhaustive-ui/themes/material/cascadeselect';
+import chat from '@exhaustive-ui/themes/material/chat';
 import checkbox from '@exhaustive-ui/themes/material/checkbox';
 import chip from '@exhaustive-ui/themes/material/chip';
 import colorpicker from '@exhaustive-ui/themes/material/colorpicker';
@@ -120,6 +121,7 @@ export default {
         card,
         carousel,
         cascadeselect,
+        chat,
         checkbox,
         chip,
         colorpicker,

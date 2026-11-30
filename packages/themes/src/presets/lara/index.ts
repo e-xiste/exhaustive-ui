@@ -12,6 +12,7 @@ import button from '@exhaustive-ui/themes/lara/button';
 import card from '@exhaustive-ui/themes/lara/card';
 import carousel from '@exhaustive-ui/themes/lara/carousel';
 import cascadeselect from '@exhaustive-ui/themes/lara/cascadeselect';
+import chat from '@exhaustive-ui/themes/lara/chat';
 import checkbox from '@exhaustive-ui/themes/lara/checkbox';
 import chip from '@exhaustive-ui/themes/lara/chip';
 import colorpicker from '@exhaustive-ui/themes/lara/colorpicker';
@@ -120,6 +121,7 @@ export default {
         card,
         carousel,
         cascadeselect,
+        chat,
         checkbox,
         chip,
         colorpicker,
