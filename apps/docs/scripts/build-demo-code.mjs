@@ -84,6 +84,8 @@ const SELECTOR_TO_MODULE = {
     'p-confirm-dialog': 'ConfirmDialogModule',
     'p-confirm-popup': 'ConfirmPopupModule',
     'p-context-menu': 'ContextMenuModule',
+    'p-copy-button': 'CopyButtonModule',
+    'p-copybutton': 'CopyButtonModule',
     'p-dashboard-grid': 'DashboardGridModule',
     'p-dashboardgrid': 'DashboardGridModule',
     'p-data-view': 'DataViewModule',
@@ -382,6 +384,11 @@ function detectExhaustiveModules(template) {
     // Check for pInfiniteScroll directive
     if (/pInfiniteScroll/.test(template)) {
         modules.add('InfiniteScrollModule');
+    }
+
+    // Check for pCopyToClipboard directive
+    if (/pCopyToClipboard/.test(template)) {
+        modules.add('CopyButtonModule');
     }
 
     // Check for pTooltip directive

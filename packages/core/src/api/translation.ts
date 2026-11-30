@@ -145,4 +145,7 @@ export interface Aria {
     showOptions?: string;
     filterLabel?: string;
     otpLabel?: string;
+    copy?: string;
+    copied?: string;
+    copyFailed?: string;
 }

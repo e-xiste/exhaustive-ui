@@ -58,6 +58,9 @@ export * as ConfirmPopupStyle from '@exhaustive-ui/styles/confirmpopup';
 // ContextMenu
 export * as ContextMenuStyle from '@exhaustive-ui/styles/contextmenu';
 
+// CopyButton
+export * as CopyButtonStyle from '@exhaustive-ui/styles/copybutton';
+
 // DashboardGrid
 export * as DashboardGridStyle from '@exhaustive-ui/styles/dashboardgrid';
 

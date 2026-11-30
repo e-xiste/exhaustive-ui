@@ -4,6 +4,16 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **copybutton:** new `CopyButton` component (`p-copy-button`, also `p-copybutton`) and `CopyToClipboard` directive (`pCopyToClipboard`) that copy a text to the clipboard, with no dependency. The text is a `value`, a function called on each copy that may return a promise (kept inside a `ClipboardItem` so that Safari allows it), or the text of a `target`: an element, a template reference or a selector, the value of an input, a textarea or a select, the text content of anything else, such as a code block. `html` adds an HTML version for a rich copy. It uses `navigator.clipboard` in a secure context and falls back to a hidden textarea and `execCommand('copy')` otherwise or when the API refuses, keeping the focus and the selection of the page; `copied` and `copyError` report the result. The button reuses the Button styles (`severity`, `variant` text or outlined, `size`, `rounded`, `raised`, `iconOnly`), its icon turns into a check for `feedbackDuration` ms with a "Copied" text, an optional `tooltip`, and the result is announced in a polite live region. Texts through `labels` or the new `copy`, `copied` and `copyFailed` keys of the `aria` translation; the directive gives the button role and keyboard support to non-interactive hosts and a `data-p-copy-state` attribute during the feedback. SSR and zoneless safe. Theming through the new `copybutton` design tokens in the four presets.
+
+### Documentation
+
+- **copybutton:** documentation page with 10 sections, the API reference and the pass-through options.
+
 ## 22.10.0 (2026-11-30)
 
 Six new components with no required dependency: Markdown for streamed AI answers, CommandPalette, QRCode, DashboardGrid, ImageCropper and the InfiniteScroll directive.

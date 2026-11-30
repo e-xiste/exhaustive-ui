@@ -71,6 +71,7 @@ export const routes: Routes = [
                 loadChildren: () => import('@/pages/contextmenu/routes')
             },
             { path: 'contribution', loadChildren: () => import('@/pages/contribution/routes') },
+            { path: 'copybutton', loadChildren: () => import('@/pages/copybutton/routes') },
             { path: 'dashboardgrid', loadChildren: () => import('@/pages/dashboardgrid/routes') },
             {
                 path: 'dataview',

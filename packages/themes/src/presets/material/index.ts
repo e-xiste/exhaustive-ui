@@ -19,6 +19,7 @@ import commandpalette from '@exhaustive-ui/themes/material/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/material/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/material/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/material/contextmenu';
+import copybutton from '@exhaustive-ui/themes/material/copybutton';
 import dashboardgrid from '@exhaustive-ui/themes/material/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/material/datatable';
 import dataview from '@exhaustive-ui/themes/material/dataview';
@@ -123,6 +124,7 @@ export default {
         confirmdialog,
         confirmpopup,
         contextmenu,
+        copybutton,
         dataview,
         dashboardgrid,
         datatable,
