@@ -19,6 +19,7 @@ import commandpalette from '@exhaustive-ui/themes/nora/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/nora/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/nora/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/nora/contextmenu';
+import copybutton from '@exhaustive-ui/themes/nora/copybutton';
 import dashboardgrid from '@exhaustive-ui/themes/nora/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/nora/datatable';
 import dataview from '@exhaustive-ui/themes/nora/dataview';
@@ -123,6 +124,7 @@ export default {
         confirmdialog,
         confirmpopup,
         contextmenu,
+        copybutton,
         dataview,
         dashboardgrid,
         datatable,

@@ -22,6 +22,7 @@ import type { CommandPaletteDesignTokens } from './commandpalette';
 import type { ConfirmDialogDesignTokens } from './confirmdialog';
 import type { ConfirmPopupDesignTokens } from './confirmpopup';
 import type { ContextMenuDesignTokens } from './contextmenu';
+import type { CopyButtonDesignTokens } from './copybutton';
 import type { DashboardGridDesignTokens } from './dashboardgrid';
 import type { DataTableDesignTokens } from './datatable';
 import type { DataViewDesignTokens } from './dataview';
@@ -161,6 +162,7 @@ export interface ComponentsDesignTokens {
     confirmdialog?: ConfirmDialogDesignTokens;
     confirmpopup?: ConfirmPopupDesignTokens;
     contextmenu?: ContextMenuDesignTokens;
+    copybutton?: CopyButtonDesignTokens;
     dashboardgrid?: DashboardGridDesignTokens;
     datatable?: DataTableDesignTokens;
     dataview?: DataViewDesignTokens;

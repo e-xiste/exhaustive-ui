@@ -17,6 +17,7 @@ import type { ColorPickerPassThrough } from '@exhaustive-ui/core/types/colorpick
 import type { CommandPalettePassThrough } from '@exhaustive-ui/core/types/commandpalette';
 import type { ConfirmDialogPassThrough } from '@exhaustive-ui/core/types/confirmdialog';
 import type { ConfirmPopupPassThrough } from '@exhaustive-ui/core/types/confirmpopup';
+import type { CopyButtonPassThrough } from '@exhaustive-ui/core/types/copybutton';
 import type { DashboardGridPassThrough } from '@exhaustive-ui/core/types/dashboardgrid';
 import type { DialogPassThrough } from '@exhaustive-ui/core/types/dialog';
 import type { DividerPassThrough } from '@exhaustive-ui/core/types/divider';
@@ -126,6 +127,7 @@ export interface GlobalPassThrough {
     commandPalette?: CommandPalettePassThrough;
     confirmDialog?: ConfirmDialogPassThrough;
     confirmPopup?: ConfirmPopupPassThrough;
+    copyButton?: CopyButtonPassThrough;
     dashboardGrid?: DashboardGridPassThrough;
     dialog?: DialogPassThrough;
     divider?: DividerPassThrough;

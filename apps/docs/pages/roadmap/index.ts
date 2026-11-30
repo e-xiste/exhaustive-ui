@@ -104,6 +104,7 @@ export class RoadmapDemo {
                     'DashboardGrid, a free dashboard layout with draggable and resizable tiles, responsive layouts and keyboard and screen reader editing',
                     'ImageCropper, a dependency-free image cropper with zoom, rotation, round crops and keyboard support, that gives the result as a Blob',
                     'Markdown, a new component that renders GitHub flavoured Markdown and streamed AI answers, with highlighted code blocks and a copy button',
+                    'CopyButton, a new button and directive that copy a value, an async result or the text of an element, with a rich HTML copy, feedback and announcements',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

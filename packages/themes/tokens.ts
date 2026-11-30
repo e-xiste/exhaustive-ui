@@ -27,6 +27,7 @@ export interface Tokens {
     confirmdialog: TokenMetaData;
     confirmpopup: TokenMetaData;
     contextmenu: TokenMetaData;
+    copybutton: TokenMetaData;
     dashboardgrid: TokenMetaData;
     datatable: TokenMetaData;
     dataview: TokenMetaData;
@@ -3681,6 +3682,47 @@ export default {
                 token: 'contextmenu.separator.border.color',
                 variable: '--p-contextmenu-separator-border-color',
                 description: 'Border color of separator'
+            }
+        ]
+    },
+    copybutton: {
+        description: 'CopyButton Design Tokens',
+        tokens: [
+            {
+                name: 'copybutton.root.transitionDuration',
+                token: 'copybutton.transition.duration',
+                variable: '--p-copybutton-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'copybutton.icon.size',
+                token: 'copybutton.icon.size',
+                variable: '--p-copybutton-icon-size',
+                description: 'Size of icon'
+            },
+            {
+                name: 'copybutton.icon.smSize',
+                token: 'copybutton.icon.sm.size',
+                variable: '--p-copybutton-icon-sm-size',
+                description: 'Size of icon in a small button'
+            },
+            {
+                name: 'copybutton.icon.lgSize',
+                token: 'copybutton.icon.lg.size',
+                variable: '--p-copybutton-icon-lg-size',
+                description: 'Size of icon in a large button'
+            },
+            {
+                name: 'copybutton.icon.copiedColor',
+                token: 'copybutton.icon.copied.color',
+                variable: '--p-copybutton-icon-copied-color',
+                description: 'Copied color of icon, in text and outlined buttons'
+            },
+            {
+                name: 'copybutton.icon.failedColor',
+                token: 'copybutton.icon.failed.color',
+                variable: '--p-copybutton-icon-failed-color',
+                description: 'Failed color of icon, in text and outlined buttons'
             }
         ]
     },
