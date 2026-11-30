@@ -4,6 +4,16 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **jsonviewer:** new `JsonViewer` component (`p-json-viewer`, also `p-jsonviewer`), a read-only, collapsible tree of any JSON value, with no dependency. Strings, numbers, booleans and null have their own colour, a collapsed object or array shows its size (`{3 keys}`, `[12 items]`), `expandDepth` sets the levels open at first, the `toolbar` and the `expandAll`, `collapseAll` and `toggle` methods open or close the tree, and `sortKeys`, `rootName`, `arrayIndexes` and `quoteKeys` shape it. `filter` adds a search input that highlights the matching keys and values, expands their ancestors, counts and announces the matches and moves between them; `filterMode="filter"` hides the rest and `filterValue` is two-way. Each node copies its value or its path, with buttons or Ctrl+C and Ctrl+Shift+C, announced to screen readers; `pathFormat` gives a JSONPath (`$.users[2].email`), a dot path or a JSON Pointer, also in `onNodeSelect`, `onNodeExpand`, `onNodeCollapse` and `onCopy`. With `parse`, a JSON text is parsed and an invalid one shows the message, the line, the column and the faulty character, and emits `onParseError`. Large values stay fast: only expanded nodes are rendered, children beyond `pageSize` are split into groups that expand on demand, long strings are cut after `maxStringLength` with a show more button, and circular references show as `[Circular]`. It follows the WAI-ARIA tree pattern (levels, positions, roving tabindex, arrows, Home, End, `*` and type-ahead, right to left aware), with `string`, `number`, `boolean`, `null`, `value`, `key` and `error` templates, replaceable `labels`, pass-through options and the new `jsonviewer` design tokens in the four presets.
+
+### Documentation
+
+- **jsonviewer:** documentation page with 10 sections, including search, large data and JSON text parsing, the API reference and the pass-through options.
+
 ## 22.10.0 (2026-11-30)
 
 Six new components with no required dependency: Markdown for streamed AI answers, CommandPalette, QRCode, DashboardGrid, ImageCropper and the InfiniteScroll directive.

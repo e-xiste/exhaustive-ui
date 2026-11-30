@@ -43,6 +43,7 @@ import type { InputMaskPassThrough } from '@exhaustive-ui/core/types/inputmask';
 import type { InputNumberPassThrough } from '@exhaustive-ui/core/types/inputnumber';
 import type { InputOtpPassThrough } from '@exhaustive-ui/core/types/inputotp';
 import type { InputTextPassThrough } from '@exhaustive-ui/core/types/inputtext';
+import type { JsonViewerPassThrough } from '@exhaustive-ui/core/types/jsonviewer';
 import type { KanbanPassThrough } from '@exhaustive-ui/core/types/kanban';
 import type { KnobPassThrough } from '@exhaustive-ui/core/types/knob';
 import type { MarkdownPassThrough } from '@exhaustive-ui/core/types/markdown';
@@ -156,6 +157,7 @@ export interface GlobalPassThrough {
     inputMask?: InputMaskPassThrough;
     inputNumber?: InputNumberPassThrough;
     inputOtp?: InputOtpPassThrough;
+    jsonViewer?: JsonViewerPassThrough;
     kanban?: KanbanPassThrough;
     knob?: KnobPassThrough;
     popover?: PopoverPassThrough;

@@ -54,6 +54,7 @@ export interface Tokens {
     inputnumber: TokenMetaData;
     inputotp: TokenMetaData;
     inputtext: TokenMetaData;
+    jsonviewer: TokenMetaData;
     kanban: TokenMetaData;
     knob: TokenMetaData;
     listbox: TokenMetaData;
@@ -8142,6 +8143,515 @@ export default {
                 token: 'inputtext.lg.padding.y',
                 variable: '--p-inputtext-lg-padding-y',
                 description: 'Lg padding y of root'
+            }
+        ]
+    },
+    jsonviewer: {
+        description: 'JsonViewer Design Tokens',
+        tokens: [
+            {
+                name: 'jsonviewer.root.background',
+                token: 'jsonviewer.background',
+                variable: '--p-jsonviewer-background',
+                description: 'Background of the component'
+            },
+            {
+                name: 'jsonviewer.root.color',
+                token: 'jsonviewer.color',
+                variable: '--p-jsonviewer-color',
+                description: 'Text color'
+            },
+            {
+                name: 'jsonviewer.root.borderColor',
+                token: 'jsonviewer.border.color',
+                variable: '--p-jsonviewer-border-color',
+                description: 'Border color'
+            },
+            {
+                name: 'jsonviewer.root.borderRadius',
+                token: 'jsonviewer.border.radius',
+                variable: '--p-jsonviewer-border-radius',
+                description: 'Border radius'
+            },
+            {
+                name: 'jsonviewer.root.fontFamily',
+                token: 'jsonviewer.font.family',
+                variable: '--p-jsonviewer-font-family',
+                description: 'Font family of the tree, monospace by default'
+            },
+            {
+                name: 'jsonviewer.root.fontSize',
+                token: 'jsonviewer.font.size',
+                variable: '--p-jsonviewer-font-size',
+                description: 'Font size of the tree'
+            },
+            {
+                name: 'jsonviewer.root.lineHeight',
+                token: 'jsonviewer.line.height',
+                variable: '--p-jsonviewer-line-height',
+                description: 'Line height of the tree'
+            },
+            {
+                name: 'jsonviewer.toolbar.padding',
+                token: 'jsonviewer.toolbar.padding',
+                variable: '--p-jsonviewer-toolbar-padding',
+                description: 'Padding of the toolbar'
+            },
+            {
+                name: 'jsonviewer.toolbar.gap',
+                token: 'jsonviewer.toolbar.gap',
+                variable: '--p-jsonviewer-toolbar-gap',
+                description: 'Space between the controls of the toolbar'
+            },
+            {
+                name: 'jsonviewer.toolbar.borderColor',
+                token: 'jsonviewer.toolbar.border.color',
+                variable: '--p-jsonviewer-toolbar-border-color',
+                description: 'Border color below the toolbar'
+            },
+            {
+                name: 'jsonviewer.filterInput.background',
+                token: 'jsonviewer.filter.input.background',
+                variable: '--p-jsonviewer-filter-input-background',
+                description: 'Background of the search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.color',
+                token: 'jsonviewer.filter.input.color',
+                variable: '--p-jsonviewer-filter-input-color',
+                description: 'Text color of the search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.borderColor',
+                token: 'jsonviewer.filter.input.border.color',
+                variable: '--p-jsonviewer-filter-input-border-color',
+                description: 'Border color of the search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.hoverBorderColor',
+                token: 'jsonviewer.filter.input.hover.border.color',
+                variable: '--p-jsonviewer-filter-input-hover-border-color',
+                description: 'Border color of the search input on hover'
+            },
+            {
+                name: 'jsonviewer.filterInput.focusBorderColor',
+                token: 'jsonviewer.filter.input.focus.border.color',
+                variable: '--p-jsonviewer-filter-input-focus-border-color',
+                description: 'Border color of the focused search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.placeholderColor',
+                token: 'jsonviewer.filter.input.placeholder.color',
+                variable: '--p-jsonviewer-filter-input-placeholder-color',
+                description: 'Placeholder color of the search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.iconColor',
+                token: 'jsonviewer.filter.input.icon.color',
+                variable: '--p-jsonviewer-filter-input-icon-color',
+                description: 'Color of the search icon'
+            },
+            {
+                name: 'jsonviewer.filterInput.borderRadius',
+                token: 'jsonviewer.filter.input.border.radius',
+                variable: '--p-jsonviewer-filter-input-border-radius',
+                description: 'Border radius of the search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.padding',
+                token: 'jsonviewer.filter.input.padding',
+                variable: '--p-jsonviewer-filter-input-padding',
+                description: 'Padding of the search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.width',
+                token: 'jsonviewer.filter.input.width',
+                variable: '--p-jsonviewer-filter-input-width',
+                description: 'Width of the search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.focusRing.width',
+                token: 'jsonviewer.filter.input.focus.ring.width',
+                variable: '--p-jsonviewer-filter-input-focus-ring-width',
+                description: 'Focus ring width of the search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.focusRing.style',
+                token: 'jsonviewer.filter.input.focus.ring.style',
+                variable: '--p-jsonviewer-filter-input-focus-ring-style',
+                description: 'Focus ring style of the search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.focusRing.color',
+                token: 'jsonviewer.filter.input.focus.ring.color',
+                variable: '--p-jsonviewer-filter-input-focus-ring-color',
+                description: 'Focus ring color of the search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.focusRing.offset',
+                token: 'jsonviewer.filter.input.focus.ring.offset',
+                variable: '--p-jsonviewer-filter-input-focus-ring-offset',
+                description: 'Focus ring offset of the search input'
+            },
+            {
+                name: 'jsonviewer.filterInput.focusRing.shadow',
+                token: 'jsonviewer.filter.input.focus.ring.shadow',
+                variable: '--p-jsonviewer-filter-input-focus-ring-shadow',
+                description: 'Focus ring shadow of the search input'
+            },
+            {
+                name: 'jsonviewer.matchCount.color',
+                token: 'jsonviewer.match.count.color',
+                variable: '--p-jsonviewer-match-count-color',
+                description: 'Color of the number of matches'
+            },
+            {
+                name: 'jsonviewer.toolbarButton.color',
+                token: 'jsonviewer.toolbar.button.color',
+                variable: '--p-jsonviewer-toolbar-button-color',
+                description: 'Color of the toolbar buttons'
+            },
+            {
+                name: 'jsonviewer.toolbarButton.hoverColor',
+                token: 'jsonviewer.toolbar.button.hover.color',
+                variable: '--p-jsonviewer-toolbar-button-hover-color',
+                description: 'Color of the toolbar buttons on hover'
+            },
+            {
+                name: 'jsonviewer.toolbarButton.hoverBackground',
+                token: 'jsonviewer.toolbar.button.hover.background',
+                variable: '--p-jsonviewer-toolbar-button-hover-background',
+                description: 'Background of the toolbar buttons on hover'
+            },
+            {
+                name: 'jsonviewer.toolbarButton.padding',
+                token: 'jsonviewer.toolbar.button.padding',
+                variable: '--p-jsonviewer-toolbar-button-padding',
+                description: 'Padding of the toolbar buttons'
+            },
+            {
+                name: 'jsonviewer.toolbarButton.borderRadius',
+                token: 'jsonviewer.toolbar.button.border.radius',
+                variable: '--p-jsonviewer-toolbar-button-border-radius',
+                description: 'Border radius of the toolbar buttons'
+            },
+            {
+                name: 'jsonviewer.toolbarButton.iconSize',
+                token: 'jsonviewer.toolbar.button.icon.size',
+                variable: '--p-jsonviewer-toolbar-button-icon-size',
+                description: 'Size of the icons of the toolbar buttons'
+            },
+            {
+                name: 'jsonviewer.toolbarButton.focusRing.width',
+                token: 'jsonviewer.toolbar.button.focus.ring.width',
+                variable: '--p-jsonviewer-toolbar-button-focus-ring-width',
+                description: 'Focus ring width of a toolbar button'
+            },
+            {
+                name: 'jsonviewer.toolbarButton.focusRing.style',
+                token: 'jsonviewer.toolbar.button.focus.ring.style',
+                variable: '--p-jsonviewer-toolbar-button-focus-ring-style',
+                description: 'Focus ring style of a toolbar button'
+            },
+            {
+                name: 'jsonviewer.toolbarButton.focusRing.color',
+                token: 'jsonviewer.toolbar.button.focus.ring.color',
+                variable: '--p-jsonviewer-toolbar-button-focus-ring-color',
+                description: 'Focus ring color of a toolbar button'
+            },
+            {
+                name: 'jsonviewer.toolbarButton.focusRing.offset',
+                token: 'jsonviewer.toolbar.button.focus.ring.offset',
+                variable: '--p-jsonviewer-toolbar-button-focus-ring-offset',
+                description: 'Focus ring offset of a toolbar button'
+            },
+            {
+                name: 'jsonviewer.toolbarButton.focusRing.shadow',
+                token: 'jsonviewer.toolbar.button.focus.ring.shadow',
+                variable: '--p-jsonviewer-toolbar-button-focus-ring-shadow',
+                description: 'Focus ring shadow of a toolbar button'
+            },
+            {
+                name: 'jsonviewer.tree.padding',
+                token: 'jsonviewer.tree.padding',
+                variable: '--p-jsonviewer-tree-padding',
+                description: 'Padding of the tree'
+            },
+            {
+                name: 'jsonviewer.node.padding',
+                token: 'jsonviewer.node.padding',
+                variable: '--p-jsonviewer-node-padding',
+                description: 'Padding of a node'
+            },
+            {
+                name: 'jsonviewer.node.gap',
+                token: 'jsonviewer.node.gap',
+                variable: '--p-jsonviewer-node-gap',
+                description: 'Space between the parts of a node'
+            },
+            {
+                name: 'jsonviewer.node.indent',
+                token: 'jsonviewer.node.indent',
+                variable: '--p-jsonviewer-node-indent',
+                description: 'Indentation of each level'
+            },
+            {
+                name: 'jsonviewer.node.borderRadius',
+                token: 'jsonviewer.node.border.radius',
+                variable: '--p-jsonviewer-node-border-radius',
+                description: 'Border radius of a node'
+            },
+            {
+                name: 'jsonviewer.node.hoverBackground',
+                token: 'jsonviewer.node.hover.background',
+                variable: '--p-jsonviewer-node-hover-background',
+                description: 'Background of a node on hover'
+            },
+            {
+                name: 'jsonviewer.node.currentMatchBackground',
+                token: 'jsonviewer.node.current.match.background',
+                variable: '--p-jsonviewer-node-current-match-background',
+                description: 'Background of the current match'
+            },
+            {
+                name: 'jsonviewer.node.focusRing.width',
+                token: 'jsonviewer.node.focus.ring.width',
+                variable: '--p-jsonviewer-node-focus-ring-width',
+                description: 'Focus ring width of a node'
+            },
+            {
+                name: 'jsonviewer.node.focusRing.style',
+                token: 'jsonviewer.node.focus.ring.style',
+                variable: '--p-jsonviewer-node-focus-ring-style',
+                description: 'Focus ring style of a node'
+            },
+            {
+                name: 'jsonviewer.node.focusRing.color',
+                token: 'jsonviewer.node.focus.ring.color',
+                variable: '--p-jsonviewer-node-focus-ring-color',
+                description: 'Focus ring color of a node'
+            },
+            {
+                name: 'jsonviewer.node.focusRing.offset',
+                token: 'jsonviewer.node.focus.ring.offset',
+                variable: '--p-jsonviewer-node-focus-ring-offset',
+                description: 'Focus ring offset of a node'
+            },
+            {
+                name: 'jsonviewer.node.focusRing.shadow',
+                token: 'jsonviewer.node.focus.ring.shadow',
+                variable: '--p-jsonviewer-node-focus-ring-shadow',
+                description: 'Focus ring shadow of a node'
+            },
+            {
+                name: 'jsonviewer.toggler.color',
+                token: 'jsonviewer.toggler.color',
+                variable: '--p-jsonviewer-toggler-color',
+                description: 'Color of the expand and collapse icon'
+            },
+            {
+                name: 'jsonviewer.toggler.size',
+                token: 'jsonviewer.toggler.size',
+                variable: '--p-jsonviewer-toggler-size',
+                description: 'Size of the expand and collapse icon'
+            },
+            {
+                name: 'jsonviewer.key.color',
+                token: 'jsonviewer.key.color',
+                variable: '--p-jsonviewer-key-color',
+                description: 'Color of the keys'
+            },
+            {
+                name: 'jsonviewer.key.fontWeight',
+                token: 'jsonviewer.key.font.weight',
+                variable: '--p-jsonviewer-key-font-weight',
+                description: 'Font weight of the keys'
+            },
+            {
+                name: 'jsonviewer.value.stringColor',
+                token: 'jsonviewer.value.string.color',
+                variable: '--p-jsonviewer-value-string-color',
+                description: 'Color of the strings'
+            },
+            {
+                name: 'jsonviewer.value.numberColor',
+                token: 'jsonviewer.value.number.color',
+                variable: '--p-jsonviewer-value-number-color',
+                description: 'Color of the numbers'
+            },
+            {
+                name: 'jsonviewer.value.booleanColor',
+                token: 'jsonviewer.value.boolean.color',
+                variable: '--p-jsonviewer-value-boolean-color',
+                description: 'Color of the booleans'
+            },
+            {
+                name: 'jsonviewer.value.nullColor',
+                token: 'jsonviewer.value.null.color',
+                variable: '--p-jsonviewer-value-null-color',
+                description: 'Color of null'
+            },
+            {
+                name: 'jsonviewer.value.otherColor',
+                token: 'jsonviewer.value.other.color',
+                variable: '--p-jsonviewer-value-other-color',
+                description: 'Color of the dates, big integers, functions and undefined values'
+            },
+            {
+                name: 'jsonviewer.summary.color',
+                token: 'jsonviewer.summary.color',
+                variable: '--p-jsonviewer-summary-color',
+                description: 'Color of the summaries of objects and arrays and of the group labels'
+            },
+            {
+                name: 'jsonviewer.highlight.background',
+                token: 'jsonviewer.highlight.background',
+                variable: '--p-jsonviewer-highlight-background',
+                description: 'Background of the matching text'
+            },
+            {
+                name: 'jsonviewer.highlight.color',
+                token: 'jsonviewer.highlight.color',
+                variable: '--p-jsonviewer-highlight-color',
+                description: 'Color of the matching text'
+            },
+            {
+                name: 'jsonviewer.highlight.currentBackground',
+                token: 'jsonviewer.highlight.current.background',
+                variable: '--p-jsonviewer-highlight-current-background',
+                description: 'Background of the matching text of the current match'
+            },
+            {
+                name: 'jsonviewer.highlight.currentColor',
+                token: 'jsonviewer.highlight.current.color',
+                variable: '--p-jsonviewer-highlight-current-color',
+                description: 'Color of the matching text of the current match'
+            },
+            {
+                name: 'jsonviewer.highlight.borderRadius',
+                token: 'jsonviewer.highlight.border.radius',
+                variable: '--p-jsonviewer-highlight-border-radius',
+                description: 'Border radius of the matching text'
+            },
+            {
+                name: 'jsonviewer.moreButton.color',
+                token: 'jsonviewer.more.button.color',
+                variable: '--p-jsonviewer-more-button-color',
+                description: 'Color of the show more button'
+            },
+            {
+                name: 'jsonviewer.moreButton.hoverColor',
+                token: 'jsonviewer.more.button.hover.color',
+                variable: '--p-jsonviewer-more-button-hover-color',
+                description: 'Color of the show more button on hover'
+            },
+            {
+                name: 'jsonviewer.moreButton.borderRadius',
+                token: 'jsonviewer.more.button.border.radius',
+                variable: '--p-jsonviewer-more-button-border-radius',
+                description: 'Border radius of the show more button'
+            },
+            {
+                name: 'jsonviewer.moreButton.padding',
+                token: 'jsonviewer.more.button.padding',
+                variable: '--p-jsonviewer-more-button-padding',
+                description: 'Padding of the show more button'
+            },
+            {
+                name: 'jsonviewer.copyButton.color',
+                token: 'jsonviewer.copy.button.color',
+                variable: '--p-jsonviewer-copy-button-color',
+                description: 'Color of the copy buttons'
+            },
+            {
+                name: 'jsonviewer.copyButton.hoverColor',
+                token: 'jsonviewer.copy.button.hover.color',
+                variable: '--p-jsonviewer-copy-button-hover-color',
+                description: 'Color of the copy buttons on hover'
+            },
+            {
+                name: 'jsonviewer.copyButton.hoverBackground',
+                token: 'jsonviewer.copy.button.hover.background',
+                variable: '--p-jsonviewer-copy-button-hover-background',
+                description: 'Background of the copy buttons on hover'
+            },
+            {
+                name: 'jsonviewer.copyButton.copiedColor',
+                token: 'jsonviewer.copy.button.copied.color',
+                variable: '--p-jsonviewer-copy-button-copied-color',
+                description: 'Color of a copy button once copied'
+            },
+            {
+                name: 'jsonviewer.copyButton.size',
+                token: 'jsonviewer.copy.button.size',
+                variable: '--p-jsonviewer-copy-button-size',
+                description: 'Size of the copy buttons'
+            },
+            {
+                name: 'jsonviewer.copyButton.iconSize',
+                token: 'jsonviewer.copy.button.icon.size',
+                variable: '--p-jsonviewer-copy-button-icon-size',
+                description: 'Size of the icons of the copy buttons'
+            },
+            {
+                name: 'jsonviewer.copyButton.borderRadius',
+                token: 'jsonviewer.copy.button.border.radius',
+                variable: '--p-jsonviewer-copy-button-border-radius',
+                description: 'Border radius of the copy buttons'
+            },
+            {
+                name: 'jsonviewer.error.background',
+                token: 'jsonviewer.error.background',
+                variable: '--p-jsonviewer-error-background',
+                description: 'Background of the parse error'
+            },
+            {
+                name: 'jsonviewer.error.borderColor',
+                token: 'jsonviewer.error.border.color',
+                variable: '--p-jsonviewer-error-border-color',
+                description: 'Border color of the parse error'
+            },
+            {
+                name: 'jsonviewer.error.color',
+                token: 'jsonviewer.error.color',
+                variable: '--p-jsonviewer-error-color',
+                description: 'Text color of the parse error'
+            },
+            {
+                name: 'jsonviewer.error.markBackground',
+                token: 'jsonviewer.error.mark.background',
+                variable: '--p-jsonviewer-error-mark-background',
+                description: 'Background of the character where the parse error was found'
+            },
+            {
+                name: 'jsonviewer.error.padding',
+                token: 'jsonviewer.error.padding',
+                variable: '--p-jsonviewer-error-padding',
+                description: 'Padding of the parse error'
+            },
+            {
+                name: 'jsonviewer.error.gap',
+                token: 'jsonviewer.error.gap',
+                variable: '--p-jsonviewer-error-gap',
+                description: 'Space between the lines of the parse error'
+            },
+            {
+                name: 'jsonviewer.error.borderRadius',
+                token: 'jsonviewer.error.border.radius',
+                variable: '--p-jsonviewer-error-border-radius',
+                description: 'Border radius of the parse error'
+            },
+            {
+                name: 'jsonviewer.emptyMessage.color',
+                token: 'jsonviewer.empty.message.color',
+                variable: '--p-jsonviewer-empty-message-color',
+                description: 'Color of the message shown without value'
+            },
+            {
+                name: 'jsonviewer.emptyMessage.padding',
+                token: 'jsonviewer.empty.message.padding',
+                variable: '--p-jsonviewer-empty-message-padding',
+                description: 'Padding of the message shown without value'
             }
         ]
     },

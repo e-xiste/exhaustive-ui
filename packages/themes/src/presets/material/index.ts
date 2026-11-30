@@ -45,6 +45,7 @@ import inputgroup from '@exhaustive-ui/themes/material/inputgroup';
 import inputnumber from '@exhaustive-ui/themes/material/inputnumber';
 import inputotp from '@exhaustive-ui/themes/material/inputotp';
 import inputtext from '@exhaustive-ui/themes/material/inputtext';
+import jsonviewer from '@exhaustive-ui/themes/material/jsonviewer';
 import kanban from '@exhaustive-ui/themes/material/kanban';
 import knob from '@exhaustive-ui/themes/material/knob';
 import listbox from '@exhaustive-ui/themes/material/listbox';
@@ -148,6 +149,7 @@ export default {
         inputnumber,
         inputotp,
         inputtext,
+        jsonviewer,
         kanban,
         knob,
         listbox,

@@ -136,6 +136,9 @@ export * as InputOtpStyle from '@exhaustive-ui/styles/inputotp';
 // InputText
 export * as InputTextStyle from '@exhaustive-ui/styles/inputtext';
 
+// JsonViewer
+export * as JsonViewerStyle from '@exhaustive-ui/styles/jsonviewer';
+
 // Kanban
 export * as KanbanStyle from '@exhaustive-ui/styles/kanban';
 

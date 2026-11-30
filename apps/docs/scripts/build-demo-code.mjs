@@ -115,6 +115,8 @@ const SELECTOR_TO_MODULE = {
     'p-inputchips': 'InputChipsModule',
     'p-inputgroupaddon': 'InputGroupAddonModule',
     'p-inputtext': 'InputTextModule',
+    'p-json-viewer': 'JsonViewerModule',
+    'p-jsonviewer': 'JsonViewerModule',
     'p-kanban': 'KanbanModule',
     'p-markdown': 'MarkdownModule',
     'p-knob': 'KnobModule',
