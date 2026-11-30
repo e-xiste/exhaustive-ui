@@ -82,6 +82,8 @@ const SELECTOR_TO_MODULE = {
     'p-confirm-dialog': 'ConfirmDialogModule',
     'p-confirm-popup': 'ConfirmPopupModule',
     'p-context-menu': 'ContextMenuModule',
+    'p-dashboard-grid': 'DashboardGridModule',
+    'p-dashboardgrid': 'DashboardGridModule',
     'p-data-view': 'DataViewModule',
     'p-date-picker': 'DatePickerModule',
     'p-dialog': 'DialogModule',

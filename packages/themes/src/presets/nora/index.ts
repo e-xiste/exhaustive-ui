@@ -18,6 +18,7 @@ import colorpicker from '@exhaustive-ui/themes/nora/colorpicker';
 import confirmdialog from '@exhaustive-ui/themes/nora/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/nora/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/nora/contextmenu';
+import dashboardgrid from '@exhaustive-ui/themes/nora/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/nora/datatable';
 import dataview from '@exhaustive-ui/themes/nora/dataview';
 import datepicker from '@exhaustive-ui/themes/nora/datepicker';
@@ -119,6 +120,7 @@ export default {
         confirmpopup,
         contextmenu,
         dataview,
+        dashboardgrid,
         datatable,
         dialog,
         divider,

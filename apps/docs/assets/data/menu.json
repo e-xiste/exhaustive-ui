@@ -270,6 +270,10 @@
                             "routerLink": "/card"
                         },
                         {
+                            "name": "DashboardGrid",
+                            "routerLink": "/dashboardgrid"
+                        },
+                        {
                             "name": "Divider",
                             "routerLink": "/divider"
                         },

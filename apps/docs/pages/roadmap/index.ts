@@ -100,6 +100,7 @@ export class RoadmapDemo {
                     'Kanban, a free task board with work in progress limits, drop rules and keyboard and screen reader dragging',
                     'QRCode, a new component that draws QR codes as SVG or canvas, with a logo, module styles, an expired status and PNG or SVG downloads',
                     'InfiniteScroll, a directive that loads the next page of any list when its end comes into view, up or down, with a keyboard friendly load more fallback',
+                    'DashboardGrid, a free dashboard layout with draggable and resizable tiles, responsive layouts and keyboard and screen reader editing',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

@@ -18,6 +18,7 @@ import colorpicker from '@exhaustive-ui/themes/lara/colorpicker';
 import confirmdialog from '@exhaustive-ui/themes/lara/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/lara/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/lara/contextmenu';
+import dashboardgrid from '@exhaustive-ui/themes/lara/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/lara/datatable';
 import dataview from '@exhaustive-ui/themes/lara/dataview';
 import datepicker from '@exhaustive-ui/themes/lara/datepicker';
@@ -119,6 +120,7 @@ export default {
         confirmpopup,
         contextmenu,
         dataview,
+        dashboardgrid,
         datatable,
         dialog,
         divider,

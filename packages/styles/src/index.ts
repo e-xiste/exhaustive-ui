@@ -55,6 +55,9 @@ export * as ConfirmPopupStyle from '@exhaustive-ui/styles/confirmpopup';
 // ContextMenu
 export * as ContextMenuStyle from '@exhaustive-ui/styles/contextmenu';
 
+// DashboardGrid
+export * as DashboardGridStyle from '@exhaustive-ui/styles/dashboardgrid';
+
 // DataTable
 export * as DataTableStyle from '@exhaustive-ui/styles/datatable';
 

@@ -18,6 +18,7 @@ import colorpicker from '@exhaustive-ui/themes/material/colorpicker';
 import confirmdialog from '@exhaustive-ui/themes/material/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/material/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/material/contextmenu';
+import dashboardgrid from '@exhaustive-ui/themes/material/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/material/datatable';
 import dataview from '@exhaustive-ui/themes/material/dataview';
 import datepicker from '@exhaustive-ui/themes/material/datepicker';
@@ -119,6 +120,7 @@ export default {
         confirmpopup,
         contextmenu,
         dataview,
+        dashboardgrid,
         datatable,
         dialog,
         divider,

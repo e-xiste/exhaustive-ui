@@ -26,6 +26,7 @@ export interface Tokens {
     confirmdialog: TokenMetaData;
     confirmpopup: TokenMetaData;
     contextmenu: TokenMetaData;
+    dashboardgrid: TokenMetaData;
     datatable: TokenMetaData;
     dataview: TokenMetaData;
     datepicker: TokenMetaData;
@@ -3336,6 +3337,155 @@ export default {
                 token: 'contextmenu.separator.border.color',
                 variable: '--p-contextmenu-separator-border-color',
                 description: 'Border color of separator'
+            }
+        ]
+    },
+    dashboardgrid: {
+        description: 'DashboardGrid Design Tokens',
+        tokens: [
+            {
+                name: 'dashboardgrid.root.transitionDuration',
+                token: 'dashboardgrid.transition.duration',
+                variable: '--p-dashboardgrid-transition-duration',
+                description: 'Transition duration'
+            },
+            {
+                name: 'dashboardgrid.root.gap',
+                token: 'dashboardgrid.gap',
+                variable: '--p-dashboardgrid-gap',
+                description: 'Gap between the tiles, when the gap input is not set'
+            },
+            {
+                name: 'dashboardgrid.item.background',
+                token: 'dashboardgrid.item.background',
+                variable: '--p-dashboardgrid-item-background',
+                description: 'Background of a tile'
+            },
+            {
+                name: 'dashboardgrid.item.borderColor',
+                token: 'dashboardgrid.item.border.color',
+                variable: '--p-dashboardgrid-item-border-color',
+                description: 'Border color of a tile'
+            },
+            {
+                name: 'dashboardgrid.item.hoverBorderColor',
+                token: 'dashboardgrid.item.hover.border.color',
+                variable: '--p-dashboardgrid-item-hover-border-color',
+                description: 'Border color of a movable tile on hover'
+            },
+            {
+                name: 'dashboardgrid.item.borderRadius',
+                token: 'dashboardgrid.item.border.radius',
+                variable: '--p-dashboardgrid-item-border-radius',
+                description: 'Border radius of a tile'
+            },
+            {
+                name: 'dashboardgrid.item.color',
+                token: 'dashboardgrid.item.color',
+                variable: '--p-dashboardgrid-item-color',
+                description: 'Text color of a tile'
+            },
+            {
+                name: 'dashboardgrid.item.padding',
+                token: 'dashboardgrid.item.padding',
+                variable: '--p-dashboardgrid-item-padding',
+                description: 'Padding of a tile'
+            },
+            {
+                name: 'dashboardgrid.item.shadow',
+                token: 'dashboardgrid.item.shadow',
+                variable: '--p-dashboardgrid-item-shadow',
+                description: 'Shadow of a tile'
+            },
+            {
+                name: 'dashboardgrid.item.staticBackground',
+                token: 'dashboardgrid.item.static.background',
+                variable: '--p-dashboardgrid-item-static-background',
+                description: 'Background of a static tile'
+            },
+            {
+                name: 'dashboardgrid.item.grabbedBorderColor',
+                token: 'dashboardgrid.item.grabbed.border.color',
+                variable: '--p-dashboardgrid-item-grabbed-border-color',
+                description: 'Border color of a tile picked up with the keyboard or being resized'
+            },
+            {
+                name: 'dashboardgrid.item.grabbedShadow',
+                token: 'dashboardgrid.item.grabbed.shadow',
+                variable: '--p-dashboardgrid-item-grabbed-shadow',
+                description: 'Shadow of a tile picked up with the keyboard or being resized'
+            },
+            {
+                name: 'dashboardgrid.item.draggingShadow',
+                token: 'dashboardgrid.item.dragging.shadow',
+                variable: '--p-dashboardgrid-item-dragging-shadow',
+                description: 'Shadow of a tile dragged with the pointer'
+            },
+            {
+                name: 'dashboardgrid.item.focusRing.width',
+                token: 'dashboardgrid.item.focus.ring.width',
+                variable: '--p-dashboardgrid-item-focus-ring-width',
+                description: 'Focus ring width of a tile'
+            },
+            {
+                name: 'dashboardgrid.item.focusRing.style',
+                token: 'dashboardgrid.item.focus.ring.style',
+                variable: '--p-dashboardgrid-item-focus-ring-style',
+                description: 'Focus ring style of a tile'
+            },
+            {
+                name: 'dashboardgrid.item.focusRing.color',
+                token: 'dashboardgrid.item.focus.ring.color',
+                variable: '--p-dashboardgrid-item-focus-ring-color',
+                description: 'Focus ring color of a tile'
+            },
+            {
+                name: 'dashboardgrid.item.focusRing.offset',
+                token: 'dashboardgrid.item.focus.ring.offset',
+                variable: '--p-dashboardgrid-item-focus-ring-offset',
+                description: 'Focus ring offset of a tile'
+            },
+            {
+                name: 'dashboardgrid.item.focusRing.shadow',
+                token: 'dashboardgrid.item.focus.ring.shadow',
+                variable: '--p-dashboardgrid-item-focus-ring-shadow',
+                description: 'Focus ring shadow of a tile'
+            },
+            {
+                name: 'dashboardgrid.placeholder.background',
+                token: 'dashboardgrid.placeholder.background',
+                variable: '--p-dashboardgrid-placeholder-background',
+                description: 'Background of the placeholder that shows where a dragged tile lands'
+            },
+            {
+                name: 'dashboardgrid.placeholder.borderColor',
+                token: 'dashboardgrid.placeholder.border.color',
+                variable: '--p-dashboardgrid-placeholder-border-color',
+                description: 'Border color of the placeholder'
+            },
+            {
+                name: 'dashboardgrid.placeholder.borderRadius',
+                token: 'dashboardgrid.placeholder.border.radius',
+                variable: '--p-dashboardgrid-placeholder-border-radius',
+                description: 'Border radius of the placeholder'
+            },
+            {
+                name: 'dashboardgrid.resizeHandle.size',
+                token: 'dashboardgrid.resize.handle.size',
+                variable: '--p-dashboardgrid-resize-handle-size',
+                description: 'Size of the hit area of a corner resize handle'
+            },
+            {
+                name: 'dashboardgrid.resizeHandle.color',
+                token: 'dashboardgrid.resize.handle.color',
+                variable: '--p-dashboardgrid-resize-handle-color',
+                description: 'Color of a resize handle'
+            },
+            {
+                name: 'dashboardgrid.resizeHandle.hoverColor',
+                token: 'dashboardgrid.resize.handle.hover.color',
+                variable: '--p-dashboardgrid-resize-handle-hover-color',
+                description: 'Color of a resize handle on hover and while resizing'
             }
         ]
     },
