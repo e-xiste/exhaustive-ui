@@ -66,6 +66,7 @@ const COMPONENT_NAME_MAP = {
     animateonscroll: 'AnimateOnScroll',
     autofocus: 'AutoFocus',
     focustrap: 'FocusTrap',
+    infinitescroll: 'InfiniteScroll',
     classnames: 'ClassNames',
     styleclass: 'StyleClass'
 };
@@ -301,6 +302,7 @@ function toHyphenatedName(name) {
         confirmpopup: 'confirm-popup',
         dynamicdialog: 'dynamic-dialog',
         fileinput: 'file-input',
+        infinitescroll: 'infinite-scroll',
         fileupload: 'file-upload',
         richtexteditor: 'rich-text-editor',
         progressbar: 'progress-bar',

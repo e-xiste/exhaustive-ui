@@ -370,6 +370,11 @@ function detectExhaustiveModules(template) {
         modules.add('RippleModule');
     }
 
+    // Check for pInfiniteScroll directive
+    if (/pInfiniteScroll/.test(template)) {
+        modules.add('InfiniteScrollModule');
+    }
+
     // Check for pTooltip directive
     if (/pTooltip/.test(template)) {
         modules.add('TooltipModule');

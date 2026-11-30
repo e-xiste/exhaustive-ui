@@ -9,6 +9,7 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 ### Features
 
 - **mcp:** a Dockerfile for the MCP server, in `packages/mcp`.
+- **infinitescroll:** new `InfiniteScroll` directive (`pInfiniteScroll`), with no dependency, built on IntersectionObserver. It emits `scrolled` when the end of a list comes within `distance` (pixels or percent) of the edge of its scroll container, found by itself or set with `scrollContainer`, or of the page with `scrollWindow`, and keeps asking until the first pages fill it. With `direction="up"` it emits `scrolledUp` for older items, like the history of a chat, and keeps the scroll position when they are prepended. `loading`, `hasMore`, `disabled` and `throttle` control the requests, and `manual` turns it into a load more button that calls `loadMore()`. It sets `aria-busy` while loading, announces the loads and the end of the list in a polite live region with replaceable `labels`, and moves the focus between the items with Page Down, Page Up, Ctrl+Home and Ctrl+End, as in the WAI-ARIA feed pattern. It works with plain lists, DataView, Listbox and non-virtual Tables.
 
 ## 22.9.1 (2026-11-25)
 
