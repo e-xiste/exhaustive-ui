@@ -23,7 +23,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex flex-col gap-4">
             <div class="flex items-center gap-2">
-                <p-toggleswitch [(ngModel)]="lineNumbers" inputId="md-line-numbers" />
+                <p-toggle-switch [(ngModel)]="lineNumbers" inputId="md-line-numbers" />
                 <label for="md-line-numbers">Line numbers</label>
             </div>
             <p-markdown [value]="text" [highlighter]="highlighter" [lineNumbers]="lineNumbers()" />

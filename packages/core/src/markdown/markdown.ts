@@ -92,7 +92,7 @@ const HIGHLIGHT_CACHE_SIZE = 200;
  * @internal Rendering detail of Markdown, not part of the public API: it may change or stop being exported in a minor version.
  */
 @Component({
-    selector: 'p-markdown-block',
+    selector: 'p-markdown-block-view',
     standalone: true,
     imports: [NgTemplateOutlet, BindModule],
     template: `
@@ -360,7 +360,7 @@ export class MarkdownBlockView {
     imports: [MarkdownBlockView, SharedModule, BindModule],
     template: `
         @for (block of blocks(); track $index; let last = $last) {
-            <p-markdown-block [block]="block" [tail]="streaming() && last" />
+            <p-markdown-block-view [block]="block" [tail]="streaming() && last" />
         } @empty {
             @if (streaming()) {
                 <span [class]="cx('caret')" aria-hidden="true" [pBind]="ptm('caret')"></span>
