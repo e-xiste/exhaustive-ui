@@ -162,6 +162,7 @@ export const routes: Routes = [
                 loadChildren: () => import('@/pages/textarea/routes')
             },
             { path: 'kanban', loadChildren: () => import('@/pages/kanban/routes') },
+            { path: 'markdown', loadChildren: () => import('@/pages/markdown/routes') },
             { path: 'knob', loadChildren: () => import('@/pages/knob/routes') },
             {
                 path: 'keyfilter',

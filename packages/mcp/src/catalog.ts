@@ -37,6 +37,8 @@ export const COMPONENT_ALIASES: Record<string, string> = {
     'inplace-editor': 'inplace',
     inputswitch: 'toggleswitch',
     mentions: 'mention',
+    'markdown-viewer': 'markdown',
+    'markdown-renderer': 'markdown',
     'kanban-board': 'kanban',
     'task-board': 'kanban',
     taskboard: 'kanban',

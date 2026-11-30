@@ -51,6 +51,7 @@ import type { InputTextDesignTokens } from './inputtext';
 import type { KanbanDesignTokens } from './kanban';
 import type { KnobDesignTokens } from './knob';
 import type { ListboxDesignTokens } from './listbox';
+import type { MarkdownDesignTokens } from './markdown';
 import type { MegaMenuDesignTokens } from './megamenu';
 import type { MentionDesignTokens } from './mention';
 import type { MenuDesignTokens } from './menu';
@@ -189,6 +190,7 @@ export interface ComponentsDesignTokens {
     kanban?: KanbanDesignTokens;
     knob?: KnobDesignTokens;
     listbox?: ListboxDesignTokens;
+    markdown?: MarkdownDesignTokens;
     megamenu?: MegaMenuDesignTokens;
     mention?: MentionDesignTokens;
     menu?: MenuDesignTokens;
