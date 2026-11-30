@@ -20,7 +20,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex justify-center">
             <p-button label="Open" icon="pi pi-th-large" severity="secondary" (onClick)="visible.set(true)" />
-            <p-commandpalette [items]="items" [(visible)]="visible" [shortcut]="false" />
+            <p-command-palette [items]="items" [(visible)]="visible" [shortcut]="false" />
         </div>
         <app-code></app-code>
     `

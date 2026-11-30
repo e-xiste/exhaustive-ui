@@ -297,7 +297,7 @@ const itemKey = (item: CommandPaletteItem) => item.id ?? item.label ?? '';
  * @group Components
  */
 @Component({
-    selector: 'p-commandpalette, p-command-palette',
+    selector: 'p-command-palette, p-commandpalette',
     standalone: true,
     imports: [NgTemplateOutlet, Dialog, Scroller, SearchIcon, SpinnerIcon, ChevronRightIcon, SharedModule, BindModule],
     template: `

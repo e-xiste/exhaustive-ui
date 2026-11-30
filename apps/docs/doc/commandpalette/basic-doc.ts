@@ -18,7 +18,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card flex flex-col items-center gap-4">
             <p-button label="Search commands" icon="pi pi-search" severity="secondary" (onClick)="visible.set(true)" />
             <p class="m-0 text-muted-color">Last command: {{ last() }}</p>
-            <p-commandpalette [items]="items" [(visible)]="visible" />
+            <p-command-palette [items]="items" [(visible)]="visible" />
         </div>
         <app-code></app-code>
     `

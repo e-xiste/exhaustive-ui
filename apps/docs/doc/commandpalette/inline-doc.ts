@@ -15,7 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col gap-4">
-            <p-commandpalette inline [items]="items" recent [recentLimit]="3" recentStorageKey="docs-commandpalette-recent" [shortcut]="false" scrollHeight="16rem" />
+            <p-command-palette inline [items]="items" recent [recentLimit]="3" recentStorageKey="docs-commandpalette-recent" [shortcut]="false" scrollHeight="16rem" />
             <p class="m-0 text-muted-color">Last command: {{ last() }}</p>
         </div>
         <app-code></app-code>

@@ -17,7 +17,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card">
-            <p-commandpalette inline [items]="items" [shortcut]="false" scrollHeight="16rem" placeholder="Find a person">
+            <p-command-palette inline [items]="items" [shortcut]="false" scrollHeight="16rem" placeholder="Find a person">
                 <ng-template #header let-count="count">
                     <div class="px-4 pt-3 text-sm font-semibold">
                         People <span class="text-muted-color font-normal">· {{ count }}</span>
@@ -52,7 +52,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <span class="flex-1">{{ count }} people</span>
                     <span>Press <kbd class="p-commandpalette-kbd">↵</kbd> to open a profile</span>
                 </ng-template>
-            </p-commandpalette>
+            </p-command-palette>
         </div>
         <app-code></app-code>
     `
