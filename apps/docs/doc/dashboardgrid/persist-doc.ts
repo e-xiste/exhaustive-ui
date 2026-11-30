@@ -32,12 +32,12 @@ const defaultLayout = (): DashboardGridItem[] => [
                 <p-button label="Reset the layout" icon="pi pi-refresh" severity="secondary" size="small" (onClick)="reset()" />
                 <span class="text-sm text-muted-color" aria-live="polite">{{ status }}</span>
             </div>
-            <p-dashboardgrid [(layout)]="layout" editable [rowHeight]="56" (onLayoutChange)="save($event)" ariaLabel="Saved dashboard">
+            <p-dashboard-grid [(layout)]="layout" editable [rowHeight]="56" (onLayoutChange)="save($event)" ariaLabel="Saved dashboard">
                 <ng-template [pDashboardGridItem]="layout" let-tile let-position="position">
                     <span class="font-semibold">{{ tile.label }}</span>
                     <span class="text-sm text-muted-color">Column {{ position.x + 1 }}, row {{ position.y + 1 }}</span>
                 </ng-template>
-            </p-dashboardgrid>
+            </p-dashboard-grid>
         </div>
         <app-code></app-code>
     `

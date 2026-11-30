@@ -29,11 +29,11 @@ const pointer = (target: EventTarget, type: string, x: number, y: number, init: 
     imports: [DashboardGrid, DashboardGridItemTemplate],
     template: `
         <div style="width: 1200px">
-            <p-dashboardgrid #grid [(layout)]="layout" [editable]="true" [gap]="0" [rowHeight]="50">
+            <p-dashboard-grid #grid [(layout)]="layout" [editable]="true" [gap]="0" [rowHeight]="50">
                 <ng-template [pDashboardGridItem]="layout" let-tile let-position="position" let-editable="editable">
                     <span class="custom-tile">{{ tile.label }} {{ position.x }},{{ position.y }} {{ editable }}</span>
                 </ng-template>
-            </p-dashboardgrid>
+            </p-dashboard-grid>
         </div>
     `
 })
@@ -47,13 +47,13 @@ class TemplateHost {
     imports: [DashboardGrid],
     template: `
         <div style="width: 1200px">
-            <p-dashboardgrid [(layout)]="layout" [editable]="true" dragHandle=".handle" [gap]="0">
+            <p-dashboard-grid [(layout)]="layout" [editable]="true" dragHandle=".handle" [gap]="0">
                 <ng-template #item let-tile>
                     <div class="handle">{{ tile.label }}</div>
                     <button type="button" class="action">Act</button>
                     <p class="body">Body</p>
                 </ng-template>
-            </p-dashboardgrid>
+            </p-dashboard-grid>
         </div>
     `
 })

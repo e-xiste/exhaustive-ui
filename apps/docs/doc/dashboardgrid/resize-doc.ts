@@ -21,15 +21,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card">
             <div class="flex items-center gap-3 mb-4">
                 <span id="dashboardgrid-compact-label">Compaction</span>
-                <p-selectbutton [options]="compactOptions" [(ngModel)]="compact" [allowEmpty]="false" ariaLabelledBy="dashboardgrid-compact-label" />
+                <p-select-button [options]="compactOptions" [(ngModel)]="compact" [allowEmpty]="false" ariaLabelledBy="dashboardgrid-compact-label" />
             </div>
-            <p-dashboardgrid [(layout)]="layout" editable [compact]="compact" [resizeHandles]="handles" [rowHeight]="56" ariaLabel="Resizable tiles">
+            <p-dashboard-grid [(layout)]="layout" editable [compact]="compact" [resizeHandles]="handles" [rowHeight]="56" ariaLabel="Resizable tiles">
                 <ng-template [pDashboardGridItem]="layout" let-tile let-position="position">
                     <span class="font-semibold">{{ tile.label }}</span>
                     <span class="text-sm text-muted-color">{{ position.w }} × {{ position.h }}</span>
                     <span class="text-sm text-muted-color mt-auto">{{ tile.data?.limits }}</span>
                 </ng-template>
-            </p-dashboardgrid>
+            </p-dashboard-grid>
         </div>
         <app-code></app-code>
     `

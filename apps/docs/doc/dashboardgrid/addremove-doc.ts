@@ -31,7 +31,7 @@ type Widget = { type: 'line' | 'bar' | 'goal' | 'storage' };
                 <p-button label="Add a goal" icon="pi pi-bullseye" severity="secondary" size="small" (onClick)="add('goal')" />
                 <p-button label="Add storage" icon="pi pi-database" severity="secondary" size="small" (onClick)="add('storage')" />
             </div>
-            <p-dashboardgrid #grid [(layout)]="layout" editable dragHandle=".widget-title" [rowHeight]="72" ariaLabel="Analytics dashboard">
+            <p-dashboard-grid #grid [(layout)]="layout" editable dragHandle=".widget-title" [rowHeight]="72" ariaLabel="Analytics dashboard">
                 <ng-template [pDashboardGridItem]="layout" let-tile>
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <span class="widget-title font-semibold grow truncate">{{ tile.label }}</span>
@@ -60,7 +60,7 @@ type Widget = { type: 'line' | 'bar' | 'goal' | 'storage' };
                         }
                     }
                 </ng-template>
-            </p-dashboardgrid>
+            </p-dashboard-grid>
         </div>
         <app-code></app-code>
     `

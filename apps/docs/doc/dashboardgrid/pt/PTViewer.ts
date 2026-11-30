@@ -9,7 +9,7 @@ import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dash
     imports: [AppDocPtViewer, DashboardGridModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-dashboardgrid class="w-full" [(layout)]="layout" editable [rowHeight]="48" ariaLabel="Pass through dashboard" />
+            <p-dashboard-grid class="w-full" [(layout)]="layout" editable [rowHeight]="48" ariaLabel="Pass through dashboard" />
         </app-docptviewer>
     `
 })
