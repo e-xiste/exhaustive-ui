@@ -9,6 +9,11 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 ### Features
 
 - **mcp:** a Dockerfile for the MCP server, in `packages/mcp`.
+- **commandpalette:** new `CommandPalette` component (`p-commandpalette`), a command menu in the style of cmdk: a search input above a list of commands, in a modal dialog (the Dialog mask, motion and focus trap, the focus given back on close) or in place with `inline`. A global `shortcut` opens it, `mod+k` by default (Ctrl+K, ⌘K on Apple devices), configurable or disabled; `visible` and `query` are two-way. `items` take a label, an icon, a description, `keywords`, a `shortcut` hint rendered as `<kbd>` keys, `disabled`, a `command` callback, a `routerLink` or a `url`; an item with `items` is a group with a heading, and an item with `children` opens a nested page, with a breadcrumb and Backspace to go back (`onPageChange`). The built-in fuzzy matching ranks the results and highlights the matched characters, a `filter` function replaces it, and `shouldFilter="false"` with `onSearch` (debounced by `delay`) and `loading` makes a server-side search; `recent` adds a group of the last commands, kept in the local storage with `recentStorageKey`. The input follows the combobox pattern with a listbox popup (`aria-activedescendant`), with the arrow keys (wrapping unless `loop` is false), Home, End, Page Up, Page Down and Enter, the active option following the mouse and scrolled into view, and a live region announcing the results. `item`, `group`, `empty`, `header` and `footer` templates, key hints in the default footer, replaceable `labels`, an optional virtual scroll, and the new `commandpalette` design tokens in the four presets. `commandPaletteFuzzyMatch` is exported for custom filters.
+
+### Documentation
+
+- **commandpalette:** documentation page with 9 sections, the API reference and the pass-through options.
 
 ## 22.9.1 (2026-11-25)
 

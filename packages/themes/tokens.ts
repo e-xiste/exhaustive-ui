@@ -23,6 +23,7 @@ export interface Tokens {
     checkbox: TokenMetaData;
     chip: TokenMetaData;
     colorpicker: TokenMetaData;
+    commandpalette: TokenMetaData;
     confirmdialog: TokenMetaData;
     confirmpopup: TokenMetaData;
     contextmenu: TokenMetaData;
@@ -3074,6 +3075,347 @@ export default {
                 token: 'colorpicker.handle.color',
                 variable: '--p-colorpicker-handle-color',
                 description: 'Color of handle'
+            }
+        ]
+    },
+    commandpalette: {
+        description: 'CommandPalette Design Tokens',
+        tokens: [
+            {
+                name: 'commandpalette.root.background',
+                token: 'commandpalette.background',
+                variable: '--p-commandpalette-background',
+                description: 'Background of the inline palette'
+            },
+            {
+                name: 'commandpalette.root.borderColor',
+                token: 'commandpalette.border.color',
+                variable: '--p-commandpalette-border-color',
+                description: 'Border color of the inline palette'
+            },
+            {
+                name: 'commandpalette.root.borderRadius',
+                token: 'commandpalette.border.radius',
+                variable: '--p-commandpalette-border-radius',
+                description: 'Border radius of the inline palette'
+            },
+            {
+                name: 'commandpalette.root.color',
+                token: 'commandpalette.color',
+                variable: '--p-commandpalette-color',
+                description: 'Text color of the inline palette'
+            },
+            {
+                name: 'commandpalette.root.focusBorderColor',
+                token: 'commandpalette.focus.border.color',
+                variable: '--p-commandpalette-focus-border-color',
+                description: 'Border color of the inline palette when its search input has the focus'
+            },
+            {
+                name: 'commandpalette.root.transitionDuration',
+                token: 'commandpalette.transition.duration',
+                variable: '--p-commandpalette-transition-duration',
+                description: 'Transition duration of the options'
+            },
+            {
+                name: 'commandpalette.dialog.width',
+                token: 'commandpalette.dialog.width',
+                variable: '--p-commandpalette-dialog-width',
+                description: 'Width of the dialog'
+            },
+            {
+                name: 'commandpalette.dialog.offset',
+                token: 'commandpalette.dialog.offset',
+                variable: '--p-commandpalette-dialog-offset',
+                description: 'Distance between the top of the viewport and the dialog'
+            },
+            {
+                name: 'commandpalette.breadcrumb.padding',
+                token: 'commandpalette.breadcrumb.padding',
+                variable: '--p-commandpalette-breadcrumb-padding',
+                description: 'Padding of the breadcrumb'
+            },
+            {
+                name: 'commandpalette.breadcrumb.gap',
+                token: 'commandpalette.breadcrumb.gap',
+                variable: '--p-commandpalette-breadcrumb-gap',
+                description: 'Gap between the items of the breadcrumb'
+            },
+            {
+                name: 'commandpalette.breadcrumb.fontSize',
+                token: 'commandpalette.breadcrumb.font.size',
+                variable: '--p-commandpalette-breadcrumb-font-size',
+                description: 'Font size of the breadcrumb'
+            },
+            {
+                name: 'commandpalette.breadcrumb.color',
+                token: 'commandpalette.breadcrumb.color',
+                variable: '--p-commandpalette-breadcrumb-color',
+                description: 'Color of the breadcrumb items that lead back'
+            },
+            {
+                name: 'commandpalette.breadcrumb.currentColor',
+                token: 'commandpalette.breadcrumb.current.color',
+                variable: '--p-commandpalette-breadcrumb-current-color',
+                description: 'Color of the current page'
+            },
+            {
+                name: 'commandpalette.breadcrumb.currentFontWeight',
+                token: 'commandpalette.breadcrumb.current.font.weight',
+                variable: '--p-commandpalette-breadcrumb-current-font-weight',
+                description: 'Font weight of the current page'
+            },
+            {
+                name: 'commandpalette.breadcrumb.itemPadding',
+                token: 'commandpalette.breadcrumb.item.padding',
+                variable: '--p-commandpalette-breadcrumb-item-padding',
+                description: 'Padding of a breadcrumb item'
+            },
+            {
+                name: 'commandpalette.breadcrumb.itemBorderRadius',
+                token: 'commandpalette.breadcrumb.item.border.radius',
+                variable: '--p-commandpalette-breadcrumb-item-border-radius',
+                description: 'Border radius of a breadcrumb item'
+            },
+            {
+                name: 'commandpalette.breadcrumb.itemHoverBackground',
+                token: 'commandpalette.breadcrumb.item.hover.background',
+                variable: '--p-commandpalette-breadcrumb-item-hover-background',
+                description: 'Background of a breadcrumb item on hover'
+            },
+            {
+                name: 'commandpalette.search.padding',
+                token: 'commandpalette.search.padding',
+                variable: '--p-commandpalette-search-padding',
+                description: 'Padding of the search row'
+            },
+            {
+                name: 'commandpalette.search.gap',
+                token: 'commandpalette.search.gap',
+                variable: '--p-commandpalette-search-gap',
+                description: 'Gap between the icon and the input'
+            },
+            {
+                name: 'commandpalette.search.borderColor',
+                token: 'commandpalette.search.border.color',
+                variable: '--p-commandpalette-search-border-color',
+                description: 'Border color under the search row'
+            },
+            {
+                name: 'commandpalette.search.color',
+                token: 'commandpalette.search.color',
+                variable: '--p-commandpalette-search-color',
+                description: 'Text color of the search input'
+            },
+            {
+                name: 'commandpalette.search.fontSize',
+                token: 'commandpalette.search.font.size',
+                variable: '--p-commandpalette-search-font-size',
+                description: 'Font size of the search input'
+            },
+            {
+                name: 'commandpalette.search.iconColor',
+                token: 'commandpalette.search.icon.color',
+                variable: '--p-commandpalette-search-icon-color',
+                description: 'Color of the search and loading icons'
+            },
+            {
+                name: 'commandpalette.search.placeholderColor',
+                token: 'commandpalette.search.placeholder.color',
+                variable: '--p-commandpalette-search-placeholder-color',
+                description: 'Placeholder color of the search input'
+            },
+            {
+                name: 'commandpalette.list.padding',
+                token: 'commandpalette.list.padding',
+                variable: '--p-commandpalette-list-padding',
+                description: 'Padding of the list'
+            },
+            {
+                name: 'commandpalette.list.gap',
+                token: 'commandpalette.list.gap',
+                variable: '--p-commandpalette-list-gap',
+                description: 'Gap between the options'
+            },
+            {
+                name: 'commandpalette.groupHeading.padding',
+                token: 'commandpalette.group.heading.padding',
+                variable: '--p-commandpalette-group-heading-padding',
+                description: 'Padding of a group heading'
+            },
+            {
+                name: 'commandpalette.groupHeading.color',
+                token: 'commandpalette.group.heading.color',
+                variable: '--p-commandpalette-group-heading-color',
+                description: 'Color of a group heading'
+            },
+            {
+                name: 'commandpalette.groupHeading.fontSize',
+                token: 'commandpalette.group.heading.font.size',
+                variable: '--p-commandpalette-group-heading-font-size',
+                description: 'Font size of a group heading'
+            },
+            {
+                name: 'commandpalette.groupHeading.fontWeight',
+                token: 'commandpalette.group.heading.font.weight',
+                variable: '--p-commandpalette-group-heading-font-weight',
+                description: 'Font weight of a group heading'
+            },
+            {
+                name: 'commandpalette.option.focusBackground',
+                token: 'commandpalette.option.focus.background',
+                variable: '--p-commandpalette-option-focus-background',
+                description: 'Background of the active option'
+            },
+            {
+                name: 'commandpalette.option.color',
+                token: 'commandpalette.option.color',
+                variable: '--p-commandpalette-option-color',
+                description: 'Color of an option'
+            },
+            {
+                name: 'commandpalette.option.focusColor',
+                token: 'commandpalette.option.focus.color',
+                variable: '--p-commandpalette-option-focus-color',
+                description: 'Color of the active option'
+            },
+            {
+                name: 'commandpalette.option.padding',
+                token: 'commandpalette.option.padding',
+                variable: '--p-commandpalette-option-padding',
+                description: 'Padding of an option'
+            },
+            {
+                name: 'commandpalette.option.borderRadius',
+                token: 'commandpalette.option.border.radius',
+                variable: '--p-commandpalette-option-border-radius',
+                description: 'Border radius of an option'
+            },
+            {
+                name: 'commandpalette.option.gap',
+                token: 'commandpalette.option.gap',
+                variable: '--p-commandpalette-option-gap',
+                description: 'Gap between the parts of an option'
+            },
+            {
+                name: 'commandpalette.option.iconColor',
+                token: 'commandpalette.option.icon.color',
+                variable: '--p-commandpalette-option-icon-color',
+                description: 'Color of the icon and the arrow of an option'
+            },
+            {
+                name: 'commandpalette.option.iconFocusColor',
+                token: 'commandpalette.option.icon.focus.color',
+                variable: '--p-commandpalette-option-icon-focus-color',
+                description: 'Color of the icon of the active option'
+            },
+            {
+                name: 'commandpalette.option.descriptionColor',
+                token: 'commandpalette.option.description.color',
+                variable: '--p-commandpalette-option-description-color',
+                description: 'Color of the description of an option'
+            },
+            {
+                name: 'commandpalette.option.descriptionFontSize',
+                token: 'commandpalette.option.description.font.size',
+                variable: '--p-commandpalette-option-description-font-size',
+                description: 'Font size of the description of an option'
+            },
+            {
+                name: 'commandpalette.highlight.color',
+                token: 'commandpalette.highlight.color',
+                variable: '--p-commandpalette-highlight-color',
+                description: 'Color of the characters matched by the query'
+            },
+            {
+                name: 'commandpalette.highlight.fontWeight',
+                token: 'commandpalette.highlight.font.weight',
+                variable: '--p-commandpalette-highlight-font-weight',
+                description: 'Font weight of the characters matched by the query'
+            },
+            {
+                name: 'commandpalette.kbd.background',
+                token: 'commandpalette.kbd.background',
+                variable: '--p-commandpalette-kbd-background',
+                description: 'Background of a key of a shortcut hint'
+            },
+            {
+                name: 'commandpalette.kbd.borderColor',
+                token: 'commandpalette.kbd.border.color',
+                variable: '--p-commandpalette-kbd-border-color',
+                description: 'Border color of a key'
+            },
+            {
+                name: 'commandpalette.kbd.color',
+                token: 'commandpalette.kbd.color',
+                variable: '--p-commandpalette-kbd-color',
+                description: 'Color of a key'
+            },
+            {
+                name: 'commandpalette.kbd.borderRadius',
+                token: 'commandpalette.kbd.border.radius',
+                variable: '--p-commandpalette-kbd-border-radius',
+                description: 'Border radius of a key'
+            },
+            {
+                name: 'commandpalette.kbd.padding',
+                token: 'commandpalette.kbd.padding',
+                variable: '--p-commandpalette-kbd-padding',
+                description: 'Padding of a key'
+            },
+            {
+                name: 'commandpalette.kbd.fontSize',
+                token: 'commandpalette.kbd.font.size',
+                variable: '--p-commandpalette-kbd-font-size',
+                description: 'Font size of a key'
+            },
+            {
+                name: 'commandpalette.kbd.gap',
+                token: 'commandpalette.kbd.gap',
+                variable: '--p-commandpalette-kbd-gap',
+                description: 'Gap between the keys of a shortcut'
+            },
+            {
+                name: 'commandpalette.emptyMessage.padding',
+                token: 'commandpalette.empty.message.padding',
+                variable: '--p-commandpalette-empty-message-padding',
+                description: 'Padding of the empty and loading messages'
+            },
+            {
+                name: 'commandpalette.emptyMessage.color',
+                token: 'commandpalette.empty.message.color',
+                variable: '--p-commandpalette-empty-message-color',
+                description: 'Color of the empty and loading messages'
+            },
+            {
+                name: 'commandpalette.footer.padding',
+                token: 'commandpalette.footer.padding',
+                variable: '--p-commandpalette-footer-padding',
+                description: 'Padding of the footer'
+            },
+            {
+                name: 'commandpalette.footer.gap',
+                token: 'commandpalette.footer.gap',
+                variable: '--p-commandpalette-footer-gap',
+                description: 'Gap between the key hints of the footer'
+            },
+            {
+                name: 'commandpalette.footer.borderColor',
+                token: 'commandpalette.footer.border.color',
+                variable: '--p-commandpalette-footer-border-color',
+                description: 'Border color above the footer'
+            },
+            {
+                name: 'commandpalette.footer.color',
+                token: 'commandpalette.footer.color',
+                variable: '--p-commandpalette-footer-color',
+                description: 'Color of the footer'
+            },
+            {
+                name: 'commandpalette.footer.fontSize',
+                token: 'commandpalette.footer.font.size',
+                variable: '--p-commandpalette-footer-font-size',
+                description: 'Font size of the footer'
             }
         ]
     },

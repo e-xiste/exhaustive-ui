@@ -361,6 +361,10 @@
                             "routerLink": "/breadcrumb"
                         },
                         {
+                            "name": "CommandPalette",
+                            "routerLink": "/commandpalette"
+                        },
+                        {
                             "name": "ContextMenu",
                             "routerLink": "/contextmenu"
                         },

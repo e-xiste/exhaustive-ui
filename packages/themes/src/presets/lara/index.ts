@@ -15,6 +15,7 @@ import cascadeselect from '@exhaustive-ui/themes/lara/cascadeselect';
 import checkbox from '@exhaustive-ui/themes/lara/checkbox';
 import chip from '@exhaustive-ui/themes/lara/chip';
 import colorpicker from '@exhaustive-ui/themes/lara/colorpicker';
+import commandpalette from '@exhaustive-ui/themes/lara/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/lara/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/lara/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/lara/contextmenu';
@@ -114,6 +115,7 @@ export default {
         checkbox,
         chip,
         colorpicker,
+        commandpalette,
         confirmdialog,
         confirmpopup,
         contextmenu,
