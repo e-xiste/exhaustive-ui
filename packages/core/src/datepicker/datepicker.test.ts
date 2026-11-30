@@ -3099,6 +3099,8 @@ describe('DatePicker inherited issue reproductions', () => {
         cell.focus();
         cell.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', which: 39, keyCode: 39, bubbles: true, cancelable: true } as KeyboardEventInit));
         await render();
+        // on the last day of a month, ArrowRight shows the next month and focuses its first day once it is rendered
+        await wait(10);
         expect(document.activeElement).not.toBe(cell);
         check();
 
