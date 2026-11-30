@@ -49,6 +49,7 @@ import type { InputGroupDesignTokens } from './inputgroup';
 import type { InputNumberDesignTokens } from './inputnumber';
 import type { InputOtpDesignTokens } from './inputotp';
 import type { InputTextDesignTokens } from './inputtext';
+import type { JsonViewerDesignTokens } from './jsonviewer';
 import type { KanbanDesignTokens } from './kanban';
 import type { KnobDesignTokens } from './knob';
 import type { ListboxDesignTokens } from './listbox';
@@ -190,6 +191,7 @@ export interface ComponentsDesignTokens {
     inputnumber?: InputNumberDesignTokens;
     inputotp?: InputOtpDesignTokens;
     inputtext?: InputTextDesignTokens;
+    jsonviewer?: JsonViewerDesignTokens;
     kanban?: KanbanDesignTokens;
     knob?: KnobDesignTokens;
     listbox?: ListboxDesignTokens;

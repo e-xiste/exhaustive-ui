@@ -221,6 +221,10 @@
                             "routerLink": "/dataview"
                         },
                         {
+                            "name": "JsonViewer",
+                            "routerLink": "/jsonviewer"
+                        },
+                        {
                             "name": "Kanban",
                             "routerLink": "/kanban"
                         },

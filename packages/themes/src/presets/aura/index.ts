@@ -47,6 +47,7 @@ import inputgroup from '@exhaustive-ui/themes/aura/inputgroup';
 import inputnumber from '@exhaustive-ui/themes/aura/inputnumber';
 import inputotp from '@exhaustive-ui/themes/aura/inputotp';
 import inputtext from '@exhaustive-ui/themes/aura/inputtext';
+import jsonviewer from '@exhaustive-ui/themes/aura/jsonviewer';
 import kanban from '@exhaustive-ui/themes/aura/kanban';
 import knob from '@exhaustive-ui/themes/aura/knob';
 import listbox from '@exhaustive-ui/themes/aura/listbox';
@@ -152,6 +153,7 @@ export default {
         inputnumber,
         inputotp,
         inputtext,
+        jsonviewer,
         kanban,
         knob,
         listbox,

@@ -46,6 +46,7 @@ import inputgroup from '@exhaustive-ui/themes/lara/inputgroup';
 import inputnumber from '@exhaustive-ui/themes/lara/inputnumber';
 import inputotp from '@exhaustive-ui/themes/lara/inputotp';
 import inputtext from '@exhaustive-ui/themes/lara/inputtext';
+import jsonviewer from '@exhaustive-ui/themes/lara/jsonviewer';
 import kanban from '@exhaustive-ui/themes/lara/kanban';
 import knob from '@exhaustive-ui/themes/lara/knob';
 import listbox from '@exhaustive-ui/themes/lara/listbox';
@@ -151,6 +152,7 @@ export default {
         inputnumber,
         inputotp,
         inputtext,
+        jsonviewer,
         kanban,
         knob,
         listbox,
