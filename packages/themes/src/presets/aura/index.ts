@@ -15,6 +15,7 @@ import cascadeselect from '@exhaustive-ui/themes/aura/cascadeselect';
 import checkbox from '@exhaustive-ui/themes/aura/checkbox';
 import chip from '@exhaustive-ui/themes/aura/chip';
 import colorpicker from '@exhaustive-ui/themes/aura/colorpicker';
+import commandpalette from '@exhaustive-ui/themes/aura/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/aura/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/aura/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/aura/contextmenu';
@@ -117,6 +118,7 @@ export default {
         checkbox,
         chip,
         colorpicker,
+        commandpalette,
         confirmdialog,
         confirmpopup,
         contextmenu,

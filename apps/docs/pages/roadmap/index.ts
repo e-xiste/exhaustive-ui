@@ -95,6 +95,7 @@ export class RoadmapDemo {
                     'Tour, a new component for guided onboarding tours, with a spotlight on each step and an accessible card',
                     'InputChips, a new component to type free-text values as chips, with separators, limits and validation',
                     'Mention, a new component that suggests users, tags or commands after @, # or / in a textarea or an input',
+                    'CommandPalette, a new command menu opened with Ctrl+K or ⌘K, with fuzzy search, groups, nested pages and recent commands',
                     'Scheduler, a free event calendar with month, week, day and agenda views, drag and drop and keyboard editing',
                     'RichTextEditor, a new rich text editor built on Tiptap, with an accessible themed toolbar, HTML or JSON values and a character limit',
                     'Kanban, a free task board with work in progress limits, drop rules and keyboard and screen reader dragging',

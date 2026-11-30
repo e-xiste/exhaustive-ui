@@ -18,6 +18,7 @@ import type { CascadeSelectDesignTokens } from './cascadeselect';
 import type { CheckboxDesignTokens } from './checkbox';
 import type { ChipDesignTokens } from './chip';
 import type { ColorPickerDesignTokens } from './colorpicker';
+import type { CommandPaletteDesignTokens } from './commandpalette';
 import type { ConfirmDialogDesignTokens } from './confirmdialog';
 import type { ConfirmPopupDesignTokens } from './confirmpopup';
 import type { ContextMenuDesignTokens } from './contextmenu';
@@ -155,6 +156,7 @@ export interface ComponentsDesignTokens {
     checkbox?: CheckboxDesignTokens;
     chip?: ChipDesignTokens;
     colorpicker?: ColorPickerDesignTokens;
+    commandpalette?: CommandPaletteDesignTokens;
     confirmdialog?: ConfirmDialogDesignTokens;
     confirmpopup?: ConfirmPopupDesignTokens;
     contextmenu?: ContextMenuDesignTokens;

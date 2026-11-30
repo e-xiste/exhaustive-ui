@@ -298,6 +298,7 @@ function toHyphenatedName(name) {
         megamenu: 'mega-menu',
         panelmenu: 'panel-menu',
         tabmenu: 'tab-menu',
+        commandpalette: 'command-palette',
         confirmdialog: 'confirm-dialog',
         confirmpopup: 'confirm-popup',
         dynamicdialog: 'dynamic-dialog',

@@ -79,6 +79,8 @@ const SELECTOR_TO_MODULE = {
     'p-checkbox': 'CheckboxModule',
     'p-chip': 'ChipModule',
     'p-color-picker': 'ColorPickerModule',
+    'p-command-palette': 'CommandPaletteModule',
+    'p-commandpalette': 'CommandPaletteModule',
     'p-confirm-dialog': 'ConfirmDialogModule',
     'p-confirm-popup': 'ConfirmPopupModule',
     'p-context-menu': 'ContextMenuModule',

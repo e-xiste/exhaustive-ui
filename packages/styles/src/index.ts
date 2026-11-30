@@ -46,6 +46,9 @@ export * as ChipStyle from '@exhaustive-ui/styles/chip';
 // ColorPicker
 export * as ColorPickerStyle from '@exhaustive-ui/styles/colorpicker';
 
+// CommandPalette
+export * as CommandPaletteStyle from '@exhaustive-ui/styles/commandpalette';
+
 // ConfirmDialog
 export * as ConfirmDialogStyle from '@exhaustive-ui/styles/confirmdialog';
 

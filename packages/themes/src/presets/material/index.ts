@@ -15,6 +15,7 @@ import cascadeselect from '@exhaustive-ui/themes/material/cascadeselect';
 import checkbox from '@exhaustive-ui/themes/material/checkbox';
 import chip from '@exhaustive-ui/themes/material/chip';
 import colorpicker from '@exhaustive-ui/themes/material/colorpicker';
+import commandpalette from '@exhaustive-ui/themes/material/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/material/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/material/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/material/contextmenu';
@@ -117,6 +118,7 @@ export default {
         checkbox,
         chip,
         colorpicker,
+        commandpalette,
         confirmdialog,
         confirmpopup,
         contextmenu,

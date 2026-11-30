@@ -15,6 +15,7 @@ import cascadeselect from '@exhaustive-ui/themes/nora/cascadeselect';
 import checkbox from '@exhaustive-ui/themes/nora/checkbox';
 import chip from '@exhaustive-ui/themes/nora/chip';
 import colorpicker from '@exhaustive-ui/themes/nora/colorpicker';
+import commandpalette from '@exhaustive-ui/themes/nora/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/nora/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/nora/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/nora/contextmenu';
@@ -117,6 +118,7 @@ export default {
         checkbox,
         chip,
         colorpicker,
+        commandpalette,
         confirmdialog,
         confirmpopup,
         contextmenu,
