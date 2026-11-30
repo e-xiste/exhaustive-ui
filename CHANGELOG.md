@@ -9,6 +9,11 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 ### Features
 
 - **mcp:** a Dockerfile for the MCP server, in `packages/mcp`.
+- **dashboardgrid:** new `DashboardGrid` component (`p-dashboardgrid`), a free dashboard layout with no dependency, rendered with CSS grid so the layout shows on the server and before the JavaScript loads. Tiles are placed with `[(layout)]` (`id`, `x`, `y`, `w`, `h`, `minW`, `maxW`, `minH`, `maxH`, `static`, `draggable`, `resizable`) on `columns` of `rowHeight` pixels with a `gap`, and drawn by an item template, typed with `pDashboardGridItem`. In `editable` mode, tiles are dragged with pointer events, from anywhere or from a `dragHandle`, and resized from the sides and corners of `resizeHandles`, with a placeholder; the tiles in the way are pushed down or swap, `compact` moves them up (`vertical`) or leaves them (`none`), and static tiles never move. `breakpoints` change the columns with the width of the grid, with a layout per breakpoint in `[(layouts)]` or one scaled from the base layout, and the tiles stack in one column below `stackBelow`. `addItem`, `removeItem` and `findFreeSpace`, `onLayoutChange`, `onDragStart`, `onDragEnd`, `onResizeStart`, `onResizeEnd` and `onBreakpointChange`. Tiles are moved and resized with the keyboard alone (Space or Enter to pick up and drop, arrow keys to move, Shift and arrow keys to resize, Escape to cancel), each step announced by a polite live region, with replaceable texts through `labels`; RTL aware, and the tiles glide to their place unless reduced motion is preferred. Theming through the new `dashboardgrid` design tokens in the four presets.
+
+### Documentation
+
+- **dashboardgrid:** documentation page with 9 sections, the API reference and the pass-through options.
 
 ## 22.9.1 (2026-11-25)
 

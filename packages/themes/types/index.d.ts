@@ -21,6 +21,7 @@ import type { ColorPickerDesignTokens } from './colorpicker';
 import type { ConfirmDialogDesignTokens } from './confirmdialog';
 import type { ConfirmPopupDesignTokens } from './confirmpopup';
 import type { ContextMenuDesignTokens } from './contextmenu';
+import type { DashboardGridDesignTokens } from './dashboardgrid';
 import type { DataTableDesignTokens } from './datatable';
 import type { DataViewDesignTokens } from './dataview';
 import type { DatePickerDesignTokens } from './datepicker';
@@ -155,6 +156,7 @@ export interface ComponentsDesignTokens {
     confirmdialog?: ConfirmDialogDesignTokens;
     confirmpopup?: ConfirmPopupDesignTokens;
     contextmenu?: ContextMenuDesignTokens;
+    dashboardgrid?: DashboardGridDesignTokens;
     datatable?: DataTableDesignTokens;
     dataview?: DataViewDesignTokens;
     datepicker?: DatePickerDesignTokens;

@@ -300,6 +300,7 @@ function toHyphenatedName(name) {
         confirmdialog: 'confirm-dialog',
         confirmpopup: 'confirm-popup',
         dynamicdialog: 'dynamic-dialog',
+        dashboardgrid: 'dashboard-grid',
         fileinput: 'file-input',
         fileupload: 'file-upload',
         richtexteditor: 'rich-text-editor',

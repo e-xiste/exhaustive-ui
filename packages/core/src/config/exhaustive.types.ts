@@ -16,6 +16,7 @@ import type { ChipPassThrough } from '@exhaustive-ui/core/types/chip';
 import type { ColorPickerPassThrough } from '@exhaustive-ui/core/types/colorpicker';
 import type { ConfirmDialogPassThrough } from '@exhaustive-ui/core/types/confirmdialog';
 import type { ConfirmPopupPassThrough } from '@exhaustive-ui/core/types/confirmpopup';
+import type { DashboardGridPassThrough } from '@exhaustive-ui/core/types/dashboardgrid';
 import type { DialogPassThrough } from '@exhaustive-ui/core/types/dialog';
 import type { DividerPassThrough } from '@exhaustive-ui/core/types/divider';
 import type { DockPassThrough } from '@exhaustive-ui/core/types/dock';
@@ -120,6 +121,7 @@ export interface GlobalPassThrough {
     columnFilter?: ColumnFilterPassThrough;
     confirmDialog?: ConfirmDialogPassThrough;
     confirmPopup?: ConfirmPopupPassThrough;
+    dashboardGrid?: DashboardGridPassThrough;
     dialog?: DialogPassThrough;
     divider?: DividerPassThrough;
     dock?: DockPassThrough;

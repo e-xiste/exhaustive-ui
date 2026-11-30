@@ -19,6 +19,7 @@ import confirmdialog from '@exhaustive-ui/themes/aura/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/aura/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/aura/contextmenu';
 import css from '@exhaustive-ui/themes/aura/css';
+import dashboardgrid from '@exhaustive-ui/themes/aura/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/aura/datatable';
 import dataview from '@exhaustive-ui/themes/aura/dataview';
 import datepicker from '@exhaustive-ui/themes/aura/datepicker';
@@ -117,6 +118,7 @@ export default {
         confirmdialog,
         confirmpopup,
         contextmenu,
+        dashboardgrid,
         datatable,
         dataview,
         datepicker,
