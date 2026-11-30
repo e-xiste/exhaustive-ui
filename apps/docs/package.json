@@ -42,6 +42,7 @@
         "@types/node": "^26.2.0",
         "chart.js": "4.5.1",
         "express": "^5.2.1",
+        "libphonenumber-js": "1.13.16",
         "postcss": "^8.5.26",
         "prismjs": "^1.29.0",
         "quill": "2.0.3",

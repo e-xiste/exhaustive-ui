@@ -64,6 +64,7 @@ import paginator from '@exhaustive-ui/themes/lara/paginator';
 import panel from '@exhaustive-ui/themes/lara/panel';
 import panelmenu from '@exhaustive-ui/themes/lara/panelmenu';
 import password from '@exhaustive-ui/themes/lara/password';
+import phoneinput from '@exhaustive-ui/themes/lara/phoneinput';
 import picklist from '@exhaustive-ui/themes/lara/picklist';
 import popover from '@exhaustive-ui/themes/lara/popover';
 import progressbar from '@exhaustive-ui/themes/lara/progressbar';
@@ -169,6 +170,7 @@ export default {
         password,
         panel,
         panelmenu,
+        phoneinput,
         picklist,
         progressbar,
         progressspinner,

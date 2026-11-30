@@ -65,6 +65,7 @@ import paginator from '@exhaustive-ui/themes/aura/paginator';
 import panel from '@exhaustive-ui/themes/aura/panel';
 import panelmenu from '@exhaustive-ui/themes/aura/panelmenu';
 import password from '@exhaustive-ui/themes/aura/password';
+import phoneinput from '@exhaustive-ui/themes/aura/phoneinput';
 import picklist from '@exhaustive-ui/themes/aura/picklist';
 import popover from '@exhaustive-ui/themes/aura/popover';
 import progressbar from '@exhaustive-ui/themes/aura/progressbar';
@@ -169,6 +170,7 @@ export default {
         panel,
         panelmenu,
         password,
+        phoneinput,
         picklist,
         popover,
         progressbar,

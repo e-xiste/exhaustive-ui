@@ -147,6 +147,10 @@
                             "routerLink": "/password"
                         },
                         {
+                            "name": "PhoneInput",
+                            "routerLink": "/phoneinput"
+                        },
+                        {
                             "name": "RadioButton",
                             "routerLink": "/radiobutton"
                         },

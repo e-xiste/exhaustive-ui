@@ -82,6 +82,7 @@
         "@types/node": "^26.2.0",
         "@vitest/browser-playwright": "^4.1.11",
         "@vitest/coverage-v8": "^4.1.11",
+        "libphonenumber-js": "1.13.16",
         "tslib": "^2.8.1",
         "typescript": "catalog:angular22",
         "vitest": "^4.1.11"
@@ -98,6 +99,7 @@
         "@tiptap/pm": "^3.20.0",
         "@tiptap/starter-kit": "^3.20.0",
         "chart.js": "^4.0.0",
+        "libphonenumber-js": "^1.11.0",
         "rxjs": "^6.0.0 || ^7.8.1"
     },
     "dependencies": {
@@ -120,6 +122,9 @@
             "optional": true
         },
         "chart.js": {
+            "optional": true
+        },
+        "libphonenumber-js": {
             "optional": true
         }
     }

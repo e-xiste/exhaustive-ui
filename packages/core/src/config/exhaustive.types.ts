@@ -58,6 +58,7 @@ import type { OrganizationChartPassThrough } from '@exhaustive-ui/core/types/org
 import type { OverlayBadgePassThrough } from '@exhaustive-ui/core/types/overlaybadge';
 import type { PanelPassThrough } from '@exhaustive-ui/core/types/panel';
 import type { PanelMenuPassThrough } from '@exhaustive-ui/core/types/panelmenu';
+import type { PhoneInputPassThrough } from '@exhaustive-ui/core/types/phoneinput';
 import type { PopoverPassThrough } from '@exhaustive-ui/core/types/popover';
 import type { ProgressBarPassThrough } from '@exhaustive-ui/core/types/progressbar';
 import type { ProgressSpinnerPassThrough } from '@exhaustive-ui/core/types/progressspinner';
@@ -166,6 +167,7 @@ export interface GlobalPassThrough {
     orderList?: OrderListPassThrough;
     organizationChart?: OrganizationChartPassThrough;
     overlayBadge?: OverlayBadgePassThrough;
+    phoneInput?: PhoneInputPassThrough;
     progressBar?: ProgressBarPassThrough;
     progressSpinner?: ProgressSpinnerPassThrough;
     qrcode?: QRCodePassThrough;
