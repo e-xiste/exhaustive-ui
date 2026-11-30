@@ -50,7 +50,6 @@ const SYNONYMS: Record<string, string[]> = {
     clipboard: ['copybutton', 'copy'],
     copy: ['copybutton', 'clipboard'],
     copybutton: ['copy', 'clipboard'],
-    chat: ['markdown', 'streaming'],
     conversation: ['chat'],
     chat: ['conversation', 'markdown', 'streaming'],
     chatbot: ['chat'],
