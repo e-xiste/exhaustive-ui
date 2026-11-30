@@ -10,8 +10,8 @@ import { QRCodeModule } from '@exhaustive-ui/core/qrcode';
     template: `
         <app-docptviewer [docs]="docs">
             <div class="flex flex-wrap justify-center gap-6">
-                <p-qrcode value="https://exhaustive-ui.com" icon="/logo-icon.svg" />
-                <p-qrcode value="https://exhaustive-ui.com" status="expired" />
+                <p-qr-code value="https://exhaustive-ui.com" icon="/logo-icon.svg" />
+                <p-qr-code value="https://exhaustive-ui.com" status="expired" />
             </div>
         </app-docptviewer>
     `

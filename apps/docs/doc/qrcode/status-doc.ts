@@ -17,10 +17,13 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-4">
-            <p-selectbutton [options]="statuses" [ngModel]="state()" (ngModelChange)="state.set($event)" [allowEmpty]="false" ariaLabel="Status" />
+            <div class="flex flex-col items-center gap-2">
+                <span id="qrcode-status-label" class="font-medium">Status</span>
+                <p-select-button [options]="statuses" [ngModel]="state()" (ngModelChange)="state.set($event)" [allowEmpty]="false" ariaLabelledBy="qrcode-status-label" />
+            </div>
             <div class="flex flex-wrap justify-center gap-6">
-                <p-qrcode [value]="value()" [status]="state()" (onRefresh)="refresh()" />
-                <p-qrcode [value]="value()" [status]="state()" (onRefresh)="refresh()">
+                <p-qr-code [value]="value()" [status]="state()" (onRefresh)="refresh()" />
+                <p-qr-code [value]="value()" [status]="state()" (onRefresh)="refresh()">
                     <ng-template #status let-status let-refresh="refresh">
                         @if (status === 'expired') {
                             <button type="button" class="p-2 rounded-border border border-surface bg-transparent cursor-pointer text-color" (click)="refresh($event)">Get a new code</button>
@@ -28,7 +31,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                             <span class="capitalize">{{ status }}</span>
                         }
                     </ng-template>
-                </p-qrcode>
+                </p-qr-code>
             </div>
         </div>
         <app-code></app-code>

@@ -17,8 +17,11 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-4">
-            <p-selectbutton [options]="levels" [(ngModel)]="level" [allowEmpty]="false" ariaLabel="Error correction level" />
-            <p-qrcode value="https://exhaustive-ui.com/qrcode/" [errorCorrectionLevel]="level" />
+            <div class="flex flex-col items-center gap-2">
+                <span id="qrcode-errorcorrection-label" class="font-medium">Error correction level</span>
+                <p-select-button [options]="levels" [(ngModel)]="level" [allowEmpty]="false" ariaLabelledBy="qrcode-errorcorrection-label" />
+            </div>
+            <p-qr-code value="https://exhaustive-ui.com/qrcode/" [errorCorrectionLevel]="level" />
         </div>
         <app-code></app-code>
     `
