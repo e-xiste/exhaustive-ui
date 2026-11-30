@@ -35,6 +35,7 @@ import iconfield from '@exhaustive-ui/themes/nora/iconfield';
 import iftalabel from '@exhaustive-ui/themes/nora/iftalabel';
 import image from '@exhaustive-ui/themes/nora/image';
 import imagecompare from '@exhaustive-ui/themes/nora/imagecompare';
+import imagecropper from '@exhaustive-ui/themes/nora/imagecropper';
 import inlinemessage from '@exhaustive-ui/themes/nora/inlinemessage';
 import inplace from '@exhaustive-ui/themes/nora/inplace';
 import inputchips from '@exhaustive-ui/themes/nora/inputchips';
@@ -133,6 +134,7 @@ export default {
         iconfield,
         image,
         imagecompare,
+        imagecropper,
         inlinemessage,
         inplace,
         inputchips,

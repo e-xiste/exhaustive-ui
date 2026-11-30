@@ -38,6 +38,7 @@ import type { IconFieldDesignTokens } from './iconfield';
 import type { IftaLabelDesignTokens } from './iftalabel';
 import type { ImageDesignTokens } from './image';
 import type { ImageCompareDesignTokens } from './imagecompare';
+import type { ImageCropperDesignTokens } from './imagecropper';
 import type { InlineMessageDesignTokens } from './inlinemessage';
 import type { InplaceDesignTokens } from './inplace';
 import type { InputChipsDesignTokens } from './inputchips';
@@ -172,6 +173,7 @@ export interface ComponentsDesignTokens {
     iftalabel?: IftaLabelDesignTokens;
     image?: ImageDesignTokens;
     imagecompare?: ImageCompareDesignTokens;
+    imagecropper?: ImageCropperDesignTokens;
     inlinemessage?: InlineMessageDesignTokens;
     inplace?: InplaceDesignTokens;
     inputchips?: InputChipsDesignTokens;

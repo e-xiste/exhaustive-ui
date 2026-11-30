@@ -35,6 +35,7 @@ import iconfield from '@exhaustive-ui/themes/material/iconfield';
 import iftalabel from '@exhaustive-ui/themes/material/iftalabel';
 import image from '@exhaustive-ui/themes/material/image';
 import imagecompare from '@exhaustive-ui/themes/material/imagecompare';
+import imagecropper from '@exhaustive-ui/themes/material/imagecropper';
 import inlinemessage from '@exhaustive-ui/themes/material/inlinemessage';
 import inplace from '@exhaustive-ui/themes/material/inplace';
 import inputchips from '@exhaustive-ui/themes/material/inputchips';
@@ -133,6 +134,7 @@ export default {
         iconfield,
         image,
         imagecompare,
+        imagecropper,
         inlinemessage,
         inplace,
         inputchips,

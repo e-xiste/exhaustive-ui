@@ -9,6 +9,7 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 ### Features
 
 - **mcp:** a Dockerfile for the MCP server, in `packages/mcp`.
+- **imagecropper:** new `ImageCropper` component (`p-imagecropper`, `p-image-cropper`), an image cropper without any dependency. The crop area stays fixed while the image moves, zooms and rotates underneath, with the mouse, the wheel, a finger or a pinch, and always covers it. The image comes from an URL, a `File` or a `Blob` (object URLs are revoked for you), with loading, error and empty states. Fixed or `'free'` `aspectRatio` with resize handles, `rect` or `round` `cropShape`, `minCropSize` / `maxCropSize`, a rule of thirds grid, `[(zoom)]`, `[(rotation)]`, `flipHorizontal` and `flipVertical` models, and `[(crop)]` in pixels of the source image with its percentages. `getCroppedImage()` gives the result as a `Blob` (type, quality, width, height, max size, round cut), `getCroppedDataUrl()` as a data URL, and `onCropComplete` is emitted when an interaction ends. The crop area is a focusable application: arrow keys move it, +/- and Page Up/Down zoom, [ and ] rotate, Alt and the arrows resize a free crop, each step announced; texts replaceable through `labels`, reduced motion respected, SSR and zoneless safe. Documentation page with 9 sections, the API reference and the pass-through options.
 
 ## 22.9.1 (2026-11-25)
 

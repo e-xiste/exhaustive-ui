@@ -43,6 +43,7 @@ export interface Tokens {
     iftalabel: TokenMetaData;
     image: TokenMetaData;
     imagecompare: TokenMetaData;
+    imagecropper: TokenMetaData;
     themes: TokenMetaData;
     inlinemessage: TokenMetaData;
     inplace: TokenMetaData;
@@ -6756,6 +6757,149 @@ export default {
                 token: 'imagecompare.handle.focus.ring.shadow',
                 variable: '--p-imagecompare-handle-focus-ring-shadow',
                 description: 'Focus ring shadow of handle'
+            }
+        ]
+    },
+    imagecropper: {
+        description: 'ImageCropper Design Tokens',
+        tokens: [
+            {
+                name: 'imagecropper.root.background',
+                token: 'imagecropper.background',
+                variable: '--p-imagecropper-background',
+                description: 'Background of the area around the image'
+            },
+            {
+                name: 'imagecropper.root.height',
+                token: 'imagecropper.height',
+                variable: '--p-imagecropper-height',
+                description: 'Height of the component'
+            },
+            {
+                name: 'imagecropper.root.borderRadius',
+                token: 'imagecropper.border.radius',
+                variable: '--p-imagecropper-border-radius',
+                description: 'Border radius of the component'
+            },
+            {
+                name: 'imagecropper.root.transitionDuration',
+                token: 'imagecropper.transition.duration',
+                variable: '--p-imagecropper-transition-duration',
+                description: 'Duration of the zoom and rotation transitions of the keyboard and the methods'
+            },
+            {
+                name: 'imagecropper.overlay.background',
+                token: 'imagecropper.overlay.background',
+                variable: '--p-imagecropper-overlay-background',
+                description: 'Background that dims the image around the crop area'
+            },
+            {
+                name: 'imagecropper.cropArea.borderWidth',
+                token: 'imagecropper.crop.area.border.width',
+                variable: '--p-imagecropper-crop-area-border-width',
+                description: 'Border width of the crop area'
+            },
+            {
+                name: 'imagecropper.cropArea.borderColor',
+                token: 'imagecropper.crop.area.border.color',
+                variable: '--p-imagecropper-crop-area-border-color',
+                description: 'Border color of the crop area'
+            },
+            {
+                name: 'imagecropper.cropArea.focusRing.width',
+                token: 'imagecropper.crop.area.focus.ring.width',
+                variable: '--p-imagecropper-crop-area-focus-ring-width',
+                description: 'Focus ring width of the crop area'
+            },
+            {
+                name: 'imagecropper.cropArea.focusRing.style',
+                token: 'imagecropper.crop.area.focus.ring.style',
+                variable: '--p-imagecropper-crop-area-focus-ring-style',
+                description: 'Focus ring style of the crop area'
+            },
+            {
+                name: 'imagecropper.cropArea.focusRing.color',
+                token: 'imagecropper.crop.area.focus.ring.color',
+                variable: '--p-imagecropper-crop-area-focus-ring-color',
+                description: 'Focus ring color of the crop area'
+            },
+            {
+                name: 'imagecropper.cropArea.focusRing.offset',
+                token: 'imagecropper.crop.area.focus.ring.offset',
+                variable: '--p-imagecropper-crop-area-focus-ring-offset',
+                description: 'Focus ring offset of the crop area'
+            },
+            {
+                name: 'imagecropper.cropArea.focusRing.shadow',
+                token: 'imagecropper.crop.area.focus.ring.shadow',
+                variable: '--p-imagecropper-crop-area-focus-ring-shadow',
+                description: 'Focus ring shadow of the crop area'
+            },
+            {
+                name: 'imagecropper.grid.color',
+                token: 'imagecropper.grid.color',
+                variable: '--p-imagecropper-grid-color',
+                description: 'Color of the grid lines'
+            },
+            {
+                name: 'imagecropper.grid.width',
+                token: 'imagecropper.grid.width',
+                variable: '--p-imagecropper-grid-width',
+                description: 'Width of the grid lines'
+            },
+            {
+                name: 'imagecropper.handle.size',
+                token: 'imagecropper.handle.size',
+                variable: '--p-imagecropper-handle-size',
+                description: 'Size of a resize handle'
+            },
+            {
+                name: 'imagecropper.handle.background',
+                token: 'imagecropper.handle.background',
+                variable: '--p-imagecropper-handle-background',
+                description: 'Background of a resize handle'
+            },
+            {
+                name: 'imagecropper.handle.borderColor',
+                token: 'imagecropper.handle.border.color',
+                variable: '--p-imagecropper-handle-border-color',
+                description: 'Border color of a resize handle'
+            },
+            {
+                name: 'imagecropper.handle.borderRadius',
+                token: 'imagecropper.handle.border.radius',
+                variable: '--p-imagecropper-handle-border-radius',
+                description: 'Border radius of a resize handle'
+            },
+            {
+                name: 'imagecropper.message.gap',
+                token: 'imagecropper.message.gap',
+                variable: '--p-imagecropper-message-gap',
+                description: 'Gap between the icon and the text of the loading, error and empty messages'
+            },
+            {
+                name: 'imagecropper.message.padding',
+                token: 'imagecropper.message.padding',
+                variable: '--p-imagecropper-message-padding',
+                description: 'Padding of the messages'
+            },
+            {
+                name: 'imagecropper.message.color',
+                token: 'imagecropper.message.color',
+                variable: '--p-imagecropper-message-color',
+                description: 'Text color of the messages'
+            },
+            {
+                name: 'imagecropper.message.fontSize',
+                token: 'imagecropper.message.font.size',
+                variable: '--p-imagecropper-message-font-size',
+                description: 'Font size of the messages'
+            },
+            {
+                name: 'imagecropper.errorIcon.color',
+                token: 'imagecropper.error.icon.color',
+                variable: '--p-imagecropper-error-icon-color',
+                description: 'Color of the error icon'
             }
         ]
     },

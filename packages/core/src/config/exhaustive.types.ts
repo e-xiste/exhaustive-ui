@@ -31,6 +31,7 @@ import type { IconFieldPassThrough } from '@exhaustive-ui/core/types/iconfield';
 import type { IftaLabelPassThrough } from '@exhaustive-ui/core/types/iftalabel';
 import type { ImagePassThrough } from '@exhaustive-ui/core/types/image';
 import type { ImageComparePassThrough } from '@exhaustive-ui/core/types/imagecompare';
+import type { ImageCropperPassThrough } from '@exhaustive-ui/core/types/imagecropper';
 import type { InplacePassThrough } from '@exhaustive-ui/core/types/inplace';
 import type { InputChipsPassThrough } from '@exhaustive-ui/core/types/inputchips';
 import type { InputGroupPassThrough } from '@exhaustive-ui/core/types/inputgroup';
@@ -139,6 +140,7 @@ export interface GlobalPassThrough {
     inputIcon?: InputIconPassThrough;
     image?: ImagePassThrough;
     imageCompare?: ImageComparePassThrough;
+    imageCropper?: ImageCropperPassThrough;
     inplace?: InplacePassThrough;
     inputChips?: InputChipsPassThrough;
     inputText?: InputTextPassThrough;

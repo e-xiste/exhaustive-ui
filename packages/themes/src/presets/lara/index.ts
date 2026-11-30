@@ -35,6 +35,7 @@ import iconfield from '@exhaustive-ui/themes/lara/iconfield';
 import iftalabel from '@exhaustive-ui/themes/lara/iftalabel';
 import image from '@exhaustive-ui/themes/lara/image';
 import imagecompare from '@exhaustive-ui/themes/lara/imagecompare';
+import imagecropper from '@exhaustive-ui/themes/lara/imagecropper';
 import inlinemessage from '@exhaustive-ui/themes/lara/inlinemessage';
 import inplace from '@exhaustive-ui/themes/lara/inplace';
 import inputchips from '@exhaustive-ui/themes/lara/inputchips';
@@ -133,6 +134,7 @@ export default {
         iconfield,
         image,
         imagecompare,
+        imagecropper,
         inlinemessage,
         inplace,
         inputchips,

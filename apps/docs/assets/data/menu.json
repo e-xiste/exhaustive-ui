@@ -430,6 +430,10 @@
                         {
                             "name": "ImageCompare",
                             "routerLink": "/imagecompare"
+                        },
+                        {
+                            "name": "ImageCropper",
+                            "routerLink": "/imagecropper"
                         }
                     ]
                 },
