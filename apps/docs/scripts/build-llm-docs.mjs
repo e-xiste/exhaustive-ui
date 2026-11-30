@@ -35,6 +35,7 @@ const COMPONENT_NAME_MAP = {
     splitbutton: 'SplitButton',
     speeddial: 'SpeedDial',
     inputchips: 'InputChips',
+    phoneinput: 'PhoneInput',
     inputtext: 'InputText',
     inputnumber: 'InputNumber',
     inputmask: 'InputMask',
@@ -320,7 +321,8 @@ function toHyphenatedName(name) {
         overlaybadge: 'overlay-badge',
         metergroup: 'meter-group',
         imagecompare: 'image-compare',
-        imagecropper: 'image-cropper'
+        imagecropper: 'image-cropper',
+        phoneinput: 'phone-input'
     };
     return compounds[name.toLowerCase()] || name;
 }

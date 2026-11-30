@@ -63,6 +63,7 @@ import paginator from '@exhaustive-ui/themes/material/paginator';
 import panel from '@exhaustive-ui/themes/material/panel';
 import panelmenu from '@exhaustive-ui/themes/material/panelmenu';
 import password from '@exhaustive-ui/themes/material/password';
+import phoneinput from '@exhaustive-ui/themes/material/phoneinput';
 import picklist from '@exhaustive-ui/themes/material/picklist';
 import popover from '@exhaustive-ui/themes/material/popover';
 import progressbar from '@exhaustive-ui/themes/material/progressbar';
@@ -167,6 +168,7 @@ export default {
         password,
         panel,
         panelmenu,
+        phoneinput,
         picklist,
         progressbar,
         progressspinner,

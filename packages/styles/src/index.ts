@@ -190,6 +190,9 @@ export * as PanelMenuStyle from '@exhaustive-ui/styles/panelmenu';
 // Password
 export * as PasswordStyle from '@exhaustive-ui/styles/password';
 
+// PhoneInput
+export * as PhoneInputStyle from '@exhaustive-ui/styles/phoneinput';
+
 // PickList
 export * as PickListStyle from '@exhaustive-ui/styles/picklist';
 

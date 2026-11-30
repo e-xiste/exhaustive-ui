@@ -66,6 +66,7 @@ import type { PaginatorDesignTokens } from './paginator';
 import type { PanelDesignTokens } from './panel';
 import type { PanelMenuDesignTokens } from './panelmenu';
 import type { PasswordDesignTokens } from './password';
+import type { PhoneInputDesignTokens } from './phoneinput';
 import type { PickListDesignTokens } from './picklist';
 import type { PopoverDesignTokens } from './popover';
 import type { ProgressBarDesignTokens } from './progressbar';
@@ -205,6 +206,7 @@ export interface ComponentsDesignTokens {
     panel?: PanelDesignTokens;
     panelmenu?: PanelMenuDesignTokens;
     password?: PasswordDesignTokens;
+    phoneinput?: PhoneInputDesignTokens;
     picklist?: PickListDesignTokens;
     popover?: PopoverDesignTokens;
     progressbar?: ProgressBarDesignTokens;

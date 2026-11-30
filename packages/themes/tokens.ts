@@ -72,6 +72,7 @@ export interface Tokens {
     panel: TokenMetaData;
     panelmenu: TokenMetaData;
     password: TokenMetaData;
+    phoneinput: TokenMetaData;
     picklist: TokenMetaData;
     popover: TokenMetaData;
     progressbar: TokenMetaData;
@@ -11892,6 +11893,47 @@ export default {
                 token: 'password.strength.strong.background',
                 variable: '--p-password-strength-strong-background',
                 description: 'Strong background of strength'
+            }
+        ]
+    },
+    phoneinput: {
+        description: 'PhoneInput Design Tokens',
+        tokens: [
+            {
+                name: 'phoneinput.selectedCountry.gap',
+                token: 'phoneinput.selected.country.gap',
+                variable: '--p-phoneinput-selected-country-gap',
+                description: 'Gap between the flag and the dial code of selected country'
+            },
+            {
+                name: 'phoneinput.flag.fontSize',
+                token: 'phoneinput.flag.font.size',
+                variable: '--p-phoneinput-flag-font-size',
+                description: 'Font size of flag'
+            },
+            {
+                name: 'phoneinput.overlay.minWidth',
+                token: 'phoneinput.overlay.min.width',
+                variable: '--p-phoneinput-overlay-min-width',
+                description: 'Min width of overlay'
+            },
+            {
+                name: 'phoneinput.option.gap',
+                token: 'phoneinput.option.gap',
+                variable: '--p-phoneinput-option-gap',
+                description: 'Gap of option'
+            },
+            {
+                name: 'phoneinput.option.dialCodeColor',
+                token: 'phoneinput.option.dial.code.color',
+                variable: '--p-phoneinput-option-dial-code-color',
+                description: 'Dial code color of option'
+            },
+            {
+                name: 'phoneinput.separator.color',
+                token: 'phoneinput.separator.color',
+                variable: '--p-phoneinput-separator-color',
+                description: 'Color of the separator after the preferred countries'
             }
         ]
     },

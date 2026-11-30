@@ -4,6 +4,12 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **phoneinput:** new `PhoneInput` component (`p-phone-input`, also `p-phoneinput`), a form control for international phone numbers with no required dependency. A searchable country Select lists every country with its emoji flag, its name localized by `Intl.DisplayNames` (`locale`) and its dial code; `defaultCountry`, two-way `[(country)]`, `preferredCountries` listed first, `onlyCountries` and `excludeCountries`. The number is formatted as you type without moving the caret, and typing, pasting or autofilling a number that starts with `+` or `00` selects the country of its dial code, following the area code for shared codes such as +1. Built-in metadata covers every ITU country calling code with the lengths of the national numbers, and the formats and leading digits of about fifty countries. The value is an E.164 string, or the `international` or `national` format with `valueFormat`. Light validation of the length and the prefix, exposed as `valid()` and `validation()` and as a `phoneNumber` error on the form control; a full validation with `libphonenumberValidator(() => import('libphonenumber-js/max'))`, an optional MIT peer dependency loaded in the browser only, which can also accept mobile numbers only. `phoneInputParse`, `phoneInputFormat`, `phoneInputValidate` and `phoneNumberValidator()` are exported. It works with template-driven forms, reactive forms and Signal Forms, FloatLabel and IftaLabel, with `invalid`, `disabled`, `readonly`, `size`, `fluid` and `variant`, `onCountryChange` and `onComplete`, `country` and `selectedcountry` templates, a `tel` input with `autocomplete="tel"`, replaceable texts through `labels` and announcements of the detected country and of invalid numbers. Theming through the new `phoneinput` design tokens in the four presets.
+
 ## 22.10.0 (2026-11-30)
 
 Six new components with no required dependency: Markdown for streamed AI answers, CommandPalette, QRCode, DashboardGrid, ImageCropper and the InfiniteScroll directive.

@@ -203,6 +203,7 @@ export const routes: Routes = [
                 path: 'password',
                 loadChildren: () => import('@/pages/password/routes')
             },
+            { path: 'phoneinput', loadChildren: () => import('@/pages/phoneinput/routes') },
             {
                 path: 'picklist',
                 loadChildren: () => import('@/pages/picklist/routes')

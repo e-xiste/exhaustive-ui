@@ -104,6 +104,7 @@ export class RoadmapDemo {
                     'DashboardGrid, a free dashboard layout with draggable and resizable tiles, responsive layouts and keyboard and screen reader editing',
                     'ImageCropper, a dependency-free image cropper with zoom, rotation, round crops and keyboard support, that gives the result as a Blob',
                     'Markdown, a new component that renders GitHub flavoured Markdown and streamed AI answers, with highlighted code blocks and a copy button',
+                    'PhoneInput, a form control for international phone numbers with a searchable country list, formatting as you type and built-in or libphonenumber-js validation',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

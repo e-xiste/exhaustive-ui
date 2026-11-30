@@ -63,6 +63,7 @@ import paginator from '@exhaustive-ui/themes/nora/paginator';
 import panel from '@exhaustive-ui/themes/nora/panel';
 import panelmenu from '@exhaustive-ui/themes/nora/panelmenu';
 import password from '@exhaustive-ui/themes/nora/password';
+import phoneinput from '@exhaustive-ui/themes/nora/phoneinput';
 import picklist from '@exhaustive-ui/themes/nora/picklist';
 import popover from '@exhaustive-ui/themes/nora/popover';
 import progressbar from '@exhaustive-ui/themes/nora/progressbar';
@@ -167,6 +168,7 @@ export default {
         password,
         panel,
         panelmenu,
+        phoneinput,
         picklist,
         progressbar,
         progressspinner,
