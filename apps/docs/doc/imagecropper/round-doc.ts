@@ -15,7 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card">
-            <p-imagecropper src="/demo/galleria/galleria5.jpg" [aspectRatio]="1" cropShape="round" [showGrid]="false" ariaLabel="Crop the avatar" />
+            <p-image-cropper src="/demo/galleria/galleria5.jpg" [aspectRatio]="1" cropShape="round" [showGrid]="false" ariaLabel="Crop the avatar" />
         </div>
         <app-code></app-code>
     `

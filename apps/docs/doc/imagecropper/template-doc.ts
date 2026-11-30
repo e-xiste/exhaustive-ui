@@ -21,7 +21,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <p-button label="Load a broken link" severity="secondary" outlined (onClick)="src.set('/demo/galleria/missing.jpg')" />
                 <p-button label="Clear" severity="secondary" outlined (onClick)="src.set(null)" />
             </div>
-            <p-imagecropper [src]="src()" ariaLabel="Crop with templates">
+            <p-image-cropper [src]="src()" ariaLabel="Crop with templates">
                 <ng-template #empty>
                     <i class="pi pi-image !text-3xl" aria-hidden="true"></i>
                     <span>Choose a photo to crop</span>
@@ -35,7 +35,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <span>This photo is not available.</span>
                     <p-button label="Try again" size="small" severity="secondary" (onClick)="reload()" />
                 </ng-template>
-            </p-imagecropper>
+            </p-image-cropper>
         </div>
         <app-code></app-code>
     `

@@ -9,7 +9,7 @@ import { ImageCropperModule } from '@exhaustive-ui/core/imagecropper';
     imports: [AppDocPtViewer, ImageCropperModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-imagecropper class="w-full" src="/demo/galleria/galleria1.jpg" aspectRatio="free" ariaLabel="Pass through crop area" />
+            <p-image-cropper class="w-full" src="/demo/galleria/galleria1.jpg" aspectRatio="free" ariaLabel="Pass through crop area" />
         </app-docptviewer>
     `
 })
