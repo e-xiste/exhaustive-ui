@@ -481,6 +481,10 @@
                             "routerLink": "/focustrap"
                         },
                         {
+                            "name": "InfiniteScroll",
+                            "routerLink": "/infinitescroll"
+                        },
+                        {
                             "name": "Inplace",
                             "routerLink": "/inplace"
                         },
