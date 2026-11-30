@@ -45,6 +45,7 @@ import inputtext from '@exhaustive-ui/themes/nora/inputtext';
 import kanban from '@exhaustive-ui/themes/nora/kanban';
 import knob from '@exhaustive-ui/themes/nora/knob';
 import listbox from '@exhaustive-ui/themes/nora/listbox';
+import markdown from '@exhaustive-ui/themes/nora/markdown';
 import megamenu from '@exhaustive-ui/themes/nora/megamenu';
 import mention from '@exhaustive-ui/themes/nora/mention';
 import menu from '@exhaustive-ui/themes/nora/menu';
@@ -143,6 +144,7 @@ export default {
         kanban,
         knob,
         listbox,
+        markdown,
         megamenu,
         mention,
         menu,

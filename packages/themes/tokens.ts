@@ -54,6 +54,7 @@ export interface Tokens {
     kanban: TokenMetaData;
     knob: TokenMetaData;
     listbox: TokenMetaData;
+    markdown: TokenMetaData;
     megamenu: TokenMetaData;
     mention: TokenMetaData;
     menu: TokenMetaData;
@@ -8227,6 +8228,653 @@ export default {
                 token: 'listbox.empty.message.padding',
                 variable: '--p-listbox-empty-message-padding',
                 description: 'Padding of empty message'
+            }
+        ]
+    },
+    markdown: {
+        description: 'Markdown Design Tokens',
+        tokens: [
+            {
+                name: 'markdown.root.color',
+                token: 'markdown.color',
+                variable: '--p-markdown-color',
+                description: 'Text color'
+            },
+            {
+                name: 'markdown.root.lineHeight',
+                token: 'markdown.line.height',
+                variable: '--p-markdown-line-height',
+                description: 'Line height of the text'
+            },
+            {
+                name: 'markdown.root.gap',
+                token: 'markdown.gap',
+                variable: '--p-markdown-gap',
+                description: 'Space between blocks'
+            },
+            {
+                name: 'markdown.heading.color',
+                token: 'markdown.heading.color',
+                variable: '--p-markdown-heading-color',
+                description: 'Color of the headings'
+            },
+            {
+                name: 'markdown.heading.fontWeight',
+                token: 'markdown.heading.font.weight',
+                variable: '--p-markdown-heading-font-weight',
+                description: 'Font weight of the headings'
+            },
+            {
+                name: 'markdown.heading.lineHeight',
+                token: 'markdown.heading.line.height',
+                variable: '--p-markdown-heading-line-height',
+                description: 'Line height of the headings'
+            },
+            {
+                name: 'markdown.heading.marginTop',
+                token: 'markdown.heading.margin.top',
+                variable: '--p-markdown-heading-margin-top',
+                description: 'Additional space above the headings'
+            },
+            {
+                name: 'markdown.heading.h1.fontSize',
+                token: 'markdown.heading.h1.font.size',
+                variable: '--p-markdown-heading-h1-font-size',
+                description: 'Font size of a heading 1'
+            },
+            {
+                name: 'markdown.heading.h2.fontSize',
+                token: 'markdown.heading.h2.font.size',
+                variable: '--p-markdown-heading-h2-font-size',
+                description: 'Font size of a heading 2'
+            },
+            {
+                name: 'markdown.heading.h3.fontSize',
+                token: 'markdown.heading.h3.font.size',
+                variable: '--p-markdown-heading-h3-font-size',
+                description: 'Font size of a heading 3'
+            },
+            {
+                name: 'markdown.heading.h4.fontSize',
+                token: 'markdown.heading.h4.font.size',
+                variable: '--p-markdown-heading-h4-font-size',
+                description: 'Font size of a heading 4'
+            },
+            {
+                name: 'markdown.heading.h5.fontSize',
+                token: 'markdown.heading.h5.font.size',
+                variable: '--p-markdown-heading-h5-font-size',
+                description: 'Font size of a heading 5'
+            },
+            {
+                name: 'markdown.heading.h6.fontSize',
+                token: 'markdown.heading.h6.font.size',
+                variable: '--p-markdown-heading-h6-font-size',
+                description: 'Font size of a heading 6'
+            },
+            {
+                name: 'markdown.anchor.color',
+                token: 'markdown.anchor.color',
+                variable: '--p-markdown-anchor-color',
+                description: 'Color of the link next to a heading'
+            },
+            {
+                name: 'markdown.anchor.hoverColor',
+                token: 'markdown.anchor.hover.color',
+                variable: '--p-markdown-anchor-hover-color',
+                description: 'Color of the hovered link next to a heading'
+            },
+            {
+                name: 'markdown.anchor.gap',
+                token: 'markdown.anchor.gap',
+                variable: '--p-markdown-anchor-gap',
+                description: 'Space between a heading and its link'
+            },
+            {
+                name: 'markdown.anchor.focusRing.width',
+                token: 'markdown.anchor.focus.ring.width',
+                variable: '--p-markdown-anchor-focus-ring-width',
+                description: 'Focus ring width of the link next to a heading'
+            },
+            {
+                name: 'markdown.anchor.focusRing.style',
+                token: 'markdown.anchor.focus.ring.style',
+                variable: '--p-markdown-anchor-focus-ring-style',
+                description: 'Focus ring style of the link next to a heading'
+            },
+            {
+                name: 'markdown.anchor.focusRing.color',
+                token: 'markdown.anchor.focus.ring.color',
+                variable: '--p-markdown-anchor-focus-ring-color',
+                description: 'Focus ring color of the link next to a heading'
+            },
+            {
+                name: 'markdown.anchor.focusRing.offset',
+                token: 'markdown.anchor.focus.ring.offset',
+                variable: '--p-markdown-anchor-focus-ring-offset',
+                description: 'Focus ring offset of the link next to a heading'
+            },
+            {
+                name: 'markdown.anchor.focusRing.shadow',
+                token: 'markdown.anchor.focus.ring.shadow',
+                variable: '--p-markdown-anchor-focus-ring-shadow',
+                description: 'Focus ring shadow of the link next to a heading'
+            },
+            {
+                name: 'markdown.link.color',
+                token: 'markdown.link.color',
+                variable: '--p-markdown-link-color',
+                description: 'Color of the links'
+            },
+            {
+                name: 'markdown.link.hoverColor',
+                token: 'markdown.link.hover.color',
+                variable: '--p-markdown-link-hover-color',
+                description: 'Color of the hovered links'
+            },
+            {
+                name: 'markdown.link.textDecoration',
+                token: 'markdown.link.text.decoration',
+                variable: '--p-markdown-link-text-decoration',
+                description: 'Text decoration of the links'
+            },
+            {
+                name: 'markdown.link.focusRing.width',
+                token: 'markdown.link.focus.ring.width',
+                variable: '--p-markdown-link-focus-ring-width',
+                description: 'Focus ring width of a link'
+            },
+            {
+                name: 'markdown.link.focusRing.style',
+                token: 'markdown.link.focus.ring.style',
+                variable: '--p-markdown-link-focus-ring-style',
+                description: 'Focus ring style of a link'
+            },
+            {
+                name: 'markdown.link.focusRing.color',
+                token: 'markdown.link.focus.ring.color',
+                variable: '--p-markdown-link-focus-ring-color',
+                description: 'Focus ring color of a link'
+            },
+            {
+                name: 'markdown.link.focusRing.offset',
+                token: 'markdown.link.focus.ring.offset',
+                variable: '--p-markdown-link-focus-ring-offset',
+                description: 'Focus ring offset of a link'
+            },
+            {
+                name: 'markdown.link.focusRing.shadow',
+                token: 'markdown.link.focus.ring.shadow',
+                variable: '--p-markdown-link-focus-ring-shadow',
+                description: 'Focus ring shadow of a link'
+            },
+            {
+                name: 'markdown.list.indent',
+                token: 'markdown.list.indent',
+                variable: '--p-markdown-list-indent',
+                description: 'Indentation of the lists'
+            },
+            {
+                name: 'markdown.list.itemGap',
+                token: 'markdown.list.item.gap',
+                variable: '--p-markdown-list-item-gap',
+                description: 'Space between list items'
+            },
+            {
+                name: 'markdown.taskCheckbox.accentColor',
+                token: 'markdown.task.checkbox.accent.color',
+                variable: '--p-markdown-task-checkbox-accent-color',
+                description: 'Accent color of the checkbox of a task item'
+            },
+            {
+                name: 'markdown.taskCheckbox.gap',
+                token: 'markdown.task.checkbox.gap',
+                variable: '--p-markdown-task-checkbox-gap',
+                description: 'Space between the checkbox of a task item and its text'
+            },
+            {
+                name: 'markdown.blockquote.color',
+                token: 'markdown.blockquote.color',
+                variable: '--p-markdown-blockquote-color',
+                description: 'Text color of the blockquotes'
+            },
+            {
+                name: 'markdown.blockquote.borderWidth',
+                token: 'markdown.blockquote.border.width',
+                variable: '--p-markdown-blockquote-border-width',
+                description: 'Border width of the blockquotes'
+            },
+            {
+                name: 'markdown.blockquote.borderColor',
+                token: 'markdown.blockquote.border.color',
+                variable: '--p-markdown-blockquote-border-color',
+                description: 'Border color of the blockquotes'
+            },
+            {
+                name: 'markdown.blockquote.padding',
+                token: 'markdown.blockquote.padding',
+                variable: '--p-markdown-blockquote-padding',
+                description: 'Padding of the blockquotes'
+            },
+            {
+                name: 'markdown.table.borderColor',
+                token: 'markdown.table.border.color',
+                variable: '--p-markdown-table-border-color',
+                description: 'Border color of the tables'
+            },
+            {
+                name: 'markdown.table.cellPadding',
+                token: 'markdown.table.cell.padding',
+                variable: '--p-markdown-table-cell-padding',
+                description: 'Padding of the table cells'
+            },
+            {
+                name: 'markdown.table.headerColor',
+                token: 'markdown.table.header.color',
+                variable: '--p-markdown-table-header-color',
+                description: 'Text color of the header cells'
+            },
+            {
+                name: 'markdown.table.headerFontWeight',
+                token: 'markdown.table.header.font.weight',
+                variable: '--p-markdown-table-header-font-weight',
+                description: 'Font weight of the header cells'
+            },
+            {
+                name: 'markdown.table.headerBackground',
+                token: 'markdown.table.header.background',
+                variable: '--p-markdown-table-header-background',
+                description: 'Background of the header cells'
+            },
+            {
+                name: 'markdown.table.stripedBackground',
+                token: 'markdown.table.striped.background',
+                variable: '--p-markdown-table-striped-background',
+                description: 'Background of the even rows'
+            },
+            {
+                name: 'markdown.table.borderRadius',
+                token: 'markdown.table.border.radius',
+                variable: '--p-markdown-table-border-radius',
+                description: 'Border radius of the scrollable region around a table'
+            },
+            {
+                name: 'markdown.table.focusRing.width',
+                token: 'markdown.table.focus.ring.width',
+                variable: '--p-markdown-table-focus-ring-width',
+                description: 'Focus ring width of the scrollable region around a table'
+            },
+            {
+                name: 'markdown.table.focusRing.style',
+                token: 'markdown.table.focus.ring.style',
+                variable: '--p-markdown-table-focus-ring-style',
+                description: 'Focus ring style of the scrollable region around a table'
+            },
+            {
+                name: 'markdown.table.focusRing.color',
+                token: 'markdown.table.focus.ring.color',
+                variable: '--p-markdown-table-focus-ring-color',
+                description: 'Focus ring color of the scrollable region around a table'
+            },
+            {
+                name: 'markdown.table.focusRing.offset',
+                token: 'markdown.table.focus.ring.offset',
+                variable: '--p-markdown-table-focus-ring-offset',
+                description: 'Focus ring offset of the scrollable region around a table'
+            },
+            {
+                name: 'markdown.table.focusRing.shadow',
+                token: 'markdown.table.focus.ring.shadow',
+                variable: '--p-markdown-table-focus-ring-shadow',
+                description: 'Focus ring shadow of the scrollable region around a table'
+            },
+            {
+                name: 'markdown.code.fontFamily',
+                token: 'markdown.code.font.family',
+                variable: '--p-markdown-code-font-family',
+                description: 'Font family of the code'
+            },
+            {
+                name: 'markdown.code.fontSize',
+                token: 'markdown.code.font.size',
+                variable: '--p-markdown-code-font-size',
+                description: 'Font size of the inline code'
+            },
+            {
+                name: 'markdown.code.padding',
+                token: 'markdown.code.padding',
+                variable: '--p-markdown-code-padding',
+                description: 'Padding of the inline code'
+            },
+            {
+                name: 'markdown.code.borderRadius',
+                token: 'markdown.code.border.radius',
+                variable: '--p-markdown-code-border-radius',
+                description: 'Border radius of the inline code'
+            },
+            {
+                name: 'markdown.code.background',
+                token: 'markdown.code.background',
+                variable: '--p-markdown-code-background',
+                description: 'Background of the inline code'
+            },
+            {
+                name: 'markdown.code.color',
+                token: 'markdown.code.color',
+                variable: '--p-markdown-code-color',
+                description: 'Text color of the inline code'
+            },
+            {
+                name: 'markdown.codeBlock.background',
+                token: 'markdown.code.block.background',
+                variable: '--p-markdown-code-block-background',
+                description: 'Background of the code blocks'
+            },
+            {
+                name: 'markdown.codeBlock.color',
+                token: 'markdown.code.block.color',
+                variable: '--p-markdown-code-block-color',
+                description: 'Text color of the code blocks'
+            },
+            {
+                name: 'markdown.codeBlock.borderColor',
+                token: 'markdown.code.block.border.color',
+                variable: '--p-markdown-code-block-border-color',
+                description: 'Border color of the code blocks'
+            },
+            {
+                name: 'markdown.codeBlock.borderRadius',
+                token: 'markdown.code.block.border.radius',
+                variable: '--p-markdown-code-block-border-radius',
+                description: 'Border radius of the code blocks'
+            },
+            {
+                name: 'markdown.codeBlock.padding',
+                token: 'markdown.code.block.padding',
+                variable: '--p-markdown-code-block-padding',
+                description: 'Padding of the code of a code block'
+            },
+            {
+                name: 'markdown.codeBlock.fontSize',
+                token: 'markdown.code.block.font.size',
+                variable: '--p-markdown-code-block-font-size',
+                description: 'Font size of the code blocks'
+            },
+            {
+                name: 'markdown.codeBlock.lineHeight',
+                token: 'markdown.code.block.line.height',
+                variable: '--p-markdown-code-block-line-height',
+                description: 'Line height of the code blocks'
+            },
+            {
+                name: 'markdown.codeBlock.focusRing.width',
+                token: 'markdown.code.block.focus.ring.width',
+                variable: '--p-markdown-code-block-focus-ring-width',
+                description: 'Focus ring width of the code of a code block'
+            },
+            {
+                name: 'markdown.codeBlock.focusRing.style',
+                token: 'markdown.code.block.focus.ring.style',
+                variable: '--p-markdown-code-block-focus-ring-style',
+                description: 'Focus ring style of the code of a code block'
+            },
+            {
+                name: 'markdown.codeBlock.focusRing.color',
+                token: 'markdown.code.block.focus.ring.color',
+                variable: '--p-markdown-code-block-focus-ring-color',
+                description: 'Focus ring color of the code of a code block'
+            },
+            {
+                name: 'markdown.codeBlock.focusRing.offset',
+                token: 'markdown.code.block.focus.ring.offset',
+                variable: '--p-markdown-code-block-focus-ring-offset',
+                description: 'Focus ring offset of the code of a code block'
+            },
+            {
+                name: 'markdown.codeBlock.focusRing.shadow',
+                token: 'markdown.code.block.focus.ring.shadow',
+                variable: '--p-markdown-code-block-focus-ring-shadow',
+                description: 'Focus ring shadow of the code of a code block'
+            },
+            {
+                name: 'markdown.codeHeader.background',
+                token: 'markdown.code.header.background',
+                variable: '--p-markdown-code-header-background',
+                description: 'Background of the header of a code block'
+            },
+            {
+                name: 'markdown.codeHeader.color',
+                token: 'markdown.code.header.color',
+                variable: '--p-markdown-code-header-color',
+                description: 'Text color of the header of a code block'
+            },
+            {
+                name: 'markdown.codeHeader.borderColor',
+                token: 'markdown.code.header.border.color',
+                variable: '--p-markdown-code-header-border-color',
+                description: 'Border color between the header and the code'
+            },
+            {
+                name: 'markdown.codeHeader.padding',
+                token: 'markdown.code.header.padding',
+                variable: '--p-markdown-code-header-padding',
+                description: 'Padding of the header of a code block'
+            },
+            {
+                name: 'markdown.codeHeader.fontSize',
+                token: 'markdown.code.header.font.size',
+                variable: '--p-markdown-code-header-font-size',
+                description: 'Font size of the header of a code block'
+            },
+            {
+                name: 'markdown.codeHeader.gap',
+                token: 'markdown.code.header.gap',
+                variable: '--p-markdown-code-header-gap',
+                description: 'Space between the language and the copy button'
+            },
+            {
+                name: 'markdown.copyButton.color',
+                token: 'markdown.copy.button.color',
+                variable: '--p-markdown-copy-button-color',
+                description: 'Color of the copy button'
+            },
+            {
+                name: 'markdown.copyButton.hoverColor',
+                token: 'markdown.copy.button.hover.color',
+                variable: '--p-markdown-copy-button-hover-color',
+                description: 'Color of the hovered copy button'
+            },
+            {
+                name: 'markdown.copyButton.hoverBackground',
+                token: 'markdown.copy.button.hover.background',
+                variable: '--p-markdown-copy-button-hover-background',
+                description: 'Background of the hovered copy button'
+            },
+            {
+                name: 'markdown.copyButton.copiedColor',
+                token: 'markdown.copy.button.copied.color',
+                variable: '--p-markdown-copy-button-copied-color',
+                description: 'Color of the copy button once the code is copied'
+            },
+            {
+                name: 'markdown.copyButton.padding',
+                token: 'markdown.copy.button.padding',
+                variable: '--p-markdown-copy-button-padding',
+                description: 'Padding of the copy button'
+            },
+            {
+                name: 'markdown.copyButton.borderRadius',
+                token: 'markdown.copy.button.border.radius',
+                variable: '--p-markdown-copy-button-border-radius',
+                description: 'Border radius of the copy button'
+            },
+            {
+                name: 'markdown.copyButton.gap',
+                token: 'markdown.copy.button.gap',
+                variable: '--p-markdown-copy-button-gap',
+                description: 'Space between the icon and the text of the copy button'
+            },
+            {
+                name: 'markdown.copyButton.iconSize',
+                token: 'markdown.copy.button.icon.size',
+                variable: '--p-markdown-copy-button-icon-size',
+                description: 'Size of the icon of the copy button'
+            },
+            {
+                name: 'markdown.copyButton.focusRing.width',
+                token: 'markdown.copy.button.focus.ring.width',
+                variable: '--p-markdown-copy-button-focus-ring-width',
+                description: 'Focus ring width of the copy button'
+            },
+            {
+                name: 'markdown.copyButton.focusRing.style',
+                token: 'markdown.copy.button.focus.ring.style',
+                variable: '--p-markdown-copy-button-focus-ring-style',
+                description: 'Focus ring style of the copy button'
+            },
+            {
+                name: 'markdown.copyButton.focusRing.color',
+                token: 'markdown.copy.button.focus.ring.color',
+                variable: '--p-markdown-copy-button-focus-ring-color',
+                description: 'Focus ring color of the copy button'
+            },
+            {
+                name: 'markdown.copyButton.focusRing.offset',
+                token: 'markdown.copy.button.focus.ring.offset',
+                variable: '--p-markdown-copy-button-focus-ring-offset',
+                description: 'Focus ring offset of the copy button'
+            },
+            {
+                name: 'markdown.copyButton.focusRing.shadow',
+                token: 'markdown.copy.button.focus.ring.shadow',
+                variable: '--p-markdown-copy-button-focus-ring-shadow',
+                description: 'Focus ring shadow of the copy button'
+            },
+            {
+                name: 'markdown.lineNumbers.color',
+                token: 'markdown.line.numbers.color',
+                variable: '--p-markdown-line-numbers-color',
+                description: 'Color of the line numbers'
+            },
+            {
+                name: 'markdown.lineNumbers.gap',
+                token: 'markdown.line.numbers.gap',
+                variable: '--p-markdown-line-numbers-gap',
+                description: 'Space between the line numbers and the code'
+            },
+            {
+                name: 'markdown.highlight.keyword',
+                token: 'markdown.highlight.keyword',
+                variable: '--p-markdown-highlight-keyword',
+                description: 'Color of the keywords in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.string',
+                token: 'markdown.highlight.string',
+                variable: '--p-markdown-highlight-string',
+                description: 'Color of the strings and regular expressions in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.number',
+                token: 'markdown.highlight.number',
+                variable: '--p-markdown-highlight-number',
+                description: 'Color of the numbers and literals in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.comment',
+                token: 'markdown.highlight.comment',
+                variable: '--p-markdown-highlight-comment',
+                description: 'Color of the comments in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.title',
+                token: 'markdown.highlight.title',
+                variable: '--p-markdown-highlight-title',
+                description: 'Color of the function names and titles in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.type',
+                token: 'markdown.highlight.type',
+                variable: '--p-markdown-highlight-type',
+                description: 'Color of the types, classes and built-ins in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.attribute',
+                token: 'markdown.highlight.attribute',
+                variable: '--p-markdown-highlight-attribute',
+                description: 'Color of the attributes and properties in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.variable',
+                token: 'markdown.highlight.variable',
+                variable: '--p-markdown-highlight-variable',
+                description: 'Color of the variables and parameters in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.tag',
+                token: 'markdown.highlight.tag',
+                variable: '--p-markdown-highlight-tag',
+                description: 'Color of the tags and selectors in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.meta',
+                token: 'markdown.highlight.meta',
+                variable: '--p-markdown-highlight-meta',
+                description: 'Color of the punctuation and meta information in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.addition',
+                token: 'markdown.highlight.addition',
+                variable: '--p-markdown-highlight-addition',
+                description: 'Color of the added lines in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.additionBackground',
+                token: 'markdown.highlight.addition.background',
+                variable: '--p-markdown-highlight-addition-background',
+                description: 'Background of the added lines in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.deletion',
+                token: 'markdown.highlight.deletion',
+                variable: '--p-markdown-highlight-deletion',
+                description: 'Color of the removed lines in highlighted code'
+            },
+            {
+                name: 'markdown.highlight.deletionBackground',
+                token: 'markdown.highlight.deletion.background',
+                variable: '--p-markdown-highlight-deletion-background',
+                description: 'Background of the removed lines in highlighted code'
+            },
+            {
+                name: 'markdown.separator.borderColor',
+                token: 'markdown.separator.border.color',
+                variable: '--p-markdown-separator-border-color',
+                description: 'Color of the horizontal rules'
+            },
+            {
+                name: 'markdown.separator.borderWidth',
+                token: 'markdown.separator.border.width',
+                variable: '--p-markdown-separator-border-width',
+                description: 'Width of the horizontal rules'
+            },
+            {
+                name: 'markdown.image.borderRadius',
+                token: 'markdown.image.border.radius',
+                variable: '--p-markdown-image-border-radius',
+                description: 'Border radius of the images'
+            },
+            {
+                name: 'markdown.caret.color',
+                token: 'markdown.caret.color',
+                variable: '--p-markdown-caret-color',
+                description: 'Color of the caret shown while the text is streaming'
+            },
+            {
+                name: 'markdown.caret.width',
+                token: 'markdown.caret.width',
+                variable: '--p-markdown-caret-width',
+                description: 'Width of the caret shown while the text is streaming'
             }
         ]
     },

@@ -136,6 +136,9 @@ export * as KnobStyle from '@exhaustive-ui/styles/knob';
 // Listbox
 export * as ListboxStyle from '@exhaustive-ui/styles/listbox';
 
+// Markdown
+export * as MarkdownStyle from '@exhaustive-ui/styles/markdown';
+
 // MegaMenu
 export * as MegaMenuStyle from '@exhaustive-ui/styles/megamenu';
 

@@ -9,6 +9,11 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 ### Features
 
 - **mcp:** a Dockerfile for the MCP server, in `packages/mcp`.
+- **markdown:** new `Markdown` component (`p-markdown`) that renders GitHub flavoured Markdown: headings, lists, blockquotes, images, tables with alignment, task lists, strikethrough and autolinks. Its parser has no dependency and runs during server-side rendering; the output is rendered with Angular templates, raw HTML is shown as text unless `allowHtml` is set (then sanitized), and only safe URLs are kept, with `urlTransform`, `linkTarget` and `linkRel` for links. Built for AI answers: with `streaming`, unclosed emphasis, code, links and tables are closed provisionally, a caret follows the text, and the unchanged blocks keep their DOM while the text grows. Code blocks have a language label, a copy button announced to screen readers, optional `lineNumbers` and highlighting through a `highlighter`, such as `highlightJs(() => import('highlight.js/lib/common'))` loaded on the first code block, with colors from design tokens. Heading ids and anchors (`headingAnchors`), `onHeadingsChange` and `scrollTo` for a table of contents, `code`, `link` and `image` templates, replaceable texts through `labels`. Theming through the new `markdown` design tokens in the four presets.
+
+### Documentation
+
+- **markdown:** documentation page with 9 sections, including a streamed AI answer, the API reference and the pass-through options.
 
 ## 22.9.1 (2026-11-25)
 

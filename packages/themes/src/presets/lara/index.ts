@@ -45,6 +45,7 @@ import inputtext from '@exhaustive-ui/themes/lara/inputtext';
 import kanban from '@exhaustive-ui/themes/lara/kanban';
 import knob from '@exhaustive-ui/themes/lara/knob';
 import listbox from '@exhaustive-ui/themes/lara/listbox';
+import markdown from '@exhaustive-ui/themes/lara/markdown';
 import megamenu from '@exhaustive-ui/themes/lara/megamenu';
 import mention from '@exhaustive-ui/themes/lara/mention';
 import menu from '@exhaustive-ui/themes/lara/menu';
@@ -143,6 +144,7 @@ export default {
         kanban,
         knob,
         listbox,
+        markdown,
         megamenu,
         mention,
         menu,

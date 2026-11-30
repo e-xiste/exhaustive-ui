@@ -51,6 +51,7 @@
         "typedoc": "0.28.20"
     },
     "dependencies": {
-        "@exhaustive-ui/tailwindcss": "workspace:*"
+        "@exhaustive-ui/tailwindcss": "workspace:*",
+        "highlight.js": "11.12.0"
     }
 }

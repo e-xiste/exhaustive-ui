@@ -45,6 +45,7 @@ import inputtext from '@exhaustive-ui/themes/material/inputtext';
 import kanban from '@exhaustive-ui/themes/material/kanban';
 import knob from '@exhaustive-ui/themes/material/knob';
 import listbox from '@exhaustive-ui/themes/material/listbox';
+import markdown from '@exhaustive-ui/themes/material/markdown';
 import megamenu from '@exhaustive-ui/themes/material/megamenu';
 import mention from '@exhaustive-ui/themes/material/mention';
 import menu from '@exhaustive-ui/themes/material/menu';
@@ -143,6 +144,7 @@ export default {
         kanban,
         knob,
         listbox,
+        markdown,
         megamenu,
         mention,
         menu,

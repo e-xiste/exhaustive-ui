@@ -46,6 +46,7 @@ import inputtext from '@exhaustive-ui/themes/aura/inputtext';
 import kanban from '@exhaustive-ui/themes/aura/kanban';
 import knob from '@exhaustive-ui/themes/aura/knob';
 import listbox from '@exhaustive-ui/themes/aura/listbox';
+import markdown from '@exhaustive-ui/themes/aura/markdown';
 import megamenu from '@exhaustive-ui/themes/aura/megamenu';
 import mention from '@exhaustive-ui/themes/aura/mention';
 import menu from '@exhaustive-ui/themes/aura/menu';
@@ -144,6 +145,7 @@ export default {
         kanban,
         knob,
         listbox,
+        markdown,
         megamenu,
         mention,
         menu,

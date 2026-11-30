@@ -110,6 +110,7 @@ const SELECTOR_TO_MODULE = {
     'p-inputgroupaddon': 'InputGroupAddonModule',
     'p-inputtext': 'InputTextModule',
     'p-kanban': 'KanbanModule',
+    'p-markdown': 'MarkdownModule',
     'p-knob': 'KnobModule',
     'p-listbox': 'ListboxModule',
     'p-mega-menu': 'MegaMenuModule',

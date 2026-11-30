@@ -485,6 +485,10 @@
                             "routerLink": "/inplace"
                         },
                         {
+                            "name": "Markdown",
+                            "routerLink": "/markdown"
+                        },
+                        {
                             "name": "MeterGroup",
                             "routerLink": "/metergroup"
                         },
