@@ -118,6 +118,7 @@ class TestDynamicConfigComponent {
 describe('AnimateOnScroll', () => {
     let mockIntersectionObserver: MockIntersectionObserver;
     let mockIntersectionObserverInstances: MockIntersectionObserver[] = [];
+    const originalIntersectionObserver = window.IntersectionObserver;
 
     beforeEach(() => {
         // Clear previous instances
@@ -143,6 +144,8 @@ describe('AnimateOnScroll', () => {
     afterEach(() => {
         // Clean up
         mockIntersectionObserverInstances = [];
+        // Restore the real IntersectionObserver: every test file runs in the same document, and the files after this one need it
+        (window as any).IntersectionObserver = originalIntersectionObserver;
     });
 
     describe('Component Initialization', () => {

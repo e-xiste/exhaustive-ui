@@ -382,6 +382,11 @@ export class InfiniteScroll extends BaseComponent {
         if (!entry) {
             return;
         }
+        const { width, height } = entry.boundingClientRect;
+        if (!width && !height) {
+            // the list is hidden (display: none, a closed panel): nothing to decide until it is shown
+            return;
+        }
         const wasIntersecting = this.intersecting;
         this.intersecting = entry.isIntersecting;
         if (!entry.isIntersecting) {

@@ -4,7 +4,8 @@ import { By } from '@angular/platform-browser';
 import { InfiniteScrollEvent, InfiniteScrollLabels } from '@exhaustive-ui/core/types/infinitescroll';
 import { INFINITESCROLL_DEFAULT_LABELS, InfiniteScroll, InfiniteScrollModule } from './infinitescroll';
 
-const waitFor = async (condition: () => boolean, timeout = 2000) => {
+// generous: the whole suite shares one browser, where frames, and so the IntersectionObserver callbacks, can come late
+const waitFor = async (condition: () => boolean, timeout = 5000) => {
     const start = Date.now();
     while (!condition()) {
         if (Date.now() - start > timeout) {
@@ -112,6 +113,14 @@ describe('InfiniteScroll', () => {
 
     const liveRegion = () => document.querySelector('[data-p-infinitescroll-internal="liveregion"]') as HTMLElement;
     const sentinel = () => feed.querySelector('[data-p-infinitescroll-internal="sentinel"]') as HTMLElement;
+    // in the up direction, the list is kept at its end until the observer reports the start out of view
+    const filling = () => (component.infinite() as any).filling as boolean;
+
+    beforeAll(() => {
+        // every test file runs in the same document: a file that replaced the observer and left it would make these tests time out
+        expect(String(window.IntersectionObserver)).toContain('[native code]');
+        expect(String(window.MutationObserver)).toContain('[native code]');
+    });
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
@@ -158,8 +167,7 @@ describe('InfiniteScroll', () => {
     describe('loading by scrolling', () => {
         it('should keep asking until the first pages fill the container', async () => {
             await create();
-            await waitFor(() => feed.scrollHeight > feed.clientHeight);
-            await pause(100);
+            await waitFor(() => component.items().length * 40 > 300);
             expect(component.events.length).toBeGreaterThanOrEqual(2);
             expect(component.items().length * 40).toBeGreaterThan(300);
             expect(component.events[0]).toEqual({ direction: 'down', itemCount: 0, manual: false });
@@ -176,8 +184,8 @@ describe('InfiniteScroll', () => {
 
         it('should load the next page when the end is scrolled into view', async () => {
             await create();
-            await waitFor(() => feed.scrollHeight > feed.clientHeight);
-            await pause(100);
+            await waitFor(() => component.items().length * 40 > 300);
+            await pause(200);
             const count = component.events.length;
             feed.scrollTop = feed.scrollHeight;
             await waitFor(() => component.events.length > count);
@@ -314,8 +322,7 @@ describe('InfiniteScroll', () => {
 
         it('should start at the end of the list', async () => {
             await create((c) => c.direction.set('up'));
-            await waitFor(() => feed.scrollHeight > feed.clientHeight);
-            await pause(150);
+            await waitFor(() => feed.scrollHeight > feed.clientHeight && !filling());
             expect(feed.scrollHeight - feed.scrollTop - feed.clientHeight).toBeLessThanOrEqual(2);
         });
 
@@ -325,9 +332,10 @@ describe('InfiniteScroll', () => {
                 c.items.set(Array.from({ length: 20 }, (_, i) => i));
                 c.auto.set(false);
             });
-            await pause(150);
+            await waitFor(() => !filling());
             feed.scrollTop = 200;
-            await pause(50);
+            // the scroll event comes with the next frame: dispatch it now so that the position is recorded
+            feed.dispatchEvent(new Event('scroll'));
             const anchor = feed.querySelector('[data-item="5"]') as HTMLElement;
             const before = anchor.getBoundingClientRect().top;
             component.prepend(10);
@@ -342,7 +350,7 @@ describe('InfiniteScroll', () => {
                 c.direction.set('up');
                 c.items.set(Array.from({ length: 20 }, (_, i) => i));
             });
-            await pause(150);
+            await waitFor(() => !filling());
             const count = component.upEvents.length;
             feed.scrollTop = 0;
             await waitFor(() => component.upEvents.length > count);
