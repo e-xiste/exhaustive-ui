@@ -79,6 +79,7 @@ import scheduler from '@exhaustive-ui/themes/material/scheduler';
 import scrollpanel from '@exhaustive-ui/themes/material/scrollpanel';
 import select from '@exhaustive-ui/themes/material/select';
 import selectbutton from '@exhaustive-ui/themes/material/selectbutton';
+import signaturepad from '@exhaustive-ui/themes/material/signaturepad';
 import skeleton from '@exhaustive-ui/themes/material/skeleton';
 import slider from '@exhaustive-ui/themes/material/slider';
 import speeddial from '@exhaustive-ui/themes/material/speeddial';
@@ -185,6 +186,7 @@ export default {
         scrollpanel,
         select,
         selectbutton,
+        signaturepad,
         skeleton,
         slider,
         speeddial,

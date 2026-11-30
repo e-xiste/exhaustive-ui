@@ -325,7 +325,8 @@ function toHyphenatedName(name) {
         metergroup: 'meter-group',
         imagecompare: 'image-compare',
         imagecropper: 'image-cropper',
-        phoneinput: 'phone-input'
+        phoneinput: 'phone-input',
+        signaturepad: 'signature-pad'
     };
     return compounds[name.toLowerCase()] || name;
 }

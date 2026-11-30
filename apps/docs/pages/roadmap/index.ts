@@ -107,6 +107,7 @@ export class RoadmapDemo {
                     'CopyButton, a new button and directive that copy a value, an async result or the text of an element, with a rich HTML copy, feedback and announcements',
                     'PhoneInput, a form control for international phone numbers with a searchable country list, formatting as you type and built-in or libphonenumber-js validation',
                     'JsonViewer, a new read-only JSON tree with search, copy of values and paths, JSON text parsing and paging of large arrays',
+                    'SignaturePad, a dependency-free signature pad with smooth pressure-sensitive strokes, undo and redo, a typed alternative and PNG, SVG or points values',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',
