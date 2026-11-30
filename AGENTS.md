@@ -1,6 +1,6 @@
-# ExhaustiveUI 22.9.1: guide for AI coding agents
+# ExhaustiveUI 22.10.0: guide for AI coding agents
 
-This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.9.1), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
+This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.10.0), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
 
 ## Rules
 
@@ -69,9 +69,11 @@ Icons: the `pi pi-*` classes, from `@openng/icons/openng-icons.css` (not `primei
 - [Chip](https://exhaustive-ui.com/llms/cards/chip.md): Chip represents entities using icons, labels and images.
 - [ClassNames](https://exhaustive-ui.com/llms/cards/classnames.md): ClassNames provides extended class binding functionality that is not possible with the native Angular directives.
 - [ColorPicker](https://exhaustive-ui.com/llms/cards/colorpicker.md): ColorPicker is an input component to select a color.
+- [Command Palette](https://exhaustive-ui.com/llms/cards/commandpalette.md): CommandPalette is a command menu opened with Ctrl+K or ⌘K: a search input above a list of commands filtered with fuzzy matching, with groups, nested pages, recent commands, async search and full keyboard support, in a modal dialog or in place.
 - [ConfirmDialog](https://exhaustive-ui.com/llms/cards/confirmdialog.md): ConfirmDialog is backed by a service utilizing Observables to display confirmation windows easily that can be shared by multiple actions on the same component.
 - [ConfirmPopup](https://exhaustive-ui.com/llms/cards/confirmpopup.md): ConfirmPopup displays a confirmation overlay displayed relatively to its target.
 - [ContextMenu](https://exhaustive-ui.com/llms/cards/contextmenu.md): ContextMenu displays an overlay menu on right click of its target.
+- [Dashboard Grid](https://exhaustive-ui.com/llms/cards/dashboardgrid.md): DashboardGrid lays out tiles on a grid.
 - [DataView](https://exhaustive-ui.com/llms/cards/dataview.md): DataView displays data in grid grid-cols-12 gap-4 or list layout with pagination and sorting features.
 - [DatePicker](https://exhaustive-ui.com/llms/cards/datepicker.md): DatePicker is an input component to select a date.
 - [Dialog](https://exhaustive-ui.com/llms/cards/dialog.md): Dialog is a container to display content in an overlay window.
@@ -92,6 +94,8 @@ Icons: the `pi pi-*` classes, from `@openng/icons/openng-icons.css` (not `primei
 - [Ifta Label](https://exhaustive-ui.com/llms/cards/iftalabel.md): IftaLabel is used to create infield top aligned labels.
 - [Image](https://exhaustive-ui.com/llms/cards/image.md): Displays an image with preview and tranformation options.
 - [ImageCompare](https://exhaustive-ui.com/llms/cards/imagecompare.md): Compare two images side by side with a slider.
+- [Image Cropper](https://exhaustive-ui.com/llms/cards/imagecropper.md): ImageCropper crops an image with a fixed crop area over an image that moves, zooms and rotates underneath, with the mouse, a finger or the keyboard, and gives the cropped image as a Blob.
+- [Infinite Scroll](https://exhaustive-ui.com/llms/cards/infinitescroll.md): InfiniteScroll loads the next page of a list when its end comes into view, down or up, with a load more fallback for keyboard users.
 - [Inplace](https://exhaustive-ui.com/llms/cards/inplace.md): Inplace provides an easy to do editing and display at the same time where clicking the output displays the actual content.
 - [InputChips](https://exhaustive-ui.com/llms/cards/inputchips.md): InputChips enters several free-text values, such as tags, keywords or email addresses, each shown as a removable chip.
 - [InputGroup](https://exhaustive-ui.com/llms/cards/inputgroup.md): Text, icon, buttons and other content can be grouped next to an input.
@@ -103,6 +107,7 @@ Icons: the `pi pi-*` classes, from `@openng/icons/openng-icons.css` (not `primei
 - [KeyFilter](https://exhaustive-ui.com/llms/cards/keyfilter.md): KeyFilter is a directive to restrict individual key strokes.
 - [Knob](https://exhaustive-ui.com/llms/cards/knob.md): Knob is a form component to define number inputs with a dial.
 - [Listbox](https://exhaustive-ui.com/llms/cards/listbox.md): Listbox is used to select one or more values from a list of items.
+- [Markdown](https://exhaustive-ui.com/llms/cards/markdown.md): Markdown renders GitHub flavoured Markdown, from a static text or an AI answer streamed token by token: tables, task lists, highlighted code blocks with a copy button and line numbers, heading anchors and a table of contents.
 - [MegaMenu](https://exhaustive-ui.com/llms/cards/megamenu.md): MegaMenu is navigation component that displays submenus together.
 - [Mention](https://exhaustive-ui.com/llms/cards/mention.md): Mention suggests users, tags or commands while a trigger such as @ or # is typed in a textarea or an input, and inserts the chosen suggestion in the text.
 - [Menu](https://exhaustive-ui.com/llms/cards/menu.md): Menu is a navigation / command component that supports dynamic and static positioning.
@@ -121,6 +126,7 @@ Icons: the `pi pi-*` classes, from `@openng/icons/openng-icons.css` (not `primei
 - [Popover](https://exhaustive-ui.com/llms/cards/popover.md): Popover is a container component that can overlay other components on page.
 - [ProgressBar](https://exhaustive-ui.com/llms/cards/progressbar.md): ProgressBar is a process status indicator.
 - [ProgressSpinner](https://exhaustive-ui.com/llms/cards/progressspinner.md): ProgressSpinner is a process status indicator.
+- [QRCode](https://exhaustive-ui.com/llms/cards/qrcode.md): QRCode turns a text or an URL into a QR code, as an SVG rendered on the server or on a canvas, with an optional logo in the center, rounded or dotted modules, a status overlay for expired codes and PNG or SVG downloads.
 - [RadioButton](https://exhaustive-ui.com/llms/cards/radiobutton.md): RadioButton is an extension to standard radio button element with theming.
 - [Rating](https://exhaustive-ui.com/llms/cards/rating.md): Rating component is a star based selection input.
 - [RichTextEditor](https://exhaustive-ui.com/llms/cards/richtexteditor.md): RichTextEditor is a rich text editor built on Tiptap and ProseMirror, with a themed toolbar that follows the WAI-ARIA toolbar pattern, inline link editing, HTML or JSON values and a character limit.

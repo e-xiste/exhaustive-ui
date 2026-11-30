@@ -536,7 +536,7 @@ When pressed, a floating action button can display multiple primary actions that
 | visible | boolean | false | Specifies the visibility of the overlay, supports one or two-way binding as well. Emits  `visibleChange`  with the new value when the visibility of element changed. |
 | style | { [klass: string]: any } | - | Inline style of the element. |
 | className | string | - | Style class of the element. |
-| direction | "left" \| "right" \| "down" \| "up" \| "up-left" \| "up-right" \| "down-left" \| "down-right" | 'up' | Specifies the opening direction of actions. |
+| direction | "left" \| "right" \| "up" \| "down" \| "up-left" \| "up-right" \| "down-left" \| "down-right" | 'up' | Specifies the opening direction of actions. |
 | transitionDelay | number | 30 | Transition delay step for each action item. |
 | type | "circle" \| "linear" \| "semi-circle" \| "quarter-circle" | 'linear' | Specifies the opening type of actions. |
 | radius | number | 0 | Radius for *circle types. |
