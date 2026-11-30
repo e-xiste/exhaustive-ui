@@ -76,6 +76,7 @@ const SELECTOR_TO_MODULE = {
     'p-carousel': 'CarouselModule',
     'p-cascade-select': 'CascadeSelectModule',
     'p-chart': 'ChartModule',
+    'p-chat': 'ChatModule',
     'p-checkbox': 'CheckboxModule',
     'p-chip': 'ChipModule',
     'p-color-picker': 'ColorPickerModule',

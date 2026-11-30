@@ -4,6 +4,20 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **chat:** new `Chat` component (`p-chat`), an accessible conversation UI for AI assistants that works with any model or backend: it renders `messages` (`id`, `role` user, assistant or system, Markdown `content`, `status` streaming, error or done, `createdAt`, `attachments`, `author`, `feedback`) and emits `send` with the text and the attached files. The answers are rendered with the Markdown component, streamed with a caret; while one is generated (`generating` or a streaming message) the send button becomes a stop button that emits `stop`. The composer has an auto-growing textarea, Enter to send and Shift+Enter for a new line (`sendOnEnter`), `placeholder`, `disabled`, `maxLength` with a counter, `[(draft)]`, optional attachments from a file picker or a paste (`allowAttachments`, `accept`, `maxAttachments`, `[(draftAttachments)]`) and `suggestions` shown while the conversation is empty. Copy (`messageCopy`), regenerate and retry on errors (`retry`), optional thumbs up and down (`feedback`, `feedbackChange`) and editing of the last user message (`editable`, `edit`). The conversation follows a streamed answer only if the reader is at its end, with a jump to latest button otherwise, and loads older messages with the InfiniteScroll directive (`hasMoreHistory`, `loadingHistory`, `loadHistory`). Screen readers hear each answer once it is complete, through a polite log region, not token by token; the conversation is `aria-busy` while an answer is generated, every action is a labelled button reachable with the keyboard, and every text is replaceable through `labels`. `message`, `avatar`, `empty`, `header`, `footer` and `composerActions` templates, SSR and zoneless safe, RTL aware, and the new `chat` design tokens in the four presets.
+
+### Bug Fixes
+
+- **infinitescroll:** in the up direction with nothing more to load (`hasMore` false or `disabled`), a list that overflows its container by less than `distance` is no longer pulled back to its end when it changes after the reader scrolled up.
+
+### Documentation
+
+- **chat:** documentation page with 10 sections, including a streamed answer, streaming with stop and errors, the history and the integration with a streaming fetch, the API reference and the pass-through options.
+
 ## 22.10.0 (2026-11-30)
 
 Six new components with no required dependency: Markdown for streamed AI answers, CommandPalette, QRCode, DashboardGrid, ImageCropper and the InfiniteScroll directive.

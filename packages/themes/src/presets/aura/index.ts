@@ -12,6 +12,7 @@ import button from '@exhaustive-ui/themes/aura/button';
 import card from '@exhaustive-ui/themes/aura/card';
 import carousel from '@exhaustive-ui/themes/aura/carousel';
 import cascadeselect from '@exhaustive-ui/themes/aura/cascadeselect';
+import chat from '@exhaustive-ui/themes/aura/chat';
 import checkbox from '@exhaustive-ui/themes/aura/checkbox';
 import chip from '@exhaustive-ui/themes/aura/chip';
 import colorpicker from '@exhaustive-ui/themes/aura/colorpicker';
@@ -116,6 +117,7 @@ export default {
         card,
         carousel,
         cascadeselect,
+        chat,
         checkbox,
         chip,
         colorpicker,

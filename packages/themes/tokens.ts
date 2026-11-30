@@ -20,6 +20,7 @@ export interface Tokens {
     card: TokenMetaData;
     carousel: TokenMetaData;
     cascadeselect: TokenMetaData;
+    chat: TokenMetaData;
     checkbox: TokenMetaData;
     chip: TokenMetaData;
     colorpicker: TokenMetaData;
@@ -2668,6 +2669,863 @@ export default {
                 token: 'cascadeselect.clear.icon.color',
                 variable: '--p-cascadeselect-clear-icon-color',
                 description: 'Color of clear icon'
+            }
+        ]
+    },
+    chat: {
+        description: 'Chat Design Tokens',
+        tokens: [
+            {
+                name: 'chat.root.background',
+                token: 'chat.background',
+                variable: '--p-chat-background',
+                description: 'Background of the component'
+            },
+            {
+                name: 'chat.root.borderColor',
+                token: 'chat.border.color',
+                variable: '--p-chat-border-color',
+                description: 'Border color of the component'
+            },
+            {
+                name: 'chat.root.borderRadius',
+                token: 'chat.border.radius',
+                variable: '--p-chat-border-radius',
+                description: 'Border radius of the component'
+            },
+            {
+                name: 'chat.root.color',
+                token: 'chat.color',
+                variable: '--p-chat-color',
+                description: 'Color of the component'
+            },
+            {
+                name: 'chat.root.transitionDuration',
+                token: 'chat.transition.duration',
+                variable: '--p-chat-transition-duration',
+                description: 'Transition duration of the component'
+            },
+            {
+                name: 'chat.header.padding',
+                token: 'chat.header.padding',
+                variable: '--p-chat-header-padding',
+                description: 'Padding of the header'
+            },
+            {
+                name: 'chat.header.borderColor',
+                token: 'chat.header.border.color',
+                variable: '--p-chat-header-border-color',
+                description: 'Border color of the header'
+            },
+            {
+                name: 'chat.messages.focusRing.width',
+                token: 'chat.messages.focus.ring.width',
+                variable: '--p-chat-messages-focus-ring-width',
+                description: 'Focus ring width of the scrollable conversation'
+            },
+            {
+                name: 'chat.messages.focusRing.style',
+                token: 'chat.messages.focus.ring.style',
+                variable: '--p-chat-messages-focus-ring-style',
+                description: 'Focus ring style of the scrollable conversation'
+            },
+            {
+                name: 'chat.messages.focusRing.color',
+                token: 'chat.messages.focus.ring.color',
+                variable: '--p-chat-messages-focus-ring-color',
+                description: 'Focus ring color of the scrollable conversation'
+            },
+            {
+                name: 'chat.messages.focusRing.offset',
+                token: 'chat.messages.focus.ring.offset',
+                variable: '--p-chat-messages-focus-ring-offset',
+                description: 'Focus ring offset of the scrollable conversation'
+            },
+            {
+                name: 'chat.messages.focusRing.shadow',
+                token: 'chat.messages.focus.ring.shadow',
+                variable: '--p-chat-messages-focus-ring-shadow',
+                description: 'Focus ring shadow of the scrollable conversation'
+            },
+            {
+                name: 'chat.list.padding',
+                token: 'chat.list.padding',
+                variable: '--p-chat-list-padding',
+                description: 'Padding of the list of messages'
+            },
+            {
+                name: 'chat.list.gap',
+                token: 'chat.list.gap',
+                variable: '--p-chat-list-gap',
+                description: 'Gap of the list of messages'
+            },
+            {
+                name: 'chat.message.gap',
+                token: 'chat.message.gap',
+                variable: '--p-chat-message-gap',
+                description: 'Gap of a message'
+            },
+            {
+                name: 'chat.message.userMaxWidth',
+                token: 'chat.message.user.max.width',
+                variable: '--p-chat-message-user-max-width',
+                description: 'Maximum width of the user messages'
+            },
+            {
+                name: 'chat.avatar.size',
+                token: 'chat.avatar.size',
+                variable: '--p-chat-avatar-size',
+                description: 'Size of the avatar'
+            },
+            {
+                name: 'chat.avatar.borderRadius',
+                token: 'chat.avatar.border.radius',
+                variable: '--p-chat-avatar-border-radius',
+                description: 'Border radius of the avatar'
+            },
+            {
+                name: 'chat.avatar.fontSize',
+                token: 'chat.avatar.font.size',
+                variable: '--p-chat-avatar-font-size',
+                description: 'Font size of the avatar'
+            },
+            {
+                name: 'chat.avatar.iconSize',
+                token: 'chat.avatar.icon.size',
+                variable: '--p-chat-avatar-icon-size',
+                description: 'Size of the icon of the avatar'
+            },
+            {
+                name: 'chat.avatar.background',
+                token: 'chat.avatar.background',
+                variable: '--p-chat-avatar-background',
+                description: 'Background of the avatar'
+            },
+            {
+                name: 'chat.avatar.color',
+                token: 'chat.avatar.color',
+                variable: '--p-chat-avatar-color',
+                description: 'Color of the avatar'
+            },
+            {
+                name: 'chat.bubble.padding',
+                token: 'chat.bubble.padding',
+                variable: '--p-chat-bubble-padding',
+                description: 'Padding of the bubble of a message'
+            },
+            {
+                name: 'chat.bubble.borderRadius',
+                token: 'chat.bubble.border.radius',
+                variable: '--p-chat-bubble-border-radius',
+                description: 'Border radius of the bubble of a message'
+            },
+            {
+                name: 'chat.bubble.gap',
+                token: 'chat.bubble.gap',
+                variable: '--p-chat-bubble-gap',
+                description: 'Gap of the bubble of a message'
+            },
+            {
+                name: 'chat.bubble.userBackground',
+                token: 'chat.bubble.user.background',
+                variable: '--p-chat-bubble-user-background',
+                description: 'Background of the user messages'
+            },
+            {
+                name: 'chat.bubble.userColor',
+                token: 'chat.bubble.user.color',
+                variable: '--p-chat-bubble-user-color',
+                description: 'Text color of the user messages'
+            },
+            {
+                name: 'chat.meta.color',
+                token: 'chat.meta.color',
+                variable: '--p-chat-meta-color',
+                description: 'Color of the author and time of a message'
+            },
+            {
+                name: 'chat.meta.authorColor',
+                token: 'chat.meta.author.color',
+                variable: '--p-chat-meta-author-color',
+                description: 'Color of the author name'
+            },
+            {
+                name: 'chat.meta.authorFontWeight',
+                token: 'chat.meta.author.font.weight',
+                variable: '--p-chat-meta-author-font-weight',
+                description: 'Font weight of the author name'
+            },
+            {
+                name: 'chat.meta.fontSize',
+                token: 'chat.meta.font.size',
+                variable: '--p-chat-meta-font-size',
+                description: 'Font size of the author and time of a message'
+            },
+            {
+                name: 'chat.meta.gap',
+                token: 'chat.meta.gap',
+                variable: '--p-chat-meta-gap',
+                description: 'Gap of the author and time of a message'
+            },
+            {
+                name: 'chat.system.color',
+                token: 'chat.system.color',
+                variable: '--p-chat-system-color',
+                description: 'Color of a system message'
+            },
+            {
+                name: 'chat.system.fontSize',
+                token: 'chat.system.font.size',
+                variable: '--p-chat-system-font-size',
+                description: 'Font size of a system message'
+            },
+            {
+                name: 'chat.error.borderRadius',
+                token: 'chat.error.border.radius',
+                variable: '--p-chat-error-border-radius',
+                description: 'Border radius of the error of a message'
+            },
+            {
+                name: 'chat.error.padding',
+                token: 'chat.error.padding',
+                variable: '--p-chat-error-padding',
+                description: 'Padding of the error of a message'
+            },
+            {
+                name: 'chat.error.gap',
+                token: 'chat.error.gap',
+                variable: '--p-chat-error-gap',
+                description: 'Gap of the error of a message'
+            },
+            {
+                name: 'chat.error.fontSize',
+                token: 'chat.error.font.size',
+                variable: '--p-chat-error-font-size',
+                description: 'Font size of the error of a message'
+            },
+            {
+                name: 'chat.error.background',
+                token: 'chat.error.background',
+                variable: '--p-chat-error-background',
+                description: 'Background of the error of a message'
+            },
+            {
+                name: 'chat.error.borderColor',
+                token: 'chat.error.border.color',
+                variable: '--p-chat-error-border-color',
+                description: 'Border color of the error of a message'
+            },
+            {
+                name: 'chat.error.color',
+                token: 'chat.error.color',
+                variable: '--p-chat-error-color',
+                description: 'Color of the error of a message'
+            },
+            {
+                name: 'chat.action.size',
+                token: 'chat.action.size',
+                variable: '--p-chat-action-size',
+                description: 'Size of the action buttons of a message'
+            },
+            {
+                name: 'chat.action.iconSize',
+                token: 'chat.action.icon.size',
+                variable: '--p-chat-action-icon-size',
+                description: 'Size of the icon of the action buttons of a message'
+            },
+            {
+                name: 'chat.action.borderRadius',
+                token: 'chat.action.border.radius',
+                variable: '--p-chat-action-border-radius',
+                description: 'Border radius of the action buttons of a message'
+            },
+            {
+                name: 'chat.action.color',
+                token: 'chat.action.color',
+                variable: '--p-chat-action-color',
+                description: 'Color of the action buttons of a message'
+            },
+            {
+                name: 'chat.action.hoverColor',
+                token: 'chat.action.hover.color',
+                variable: '--p-chat-action-hover-color',
+                description: 'Hover color of the action buttons of a message'
+            },
+            {
+                name: 'chat.action.pressedColor',
+                token: 'chat.action.pressed.color',
+                variable: '--p-chat-action-pressed-color',
+                description: 'Color of a pressed button of the action buttons of a message'
+            },
+            {
+                name: 'chat.action.focusRing.width',
+                token: 'chat.action.focus.ring.width',
+                variable: '--p-chat-action-focus-ring-width',
+                description: 'Focus ring width of the action buttons of a message'
+            },
+            {
+                name: 'chat.action.focusRing.style',
+                token: 'chat.action.focus.ring.style',
+                variable: '--p-chat-action-focus-ring-style',
+                description: 'Focus ring style of the action buttons of a message'
+            },
+            {
+                name: 'chat.action.focusRing.color',
+                token: 'chat.action.focus.ring.color',
+                variable: '--p-chat-action-focus-ring-color',
+                description: 'Focus ring color of the action buttons of a message'
+            },
+            {
+                name: 'chat.action.focusRing.offset',
+                token: 'chat.action.focus.ring.offset',
+                variable: '--p-chat-action-focus-ring-offset',
+                description: 'Focus ring offset of the action buttons of a message'
+            },
+            {
+                name: 'chat.action.focusRing.shadow',
+                token: 'chat.action.focus.ring.shadow',
+                variable: '--p-chat-action-focus-ring-shadow',
+                description: 'Focus ring shadow of the action buttons of a message'
+            },
+            {
+                name: 'chat.action.hoverBackground',
+                token: 'chat.action.hover.background',
+                variable: '--p-chat-action-hover-background',
+                description: 'Hover background of the action buttons of a message'
+            },
+            {
+                name: 'chat.jumpButton.background',
+                token: 'chat.jump.button.background',
+                variable: '--p-chat-jump-button-background',
+                description: 'Background of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.hoverBackground',
+                token: 'chat.jump.button.hover.background',
+                variable: '--p-chat-jump-button-hover-background',
+                description: 'Hover background of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.borderColor',
+                token: 'chat.jump.button.border.color',
+                variable: '--p-chat-jump-button-border-color',
+                description: 'Border color of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.color',
+                token: 'chat.jump.button.color',
+                variable: '--p-chat-jump-button-color',
+                description: 'Color of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.borderRadius',
+                token: 'chat.jump.button.border.radius',
+                variable: '--p-chat-jump-button-border-radius',
+                description: 'Border radius of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.padding',
+                token: 'chat.jump.button.padding',
+                variable: '--p-chat-jump-button-padding',
+                description: 'Padding of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.gap',
+                token: 'chat.jump.button.gap',
+                variable: '--p-chat-jump-button-gap',
+                description: 'Gap of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.fontSize',
+                token: 'chat.jump.button.font.size',
+                variable: '--p-chat-jump-button-font-size',
+                description: 'Font size of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.shadow',
+                token: 'chat.jump.button.shadow',
+                variable: '--p-chat-jump-button-shadow',
+                description: 'Shadow of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.focusRing.width',
+                token: 'chat.jump.button.focus.ring.width',
+                variable: '--p-chat-jump-button-focus-ring-width',
+                description: 'Focus ring width of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.focusRing.style',
+                token: 'chat.jump.button.focus.ring.style',
+                variable: '--p-chat-jump-button-focus-ring-style',
+                description: 'Focus ring style of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.focusRing.color',
+                token: 'chat.jump.button.focus.ring.color',
+                variable: '--p-chat-jump-button-focus-ring-color',
+                description: 'Focus ring color of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.focusRing.offset',
+                token: 'chat.jump.button.focus.ring.offset',
+                variable: '--p-chat-jump-button-focus-ring-offset',
+                description: 'Focus ring offset of the jump to latest button'
+            },
+            {
+                name: 'chat.jumpButton.focusRing.shadow',
+                token: 'chat.jump.button.focus.ring.shadow',
+                variable: '--p-chat-jump-button-focus-ring-shadow',
+                description: 'Focus ring shadow of the jump to latest button'
+            },
+            {
+                name: 'chat.empty.padding',
+                token: 'chat.empty.padding',
+                variable: '--p-chat-empty-padding',
+                description: 'Padding of the title of the empty state'
+            },
+            {
+                name: 'chat.empty.color',
+                token: 'chat.empty.color',
+                variable: '--p-chat-empty-color',
+                description: 'Color of the title of the empty state'
+            },
+            {
+                name: 'chat.empty.fontSize',
+                token: 'chat.empty.font.size',
+                variable: '--p-chat-empty-font-size',
+                description: 'Font size of the title of the empty state'
+            },
+            {
+                name: 'chat.empty.fontWeight',
+                token: 'chat.empty.font.weight',
+                variable: '--p-chat-empty-font-weight',
+                description: 'Font weight of the title of the empty state'
+            },
+            {
+                name: 'chat.suggestion.background',
+                token: 'chat.suggestion.background',
+                variable: '--p-chat-suggestion-background',
+                description: 'Background of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.hoverBackground',
+                token: 'chat.suggestion.hover.background',
+                variable: '--p-chat-suggestion-hover-background',
+                description: 'Hover background of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.borderColor',
+                token: 'chat.suggestion.border.color',
+                variable: '--p-chat-suggestion-border-color',
+                description: 'Border color of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.color',
+                token: 'chat.suggestion.color',
+                variable: '--p-chat-suggestion-color',
+                description: 'Color of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.borderRadius',
+                token: 'chat.suggestion.border.radius',
+                variable: '--p-chat-suggestion-border-radius',
+                description: 'Border radius of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.padding',
+                token: 'chat.suggestion.padding',
+                variable: '--p-chat-suggestion-padding',
+                description: 'Padding of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.fontSize',
+                token: 'chat.suggestion.font.size',
+                variable: '--p-chat-suggestion-font-size',
+                description: 'Font size of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.gap',
+                token: 'chat.suggestion.gap',
+                variable: '--p-chat-suggestion-gap',
+                description: 'Gap of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.focusRing.width',
+                token: 'chat.suggestion.focus.ring.width',
+                variable: '--p-chat-suggestion-focus-ring-width',
+                description: 'Focus ring width of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.focusRing.style',
+                token: 'chat.suggestion.focus.ring.style',
+                variable: '--p-chat-suggestion-focus-ring-style',
+                description: 'Focus ring style of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.focusRing.color',
+                token: 'chat.suggestion.focus.ring.color',
+                variable: '--p-chat-suggestion-focus-ring-color',
+                description: 'Focus ring color of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.focusRing.offset',
+                token: 'chat.suggestion.focus.ring.offset',
+                variable: '--p-chat-suggestion-focus-ring-offset',
+                description: 'Focus ring offset of a suggestion'
+            },
+            {
+                name: 'chat.suggestion.focusRing.shadow',
+                token: 'chat.suggestion.focus.ring.shadow',
+                variable: '--p-chat-suggestion-focus-ring-shadow',
+                description: 'Focus ring shadow of a suggestion'
+            },
+            {
+                name: 'chat.composer.padding',
+                token: 'chat.composer.padding',
+                variable: '--p-chat-composer-padding',
+                description: 'Padding of the composer'
+            },
+            {
+                name: 'chat.composer.gap',
+                token: 'chat.composer.gap',
+                variable: '--p-chat-composer-gap',
+                description: 'Gap of the composer'
+            },
+            {
+                name: 'chat.composerBox.background',
+                token: 'chat.composer.box.background',
+                variable: '--p-chat-composer-box-background',
+                description: 'Background of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.disabledBackground',
+                token: 'chat.composer.box.disabled.background',
+                variable: '--p-chat-composer-box-disabled-background',
+                description: 'Background when disabled of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.borderColor',
+                token: 'chat.composer.box.border.color',
+                variable: '--p-chat-composer-box-border-color',
+                description: 'Border color of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.hoverBorderColor',
+                token: 'chat.composer.box.hover.border.color',
+                variable: '--p-chat-composer-box-hover-border-color',
+                description: 'Hover border color of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.focusBorderColor',
+                token: 'chat.composer.box.focus.border.color',
+                variable: '--p-chat-composer-box-focus-border-color',
+                description: 'Focus border color of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.borderRadius',
+                token: 'chat.composer.box.border.radius',
+                variable: '--p-chat-composer-box-border-radius',
+                description: 'Border radius of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.padding',
+                token: 'chat.composer.box.padding',
+                variable: '--p-chat-composer-box-padding',
+                description: 'Padding of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.gap',
+                token: 'chat.composer.box.gap',
+                variable: '--p-chat-composer-box-gap',
+                description: 'Gap of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.shadow',
+                token: 'chat.composer.box.shadow',
+                variable: '--p-chat-composer-box-shadow',
+                description: 'Shadow of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.focusRing.width',
+                token: 'chat.composer.box.focus.ring.width',
+                variable: '--p-chat-composer-box-focus-ring-width',
+                description: 'Focus ring width of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.focusRing.style',
+                token: 'chat.composer.box.focus.ring.style',
+                variable: '--p-chat-composer-box-focus-ring-style',
+                description: 'Focus ring style of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.focusRing.color',
+                token: 'chat.composer.box.focus.ring.color',
+                variable: '--p-chat-composer-box-focus-ring-color',
+                description: 'Focus ring color of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.focusRing.offset',
+                token: 'chat.composer.box.focus.ring.offset',
+                variable: '--p-chat-composer-box-focus-ring-offset',
+                description: 'Focus ring offset of the frame of the composer'
+            },
+            {
+                name: 'chat.composerBox.focusRing.shadow',
+                token: 'chat.composer.box.focus.ring.shadow',
+                variable: '--p-chat-composer-box-focus-ring-shadow',
+                description: 'Focus ring shadow of the frame of the composer'
+            },
+            {
+                name: 'chat.input.color',
+                token: 'chat.input.color',
+                variable: '--p-chat-input-color',
+                description: 'Color of the textarea of the composer'
+            },
+            {
+                name: 'chat.input.disabledColor',
+                token: 'chat.input.disabled.color',
+                variable: '--p-chat-input-disabled-color',
+                description: 'Color when disabled of the textarea of the composer'
+            },
+            {
+                name: 'chat.input.placeholderColor',
+                token: 'chat.input.placeholder.color',
+                variable: '--p-chat-input-placeholder-color',
+                description: 'Placeholder color of the textarea of the composer'
+            },
+            {
+                name: 'chat.input.padding',
+                token: 'chat.input.padding',
+                variable: '--p-chat-input-padding',
+                description: 'Padding of the textarea of the composer'
+            },
+            {
+                name: 'chat.input.lineHeight',
+                token: 'chat.input.line.height',
+                variable: '--p-chat-input-line-height',
+                description: 'Line height of the textarea of the composer'
+            },
+            {
+                name: 'chat.input.maxHeight',
+                token: 'chat.input.max.height',
+                variable: '--p-chat-input-max-height',
+                description: 'Maximum height before the textarea scrolls'
+            },
+            {
+                name: 'chat.attachment.color',
+                token: 'chat.attachment.color',
+                variable: '--p-chat-attachment-color',
+                description: 'Color of an attachment'
+            },
+            {
+                name: 'chat.attachment.sizeColor',
+                token: 'chat.attachment.size.color',
+                variable: '--p-chat-attachment-size-color',
+                description: 'Color of the file size of an attachment'
+            },
+            {
+                name: 'chat.attachment.borderRadius',
+                token: 'chat.attachment.border.radius',
+                variable: '--p-chat-attachment-border-radius',
+                description: 'Border radius of an attachment'
+            },
+            {
+                name: 'chat.attachment.padding',
+                token: 'chat.attachment.padding',
+                variable: '--p-chat-attachment-padding',
+                description: 'Padding of an attachment'
+            },
+            {
+                name: 'chat.attachment.gap',
+                token: 'chat.attachment.gap',
+                variable: '--p-chat-attachment-gap',
+                description: 'Gap of an attachment'
+            },
+            {
+                name: 'chat.attachment.fontSize',
+                token: 'chat.attachment.font.size',
+                variable: '--p-chat-attachment-font-size',
+                description: 'Font size of an attachment'
+            },
+            {
+                name: 'chat.attachment.background',
+                token: 'chat.attachment.background',
+                variable: '--p-chat-attachment-background',
+                description: 'Background of an attachment'
+            },
+            {
+                name: 'chat.sendButton.size',
+                token: 'chat.send.button.size',
+                variable: '--p-chat-send-button-size',
+                description: 'Size of the send button'
+            },
+            {
+                name: 'chat.sendButton.iconSize',
+                token: 'chat.send.button.icon.size',
+                variable: '--p-chat-send-button-icon-size',
+                description: 'Size of the icon of the send button'
+            },
+            {
+                name: 'chat.sendButton.borderRadius',
+                token: 'chat.send.button.border.radius',
+                variable: '--p-chat-send-button-border-radius',
+                description: 'Border radius of the send button'
+            },
+            {
+                name: 'chat.sendButton.background',
+                token: 'chat.send.button.background',
+                variable: '--p-chat-send-button-background',
+                description: 'Background of the send button'
+            },
+            {
+                name: 'chat.sendButton.hoverBackground',
+                token: 'chat.send.button.hover.background',
+                variable: '--p-chat-send-button-hover-background',
+                description: 'Hover background of the send button'
+            },
+            {
+                name: 'chat.sendButton.color',
+                token: 'chat.send.button.color',
+                variable: '--p-chat-send-button-color',
+                description: 'Color of the send button'
+            },
+            {
+                name: 'chat.sendButton.focusRing.width',
+                token: 'chat.send.button.focus.ring.width',
+                variable: '--p-chat-send-button-focus-ring-width',
+                description: 'Focus ring width of the send button'
+            },
+            {
+                name: 'chat.sendButton.focusRing.style',
+                token: 'chat.send.button.focus.ring.style',
+                variable: '--p-chat-send-button-focus-ring-style',
+                description: 'Focus ring style of the send button'
+            },
+            {
+                name: 'chat.sendButton.focusRing.color',
+                token: 'chat.send.button.focus.ring.color',
+                variable: '--p-chat-send-button-focus-ring-color',
+                description: 'Focus ring color of the send button'
+            },
+            {
+                name: 'chat.sendButton.focusRing.offset',
+                token: 'chat.send.button.focus.ring.offset',
+                variable: '--p-chat-send-button-focus-ring-offset',
+                description: 'Focus ring offset of the send button'
+            },
+            {
+                name: 'chat.sendButton.focusRing.shadow',
+                token: 'chat.send.button.focus.ring.shadow',
+                variable: '--p-chat-send-button-focus-ring-shadow',
+                description: 'Focus ring shadow of the send button'
+            },
+            {
+                name: 'chat.sendButton.disabledBackground',
+                token: 'chat.send.button.disabled.background',
+                variable: '--p-chat-send-button-disabled-background',
+                description: 'Background when disabled of the send button'
+            },
+            {
+                name: 'chat.sendButton.disabledColor',
+                token: 'chat.send.button.disabled.color',
+                variable: '--p-chat-send-button-disabled-color',
+                description: 'Color when disabled of the send button'
+            },
+            {
+                name: 'chat.editButton.padding',
+                token: 'chat.edit.button.padding',
+                variable: '--p-chat-edit-button-padding',
+                description: 'Padding of the buttons of the edit form'
+            },
+            {
+                name: 'chat.editButton.borderRadius',
+                token: 'chat.edit.button.border.radius',
+                variable: '--p-chat-edit-button-border-radius',
+                description: 'Border radius of the buttons of the edit form'
+            },
+            {
+                name: 'chat.editButton.fontSize',
+                token: 'chat.edit.button.font.size',
+                variable: '--p-chat-edit-button-font-size',
+                description: 'Font size of the buttons of the edit form'
+            },
+            {
+                name: 'chat.editButton.background',
+                token: 'chat.edit.button.background',
+                variable: '--p-chat-edit-button-background',
+                description: 'Background of the buttons of the edit form'
+            },
+            {
+                name: 'chat.editButton.hoverBackground',
+                token: 'chat.edit.button.hover.background',
+                variable: '--p-chat-edit-button-hover-background',
+                description: 'Hover background of the buttons of the edit form'
+            },
+            {
+                name: 'chat.editButton.color',
+                token: 'chat.edit.button.color',
+                variable: '--p-chat-edit-button-color',
+                description: 'Color of the buttons of the edit form'
+            },
+            {
+                name: 'chat.editButton.secondaryColor',
+                token: 'chat.edit.button.secondary.color',
+                variable: '--p-chat-edit-button-secondary-color',
+                description: 'Text color of the cancel button'
+            },
+            {
+                name: 'chat.editButton.secondaryBorderColor',
+                token: 'chat.edit.button.secondary.border.color',
+                variable: '--p-chat-edit-button-secondary-border-color',
+                description: 'Border color of the cancel button'
+            },
+            {
+                name: 'chat.editButton.secondaryHoverBackground',
+                token: 'chat.edit.button.secondary.hover.background',
+                variable: '--p-chat-edit-button-secondary-hover-background',
+                description: 'Hover background of the cancel button'
+            },
+            {
+                name: 'chat.counter.color',
+                token: 'chat.counter.color',
+                variable: '--p-chat-counter-color',
+                description: 'Color of the character counter'
+            },
+            {
+                name: 'chat.counter.fontSize',
+                token: 'chat.counter.font.size',
+                variable: '--p-chat-counter-font-size',
+                description: 'Font size of the character counter'
+            },
+            {
+                name: 'chat.spinner.size',
+                token: 'chat.spinner.size',
+                variable: '--p-chat-spinner-size',
+                description: 'Size of the indicator shown while older messages load'
+            },
+            {
+                name: 'chat.spinner.color',
+                token: 'chat.spinner.color',
+                variable: '--p-chat-spinner-color',
+                description: 'Color of the indicator shown while older messages load'
+            },
+            {
+                name: 'chat.footer.padding',
+                token: 'chat.footer.padding',
+                variable: '--p-chat-footer-padding',
+                description: 'Padding of the footer'
+            },
+            {
+                name: 'chat.footer.color',
+                token: 'chat.footer.color',
+                variable: '--p-chat-footer-color',
+                description: 'Color of the footer'
+            },
+            {
+                name: 'chat.footer.fontSize',
+                token: 'chat.footer.font.size',
+                variable: '--p-chat-footer-font-size',
+                description: 'Font size of the footer'
             }
         ]
     },

@@ -358,6 +358,23 @@ describe('InfiniteScroll', () => {
             expect(feed.scrollTop).toBeGreaterThan(0);
         });
 
+        it('should not keep a short list without more to load at its end once the reader scrolled up', async () => {
+            await create((c) => {
+                c.direction.set('up');
+                c.distance.set(200);
+                c.hasMore.set(false);
+                c.items.set(Array.from({ length: 9 }, (_, i) => i));
+            });
+            await pause(50);
+            expect(feed.scrollTop).toBeGreaterThan(0);
+            feed.scrollTop = 0;
+            feed.dispatchEvent(new Event('scroll'));
+            component.append(1);
+            fixture.detectChanges();
+            await pause(50);
+            expect(feed.scrollTop).toBe(0);
+        });
+
         it('should restore overflow-anchor on destroy', async () => {
             await create((c) => c.direction.set('up'));
             await pause(50);

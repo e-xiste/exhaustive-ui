@@ -15,6 +15,7 @@ import type { ButtonDesignTokens } from './button';
 import type { CardDesignTokens } from './card';
 import type { CarouselDesignTokens } from './carousel';
 import type { CascadeSelectDesignTokens } from './cascadeselect';
+import type { ChatDesignTokens } from './chat';
 import type { CheckboxDesignTokens } from './checkbox';
 import type { ChipDesignTokens } from './chip';
 import type { ColorPickerDesignTokens } from './colorpicker';
@@ -154,6 +155,7 @@ export interface ComponentsDesignTokens {
     card?: CardDesignTokens;
     carousel?: CarouselDesignTokens;
     cascadeselect?: CascadeSelectDesignTokens;
+    chat?: ChatDesignTokens;
     checkbox?: CheckboxDesignTokens;
     chip?: ChipDesignTokens;
     colorpicker?: ColorPickerDesignTokens;

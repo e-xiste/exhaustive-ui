@@ -11,6 +11,7 @@ import type { ButtonPassThrough } from '@exhaustive-ui/core/types/button';
 import type { CardPassThrough } from '@exhaustive-ui/core/types/card';
 import type { CarouselPassThrough } from '@exhaustive-ui/core/types/carousel';
 import type { CascadeSelectPassThrough } from '@exhaustive-ui/core/types/cascadeselect';
+import type { ChatPassThrough } from '@exhaustive-ui/core/types/chat';
 import type { CheckboxPassThrough } from '@exhaustive-ui/core/types/checkbox';
 import type { ChipPassThrough } from '@exhaustive-ui/core/types/chip';
 import type { ColorPickerPassThrough } from '@exhaustive-ui/core/types/colorpicker';
@@ -119,6 +120,7 @@ export interface GlobalPassThrough {
     card?: CardPassThrough;
     carousel?: CarouselPassThrough;
     cascadeSelect?: CascadeSelectPassThrough;
+    chat?: ChatPassThrough;
     checkbox?: CheckboxPassThrough;
     chip?: ChipPassThrough;
     colorPicker?: ColorPickerPassThrough;

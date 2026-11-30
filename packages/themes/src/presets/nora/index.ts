@@ -12,6 +12,7 @@ import button from '@exhaustive-ui/themes/nora/button';
 import card from '@exhaustive-ui/themes/nora/card';
 import carousel from '@exhaustive-ui/themes/nora/carousel';
 import cascadeselect from '@exhaustive-ui/themes/nora/cascadeselect';
+import chat from '@exhaustive-ui/themes/nora/chat';
 import checkbox from '@exhaustive-ui/themes/nora/checkbox';
 import chip from '@exhaustive-ui/themes/nora/chip';
 import colorpicker from '@exhaustive-ui/themes/nora/colorpicker';
@@ -116,6 +117,7 @@ export default {
         card,
         carousel,
         cascadeselect,
+        chat,
         checkbox,
         chip,
         colorpicker,
