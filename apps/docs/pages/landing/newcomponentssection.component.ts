@@ -1,13 +1,19 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AnimateOnScroll } from '@exhaustive-ui/core/animateonscroll';
 import { Button } from '@exhaustive-ui/core/button';
+import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
+import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
 import { FileInputModule } from '@exhaustive-ui/core/fileinput';
+import { ImageCropper, ImageCropperModule } from '@exhaustive-ui/core/imagecropper';
+import { InfiniteScrollEvent, InfiniteScrollModule } from '@exhaustive-ui/core/infinitescroll';
 import { InputChipsModule } from '@exhaustive-ui/core/inputchips';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { KanbanColumn, KanbanModule } from '@exhaustive-ui/core/kanban';
+import { highlightJs, MarkdownModule } from '@exhaustive-ui/core/markdown';
 import { MentionModule, MentionSearchEvent } from '@exhaustive-ui/core/mention';
+import { QRCodeModule } from '@exhaustive-ui/core/qrcode';
 import { RichTextEditorModule, RichTextEditorToolbar } from '@exhaustive-ui/core/richtexteditor';
 import { SchedulerEvent, SchedulerEventChangeEvent, SchedulerModule } from '@exhaustive-ui/core/scheduler';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
@@ -30,6 +36,56 @@ interface NewComponent {
  * a live demo in the `@switch` of the template.
  */
 const NEW_COMPONENTS: NewComponent[] = [
+    {
+        id: 'markdown',
+        name: 'Markdown',
+        route: '/markdown',
+        since: '22.10',
+        wide: true,
+        summary: 'GitHub-flavoured Markdown and streamed AI answers, correct while they stream, cheap to update, rendered on the server, sanitized and accessible.',
+        highlights: ['Streams AI answers token by token', 'GitHub tables, task lists and autolinks', 'Highlighted code with copy and line numbers', 'Heading anchors and a table of contents']
+    },
+    {
+        id: 'commandpalette',
+        name: 'CommandPalette',
+        route: '/commandpalette',
+        since: '22.10',
+        summary: 'A command menu opened with Ctrl+K or ⌘K, with fuzzy search, groups, nested pages and full keyboard support.',
+        highlights: ['Ctrl+K / ⌘K, modal or inline', 'Fuzzy search with highlighted matches', 'Groups, nested pages and recent commands', 'Async search, templates, virtual scroll']
+    },
+    {
+        id: 'qrcode',
+        name: 'QRCode',
+        route: '/qrcode',
+        since: '22.10',
+        summary: 'Crisp QR codes rendered on the server, with a logo, styled modules, an expired state and PNG or SVG export, with no dependency.',
+        highlights: ['SVG or canvas, server-rendered', 'Centre logo with the H level', 'Rounded and dotted styles', 'Expired status with refresh']
+    },
+    {
+        id: 'dashboardgrid',
+        name: 'DashboardGrid',
+        route: '/dashboardgrid',
+        since: '22.10',
+        wide: true,
+        summary: 'Drag-and-drop, resizable dashboards that render on the server, work with the keyboard alone and need no dependency.',
+        highlights: ['Drag, resize and vertical compaction', 'Responsive breakpoints and stacked mobile view', 'Keyboard moves with screen reader announcements', 'CSS grid, zero dependencies']
+    },
+    {
+        id: 'imagecropper',
+        name: 'ImageCropper',
+        route: '/imagecropper',
+        since: '22.10',
+        summary: 'Crop, zoom and rotate images with the mouse, a finger or the keyboard, and get the result as a Blob, with no dependency.',
+        highlights: ['Drag, wheel and pinch zoom, rotation and flip', 'Fixed or free aspect ratio, round avatar crops', 'Cropped image as a Blob or data URL', 'Full keyboard control with announcements']
+    },
+    {
+        id: 'infinitescroll',
+        name: 'InfiniteScroll',
+        route: '/infinitescroll',
+        since: '22.10',
+        summary: 'Load the next page of any list when its end comes into view, with a load more fallback for the keyboard.',
+        highlights: ['Down, or up for chat history', 'Keeps the scroll position stable', 'Load more button fallback', 'Announced to screen readers']
+    },
     {
         id: 'scheduler',
         name: 'Scheduler',
@@ -93,7 +149,28 @@ const NEW_COMPONENTS: NewComponent[] = [
 @Component({
     selector: 'new-components-section',
     standalone: true,
-    imports: [FormsModule, RouterModule, AnimateOnScroll, Button, FileInputModule, InputChipsModule, InputText, KanbanModule, MentionModule, RichTextEditorModule, SchedulerModule, SelectButton, Tag, TourModule],
+    imports: [
+        FormsModule,
+        RouterModule,
+        AnimateOnScroll,
+        Button,
+        CommandPaletteModule,
+        DashboardGridModule,
+        FileInputModule,
+        ImageCropperModule,
+        InfiniteScrollModule,
+        MarkdownModule,
+        QRCodeModule,
+        InputChipsModule,
+        InputText,
+        KanbanModule,
+        MentionModule,
+        RichTextEditorModule,
+        SchedulerModule,
+        SelectButton,
+        Tag,
+        TourModule
+    ],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <section class="landing-new-components py-20">
@@ -117,6 +194,66 @@ const NEW_COMPONENTS: NewComponent[] = [
                         </div>
                         <div class="new-component-demo">
                             @switch (component.id) {
+                                @case ('markdown') {
+                                    <div class="flex flex-wrap items-center gap-3 mb-4">
+                                        <p-button [label]="streaming() ? 'Stop' : 'Replay the answer'" [icon]="streaming() ? 'pi pi-stop' : 'pi pi-replay'" size="small" (onClick)="streaming() ? stopAnswer() : startAnswer()" />
+                                        <span class="text-sm text-surface-600 dark:text-surface-300">{{ streaming() ? 'Generating…' : 'Answer complete' }}</span>
+                                    </div>
+                                    <div class="p-4 rounded-border border border-surface new-component-markdown">
+                                        <p-markdown [value]="answerText()" [streaming]="streaming()" [highlighter]="highlighter" linkTarget="_blank" />
+                                    </div>
+                                }
+                                @case ('commandpalette') {
+                                    <p-command-palette [items]="commands" [inline]="true" [shortcut]="false" scrollHeight="15rem" ariaLabel="Commands" />
+                                    <p class="mb-0 mt-4 text-sm text-surface-600 dark:text-surface-300">Last command: {{ lastCommand() }}. Try typing “tsb”.</p>
+                                }
+                                @case ('qrcode') {
+                                    <div class="flex flex-col items-center gap-4">
+                                        <input pInputText [(ngModel)]="qrValue" aria-label="Text of the QR code" class="w-full" />
+                                        <p-qr-code [value]="qrValue" icon="/logo-icon.svg" moduleStyle="rounded" finderStyle="rounded" [size]="176" />
+                                    </div>
+                                }
+                                @case ('dashboardgrid') {
+                                    <p-dashboard-grid [(layout)]="dashboard" [editable]="true" [rowHeight]="56" ariaLabel="Sample dashboard">
+                                        <ng-template [pDashboardGridItem]="dashboard" let-tile>
+                                            <span class="text-sm text-surface-600 dark:text-surface-300">{{ tile.label }}</span>
+                                            <span class="text-2xl font-semibold">{{ tile.data }}</span>
+                                        </ng-template>
+                                    </p-dashboard-grid>
+                                    <p class="mb-0 mt-4 text-sm text-surface-600 dark:text-surface-300">Drag a tile, resize it by its corner, or focus it and press Space, then the arrow keys.</p>
+                                }
+                                @case ('imagecropper') {
+                                    <div class="flex flex-col sm:flex-row gap-4 items-center">
+                                        <p-image-cropper class="flex-1 w-full" src="/demo/galleria/galleria1.jpg" [aspectRatio]="1" cropShape="round" (cropChange)="updatePreview()" ariaLabel="Crop the photo" />
+                                        @if (preview()) {
+                                            <img [src]="preview()" alt="Preview of the cropped photo" class="w-24 h-24 rounded-full border border-surface" />
+                                        }
+                                    </div>
+                                }
+                                @case ('infinitescroll') {
+                                    <div
+                                        pInfiniteScroll
+                                        itemSelector="article"
+                                        [loading]="feedLoading()"
+                                        [hasMore]="feedHasMore()"
+                                        (scrolled)="loadFeed($event)"
+                                        role="feed"
+                                        aria-label="Articles"
+                                        class="h-64 overflow-auto border border-surface rounded-border"
+                                    >
+                                        @for (article of feed(); track article) {
+                                            <article tabindex="0" [attr.aria-posinset]="article" [attr.aria-setsize]="feedHasMore() ? -1 : feed().length" class="px-4 py-3 border-b border-surface">
+                                                <span class="font-medium">Article {{ article }}</span>
+                                            </article>
+                                        }
+                                        @if (feedLoading()) {
+                                            <div class="flex items-center justify-center gap-2 p-4 text-surface-600 dark:text-surface-300"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Loading...</div>
+                                        }
+                                        @if (!feedHasMore()) {
+                                            <div class="p-4 text-center text-surface-600 dark:text-surface-300">You have seen all 60 articles.</div>
+                                        }
+                                    </div>
+                                }
                                 @case ('scheduler') {
                                     <p-scheduler [events]="events()" [editable]="true" view="week" [scrollToHour]="8" scrollHeight="26rem" (onEventChange)="moveEvent($event)" ariaLabel="Team calendar" />
                                 }
@@ -179,6 +316,109 @@ const NEW_COMPONENTS: NewComponent[] = [
 export class NewComponentsSectionComponent {
     readonly components = NEW_COMPONENTS.slice(0, 6);
 
+    readonly highlighter = highlightJs(() => import('highlight.js/lib/common'));
+
+    readonly answerText = signal(ANSWER);
+
+    readonly streaming = signal(false);
+
+    private answerTimer?: ReturnType<typeof setInterval>;
+
+    readonly lastCommand = signal('none');
+
+    readonly commands: CommandPaletteItem[] = [
+        {
+            label: 'File',
+            items: [
+                { label: 'New File', icon: 'pi pi-file', shortcut: 'Ctrl+N', command: () => this.lastCommand.set('New File') },
+                { label: 'Open Folder', icon: 'pi pi-folder-open', command: () => this.lastCommand.set('Open Folder') },
+                { label: 'Save All', icon: 'pi pi-save', shortcut: 'Ctrl+S', command: () => this.lastCommand.set('Save All') }
+            ]
+        },
+        {
+            label: 'View',
+            items: [
+                { label: 'Toggle Sidebar', icon: 'pi pi-bars', command: () => this.lastCommand.set('Toggle Sidebar') },
+                { label: 'Toggle Dark Mode', icon: 'pi pi-moon', keywords: ['theme'], command: () => this.lastCommand.set('Toggle Dark Mode') },
+                { label: 'Share', icon: 'pi pi-share-alt', keywords: ['link', 'invite'], command: () => this.lastCommand.set('Share') }
+            ]
+        }
+    ];
+
+    qrValue = 'https://exhaustive-ui.com';
+
+    dashboard: DashboardGridItem[] = [
+        { id: 'revenue', label: 'Revenue', data: '$48.2k', x: 0, y: 0, w: 6, h: 2 },
+        { id: 'users', label: 'Active users', data: '1,284', x: 6, y: 0, w: 3, h: 2 },
+        { id: 'orders', label: 'Orders', data: '312', x: 9, y: 0, w: 3, h: 2 },
+        { id: 'uptime', label: 'Uptime', data: '99.98%', x: 0, y: 2, w: 4, h: 2 },
+        { id: 'tickets', label: 'Open tickets', data: '17', x: 4, y: 2, w: 4, h: 2 },
+        { id: 'nps', label: 'NPS', data: '62', x: 8, y: 2, w: 4, h: 2 }
+    ];
+
+    readonly cropper = viewChild(ImageCropper);
+
+    readonly preview = signal<string | null>(null);
+
+    private previewPending = false;
+
+    readonly feed = signal<number[]>([]);
+
+    readonly feedLoading = signal(false);
+
+    readonly feedHasMore = signal(true);
+
+    private feedTimer?: ReturnType<typeof setTimeout>;
+
+    constructor() {
+        inject(DestroyRef).onDestroy(() => {
+            clearInterval(this.answerTimer);
+            clearTimeout(this.feedTimer);
+        });
+    }
+
+    startAnswer() {
+        this.stopAnswer();
+        let index = 0;
+        this.answerText.set('');
+        this.streaming.set(true);
+        this.answerTimer = setInterval(() => {
+            index = Math.min(ANSWER.length, index + 4 + Math.floor(Math.random() * 8));
+            this.answerText.set(ANSWER.slice(0, index));
+            if (index === ANSWER.length) this.stopAnswer();
+        }, 40);
+    }
+
+    stopAnswer() {
+        clearInterval(this.answerTimer);
+        this.answerTimer = undefined;
+        this.streaming.set(false);
+    }
+
+    updatePreview() {
+        // one thumbnail per frame, however often the crop changes
+        if (this.previewPending) return;
+        this.previewPending = true;
+        requestAnimationFrame(async () => {
+            this.previewPending = false;
+            try {
+                this.preview.set((await this.cropper()?.getCroppedDataUrl({ maxWidth: 96 })) ?? null);
+            } catch {
+                this.preview.set(null);
+            }
+        });
+    }
+
+    loadFeed(event: InfiniteScrollEvent) {
+        this.feedLoading.set(true);
+        // a request to the server, simulated with a timer
+        this.feedTimer = setTimeout(() => {
+            this.feed.update((articles) => [...articles, ...Array.from({ length: 12 }, (_, i) => event.itemCount + i + 1)]);
+            this.feedHasMore.set(this.feed().length < 60);
+            this.feedLoading.set(false);
+        }, 500);
+    }
+
     readonly fileInputVariants = [
         { label: 'List', value: 'list' },
         { label: 'Images', value: 'images' },
@@ -238,6 +478,27 @@ export class NewComponentsSectionComponent {
         this.mentionSuggestions = values.filter((value) => value.startsWith(event.query.toLowerCase()));
     }
 }
+
+const ANSWER = [
+    'To **debounce** a search box with Angular signals:',
+    '',
+    '1. Keep the query in a `signal`',
+    '2. Load the results with a `resource`',
+    '',
+    '```ts',
+    "query = signal('');",
+    '',
+    'results = resource({',
+    '    params: () => this.query(),',
+    '    loader: ({ params, abortSignal }) => fetch(`/api/search?q=${params}`, { signal: abortSignal }).then((r) => r.json())',
+    '});',
+    '```',
+    '',
+    '| Approach | Cancels stale requests |',
+    '| --- | :---: |',
+    '| `resource` | Yes |',
+    '| `setTimeout` only | No |'
+].join('\n');
 
 const USERS = ['amyelsner', 'annafali', 'asiyajavayant', 'bernardodominic', 'elwinsharvill', 'ionibowcher', 'ivanmagalhaes', 'onyamalimba', 'stephenshaw', 'xuxuefeng'];
 
