@@ -1,0 +1,60 @@
+import { AppCode } from '@/components/doc/app.code';
+import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { Code } from '@/domain/code';
+import { Component } from '@angular/core';
+
+@Component({
+    selector: 'accessibility-doc',
+    standalone: true,
+    imports: [AppCode, AppDocSectionText],
+    template: ` <div>
+        <app-docsectiontext>
+            <h3>Screen Reader</h3>
+            <p>
+                The code, an SVG or a canvas, has the <i>img</i> role and the accessible name "QR code", the <i>qrcode</i> text of <i>labels</i>. <i>ariaLabel</i> replaces it, for example with what the code is for, and <i>ariaLabelledBy</i> refers to
+                a visible caption. <i>includeValueInLabel</i> adds the encoded value to the name, "QR code: https://exhaustive-ui.com", so that a screen reader user gets the link without scanning; leave it off for a secret such as an authenticator
+                key, or for a long value.
+            </p>
+            <p>
+                The status overlay is announced: a polite live region reads "Loading", "QR code expired" or "Scanned" when the status changes, the code describes itself with the same text through <i>aria-describedby</i> and is marked
+                <i>aria-busy</i> while loading. The refresh button of an expired code is labelled by its visible text. When it disappears with the status, the focus moves to the code instead of being lost. The icon and the spinner are hidden from
+                assistive technologies. Every text can be translated through <i>labels</i>.
+            </p>
+            <p>The code keeps dark modules on a light background in dark mode, the contrast scanners need; the overlay follows the color scheme. Its fade in is disabled when the user prefers reduced motion.</p>
+        </app-docsectiontext>
+
+        <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>
+
+        <h3>Keyboard Support</h3>
+        <p>The code itself is not focusable. The refresh button of an expired code is in the tab order.</p>
+        <div class="doc-tablewrapper">
+            <table class="doc-table">
+                <thead>
+                    <tr>
+                        <th>Key</th>
+                        <th>Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><i>tab</i></td>
+                        <td>Moves focus to the refresh button of an expired code.</td>
+                    </tr>
+                    <tr>
+                        <td><i>enter</i> / <i>space</i></td>
+                        <td>Activates the refresh button, which emits <i>onRefresh</i>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>`
+})
+export class AccessibilityDoc {
+    code: Code = {
+        html: `<p-qrcode value="https://exhaustive-ui.com" [includeValueInLabel]="true" />
+
+<p-qrcode [value]="otpauthUrl" ariaLabel="Scan with your authenticator app" />
+
+<p-qrcode [value]="url" status="expired" [labels]="{ qrcode: 'Code QR', expired: 'Code expiré', refresh: 'Actualiser' }" />`
+    };
+}

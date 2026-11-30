@@ -9,6 +9,11 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 ### Features
 
 - **mcp:** a Dockerfile for the MCP server, in `packages/mcp`.
+- **qrcode:** new `QRCode` component (`p-qrcode`) that encodes a `value` into a QR code, with no dependency: the encoder of Project Nayuki (MIT) is vendored, with numeric, alphanumeric and UTF-8 modes and the smallest version that fits. `errorCorrectionLevel` L, M, Q or H, `size` in pixels, `margin` for the quiet zone, `foreground` and `background` colors that default to design tokens and stay dark on light in dark mode, so that scanners read the code. It is an inline SVG, rendered on the server, or a canvas with `type="canvas"`. An `icon` URL or template in the center removes the modules behind it and forces the H level; `moduleStyle` draws square, rounded or dotted modules and `finderStyle` rounded finder patterns. `status` covers the code with a loading, expired or scanned overlay, the expired one with a refresh button that emits `onRefresh`, and a `status` template. `toDataURL()` and `download()` export a PNG or an SVG. The code has the `img` role and a replaceable "QR code" name, optionally followed by the value, and the status changes are announced. Theming through the new `qrcode` design tokens in the four presets.
+
+### Documentation
+
+- **qrcode:** documentation page with 9 sections, the API reference and the pass-through options.
 
 ## 22.9.1 (2026-11-25)
 

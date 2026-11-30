@@ -63,6 +63,7 @@ import picklist from '@exhaustive-ui/themes/nora/picklist';
 import popover from '@exhaustive-ui/themes/nora/popover';
 import progressbar from '@exhaustive-ui/themes/nora/progressbar';
 import progressspinner from '@exhaustive-ui/themes/nora/progressspinner';
+import qrcode from '@exhaustive-ui/themes/nora/qrcode';
 import radiobutton from '@exhaustive-ui/themes/nora/radiobutton';
 import rating from '@exhaustive-ui/themes/nora/rating';
 import richtexteditor from '@exhaustive-ui/themes/nora/richtexteditor';
@@ -161,6 +162,7 @@ export default {
         picklist,
         progressbar,
         progressspinner,
+        qrcode,
         radiobutton,
         rating,
         richtexteditor,

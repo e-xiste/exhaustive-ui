@@ -190,6 +190,9 @@ export * as ProgressBarStyle from '@exhaustive-ui/styles/progressbar';
 // ProgressSpinner
 export * as ProgressSpinnerStyle from '@exhaustive-ui/styles/progressspinner';
 
+// QRCode
+export * as QRCodeStyle from '@exhaustive-ui/styles/qrcode';
+
 // RadioButton
 export * as RadioButtonStyle from '@exhaustive-ui/styles/radiobutton';
 

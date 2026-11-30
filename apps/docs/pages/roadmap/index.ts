@@ -98,6 +98,7 @@ export class RoadmapDemo {
                     'Scheduler, a free event calendar with month, week, day and agenda views, drag and drop and keyboard editing',
                     'RichTextEditor, a new rich text editor built on Tiptap, with an accessible themed toolbar, HTML or JSON values and a character limit',
                     'Kanban, a free task board with work in progress limits, drop rules and keyboard and screen reader dragging',
+                    'QRCode, a new component that draws QR codes as SVG or canvas, with a logo, module styles, an expired status and PNG or SVG downloads',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

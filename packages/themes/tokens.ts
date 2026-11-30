@@ -72,6 +72,7 @@ export interface Tokens {
     popover: TokenMetaData;
     progressbar: TokenMetaData;
     progressspinner: TokenMetaData;
+    qrcode: TokenMetaData;
     radiobutton: TokenMetaData;
     rating: TokenMetaData;
     richtexteditor: TokenMetaData;
@@ -10753,6 +10754,95 @@ export default {
                 token: 'progressspinner.color.four',
                 variable: '--p-progressspinner-color-four',
                 description: 'Color four of root'
+            }
+        ]
+    },
+    qrcode: {
+        description: 'QRCode Design Tokens',
+        tokens: [
+            {
+                name: 'qrcode.root.foreground',
+                token: 'qrcode.foreground',
+                variable: '--p-qrcode-foreground',
+                description: 'Color of the dark modules of root'
+            },
+            {
+                name: 'qrcode.root.background',
+                token: 'qrcode.background',
+                variable: '--p-qrcode-background',
+                description: 'Color of the light modules and the quiet zone of root'
+            },
+            {
+                name: 'qrcode.root.borderRadius',
+                token: 'qrcode.border.radius',
+                variable: '--p-qrcode-border-radius',
+                description: 'Border radius of root'
+            },
+            {
+                name: 'qrcode.root.transitionDuration',
+                token: 'qrcode.transition.duration',
+                variable: '--p-qrcode-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'qrcode.icon.borderRadius',
+                token: 'qrcode.icon.border.radius',
+                variable: '--p-qrcode-icon-border-radius',
+                description: 'Border radius of icon'
+            },
+            {
+                name: 'qrcode.overlay.background',
+                token: 'qrcode.overlay.background',
+                variable: '--p-qrcode-overlay-background',
+                description: 'Background of overlay'
+            },
+            {
+                name: 'qrcode.overlay.color',
+                token: 'qrcode.overlay.color',
+                variable: '--p-qrcode-overlay-color',
+                description: 'Color of overlay'
+            },
+            {
+                name: 'qrcode.overlay.gap',
+                token: 'qrcode.overlay.gap',
+                variable: '--p-qrcode-overlay-gap',
+                description: 'Gap of overlay'
+            },
+            {
+                name: 'qrcode.overlay.padding',
+                token: 'qrcode.overlay.padding',
+                variable: '--p-qrcode-overlay-padding',
+                description: 'Padding of overlay'
+            },
+            {
+                name: 'qrcode.overlay.fontSize',
+                token: 'qrcode.overlay.font.size',
+                variable: '--p-qrcode-overlay-font-size',
+                description: 'Font size of overlay'
+            },
+            {
+                name: 'qrcode.overlay.fontWeight',
+                token: 'qrcode.overlay.font.weight',
+                variable: '--p-qrcode-overlay-font-weight',
+                description: 'Font weight of overlay'
+            },
+            {
+                name: 'qrcode.statusIcon.size',
+                token: 'qrcode.status.icon.size',
+                variable: '--p-qrcode-status-icon-size',
+                description: 'Size of status icon'
+            },
+            {
+                name: 'qrcode.statusIcon.color',
+                token: 'qrcode.status.icon.color',
+                variable: '--p-qrcode-status-icon-color',
+                description: 'Color of status icon'
+            },
+            {
+                name: 'qrcode.statusIcon.scannedColor',
+                token: 'qrcode.status.icon.scanned.color',
+                variable: '--p-qrcode-status-icon-scanned-color',
+                description: 'Scanned color of status icon'
             }
         ]
     },
