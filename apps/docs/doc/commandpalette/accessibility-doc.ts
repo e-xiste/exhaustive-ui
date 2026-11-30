@@ -82,9 +82,9 @@ import { Component } from '@angular/core';
 })
 export class AccessibilityDoc {
     code: Code = {
-        html: `<p-commandpalette [items]="items" [labels]="{ title: 'Commandes', inputLabel: 'Rechercher une commande', resultsMessage: '{0} résultats' }" />
+        html: `<p-command-palette [items]="items" [labels]="{ title: 'Commandes', inputLabel: 'Rechercher une commande', resultsMessage: '{0} résultats' }" />
 
 <span id="launcher-label">Launcher</span>
-<p-commandpalette inline [items]="items" ariaLabelledBy="launcher-label" />`
+<p-command-palette inline [items]="items" ariaLabelledBy="launcher-label" />`
     };
 }

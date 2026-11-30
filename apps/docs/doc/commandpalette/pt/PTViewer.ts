@@ -9,7 +9,7 @@ import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/co
     imports: [AppDocPtViewer, CommandPaletteModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-commandpalette inline [items]="items" [shortcut]="false" scrollHeight="12rem" class="w-full" />
+            <p-command-palette inline [items]="items" [shortcut]="false" scrollHeight="12rem" class="w-full" />
         </app-docptviewer>
     `
 })

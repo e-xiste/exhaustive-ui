@@ -42,7 +42,7 @@ const buildItems = (): CommandPaletteItem[] => [
     imports: [CommandPalette],
     template: `
         <button id="opener">Open</button>
-        <p-commandpalette
+        <p-command-palette
             [items]="items()"
             [(visible)]="visible"
             [(query)]="query"
@@ -75,7 +75,7 @@ class ModalHost {
 @Component({
     standalone: true,
     imports: [CommandPalette],
-    template: `<p-commandpalette inline [items]="items()" [filter]="filter()" [shouldFilter]="shouldFilter()" [loading]="loading()" [delay]="delay()" [showHints]="showHints()" [labels]="labels()" (onSearch)="searches.push($event)" />`
+    template: `<p-command-palette inline [items]="items()" [filter]="filter()" [shouldFilter]="shouldFilter()" [loading]="loading()" [delay]="delay()" [showHints]="showHints()" [labels]="labels()" (onSearch)="searches.push($event)" />`
 })
 class InlineHost {
     items = signal<CommandPaletteItem[]>(buildItems());
@@ -92,7 +92,7 @@ class InlineHost {
     standalone: true,
     imports: [CommandPalette],
     template: `
-        <p-commandpalette inline [items]="items">
+        <p-command-palette inline [items]="items">
             <ng-template #item let-item let-active="active" let-segments="segments">
                 <span class="custom-item" [attr.data-active]="active">{{ item.label }}:{{ segments.length }}</span>
             </ng-template>
@@ -108,7 +108,7 @@ class InlineHost {
             <ng-template #footer let-page="page"
                 ><div class="custom-footer">{{ page?.label ?? 'root' }}</div></ng-template
             >
-        </p-commandpalette>
+        </p-command-palette>
     `
 })
 class TemplatesHost {
@@ -118,7 +118,7 @@ class TemplatesHost {
 @Component({
     standalone: true,
     imports: [CommandPalette],
-    template: `<p-commandpalette inline [items]="items" virtualScroll [virtualScrollItemSize]="36" scrollHeight="180px" [pt]="pt" />`
+    template: `<p-command-palette inline [items]="items" virtualScroll [virtualScrollItemSize]="36" scrollHeight="180px" [pt]="pt" />`
 })
 class VirtualHost {
     items: CommandPaletteItem[] = [{ label: 'Many', items: Array.from({ length: 500 }, (_, i) => ({ id: `cmd-${i}`, label: `Command ${i}` })) }];
@@ -231,7 +231,7 @@ describe('CommandPalette', () => {
     describe('Opening', () => {
         it('should render nothing until opened', () => {
             expect(document.querySelector('.p-commandpalette-dialog')).toBeNull();
-            expect(fixture.nativeElement.querySelector('p-commandpalette').classList).toContain('p-commandpalette');
+            expect(fixture.nativeElement.querySelector('p-command-palette').classList).toContain('p-commandpalette');
         });
 
         it('should open on Ctrl+K and Cmd+K, and close on the same shortcut', async () => {
@@ -664,7 +664,7 @@ describe('CommandPalette', () => {
         afterEach(() => inline.destroy());
 
         it('should render in place without a dialog', () => {
-            expect(el.querySelector('p-commandpalette')?.classList).toContain('p-commandpalette-inline');
+            expect(el.querySelector('p-command-palette')?.classList).toContain('p-commandpalette-inline');
             expect(el.querySelector('.p-dialog')).toBeNull();
             expect(labels(el)).toHaveLength(6);
             expect(el.querySelector('.p-commandpalette-footer')?.textContent).not.toContain('to close');
@@ -784,7 +784,7 @@ describe('CommandPalette', () => {
             @Component({
                 standalone: true,
                 imports: [CommandPalette],
-                template: `<p-commandpalette inline [items]="items" [pt]="{ root: { 'data-root': 'yes' }, input: { 'data-input': 'yes' }, option: { 'data-option': 'yes' }, footer: { 'data-footer': 'yes' } }" />`
+                template: `<p-command-palette inline [items]="items" [pt]="{ root: { 'data-root': 'yes' }, input: { 'data-input': 'yes' }, option: { 'data-option': 'yes' }, footer: { 'data-footer': 'yes' } }" />`
             })
             class PtHost {
                 items = buildItems();
@@ -792,7 +792,7 @@ describe('CommandPalette', () => {
             const f = TestBed.createComponent(PtHost);
             await settle(f);
             const el = f.nativeElement as HTMLElement;
-            expect(el.querySelector('p-commandpalette')?.getAttribute('data-root')).toBe('yes');
+            expect(el.querySelector('p-command-palette')?.getAttribute('data-root')).toBe('yes');
             expect(input(el).getAttribute('data-input')).toBe('yes');
             expect(options(el)[0].getAttribute('data-option')).toBe('yes');
             expect(el.querySelector('.p-commandpalette-footer')?.getAttribute('data-footer')).toBe('yes');
@@ -804,7 +804,7 @@ describe('CommandPalette', () => {
             @Component({
                 standalone: true,
                 imports: [CommandPalette],
-                template: `<p-commandpalette inline [unstyled]="true" [items]="items" />`
+                template: `<p-command-palette inline [unstyled]="true" [items]="items" />`
             })
             class UnstyledHost {
                 items = buildItems();

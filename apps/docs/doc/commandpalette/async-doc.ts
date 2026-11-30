@@ -15,7 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card">
-            <p-commandpalette inline [items]="items()" [shouldFilter]="false" [loading]="loading()" [delay]="250" (onSearch)="search($event)" [shortcut]="false" placeholder="Search a country" scrollHeight="14rem" />
+            <p-command-palette inline [items]="items()" [shouldFilter]="false" [loading]="loading()" [delay]="250" (onSearch)="search($event)" [shortcut]="false" placeholder="Search a country" scrollHeight="14rem" />
         </div>
         <app-code></app-code>
     `

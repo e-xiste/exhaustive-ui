@@ -18,7 +18,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card flex flex-col items-center gap-4">
             <p-button label="Open" icon="pi pi-sitemap" severity="secondary" (onClick)="visible.set(true)" />
             <p class="m-0 text-muted-color">Theme: {{ theme() }}, language: {{ language() }}</p>
-            <p-commandpalette [items]="items" [(visible)]="visible" [shortcut]="false" />
+            <p-command-palette [items]="items" [(visible)]="visible" [shortcut]="false" />
         </div>
         <app-code></app-code>
     `
