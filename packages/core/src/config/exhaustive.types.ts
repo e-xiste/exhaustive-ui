@@ -56,6 +56,7 @@ import type { PanelMenuPassThrough } from '@exhaustive-ui/core/types/panelmenu';
 import type { PopoverPassThrough } from '@exhaustive-ui/core/types/popover';
 import type { ProgressBarPassThrough } from '@exhaustive-ui/core/types/progressbar';
 import type { ProgressSpinnerPassThrough } from '@exhaustive-ui/core/types/progressspinner';
+import type { QRCodePassThrough } from '@exhaustive-ui/core/types/qrcode';
 import type { RadioButtonPassThrough } from '@exhaustive-ui/core/types/radiobutton';
 import type { RatingPassThrough } from '@exhaustive-ui/core/types/rating';
 import type { RichTextEditorPassThrough } from '@exhaustive-ui/core/types/richtexteditor';
@@ -157,6 +158,7 @@ export interface GlobalPassThrough {
     overlayBadge?: OverlayBadgePassThrough;
     progressBar?: ProgressBarPassThrough;
     progressSpinner?: ProgressSpinnerPassThrough;
+    qrcode?: QRCodePassThrough;
     radioButton?: RadioButtonPassThrough;
     rating?: RatingPassThrough;
     richTextEditor?: RichTextEditorPassThrough;

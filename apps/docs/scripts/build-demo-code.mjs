@@ -130,6 +130,7 @@ const SELECTOR_TO_MODULE = {
     'p-popover': 'PopoverModule',
     'p-progress-bar': 'ProgressBarModule',
     'p-progress-spinner': 'ProgressSpinnerModule',
+    'p-qrcode': 'QRCodeModule',
     'p-radio-button': 'RadioButtonModule',
     'p-rating': 'RatingModule',
     'p-rich-text-editor': 'RichTextEditorModule',

@@ -24,6 +24,8 @@ export const COMPONENT_ALIASES: Record<string, string> = {
     'task-board': 'kanban',
     taskboard: 'kanban',
     overlaypanel: 'popover',
+    'qr-code': 'qrcode',
+    qr: 'qrcode',
     'rich-text-editor': 'richtexteditor',
     rte: 'richtexteditor',
     sidebar: 'drawer',

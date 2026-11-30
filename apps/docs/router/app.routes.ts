@@ -210,6 +210,7 @@ export const routes: Routes = [
                 path: 'progressspinner',
                 loadChildren: () => import('@/pages/progressspinner/routes')
             },
+            { path: 'qrcode', loadChildren: () => import('@/pages/qrcode/routes') },
             {
                 path: 'radiobutton',
                 loadChildren: () => import('@/pages/radiobutton/routes')

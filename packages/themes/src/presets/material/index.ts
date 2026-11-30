@@ -63,6 +63,7 @@ import picklist from '@exhaustive-ui/themes/material/picklist';
 import popover from '@exhaustive-ui/themes/material/popover';
 import progressbar from '@exhaustive-ui/themes/material/progressbar';
 import progressspinner from '@exhaustive-ui/themes/material/progressspinner';
+import qrcode from '@exhaustive-ui/themes/material/qrcode';
 import radiobutton from '@exhaustive-ui/themes/material/radiobutton';
 import rating from '@exhaustive-ui/themes/material/rating';
 import richtexteditor from '@exhaustive-ui/themes/material/richtexteditor';
@@ -161,6 +162,7 @@ export default {
         picklist,
         progressbar,
         progressspinner,
+        qrcode,
         radiobutton,
         rating,
         richtexteditor,

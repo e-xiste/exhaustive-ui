@@ -64,6 +64,7 @@ import picklist from '@exhaustive-ui/themes/aura/picklist';
 import popover from '@exhaustive-ui/themes/aura/popover';
 import progressbar from '@exhaustive-ui/themes/aura/progressbar';
 import progressspinner from '@exhaustive-ui/themes/aura/progressspinner';
+import qrcode from '@exhaustive-ui/themes/aura/qrcode';
 import radiobutton from '@exhaustive-ui/themes/aura/radiobutton';
 import rating from '@exhaustive-ui/themes/aura/rating';
 import richtexteditor from '@exhaustive-ui/themes/aura/richtexteditor';
@@ -162,6 +163,7 @@ export default {
         popover,
         progressbar,
         progressspinner,
+        qrcode,
         radiobutton,
         rating,
         richtexteditor,

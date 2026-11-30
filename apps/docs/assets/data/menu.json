@@ -497,6 +497,10 @@
                             "routerLink": "/progressspinner"
                         },
                         {
+                            "name": "QRCode",
+                            "routerLink": "/qrcode"
+                        },
+                        {
                             "name": "Ripple",
                             "routerLink": "/ripple"
                         },

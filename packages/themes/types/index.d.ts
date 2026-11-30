@@ -66,6 +66,7 @@ import type { PickListDesignTokens } from './picklist';
 import type { PopoverDesignTokens } from './popover';
 import type { ProgressBarDesignTokens } from './progressbar';
 import type { ProgressSpinnerDesignTokens } from './progressspinner';
+import type { QRCodeDesignTokens } from './qrcode';
 import type { RadioButtonDesignTokens } from './radiobutton';
 import type { RatingDesignTokens } from './rating';
 import type { RichTextEditorDesignTokens } from './richtexteditor';
@@ -200,6 +201,7 @@ export interface ComponentsDesignTokens {
     popover?: PopoverDesignTokens;
     progressbar?: ProgressBarDesignTokens;
     progressspinner?: ProgressSpinnerDesignTokens;
+    qrcode?: QRCodeDesignTokens;
     radiobutton?: RadioButtonDesignTokens;
     rating?: RatingDesignTokens;
     richtexteditor?: RichTextEditorDesignTokens;

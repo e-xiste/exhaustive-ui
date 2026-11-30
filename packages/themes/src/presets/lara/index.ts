@@ -63,6 +63,7 @@ import picklist from '@exhaustive-ui/themes/lara/picklist';
 import popover from '@exhaustive-ui/themes/lara/popover';
 import progressbar from '@exhaustive-ui/themes/lara/progressbar';
 import progressspinner from '@exhaustive-ui/themes/lara/progressspinner';
+import qrcode from '@exhaustive-ui/themes/lara/qrcode';
 import radiobutton from '@exhaustive-ui/themes/lara/radiobutton';
 import rating from '@exhaustive-ui/themes/lara/rating';
 import richtexteditor from '@exhaustive-ui/themes/lara/richtexteditor';
@@ -161,6 +162,7 @@ export default {
         picklist,
         progressbar,
         progressspinner,
+        qrcode,
         radiobutton,
         rating,
         richtexteditor,
