@@ -124,6 +124,22 @@ describe('FileInput', () => {
             expect(input.hasAttribute('webkitdirectory')).toBe(true);
         });
 
+        it('should keep the visible text in the accessible name with ariaLabelledBy', async () => {
+            fixture.componentRef.setInput('ariaLabelledBy', 'receipts-label');
+            await render();
+            const dropzone = host.querySelector('.p-fileinput-dropzone') as HTMLElement;
+            const label = host.querySelector('.p-fileinput-label') as HTMLElement;
+            expect(dropzone.getAttribute('aria-labelledby')).toBe(`receipts-label ${label.id}`);
+            expect(label.textContent).toContain('Drop files here or');
+
+            fixture.componentRef.setInput('variant', 'images');
+            await render();
+            const add = host.querySelector('.p-fileinput-add') as HTMLElement;
+            const [external, own] = add.getAttribute('aria-labelledby')!.split(' ');
+            expect(external).toBe('receipts-label');
+            expect(document.getElementById(own)?.textContent).toBe('Add');
+        });
+
         it('should apply the size classes', async () => {
             fixture.componentRef.setInput('size', 'small');
             await render();

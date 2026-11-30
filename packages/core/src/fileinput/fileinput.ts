@@ -138,7 +138,7 @@ const format = (text: string, ...values: (string | number)[]) => values.reduce<s
                     role="button"
                     [attr.tabindex]="$disabled() ? -1 : 0"
                     [attr.aria-label]="ariaLabel()"
-                    [attr.aria-labelledby]="ariaLabelledBy()"
+                    [attr.aria-labelledby]="ariaLabelledBy() && !dropzoneTemplate() ? ariaLabelledBy() + ' ' + labelId : ariaLabelledBy()"
                     [attr.aria-describedby]="hint() ? hintId : undefined"
                     [attr.aria-disabled]="$disabled()"
                     [attr.aria-invalid]="$invalid() || undefined"
@@ -154,7 +154,7 @@ const format = (text: string, ...values: (string | number)[]) => values.reduce<s
                         <ng-container *ngTemplateOutlet="dropzoneTemplate()!; context: { open: openFn, active: dragActive() }" />
                     } @else {
                         <svg data-p-icon="upload" [class]="cx('dropzoneIcon')" aria-hidden="true" [pBind]="ptm('dropzoneIcon')" />
-                        <span [class]="cx('label')" [pBind]="ptm('label')"
+                        <span [class]="cx('label')" [attr.id]="labelId" [pBind]="ptm('label')"
                             >{{ labelOf('dropzone') }} <span [class]="cx('browse')">{{ labelOf('browse') }}</span></span
                         >
                         @if (hint()) {
@@ -263,7 +263,7 @@ const format = (text: string, ...values: (string | number)[]) => values.reduce<s
                                 type="button"
                                 [class]="cx('add')"
                                 [attr.aria-label]="ariaLabel()"
-                                [attr.aria-labelledby]="ariaLabelledBy()"
+                                [attr.aria-labelledby]="ariaLabelledBy() ? ariaLabelledBy() + ' ' + addLabelId : undefined"
                                 [attr.aria-invalid]="$invalid() || undefined"
                                 (click)="open()"
                                 (dragenter)="onDragEnter($event)"
@@ -273,7 +273,7 @@ const format = (text: string, ...values: (string | number)[]) => values.reduce<s
                                 [pBind]="ptm('add')"
                             >
                                 <svg data-p-icon="upload" [class]="cx('dropzoneIcon')" aria-hidden="true" />
-                                {{ labelOf('add') }}
+                                <span [attr.id]="addLabelId">{{ labelOf('add') }}</span>
                             </button>
                         </li>
                     }
@@ -562,6 +562,11 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
     readonly uid = uuid('pn_id_');
 
     readonly hintId = `${this.uid}_hint`;
+
+    /** The visible text of the dropzone and of the add tile: with ariaLabelledBy, the accessible name is the external label followed by it, so that it contains the visible text (WCAG 2.5.3). */
+    readonly labelId = `${this.uid}_label`;
+
+    readonly addLabelId = `${this.uid}_add`;
 
     readonly openFn = () => this.open();
 

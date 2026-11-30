@@ -216,7 +216,7 @@ export class TableService {
             </p-paginator>
         }
 
-        <div #wrapper [class]="cx('tableContainer')" [ngStyle]="sx('tableContainer')" [pBind]="ptm('tableContainer')" [attr.data-p]="dataP()">
+        <div #wrapper [class]="cx('tableContainer')" [ngStyle]="sx('tableContainer')" [attr.tabindex]="scrollable() && !virtualScroll() ? 0 : undefined" [pBind]="ptm('tableContainer')" [attr.data-p]="dataP()">
             @if (virtualScroll()) {
                 <p-scroller
                     #scroller

@@ -615,6 +615,18 @@ describe('Table', () => {
             expect(containerElement.style.maxHeight).toBe('400px');
         });
 
+        it('should make the scroll container of a scrollable table focusable, so that the keyboard can scroll it', async () => {
+            const nonVirtualFixture = TestBed.createComponent(TestScrollableNonVirtualTableComponent);
+            await nonVirtualFixture.whenStable();
+            nonVirtualFixture.detectChanges();
+            expect(nonVirtualFixture.nativeElement.querySelector('.p-datatable-table-container').getAttribute('tabindex')).toBe('0');
+
+            const virtualFixture = TestBed.createComponent(TestVirtualScrollFlexHeightTableComponent);
+            await virtualFixture.whenStable();
+            virtualFixture.detectChanges();
+            expect(virtualFixture.nativeElement.querySelector('.p-datatable-table-container').hasAttribute('tabindex')).toBe(false);
+        });
+
         it('should keep flex mode on class-based path without inline height', async () => {
             const flexFixture = TestBed.createComponent(TestVirtualScrollFlexHeightTableComponent);
             await flexFixture.whenStable();
