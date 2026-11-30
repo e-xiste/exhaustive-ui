@@ -4,6 +4,12 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **signaturepad:** new `SignaturePad` component (`p-signature-pad`, `p-signaturepad`) to capture a handwritten signature, with no dependency. Pointer Events for the mouse, a pen and touch, with smooth quadratic curves whose width follows the speed of the pointer or the pressure of a pen (`minWidth`, `maxWidth`, `velocityFilterWeight`), `penColor` from the theme by default, `backgroundColor`, drawn at the pixel density of the screen and kept when the pad is resized. Undo, redo and clear in an optional toolbar, also with Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z, clearing included; `readonly` and `disabled`. A form control for template-driven forms, reactive forms and Signal Forms, `null` while empty so that `required` means signed, with a `valueFormat` of `'png'` (data URL), `'svg'` or `'points'` (strokes with their time and pressure, given back to draw the signature again); `toDataURL()`, `toBlob()`, `toSVG()`, `toPoints()` and `fromPoints()`, and PNG or SVG values shown under new strokes. A Type tab gives keyboard and screen reader users a typed signature in a handwriting font, exported the same way; the pad is an image named with its status, described by instructions, with announcements when it is signed, cleared, undone or redone, a roving toolbar and tabs that follow right-to-left layouts, and texts replaceable through `labels`. SSR and zoneless safe. Documentation page with 12 sections, the API reference and the pass-through options.
+
 ## 22.10.0 (2026-11-30)
 
 Six new components with no required dependency: Markdown for streamed AI answers, CommandPalette, QRCode, DashboardGrid, ImageCropper and the InfiniteScroll directive.

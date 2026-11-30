@@ -76,6 +76,7 @@ import scheduler from '@exhaustive-ui/themes/lara/scheduler';
 import scrollpanel from '@exhaustive-ui/themes/lara/scrollpanel';
 import select from '@exhaustive-ui/themes/lara/select';
 import selectbutton from '@exhaustive-ui/themes/lara/selectbutton';
+import signaturepad from '@exhaustive-ui/themes/lara/signaturepad';
 import skeleton from '@exhaustive-ui/themes/lara/skeleton';
 import slider from '@exhaustive-ui/themes/lara/slider';
 import speeddial from '@exhaustive-ui/themes/lara/speeddial';
@@ -179,6 +180,7 @@ export default {
         scrollpanel,
         select,
         selectbutton,
+        signaturepad,
         skeleton,
         slider,
         speeddial,

@@ -150,6 +150,8 @@ const SELECTOR_TO_MODULE = {
     'p-scroller': 'ScrollerModule',
     'p-select': 'SelectModule',
     'p-select-button': 'SelectButtonModule',
+    'p-signature-pad': 'SignaturePadModule',
+    'p-signaturepad': 'SignaturePadModule',
     'p-skeleton': 'SkeletonModule',
     'p-slider': 'SliderModule',
     'p-speed-dial': 'SpeedDialModule',

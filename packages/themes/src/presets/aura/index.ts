@@ -77,6 +77,7 @@ import scheduler from '@exhaustive-ui/themes/aura/scheduler';
 import scrollpanel from '@exhaustive-ui/themes/aura/scrollpanel';
 import select from '@exhaustive-ui/themes/aura/select';
 import selectbutton from '@exhaustive-ui/themes/aura/selectbutton';
+import signaturepad from '@exhaustive-ui/themes/aura/signaturepad';
 import skeleton from '@exhaustive-ui/themes/aura/skeleton';
 import slider from '@exhaustive-ui/themes/aura/slider';
 import speeddial from '@exhaustive-ui/themes/aura/speeddial';
@@ -180,6 +181,7 @@ export default {
         scrollpanel,
         select,
         selectbutton,
+        signaturepad,
         skeleton,
         slider,
         speeddial,

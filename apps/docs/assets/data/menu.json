@@ -167,6 +167,10 @@
                             "routerLink": "/selectbutton"
                         },
                         {
+                            "name": "SignaturePad",
+                            "routerLink": "/signaturepad"
+                        },
+                        {
                             "name": "Slider",
                             "routerLink": "/slider"
                         },

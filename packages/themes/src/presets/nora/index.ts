@@ -76,6 +76,7 @@ import scheduler from '@exhaustive-ui/themes/nora/scheduler';
 import scrollpanel from '@exhaustive-ui/themes/nora/scrollpanel';
 import select from '@exhaustive-ui/themes/nora/select';
 import selectbutton from '@exhaustive-ui/themes/nora/selectbutton';
+import signaturepad from '@exhaustive-ui/themes/nora/signaturepad';
 import skeleton from '@exhaustive-ui/themes/nora/skeleton';
 import slider from '@exhaustive-ui/themes/nora/slider';
 import speeddial from '@exhaustive-ui/themes/nora/speeddial';
@@ -179,6 +180,7 @@ export default {
         scrollpanel,
         select,
         selectbutton,
+        signaturepad,
         skeleton,
         slider,
         speeddial,

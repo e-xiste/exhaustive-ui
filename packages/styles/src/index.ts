@@ -235,6 +235,9 @@ export * as SelectStyle from '@exhaustive-ui/styles/select';
 // SelectButton
 export * as SelectButtonStyle from '@exhaustive-ui/styles/selectbutton';
 
+// SignaturePad
+export * as SignaturePadStyle from '@exhaustive-ui/styles/signaturepad';
+
 // Skeleton
 export * as SkeletonStyle from '@exhaustive-ui/styles/skeleton';
 

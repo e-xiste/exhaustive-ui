@@ -79,6 +79,7 @@ import type { SchedulerDesignTokens } from './scheduler';
 import type { ScrollPanelDesignTokens } from './scrollpanel';
 import type { SelectDesignTokens } from './select';
 import type { SelectButtonDesignTokens } from './selectbutton';
+import type { SignaturePadDesignTokens } from './signaturepad';
 import type { SkeletonDesignTokens } from './skeleton';
 import type { SliderDesignTokens } from './slider';
 import type { SpeedDialDesignTokens } from './speeddial';
@@ -218,6 +219,7 @@ export interface ComponentsDesignTokens {
     scrollpanel?: ScrollPanelDesignTokens;
     select?: SelectDesignTokens;
     selectbutton?: SelectButtonDesignTokens;
+    signaturepad?: SignaturePadDesignTokens;
     skeleton?: SkeletonDesignTokens;
     slider?: SliderDesignTokens;
     speeddial?: SpeedDialDesignTokens;

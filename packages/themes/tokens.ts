@@ -85,6 +85,7 @@ export interface Tokens {
     scrollpanel: TokenMetaData;
     select: TokenMetaData;
     selectbutton: TokenMetaData;
+    signaturepad: TokenMetaData;
     skeleton: TokenMetaData;
     slider: TokenMetaData;
     speeddial: TokenMetaData;
@@ -14075,6 +14076,401 @@ export default {
                 token: 'selectbutton.invalid.border.color',
                 variable: '--p-selectbutton-invalid-border-color',
                 description: 'Invalid border color of root'
+            }
+        ]
+    },
+    signaturepad: {
+        description: 'SignaturePad Design Tokens',
+        tokens: [
+            {
+                name: 'signaturepad.root.width',
+                token: 'signaturepad.width',
+                variable: '--p-signaturepad-width',
+                description: 'Width of the component when it is not fluid'
+            },
+            {
+                name: 'signaturepad.root.gap',
+                token: 'signaturepad.gap',
+                variable: '--p-signaturepad-gap',
+                description: 'Gap between the tabs, the pad and the toolbar'
+            },
+            {
+                name: 'signaturepad.root.transitionDuration',
+                token: 'signaturepad.transition.duration',
+                variable: '--p-signaturepad-transition-duration',
+                description: 'Transition duration of the component'
+            },
+            {
+                name: 'signaturepad.root.disabledOpacity',
+                token: 'signaturepad.disabled.opacity',
+                variable: '--p-signaturepad-disabled-opacity',
+                description: 'Opacity of the disabled tabs and buttons and of a disabled signature'
+            },
+            {
+                name: 'signaturepad.root.penColor',
+                token: 'signaturepad.pen.color',
+                variable: '--p-signaturepad-pen-color',
+                description: 'Color of the strokes on the screen when penColor is not set'
+            },
+            {
+                name: 'signaturepad.root.exportPenColor',
+                token: 'signaturepad.export.pen.color',
+                variable: '--p-signaturepad-export-pen-color',
+                description: 'Color of the strokes in the exported images and SVG when penColor is not set'
+            },
+            {
+                name: 'signaturepad.tabList.gap',
+                token: 'signaturepad.tab.list.gap',
+                variable: '--p-signaturepad-tab-list-gap',
+                description: 'Gap between the tabs'
+            },
+            {
+                name: 'signaturepad.tabList.borderColor',
+                token: 'signaturepad.tab.list.border.color',
+                variable: '--p-signaturepad-tab-list-border-color',
+                description: 'Border color under the tabs'
+            },
+            {
+                name: 'signaturepad.tab.padding',
+                token: 'signaturepad.tab.padding',
+                variable: '--p-signaturepad-tab-padding',
+                description: 'Padding of a tab'
+            },
+            {
+                name: 'signaturepad.tab.color',
+                token: 'signaturepad.tab.color',
+                variable: '--p-signaturepad-tab-color',
+                description: 'Text color of a tab'
+            },
+            {
+                name: 'signaturepad.tab.hoverColor',
+                token: 'signaturepad.tab.hover.color',
+                variable: '--p-signaturepad-tab-hover-color',
+                description: 'Text color of a tab on hover'
+            },
+            {
+                name: 'signaturepad.tab.activeColor',
+                token: 'signaturepad.tab.active.color',
+                variable: '--p-signaturepad-tab-active-color',
+                description: 'Text color of the active tab'
+            },
+            {
+                name: 'signaturepad.tab.activeBorderColor',
+                token: 'signaturepad.tab.active.border.color',
+                variable: '--p-signaturepad-tab-active-border-color',
+                description: 'Border color under the active tab'
+            },
+            {
+                name: 'signaturepad.tab.fontSize',
+                token: 'signaturepad.tab.font.size',
+                variable: '--p-signaturepad-tab-font-size',
+                description: 'Font size of a tab'
+            },
+            {
+                name: 'signaturepad.tab.fontWeight',
+                token: 'signaturepad.tab.font.weight',
+                variable: '--p-signaturepad-tab-font-weight',
+                description: 'Font weight of a tab'
+            },
+            {
+                name: 'signaturepad.tab.borderRadius',
+                token: 'signaturepad.tab.border.radius',
+                variable: '--p-signaturepad-tab-border-radius',
+                description: 'Border radius of a tab'
+            },
+            {
+                name: 'signaturepad.tab.focusRing.width',
+                token: 'signaturepad.tab.focus.ring.width',
+                variable: '--p-signaturepad-tab-focus-ring-width',
+                description: 'Focus ring width of a tab'
+            },
+            {
+                name: 'signaturepad.tab.focusRing.style',
+                token: 'signaturepad.tab.focus.ring.style',
+                variable: '--p-signaturepad-tab-focus-ring-style',
+                description: 'Focus ring style of a tab'
+            },
+            {
+                name: 'signaturepad.tab.focusRing.color',
+                token: 'signaturepad.tab.focus.ring.color',
+                variable: '--p-signaturepad-tab-focus-ring-color',
+                description: 'Focus ring color of a tab'
+            },
+            {
+                name: 'signaturepad.tab.focusRing.offset',
+                token: 'signaturepad.tab.focus.ring.offset',
+                variable: '--p-signaturepad-tab-focus-ring-offset',
+                description: 'Focus ring offset of a tab'
+            },
+            {
+                name: 'signaturepad.tab.focusRing.shadow',
+                token: 'signaturepad.tab.focus.ring.shadow',
+                variable: '--p-signaturepad-tab-focus-ring-shadow',
+                description: 'Focus ring shadow of a tab'
+            },
+            {
+                name: 'signaturepad.pad.height',
+                token: 'signaturepad.pad.height',
+                variable: '--p-signaturepad-pad-height',
+                description: 'Height of the pad'
+            },
+            {
+                name: 'signaturepad.pad.background',
+                token: 'signaturepad.pad.background',
+                variable: '--p-signaturepad-pad-background',
+                description: 'Background of the pad'
+            },
+            {
+                name: 'signaturepad.pad.filledBackground',
+                token: 'signaturepad.pad.filled.background',
+                variable: '--p-signaturepad-pad-filled-background',
+                description: 'Background of the pad in the filled variant'
+            },
+            {
+                name: 'signaturepad.pad.disabledBackground',
+                token: 'signaturepad.pad.disabled.background',
+                variable: '--p-signaturepad-pad-disabled-background',
+                description: 'Background of the disabled pad'
+            },
+            {
+                name: 'signaturepad.pad.borderColor',
+                token: 'signaturepad.pad.border.color',
+                variable: '--p-signaturepad-pad-border-color',
+                description: 'Border color of the pad'
+            },
+            {
+                name: 'signaturepad.pad.hoverBorderColor',
+                token: 'signaturepad.pad.hover.border.color',
+                variable: '--p-signaturepad-pad-hover-border-color',
+                description: 'Border color of the pad on hover'
+            },
+            {
+                name: 'signaturepad.pad.focusBorderColor',
+                token: 'signaturepad.pad.focus.border.color',
+                variable: '--p-signaturepad-pad-focus-border-color',
+                description: 'Border color of the pad while drawing'
+            },
+            {
+                name: 'signaturepad.pad.invalidBorderColor',
+                token: 'signaturepad.pad.invalid.border.color',
+                variable: '--p-signaturepad-pad-invalid-border-color',
+                description: 'Border color of an invalid pad'
+            },
+            {
+                name: 'signaturepad.pad.borderRadius',
+                token: 'signaturepad.pad.border.radius',
+                variable: '--p-signaturepad-pad-border-radius',
+                description: 'Border radius of the pad'
+            },
+            {
+                name: 'signaturepad.pad.shadow',
+                token: 'signaturepad.pad.shadow',
+                variable: '--p-signaturepad-pad-shadow',
+                description: 'Shadow of the pad'
+            },
+            {
+                name: 'signaturepad.pad.focusRing.width',
+                token: 'signaturepad.pad.focus.ring.width',
+                variable: '--p-signaturepad-pad-focus-ring-width',
+                description: 'Focus ring width of the pad'
+            },
+            {
+                name: 'signaturepad.pad.focusRing.style',
+                token: 'signaturepad.pad.focus.ring.style',
+                variable: '--p-signaturepad-pad-focus-ring-style',
+                description: 'Focus ring style of the pad'
+            },
+            {
+                name: 'signaturepad.pad.focusRing.color',
+                token: 'signaturepad.pad.focus.ring.color',
+                variable: '--p-signaturepad-pad-focus-ring-color',
+                description: 'Focus ring color of the pad'
+            },
+            {
+                name: 'signaturepad.pad.focusRing.offset',
+                token: 'signaturepad.pad.focus.ring.offset',
+                variable: '--p-signaturepad-pad-focus-ring-offset',
+                description: 'Focus ring offset of the pad'
+            },
+            {
+                name: 'signaturepad.pad.focusRing.shadow',
+                token: 'signaturepad.pad.focus.ring.shadow',
+                variable: '--p-signaturepad-pad-focus-ring-shadow',
+                description: 'Focus ring shadow of the pad'
+            },
+            {
+                name: 'signaturepad.pad.sm.height',
+                token: 'signaturepad.pad.sm.height',
+                variable: '--p-signaturepad-pad-sm-height',
+                description: 'Height of the small pad'
+            },
+            {
+                name: 'signaturepad.pad.lg.height',
+                token: 'signaturepad.pad.lg.height',
+                variable: '--p-signaturepad-pad-lg-height',
+                description: 'Height of the large pad'
+            },
+            {
+                name: 'signaturepad.baseline.inset',
+                token: 'signaturepad.baseline.inset',
+                variable: '--p-signaturepad-baseline-inset',
+                description: 'Distance between the ends of the line and the sides of the pad'
+            },
+            {
+                name: 'signaturepad.baseline.width',
+                token: 'signaturepad.baseline.width',
+                variable: '--p-signaturepad-baseline-width',
+                description: 'Thickness of the line under the signature'
+            },
+            {
+                name: 'signaturepad.baseline.style',
+                token: 'signaturepad.baseline.style',
+                variable: '--p-signaturepad-baseline-style',
+                description: 'Style of the line under the signature'
+            },
+            {
+                name: 'signaturepad.baseline.color',
+                token: 'signaturepad.baseline.color',
+                variable: '--p-signaturepad-baseline-color',
+                description: 'Color of the line under the signature'
+            },
+            {
+                name: 'signaturepad.placeholder.color',
+                token: 'signaturepad.placeholder.color',
+                variable: '--p-signaturepad-placeholder-color',
+                description: 'Color of the text of the empty pad'
+            },
+            {
+                name: 'signaturepad.placeholder.fontSize',
+                token: 'signaturepad.placeholder.font.size',
+                variable: '--p-signaturepad-placeholder-font-size',
+                description: 'Font size of the text of the empty pad'
+            },
+            {
+                name: 'signaturepad.typedLabel.gap',
+                token: 'signaturepad.typed.label.gap',
+                variable: '--p-signaturepad-typed-label-gap',
+                description: 'Gap between the label and the typed signature input'
+            },
+            {
+                name: 'signaturepad.typedLabel.color',
+                token: 'signaturepad.typed.label.color',
+                variable: '--p-signaturepad-typed-label-color',
+                description: 'Color of the label of the typed signature input'
+            },
+            {
+                name: 'signaturepad.typedLabel.fontSize',
+                token: 'signaturepad.typed.label.font.size',
+                variable: '--p-signaturepad-typed-label-font-size',
+                description: 'Font size of the label of the typed signature input'
+            },
+            {
+                name: 'signaturepad.typedLabel.fontWeight',
+                token: 'signaturepad.typed.label.font.weight',
+                variable: '--p-signaturepad-typed-label-font-weight',
+                description: 'Font weight of the label of the typed signature input'
+            },
+            {
+                name: 'signaturepad.typedInput.fontSize',
+                token: 'signaturepad.typed.input.font.size',
+                variable: '--p-signaturepad-typed-input-font-size',
+                description: 'Font size of the typed signature input'
+            },
+            {
+                name: 'signaturepad.toolbar.gap',
+                token: 'signaturepad.toolbar.gap',
+                variable: '--p-signaturepad-toolbar-gap',
+                description: 'Gap between the toolbar buttons'
+            },
+            {
+                name: 'signaturepad.button.size',
+                token: 'signaturepad.button.size',
+                variable: '--p-signaturepad-button-size',
+                description: 'Height and minimum width of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.padding',
+                token: 'signaturepad.button.padding',
+                variable: '--p-signaturepad-button-padding',
+                description: 'Horizontal padding of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.gap',
+                token: 'signaturepad.button.gap',
+                variable: '--p-signaturepad-button-gap',
+                description: 'Gap between the icon and the label of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.borderRadius',
+                token: 'signaturepad.button.border.radius',
+                variable: '--p-signaturepad-button-border-radius',
+                description: 'Border radius of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.color',
+                token: 'signaturepad.button.color',
+                variable: '--p-signaturepad-button-color',
+                description: 'Color of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.hoverColor',
+                token: 'signaturepad.button.hover.color',
+                variable: '--p-signaturepad-button-hover-color',
+                description: 'Color of a toolbar button on hover'
+            },
+            {
+                name: 'signaturepad.button.hoverBackground',
+                token: 'signaturepad.button.hover.background',
+                variable: '--p-signaturepad-button-hover-background',
+                description: 'Background of a toolbar button on hover'
+            },
+            {
+                name: 'signaturepad.button.fontSize',
+                token: 'signaturepad.button.font.size',
+                variable: '--p-signaturepad-button-font-size',
+                description: 'Font size of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.fontWeight',
+                token: 'signaturepad.button.font.weight',
+                variable: '--p-signaturepad-button-font-weight',
+                description: 'Font weight of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.iconSize',
+                token: 'signaturepad.button.icon.size',
+                variable: '--p-signaturepad-button-icon-size',
+                description: 'Size of the icon of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.focusRing.width',
+                token: 'signaturepad.button.focus.ring.width',
+                variable: '--p-signaturepad-button-focus-ring-width',
+                description: 'Focus ring width of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.focusRing.style',
+                token: 'signaturepad.button.focus.ring.style',
+                variable: '--p-signaturepad-button-focus-ring-style',
+                description: 'Focus ring style of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.focusRing.color',
+                token: 'signaturepad.button.focus.ring.color',
+                variable: '--p-signaturepad-button-focus-ring-color',
+                description: 'Focus ring color of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.focusRing.offset',
+                token: 'signaturepad.button.focus.ring.offset',
+                variable: '--p-signaturepad-button-focus-ring-offset',
+                description: 'Focus ring offset of a toolbar button'
+            },
+            {
+                name: 'signaturepad.button.focusRing.shadow',
+                token: 'signaturepad.button.focus.ring.shadow',
+                variable: '--p-signaturepad-button-focus-ring-shadow',
+                description: 'Focus ring shadow of a toolbar button'
             }
         ]
     },

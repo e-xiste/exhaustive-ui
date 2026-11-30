@@ -70,6 +70,7 @@ import type { ScrollPanelPassThrough } from '@exhaustive-ui/core/types/scrollpan
 import type { ScrollTopPassThrough } from '@exhaustive-ui/core/types/scrolltop';
 import type { SelectPassThrough } from '@exhaustive-ui/core/types/select';
 import type { SelectButtonPassThrough } from '@exhaustive-ui/core/types/selectbutton';
+import type { SignaturePadPassThrough } from '@exhaustive-ui/core/types/signaturepad';
 import type { SkeletonPassThrough } from '@exhaustive-ui/core/types/skeleton';
 import type { SliderPassThrough } from '@exhaustive-ui/core/types/slider';
 import type { SpeedDialPassThrough } from '@exhaustive-ui/core/types/speeddial';
@@ -176,6 +177,7 @@ export interface GlobalPassThrough {
     scrollTop?: ScrollTopPassThrough;
     select?: SelectPassThrough;
     selectButton?: SelectButtonPassThrough;
+    signaturePad?: SignaturePadPassThrough;
     skeleton?: SkeletonPassThrough;
     slider?: SliderPassThrough;
     speedDial?: SpeedDialPassThrough;

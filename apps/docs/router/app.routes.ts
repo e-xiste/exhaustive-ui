@@ -236,6 +236,7 @@ export const routes: Routes = [
                 path: 'selectbutton',
                 loadChildren: () => import('@/pages/selectbutton/routes')
             },
+            { path: 'signaturepad', loadChildren: () => import('@/pages/signaturepad/routes') },
             { path: 'drawer', loadChildren: () => import('@/pages/drawer/routes') },
             {
                 path: 'skeleton',
