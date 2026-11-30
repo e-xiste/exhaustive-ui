@@ -51,10 +51,10 @@ import { Component } from '@angular/core';
 })
 export class AccessibilityDoc {
     code: Code = {
-        html: `<p-qrcode value="https://exhaustive-ui.com" [includeValueInLabel]="true" />
+        html: `<p-qr-code value="https://exhaustive-ui.com" [includeValueInLabel]="true" />
 
-<p-qrcode [value]="otpauthUrl" ariaLabel="Scan with your authenticator app" />
+<p-qr-code [value]="otpauthUrl" ariaLabel="Scan with your authenticator app" />
 
-<p-qrcode [value]="url" status="expired" [labels]="{ qrcode: 'Code QR', expired: 'Code expiré', refresh: 'Actualiser' }" />`
+<p-qr-code [value]="url" status="expired" [labels]="{ qrcode: 'Code QR', expired: 'Code expiré', refresh: 'Actualiser' }" />`
     };
 }

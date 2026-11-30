@@ -17,7 +17,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-4">
-            <p-qrcode [value]="value || '-'" />
+            <p-qr-code [value]="value || '-'" />
             <div class="flex flex-col gap-2 w-full max-w-80">
                 <label for="qrcode-basic-value">Value</label>
                 <input id="qrcode-basic-value" pInputText [(ngModel)]="value" maxlength="200" />

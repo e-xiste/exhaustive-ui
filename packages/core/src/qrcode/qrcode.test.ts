@@ -181,12 +181,12 @@ const pixelAt = (source: CanvasImageSource, pixels: number, x: number, y: number
     standalone: true,
     imports: [QRCode],
     template: `
-        <p-qrcode value="https://exhaustive-ui.com" [status]="state()" (onRefresh)="refreshed.push($event)">
+        <p-qr-code value="https://exhaustive-ui.com" [status]="state()" (onRefresh)="refreshed.push($event)">
             <ng-template #status let-status let-refresh="refresh">
                 <span class="custom-status">{{ status }}</span>
                 <button type="button" class="custom-refresh" (click)="refresh($event)">Again</button>
             </ng-template>
-        </p-qrcode>
+        </p-qr-code>
     `
 })
 class StatusTemplateHost {
@@ -198,11 +198,11 @@ class StatusTemplateHost {
     standalone: true,
     imports: [QRCode],
     template: `
-        <p-qrcode value="https://exhaustive-ui.com" [size]="200">
+        <p-qr-code value="https://exhaustive-ui.com" [size]="200">
             <ng-template #icon let-size>
                 <span class="custom-icon" [attr.data-size]="size">E</span>
             </ng-template>
-        </p-qrcode>
+        </p-qr-code>
     `
 })
 class IconTemplateHost {}

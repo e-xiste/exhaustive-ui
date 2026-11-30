@@ -16,12 +16,12 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>An <i>icon</i> template replaces the image with any content, for example an icon font. It is displayed over the code, but not included in the exported images.</p>
         </app-docsectiontext>
         <div class="card flex flex-wrap justify-center gap-6">
-            <p-qrcode value="https://exhaustive-ui.com" icon="/logo-icon.svg" />
-            <p-qrcode value="https://exhaustive-ui.com" [iconSize]="36">
+            <p-qr-code value="https://exhaustive-ui.com" icon="/logo-icon.svg" />
+            <p-qr-code value="https://exhaustive-ui.com" [iconSize]="36">
                 <ng-template #icon>
                     <i class="pi pi-github" style="font-size: 2rem; color: #000000"></i>
                 </ng-template>
-            </p-qrcode>
+            </p-qr-code>
         </div>
         <app-code></app-code>
     `

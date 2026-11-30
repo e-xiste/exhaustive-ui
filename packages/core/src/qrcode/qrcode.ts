@@ -71,7 +71,7 @@ interface QRCodeColors {
  * @group Components
  */
 @Component({
-    selector: 'p-qrcode',
+    selector: 'p-qr-code, p-qrcode',
     standalone: true,
     imports: [NgTemplateOutlet, SharedModule, BindModule, Button, SpinnerIcon, RefreshIcon, CheckIcon],
     template: `

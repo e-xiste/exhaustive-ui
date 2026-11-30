@@ -15,9 +15,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-wrap justify-center gap-6">
-            <p-qrcode value="https://exhaustive-ui.com" moduleStyle="rounded" finderStyle="rounded" ariaLabel="QR code with rounded modules" />
-            <p-qrcode value="https://exhaustive-ui.com" moduleStyle="dots" finderStyle="rounded" ariaLabel="QR code with dots" />
-            <p-qrcode value="https://exhaustive-ui.com" moduleStyle="dots" type="canvas" ariaLabel="QR code drawn on a canvas" />
+            <p-qr-code value="https://exhaustive-ui.com" moduleStyle="rounded" finderStyle="rounded" ariaLabel="QR code with rounded modules" />
+            <p-qr-code value="https://exhaustive-ui.com" moduleStyle="dots" finderStyle="rounded" ariaLabel="QR code with dots" />
+            <p-qr-code value="https://exhaustive-ui.com" moduleStyle="dots" type="canvas" ariaLabel="QR code drawn on a canvas" />
         </div>
         <app-code></app-code>
     `

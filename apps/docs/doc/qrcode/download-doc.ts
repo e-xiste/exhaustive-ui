@@ -16,7 +16,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-4">
-            <p-qrcode #qrcode value="https://exhaustive-ui.com" icon="/logo-icon.svg" moduleStyle="rounded" finderStyle="rounded" />
+            <p-qr-code #qrcode value="https://exhaustive-ui.com" icon="/logo-icon.svg" moduleStyle="rounded" finderStyle="rounded" />
             <div class="flex flex-wrap justify-center gap-2">
                 <p-button label="PNG" icon="pi pi-download" (onClick)="qrcode.download('exhaustive-ui', 'png', 512)" />
                 <p-button label="SVG" icon="pi pi-download" severity="secondary" (onClick)="qrcode.download('exhaustive-ui', 'svg')" />

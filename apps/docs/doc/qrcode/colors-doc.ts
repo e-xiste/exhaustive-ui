@@ -19,8 +19,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-wrap justify-center gap-6">
-            <p-qrcode value="https://exhaustive-ui.com" foreground="var(--p-primary-700)" />
-            <p-qrcode value="https://exhaustive-ui.com" foreground="#1e3a8a" background="#dbeafe" />
+            <p-qr-code value="https://exhaustive-ui.com" foreground="var(--p-primary-700)" />
+            <p-qr-code value="https://exhaustive-ui.com" foreground="#1e3a8a" background="#dbeafe" />
         </div>
         <app-code></app-code>
     `
