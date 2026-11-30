@@ -256,7 +256,7 @@ export class DashboardGridItemTemplate<T = any> {
  * @group Components
  */
 @Component({
-    selector: 'p-dashboardgrid, p-dashboard-grid',
+    selector: 'p-dashboard-grid, p-dashboardgrid',
     standalone: true,
     imports: [NgTemplateOutlet, SharedModule, BindModule],
     template: `

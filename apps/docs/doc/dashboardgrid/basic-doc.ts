@@ -23,15 +23,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card">
             <div class="flex items-center gap-2 mb-4">
-                <p-toggleswitch [(ngModel)]="editable" inputId="dashboardgrid-basic-edit" />
+                <p-toggle-switch [(ngModel)]="editable" inputId="dashboardgrid-basic-edit" />
                 <label for="dashboardgrid-basic-edit">Edit the layout</label>
             </div>
-            <p-dashboardgrid [(layout)]="layout" [editable]="editable" [rowHeight]="64" ariaLabel="Basic dashboard">
+            <p-dashboard-grid [(layout)]="layout" [editable]="editable" [rowHeight]="64" ariaLabel="Basic dashboard">
                 <ng-template [pDashboardGridItem]="layout" let-tile let-position="position">
                     <span class="font-semibold">{{ tile.label }}</span>
                     <span class="text-sm text-muted-color">{{ position.w }} × {{ position.h }}</span>
                 </ng-template>
-            </p-dashboardgrid>
+            </p-dashboard-grid>
         </div>
         <app-code></app-code>
     `

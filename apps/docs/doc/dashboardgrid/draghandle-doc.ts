@@ -16,7 +16,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card">
-            <p-dashboardgrid [(layout)]="layout" editable dragHandle=".drag-handle" [rowHeight]="72" ariaLabel="Dashboard with drag handles">
+            <p-dashboard-grid [(layout)]="layout" editable dragHandle=".drag-handle" [rowHeight]="72" ariaLabel="Dashboard with drag handles">
                 <ng-template [pDashboardGridItem]="layout" let-tile>
                     <div class="flex items-center gap-2 mb-2">
                         <span class="drag-handle flex items-center justify-center w-6 h-6 rounded-border text-muted-color hover:bg-emphasis" aria-hidden="true">
@@ -27,7 +27,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <p class="m-0 text-sm text-muted-color">{{ tile.data?.text }}</p>
                     <p-button class="mt-auto self-start" [label]="'Open ' + tile.label" size="small" text (onClick)="opened = tile.label" />
                 </ng-template>
-            </p-dashboardgrid>
+            </p-dashboard-grid>
             <p class="mt-4 mb-0 text-sm text-muted-color" aria-live="polite">{{ opened ? 'Opened ' + opened : 'The buttons of the tiles still work.' }}</p>
         </div>
         <app-code></app-code>

@@ -21,12 +21,12 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card">
             <p class="mt-0 mb-4 text-sm text-muted-color" aria-live="polite">{{ status }}</p>
-            <p-dashboardgrid [(layout)]="layout" [(layouts)]="layouts" editable [breakpoints]="breakpoints" [stackBelow]="480" [rowHeight]="56" (onBreakpointChange)="onBreakpointChange($event)" ariaLabel="Responsive dashboard">
+            <p-dashboard-grid [(layout)]="layout" [(layouts)]="layouts" editable [breakpoints]="breakpoints" [stackBelow]="480" [rowHeight]="56" (onBreakpointChange)="onBreakpointChange($event)" ariaLabel="Responsive dashboard">
                 <ng-template [pDashboardGridItem]="layout" let-tile let-position="position">
                     <span class="font-semibold">{{ tile.label }}</span>
                     <span class="text-sm text-muted-color">Column {{ position.x + 1 }}, row {{ position.y + 1 }}</span>
                 </ng-template>
-            </p-dashboardgrid>
+            </p-dashboard-grid>
         </div>
         <app-code></app-code>
     `

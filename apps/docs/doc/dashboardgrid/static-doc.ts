@@ -15,7 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card">
-            <p-dashboardgrid [(layout)]="layout" editable [rowHeight]="56" ariaLabel="Dashboard with static tiles">
+            <p-dashboard-grid [(layout)]="layout" editable [rowHeight]="56" ariaLabel="Dashboard with static tiles">
                 <ng-template [pDashboardGridItem]="layout" let-tile>
                     <div class="flex items-center gap-2">
                         @if (tile.static) {
@@ -25,7 +25,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     </div>
                     <span class="text-sm text-muted-color">{{ tile.static ? 'Static' : 'Movable' }}</span>
                 </ng-template>
-            </p-dashboardgrid>
+            </p-dashboard-grid>
         </div>
         <app-code></app-code>
     `

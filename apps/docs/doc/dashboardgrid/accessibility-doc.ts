@@ -75,6 +75,6 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<h2 id="overview">Overview</h2>
-<p-dashboardgrid [(layout)]="layout" editable ariaLabelledBy="overview" [labels]="{ moved: '{0} déplacé en colonne {1}, ligne {2}' }" />`
+<p-dashboard-grid [(layout)]="layout" editable ariaLabelledBy="overview" [labels]="{ moved: '{0} déplacé en colonne {1}, ligne {2}' }" />`
     };
 }
