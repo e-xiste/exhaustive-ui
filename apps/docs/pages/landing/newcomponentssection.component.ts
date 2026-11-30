@@ -3,6 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AnimateOnScroll } from '@exhaustive-ui/core/animateonscroll';
 import { Button } from '@exhaustive-ui/core/button';
+import { ChatMessage, ChatModule, ChatSendEvent } from '@exhaustive-ui/core/chat';
+import { CopyButtonModule } from '@exhaustive-ui/core/copybutton';
 import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
 import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
 import { FileInputModule } from '@exhaustive-ui/core/fileinput';
@@ -10,11 +12,14 @@ import { ImageCropper, ImageCropperModule } from '@exhaustive-ui/core/imagecropp
 import { InfiniteScrollEvent, InfiniteScrollModule } from '@exhaustive-ui/core/infinitescroll';
 import { InputChipsModule } from '@exhaustive-ui/core/inputchips';
 import { InputText } from '@exhaustive-ui/core/inputtext';
+import { JsonViewerModule } from '@exhaustive-ui/core/jsonviewer';
 import { KanbanColumn, KanbanModule } from '@exhaustive-ui/core/kanban';
 import { highlightJs, MarkdownModule } from '@exhaustive-ui/core/markdown';
 import { MentionModule, MentionSearchEvent } from '@exhaustive-ui/core/mention';
+import { PhoneInputModule } from '@exhaustive-ui/core/phoneinput';
 import { QRCodeModule } from '@exhaustive-ui/core/qrcode';
 import { RichTextEditorModule, RichTextEditorToolbar } from '@exhaustive-ui/core/richtexteditor';
+import { SignaturePadModule } from '@exhaustive-ui/core/signaturepad';
 import { SchedulerEvent, SchedulerEventChangeEvent, SchedulerModule } from '@exhaustive-ui/core/scheduler';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
 import { SelectButton } from '@exhaustive-ui/core/selectbutton';
@@ -36,6 +41,47 @@ interface NewComponent {
  * a live demo in the `@switch` of the template.
  */
 const NEW_COMPONENTS: NewComponent[] = [
+    {
+        id: 'chat',
+        name: 'Chat',
+        route: '/chat',
+        since: '22.11',
+        wide: true,
+        summary: 'An accessible AI conversation UI: streamed Markdown answers, a stop button, attachments and message actions, for any model or backend.',
+        highlights: ['Streamed Markdown answers with stop', 'Copy, regenerate, feedback and edit', 'Attachments, suggestions and history on scroll', 'Answers announced once to screen readers']
+    },
+    {
+        id: 'phoneinput',
+        name: 'PhoneInput',
+        route: '/phoneinput',
+        since: '22.11',
+        summary: 'International phone numbers with a searchable country list, formatting as you type and E.164 values, with no dependency required.',
+        highlights: ['Every country, flags and localized names', 'Formats as you type, keeps the caret', 'Detects the country from + or a paste', 'Light validation, or libphonenumber-js']
+    },
+    {
+        id: 'signaturepad',
+        name: 'SignaturePad',
+        route: '/signaturepad',
+        since: '22.11',
+        summary: 'Handwritten signatures with a mouse, pen or finger, smooth pressure-sensitive strokes and a typed alternative, as PNG, SVG or points.',
+        highlights: ['Strokes that follow speed and pressure', 'Undo, redo and clear, with shortcuts', 'PNG, SVG, Blob or restorable points', 'Accessible typed-signature mode']
+    },
+    {
+        id: 'jsonviewer',
+        name: 'JsonViewer',
+        route: '/jsonviewer',
+        since: '22.11',
+        summary: 'Inspect any JSON as an accessible tree: search, copy paths and values, and open 10,000-item arrays without a freeze.',
+        highlights: ['Search with highlighted matches', 'Copy JSONPath, dot path or pointer', 'Paged children for huge arrays', 'JSON text parsing with line and column errors']
+    },
+    {
+        id: 'copybutton',
+        name: 'CopyButton',
+        route: '/copybutton',
+        since: '22.11',
+        summary: 'Copy any value, async result or element text to the clipboard, with a rich HTML copy, visual feedback and screen reader announcements.',
+        highlights: ['Button styles and a directive for any element', 'Async values and rich HTML copy', 'Copy from inputs and code blocks', 'Secure-context fallback, announced results']
+    },
     {
         id: 'markdown',
         name: 'Markdown',
@@ -154,20 +200,25 @@ const NEW_COMPONENTS: NewComponent[] = [
         RouterModule,
         AnimateOnScroll,
         Button,
+        ChatModule,
         CommandPaletteModule,
+        CopyButtonModule,
         DashboardGridModule,
         FileInputModule,
         ImageCropperModule,
         InfiniteScrollModule,
         MarkdownModule,
+        PhoneInputModule,
         QRCodeModule,
         InputChipsModule,
         InputText,
+        JsonViewerModule,
         KanbanModule,
         MentionModule,
         RichTextEditorModule,
         SchedulerModule,
         SelectButton,
+        SignaturePadModule,
         Tag,
         TourModule
     ],
@@ -194,6 +245,36 @@ const NEW_COMPONENTS: NewComponent[] = [
                         </div>
                         <div class="new-component-demo">
                             @switch (component.id) {
+                                @case ('chat') {
+                                    <p-chat class="h-[26rem]" [messages]="chatMessages()" [generating]="chatGenerating()" [suggestions]="chatSuggestions" placeholder="Ask the demo assistant" (send)="sendChat($event)" (stop)="stopChat()" />
+                                }
+                                @case ('phoneinput') {
+                                    <div class="flex flex-col gap-3">
+                                        <p-phone-input [(ngModel)]="phone" defaultCountry="FR" [preferredCountries]="['FR', 'GB', 'US', 'DE']" ariaLabel="Phone number" [fluid]="true" />
+                                        <p class="m-0 text-sm text-surface-600 dark:text-surface-300">
+                                            Value: <code>{{ phone || 'empty' }}</code
+                                            >. Try pasting +44 20 7946 0958.
+                                        </p>
+                                    </div>
+                                }
+                                @case ('signaturepad') {
+                                    <p-signature-pad [(ngModel)]="signature" ariaLabel="Your signature" />
+                                }
+                                @case ('jsonviewer') {
+                                    <p-json-viewer [value]="jsonSample" [expandDepth]="2" [toolbar]="true" scrollHeight="18rem" ariaLabel="Order" />
+                                }
+                                @case ('copybutton') {
+                                    <div class="flex flex-col gap-4">
+                                        <div class="flex items-center gap-2 p-3 rounded-border border border-surface">
+                                            <code class="flex-1 text-sm">npm install &#64;exhaustive-ui/core</code>
+                                            <p-copy-button value="npm install @exhaustive-ui/core" [iconOnly]="true" variant="text" ariaLabel="Copy the install command" />
+                                        </div>
+                                        <div class="flex flex-wrap gap-3">
+                                            <p-copy-button value="https://exhaustive-ui.com" [labels]="{ copy: 'Copy the link' }" severity="primary" />
+                                            <span pCopyToClipboard="#exhaustive-ui" class="px-3 py-2 rounded-border bg-surface-100 dark:bg-surface-800 font-mono text-sm cursor-pointer">#exhaustive-ui</span>
+                                        </div>
+                                    </div>
+                                }
                                 @case ('markdown') {
                                     <div class="flex flex-wrap items-center gap-3 mb-4">
                                         <p-button [label]="streaming() ? 'Stop' : 'Replay the answer'" [icon]="streaming() ? 'pi pi-stop' : 'pi pi-replay'" size="small" (onClick)="streaming() ? stopAnswer() : startAnswer()" />
@@ -345,6 +426,33 @@ export class NewComponentsSectionComponent {
         }
     ];
 
+    readonly chatMessages = signal<ChatMessage[]>([{ id: 1, role: 'assistant', content: 'Hi! I am a **demo assistant**: my answers are written in advance and streamed, with no network.' }]);
+
+    readonly chatGenerating = signal(false);
+
+    readonly chatSuggestions = ['What is ExhaustiveUI?', 'Show me some code'];
+
+    private chatId = 2;
+
+    private chatTimer?: ReturnType<typeof setInterval>;
+
+    phone: string | null = null;
+
+    signature: string | null = null;
+
+    readonly jsonSample = {
+        id: 'ord_1042',
+        status: 'paid',
+        total: 129.9,
+        gift: false,
+        coupon: null,
+        customer: { name: 'Ada Lovelace', email: 'ada@example.com', address: { city: 'London', postcode: 'SW1Y 4JH' } },
+        items: [
+            { sku: 'TSHIRT-M', quantity: 2, price: 24.95 },
+            { sku: 'HOODIE-L', quantity: 1, price: 80 }
+        ]
+    };
+
     qrValue = 'https://exhaustive-ui.com';
 
     dashboard: DashboardGridItem[] = [
@@ -373,8 +481,42 @@ export class NewComponentsSectionComponent {
     constructor() {
         inject(DestroyRef).onDestroy(() => {
             clearInterval(this.answerTimer);
+            clearInterval(this.chatTimer);
             clearTimeout(this.feedTimer);
         });
+    }
+
+    sendChat({ text }: ChatSendEvent) {
+        const answerId = this.chatId + 1;
+        this.chatMessages.update((messages) => [...messages, { id: this.chatId, role: 'user', content: text }, { id: answerId, role: 'assistant', content: '', status: 'streaming' }]);
+        this.chatId += 2;
+        const answer = [
+            `You asked: *${text}*. A streamed answer can hold:`,
+            '',
+            '- **Markdown**, rendered while it arrives',
+            '- code blocks with a copy button',
+            '',
+            '```ts',
+            "messages.update((list) => [...list, { id, role: 'assistant', content: '', status: 'streaming' }]);",
+            '```'
+        ].join('\n');
+        let length = 0;
+        clearInterval(this.chatTimer);
+        this.chatGenerating.set(true);
+        this.chatTimer = setInterval(() => {
+            length = Math.min(answer.length, length + 3 + Math.floor(Math.random() * 5));
+            const done = length >= answer.length;
+            this.chatMessages.update((messages) => messages.map((message) => (message.id === answerId ? { ...message, content: answer.slice(0, length), status: done ? 'done' : 'streaming' } : message)));
+            if (done) {
+                this.stopChat();
+            }
+        }, 30);
+    }
+
+    stopChat() {
+        clearInterval(this.chatTimer);
+        this.chatGenerating.set(false);
+        this.chatMessages.update((messages) => messages.map((message) => (message.status === 'streaming' ? { ...message, status: 'done' } : message)));
     }
 
     startAnswer() {
