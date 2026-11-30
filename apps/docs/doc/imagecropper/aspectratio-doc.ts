@@ -17,9 +17,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col gap-4">
-            <p-selectbutton [options]="ratios" [(ngModel)]="ratio" optionLabel="label" optionValue="value" [allowEmpty]="false" ariaLabelledBy="aspect-ratio-label" />
+            <p-select-button [options]="ratios" [(ngModel)]="ratio" optionLabel="label" optionValue="value" [allowEmpty]="false" ariaLabelledBy="aspect-ratio-label" />
             <span id="aspect-ratio-label" class="sr-only">Aspect ratio</span>
-            <p-imagecropper src="/demo/galleria/galleria1.jpg" [aspectRatio]="ratio" [minCropSize]="{ width: 100, height: 100 }" ariaLabel="Crop with an aspect ratio" />
+            <p-image-cropper src="/demo/galleria/galleria1.jpg" [aspectRatio]="ratio" [minCropSize]="{ width: 100, height: 100 }" ariaLabel="Crop with an aspect ratio" />
         </div>
         <app-code></app-code>
     `

@@ -19,7 +19,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col gap-4">
-            <p-imagecropper #cropper src="/demo/galleria/galleria1.jpg" [(zoom)]="zoom" [(rotation)]="rotation" [(flipHorizontal)]="flipped" ariaLabel="Crop with the controls" />
+            <p-image-cropper #cropper src="/demo/galleria/galleria1.jpg" [(zoom)]="zoom" [(rotation)]="rotation" [(flipHorizontal)]="flipped" ariaLabel="Crop with the controls" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div class="flex flex-col gap-3">
                     <span id="zoom-label" class="text-sm font-medium">Zoom {{ zoom * 100 | number: '1.0-0' }}%</span>

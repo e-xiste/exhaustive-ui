@@ -15,7 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col md:flex-row gap-6 items-start">
-            <p-imagecropper class="flex-1" src="/demo/galleria/galleria1.jpg" [aspectRatio]="1" cropShape="round" (cropChange)="updatePreview()" (onCropComplete)="completed.set(completed() + 1)" ariaLabel="Crop with a preview" />
+            <p-image-cropper class="flex-1" src="/demo/galleria/galleria1.jpg" [aspectRatio]="1" cropShape="round" (cropChange)="updatePreview()" (onCropComplete)="completed.set(completed() + 1)" ariaLabel="Crop with a preview" />
             <div class="flex flex-col items-center gap-2">
                 @if (preview()) {
                     <img [src]="preview()" alt="Preview of the cropped image" class="w-40 h-40 rounded-full border border-surface" />

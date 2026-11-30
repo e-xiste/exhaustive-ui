@@ -78,6 +78,6 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<label id="avatar-label">Profile picture</label>
-<p-imagecropper [src]="file" ariaLabelledBy="avatar-label" alt="Your photo" [labels]="{ zoom: 'Zoom à {0} %', rotation: 'Rotation de {0} degrés' }" />`
+<p-image-cropper [src]="file" ariaLabelledBy="avatar-label" alt="Your photo" [labels]="{ zoom: 'Zoom à {0} %', rotation: 'Rotation de {0} degrés' }" />`
     };
 }

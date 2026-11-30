@@ -15,7 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card">
-            <p-imagecropper src="/demo/galleria/galleria1.jpg" [(crop)]="crop" ariaLabel="Crop the landscape" />
+            <p-image-cropper src="/demo/galleria/galleria1.jpg" [(crop)]="crop" ariaLabel="Crop the landscape" />
             @if (crop) {
                 <p class="mt-4 mb-0 text-sm text-muted-color">x: {{ crop.x }}, y: {{ crop.y }}, width: {{ crop.width }}, height: {{ crop.height }}</p>
             }

@@ -25,7 +25,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card flex flex-col gap-4">
             <p-file-input [(ngModel)]="file" (ngModelChange)="clear()" accept="image/*" [multiple]="false" />
             @if (file) {
-                <p-imagecropper [src]="file" [aspectRatio]="16 / 9" ariaLabel="Crop the selected image" />
+                <p-image-cropper [src]="file" [aspectRatio]="16 / 9" ariaLabel="Crop the selected image" />
                 <div class="flex flex-wrap items-center gap-4">
                     <p-button icon="pi pi-check" label="Crop" (onClick)="cropImage()" />
                     @if (result(); as cropped) {
