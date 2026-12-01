@@ -213,7 +213,11 @@ interface Column {
                     <tr>
                         @for (col of columns; let last = $last; track col) {
                             <th [class]="{ 'w-40': last }">
-                                {{ col.header }}
+                                @if (last) {
+                                    <span class="sr-only">Actions</span>
+                                } @else {
+                                    {{ col.header }}
+                                }
                             </th>
                         }
                     </tr>
@@ -229,8 +233,8 @@ interface Column {
                                     </div>
                                 } @else if (last) {
                                     <div class="flex flex-wrap gap-2">
-                                        <p-button [icon]="search" rounded="true" severity="secondary" />
-                                        <p-button [icon]="pencil" rounded="true" severity="secondary" />
+                                        <p-button [icon]="search" rounded="true" severity="secondary" ariaLabel="View" />
+                                        <p-button [icon]="pencil" rounded="true" severity="secondary" ariaLabel="Edit" />
                                     </div>
                                 } @else {
                                     <span>{{ rowData[col.field] }}</span>
@@ -628,10 +632,10 @@ interface Column {
                     </tr>
                 </ng-template>
                 <ng-template #paginatorleft>
-                    <p-button [icon]="refresh" text />
+                    <p-button [icon]="refresh" text ariaLabel="Refresh" />
                 </ng-template>
                 <ng-template #paginatorright>
-                    <p-button [icon]="download" text />
+                    <p-button [icon]="download" text ariaLabel="Download" />
                 </ng-template>
             </p-tree-table>
         </div>
@@ -2437,7 +2441,16 @@ interface Column {
             <p-tree-table [value]="files" [columns]="selectedColumns" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
                 <ng-template #caption>
                     <div style="text-align:left">
-                        <p-multi-select [options]="cols" [(ngModel)]="selectedColumns" optionLabel="header" selectedItemsLabel="{0} columns selected" [style]="{ width: '20em' }" placeholder="Choose Columns" display="chip" />
+                        <p-multi-select
+                            [options]="cols"
+                            [(ngModel)]="selectedColumns"
+                            optionLabel="header"
+                            selectedItemsLabel="{0} columns selected"
+                            [style]="{ width: '20em' }"
+                            placeholder="Choose Columns"
+                            ariaLabel="Choose Columns"
+                            display="chip"
+                        />
                     </div>
                 </ng-template>
                 <ng-template #header let-columns>

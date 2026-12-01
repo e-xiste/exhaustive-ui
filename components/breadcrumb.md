@@ -49,7 +49,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
 @Component({
     template: `
         <div class="card flex justify-center">
-            <p-breadcrumb [model]="items" [home]="home">
+            <p-breadcrumb [model]="items" [home]="home" ariaLabel="Templated breadcrumb">
                 <ng-template #item let-item>
                     <a class="cursor-pointer" [routerLink]="item.url">
                         <svg pIcon [icon]="item.icon"></svg>
@@ -88,7 +88,7 @@ import { home as homeIcon } from '@exhaustive-ui/icons/round';
 @Component({
     template: `
         <div class="card flex justify-center">
-            <p-breadcrumb [home]="home" [model]="items" />
+            <p-breadcrumb [home]="home" [model]="items" ariaLabel="Router breadcrumb" />
         </div>
     `,
     standalone: true,

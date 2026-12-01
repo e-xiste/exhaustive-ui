@@ -162,7 +162,7 @@ export class MetergroupMinmaxDemo {
 
 ## Template
 
-MeterGroup provides templating support for labels, meter items, and content around the meters.
+MeterGroup provides templating support for labels, meter items, and content around the meters. The meter role hides the controls it contains from assistive technologies, so buttons go after the component rather than in its end template.
 
 ```typescript
 import { Component } from '@angular/core';
@@ -204,13 +204,11 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                         <span class="font-medium">1TB</span>
                     </div>
                 </ng-template>
-                <ng-template #end>
-                    <div class="flex justify-between mt-4">
-                        <p-button label="Manage Storage" [outlined]="true" size="small" />
-                        <p-button label="Update Plan" size="small" />
-                    </div>
-                </ng-template>
             </p-meter-group>
+            <div class="flex justify-between mt-4">
+                <p-button label="Manage Storage" [outlined]="true" size="small" />
+                <p-button label="Update Plan" size="small" />
+            </div>
         </div>
     `,
     standalone: true,

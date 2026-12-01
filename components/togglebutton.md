@@ -38,7 +38,7 @@ import { check, lock, lockOpen, times } from '@exhaustive-ui/icons/round';
 @Component({
     template: `
         <div class="card flex justify-center">
-            <p-toggle-button [(ngModel)]="checked" onLabel="Locked" offLabel="Unlocked" [onIcon]="check" [offIcon]="times" [onIcon]="lock" [offIcon]="lockOpen" class="w-36" ariaLabel="Do you confirm" />
+            <p-toggle-button [(ngModel)]="checked" onLabel="Locked" offLabel="Unlocked" [onIcon]="check" [offIcon]="times" [onIcon]="lock" [offIcon]="lockOpen" class="w-36" />
         </div>
     `,
     standalone: true,
@@ -119,7 +119,7 @@ import { check, times } from '@exhaustive-ui/icons/round';
 @Component({
     template: `
         <div class="card flex justify-center">
-            <p-toggle-button disabled="true" [onIcon]="check" [offIcon]="times" [(ngModel)]="checked" onLabel="Yes" offLabel="No" class="w-full sm:w-40" ariaLabel="Confirmation" />
+            <p-toggle-button disabled="true" [onIcon]="check" [offIcon]="times" [(ngModel)]="checked" onLabel="Yes" offLabel="No" class="w-full sm:w-40" />
         </div>
     `,
     standalone: true,

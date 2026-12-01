@@ -11,19 +11,15 @@ Colors on a web page should aim a contrast ratio of at least **4.5:1** and consi
 Color contrast between the background and the foreground content should be sufficient enough to ensure readability. Example below displays two cases with good and bad samples.
 
 GOOD
-BAD
 
 ### Vibration
 
 Color vibration is leads to an illusion of motion due to choosing colors that have low visibility against each other. Color combinations need to be picked with caution to avoid vibration.
 
-VIBRATE
-
 ### Dark Mode
 
 Highly saturated colors should be avoided when used within a dark design scheme as they cause eye strain. Instead desaturated colors should be preferred.
 
-Indigo 500
 Indigo 200
 
 ## Formcontrols

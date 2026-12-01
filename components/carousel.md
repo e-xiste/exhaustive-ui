@@ -19,7 +19,7 @@ import { ProductService } from '@/service/productservice';
 @Component({
     template: `
         <div class="card">
-            <p-carousel [value]="products()" [numVisible]="3" [numScroll]="3" [circular]="false" [responsiveOptions]="responsiveOptions">
+            <p-carousel aria-label="Products" [value]="products()" [numVisible]="3" [numScroll]="3" [circular]="false" [responsiveOptions]="responsiveOptions">
                 <ng-template let-product #item>
                     <div class="border border-surface rounded-border m-2 p-4">
                         <div class="mb-4">
@@ -114,7 +114,7 @@ import { ProductService } from '@/service/productservice';
 @Component({
     template: `
         <div class="card">
-            <p-carousel [value]="products()" [numVisible]="3" [numScroll]="1" [circular]="true" [responsiveOptions]="responsiveOptions" autoplayInterval="3000">
+            <p-carousel aria-label="Products, circular" [value]="products()" [numVisible]="3" [numScroll]="1" [circular]="true" [responsiveOptions]="responsiveOptions" autoplayInterval="3000">
                 <ng-template let-product #item>
                     <div class="border border-surface-200 dark:border-surface-700 rounded-sm m-2 p-4">
                         <div class="mb-4">
@@ -209,7 +209,7 @@ import { ProductService } from '@/service/productservice';
 @Component({
     template: `
         <div class="card">
-            <p-carousel [value]="products()" [numVisible]="3" [numScroll]="1" [responsiveOptions]="responsiveOptions">
+            <p-carousel aria-label="Products, responsive" [value]="products()" [numVisible]="3" [numScroll]="1" [responsiveOptions]="responsiveOptions">
                 <ng-template let-product #item>
                     <div class="border border-surface-200 dark:border-surface-700 rounded-sm m-2 p-4">
                         <div class="mb-4">
@@ -304,7 +304,7 @@ import { ProductService } from '@/service/productservice';
 @Component({
     template: `
         <div class="card">
-            <p-carousel [value]="products()" [numVisible]="1" [numScroll]="1" orientation="vertical" verticalViewPortHeight="330px" contentClass="flex items-center">
+            <p-carousel aria-label="Products, vertical" [value]="products()" [numVisible]="1" [numScroll]="1" orientation="vertical" verticalViewPortHeight="330px" contentClass="flex items-center">
                 <ng-template let-product #item>
                     <div class="border border-surface-200 dark:border-surface-700 rounded-sm m-2 p-4">
                         <div class="mb-4">

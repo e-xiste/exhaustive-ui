@@ -15,7 +15,7 @@ import { PhotoService } from '@/service/photoservice';
 @Component({
     template: `
         <div class="card">
-            <p-galleria [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
+            <p-galleria ariaLabel="Photo gallery" [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width:100%" />
                 </ng-template>
@@ -70,7 +70,7 @@ import { PhotoService } from '@/service/photoservice';
                 <p-button type="button" [icon]="minus" ariaLabel="Previous image" (click)="prev()" />
                 <p-button type="button" [icon]="plus" ariaLabel="Next image" (click)="next()" severity="secondary" styleClass="ml-2" />
             </div>
-            <p-galleria [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5" [(activeIndex)]="activeIndex">
+            <p-galleria ariaLabel="Controlled photo gallery" [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5" [(activeIndex)]="activeIndex">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%;" />
                 </ng-template>
@@ -150,7 +150,7 @@ import { PhotoService } from '@/service/photoservice';
                     <label [for]="option.label" class="ml-2"> {{ option.label }} </label>
                 </div>
             </div>
-            <p-galleria [value]="images()" [thumbnailsPosition]="position" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
+            <p-galleria ariaLabel="Photo gallery with positioned thumbnails" [value]="images()" [thumbnailsPosition]="position" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%; display: block" />
                 </ng-template>
@@ -222,7 +222,7 @@ import { PhotoService } from '@/service/photoservice';
 @Component({
     template: `
         <div class="card">
-            <p-galleria [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="7" [circular]="true">
+            <p-galleria ariaLabel="Responsive photo gallery" [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="7" [circular]="true">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%; display: block;" />
                 </ng-template>
@@ -271,7 +271,7 @@ import { PhotoService } from '@/service/photoservice';
 @Component({
     template: `
         <div class="card">
-            <p-galleria [value]="images" [autoPlay]="true" [circular]="true" [responsiveOptions]="responsiveOptions" [numVisible]="5" [containerStyle]="{ 'max-width': '640px' }">
+            <p-galleria ariaLabel="Autoplay photo gallery" [value]="images" [autoPlay]="true" [circular]="true" [responsiveOptions]="responsiveOptions" [numVisible]="5" [containerStyle]="{ 'max-width': '640px' }">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%; display: block" />
                 </ng-template>
@@ -320,7 +320,7 @@ import { PhotoService } from '@/service/photoservice';
 @Component({
     template: `
         <div class="card">
-            <p-galleria [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
+            <p-galleria ariaLabel="Photo gallery with captions" [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%; display: block;" />
                 </ng-template>
@@ -377,6 +377,7 @@ import { PhotoService } from '@/service/photoservice';
     template: `
         <div class="card">
             <p-galleria
+                ariaLabel="Advanced photo gallery"
                 #galleria
                 [value]="images"
                 [(activeIndex)]="activeIndex"
@@ -614,6 +615,8 @@ Galleria is an advanced content gallery component.
 | baseZIndex | number | 0 | Base zIndex value to use in layering. |
 | maskClass | string | - | Style class of the mask on fullscreen mode. |
 | containerStyle | { [klass: string]: any } | - | Inline style of the component on fullscreen mode. Otherwise, the 'style' property can be used. |
+| ariaLabel | string | - | Defines a string that labels the gallery region, so that several galleries on a page can be told apart. |
+| ariaLabelledBy | string | - | Establishes relationships between the gallery region and label(s) where its value should be one or more element IDs. |
 | motionOptions | MotionOptions | - | The motion options. |
 | maskMotionOptions | MotionOptions | - | The mask motion options. |
 | visible | boolean | false | Specifies the visibility of the mask on fullscreen mode, supports one or two-way binding as well. Emits  `visibleChange`  with the new value when the visibility changes. |

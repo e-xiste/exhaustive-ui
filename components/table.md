@@ -147,7 +147,7 @@ interface Column {
                 <ng-template #caption>
                     <div class="flex items-center justify-between">
                         <span class="text-xl font-bold">Products</span>
-                        <p-button [icon]="refresh" rounded raised />
+                        <p-button [icon]="refresh" rounded raised ariaLabel="Refresh" />
                     </div>
                 </ng-template>
                 <ng-template #header>
@@ -552,9 +552,9 @@ import { CustomerService } from '@/service/customerservice';
     template: `
         <div class="card">
             <div class="mb-4 flex gap-1">
-                <p-button type="button" [icon]="chevronLeft" (click)="prev()" [disabled]="isFirstPage()" text />
-                <p-button type="button" [icon]="refresh" (click)="reset()" text />
-                <p-button type="button" [icon]="chevronRight" (click)="next()" [disabled]="isLastPage()" text />
+                <p-button type="button" [icon]="chevronLeft" (click)="prev()" [disabled]="isFirstPage()" text ariaLabel="Previous page" />
+                <p-button type="button" [icon]="refresh" (click)="reset()" text ariaLabel="Reset" />
+                <p-button type="button" [icon]="chevronRight" (click)="next()" [disabled]="isLastPage()" text ariaLabel="Next page" />
             </div>
             <p-table
                 [value]="customers"
@@ -1023,10 +1023,19 @@ import { CustomerService } from '@/service/customerservice';
                         <th>
                             <p-column-filter field="representative" matchMode="in" [showMenu]="false">
                                 <ng-template #filter let-value let-filter="filterCallback">
-                                    <p-multi-select [ngModel]="value" [options]="representatives" placeholder="Any" (onChange)="filter($event.value)" optionLabel="name" style="min-width: 14rem" [panelStyle]="{ minWidth: '16rem' }">
+                                    <p-multi-select
+                                        [ngModel]="value"
+                                        [options]="representatives"
+                                        placeholder="Any"
+                                        ariaLabel="Filter Agent"
+                                        (onChange)="filter($event.value)"
+                                        optionLabel="name"
+                                        style="min-width: 14rem"
+                                        [panelStyle]="{ minWidth: '16rem' }"
+                                    >
                                         <ng-template let-option #item>
                                             <div class="flex items-center gap-2">
-                                                <img [alt]="option.label" src="https://exhaustive-ui.com/demo/avatar/{{ option.image }}" style="width: 32px" />
+                                                <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ option.image }}" style="width: 32px" />
                                                 <span>{{ option.name }}</span>
                                             </div>
                                         </ng-template>
@@ -1037,7 +1046,7 @@ import { CustomerService } from '@/service/customerservice';
                         <th>
                             <p-column-filter field="status" matchMode="equals" [showMenu]="false">
                                 <ng-template #filter let-value let-filter="filterCallback">
-                                    <p-select [ngModel]="value" [options]="statuses" (onChange)="filter($event.value)" placeholder="Select One" [showClear]="true" style="min-width: 12rem">
+                                    <p-select [ngModel]="value" [options]="statuses" (onChange)="filter($event.value)" placeholder="Select One" ariaLabel="Filter Status" [showClear]="true" style="min-width: 12rem">
                                         <ng-template let-option #item>
                                             <p-tag [value]="option.value" [severity]="getSeverity(option.value)" />
                                         </ng-template>
@@ -1046,7 +1055,7 @@ import { CustomerService } from '@/service/customerservice';
                             </p-column-filter>
                         </th>
                         <th>
-                            <p-column-filter type="boolean" field="verified"></p-column-filter>
+                            <p-column-filter type="boolean" field="verified" ariaLabel="Filter Verified"></p-column-filter>
                         </th>
                     </tr>
                 </ng-template>
@@ -1057,13 +1066,13 @@ import { CustomerService } from '@/service/customerservice';
                         </td>
                         <td>
                             <div class="flex items-center gap-2">
-                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" alt="" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
                                 <span>{{ customer.country.name }}</span>
                             </div>
                         </td>
                         <td>
                             <div class="flex items-center gap-2">
-                                <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
+                                <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
                                 <span>{{ customer.representative.name }}</span>
                             </div>
                         </td>
@@ -1221,7 +1230,7 @@ import { CustomerService } from '@/service/customerservice';
                                         <p-multi-select [ngModel]="value" [options]="representatives()" placeholder="Any" (onChange)="filter($event.value)" optionLabel="name" style="min-width: 14rem" [panelStyle]="{ minWidth: '16rem' }">
                                             <ng-template let-option #item>
                                                 <div class="flex items-center gap-2">
-                                                    <img [alt]="option.label" src="https://exhaustive-ui.com/demo/avatar/{{ option.image }}" style="width: 32px" />
+                                                    <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ option.image }}" style="width: 32px" />
                                                     <span>{{ option.name }}</span>
                                                 </div>
                                             </ng-template>
@@ -1285,13 +1294,13 @@ import { CustomerService } from '@/service/customerservice';
                         </td>
                         <td>
                             <div class="flex items-center gap-2">
-                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" alt="" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
                                 <span>{{ customer.country.name }}</span>
                             </div>
                         </td>
                         <td>
                             <div class="flex items-center gap-2">
-                                <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" />
+                                <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" />
                                 <span>{{ customer.representative.name }}</span>
                             </div>
                         </td>
@@ -1305,7 +1314,7 @@ import { CustomerService } from '@/service/customerservice';
                             <p-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
                         </td>
                         <td>
-                            <p-progress-bar [value]="customer.activity" [showValue]="false" />
+                            <p-progress-bar [value]="customer.activity" [showValue]="false" [ariaLabel]="'Activity of ' + customer.name" />
                         </td>
                         <td class="text-center">
                             <svg pIcon [icon]="customer.verified ? checkCircle : timesCircle" [class]="customer.verified ? 'text-green-500' : 'text-red-500'"></svg>
@@ -1537,7 +1546,7 @@ import { ProductService } from '@/service/productservice';
             <p-table [value]="products" [(selection)]="selectedProduct" dataKey="code" [tableStyle]="{ 'min-width': '50rem' }">
                 <ng-template #header>
                     <tr>
-                        <th style="width: 4rem"></th>
+                        <th style="width: 4rem"><span class="sr-only">Selection</span></th>
                         <th>Code</th>
                         <th>Name</th>
                         <th>Category</th>
@@ -1663,7 +1672,7 @@ import { ProductService } from '@/service/productservice';
                         <th>Name</th>
                         <th>Category</th>
                         <th>Quantity</th>
-                        <th style="width: 5rem"></th>
+                        <th style="width: 5rem"><span class="sr-only">View</span></th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-product>
@@ -1673,7 +1682,7 @@ import { ProductService } from '@/service/productservice';
                         <td>{{ product.category }}</td>
                         <td>{{ product.quantity }}</td>
                         <td>
-                            <p-button [icon]="search" (click)="selectProduct(product)" severity="secondary" rounded />
+                            <p-button [icon]="search" (click)="selectProduct(product)" severity="secondary" rounded [ariaLabel]="'View ' + product.name" />
                         </td>
                     </tr>
                 </ng-template>
@@ -1800,7 +1809,7 @@ import { ProductService } from '@/service/productservice';
                 </ng-template>
                 <ng-template #header>
                     <tr>
-                        <th style="width: 5rem"></th>
+                        <th style="width: 5rem"><span class="sr-only">Expand</span></th>
                         <th>Name</th>
                         <th>Image</th>
                         <th>Price</th>
@@ -1866,7 +1875,7 @@ import { ProductService } from '@/service/productservice';
                                                     <p-sort-icon field="status" />
                                                 </div>
                                             </th>
-                                            <th style="width: 4rem"></th>
+                                            <th style="width: 4rem"><span class="sr-only">Details</span></th>
                                         </tr>
                                     </ng-template>
                                     <ng-template #body let-order>
@@ -1879,7 +1888,7 @@ import { ProductService } from '@/service/productservice';
                                                 <p-tag [value]="order.status" [severity]="getStatusSeverity(order.status)" />
                                             </td>
                                             <td>
-                                                <p-button type="button" [icon]="search" />
+                                                <p-button type="button" [icon]="search" [ariaLabel]="'View order ' + order.id" />
                                             </td>
                                         </tr>
                                     </ng-template>
@@ -2086,7 +2095,7 @@ import { ProductService } from '@/service/productservice';
                         <th style="width:22%">Name</th>
                         <th style="width:22%">Inventory Status</th>
                         <th style="width:22%">Price</th>
-                        <th style="width:12%"></th>
+                        <th style="width:12%"><span class="sr-only">Edit</span></th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-product let-editing="editing" let-ri="rowIndex">
@@ -2436,7 +2445,7 @@ import { CustomerService } from '@/service/customerservice';
                         <th>Country</th>
                         <th>Company</th>
                         <th>Representative</th>
-                        <th style="width:5rem"></th>
+                        <th style="width:5rem"><span class="sr-only">Lock</span></th>
                     </tr>
                 </ng-template>
                 <ng-template #frozenbody let-customer let-index="rowIndex">
@@ -2446,7 +2455,7 @@ import { CustomerService } from '@/service/customerservice';
                         <td>{{ customer.company }}</td>
                         <td>{{ customer.representative.name }}</td>
                         <td>
-                            <button pButton pRipple type="button" (click)="toggleLock(customer, true, index)" size="small" text>
+                            <button pButton pRipple type="button" (click)="toggleLock(customer, true, index)" size="small" text [attr.aria-label]="'Unlock ' + customer.name">
                                 <svg pIcon [icon]="lockOpen" pButtonIcon></svg>
                             </button>
                         </td>
@@ -2459,7 +2468,7 @@ import { CustomerService } from '@/service/customerservice';
                         <td>{{ customer.company }}</td>
                         <td>{{ customer.representative.name }}</td>
                         <td>
-                            <button pButton pRipple type="button" [disabled]="lockedCustomers.length >= 2" (click)="toggleLock(customer, false, index)" size="small" text>
+                            <button pButton pRipple type="button" [disabled]="lockedCustomers.length >= 2" (click)="toggleLock(customer, false, index)" size="small" text [attr.aria-label]="'Lock ' + customer.name">
                                 <svg pIcon [icon]="lock" pButtonIcon></svg>
                             </button>
                         </td>
@@ -2933,7 +2942,7 @@ import { CustomerService } from '@/service/customerservice';
                     <tr pRowGroupHeader>
                         <td colspan="5">
                             <div class="flex items-center gap-2">
-                                <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
+                                <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
                                 <span class="font-bold">{{ customer.representative.name }}</span>
                             </div>
                         </td>
@@ -2953,7 +2962,7 @@ import { CustomerService } from '@/service/customerservice';
                         </td>
                         <td>
                             <div class="flex items-center gap-2">
-                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" alt="" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
                                 <span>{{ customer.country.name }}</span>
                             </div>
                         </td>
@@ -3055,7 +3064,7 @@ import { CustomerService } from '@/service/customerservice';
                             <button type="button" pButton pRipple [pRowToggler]="customer" text rounded plain class="mr-2">
                                 <i [class]="expanded ? chevronDown : chevronRight" pButtonIcon></i>
                             </button>
-                            <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle; display: inline-block" />
+                            <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle; display: inline-block" />
                             <span class="font-bold ml-2">{{ customer.representative.name }}</span>
                         </td>
                     </tr>
@@ -3073,7 +3082,7 @@ import { CustomerService } from '@/service/customerservice';
                         </td>
                         <td>
                             <div class="flex items-center gap-2">
-                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" alt="" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
                                 <span>{{ customer.country.name }}</span>
                             </div>
                         </td>
@@ -3174,7 +3183,7 @@ import { CustomerService } from '@/service/customerservice';
                         <td>{{ rowIndex }}</td>
                         <td *ngIf="rowgroup" [attr.rowspan]="rowspan">
                             <div class="flex items-center gap-2">
-                                <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" />
+                                <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" />
                                 <span>{{ customer.representative.name }}</span>
                             </div>
                         </td>
@@ -3183,7 +3192,7 @@ import { CustomerService } from '@/service/customerservice';
                         </td>
                         <td>
                             <div class="flex items-center gap-2">
-                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" alt="" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
                                 <span>{{ customer.country.name }}</span>
                             </div>
                         </td>
@@ -3401,7 +3410,7 @@ export class TableColumnresizescrollablemodeDemo implements OnInit {
 
 ## Reorder
 
-Order of the columns and rows can be changed using drag and drop. Column reordering is configured by adding reorderableColumns property. Similarly, rows become draggable by adding the pReorderableRow directive with the row index to the row element. For the drag handle an element needs the pReorderableRowHandle directive and onRowReorder is emitted after reorder completes.
+Order of the columns and rows can be changed using drag and drop. Column reordering is configured by adding reorderableColumns property. Similarly, rows become draggable by adding the pReorderableRow directive with the row index to the row element. For the drag handle an element needs the pReorderableRowHandle directive and onRowReorder is emitted after reorder completes. The handle takes the focus to move its row with the keyboard, so give it a name, such as the label of an icon.
 
 ```typescript
 import { CommonModule } from '@angular/common';
@@ -3423,7 +3432,7 @@ interface Column {
             <p-table [value]="products" [columns]="cols" [reorderableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }">
                 <ng-template #header let-columns>
                     <tr>
-                        <th style="width:3rem"></th>
+                        <th style="width:3rem"><span class="sr-only">Reorder</span></th>
                         <th *ngFor="let col of columns" pReorderableColumn>
                             {{ col.header }}
                         </th>
@@ -3432,7 +3441,7 @@ interface Column {
                 <ng-template #body let-rowData let-columns="columns" let-index="rowIndex">
                     <tr [pReorderableRow]="index">
                         <td>
-                            <svg pIcon [icon]="bars" pReorderableRowHandle></svg>
+                            <svg pIcon [icon]="bars" pReorderableRowHandle [label]="'Move ' + rowData.name"></svg>
                         </td>
                         <td *ngFor="let col of columns">
                             {{ rowData[col.field] }}
@@ -3493,7 +3502,16 @@ interface Column {
         <div class="card">
             <p-table [columns]="selectedColumns" [value]="products" [tableStyle]="{ 'min-width': '50rem' }">
                 <ng-template #caption>
-                    <p-multi-select display="chip" [options]="cols" [(ngModel)]="selectedColumns" optionLabel="header" selectedItemsLabel="{0} columns selected" [style]="{ 'min-width': '200px' }" placeholder="Choose Columns" />
+                    <p-multi-select
+                        display="chip"
+                        [options]="cols"
+                        ariaLabel="Columns"
+                        [(ngModel)]="selectedColumns"
+                        optionLabel="header"
+                        selectedItemsLabel="{0} columns selected"
+                        [style]="{ 'min-width': '200px' }"
+                        placeholder="Choose Columns"
+                    />
                 </ng-template>
                 <ng-template #header let-columns>
                     <tr>
@@ -3777,13 +3795,13 @@ import { CustomerService } from '@/service/customerservice';
                         </td>
                         <td>
                             <div class="flex items-center gap-2">
-                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" alt="" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
                                 <span class="ml-1 align-middle">{{ customer.country.name }}</span>
                             </div>
                         </td>
                         <td>
                             <div class="flex items-center gap-2">
-                                <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
+                                <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
                                 <span class="ml-1 align-middle">{{ customer.representative.name }}</span>
                             </div>
                         </td>
@@ -3798,11 +3816,11 @@ import { CustomerService } from '@/service/customerservice';
                             {{ customer.name }}
                         </td>
                         <td>
-                            <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                            <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" alt="" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
                             <span class="ml-1 align-middle">{{ customer.country.name }}</span>
                         </td>
                         <td>
-                            <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
+                            <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
                             <span class="ml-1 align-middle">{{ customer.representative.name }}</span>
                         </td>
                         <td>
@@ -3938,7 +3956,7 @@ import { CustomerService } from '@/service/customerservice';
                                         <p-multi-select [filter]="false" [ngModel]="value" [options]="representatives" placeholder="Any" (onChange)="filter($event.value)" optionLabel="name" class="w-full">
                                             <ng-template let-option #item>
                                                 <div class="flex items-center gap-2">
-                                                    <img [alt]="option.label" src="https://exhaustive-ui.com/demo/avatar/{{ option.image }}" style="width: 32px" />
+                                                    <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ option.image }}" style="width: 32px" />
                                                     <span>{{ option.name }}</span>
                                                 </div>
                                             </ng-template>
@@ -3991,7 +4009,7 @@ import { CustomerService } from '@/service/customerservice';
                                 </p-column-filter>
                             </div>
                         </th>
-                        <th style="width: 5rem"></th>
+                        <th style="width: 5rem"><span class="sr-only">Actions</span></th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-customer>
@@ -4004,13 +4022,13 @@ import { CustomerService } from '@/service/customerservice';
                         </td>
                         <td>
                             <div class="flex items-center gap-2">
-                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                                <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" alt="" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
                                 <span class="ml-1 align-middle">{{ customer.country.name }}</span>
                             </div>
                         </td>
                         <td>
                             <div class="flex items-center gap-2">
-                                <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
+                                <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
                                 <span class="ml-1 align-middle">{{ customer.representative.name }}</span>
                             </div>
                         </td>
@@ -4024,10 +4042,10 @@ import { CustomerService } from '@/service/customerservice';
                             <p-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
                         </td>
                         <td>
-                            <p-progress-bar [value]="customer.activity" [showValue]="false" />
+                            <p-progress-bar [value]="customer.activity" [showValue]="false" [ariaLabel]="'Activity of ' + customer.name" />
                         </td>
                         <td style="text-align: center">
-                            <p-button rounded [icon]="cog" />
+                            <p-button rounded [icon]="cog" [ariaLabel]="'Settings for ' + customer.name" />
                         </td>
                     </tr>
                 </ng-template>
@@ -4191,7 +4209,7 @@ interface ExportColumn {
             >
                 <ng-template #caption>
                     <div class="flex items-center justify-between">
-                        <h5 class="m-0">Manage Products</h5>
+                        <h4 class="m-0">Manage Products</h4>
                         <p-icon-field>
                             <p-input-icon [icon]="search" />
                             <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Search..." />
@@ -4235,7 +4253,7 @@ interface ExportColumn {
                                 <p-sort-icon field="inventoryStatus" />
                             </div>
                         </th>
-                        <th style="min-width: 12rem"></th>
+                        <th style="min-width: 12rem"><span class="sr-only">Actions</span></th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-product>
@@ -4257,8 +4275,8 @@ interface ExportColumn {
                             <p-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
                         </td>
                         <td>
-                            <p-button [icon]="pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" />
-                            <p-button [icon]="trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" />
+                            <p-button [icon]="pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" [ariaLabel]="'Edit ' + product.name" />
+                            <p-button [icon]="trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" [ariaLabel]="'Delete ' + product.name" />
                         </td>
                     </tr>
                 </ng-template>
@@ -4519,7 +4537,7 @@ export class TableProductsDemo implements OnInit {
 
 ## Accessibility
 
-Screen Reader Default role of the table is table . Header, body and footer elements use rowgroup , rows use row role, header cells have columnheader and body cells use cell roles. Sortable headers utilizer aria-sort attribute either set to "ascending" or "descending". Table rows and table cells should be specified by users using the aria-posinset , aria-setsize , aria-label , and aria-describedby attributes, as they are determined through templating. Built-in checkbox and radiobutton components for row selection use checkbox and radiobutton . The label to describe them is retrieved from the aria.selectRow and aria.unselectRow properties of the locale API. Similarly header checkbox uses selectAll and unselectAll keys. When a row is selected, aria-selected is set to true on a row. The element to expand or collapse a row is a button with aria-expanded and aria-controls properties. Value to describe the buttons is derived from aria.expandRow and aria.collapseRow properties of the locale API. The filter menu button use aria.showFilterMenu and aria.hideFilterMenu properties as aria-label in addition to the aria-haspopup , aria-expanded and aria-controls to define the relation between the button and the overlay. Popop menu has dialog role with aria-modal as focus is kept within the overlay. The operator dropdown use aria.filterOperator and filter constraints dropdown use aria.filterConstraint properties. Buttons to add rules on the other hand utilize aria.addRule and aria.removeRule properties. The footer buttons similarly use aria.clear and aria.apply properties. ariaLabel of the ColumnFilter component can be used to define the aria label of the built-in filter element, if a custom component is used with templating you also may define your own aria labels as well. Editable cells use custom templating so you need to manage aria roles and attributes manually if required. The row editor controls are button elements with aria.editRow , aria.cancelEdit and aria.saveEdit used for the aria-label . When a caption is defined, the table element refers to it with aria-labelledby so that screen readers announce it as the name of the table. Paginator is a standalone component used inside the Table, refer to the paginator for more information about the accessibility features. Keyboard Support Any button element inside the Table used for cases like filter, row expansion, edit are tabbable and can be used with space and enter keys. Sortable Headers Keyboard Support Key Function tab Moves through the headers. enter Sorts the column. space Sorts the column. Filter Menu Keyboard Support Key Function tab Moves through the elements inside the popup. escape Hides the popup. enter Opens the popup. Selection Keyboard Support Key Function tab Moves focus to the first selected row, if there is none then first row receives the focus. up arrow Moves focus to the previous row. down arrow Moves focus to the next row. enter Toggles the selected state of the focused row depending on the metaKeySelection setting. space Toggles the selected state of the focused row depending on the metaKeySelection setting. home Moves focus to the first row. end Moves focus to the last row. shift + down arrow Moves focus to the next row and toggles the selection state. shift + up arrow Moves focus to the previous row and toggles the selection state. shift + space Selects the rows between the most recently selected row and the focused row. control + shift + home Selects the focused rows and all the options up to the first one. control + shift + end Selects the focused rows and all the options down to the last one. control + a Selects all rows. Reorder Keyboard Support Key Function control + left arrow Moves the focused reorderable column one place towards the start (towards the end in right-to-left layouts). control + right arrow Moves the focused reorderable column one place towards the end (towards the start in right-to-left layouts). control + up arrow Moves the row of the focused reorder handle one place up. control + down arrow Moves the row of the focused reorder handle one place down. On macOS, command can be used instead of control . Rows can also be reordered with a touch or a pen on the reorder handle. After a move with the keyboard, a polite live region announces the new position, using the aria.columnMoved and aria.rowMoved properties of the locale API, where {{ '{' }}position{{ '}' }} and {{ '{' }}total{{ '}' }} are replaced by the numbers.
+Screen Reader Default role of the table is table . Header, body and footer elements use rowgroup , rows use row role, header cells have columnheader and body cells use cell roles. Sortable headers utilizer aria-sort attribute either set to "ascending" or "descending". Table rows and table cells should be specified by users using the aria-posinset , aria-setsize , aria-label , and aria-describedby attributes, as they are determined through templating. Built-in checkbox and radiobutton components for row selection use checkbox and radiobutton . The label to describe them is retrieved from the aria.selectRow and aria.unselectRow properties of the locale API. Similarly header checkbox uses selectAll and unselectAll keys. When a row is selected, aria-selected is set to true on a row. The element to expand or collapse a row is a button with aria-expanded and aria-controls properties. Value to describe the buttons is derived from aria.expandRow and aria.collapseRow properties of the locale API. The filter menu button use aria.showFilterMenu and aria.hideFilterMenu properties as aria-label in addition to the aria-haspopup , aria-expanded and aria-controls to define the relation between the button and the overlay. Popop menu has dialog role with aria-modal as focus is kept within the overlay. The operator dropdown use aria.filterOperator and filter constraints dropdown use aria.filterConstraint properties. Buttons to add rules on the other hand utilize aria.addRule and aria.removeRule properties. The footer buttons similarly use aria.clear and aria.apply properties. ariaLabel of the ColumnFilter component can be used to define the aria label of the built-in filter element, if a custom component is used with templating you also may define your own aria labels as well. Editable cells use custom templating so you need to manage aria roles and attributes manually if required. The row editor controls are button elements with aria.editRow , aria.cancelEdit and aria.saveEdit used for the aria-label . When a caption is defined, the table element refers to it with aria-labelledby so that screen readers announce it as the name of the table. Paginator is a standalone component used inside the Table, refer to the paginator for more information about the accessibility features. Keyboard Support Any button element inside the Table used for cases like filter, row expansion, edit are tabbable and can be used with space and enter keys. When the content of the table scrolls, with scrollable or because the table is wider than its container, the table container is in the tab sequence so that the arrow keys scroll it. Sortable Headers Keyboard Support Key Function tab Moves through the headers. enter Sorts the column. space Sorts the column. Filter Menu Keyboard Support Key Function tab Moves through the elements inside the popup. escape Hides the popup. enter Opens the popup. Selection Keyboard Support Key Function tab Moves focus to the first selected row, if there is none then first row receives the focus. up arrow Moves focus to the previous row. down arrow Moves focus to the next row. enter Toggles the selected state of the focused row depending on the metaKeySelection setting. space Toggles the selected state of the focused row depending on the metaKeySelection setting. home Moves focus to the first row. end Moves focus to the last row. shift + down arrow Moves focus to the next row and toggles the selection state. shift + up arrow Moves focus to the previous row and toggles the selection state. shift + space Selects the rows between the most recently selected row and the focused row. control + shift + home Selects the focused rows and all the options up to the first one. control + shift + end Selects the focused rows and all the options down to the last one. control + a Selects all rows. Reorder Keyboard Support Key Function control + left arrow Moves the focused reorderable column one place towards the start (towards the end in right-to-left layouts). control + right arrow Moves the focused reorderable column one place towards the end (towards the start in right-to-left layouts). control + up arrow Moves the row of the focused reorder handle one place up. control + down arrow Moves the row of the focused reorder handle one place down. On macOS, command can be used instead of control . Rows can also be reordered with a touch or a pen on the reorder handle. After a move with the keyboard, a polite live region announces the new position, using the aria.columnMoved and aria.rowMoved properties of the locale API, where {{ '{' }}position{{ '}' }} and {{ '{' }}total{{ '}' }} are replaced by the numbers.
 
 ## Table
 

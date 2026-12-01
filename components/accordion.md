@@ -100,7 +100,7 @@ import { AccordionModule } from '@exhaustive-ui/core/accordion';
         <div class="card flex justify-center">
             <p-accordion [value]="['0']" [multiple]="true">
                 <p-accordion-panel value="0">
-                    <p-accordion-header>Header I</p-accordion-header>
+                    <p-accordion-header>Section I</p-accordion-header>
                     <p-accordion-content>
                         <p class="m-0">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
@@ -110,7 +110,7 @@ import { AccordionModule } from '@exhaustive-ui/core/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="1">
-                    <p-accordion-header>Header II</p-accordion-header>
+                    <p-accordion-header>Section II</p-accordion-header>
                     <p-accordion-content>
                         <p class="m-0">
                             Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo
@@ -119,7 +119,7 @@ import { AccordionModule } from '@exhaustive-ui/core/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="2">
-                    <p-accordion-header>Header III</p-accordion-header>
+                    <p-accordion-header>Section III</p-accordion-header>
                     <p-accordion-content>
                         <p class="m-0">
                             At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in
@@ -150,7 +150,7 @@ import { AccordionModule } from '@exhaustive-ui/core/accordion';
         <div class="card flex justify-center">
             <p-accordion [value]="['0']" [multiple]="true">
                 <p-accordion-panel value="0">
-                    <p-accordion-header>Header I</p-accordion-header>
+                    <p-accordion-header>Item I</p-accordion-header>
                     <p-accordion-content>
                         <p class="m-0">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
@@ -160,7 +160,7 @@ import { AccordionModule } from '@exhaustive-ui/core/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="1">
-                    <p-accordion-header>Header II</p-accordion-header>
+                    <p-accordion-header>Item II</p-accordion-header>
                     <p-accordion-content>
                         <p class="m-0">
                             Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo
@@ -169,7 +169,7 @@ import { AccordionModule } from '@exhaustive-ui/core/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="2">
-                    <p-accordion-header>Header III</p-accordion-header>
+                    <p-accordion-header>Item III</p-accordion-header>
                     <p-accordion-content>
                         <p class="m-0">
                             At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in
@@ -178,7 +178,7 @@ import { AccordionModule } from '@exhaustive-ui/core/accordion';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="3" [disabled]="true">
-                    <p-accordion-header>Header IV</p-accordion-header>
+                    <p-accordion-header>Item IV</p-accordion-header>
                 </p-accordion-panel>
             </p-accordion>
         </div>
@@ -209,7 +209,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
             </div>
             <p-accordion [(value)]="active">
                 <p-accordion-panel value="0">
-                    <p-accordion-header>Header I</p-accordion-header>
+                    <p-accordion-header>Panel I</p-accordion-header>
                     <p-accordion-content>
                         <p class="m-0">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
@@ -219,7 +219,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="1">
-                    <p-accordion-header>Header II</p-accordion-header>
+                    <p-accordion-header>Panel II</p-accordion-header>
                     <p-accordion-content>
                         <p class="m-0">
                             Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo
@@ -228,7 +228,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                     </p-accordion-content>
                 </p-accordion-panel>
                 <p-accordion-panel value="2">
-                    <p-accordion-header>Header III</p-accordion-header>
+                    <p-accordion-header>Panel III</p-accordion-header>
                     <p-accordion-content>
                         <p class="m-0">
                             At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in

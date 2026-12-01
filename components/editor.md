@@ -244,7 +244,7 @@ export class EditorSignalformsDemo {
 
 ## Accessibility
 
-Quill performs generally well in terms of accessibility. The elements in the toolbar can be tabbed and have the necessary ARIA roles/attributes for screen readers. One known limitation is the lack of arrow key support for dropdowns in the toolbar that may be overcome with a custom toolbar.
+Quill performs generally well in terms of accessibility. The elements in the toolbar can be tabbed and have the necessary ARIA roles/attributes for screen readers. One known limitation is the lack of arrow key support for dropdowns in the toolbar that may be overcome with a custom toolbar. The buttons and dropdowns of the default toolbar are named by the bold , italic , underline , heading , font , textColor , backgroundColor , textAlign , orderedList , unorderedList , insertLink , insertImage , insertCodeBlock and removeStyles keys of the aria property of the locale API. In a custom toolbar, an aria-label on a select names the dropdown button that Quill draws in its place.
 
 ## Editor
 
