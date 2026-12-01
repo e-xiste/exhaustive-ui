@@ -96,7 +96,7 @@ interface ExportColumn {
                 >
                     <ng-template #caption>
                         <div class="flex items-center justify-between">
-                            <h5 class="m-0">Manage Products</h5>
+                            <h4 class="m-0">Manage Products</h4>
                             <p-icon-field>
                                 <p-input-icon [icon]="search" />
                                 <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Search..." />
@@ -140,7 +140,7 @@ interface ExportColumn {
                                     <p-sort-icon field="inventoryStatus" />
                                 </div>
                             </th>
-                            <th style="min-width: 12rem"></th>
+                            <th style="min-width: 12rem"><span class="sr-only">Actions</span></th>
                         </tr>
                     </ng-template>
                     <ng-template #body let-product>
@@ -162,8 +162,8 @@ interface ExportColumn {
                                 <p-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
                             </td>
                             <td>
-                                <p-button [icon]="pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" />
-                                <p-button [icon]="trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" />
+                                <p-button [icon]="pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" [ariaLabel]="'Edit ' + product.name" />
+                                <p-button [icon]="trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" [ariaLabel]="'Delete ' + product.name" />
                             </td>
                         </tr>
                     </ng-template>

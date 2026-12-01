@@ -18,7 +18,7 @@ import { TableModule } from '@exhaustive-ui/core/table';
                 <p-table [value]="products" [(selection)]="selectedProduct" dataKey="code" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header>
                         <tr>
-                            <th style="width: 4rem"></th>
+                            <th style="width: 4rem"><span class="sr-only">Selection</span></th>
                             <th>Code</th>
                             <th>Name</th>
                             <th>Category</th>

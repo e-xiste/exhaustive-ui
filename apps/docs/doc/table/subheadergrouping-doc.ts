@@ -33,7 +33,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                         <tr pRowGroupHeader>
                             <td colspan="5">
                                 <div class="flex items-center gap-2">
-                                    <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
+                                    <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle" />
                                     <span class="font-bold">{{ customer.representative.name }}</span>
                                 </div>
                             </td>
@@ -53,7 +53,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                             </td>
                             <td>
                                 <div class="flex items-center gap-2">
-                                    <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                                    <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" alt="" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
                                     <span>{{ customer.country.name }}</span>
                                 </div>
                             </td>

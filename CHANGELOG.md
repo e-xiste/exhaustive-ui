@@ -9,10 +9,16 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 ### Bug Fixes
 
 - **menu:** with a custom item template, a menuitem is named by what the template renders instead of an `aria-label` holding only the label, so a shortcut or badge in the template no longer mismatches its accessible name (WCAG 2.5.3).
+- **table:** the operator and constraint dropdowns of the column filter menu are named by the `aria.filterOperator` and `aria.filterConstraint` locale keys, as documented, instead of having no accessible name.
+- **table:** an enabled `pReorderableRowHandle` takes the focus, so it is no longer left `aria-hidden` when it is drawn with an unlabelled `svg[pIcon]`.
+- **table:** the row selection checkbox and radio button are named by `aria.selectRow` / `aria.unselectRow` from the first render, not only after the first selection change.
+- **table:** icon-only `pRowToggler`, `pInitEditableRow`, `pSaveEditableRow` and `pCancelEditableRow` controls are named by the `aria.expandRow` / `aria.collapseRow`, `aria.editRow`, `aria.saveEdit` and `aria.cancelEdit` locale keys, as documented, and a row toggler exposes `aria-expanded`. A name of the template or a visible text is kept.
+- **table:** the table container joins the tab sequence while its content overflows it, such as a table wider than its container without `scrollable`, so that the keyboard can scroll it (WCAG 2.1.1).
 
 ### Documentation
 
 - **a11y:** the scrolling API and accessibility tables can be reached and scrolled with the keyboard, and the SplitButton template demo shows the text its accessible name announces.
+- **table:** the Table demos name their icon-only buttons, progress bars, filter dropdowns, action column headers and reorder handles, give decorative flags and avatars an empty `alt`, and use a heading level that fits the page outline.
 
 ## 22.13.0 (2026-12-01)
 

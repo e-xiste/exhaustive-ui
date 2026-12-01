@@ -26,7 +26,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                             <th>Country</th>
                             <th>Company</th>
                             <th>Representative</th>
-                            <th style="width:5rem"></th>
+                            <th style="width:5rem"><span class="sr-only">Lock</span></th>
                         </tr>
                     </ng-template>
                     <ng-template #frozenbody let-customer let-index="rowIndex">
@@ -36,7 +36,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                             <td>{{ customer.company }}</td>
                             <td>{{ customer.representative.name }}</td>
                             <td>
-                                <button pButton pRipple type="button" (click)="toggleLock(customer, true, index)" size="small" text>
+                                <button pButton pRipple type="button" (click)="toggleLock(customer, true, index)" size="small" text [attr.aria-label]="'Unlock ' + customer.name">
                                     <svg pIcon [icon]="lockOpen" pButtonIcon></svg>
                                 </button>
                             </td>
@@ -49,7 +49,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                             <td>{{ customer.company }}</td>
                             <td>{{ customer.representative.name }}</td>
                             <td>
-                                <button pButton pRipple type="button" [disabled]="lockedCustomers.length >= 2" (click)="toggleLock(customer, false, index)" size="small" text>
+                                <button pButton pRipple type="button" [disabled]="lockedCustomers.length >= 2" (click)="toggleLock(customer, false, index)" size="small" text [attr.aria-label]="'Lock ' + customer.name">
                                     <svg pIcon [icon]="lock" pButtonIcon></svg>
                                 </button>
                             </td>

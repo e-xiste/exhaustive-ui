@@ -39,7 +39,7 @@ import { chevronDown, chevronRight } from '@exhaustive-ui/icons/round';
                                 <button type="button" pButton pRipple [pRowToggler]="customer" text rounded plain class="mr-2">
                                     <i [class]="expanded ? chevronDown : chevronRight" pButtonIcon></i>
                                 </button>
-                                <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle; display: inline-block" />
+                                <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle; display: inline-block" />
                                 <span class="font-bold ml-2">{{ customer.representative.name }}</span>
                             </td>
                         </tr>
@@ -57,7 +57,7 @@ import { chevronDown, chevronRight } from '@exhaustive-ui/icons/round';
                             </td>
                             <td>
                                 <div class="flex items-center gap-2">
-                                    <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                                    <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" alt="" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
                                     <span>{{ customer.country.name }}</span>
                                 </div>
                             </td>
