@@ -18,7 +18,7 @@ import { heart, shoppingCart } from '@exhaustive-ui/icons/round';
             <p>Carousel requires a collection of items as its value along with a template to render each item.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-carousel [value]="products()" [numVisible]="3" [numScroll]="3" [circular]="false" [responsiveOptions]="responsiveOptions">
+            <p-carousel aria-label="Products" [value]="products()" [numVisible]="3" [numScroll]="3" [circular]="false" [responsiveOptions]="responsiveOptions">
                 <ng-template let-product #item>
                     <div class="border border-surface rounded-border m-2 p-4">
                         <div class="mb-4">

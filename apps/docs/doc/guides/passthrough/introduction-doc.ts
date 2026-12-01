@@ -24,7 +24,7 @@ import { Panel, PanelModule, PanelPassThrough } from '@exhaustive-ui/core/panel'
                 document the available section names in the interactive PT Viewer.
             </p>
             <div class="video-container mb-4">
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/ehHZ2ip8RXQ?si=wwA09dwLdQ1DNl7I" frameborder="0" allowfullscreen></iframe>
+                <iframe title="Video: introduction to the pass through feature" width="560" height="315" src="https://www.youtube.com/embed/ehHZ2ip8RXQ?si=wwA09dwLdQ1DNl7I" frameborder="0" allowfullscreen></iframe>
             </div>
             <h3>Panel Example</h3>
             <p>
