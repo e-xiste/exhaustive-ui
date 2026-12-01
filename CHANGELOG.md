@@ -6,6 +6,10 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ## Unreleased
 
+### Features
+
+- **schematics:** `migrate-from-primeflex` reports the PrimeFlex classes that have no Tailwind equivalent (`col`, `col-fixed` and their `sm:` to `xl:` forms, `field`, `field-checkbox`, `field-radiobutton`, `formgrid`, `formgroup-inline`) with their file, line and a suggested hand conversion, in external and inline templates and in the string literals of `[class]` and `[ngClass]`. They are left in place, so the layout keeps rendering until PrimeFlex is removed; Tailwind and application classes are never reported.
+
 ### Bug Fixes
 
 - **galleria:** the previous and next item buttons are named from the locale (`aria.prevPageLabel` / `aria.nextPageLabel`) and no longer carry the invalid `role="navigation"`; the indicators are tabs of a tablist, and their dot is a decorative span instead of a nested button.
@@ -14,6 +18,8 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 - **docs:** the Markdown template demo loads its image from the site instead of the PrimeTek CDN; the Editor accessibility and ChromeVox links point to live pages; the Exhaustive Icons page no longer links to the removed OpenNG Icons page.
 - **galleria:** the demos pass `images()` to `value` again, so the galleries show their images; the TreeSelect lazy demo passes `loading()` so the loader only shows while nodes load.
+- **primeflex:** the migration section of the PrimeFlex guide is built around `ng generate @exhaustive-ui/core:migrate-from-primeflex` instead of PrimeTek's `pf2tw` (kept as the credited source of the class dictionary): what it converts, the Tailwind v3/v4 detection and the `--tailwindVersion` and `--path` options, a table of hand conversions for the reported classes, the dropped `reset` and `grid-nogutter` classes (`reset` was wrongly listed as left alone), and the removal of the dependency and stylesheet. The overview and compatibility sections name PrimeFlex 4.0.0 (February 2025) as the latest release, and the PrimeNG migration and v22 update pages link to the guide.
+- **demos:** the demos of Avatar, Button, ContextMenu, Dialog, Drawer, IconField, MegaMenu, Menu, Menubar, SpeedDial, Toolbar and the Tailwind headless dialog draw the ExhaustiveUI mark in the theme's primary colors instead of PrimeTek's PrimeNG logo, and the Menu and Chip demos show ExhaustiveUI instead of PrimeTek's names. The Card and Slider demos use nature photos instead of images of the PrimeNG and PrimeVue logos, which are removed from the site, the Editor read-only demo no longer quotes PrimeTek's slogan, and the country flag sprite is served by the site instead of primefaces.org.
 
 ## 22.13.1 (2026-12-01)
 

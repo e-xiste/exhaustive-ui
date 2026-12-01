@@ -8,8 +8,9 @@ import { Component } from '@angular/core';
     template: `
         <app-docsectiontext>
             <p>
-                <a href="https://primeflex.org" target="_blank" rel="noopener noreferrer">PrimeFlex</a> was PrimeTek's lightweight CSS utility library, designed to accompany PrimeNG. PrimeTek stopped maintaining it before the relicensing, on the
-                grounds that most applications already bring their own utility layer — Tailwind, Bootstrap or something in-house — and a second one only overlaps with it.
+                <a href="https://primeflex.org" target="_blank" rel="noopener noreferrer">PrimeFlex</a> was PrimeTek's lightweight CSS utility library, designed to accompany PrimeNG. PrimeTek no longer develops it, on the grounds that most
+                applications already bring their own utility layer — Tailwind, Bootstrap or something in-house — and a second one only overlaps with it. Its latest release, 4.0.0 from February 2025, moved its color and surface classes onto the design
+                tokens of PrimeNG v18 and newer, and nothing has followed it.
             </p>
             <p>
                 ExhaustiveUI does not maintain PrimeFlex either, and for the same reason. Nothing in this library depends on it, and no component requires it. If your application already uses PrimeFlex it will keep working, but it will not receive

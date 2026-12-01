@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
 @Component({
     selector: 'primeng-checklist-doc',
     standalone: true,
-    imports: [AppDocSectionText],
+    imports: [AppDocSectionText, RouterModule],
     template: `
         <app-docsectiontext>
             <ul class="leading-relaxed">
@@ -13,7 +14,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <li>Icons render: the stylesheet is <i>&#64;openng/icons/openng-icons.css</i> and nothing names the <i>primeicons</i> font.</li>
                 <li>With a CSS layer configured, your overrides still apply: the <i>&#64;layer</i> names match the theme's <i>cssLayer</i> order.</li>
                 <li>The application compiles and its tests pass, after the code changes of the migration guide to v22.</li>
-                <li>PrimeFlex, if used, migrated with <i>migrate-from-primeflex</i>.</li>
+                <li>
+                    PrimeFlex, if used, migrated with <i>migrate-from-primeflex</i>, the classes it reports converted by hand, and the <i>primeflex</i> dependency and stylesheet removed (see the
+                    <a [routerLink]="'/guides/primeflex'" class="doc-link">PrimeFlex guide</a>).
+                </li>
             </ul>
         </app-docsectiontext>
     `

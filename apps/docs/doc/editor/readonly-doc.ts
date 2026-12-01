@@ -19,5 +19,5 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class ReadOnlyDoc {
-    text: string = 'Always bet on Prime!';
+    text: string = 'Always bet on ExhaustiveUI!';
 }

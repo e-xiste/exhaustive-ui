@@ -141,6 +141,71 @@ describe('migrate-from-primeflex', () => {
         expect(combined).toContain('/src/styles.scss');
     });
 
+    describe('untranslatable classes', () => {
+        const collectWarnings = (runner: ReturnType<typeof createRunner>): string[] => {
+            const warnings: string[] = [];
+            runner.logger.subscribe((entry) => {
+                if (entry.level === 'warn') {
+                    warnings.push(entry.message);
+                }
+            });
+            return warnings;
+        };
+
+        it('reports the grid and form classes without an equivalent, per file and line, and leaves them as is', async () => {
+            const runner = createRunner();
+            const warnings = collectWarnings(runner);
+            const html = `<div class="formgrid grid">\n    <div class="field col md:col-fixed">\n        <label>Name</label>\n    </div>\n    <div class="field-checkbox col-6">x</div>\n</div>\n<div class="formgroup-inline"><div class="field-radiobutton">y</div></div>\n`;
+            const tree = createAppTree({ '/src/app/form.html': html });
+            const result = await runner.runSchematic('migrate-from-primeflex', {}, tree);
+            const output = result.readContent('/src/app/form.html');
+            expect(output).toContain('class="formgrid grid grid-cols-12 gap-4"');
+            expect(output).toContain('class="field col md:col-fixed"');
+            expect(output).toContain('class="field-checkbox col-span-6"');
+
+            const combined = warnings.join('\n');
+            expect(combined).toContain('7 PrimeFlex classes in 1 file have no Tailwind equivalent and were left as is:');
+            expect(combined).toContain('/src/app/form.html:1  <div class="formgrid grid grid-cols-12 gap-4">');
+            expect(combined).toContain('-> `formgrid`:');
+            expect(combined).toContain('/src/app/form.html:2  <div class="field col md:col-fixed">');
+            expect(combined).toContain('-> `field`:');
+            expect(combined).toContain('-> `col`:');
+            expect(combined).toContain('-> `md:col-fixed`:');
+            expect(combined).toContain('/src/app/form.html:5');
+            expect(combined).toContain('-> `field-checkbox`:');
+            expect(combined).toContain('/src/app/form.html:7');
+            expect(combined).toContain('-> `formgroup-inline`:');
+            expect(combined).toContain('-> `field-radiobutton`:');
+            expect(combined).toContain('https://exhaustive-ui.com/guides/primeflex');
+        });
+
+        it('reports them in [ngClass] string literals and inline templates', async () => {
+            const runner = createRunner();
+            const warnings = collectWarnings(runner);
+            const tree = createAppTree({
+                '/src/app/a.html': `<div [ngClass]="{ 'lg:col': wide, 'p-2': true }">x</div>\n`,
+                '/src/app/b.component.ts': `import { Component } from '@angular/core';\n@Component({\n    selector: 'app-b',\n    template: \`\n        <div class="field">x</div>\n    \`\n})\nexport class B {}\n`
+            });
+            await runner.runSchematic('migrate-from-primeflex', {}, tree);
+            const combined = warnings.join('\n');
+            expect(combined).toContain('2 PrimeFlex classes in 2 files');
+            expect(combined).toContain(`/src/app/a.html:1  <div [ngClass]="{ 'lg:col': wide, 'p-2': true }">x</div>`);
+            expect(combined).toContain('-> `lg:col`:');
+            expect(combined).toContain('/src/app/b.component.ts:5  <div class="field">x</div>');
+        });
+
+        it('does not report Tailwind or application classes, nor strings outside templates', async () => {
+            const runner = createRunner();
+            const warnings = collectWarnings(runner);
+            const tree = createAppTree({
+                '/src/app/a.html': `<div class="columns field-label my-col form col-span-2 xl:field md:formgrid" [class.col]="x">x</div>\n`,
+                '/src/app/c.ts': `export const css = 'col field formgrid';\n`
+            });
+            await runner.runSchematic('migrate-from-primeflex', {}, tree);
+            expect(warnings.join('\n')).not.toContain('no Tailwind equivalent');
+        });
+    });
+
     it('reports nothing to translate on a PrimeFlex-free workspace', async () => {
         const runner = createRunner();
         const infos: string[] = [];

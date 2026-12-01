@@ -48,7 +48,7 @@ import { CheckboxModule } from '@exhaustive-ui/core/checkbox';
 })
 export class WAIARIADoc {
     code1: Code = {
-        html: `<input type="checkbox" value="Prime" name="ui" checked/>`
+        html: `<input type="checkbox" value="ExhaustiveUI" name="ui" checked/>`
     };
 
     code2: Code = {
