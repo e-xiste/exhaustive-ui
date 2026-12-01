@@ -31,6 +31,23 @@ jobs:
               run: |
                   pnpm run build:packages
 
+            # A trusted publisher can only be configured on npmjs.com once the package exists: a package that is not
+            # on npm yet is published here with the NPM_TOKEN secret, then its trusted publisher has to be set up.
+            - name: First publish of new packages
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+              run: |
+                  for dir in packages/*/; do
+                      name=$(node -p "require('./${dir}package.json').name")
+                      if [ "$(node -p "require('./${dir}package.json').private === true")" = "true" ]; then continue; fi
+                      if ! npm view "$name" name >/dev/null 2>&1; then
+                          echo "First publish of $name"
+                          echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
+                          (cd "$dir" && pnpm publish --no-git-checks --access public --tag ${{ inputs.tag }})
+                          rm -f ~/.npmrc
+                      fi
+                  done
+
             # Trusted publishing: npm authenticates this workflow through GitHub's OIDC token (id-token: write),
             # configured per package on npmjs.com (release.yml, environment npm). No npm token is used here.
             - name: Publish @exhaustive-ui/* to npm
