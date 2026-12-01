@@ -14,7 +14,7 @@ import { heart, shoppingCart } from '@exhaustive-ui/icons/round';
     imports: [CommonModule, AppDocPtViewer, CarouselModule, TagModule, ButtonModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-carousel [value]="products()" [numVisible]="1" [numScroll]="1" class="w-3/4! p-2!">
+            <p-carousel aria-label="Products" [value]="products()" [numVisible]="1" [numScroll]="1" class="w-3/4! p-2!">
                 <ng-template let-product #item>
                     <div class="border border-surface-200 dark:border-surface-700 rounded-sm m-2 p-4">
                         <div class="mb-4">

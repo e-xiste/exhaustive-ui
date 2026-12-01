@@ -33,28 +33,33 @@ export class CircleDoc implements OnInit {
     ngOnInit() {
         this.items = [
             {
+                label: 'Add',
                 icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
+                label: 'Update',
                 icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
+                label: 'Delete',
                 icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }
             },
             {
+                label: 'Upload',
                 icon: upload,
                 routerLink: ['/fileupload']
             },
             {
+                label: 'Angular.dev',
                 icon: externalLink,
                 target: '_blank',
                 url: 'https://angular.dev'

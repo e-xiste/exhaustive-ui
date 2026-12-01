@@ -20,6 +20,7 @@ import { GalleriaModule } from '@exhaustive-ui/core/galleria';
                 </div>
             </div>
             <p-galleria
+                ariaLabel="Fullscreen photo gallery, custom content"
                 [value]="images"
                 [(visible)]="displayCustom"
                 [(activeIndex)]="activeIndex"

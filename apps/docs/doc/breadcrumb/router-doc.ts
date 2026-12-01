@@ -14,7 +14,7 @@ import { home as homeIcon } from '@exhaustive-ui/icons/round';
             <p>Menu items support navigation via routerLink, programmatic routing using commands, or external URLs.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-breadcrumb [home]="home" [model]="items" />
+            <p-breadcrumb [home]="home" [model]="items" ariaLabel="Router breadcrumb" />
         </div>
         <app-code></app-code>
     `
