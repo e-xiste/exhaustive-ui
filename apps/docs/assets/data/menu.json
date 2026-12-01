@@ -661,10 +661,6 @@
                     "routerLink": "/faq"
                 },
                 {
-                    "name": "Discord",
-                    "href": "https://discord.gg/auSfMzVVPr"
-                },
-                {
                     "name": "GitHub Discussions",
                     "href": "https://github.com/e-xiste/exhaustive-ui/discussions"
                 }

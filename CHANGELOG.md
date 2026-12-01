@@ -16,6 +16,7 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ### Documentation
 
+- **docs:** the Support menu no longer links to the OpenNG Discord server, and the version switcher lists ExhaustiveUI only instead of the Optimus UI and PrimeNG sites.
 - **docs:** the Markdown template demo loads its image from the site instead of the PrimeTek CDN; the Editor accessibility and ChromeVox links point to live pages; the Exhaustive Icons page no longer links to the removed OpenNG Icons page.
 - **galleria:** the demos pass `images()` to `value` again, so the galleries show their images; the TreeSelect lazy demo passes `loading()` so the loader only shows while nodes load.
 - **primeflex:** the migration section of the PrimeFlex guide is built around `ng generate @exhaustive-ui/core:migrate-from-primeflex` instead of PrimeTek's `pf2tw` (kept as the credited source of the class dictionary): what it converts, the Tailwind v3/v4 detection and the `--tailwindVersion` and `--path` options, a table of hand conversions for the reported classes, the dropped `reset` and `grid-nogutter` classes (`reset` was wrongly listed as left alone), and the removal of the dependency and stylesheet. The overview and compatibility sections name PrimeFlex 4.0.0 (February 2025) as the latest release, and the PrimeNG migration and v22 update pages link to the guide.
