@@ -1,5 +1,5 @@
 import { Rule, SchematicContext, Tree } from '@angular-devkit/schematics';
-import { detectTailwindVersion, TailwindVersion, translateHtml, translateTypeScript } from '../utils/primeflex';
+import { detectTailwindVersion, findUntranslatedClasses, TailwindVersion, translateHtml, translateTypeScript, UntranslatedClass } from '../utils/primeflex';
 import { findTailwindRange, hasPrimeflex, SKIP_DIRS } from '../utils/package-json';
 import { Schema } from './schema';
 
@@ -24,6 +24,13 @@ export function migrateFromPrimeflex(options: Schema): Rule {
         const scope = normalizeScope(options.path);
         let htmlChanged = 0;
         let tsChanged = 0;
+        const untranslated = new Map<string, UntranslatedClass[]>();
+        const collectUntranslated = (path: string, text: string): void => {
+            const list = findUntranslatedClasses(path, text);
+            if (list.length > 0) {
+                untranslated.set(path, list);
+            }
+        };
         const tailwindVersion: TailwindVersion = options.tailwindVersion ?? detectTailwindVersion(findTailwindRange(tree));
         context.logger.info(`Translating PrimeFlex classes for Tailwind CSS v${tailwindVersion}.`);
 
@@ -39,6 +46,7 @@ export function migrateFromPrimeflex(options: Schema): Rule {
                     htmlChanged++;
                     context.logger.info(`${path}: translated PrimeFlex classes in template`);
                 }
+                collectUntranslated(path, text);
             } else if (path.endsWith('.ts') || path.endsWith('.mts')) {
                 const original = tree.read(path)!.toString();
                 const { text, changed } = translateTypeScript(path, original, tailwindVersion);
@@ -47,6 +55,7 @@ export function migrateFromPrimeflex(options: Schema): Rule {
                     tsChanged++;
                     context.logger.info(`${path}: translated PrimeFlex classes in inline template`);
                 }
+                collectUntranslated(path, text);
             }
         });
 
@@ -57,6 +66,7 @@ export function migrateFromPrimeflex(options: Schema): Rule {
             context.logger.info(`Translated PrimeFlex classes to Tailwind in ${total} file(s) (${htmlChanged} template(s), ${tsChanged} inline template(s)).`);
         }
 
+        reportUntranslated(context, untranslated);
         reportFollowUp(tree, context);
         return tree;
     };
@@ -80,6 +90,29 @@ function inScope(path: string, scope: string | null): boolean {
 function isLockfile(path: string): boolean {
     const basename = path.slice(path.lastIndexOf('/') + 1);
     return LOCKFILE_NAMES.has(basename);
+}
+
+const DOCS_URL = 'https://exhaustive-ui.com/guides/primeflex';
+
+/**
+ * Lists, per file and line, the PrimeFlex classes the dictionary cannot translate (grid columns and
+ * form layout helpers). They are left in place, so the layout keeps rendering while PrimeFlex is
+ * still installed, and each comes with a suggested hand conversion.
+ */
+function reportUntranslated(context: SchematicContext, untranslated: Map<string, UntranslatedClass[]>): void {
+    if (untranslated.size === 0) {
+        return;
+    }
+    const count = [...untranslated.values()].reduce((sum, list) => sum + list.length, 0);
+    context.logger.warn(`${count} PrimeFlex class${count === 1 ? '' : 'es'} in ${untranslated.size} file${untranslated.size === 1 ? '' : 's'} ${count === 1 ? 'has' : 'have'} no Tailwind equivalent and ${count === 1 ? 'was' : 'were'} left as is:`);
+    for (const [path, list] of untranslated) {
+        context.logger.warn(`  ${path}`);
+        for (const entry of list) {
+            context.logger.warn(`    ${path}:${entry.line}  ${entry.source}`);
+            context.logger.warn(`      -> \`${entry.token}\`: ${entry.reason}`);
+        }
+    }
+    context.logger.warn(`Convert them by hand before removing PrimeFlex. Migration guide: ${DOCS_URL}`);
 }
 
 /**

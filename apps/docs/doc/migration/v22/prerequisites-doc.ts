@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
 @Component({
     selector: 'v22-prerequisites-doc',
     standalone: true,
-    imports: [AppDocSectionText],
+    imports: [AppDocSectionText, RouterModule],
     template: `
         <app-docsectiontext>
             <ul class="leading-relaxed">
@@ -14,7 +15,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 </li>
                 <li><b>A clean git working tree.</b> Commit or stash your work, so the changes made by the migrations can be reviewed, and reverted, on their own.</li>
                 <li><b>A build and test run that passes</b> before you start, so anything that breaks afterwards comes from the update.</li>
-                <li><b>PrimeFlex</b>, if the project uses it: it is not part of the update. The <i>migrate-from-primeflex</i> schematic translates its classes to Tailwind CSS, as a separate step.</li>
+                <li>
+                    <b>PrimeFlex</b>, if the project uses it: it is not part of the update. The <i>migrate-from-primeflex</i> schematic translates its classes to Tailwind CSS, as a separate step described in the
+                    <a [routerLink]="'/guides/primeflex'" class="doc-link">PrimeFlex guide</a>.
+                </li>
             </ul>
         </app-docsectiontext>
     `

@@ -12,7 +12,7 @@ import { RouterModule } from '@angular/router';
                 Tailwind CSS is the replacement we suggest. This documentation site is itself built with it, and we publish <i>&#64;exhaustive-ui/tailwindcss</i> for first-class integration — a plugin that teaches Tailwind about the theme's design
                 tokens and puts the component styles in a cascade layer you can override cleanly.
             </p>
-            <p>See the <a [routerLink]="'/tailwind'" class="doc-link">Tailwind CSS guide</a> for setup with either Tailwind v3 or v4, and the next section for converting existing PrimeFlex classes.</p>
+            <p>See the <a [routerLink]="'/tailwind'" class="doc-link">Tailwind CSS guide</a> for setup with either Tailwind v3 or v4, and the next section for converting existing PrimeFlex classes with the <i>migrate-from-primeflex</i> schematic.</p>
         </app-docsectiontext>
     `
 })

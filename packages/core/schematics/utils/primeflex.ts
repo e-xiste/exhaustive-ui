@@ -137,6 +137,108 @@ export function translateHtml(html: string, tailwindVersion: TailwindVersion = 4
     return { text, changed };
 }
 
+// ---------------------------------------------------------------------------------------------
+// Untranslatable classes
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * PrimeFlex classes that have no entry in the dictionary because they have no one-class Tailwind
+ * equivalent: the flex grid's auto and fixed columns and the form layout helpers, whose CSS also
+ * styles the nested labels and columns. Derived by diffing the class selectors of primeflex.css
+ * (3.3.1 and 4.0.0) against the dictionary and keeping the names that are neither in it nor
+ * Tailwind utilities of the same name, so ordinary Tailwind and application classes are never
+ * reported. The value is the suggested hand conversion.
+ */
+const UNTRANSLATABLE: Readonly<Record<string, string>> = {
+    col: 'auto-sized grid column: use `flex-1` (plus padding) in a flex row, or a `col-span-*` in the translated CSS grid',
+    'col-fixed': 'fixed-width grid column: use `flex-none` with a width (`w-*`), or a `col-span-*` in the translated CSS grid',
+    field: 'form field wrapper: use `flex flex-col gap-2 mb-4` (PrimeFlex also gave its <label> a bottom margin)',
+    'field-checkbox': 'checkbox row: use `flex items-center gap-2 mb-4`',
+    'field-radiobutton': 'radio button row: use `flex items-center gap-2 mb-4`',
+    formgrid: 'form grid modifier: remove it, the gap of the translated grid already spaces the fields',
+    'formgroup-inline': 'inline form: use `flex flex-wrap items-start gap-4`'
+};
+
+/** Only the grid columns exist with a responsive prefix (`md:col`, `lg:col-fixed`). */
+const RESPONSIVE_RE = /^(?:sm|md|lg|xl):(col|col-fixed)$/;
+
+/** The suggested hand conversion for a PrimeFlex class the dictionary cannot translate, or `undefined`. */
+export function untranslatableReason(token: string): string | undefined {
+    const name = RESPONSIVE_RE.exec(token)?.[1] ?? token;
+    return Object.prototype.hasOwnProperty.call(UNTRANSLATABLE, name) ? UNTRANSLATABLE[name] : undefined;
+}
+
+/** A PrimeFlex class left as is because it has no Tailwind equivalent. */
+export interface UntranslatedClass {
+    /** 1-based line in the file. */
+    line: number;
+    /** The class token, as written (`md:col`). */
+    token: string;
+    /** The trimmed source line. */
+    source: string;
+    /** The suggested hand conversion. */
+    reason: string;
+}
+
+/** Calls `found` with the offset (in `html`) of each untranslatable PrimeFlex class in class-bearing locations. */
+function scanHtml(html: string, found: (offset: number, token: string) => void): void {
+    const scanList = (list: string, offset: number): void => {
+        for (const match of list.matchAll(/\S+/g)) {
+            if (untranslatableReason(match[0]) !== undefined) {
+                found(offset + match.index, match[0]);
+            }
+        }
+    };
+    for (const match of html.matchAll(STATIC_CLASS_RE)) {
+        const [, lead, name, eq, quote, inner] = match;
+        scanList(inner, match.index + lead.length + name.length + eq.length + quote.length);
+    }
+    for (const match of html.matchAll(CLASS_BINDING_RE)) {
+        const [, prefix, quote, inner] = match;
+        const expressionOffset = match.index + prefix.length + quote.length;
+        for (const literal of inner.matchAll(/(['"])((?:\\.|(?!\1).)*)\1/g)) {
+            scanList(literal[2], expressionOffset + literal.index + 1);
+        }
+    }
+}
+
+/** Calls `visit` with the body and the body offset of each Angular inline template of a TypeScript file. */
+function forEachInlineTemplate(fileName: string, text: string, visit: (body: string, offset: number) => void): void {
+    const sourceFile = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true);
+    const walk = (node: ts.Node): void => {
+        if (ts.isPropertyAssignment(node) && isTemplateProperty(node) && isInsideDecorator(node) && ts.isStringLiteralLike(node.initializer)) {
+            const start = node.initializer.getStart(sourceFile) + 1;
+            visit(text.slice(start, node.initializer.getEnd() - 1), start);
+        }
+        ts.forEachChild(node, walk);
+    };
+    walk(sourceFile);
+}
+
+/**
+ * Lists the PrimeFlex classes of a template (`.html`) or of the inline templates of a TypeScript
+ * file that the dictionary cannot translate, with their line and a suggested hand conversion. Only
+ * class-bearing locations are scanned, as in the translation; the classes themselves are left as is.
+ */
+export function findUntranslatedClasses(fileName: string, text: string): UntranslatedClass[] {
+    if (!/\b(?:col|field|form)/.test(text)) {
+        return [];
+    }
+    const offsets: { offset: number; token: string }[] = [];
+    if (fileName.endsWith('.html')) {
+        scanHtml(text, (offset, token) => offsets.push({ offset, token }));
+    } else {
+        forEachInlineTemplate(fileName, text, (body, bodyOffset) => scanHtml(body, (offset, token) => offsets.push({ offset: bodyOffset + offset, token })));
+    }
+    const lines = text.split('\n');
+    return offsets
+        .sort((a, b) => a.offset - b.offset)
+        .map(({ offset, token }) => {
+            const line = text.slice(0, offset).split('\n').length;
+            return { line, token, source: lines[line - 1].trim(), reason: untranslatableReason(token)! };
+        });
+}
+
 interface Edit {
     start: number;
     end: number;
