@@ -275,7 +275,7 @@ const SHARP_ICONS = {
                                         <span id="icons-style-label" class="sr-only">Icon style</span>
                                         <span id="icons-weight-label" class="sr-only">Icon weight</span>
                                     </div>
-                                    <div class="grid grid-cols-6 gap-6 text-3xl text-surface-700 dark:text-surface-200">
+                                    <div class="flex flex-wrap gap-6 text-surface-700 dark:text-surface-200" style="font-size: 2rem">
                                         @for (icon of shownIcons(); track icon.n) {
                                             <svg pIcon [icon]="icon" [weight]="iconWeight() === 'solid' ? null : iconWeight()"></svg>
                                         }
