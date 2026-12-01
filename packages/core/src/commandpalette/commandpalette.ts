@@ -27,6 +27,7 @@ import { ScrollerOptions, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Dialog } from '@exhaustive-ui/core/dialog';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { ChevronRightIcon, SearchIcon, SpinnerIcon } from '@exhaustive-ui/core/icons';
 import { Scroller } from '@exhaustive-ui/core/scroller';
 import type {
@@ -299,7 +300,7 @@ const itemKey = (item: CommandPaletteItem) => item.id ?? item.label ?? '';
 @Component({
     selector: 'p-command-palette, p-commandpalette',
     standalone: true,
-    imports: [NgTemplateOutlet, Dialog, Scroller, SearchIcon, SpinnerIcon, ChevronRightIcon, SharedModule, BindModule],
+    imports: [NgTemplateOutlet, Dialog, Scroller, SearchIcon, SpinnerIcon, ChevronRightIcon, SharedModule, BindModule, SvgIcon],
     template: `
         @if (inline()) {
             <ng-container *ngTemplateOutlet="panel" />
@@ -488,7 +489,11 @@ const itemKey = (item: CommandPaletteItem) => item.id ?? item.label ?? '';
                     <ng-container *ngTemplateOutlet="itemTemplate()!; context: itemContext(option)" />
                 } @else {
                     @if (option.item.icon) {
-                        <span [class]="cn(cx('optionIcon'), option.item.icon)" [pBind]="ptm('optionIcon')" aria-hidden="true"></span>
+                        @if (iconData(option.item.icon); as data) {
+                            <svg pIcon [icon]="data" [class]="cx('optionIcon')" [pBind]="ptm('optionIcon')"></svg>
+                        } @else {
+                            <span [class]="cn(cx('optionIcon'), option.item.icon)" [pBind]="ptm('optionIcon')" aria-hidden="true"></span>
+                        }
                     }
                     <span [class]="cx('optionContent')" [pBind]="ptm('optionContent')">
                         <span [class]="cx('optionLabel')" [pBind]="ptm('optionLabel')">
@@ -528,6 +533,8 @@ const itemKey = (item: CommandPaletteItem) => item.id ?? item.label ?? '';
     hostDirectives: [Bind]
 })
 export class CommandPalette extends BaseComponent<CommandPalettePassThrough> {
+    protected readonly iconData = iconData;
+
     componentName = 'CommandPalette';
 
     bindDirectiveInstance = inject(Bind, { self: true });

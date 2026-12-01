@@ -31,11 +31,13 @@ import { Badge } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Button, ButtonProps } from '@exhaustive-ui/core/button';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { PlusIcon, TimesIcon, UploadIcon } from '@exhaustive-ui/core/icons';
 import { Message } from '@exhaustive-ui/core/message';
 import { ProgressBar } from '@exhaustive-ui/core/progressbar';
 import { VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import type { BadgeSeverity } from '@exhaustive-ui/core/types/badge';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import {
     FileBeforeUploadEvent,
     FileProgressEvent,
@@ -128,7 +130,7 @@ export class FileContent extends BaseComponent {
  */
 @Component({
     selector: 'p-file-upload, p-fileupload, p-fileUpload',
-    imports: [CommonModule, Button, ProgressBar, Message, PlusIcon, UploadIcon, TimesIcon, SharedModule, FileContent, Bind],
+    imports: [CommonModule, Button, ProgressBar, Message, PlusIcon, UploadIcon, TimesIcon, SvgIcon, SharedModule, FileContent, Bind],
     template: `
         @if (mode() === 'advanced') {
             <div [class]="cn(cx('root'), styleClass())" [ngStyle]="style()" [pBind]="ptm('root')">
@@ -170,7 +172,11 @@ export class FileContent extends BaseComponent {
                             />
                             <ng-template #icon>
                                 @if (chooseIcon()) {
-                                    <span [class]="chooseIcon()" [attr.aria-label]="true" [pBind]="ptm('pcChooseButton')?.icon"></span>
+                                    @if (iconData(chooseIcon()); as data) {
+                                        <svg pIcon [icon]="data" [pBind]="ptm('pcChooseButton')?.icon"></svg>
+                                    } @else {
+                                        <span [class]="chooseIcon()" [attr.aria-label]="true" [pBind]="ptm('pcChooseButton')?.icon"></span>
+                                    }
                                 }
                                 @if (!chooseIcon()) {
                                     @if (!chooseIconTemplate() && !_chooseIconTemplate()) {
@@ -197,7 +203,11 @@ export class FileContent extends BaseComponent {
                             >
                                 <ng-template #icon>
                                     @if (uploadIcon()) {
-                                        <span [ngClass]="uploadIcon()" [attr.aria-hidden]="true" [pBind]="ptm('pcUploadButton')?.icon"></span>
+                                        @if (iconData(uploadIcon()); as data) {
+                                            <svg pIcon [icon]="data" [pBind]="ptm('pcUploadButton')?.icon"></svg>
+                                        } @else {
+                                            <span [ngClass]="uploadIcon()" [attr.aria-hidden]="true" [pBind]="ptm('pcUploadButton')?.icon"></span>
+                                        }
                                     }
                                     @if (!uploadIcon()) {
                                         @if (!uploadIconTemplate() && !_uploadIconTemplate()) {
@@ -224,7 +234,11 @@ export class FileContent extends BaseComponent {
                             >
                                 <ng-template #icon>
                                     @if (cancelIcon()) {
-                                        <span [ngClass]="cancelIcon()"></span>
+                                        @if (iconData(cancelIcon()); as data) {
+                                            <svg pIcon [icon]="data"></svg>
+                                        } @else {
+                                            <span [ngClass]="cancelIcon()"></span>
+                                        }
                                     }
                                     @if (!cancelIcon()) {
                                         @if (!cancelIconTemplate() && !_cancelIconTemplate()) {
@@ -347,7 +361,11 @@ export class FileContent extends BaseComponent {
                         <ng-template #icon>
                             @if (hasFiles() && !auto()) {
                                 @if (uploadIcon()) {
-                                    <span [class]="basicIconClass()" [ngClass]="uploadIcon()" [pBind]="ptm('pcChooseButton')?.icon"></span>
+                                    @if (iconData(uploadIcon()); as data) {
+                                        <svg pIcon [icon]="data" [class]="basicIconClass()" [pBind]="ptm('pcChooseButton')?.icon"></svg>
+                                    } @else {
+                                        <span [class]="basicIconClass()" [ngClass]="uploadIcon()" [pBind]="ptm('pcChooseButton')?.icon"></span>
+                                    }
                                 }
                                 @if (!uploadIcon()) {
                                     @if (!uploadIconTemplate() && !_uploadIconTemplate()) {
@@ -361,7 +379,11 @@ export class FileContent extends BaseComponent {
                                 }
                             } @else {
                                 @if (chooseIcon()) {
-                                    <span [class]="basicIconClass() + ' pi'" [ngClass]="chooseIcon()" [pBind]="ptm('pcChooseButton')?.icon"></span>
+                                    @if (iconData(chooseIcon()); as data) {
+                                        <svg pIcon [icon]="data" [class]="basicIconClass()" [pBind]="ptm('pcChooseButton')?.icon"></svg>
+                                    } @else {
+                                        <span [class]="basicIconClass() + ' pi'" [ngClass]="chooseIcon()" [pBind]="ptm('pcChooseButton')?.icon"></span>
+                                    }
                                 }
                                 @if (!chooseIcon()) {
                                     @if (!chooseIconTemplate() && !_chooseIconTemplate()) {
@@ -404,6 +426,8 @@ export class FileContent extends BaseComponent {
 })
 export class FileUpload extends BaseComponent<FileUploadPassThrough> implements BlockableUI {
     componentName = 'FileUpload';
+
+    protected readonly iconData = iconData;
 
     bindDirectiveInstance = inject(Bind, { self: true });
 
@@ -552,20 +576,20 @@ export class FileUpload extends BaseComponent<FileUploadPassThrough> implements 
      */
     readonly cancelLabel = input<string | undefined>();
     /**
-     * Icon of the choose button.
+     * Icon of the choose button: a CSS class such as `pi pi-plus`, or an icon of `@exhaustive-ui/icons` such as `plus`, drawn inline as an svg.
      * @group Props
      */
-    readonly chooseIcon = input<string | undefined>();
+    readonly chooseIcon = input<IconValue | undefined>();
     /**
-     * Icon of the upload button.
+     * Icon of the upload button: a CSS class such as `pi pi-upload`, or an icon of `@exhaustive-ui/icons` such as `upload`, drawn inline as an svg.
      * @group Props
      */
-    readonly uploadIcon = input<string | undefined>();
+    readonly uploadIcon = input<IconValue | undefined>();
     /**
-     * Icon of the cancel button.
+     * Icon of the cancel button: a CSS class such as `pi pi-times`, or an icon of `@exhaustive-ui/icons` such as `times`, drawn inline as an svg.
      * @group Props
      */
-    readonly cancelIcon = input<string | undefined>();
+    readonly cancelIcon = input<IconValue | undefined>();
     /**
      * Whether to show the upload button.
      * @group Props

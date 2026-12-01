@@ -2248,3 +2248,50 @@ describe('InputNumber themed inside an input group', () => {
         });
     }
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [InputNumber],
+        template: `<p-inputnumber [showButtons]="true" [incrementButtonIcon]="icon" />`
+    })
+    class IconDataHost {
+        icon: any = check;
+    }
+
+    function create(): ComponentFixture<IconDataHost> {
+        const fixture = TestBed.configureTestingModule({ imports: [IconDataHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).createComponent(IconDataHost);
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        return fixture;
+    }
+
+    function setIcon(fixture: ComponentFixture<IconDataHost>, icon: any) {
+        fixture.componentInstance.icon = icon;
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+    }
+
+    it('draws an IconData as an svg with the theme class and pt section', () => {
+        const fixture = create();
+        const svg = fixture.nativeElement.querySelector('.p-inputnumber-increment-button svg') as SVGSVGElement;
+        expect(svg).toBeTruthy();
+        expect(svg.getAttribute('data-pc-section')).toBe('incrementbuttonicon');
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(svg.getAttribute('aria-hidden')).toBe('true');
+        expect(fixture.nativeElement.innerHTML).not.toContain('[object');
+        expect(fixture.nativeElement.querySelector('.p-inputnumber-increment-button span')).toBeNull();
+    });
+
+    it('keeps a CSS class icon as the original element', () => {
+        const fixture = create();
+        setIcon(fixture, 'pi pi-check');
+        const span = fixture.nativeElement.querySelector('.p-inputnumber-increment-button span') as HTMLElement;
+        expect(span).toBeTruthy();
+        expect(span.classList.contains('pi-check')).toBe(true);
+
+        expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
+    });
+});

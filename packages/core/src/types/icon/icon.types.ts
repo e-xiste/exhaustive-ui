@@ -32,3 +32,9 @@ export type IconWeight = 'light' | 'regular' | 'bold';
  * @group Types
  */
 export type IconRegistry = Readonly<Record<string, IconData>>;
+
+/**
+ * Icon of a component input or option, such as the icon of a button or of a menu item: a CSS class (`pi pi-check`), or an icon of `@exhaustive-ui/icons` (`check` from `@exhaustive-ui/icons/round`), drawn inline as an svg.
+ * @group Types
+ */
+export type IconValue = string | IconData;

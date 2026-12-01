@@ -1,6 +1,7 @@
 import { TemplateRef } from '@angular/core';
 import type { PassThrough, PassThroughOption } from '@exhaustive-ui/core/api';
 import type { BadgePassThrough } from '@exhaustive-ui/core/types/badge';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 
 /**
  * Custom pass-through(pt) options.
@@ -100,12 +101,12 @@ type ButtonIconPosition = 'left' | 'right' | 'top' | 'bottom';
 export interface ButtonProps {
     type?: string;
     iconPos?: ButtonIconPosition;
-    icon?: string | undefined;
+    icon?: IconValue | undefined;
     badge?: string | undefined;
     label?: string | undefined;
     disabled?: boolean | undefined;
     loading?: boolean;
-    loadingIcon?: string | undefined;
+    loadingIcon?: IconValue | undefined;
     raised?: boolean;
     rounded?: boolean;
     text?: boolean;

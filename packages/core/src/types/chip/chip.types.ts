@@ -1,5 +1,6 @@
 import { TemplateRef } from '@angular/core';
 import type { PassThrough, PassThroughOption } from '@exhaustive-ui/core/api';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 
 /**
  * Custom pass-through(pt) options.
@@ -56,11 +57,17 @@ export interface ChipTemplates {
 
 export interface ChipProps {
     label?: string;
-    icon?: string | undefined;
+    /**
+     * Icon: a CSS class such as `pi pi-user`, or an icon of `@exhaustive-ui/icons` such as `user`, drawn inline as an svg.
+     */
+    icon?: IconValue | undefined;
     image?: string | undefined;
     alt?: string | undefined;
     style?: { [klass: string]: any } | null | undefined;
     class?: string | undefined;
     removable?: boolean | undefined;
-    removeIcon?: string | undefined;
+    /**
+     * Icon of the remove element: a CSS class such as `pi pi-times`, or an icon of `@exhaustive-ui/icons` such as `x`, drawn inline as an svg.
+     */
+    removeIcon?: IconValue | undefined;
 }

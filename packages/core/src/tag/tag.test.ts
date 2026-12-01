@@ -1453,3 +1453,44 @@ describe('Tag', () => {
         });
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [Tag],
+        template: `<p-tag value="New" [icon]="icon" />`
+    })
+    class IconDataTagHost {
+        icon: any = check;
+    }
+
+    function create(): ComponentFixture<IconDataTagHost> {
+        const fixture = TestBed.configureTestingModule({ imports: [IconDataTagHost], providers: [provideZonelessChangeDetection()] }).createComponent(IconDataTagHost);
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        return fixture;
+    }
+
+    it('draws an IconData as an svg with the icon class and pt section', () => {
+        const fixture = create();
+        const svg = fixture.nativeElement.querySelector('svg[data-pc-section="icon"]') as SVGSVGElement;
+        expect(svg).toBeTruthy();
+        expect(svg.classList.contains('p-tag-icon')).toBe(true);
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(svg.getAttribute('aria-hidden')).toBe('true');
+        expect(fixture.nativeElement.querySelector('span.p-tag-icon')).toBeNull();
+        expect(fixture.nativeElement.innerHTML).not.toContain('[object');
+    });
+
+    it('keeps a CSS class icon as a span', () => {
+        const fixture = create();
+        fixture.componentInstance.icon = 'pi pi-check';
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        const span = fixture.nativeElement.querySelector('span.p-tag-icon') as HTMLElement;
+        expect(span.classList.contains('pi-check')).toBe(true);
+        expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
+    });
+});

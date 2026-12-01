@@ -5,6 +5,7 @@ import { MenuItem, PrimeTemplate, SharedModule, TranslationKeys } from '@exhaust
 import { Badge } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { ChevronRightIcon, HomeIcon } from '@exhaustive-ui/core/icons';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { BreadcrumbItemClickEvent, BreadcrumbItemTemplateContext, BreadcrumbPassThrough } from '@exhaustive-ui/core/types/breadcrumb';
@@ -16,7 +17,7 @@ import { BreadCrumbStyle } from './style/breadcrumbstyle';
  */
 @Component({
     selector: 'p-breadcrumb',
-    imports: [CommonModule, RouterModule, RouterLink, RouterLinkActive, TooltipModule, ChevronRightIcon, HomeIcon, SharedModule, Bind, Badge],
+    imports: [CommonModule, RouterModule, RouterLink, RouterLinkActive, TooltipModule, ChevronRightIcon, HomeIcon, SharedModule, Bind, Badge, SvgIcon],
     template: `
         <nav [pBind]="ptm('root')" [class]="cn(cx('root'), styleClass())" [style]="style()" [attr.aria-label]="ariaLabel()">
             <ol [class]="cx('list')" [pBind]="ptm('list')">
@@ -39,7 +40,11 @@ import { BreadCrumbStyle } from './style/breadcrumbstyle';
                                     [pBind]="ptm('itemLink')"
                                 >
                                     @if (home().icon) {
-                                        <span [class]="cn(cx('itemIcon'), home().icon, home().iconClass)" [ngStyle]="home().iconStyle" [pBind]="ptm('itemIcon')"></span>
+                                        @if (iconData(home().icon); as data) {
+                                            <svg pIcon [icon]="data" [class]="cn(cx('itemIcon'), home().iconClass)" [ngStyle]="home().iconStyle" [pBind]="ptm('itemIcon')"></svg>
+                                        } @else {
+                                            <span [class]="cn(cx('itemIcon'), home().icon, home().iconClass)" [ngStyle]="home().iconStyle" [pBind]="ptm('itemIcon')"></span>
+                                        }
                                     }
                                     @if (!home().icon) {
                                         <svg data-p-icon="home" [class]="cx('itemIcon')" [pBind]="ptm('itemIcon')" />
@@ -79,7 +84,11 @@ import { BreadCrumbStyle } from './style/breadcrumbstyle';
                                     [pBind]="ptm('itemLink')"
                                 >
                                     @if (home().icon) {
-                                        <span [class]="cn(cx('itemIcon'), home().icon, home().iconClass)" [ngStyle]="home().iconStyle" [pBind]="ptm('itemIcon')"></span>
+                                        @if (iconData(home().icon); as data) {
+                                            <svg pIcon [icon]="data" [class]="cn(cx('itemIcon'), home().iconClass)" [ngStyle]="home().iconStyle" [pBind]="ptm('itemIcon')"></svg>
+                                        } @else {
+                                            <span [class]="cn(cx('itemIcon'), home().icon, home().iconClass)" [ngStyle]="home().iconStyle" [pBind]="ptm('itemIcon')"></span>
+                                        }
                                     }
                                     @if (!home().icon) {
                                         <svg data-p-icon="home" [class]="cx('itemIcon')" [pBind]="ptm('itemIcon')" />
@@ -136,7 +145,11 @@ import { BreadCrumbStyle } from './style/breadcrumbstyle';
                                     >
                                         @if (!itemTemplate() && !_itemTemplate()) {
                                             @if (menuitem?.icon) {
-                                                <span [class]="cn(cx('itemIcon'), menuitem?.icon, menuitem?.iconClass)" [ngStyle]="menuitem?.iconStyle" [pBind]="getPTOptions(menuitem, i, 'itemIcon')"></span>
+                                                @if (iconData(menuitem?.icon); as data) {
+                                                    <svg pIcon [icon]="data" [class]="cn(cx('itemIcon'), menuitem?.iconClass)" [ngStyle]="menuitem?.iconStyle" [pBind]="getPTOptions(menuitem, i, 'itemIcon')"></svg>
+                                                } @else {
+                                                    <span [class]="cn(cx('itemIcon'), menuitem?.icon, menuitem?.iconClass)" [ngStyle]="menuitem?.iconStyle" [pBind]="getPTOptions(menuitem, i, 'itemIcon')"></span>
+                                                }
                                             }
                                             @if (menuitem?.label) {
                                                 @if (menuitem?.escape !== false) {
@@ -174,7 +187,11 @@ import { BreadCrumbStyle } from './style/breadcrumbstyle';
                                         [pBind]="getPTOptions(menuitem, i, 'itemLink')"
                                     >
                                         @if (menuitem?.icon) {
-                                            <span [class]="cn(cx('itemIcon'), menuitem?.icon, menuitem?.iconClass)" [ngStyle]="menuitem?.iconStyle" [pBind]="getPTOptions(menuitem, i, 'itemIcon')"></span>
+                                            @if (iconData(menuitem?.icon); as data) {
+                                                <svg pIcon [icon]="data" [class]="cn(cx('itemIcon'), menuitem?.iconClass)" [ngStyle]="menuitem?.iconStyle" [pBind]="getPTOptions(menuitem, i, 'itemIcon')"></svg>
+                                            } @else {
+                                                <span [class]="cn(cx('itemIcon'), menuitem?.icon, menuitem?.iconClass)" [ngStyle]="menuitem?.iconStyle" [pBind]="getPTOptions(menuitem, i, 'itemIcon')"></span>
+                                            }
                                         }
                                         @if (menuitem?.label) {
                                             @if (menuitem?.escape !== false) {
@@ -209,6 +226,8 @@ import { BreadCrumbStyle } from './style/breadcrumbstyle';
     hostDirectives: [Bind]
 })
 export class Breadcrumb extends BaseComponent<BreadcrumbPassThrough> {
+    protected readonly iconData = iconData;
+
     componentName = 'Breadcrumb';
 
     bindDirectiveInstance = inject(Bind, { self: true });

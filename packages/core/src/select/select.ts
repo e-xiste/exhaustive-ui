@@ -35,6 +35,7 @@ import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { unblockBodyScroll } from '@exhaustive-ui/core/dom';
 import { IconField } from '@exhaustive-ui/core/iconfield';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { BlankIcon, CheckIcon, ChevronDownIcon, SearchIcon, SpinnerIcon, TimesIcon } from '@exhaustive-ui/core/icons';
 import { InputIcon } from '@exhaustive-ui/core/inputicon';
 import { InputText } from '@exhaustive-ui/core/inputtext';
@@ -43,6 +44,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
 import { Scroller } from '@exhaustive-ui/core/scroller';
 import { Tooltip } from '@exhaustive-ui/core/tooltip';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import {
     SelectChangeEvent,
     SelectFilterEvent,
@@ -176,7 +178,7 @@ export class SelectItem extends BaseComponent {
 
 @Component({
     selector: 'p-select',
-    imports: [CommonModule, SelectItem, Overlay, Tooltip, AutoFocus, TimesIcon, ChevronDownIcon, SearchIcon, SpinnerIcon, InputText, IconField, InputIcon, Scroller, SharedModule, BindModule],
+    imports: [CommonModule, SelectItem, Overlay, Tooltip, AutoFocus, TimesIcon, ChevronDownIcon, SearchIcon, SpinnerIcon, SvgIcon, InputText, IconField, InputIcon, Scroller, SharedModule, BindModule],
     template: `
         @if (!editable()) {
             <span
@@ -277,7 +279,11 @@ export class SelectItem extends BaseComponent {
                 }
                 @if (!loadingIconTemplate() && !_loadingIconTemplate()) {
                     @if (loadingIcon()) {
-                        <span [class]="cn(cx('loadingIcon'), 'pi-spin ' + loadingIcon())" [pBind]="ptm('loadingIcon')" aria-hidden="true"></span>
+                        @if (iconData(loadingIcon()); as data) {
+                            <svg pIcon [icon]="data" [spin]="true" [class]="cx('loadingIcon')" [pBind]="ptm('loadingIcon')"></svg>
+                        } @else {
+                            <span [class]="cn(cx('loadingIcon'), 'pi-spin ' + loadingIcon())" [pBind]="ptm('loadingIcon')" aria-hidden="true"></span>
+                        }
                     }
                     @if (!loadingIcon()) {
                         <svg data-p-icon="spinner" [class]="cx('loadingIcon')" [pBind]="ptm('loadingIcon')" [spin]="true" aria-hidden="true" />
@@ -286,7 +292,11 @@ export class SelectItem extends BaseComponent {
             } @else {
                 @if (!dropdownIconTemplate() && !_dropdownIconTemplate()) {
                     @if (dropdownIcon()) {
-                        <span [class]="cn(cx('dropdownIcon'), dropdownIcon())" [pBind]="ptm('dropdownIcon')" aria-hidden="true"></span>
+                        @if (iconData(dropdownIcon()); as data) {
+                            <svg pIcon [icon]="data" [class]="cx('dropdownIcon')" [pBind]="ptm('dropdownIcon')"></svg>
+                        } @else {
+                            <span [class]="cn(cx('dropdownIcon'), dropdownIcon())" [pBind]="ptm('dropdownIcon')" aria-hidden="true"></span>
+                        }
                     }
                     @if (!dropdownIcon()) {
                         <svg data-p-icon="chevron-down" [class]="cx('dropdownIcon')" [pBind]="ptm('dropdownIcon')" aria-hidden="true" />
@@ -479,6 +489,8 @@ export class Select extends BaseInput<SelectPassThrough> {
 
     componentName = 'Select';
 
+    protected readonly iconData = iconData;
+
     bindDirectiveInstance = inject(Bind, { self: true });
     /**
      * Unique identifier of the component
@@ -526,10 +538,10 @@ export class Select extends BaseInput<SelectPassThrough> {
      */
     placeholder = input<string | undefined>();
     /**
-     * Icon to display in loading state.
+     * Icon to display in loading state: a CSS class such as `pi pi-spinner`, or an icon of `@exhaustive-ui/icons` such as `spinner`, drawn inline as an svg. It spins.
      * @group Props
      */
-    loadingIcon = input<string | undefined>();
+    loadingIcon = input<IconValue | undefined>();
     /**
      * Placeholder text to show when filter input is empty.
      * @group Props
@@ -576,10 +588,10 @@ export class Select extends BaseInput<SelectPassThrough> {
      */
     checkmark = input<boolean, unknown>(false, { transform: booleanAttribute });
     /**
-     * Icon class of the select icon.
+     * Icon of the select dropdown: a CSS class such as `pi pi-chevron-down`, or an icon of `@exhaustive-ui/icons` such as `chevronDown`, drawn inline as an svg.
      * @group Props
      */
-    dropdownIcon = input<string | undefined>();
+    dropdownIcon = input<IconValue | undefined>();
     /**
      * Whether the select is in loading state.
      * @group Props

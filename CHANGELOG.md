@@ -4,6 +4,16 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **icon:** every component input and option that took an icon CSS class also takes an icon of `@exhaustive-ui/icons` (an `IconData` such as `check` from `@exhaustive-ui/icons/round`), drawn inline as an `svg[pIcon]` that keeps the theme class, the pass-through section and the data attributes of the icon element, so themes size and space it as before; a string renders exactly as before. The new `IconValue` type (`string | IconData`) covers the `icon` of Button, the pButton directive, `ButtonProps`, SplitButton, Tag, Chip (`ChipProps` too), Avatar, Message, ScrollTop, DatePicker and the new `icon` input of InputIcon (a string goes on the host classes); `loadingIcon` (spun) of Button, pButton, Select, MultiSelect, CascadeSelect, Tree, TreeTable, Table and DataView; `dropdownIcon` of SplitButton, Select, MultiSelect and AutoComplete; `chipIcon` of MultiSelect; `removeIcon` of Chip; `closeIcon` of Message, Dialog and Inplace; `maximizeIcon` and `minimizeIcon` of Dialog and `DynamicDialogConfig`; `showIcon` and `hideIcon` of SpeedDial; `onIcon` and `offIcon` of ToggleButton; `expandIcon` and `collapseIcon` of Accordion; `incrementButtonIcon` and `decrementButtonIcon` of InputNumber; `checkboxIcon` of Checkbox; `chooseIcon`, `uploadIcon` and `cancelIcon` of FileUpload; `icon`, `acceptIcon` and `rejectIcon` of ConfirmDialog and of `Confirmation` (ConfirmationService, ConfirmPopup); `iconOnClass` and `iconOffClass` of Rating; and the `icon` of `MenuItem` (Menu, TieredMenu, Menubar, MegaMenu, ContextMenu, PanelMenu, Breadcrumb, Dock, SpeedDial, SplitButton), `MegaMenuItem`, `CommandPaletteItem`, `TreeNode` (with `expandedIcon` and `collapsedIcon`), `ToastMessageOptions` (with `closeIcon`), `MeterItem` and `SelectItem`. `isIconData`, `iconData` and `iconClass` from `@exhaustive-ui/core/icon` tell the two forms apart in custom templates.
+
+### Bug Fixes
+
+- **confirmpopup:** the `icon` CSS class of a confirmation is applied to the icon element again (the style read the confirmation signal as an object, so the class was always missing).
+
 ## 22.12.0 (2026-12-01)
 
 Exhaustive Icons: 278 original SVG icons in Round and Sharp styles, with Light, Regular, Bold and Solid weights, rendered inline with no font.

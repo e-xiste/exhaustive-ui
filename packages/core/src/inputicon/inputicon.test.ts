@@ -260,3 +260,55 @@ describe('InputIcon PassThrough Tests', () => {
         });
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [IconField, InputIcon, InputText],
+        template: `
+            <p-iconfield>
+                <p-inputicon [icon]="icon" class="extra"><b class="projected">P</b></p-inputicon>
+                <input pInputText />
+            </p-iconfield>
+        `
+    })
+    class IconDataInputIconHost {
+        icon: any = check;
+    }
+
+    function create(): ComponentFixture<IconDataInputIconHost> {
+        const fixture = TestBed.configureTestingModule({ imports: [IconDataInputIconHost], providers: [provideZonelessChangeDetection()] }).createComponent(IconDataInputIconHost);
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        return fixture;
+    }
+
+    it('draws an IconData as an svg before the projected content', () => {
+        const fixture = create();
+        const host = fixture.nativeElement.querySelector('p-inputicon') as HTMLElement;
+        expect(host.classList.contains('p-inputicon')).toBe(true);
+        expect(host.classList.contains('extra')).toBe(true);
+        expect(host.className).not.toContain('[object');
+        const svg = host.firstElementChild as SVGSVGElement;
+        expect(svg.tagName.toLowerCase()).toBe('svg');
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(svg.getAttribute('aria-hidden')).toBe('true');
+        expect(svg.nextElementSibling?.classList.contains('projected')).toBe(true);
+    });
+
+    it('adds a CSS class icon to the host classes', () => {
+        const fixture = create();
+        fixture.componentInstance.icon = 'pi pi-search';
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        const host = fixture.nativeElement.querySelector('p-inputicon') as HTMLElement;
+        expect(host.classList.contains('p-inputicon')).toBe(true);
+        expect(host.classList.contains('pi')).toBe(true);
+        expect(host.classList.contains('pi-search')).toBe(true);
+        expect(host.classList.contains('extra')).toBe(true);
+        expect(host.querySelector('svg')).toBeNull();
+        expect(host.querySelector('.projected')).toBeTruthy();
+    });
+});

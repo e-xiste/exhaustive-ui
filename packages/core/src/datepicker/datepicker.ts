@@ -35,10 +35,12 @@ import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Button } from '@exhaustive-ui/core/button';
 import { blockBodyScroll, ConnectedOverlayScrollHandler, unblockBodyScroll } from '@exhaustive-ui/core/dom';
 import { CalendarIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, TimesIcon } from '@exhaustive-ui/core/icons';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import {
     DatePickerButtonBarTemplateContext,
     DatePickerDateTemplateContext,
@@ -71,7 +73,7 @@ const DATEPICKER_INSTANCE = new InjectionToken<DatePicker>('DATEPICKER_INSTANCE'
  */
 @Component({
     selector: 'p-date-picker, p-datePicker, p-datepicker',
-    imports: [CommonModule, Button, Ripple, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, ChevronDownIcon, TimesIcon, CalendarIcon, AutoFocus, InputText, SharedModule, BindModule, MotionModule],
+    imports: [CommonModule, Button, Ripple, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, ChevronDownIcon, TimesIcon, CalendarIcon, SvgIcon, AutoFocus, InputText, SharedModule, BindModule, MotionModule],
     hostDirectives: [Bind],
     template: `
         @if (!inline()) {
@@ -139,7 +141,11 @@ const DATEPICKER_INSTANCE = new InjectionToken<DatePicker>('DATEPICKER_INSTANCE'
                     [pBind]="ptm('dropdown')"
                 >
                     @if (icon()) {
-                        <span [ngClass]="icon()" [pBind]="ptm('dropdownIcon')"></span>
+                        @if (iconData(icon()); as data) {
+                            <svg pIcon [icon]="data" [pBind]="ptm('dropdownIcon')"></svg>
+                        } @else {
+                            <span [ngClass]="icon()" [pBind]="ptm('dropdownIcon')"></span>
+                        }
                     }
                     @if (!icon()) {
                         @if (!triggerIconTemplate() && !_triggerIconTemplate()) {
@@ -152,7 +158,9 @@ const DATEPICKER_INSTANCE = new InjectionToken<DatePicker>('DATEPICKER_INSTANCE'
             @if (iconDisplay() === 'input' && showIcon()) {
                 <span [class]="cx('inputIconContainer')" [pBind]="ptm('inputIconContainer')">
                     @if (!inputIconTemplate() && !_inputIconTemplate()) {
-                        @if (icon()) {
+                        @if (iconData(icon()); as data) {
+                            <svg pIcon [icon]="data" (click)="onButtonClick($event)" [class]="cx('inputIcon')" [pBind]="ptm('inputIcon')"></svg>
+                        } @else if (icon()) {
                             <span (click)="onButtonClick($event)" [class]="cn(cx('inputIcon'), icon())" [pBind]="ptm('inputIcon')"></span>
                         } @else {
                             <svg data-p-icon="calendar" (click)="onButtonClick($event)" [class]="cx('inputIcon')" [pBind]="ptm('inputIcon')" />
@@ -632,6 +640,8 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
 
     componentName = 'DatePicker';
 
+    protected readonly iconData = iconData;
+
     bindDirectiveInstance = inject(Bind, { self: true });
 
     $pcDatePicker: DatePicker | undefined = inject(DATEPICKER_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
@@ -714,10 +724,10 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
      */
     showIcon = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });
     /**
-     * Icon of the datepicker button.
+     * Icon of the datepicker button: a CSS class such as `pi pi-calendar`, or an icon of `@exhaustive-ui/icons` such as `calendar`, drawn inline as an svg.
      * @group Props
      */
-    icon = input<string | undefined>();
+    icon = input<IconValue | undefined>();
     /**
      * When specified, prevents entering the date manually with keyboard.
      * @group Props

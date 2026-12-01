@@ -4,9 +4,11 @@ import { MotionOptions } from '@exhaustive-ui/motion';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { TimesIcon } from '@exhaustive-ui/core/icons';
 import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Ripple } from '@exhaustive-ui/core/ripple';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { MessageContainerTemplateContext, MessagePassThrough, MessageSeverity } from '@exhaustive-ui/core/types/message';
 import { MessageStyle } from './style/messagestyle';
 
@@ -18,7 +20,7 @@ const MESSAGE_INSTANCE = new InjectionToken<Message>('MESSAGE_INSTANCE');
  */
 @Component({
     selector: 'p-message',
-    imports: [CommonModule, TimesIcon, Ripple, SharedModule, Bind, MotionModule],
+    imports: [CommonModule, TimesIcon, SvgIcon, Ripple, SharedModule, Bind, MotionModule],
     template: `
         <div [pBind]="ptm('contentWrapper')" [class]="cx('contentWrapper')" [attr.data-p]="dataP()">
             <div [pBind]="ptm('content')" [class]="cx('content')" [attr.data-p]="dataP()">
@@ -26,7 +28,11 @@ const MESSAGE_INSTANCE = new InjectionToken<Message>('MESSAGE_INSTANCE');
                     <ng-container *ngTemplateOutlet="iconTemplate() || _iconTemplate()"></ng-container>
                 }
                 @if (icon()) {
-                    <i [pBind]="ptm('icon')" [class]="cn(cx('icon'), icon())" [attr.data-p]="dataP()"></i>
+                    @if (iconData(icon()); as data) {
+                        <svg pIcon [icon]="data" [pBind]="ptm('icon')" [class]="cx('icon')" [attr.data-p]="dataP()"></svg>
+                    } @else {
+                        <i [pBind]="ptm('icon')" [class]="cn(cx('icon'), icon())" [attr.data-p]="dataP()"></i>
+                    }
                 }
 
                 @if (containerTemplate() || _containerTemplate()) {
@@ -51,7 +57,11 @@ const MESSAGE_INSTANCE = new InjectionToken<Message>('MESSAGE_INSTANCE');
                 @if (closable()) {
                     <button [pBind]="ptm('closeButton')" pRipple type="button" [class]="cx('closeButton')" (click)="close($event)" [attr.aria-label]="closeAriaLabel()" [attr.data-p]="dataP()">
                         @if (closeIcon()) {
-                            <i [pBind]="ptm('closeIcon')" [class]="cn(cx('closeIcon'), closeIcon())" [ngClass]="closeIcon()" [attr.data-p]="dataP()"></i>
+                            @if (iconData(closeIcon()); as data) {
+                                <svg pIcon [icon]="data" [pBind]="ptm('closeIcon')" [class]="cx('closeIcon')" [attr.data-p]="dataP()"></svg>
+                            } @else {
+                                <i [pBind]="ptm('closeIcon')" [class]="cn(cx('closeIcon'), closeIcon())" [ngClass]="closeIcon()" [attr.data-p]="dataP()"></i>
+                            }
                         }
                         @if (closeIconTemplate() || _closeIconTemplate()) {
                             <ng-container *ngTemplateOutlet="closeIconTemplate() || _closeIconTemplate()"></ng-container>
@@ -80,6 +90,8 @@ const MESSAGE_INSTANCE = new InjectionToken<Message>('MESSAGE_INSTANCE');
 })
 export class Message extends BaseComponent<MessagePassThrough> {
     componentName = 'Message';
+
+    protected readonly iconData = iconData;
 
     _componentStyle = inject(MessageStyle);
 
@@ -118,17 +130,17 @@ export class Message extends BaseComponent<MessagePassThrough> {
      */
     closable = input(false, { transform: booleanAttribute });
     /**
-     * Icon to display in the message.
+     * Icon to display in the message: a CSS class such as `pi pi-info-circle`, or an icon of `@exhaustive-ui/icons` such as `infoCircle`, drawn inline as an svg.
      * @group Props
      * @defaultValue undefined
      */
-    icon = input<string | undefined>();
+    icon = input<IconValue | undefined>();
     /**
-     * Icon to display in the message close button.
+     * Icon to display in the message close button: a CSS class such as `pi pi-times`, or an icon of `@exhaustive-ui/icons` such as `times`, drawn inline as an svg.
      * @group Props
      * @defaultValue undefined
      */
-    closeIcon = input<string | undefined>();
+    closeIcon = input<IconValue | undefined>();
     /**
      * Delay in milliseconds to close the message automatically.
      * @defaultValue undefined

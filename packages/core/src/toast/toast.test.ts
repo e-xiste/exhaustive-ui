@@ -2315,3 +2315,48 @@ describe('Toast severity icons', () => {
         expect(content.querySelector('svg[data-p-icon="times"].p-toast-close-icon path')).toBeTruthy();
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [Toast],
+        template: `<p-toast />`
+    })
+    class IconDataToastHost {}
+
+    async function show(message: ToastMessageOptions): Promise<HTMLElement> {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [IconDataToastHost], providers: [MessageService, provideZonelessChangeDetection(), provideNoopAnimations()] }).compileComponents();
+        const fixture = TestBed.createComponent(IconDataToastHost);
+        await fixture.whenStable();
+        TestBed.inject(MessageService).add(message);
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        return fixture.nativeElement as HTMLElement;
+    }
+
+    it('draws IconData message and close icons as svgs with the theme class and pt section', async () => {
+        const el = await show({ severity: 'success', summary: 'Saved', icon: check, closeIcon: check, sticky: true });
+        const icon = el.querySelector('svg.p-toast-message-icon') as SVGSVGElement;
+        expect(icon).toBeTruthy();
+        expect(icon.getAttribute('data-pc-section')).toBe('messageicon');
+        expect(icon.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        const close = el.querySelector('svg.p-toast-close-icon') as SVGSVGElement;
+        expect(close.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(el.querySelector('span.p-toast-message-icon, span.p-toast-close-icon')).toBeNull();
+        expect(el.innerHTML).not.toContain('[object Object]');
+        expect(el.innerHTML).not.toContain('pi undefined');
+    });
+
+    it('keeps CSS class icons as spans', async () => {
+        const el = await show({ severity: 'success', summary: 'Saved', icon: 'pi pi-bell', closeIcon: 'pi pi-ban', sticky: true });
+        const icon = el.querySelector('span.p-toast-message-icon') as HTMLElement;
+        expect(icon.classList.contains('pi-bell')).toBe(true);
+        expect((el.querySelector('span.p-toast-close-icon') as HTMLElement).classList.contains('pi-ban')).toBe(true);
+        expect(el.querySelector('svg[data-pi]')).toBeNull();
+    });
+});

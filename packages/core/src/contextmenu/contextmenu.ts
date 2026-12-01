@@ -45,6 +45,7 @@ import { MenuItem, OverlayService, PrimeTemplate, SharedModule } from '@exhausti
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BindModule } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { AngleRightIcon } from '@exhaustive-ui/core/icons';
 import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Ripple } from '@exhaustive-ui/core/ripple';
@@ -66,7 +67,7 @@ const visibleContextMenus = new Set<ContextMenu>();
 @Component({
     changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'p-context-menu-sub, p-contextMenuSub, p-contextmenu-sub',
-    imports: [CommonModule, RouterModule, Ripple, TooltipModule, AngleRightIcon, BadgeModule, SharedModule, BindModule, MotionModule],
+    imports: [CommonModule, RouterModule, Ripple, TooltipModule, AngleRightIcon, BadgeModule, SharedModule, BindModule, MotionModule, SvgIcon],
     template: `
         @if (render()) {
             <ul
@@ -131,13 +132,23 @@ const visibleContextMenus = new Set<ContextMenu>();
                                             pRipple
                                         >
                                             @if (getItemProp(processedItem, 'icon')) {
-                                                <span
-                                                    [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
-                                                    [ngStyle]="getItemProp(processedItem, 'iconStyle')"
-                                                    [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
-                                                    [attr.aria-hidden]="true"
-                                                >
-                                                </span>
+                                                @if (iconData(getItemProp(processedItem, 'icon')); as data) {
+                                                    <svg
+                                                        pIcon
+                                                        [icon]="data"
+                                                        [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'iconClass'))"
+                                                        [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                        [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                                    ></svg>
+                                                } @else {
+                                                    <span
+                                                        [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
+                                                        [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                        [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                                        [attr.aria-hidden]="true"
+                                                    >
+                                                    </span>
+                                                }
                                             }
                                             @if (getItemProp(processedItem, 'escape')) {
                                                 <span [class]="cn(cx('itemLabel'), getItemProp(processedItem, 'labelClass'))" [ngStyle]="getItemProp(processedItem, 'labelStyle')" [pBind]="getPTOptions(processedItem, index, 'itemLabel')">
@@ -184,13 +195,23 @@ const visibleContextMenus = new Set<ContextMenu>();
                                             pRipple
                                         >
                                             @if (getItemProp(processedItem, 'icon')) {
-                                                <span
-                                                    [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
-                                                    [ngStyle]="getItemProp(processedItem, 'iconStyle')"
-                                                    [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
-                                                    [attr.aria-hidden]="true"
-                                                >
-                                                </span>
+                                                @if (iconData(getItemProp(processedItem, 'icon')); as data) {
+                                                    <svg
+                                                        pIcon
+                                                        [icon]="data"
+                                                        [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'iconClass'))"
+                                                        [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                        [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                                    ></svg>
+                                                } @else {
+                                                    <span
+                                                        [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
+                                                        [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                        [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                                        [attr.aria-hidden]="true"
+                                                    >
+                                                    </span>
+                                                }
                                             }
                                             @if (getItemProp(processedItem, 'escape')) {
                                                 <span [class]="cn(cx('itemLabel'), getItemProp(processedItem, 'labelClass'))" [ngStyle]="getItemProp(processedItem, 'labelStyle')" [pBind]="getPTOptions(processedItem, index, 'itemLabel')">
@@ -247,6 +268,8 @@ const visibleContextMenus = new Set<ContextMenu>();
     providers: [ContextMenuStyle, { provide: CONTEXTMENUSUB_INSTANCE, useExisting: ContextMenuSub }, { provide: PARENT_INSTANCE, useExisting: ContextMenuSub }]
 })
 export class ContextMenuSub extends BaseComponent<ContextMenuPassThrough> {
+    protected readonly iconData = iconData;
+
     el = inject(ElementRef);
     renderer = inject(Renderer2);
     contextMenu = inject(ContextMenu);

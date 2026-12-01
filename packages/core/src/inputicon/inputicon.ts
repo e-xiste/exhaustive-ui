@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, inject, input, NgModule, ViewEncaps
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { iconClass, iconData, SvgIcon } from '@exhaustive-ui/core/icon';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { InputIconPassThrough } from '@exhaustive-ui/core/types/inputicon';
 import { InputIconStyle } from './style/inputiconstyle';
 
@@ -11,20 +13,33 @@ import { InputIconStyle } from './style/inputiconstyle';
  */
 @Component({
     selector: 'p-input-icon, p-inputicon, p-inputIcon',
-    imports: [SharedModule, BindModule],
-    template: `<ng-content></ng-content>`,
+    imports: [SharedModule, BindModule, SvgIcon],
+    template: `@if (iconData(icon()); as data) {
+            <svg pIcon [icon]="data"></svg>
+        }
+        <ng-content></ng-content>`,
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [InputIconStyle, { provide: PARENT_INSTANCE, useExisting: InputIcon }],
     hostDirectives: [Bind],
     host: {
-        '[class]': "cx('root')"
+        '[class]': "cn(cx('root'), iconClass(icon()))"
     }
 })
 export class InputIcon extends BaseComponent<InputIconPassThrough> {
     componentName = 'InputIcon';
 
     readonly hostName = input<any>('');
+
+    /**
+     * Icon to display: a CSS class such as `pi pi-search`, added to the classes of the element like the class attribute, or an icon of `@exhaustive-ui/icons` such as `search`, drawn inline as an svg before the projected content.
+     * @group Props
+     */
+    readonly icon = input<IconValue | undefined>();
+
+    protected readonly iconData = iconData;
+
+    protected readonly iconClass = iconClass;
 
     _componentStyle = inject(InputIconStyle);
 

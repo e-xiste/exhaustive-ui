@@ -1,3 +1,5 @@
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
+
 /**
  * Deines valid options for the toast message.
  * @group Interface
@@ -13,8 +15,14 @@ export interface ToastMessageOptions {
     sticky?: boolean;
     closable?: boolean;
     data?: any;
-    icon?: string;
+    /**
+     * Icon of the message: a CSS class such as `pi pi-check`, or an icon of `@exhaustive-ui/icons` such as `check`, drawn inline as an svg.
+     */
+    icon?: IconValue;
     contentStyleClass?: string;
     styleClass?: string;
-    closeIcon?: string;
+    /**
+     * Icon of the close button: a CSS class such as `pi pi-times`, or an icon of `@exhaustive-ui/icons` such as `times`, drawn inline as an svg.
+     */
+    closeIcon?: IconValue;
 }

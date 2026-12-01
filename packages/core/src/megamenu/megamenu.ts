@@ -27,6 +27,7 @@ import { MegaMenuItem, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/a
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { AngleDownIcon, AngleRightIcon, BarsIcon } from '@exhaustive-ui/core/icons';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
@@ -44,7 +45,7 @@ const MEGAMENU_SUB_INSTANCE = new InjectionToken<MegaMenuSub>('MEGAMENU_SUB_INST
 @Component({
     changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'p-mega-menu-sub, p-megaMenuSub, p-megamenu-sub, ul[pMegaMenuSub]',
-    imports: [CommonModule, RouterModule, Ripple, TooltipModule, AngleDownIcon, AngleRightIcon, BadgeModule, SharedModule, Bind],
+    imports: [CommonModule, RouterModule, Ripple, TooltipModule, AngleDownIcon, AngleRightIcon, BadgeModule, SharedModule, Bind, SvgIcon],
     template: `
         @if (submenu()) {
             <li [class]="cn(cx('submenuLabel'), getItemProp(submenu(), 'class'))" [style]="getItemProp(submenu(), 'style')" role="presentation" [pBind]="ptm('submenuLabel')">
@@ -91,13 +92,24 @@ const MEGAMENU_SUB_INSTANCE = new InjectionToken<MegaMenuSub>('MEGAMENU_SUB_INST
                                     pRipple
                                 >
                                     @if (getItemProp(processedItem, 'icon')) {
-                                        <span
-                                            [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
-                                            [ngStyle]="getItemProp(processedItem, 'iconStyle')"
-                                            [attr.tabindex]="-1"
-                                            [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
-                                        >
-                                        </span>
+                                        @if (iconData(getItemProp(processedItem, 'icon')); as data) {
+                                            <svg
+                                                pIcon
+                                                [icon]="data"
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [attr.tabindex]="-1"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            ></svg>
+                                        } @else {
+                                            <span
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [attr.tabindex]="-1"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            >
+                                            </span>
+                                        }
                                     }
                                     @if (getItemProp(processedItem, 'escape')) {
                                         <span [class]="cn(cx('itemLabel'), getItemProp(processedItem, 'labelClass'))" [ngStyle]="getItemProp(processedItem, 'labelStyle')" [pBind]="getPTOptions(processedItem, index, 'itemLabel')">
@@ -150,12 +162,23 @@ const MEGAMENU_SUB_INSTANCE = new InjectionToken<MegaMenuSub>('MEGAMENU_SUB_INST
                                     pRipple
                                 >
                                     @if (getItemProp(processedItem, 'icon')) {
-                                        <span
-                                            [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
-                                            [ngStyle]="getItemProp(processedItem, 'iconStyle')"
-                                            [attr.tabindex]="-1"
-                                            [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
-                                        ></span>
+                                        @if (iconData(getItemProp(processedItem, 'icon')); as data) {
+                                            <svg
+                                                pIcon
+                                                [icon]="data"
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [attr.tabindex]="-1"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            ></svg>
+                                        } @else {
+                                            <span
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [attr.tabindex]="-1"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            ></span>
+                                        }
                                     }
                                     @if (getItemProp(processedItem, 'escape')) {
                                         <span [class]="cn(cx('itemLabel'), getItemProp(processedItem, 'labelClass'))" [ngStyle]="getItemProp(processedItem, 'labelStyle')" [pBind]="getPTOptions(processedItem, index, 'itemLabel')">{{
@@ -245,6 +268,8 @@ const MEGAMENU_SUB_INSTANCE = new InjectionToken<MegaMenuSub>('MEGAMENU_SUB_INST
     hostDirectives: [Bind]
 })
 export class MegaMenuSub extends BaseComponent<MegaMenuPassThrough> {
+    protected readonly iconData = iconData;
+
     hostName = 'MegaMenu';
 
     bindDirectiveInstance = inject(Bind, { self: true });

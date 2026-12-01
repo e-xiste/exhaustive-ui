@@ -3,7 +3,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, NgModule, 
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { AvatarPassThrough } from '@exhaustive-ui/core/types/avatar';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { AvatarStyle } from './style/avatarstyle';
 
 /**
@@ -12,14 +14,18 @@ import { AvatarStyle } from './style/avatarstyle';
  */
 @Component({
     selector: 'p-avatar',
-    imports: [CommonModule, SharedModule, Bind],
+    imports: [CommonModule, SharedModule, Bind, SvgIcon],
     template: `
         <ng-content></ng-content>
         @if (label()) {
             <span [pBind]="ptm('label')" [class]="cx('label')" [attr.data-p]="dataP()">{{ label() }}</span>
         } @else {
             @if (icon()) {
-                <span [pBind]="ptm('icon')" [class]="icon()" [ngClass]="cx('icon')" [attr.data-p]="dataP()"></span>
+                @if (iconData(icon()); as data) {
+                    <svg pIcon [icon]="data" [pBind]="ptm('icon')" [ngClass]="cx('icon')" [attr.data-p]="dataP()"></svg>
+                } @else {
+                    <span [pBind]="ptm('icon')" [class]="icon()" [ngClass]="cx('icon')" [attr.data-p]="dataP()"></span>
+                }
             } @else {
                 @if (image()) {
                     <img [pBind]="ptm('image')" [src]="image()" (error)="imageError($event)" [attr.alt]="ariaLabel() ?? ''" [attr.data-p]="dataP()" />
@@ -41,6 +47,8 @@ import { AvatarStyle } from './style/avatarstyle';
 export class Avatar extends BaseComponent<AvatarPassThrough> {
     componentName = 'Avatar';
 
+    protected readonly iconData = iconData;
+
     bindDirectiveInstance = inject(Bind, { self: true });
 
     constructor() {
@@ -54,10 +62,10 @@ export class Avatar extends BaseComponent<AvatarPassThrough> {
      */
     readonly label = input<string | undefined>();
     /**
-     * Defines the icon to display.
+     * Icon to display: a CSS class such as `pi pi-user`, or an icon of `@exhaustive-ui/icons` such as `user`, drawn inline as an svg.
      * @group Props
      */
-    readonly icon = input<string | undefined>();
+    readonly icon = input<IconValue | undefined>();
     /**
      * Defines the image to display.
      * @group Props

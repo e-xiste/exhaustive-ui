@@ -8,8 +8,10 @@ import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { BindModule } from '@exhaustive-ui/core/bind';
+import { iconClass, iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { StarFillIcon, StarIcon } from '@exhaustive-ui/core/icons';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { RatingIconTemplateContext, RatingPassThrough } from '@exhaustive-ui/core/types/rating';
 import type { RatingRateEvent } from '@exhaustive-ui/core/types/rating';
 import { RatingStyle } from './style/ratingstyle';
@@ -25,7 +27,7 @@ export const RATING_VALUE_ACCESSOR: any = {
  */
 @Component({
     selector: 'p-rating',
-    imports: [CommonModule, AutoFocus, StarFillIcon, StarIcon, SharedModule, BindModule],
+    imports: [CommonModule, AutoFocus, StarFillIcon, StarIcon, SvgIcon, SharedModule, BindModule],
     template: `
         @for (star of starsArray(); track star; let i = $index) {
             <div [class]="cx('option', { star, value: value() })" (click)="onOptionClick($event, star + 1)" [pBind]="ptm('option')">
@@ -51,8 +53,12 @@ export const RATING_VALUE_ACCESSOR: any = {
                     @if (onIconTemplate() || _onIconTemplate()) {
                         <ng-container *ngTemplateOutlet="onIconTemplate() || _onIconTemplate(); context: { $implicit: star + 1, class: cx('onIcon') }"></ng-container>
                     } @else {
-                        @if (iconOnClass()) {
-                            <span [class]="cx('onIcon')" [ngStyle]="iconOnStyle()" [ngClass]="iconOnClass()" [pBind]="ptm('onIcon')"></span>
+                        @if (iconOnClass(); as on) {
+                            @if (iconData(on); as data) {
+                                <svg pIcon [icon]="data" [class]="cx('onIcon')" [ngStyle]="iconOnStyle()" [pBind]="ptm('onIcon')"></svg>
+                            } @else {
+                                <span [class]="cx('onIcon')" [ngStyle]="iconOnStyle()" [ngClass]="iconClass(on)" [pBind]="ptm('onIcon')"></span>
+                            }
                         }
                         @if (!iconOnClass()) {
                             <svg data-p-icon="star-fill" [ngStyle]="iconOnStyle()" [class]="cx('onIcon')" [pBind]="ptm('onIcon')" />
@@ -62,8 +68,12 @@ export const RATING_VALUE_ACCESSOR: any = {
                     @if (offIconTemplate() || _offIconTemplate()) {
                         <ng-container *ngTemplateOutlet="offIconTemplate() || _offIconTemplate(); context: { $implicit: star + 1, class: cx('offIcon') }"></ng-container>
                     } @else {
-                        @if (iconOffClass()) {
-                            <span [class]="cx('offIcon')" [ngStyle]="iconOffStyle()" [ngClass]="iconOffClass()" [pBind]="ptm('offIcon')"></span>
+                        @if (iconOffClass(); as off) {
+                            @if (iconData(off); as data) {
+                                <svg pIcon [icon]="data" [class]="cx('offIcon')" [ngStyle]="iconOffStyle()" [pBind]="ptm('offIcon')"></svg>
+                            } @else {
+                                <span [class]="cx('offIcon')" [ngStyle]="iconOffStyle()" [ngClass]="iconClass(off)" [pBind]="ptm('offIcon')"></span>
+                            }
                         }
                         @if (!iconOffClass()) {
                             <svg data-p-icon="star" [ngStyle]="iconOffStyle()" [class]="cx('offIcon')" [pBind]="ptm('offIcon')" />
@@ -85,6 +95,10 @@ export const RATING_VALUE_ACCESSOR: any = {
 export class Rating extends BaseEditableHolder<RatingPassThrough> {
     componentName = 'Rating';
 
+    protected readonly iconData = iconData;
+
+    protected readonly iconClass = iconClass;
+
     bindDirectiveInstance = inject(Bind, { self: true });
 
     constructor() {
@@ -103,20 +117,20 @@ export class Rating extends BaseEditableHolder<RatingPassThrough> {
      */
     readonly stars = input<number, unknown>(5, { transform: numberAttribute });
     /**
-     * Style class of the on icon.
+     * Icon of a selected star: a CSS class such as `pi pi-heart-fill`, or an icon of `@exhaustive-ui/icons` such as `heart-solid`, drawn inline as an svg.
      * @group Props
      */
-    readonly iconOnClass = input<string | undefined>();
+    readonly iconOnClass = input<IconValue | undefined>();
     /**
      * Inline style of the on icon.
      * @group Props
      */
     readonly iconOnStyle = input<{ [klass: string]: any } | null | undefined>();
     /**
-     * Style class of the off icon.
+     * Icon of an unselected star: a CSS class such as `pi pi-heart`, or an icon of `@exhaustive-ui/icons` such as `heart`, drawn inline as an svg.
      * @group Props
      */
-    readonly iconOffClass = input<string | undefined>();
+    readonly iconOffClass = input<IconValue | undefined>();
     /**
      * Inline style of the off icon.
      * @group Props

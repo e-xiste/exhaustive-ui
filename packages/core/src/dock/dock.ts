@@ -6,6 +6,7 @@ import { MenuItem, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { Badge } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { DockItemTemplateContext, DockPassThrough } from '@exhaustive-ui/core/types/dock';
@@ -17,7 +18,7 @@ import { DockStyle } from './style/dockstyle';
  */
 @Component({
     selector: 'p-dock',
-    imports: [CommonModule, RouterModule, RouterLink, RouterLinkActive, Ripple, TooltipModule, SharedModule, Bind, Badge],
+    imports: [CommonModule, RouterModule, RouterLink, RouterLinkActive, Ripple, TooltipModule, SharedModule, Bind, Badge, SvgIcon],
     template: `
         <div [class]="cx('listContainer')" [pBind]="ptm('listContainer')">
             <ul
@@ -78,7 +79,11 @@ import { DockStyle } from './style/dockstyle';
                                         [pBind]="getPTOptions(item, i, 'itemLink')"
                                     >
                                         @if (item.icon && !itemTemplate() && !_itemTemplate()) {
-                                            <span [class]="cn(cx('itemIcon'), item.icon, item.iconClass)" [ngStyle]="item.iconStyle" [pBind]="getPTOptions(item, i, 'itemIcon')"></span>
+                                            @if (iconData(item.icon); as data) {
+                                                <svg pIcon [icon]="data" [class]="cn(cx('itemIcon'), item.iconClass)" [ngStyle]="item.iconStyle" [pBind]="getPTOptions(item, i, 'itemIcon')"></svg>
+                                            } @else {
+                                                <span [class]="cn(cx('itemIcon'), item.icon, item.iconClass)" [ngStyle]="item.iconStyle" [pBind]="getPTOptions(item, i, 'itemIcon')"></span>
+                                            }
                                         }
                                         <ng-container *ngTemplateOutlet="itemTemplate() || _itemTemplate(); context: { $implicit: item }"></ng-container>
                                         @if (item.badge) {
@@ -103,7 +108,11 @@ import { DockStyle } from './style/dockstyle';
                                         [pBind]="getPTOptions(item, i, 'itemLink')"
                                     >
                                         @if (item.icon && !itemTemplate() && !_itemTemplate()) {
-                                            <span [class]="cn(cx('itemIcon'), item.icon, item.iconClass)" [ngStyle]="item.iconStyle" [pBind]="getPTOptions(item, i, 'itemIcon')"></span>
+                                            @if (iconData(item.icon); as data) {
+                                                <svg pIcon [icon]="data" [class]="cn(cx('itemIcon'), item.iconClass)" [ngStyle]="item.iconStyle" [pBind]="getPTOptions(item, i, 'itemIcon')"></svg>
+                                            } @else {
+                                                <span [class]="cn(cx('itemIcon'), item.icon, item.iconClass)" [ngStyle]="item.iconStyle" [pBind]="getPTOptions(item, i, 'itemIcon')"></span>
+                                            }
                                         }
                                         <ng-container *ngTemplateOutlet="itemTemplate() || _itemTemplate(); context: { $implicit: item }"></ng-container>
                                         @if (item.badge) {
@@ -127,6 +136,8 @@ import { DockStyle } from './style/dockstyle';
     hostDirectives: [Bind]
 })
 export class Dock extends BaseComponent<DockPassThrough> {
+    protected readonly iconData = iconData;
+
     componentName = 'Dock';
 
     /**

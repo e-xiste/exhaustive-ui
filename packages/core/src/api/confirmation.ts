@@ -1,3 +1,4 @@
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { Subject } from 'rxjs';
 
 /**
@@ -14,9 +15,9 @@ export interface Confirmation {
      */
     key?: string;
     /**
-     * The name of the icon to be displayed in the confirmation dialog.
+     * The icon to be displayed in the confirmation dialog: a CSS class such as `pi pi-exclamation-triangle`, or an icon of `@exhaustive-ui/icons` such as `exclamationTriangle`, drawn inline as an svg.
      */
-    icon?: string;
+    icon?: IconValue;
     /**
      * The header text of the confirmation dialog.
      */
@@ -38,13 +39,13 @@ export interface Confirmation {
      */
     rejectLabel?: string;
     /**
-     * The name of the icon to be displayed on the accept button.
+     * The icon to be displayed on the accept button: a CSS class such as `pi pi-check`, or an icon of `@exhaustive-ui/icons` such as `check`, drawn inline as an svg.
      */
-    acceptIcon?: string;
+    acceptIcon?: IconValue;
     /**
-     * The name of the icon to be displayed on the reject button.
+     * The icon to be displayed on the reject button: a CSS class such as `pi pi-times`, or an icon of `@exhaustive-ui/icons` such as `times`, drawn inline as an svg.
      */
-    rejectIcon?: string;
+    rejectIcon?: IconValue;
     /**
      * Specifies whether the accept button should be visible.
      */

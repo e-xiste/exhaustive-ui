@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { style } from '@exhaustive-ui/styles/toast';
 import { BaseStyle } from '@exhaustive-ui/core/base';
+import { iconClass } from '@exhaustive-ui/core/icon';
 
 // Position
 const inlineStyles = {
@@ -32,7 +33,7 @@ const classes = {
     messageContent: 'p-toast-message-content',
     messageIcon: ({ instance }) => ({
         'p-toast-message-icon': true,
-        [`pi ${instance.message()?.icon}`]: !!instance.message()?.icon
+        [`pi ${iconClass(instance.message()?.icon)}`]: !!iconClass(instance.message()?.icon)
     }),
     messageText: 'p-toast-message-text',
     summary: 'p-toast-summary',
@@ -40,7 +41,7 @@ const classes = {
     closeButton: 'p-toast-close-button',
     closeIcon: ({ instance }) => ({
         'p-toast-close-icon': true,
-        [`pi ${instance.message()?.closeIcon}`]: !!instance.message()?.closeIcon
+        [`pi ${iconClass(instance.message()?.closeIcon)}`]: !!iconClass(instance.message()?.closeIcon)
     })
 };
 

@@ -24,7 +24,9 @@ import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponen
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Button, ButtonProps } from '@exhaustive-ui/core/button';
 import { Dialog } from '@exhaustive-ui/core/dialog';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { ConfirmDialogHeaderTemplateContext, ConfirmDialogHeadlessTemplateContext, ConfirmDialogMessageTemplateContext, ConfirmDialogPassThrough } from '@exhaustive-ui/core/types/confirmdialog';
 import { Subject, Subscription } from 'rxjs';
 import { ConfirmDialogStyle } from './style/confirmdialogstyle';
@@ -37,7 +39,7 @@ const CONFIRMDIALOG_INSTANCE = new InjectionToken<ConfirmDialog>('CONFIRMDIALOG_
  */
 @Component({
     selector: 'p-confirm-dialog, p-confirmDialog, p-confirmdialog',
-    imports: [CommonModule, Button, Dialog, SharedModule, Bind],
+    imports: [CommonModule, Button, Dialog, SharedModule, Bind, SvgIcon],
     template: `
         <p-dialog
             [pt]="pt()"
@@ -91,7 +93,11 @@ const CONFIRMDIALOG_INSTANCE = new InjectionToken<ConfirmDialog>('CONFIRMDIALOG_
                         <ng-template *ngTemplateOutlet="iconTemplate() || _iconTemplate()"></ng-template>
                     } @else if (!iconTemplate() && !_iconTemplate() && !_messageTemplate() && !messageTemplate()) {
                         @if (option('icon')) {
-                            <i [ngClass]="cx('icon')" [class]="option('icon')" [pBind]="ptm('icon')"></i>
+                            @if (iconData(option('icon')); as data) {
+                                <svg pIcon [icon]="data" [ngClass]="cx('icon')" [pBind]="ptm('icon')"></svg>
+                            } @else {
+                                <i [ngClass]="cx('icon')" [class]="option('icon')" [pBind]="ptm('icon')"></i>
+                            }
                         }
                     }
                     @if (messageTemplate() || _messageTemplate()) {
@@ -120,7 +126,11 @@ const CONFIRMDIALOG_INSTANCE = new InjectionToken<ConfirmDialog>('CONFIRMDIALOG_
                         >
                             <ng-template #icon>
                                 @if (option('rejectIcon') && !rejectIconTemplate() && !_rejectIconTemplate()) {
-                                    <i [class]="option('rejectIcon')" [pBind]="ptm('pcRejectButton')['icon']"></i>
+                                    @if (iconData(option('rejectIcon')); as data) {
+                                        <svg pIcon [icon]="data" [pBind]="ptm('pcRejectButton')['icon']"></svg>
+                                    } @else {
+                                        <i [class]="option('rejectIcon')" [pBind]="ptm('pcRejectButton')['icon']"></i>
+                                    }
                                 }
                                 <ng-template *ngTemplateOutlet="rejectIconTemplate() || _rejectIconTemplate()"></ng-template>
                             </ng-template>
@@ -139,7 +149,11 @@ const CONFIRMDIALOG_INSTANCE = new InjectionToken<ConfirmDialog>('CONFIRMDIALOG_
                         >
                             <ng-template #icon>
                                 @if (option('acceptIcon') && !_acceptIconTemplate() && !acceptIconTemplate()) {
-                                    <i [class]="option('acceptIcon')" [pBind]="ptm('pcAcceptButton')['icon']"></i>
+                                    @if (iconData(option('acceptIcon')); as data) {
+                                        <svg pIcon [icon]="data" [pBind]="ptm('pcAcceptButton')['icon']"></svg>
+                                    } @else {
+                                        <i [class]="option('acceptIcon')" [pBind]="ptm('pcAcceptButton')['icon']"></i>
+                                    }
                                 }
                                 <ng-template *ngTemplateOutlet="acceptIconTemplate() || _acceptIconTemplate()"></ng-template>
                             </ng-template>
@@ -159,6 +173,8 @@ export class ConfirmDialog extends BaseComponent<ConfirmDialogPassThrough> {
 
     componentName = 'ConfirmDialog';
 
+    protected readonly iconData = iconData;
+
     $pcConfirmDialog: ConfirmDialog | undefined = inject(CONFIRMDIALOG_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
 
     bindDirectiveInstance = inject(Bind, { self: true });
@@ -169,10 +185,10 @@ export class ConfirmDialog extends BaseComponent<ConfirmDialogPassThrough> {
      */
     header = input<string | undefined>(undefined);
     /**
-     * Icon to display next to message.
+     * Icon to display next to message: a CSS class such as `pi pi-exclamation-triangle`, or an icon of `@exhaustive-ui/icons` such as `exclamationTriangle`, drawn inline as an svg.
      * @group Props
      */
-    icon = input<string | undefined>(undefined);
+    icon = input<IconValue | undefined>(undefined);
     /**
      * Message of the confirmation.
      * @group Props
@@ -194,10 +210,10 @@ export class ConfirmDialog extends BaseComponent<ConfirmDialogPassThrough> {
      */
     maskStyleClass = input<string | undefined>(undefined);
     /**
-     * Icon of the accept button.
+     * Icon of the accept button: a CSS class such as `pi pi-check`, or an icon of `@exhaustive-ui/icons` such as `check`, drawn inline as an svg.
      * @group Props
      */
-    acceptIcon = input<string | undefined>(undefined);
+    acceptIcon = input<IconValue | undefined>(undefined);
     /**
      * Label of the accept button.
      * @group Props
@@ -209,10 +225,10 @@ export class ConfirmDialog extends BaseComponent<ConfirmDialogPassThrough> {
      */
     acceptVisible = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
-     * Icon of the reject button.
+     * Icon of the reject button: a CSS class such as `pi pi-times`, or an icon of `@exhaustive-ui/icons` such as `times`, drawn inline as an svg.
      * @group Props
      */
-    rejectIcon = input<string | undefined>(undefined);
+    rejectIcon = input<IconValue | undefined>(undefined);
     /**
      * Label of the reject button.
      * @group Props

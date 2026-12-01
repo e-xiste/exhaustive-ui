@@ -4,6 +4,7 @@ import { getOuterHeight } from '@exhaustive-ui/utils';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { MeterGroupIconTemplateContext, MeterGroupLabelTemplateContext, MeterGroupMeterTemplateContext, MeterGroupPassThrough, MeterItem } from '@exhaustive-ui/core/types/metergroup';
 import { MeterGroupStyle } from './style/metergroupstyle';
 
@@ -13,14 +14,18 @@ import { MeterGroupStyle } from './style/metergroupstyle';
 @Component({
     changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'p-meter-group-label, p-meterGroupLabel, p-metergrouplabel',
-    imports: [CommonModule, SharedModule, Bind],
+    imports: [CommonModule, SharedModule, Bind, SvgIcon],
     template: `
         <ol [class]="cx('labelList')" [pBind]="ptm('labelList')" [attr.data-p]="dataP()">
             @for (labelItem of value(); track parentInstance.trackByFn(index); let index = $index) {
                 <li [class]="cx('label')" [pBind]="ptm('label')">
                     @if (!iconTemplate()) {
                         @if (labelItem.icon) {
-                            <i [class]="labelItem.icon" [ngClass]="cx('labelIcon')" [pBind]="ptm('labelIcon')" [ngStyle]="{ color: labelItem.color }"></i>
+                            @if (iconData(labelItem.icon); as data) {
+                                <svg pIcon [icon]="data" [ngClass]="cx('labelIcon')" [pBind]="ptm('labelIcon')" [ngStyle]="{ color: labelItem.color }"></svg>
+                            } @else {
+                                <i [class]="labelItem.icon" [ngClass]="cx('labelIcon')" [pBind]="ptm('labelIcon')" [ngStyle]="{ color: labelItem.color }"></i>
+                            }
                         }
                         @if (!labelItem.icon) {
                             <span [class]="cx('labelMarker')" [pBind]="ptm('labelMarker')" [ngStyle]="{ backgroundColor: labelItem.color }"></span>
@@ -34,6 +39,8 @@ import { MeterGroupStyle } from './style/metergroupstyle';
     `
 })
 export class MeterGroupLabel extends BaseComponent<MeterGroupPassThrough> {
+    protected readonly iconData = iconData;
+
     readonly value = input<any[]>([]);
 
     readonly labelPosition = input<'start' | 'end'>('end');

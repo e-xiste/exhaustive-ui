@@ -2510,3 +2510,43 @@ describe('Popup menu in a table cell that stops click propagation (optimus-ui#53
         fixture.nativeElement.remove();
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [Menu],
+        template: `<p-menu [model]="model" />`
+    })
+    class IconDataMenuHost {
+        model: MenuItem[] = [
+            { label: 'Save', icon: check, iconClass: 'extra-icon' },
+            { label: 'Delete', icon: 'pi pi-trash' }
+        ];
+    }
+
+    let fixture: ComponentFixture<IconDataMenuHost>;
+
+    beforeEach(() => {
+        fixture = TestBed.configureTestingModule({ imports: [IconDataMenuHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).createComponent(IconDataMenuHost);
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+    });
+
+    it('draws an IconData item icon as an svg with the theme class and pt section', () => {
+        const svg = fixture.nativeElement.querySelector('svg.p-menu-item-icon') as SVGSVGElement;
+        expect(svg).toBeTruthy();
+        expect(svg.classList.contains('extra-icon')).toBe(true);
+        expect(svg.getAttribute('data-pc-section')).toBe('itemicon');
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(svg.getAttribute('aria-hidden')).toBe('true');
+        expect(fixture.nativeElement.innerHTML).not.toContain('[object');
+    });
+
+    it('keeps a CSS class item icon as a span', () => {
+        const spans = fixture.nativeElement.querySelectorAll('span.p-menu-item-icon');
+        expect(spans.length).toBe(1);
+        expect(spans[0].classList.contains('pi-trash')).toBe(true);
+    });
+});

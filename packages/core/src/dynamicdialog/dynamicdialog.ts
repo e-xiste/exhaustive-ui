@@ -6,6 +6,7 @@ import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponen
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Dialog, DialogPassThrough } from '@exhaustive-ui/core/dialog';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { DynamicDialogConfig } from './dynamicdialog-config';
 import { DynamicDialogRef } from './dynamicdialog-ref';
 import { DynamicDialogContent } from './dynamicdialogcontent';
@@ -154,11 +155,11 @@ export class DynamicDialog extends BaseComponent<DialogPassThrough> {
         return this.ddconfig.maximizable!;
     }
 
-    get maximizeIcon(): string {
+    get maximizeIcon(): IconValue {
         return this.ddconfig.maximizeIcon!;
     }
 
-    get minimizeIcon(): string {
+    get minimizeIcon(): IconValue {
         return this.ddconfig.minimizeIcon!;
     }
 

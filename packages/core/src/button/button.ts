@@ -27,8 +27,10 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Fluid } from '@exhaustive-ui/core/fluid';
+import { iconClass, iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { SpinnerIcon } from '@exhaustive-ui/core/icons';
 import { Ripple } from '@exhaustive-ui/core/ripple';
+import type { IconData, IconValue } from '@exhaustive-ui/core/types/icon';
 import type { ButtonIconTemplateContext, ButtonLoadingIconTemplateContext, ButtonPassThrough, ButtonProps, ButtonSeverity } from '@exhaustive-ui/core/types/button';
 import { ButtonStyle } from './style/buttonstyle';
 
@@ -50,6 +52,34 @@ const INTERNAL_BUTTON_CLASSES = {
     loading: 'p-button-loading',
     labelOnly: 'p-button-loading-label-only'
 } as const;
+
+/**
+ * The svg of an IconData for the icon element built by pButton, with the attributes of svg[pIcon].
+ */
+function createIconSvg(doc: Document, icon: IconData): SVGSVGElement {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = doc.createElementNS(ns, 'svg');
+    const path = doc.createElementNS(ns, 'path');
+    const s = icon.s;
+    const attrs: Record<string, string | number | undefined> = {
+        viewBox: '0 0 24 24',
+        width: '1em',
+        height: '1em',
+        focusable: 'false',
+        'aria-hidden': 'true',
+        'data-pi': icon.b ? '' : s || '',
+        fill: s ? 'none' : 'currentColor',
+        stroke: s && 'currentColor',
+        // regular and bold stroke widths of the round and sharp styles, as in svg[pIcon]
+        'stroke-width': s && (s == 'r' ? (icon.b ? 2.25 : 1.75) : icon.b ? 2 : 1.5),
+        'stroke-linecap': s && (s == 'r' ? 'round' : 'square'),
+        'stroke-linejoin': s == 'r' ? 'round' : undefined
+    };
+    for (const k in attrs) if (attrs[k] != null) svg.setAttribute(k, String(attrs[k]));
+    path.setAttribute('d', icon.d);
+    svg.appendChild(path);
+    return svg;
+}
 
 /**
  * Label of a pButton: `<span pButtonLabel>Save</span>` inside the button.
@@ -300,10 +330,10 @@ export class ButtonDirective extends BaseComponent {
     readonly iconPos = input<ButtonIconPosition>('left');
 
     /**
-     * Icon to display in loading state.
+     * Icon to display in loading state: a CSS class, or an icon of `@exhaustive-ui/icons`, which spins.
      * @group Props
      */
-    readonly loadingIcon = input<string | undefined>();
+    readonly loadingIcon = input<IconValue | undefined>();
 
     /**
      * Spans 100% width of the container when enabled.
@@ -320,7 +350,7 @@ export class ButtonDirective extends BaseComponent {
 
     public readonly _label = computed<string | undefined>(() => this.label() || this.buttonProps()?.label);
 
-    public readonly _icon = computed<string | undefined>(() => this.icon() || this.buttonProps()?.icon);
+    public readonly _icon = computed<IconValue | undefined>(() => this.icon() || this.buttonProps()?.icon);
 
     public readonly _loading = computed<boolean | undefined>(() => this.loading() || this.buttonProps()?.loading);
 
@@ -348,11 +378,11 @@ export class ButtonDirective extends BaseComponent {
     readonly label = input<string | undefined>();
 
     /**
-     * Name of the icon.
+     * Icon of the button: a CSS class such as `pi pi-check`, or an icon of `@exhaustive-ui/icons` such as `check`, drawn inline as an svg.
      * @deprecated use pButtonIcon directive instead
      * @group Props
      */
-    readonly icon = input<string>();
+    readonly icon = input<IconValue>();
 
     /**
      * Whether the button is in loading state.
@@ -486,9 +516,7 @@ export class ButtonDirective extends BaseComponent {
             let iconClass = !this.$unstyled() && this.getIconClass();
             let iconElement: HTMLElement = <HTMLElement>createElement('span', { class: this.cn(this.cx('icon'), iconPosClass, iconClass), 'aria-hidden': 'true', 'p-bind': this.ptm('buttonicon') });
 
-            if (!this.loadingIcon() && this._loading()) {
-                iconElement.innerHTML = this.spinnerIcon;
-            }
+            this.renderIcon(iconElement);
 
             this.htmlElement.insertBefore(iconElement, this.htmlElement.firstChild);
         }
@@ -509,11 +537,7 @@ export class ButtonDirective extends BaseComponent {
         let iconElement = findSingle(this.htmlElement, '[data-pc-section="buttonicon"]');
         let labelElement = findSingle(this.htmlElement, '[data-pc-section="buttonlabel"]');
 
-        if (this._loading() && !this.loadingIcon() && iconElement) {
-            iconElement.innerHTML = this.spinnerIcon;
-        } else if (iconElement?.innerHTML) {
-            iconElement.innerHTML = '';
-        }
+        iconElement && this.renderIcon(iconElement);
 
         if (iconElement && !this.$unstyled()) {
             if (this.iconPos()) {
@@ -527,7 +551,23 @@ export class ButtonDirective extends BaseComponent {
     }
 
     getIconClass() {
-        return this._loading() ? 'p-button-loading-icon ' + (this.loadingIcon() ? this.loadingIcon() : 'p-icon') : this._icon() || 'p-hidden';
+        return this._loading() ? 'p-button-loading-icon ' + (iconClass(this.loadingIcon()) ?? 'p-icon') : this._icon() ? (iconClass(this._icon()) ?? '') : 'p-hidden';
+    }
+
+    /**
+     * Fills the icon element: the spinner while loading without a loading icon, the svg of an IconData, nothing for a CSS class.
+     */
+    private renderIcon(iconElement: Element) {
+        const data = iconData(this._loading() ? this.loadingIcon() : this._icon());
+        if (this._loading() && !this.loadingIcon()) {
+            iconElement.innerHTML = this.spinnerIcon;
+        } else if (data) {
+            const svg = createIconSvg(this.document, data);
+            if (this._loading()) svg.classList.add('p-icon-spin');
+            iconElement.replaceChildren(svg);
+        } else if (iconElement.innerHTML) {
+            iconElement.innerHTML = '';
+        }
     }
 
     onDestroy() {
@@ -540,7 +580,7 @@ export class ButtonDirective extends BaseComponent {
  */
 @Component({
     selector: 'p-button',
-    imports: [CommonModule, Ripple, AutoFocus, SpinnerIcon, BadgeModule, SharedModule, Bind],
+    imports: [CommonModule, Ripple, AutoFocus, SpinnerIcon, SvgIcon, BadgeModule, SharedModule, Bind],
     template: `
         <button
             [attr.type]="type() || buttonProps()?.type"
@@ -565,8 +605,12 @@ export class ButtonDirective extends BaseComponent {
             <ng-container *ngTemplateOutlet="contentTemplate() || _contentTemplate()"></ng-container>
             @if (loading() || buttonProps()?.loading) {
                 @if (!loadingIconTemplate() && !_loadingIconTemplate()) {
-                    @if (loadingIcon() || buttonProps()?.loadingIcon) {
-                        <span [class]="cn(cx('loadingIcon'), 'pi-spin', loadingIcon() || buttonProps()?.loadingIcon)" [pBind]="ptm('loadingIcon')" [attr.aria-hidden]="true"></span>
+                    @if (loadingIcon() || buttonProps()?.loadingIcon; as li) {
+                        @if (iconData(li); as data) {
+                            <svg pIcon [icon]="data" [spin]="true" [class]="cx('loadingIcon')" [pBind]="ptm('loadingIcon')"></svg>
+                        } @else {
+                            <span [class]="cn(cx('loadingIcon'), 'pi-spin', li)" [pBind]="ptm('loadingIcon')" [attr.aria-hidden]="true"></span>
+                        }
                     }
                     @if (!(loadingIcon() || buttonProps()?.loadingIcon)) {
                         <svg data-p-icon="spinner" [class]="cn(cx('loadingIcon'), cx('spinnerIcon'))" [pBind]="ptm('loadingIcon')" [spin]="true" [attr.aria-hidden]="true" />
@@ -578,7 +622,11 @@ export class ButtonDirective extends BaseComponent {
             }
             @if (!(loading() || buttonProps()?.loading)) {
                 @if ((icon() || buttonProps()?.icon) && !iconTemplate() && !_iconTemplate()) {
-                    <span [class]="cn(cx('icon'), icon() || buttonProps()?.icon)" [pBind]="ptm('icon')" [attr.data-p]="dataIconP()"></span>
+                    @if (iconData(icon() || buttonProps()?.icon); as data) {
+                        <svg pIcon [icon]="data" [class]="cx('icon')" [pBind]="ptm('icon')" [attr.data-p]="dataIconP()"></svg>
+                    } @else {
+                        <span [class]="cn(cx('icon'), icon() || buttonProps()?.icon)" [pBind]="ptm('icon')" [attr.data-p]="dataIconP()"></span>
+                    }
                 }
                 @if (!icon() && (iconTemplate() || _iconTemplate())) {
                     <ng-template *ngTemplateOutlet="iconTemplate() || _iconTemplate(); context: { class: cx('icon'), pt: ptm('icon') }"></ng-template>
@@ -598,6 +646,8 @@ export class ButtonDirective extends BaseComponent {
     hostDirectives: [Bind]
 })
 export class Button extends BaseComponent<ButtonPassThrough> {
+    protected readonly iconData = iconData;
+
     componentName = 'Button';
 
     readonly hostName = input<any>('');
@@ -733,10 +783,10 @@ export class Button extends BaseComponent<ButtonPassThrough> {
     readonly iconPos = input<ButtonIconPosition>('left');
 
     /**
-     * Name of the icon.
+     * Icon of the button: a CSS class such as `pi pi-check`, or an icon of `@exhaustive-ui/icons` such as `check`, drawn inline as an svg.
      * @group Props
      */
-    readonly icon = input<string | undefined>();
+    readonly icon = input<IconValue | undefined>();
 
     /**
      * Text of the button.
@@ -751,10 +801,10 @@ export class Button extends BaseComponent<ButtonPassThrough> {
     readonly loading = input<boolean, unknown>(false, { transform: booleanAttribute });
 
     /**
-     * Icon to display in loading state.
+     * Icon to display in loading state: a CSS class, or an icon of `@exhaustive-ui/icons`, which spins.
      * @group Props
      */
-    readonly loadingIcon = input<string | undefined>();
+    readonly loadingIcon = input<IconValue | undefined>();
 
     /**
      * Defines the style of the button.

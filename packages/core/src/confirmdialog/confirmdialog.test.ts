@@ -1931,3 +1931,75 @@ describe('ConfirmDialog root pass-through', () => {
         expect(root.hasAttribute('root')).toBe(false);
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [ConfirmDialog],
+        template: `<p-confirmdialog appendTo="self" [visible]="true" message="Delete?" [icon]="icon" [acceptIcon]="acceptIcon" [rejectIcon]="rejectIcon" />`
+    })
+    class IconDataConfirmDialogHost {
+        icon: any = check;
+        acceptIcon: any = check;
+        rejectIcon: any = 'pi pi-times';
+    }
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [ConfirmDialog],
+        template: `<p-confirmdialog appendTo="self" />`
+    })
+    class IconDataConfirmationServiceHost {
+        confirmationService = inject_1(ConfirmationService);
+    }
+
+    async function create<T>(type: new (...args: any[]) => T): Promise<ComponentFixture<T>> {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [type], providers: [ConfirmationService, provideZonelessChangeDetection()] }).compileComponents();
+        const fixture = TestBed.createComponent(type);
+        await fixture.whenStable();
+        return fixture;
+    }
+
+    it('draws IconData inputs as svgs with the theme class and pt section', async () => {
+        const fixture = await create(IconDataConfirmDialogHost);
+        const el = fixture.nativeElement as HTMLElement;
+        const icon = el.querySelector('svg.p-confirmdialog-icon') as SVGSVGElement;
+        expect(icon).toBeTruthy();
+        expect(icon.getAttribute('data-pc-section')).toBe('icon');
+        expect(icon.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        const accept = el.querySelector('.p-confirmdialog-accept-button svg[data-pi]') as SVGSVGElement;
+        expect(accept?.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(el.querySelector('.p-confirmdialog-reject-button i.pi-times')).toBeTruthy();
+        expect(el.innerHTML).not.toContain('[object Object]');
+    });
+
+    it('keeps CSS class icons as i elements', async () => {
+        const fixture = await create(IconDataConfirmDialogHost);
+        fixture.componentInstance.icon = 'pi pi-info-circle';
+        fixture.componentInstance.acceptIcon = 'pi pi-check';
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const el = fixture.nativeElement as HTMLElement;
+        const icon = el.querySelector('i.p-confirmdialog-icon') as HTMLElement;
+        expect(icon.classList.contains('pi-info-circle')).toBe(true);
+        expect(el.querySelector('.p-confirmdialog-accept-button i.pi-check')).toBeTruthy();
+        expect(el.querySelector('svg.p-confirmdialog-icon')).toBeNull();
+    });
+
+    it('draws IconData options of a Confirmation', async () => {
+        const fixture = await create(IconDataConfirmationServiceHost);
+        fixture.componentInstance.confirmationService.confirm({ message: 'Delete?', icon: check, acceptIcon: check, rejectIcon: check });
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const el = fixture.nativeElement as HTMLElement;
+        expect(el.querySelector('svg.p-confirmdialog-icon path')?.getAttribute('d')).toBe(check.d);
+        expect(el.querySelector('.p-confirmdialog-accept-button svg[data-pi] path')?.getAttribute('d')).toBe(check.d);
+        expect(el.querySelector('.p-confirmdialog-reject-button svg[data-pi] path')?.getAttribute('d')).toBe(check.d);
+        expect(el.innerHTML).not.toContain('[object Object]');
+    });
+});

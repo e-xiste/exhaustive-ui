@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { style } from '@exhaustive-ui/styles/menu';
 import { BaseStyle } from '@exhaustive-ui/core/base';
+import { iconClass } from '@exhaustive-ui/core/icon';
 
 const inlineStyles = {
     root: ({ instance }) => ({ position: instance.popup() ? 'absolute' : 'relative' })
@@ -28,7 +29,7 @@ const classes = {
     ],
     itemContent: 'p-menu-item-content',
     itemLink: 'p-menu-item-link',
-    itemIcon: ({ item }) => ['p-menu-item-icon', item.icon, item.iconClass],
+    itemIcon: ({ item }) => ['p-menu-item-icon', iconClass(item.icon), item.iconClass],
     itemLabel: 'p-menu-item-label'
 };
 

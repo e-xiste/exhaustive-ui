@@ -35,10 +35,12 @@ import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponen
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Fluid } from '@exhaustive-ui/core/fluid';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { AngleRightIcon, ChevronDownIcon, SpinnerIcon, TimesIcon } from '@exhaustive-ui/core/icons';
 import { Overlay } from '@exhaustive-ui/core/overlay';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import {
     CascadeSelectBeforeHideEvent,
     CascadeSelectBeforeShowEvent,
@@ -270,7 +272,7 @@ export class CascadeSelectSub extends BaseComponent {
  */
 @Component({
     selector: 'p-cascade-select, p-cascadeSelect, p-cascadeselect',
-    imports: [CommonModule, Overlay, AutoFocus, CascadeSelectSub, ChevronDownIcon, SpinnerIcon, TimesIcon, SharedModule, Bind],
+    imports: [CommonModule, Overlay, AutoFocus, CascadeSelectSub, ChevronDownIcon, SpinnerIcon, SvgIcon, TimesIcon, SharedModule, Bind],
     template: `
         <div class="p-hidden-accessible" [pBind]="ptm('hiddenInputWrapper')">
             <input
@@ -323,7 +325,11 @@ export class CascadeSelectSub extends BaseComponent {
                 }
                 @if (!loadingIconTemplate() && !_loadingIconTemplate()) {
                     @if (loadingIcon()) {
-                        <span [class]="cn(cx('loadingIcon'), loadingIcon() + ' pi-spin')" aria-hidden="true" [pBind]="ptm('loadingIcon')"></span>
+                        @if (iconData(loadingIcon()); as data) {
+                            <svg pIcon [icon]="data" [spin]="true" [class]="cx('loadingIcon')" [pBind]="ptm('loadingIcon')"></svg>
+                        } @else {
+                            <span [class]="cn(cx('loadingIcon'), loadingIcon() + ' pi-spin')" aria-hidden="true" [pBind]="ptm('loadingIcon')"></span>
+                        }
                     }
                     @if (!loadingIcon()) {
                         <svg data-p-icon="spinner" [class]="cx('loadingIcon')" [spin]="true" aria-hidden="true" [pBind]="ptm('loadingIcon')" />
@@ -411,6 +417,8 @@ export class CascadeSelect extends BaseEditableHolder<CascadeSelectPassThrough> 
     overlayService = inject(OverlayService);
 
     componentName = 'CascadeSelect';
+
+    protected readonly iconData = iconData;
 
     $pcCascadeSelect: CascadeSelect | undefined = inject(CASCADESELECT_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
 
@@ -561,10 +569,10 @@ export class CascadeSelect extends BaseEditableHolder<CascadeSelectPassThrough> 
      */
     loading = input<boolean | undefined, unknown>(false, { transform: booleanAttribute });
     /**
-     * Icon to display in loading state.
+     * Icon to display in loading state: a CSS class such as `pi pi-spinner`, or an icon of `@exhaustive-ui/icons` such as `spinner`, drawn inline as an svg. It spins.
      * @group Props
      */
-    loadingIcon = input<string | undefined>();
+    loadingIcon = input<IconValue | undefined>();
     /**
      * The breakpoint to define the maximum width boundary.
      * @group Props

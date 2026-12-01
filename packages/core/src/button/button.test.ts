@@ -1936,3 +1936,91 @@ describe('pButton with pButtonIcon and pButtonLabel toggling loading (optimus-ui
         fixture.nativeElement.remove();
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [Button],
+        template: `<p-button label="Save" [icon]="icon" [loading]="loading" [loadingIcon]="loadingIcon" />`
+    })
+    class IconDataButtonHost {
+        icon: any = check;
+        loading = false;
+        loadingIcon: any;
+    }
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [ButtonDirective],
+        template: `<button pButton label="Save" [icon]="icon" [loading]="loading" [loadingIcon]="loadingIcon"></button>`
+    })
+    class IconDataDirectiveHost {
+        icon: any = check;
+        loading = false;
+        loadingIcon: any;
+    }
+
+    function create<T>(type: new (...args: any[]) => T): ComponentFixture<T> {
+        const fixture = TestBed.configureTestingModule({ imports: [type], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).createComponent(type);
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        return fixture;
+    }
+
+    it('p-button draws an IconData as an svg with the icon class and pt section', () => {
+        const fixture = create(IconDataButtonHost);
+        const svg = fixture.nativeElement.querySelector('svg[data-pc-section="icon"]') as SVGSVGElement;
+        expect(svg).toBeTruthy();
+        expect(svg.classList.contains('p-button-icon')).toBe(true);
+        expect(svg.classList.contains('p-button-icon-left')).toBe(true);
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(svg.getAttribute('aria-hidden')).toBe('true');
+        expect(fixture.nativeElement.querySelector('span.p-button-icon')).toBeNull();
+    });
+
+    it('p-button keeps a CSS class icon as a span', () => {
+        const fixture = create(IconDataButtonHost);
+        fixture.componentInstance.icon = 'pi pi-check';
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        const span = fixture.nativeElement.querySelector('span.p-button-icon') as HTMLElement;
+        expect(span.classList.contains('pi-check')).toBe(true);
+        expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
+    });
+
+    it('p-button spins an IconData loading icon', () => {
+        const fixture = create(IconDataButtonHost);
+        fixture.componentInstance.loading = true;
+        fixture.componentInstance.loadingIcon = check;
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        const svg = fixture.nativeElement.querySelector('svg.p-button-loading-icon') as SVGSVGElement;
+        expect(svg).toBeTruthy();
+        expect(svg.hasAttribute('data-spin')).toBe(true);
+    });
+
+    it('pButton draws an IconData inside the icon span', async () => {
+        const fixture = create(IconDataDirectiveHost);
+        await fixture.whenStable();
+        const span = fixture.nativeElement.querySelector('[data-pc-section="buttonicon"]') as HTMLElement;
+        expect(span.classList.contains('p-button-icon')).toBe(true);
+        expect(span.className).not.toContain('[object');
+        const svg = span.querySelector('svg') as SVGSVGElement;
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(svg.getAttribute('stroke')).toBe('currentColor');
+    });
+
+    it('pButton switches between an IconData and a CSS class', async () => {
+        const fixture = create(IconDataDirectiveHost);
+        await fixture.whenStable();
+        fixture.componentInstance.icon = 'pi pi-times';
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const span = fixture.nativeElement.querySelector('[data-pc-section="buttonicon"]') as HTMLElement;
+        expect(span.classList.contains('pi-times')).toBe(true);
+        expect(span.querySelector('svg')).toBeNull();
+    });
+});
