@@ -23,8 +23,8 @@ const dependencies = {
     '@angular/router': '^22.0.0',
     '@exhaustive-ui/themes': `${version}`,
     'chart.js': '4.4.2',
-    '@openng/icons': '^1.0.0',
     '@exhaustive-ui/core': `${version}`,
+    '@exhaustive-ui/icons': `${version}`,
     quill: '2.0.2',
     '@tiptap/core': '^3.20.0',
     '@tiptap/extension-text-align': '^3.20.0',
@@ -83,9 +83,7 @@ const staticStyles = {
   --breakpoint-2xl: 1920px;
 }
 `,
-    global: `@import "@openng/icons/openng-icons.css";
-
-:root {
+    global: `:root {
   --body-bg: var(--p-surface-50);
   --body-text-color: var(--p-surface-900);
   --card-border: 1px solid var(--border-color);
@@ -316,6 +314,8 @@ import { Exhaustive } from '@exhaustive-ui/core/config';
 import { SelectButtonModule } from '@exhaustive-ui/core/selectbutton';
 import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
 import { ToggleSwitchModule } from '@exhaustive-ui/core/toggleswitch';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { moon, palette, sun } from '@exhaustive-ui/icons/round';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 
 const presets = {
@@ -344,12 +344,12 @@ export interface PrimaryColor {
 @Component({
     selector: 'theme-switcher',
     standalone: true,
-    imports: [CommonModule, FormsModule, StyleClassModule, SelectButtonModule, ToggleSwitchModule],
+    imports: [SvgIcon, CommonModule, FormsModule, StyleClassModule, SelectButtonModule, ToggleSwitchModule],
     template: \` <div class="card flex justify-end p-2 mb-4">
         <ul class="flex list-none m-0 p-0 gap-2 items-center">
             <li>
                 <button type="button" class="inline-flex w-8 h-8 p-0 items-center justify-center surface-0 dark:surface-800 border border-surface-200 dark:border-surface-600 rounded-sm" (click)="onThemeToggler()">
-                    <i [ngClass]="'pi ' + iconClass()" class="dark:text-white"></i>
+                    <svg pIcon [icon]="themeState().darkTheme ? sun : moon" class="dark:text-white"></svg>
                 </button>
             </li>
             <li class="relative">
@@ -363,7 +363,7 @@ export interface PrimaryColor {
                     type="button"
                     class="inline-flex w-8 h-8 p-0 items-center justify-center surface-0 dark:surface-800 border border-surface-200 dark:border-surface-600 rounded-sm"
                 >
-                    <i class="pi pi-palette dark:text-white"></i>
+                    <svg pIcon [icon]="palette" class="dark:text-white"></svg>
                 </button>
                 <div class="absolute top-10 right-0 hidden w-[18rem] p-3 bg-white dark:bg-surface-800 rounded-md shadow-sm border border-surface-200 dark:border-surface-700 flex-col justify-start items-start gap-3.5 inline-flex origin-top z-10">
                     <div class="flex-col justify-start items-start gap-2 inline-flex pr-4">
@@ -416,13 +416,15 @@ export interface PrimaryColor {
     </div>\`
 })
 export class ThemeSwitcher {
+  palette = palette;
+
+  moon = moon;
+
+  sun = sun;
+
   private readonly STORAGE_KEY = 'themeSwitcherState';
 
   document = inject(DOCUMENT);
-
-  iconClass = computed(() =>
-    this.themeState().darkTheme ? 'pi-sun' : 'pi-moon'
-  );
 
   presets = Object.keys(presets);
 
@@ -932,7 +934,6 @@ const getAngularApp = (props: Props = {}) => {
         <base href="/">
 
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link href="https://unpkg.com/@openng/icons/openng-icons.css" rel="stylesheet" />
         <link href="https://unpkg.com/quill@1.3.7/dist/quill.snow.css" rel="stylesheet" />
         <link rel="icon" type="image/svg+xml" href="https://exhaustive-ui.com/logo-icon.svg">
     </head>

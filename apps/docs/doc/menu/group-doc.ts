@@ -3,6 +3,7 @@ import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { MenuModule } from '@exhaustive-ui/core/menu';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { cog, plus, search, signOut } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'group-doc',
@@ -31,11 +32,11 @@ export class GroupDoc implements OnInit {
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus'
+                        icon: plus
                     },
                     {
                         label: 'Search',
-                        icon: 'pi pi-search'
+                        icon: search
                     }
                 ]
             },
@@ -44,11 +45,11 @@ export class GroupDoc implements OnInit {
                 items: [
                     {
                         label: 'Settings',
-                        icon: 'pi pi-cog'
+                        icon: cog
                     },
                     {
                         label: 'Logout',
-                        icon: 'pi pi-sign-out'
+                        icon: signOut
                     }
                 ]
             }

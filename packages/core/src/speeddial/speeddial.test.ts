@@ -2268,3 +2268,51 @@ describe('SpeedDial Signal Query API', () => {
         expect(instance.list()).toBeDefined();
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [SpeedDial],
+        template: `<p-speeddial [model]="model" [showIcon]="showIcon" />`
+    })
+    class IconDataSpeedDialHost {
+        model: MenuItem[] = [
+            { label: 'Save', icon: check },
+            { label: 'Delete', icon: 'pi pi-trash' }
+        ];
+        showIcon: any = check;
+    }
+
+    let fixture: ComponentFixture<IconDataSpeedDialHost>;
+
+    beforeEach(async () => {
+        fixture = TestBed.configureTestingModule({ imports: [IconDataSpeedDialHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).createComponent(IconDataSpeedDialHost);
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        await fixture.whenStable();
+    });
+
+    it('draws an IconData action icon as an svg with the button icon class', () => {
+        const actions = fixture.nativeElement.querySelectorAll('.p-speeddial-action');
+        const svg = actions[0].querySelector('svg') as SVGSVGElement;
+        expect(svg).toBeTruthy();
+        expect(svg.classList.contains('p-button-icon')).toBe(true);
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(actions[0].innerHTML).not.toContain('[object');
+    });
+
+    it('keeps a CSS class action icon as a span', () => {
+        const actions = fixture.nativeElement.querySelectorAll('.p-speeddial-action');
+        const span = actions[1].querySelector('span.p-button-icon') as HTMLElement;
+        expect(span.classList.contains('pi-trash')).toBe(true);
+        expect(actions[1].querySelector('svg')).toBeNull();
+    });
+
+    it('draws an IconData show icon in the toggle button', () => {
+        const button = fixture.nativeElement.querySelector('.p-speeddial-button') as HTMLElement;
+        expect(button.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(button.innerHTML).not.toContain('[object');
+    });
+});

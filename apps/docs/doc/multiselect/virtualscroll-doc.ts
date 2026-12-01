@@ -4,11 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { MultiSelect, MultiSelectModule } from '@exhaustive-ui/core/multiselect';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { check, minus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'virtualscroll-doc',
     standalone: true,
-    imports: [CommonModule, FormsModule, MultiSelectModule, AppCodeModule, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, FormsModule, MultiSelectModule, AppCodeModule, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -33,8 +35,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 ariaLabel="Items"
             >
                 <ng-template #headercheckboxicon let-allSelected="checked" let-partialSelected="partialSelected">
-                    <i class="pi pi-check" *ngIf="allSelected"></i>
-                    <i class="pi pi-minus" *ngIf="partialSelected" [ngStyle]="{ color: 'var(--text-color)' }"></i>
+                    <svg pIcon [icon]="check" *ngIf="allSelected"></svg>
+                    <svg pIcon [icon]="minus" *ngIf="partialSelected" [ngStyle]="{ color: 'var(--text-color)' }"></svg>
                 </ng-template>
             </p-multi-select>
         </div>
@@ -42,6 +44,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class VirtualScrollDoc {
+    check = check;
+    minus = minus;
+
     @ViewChild('ms') ms: MultiSelect;
 
     items = Array.from({ length: 100000 }, (_, i) => ({ label: `Item #${i}`, value: i }));

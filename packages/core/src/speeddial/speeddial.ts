@@ -28,9 +28,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { ButtonModule, ButtonProps } from '@exhaustive-ui/core/button';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { PlusIcon } from '@exhaustive-ui/core/icons';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { SpeedDialButtonTemplateContext, SpeedDialItemTemplateContext, SpeedDialPassThrough } from '@exhaustive-ui/core/types/speeddial';
 import { asapScheduler } from 'rxjs';
 import { SpeedDialStyle } from './style/speeddialstyle';
@@ -41,7 +43,7 @@ import { SpeedDialStyle } from './style/speeddialstyle';
  */
 @Component({
     selector: 'p-speed-dial, p-speeddial, p-speedDial',
-    imports: [CommonModule, ButtonModule, Ripple, TooltipModule, RouterModule, PlusIcon, SharedModule, Bind],
+    imports: [CommonModule, ButtonModule, Ripple, TooltipModule, RouterModule, PlusIcon, SharedModule, Bind, SvgIcon],
     template: `
         <div #container [pBind]="ptm('root')" [class]="cn(cx('root'), className())" [style]="style()" [ngStyle]="sx('root')">
             @if (!buttonTemplate() && !_buttonTemplate()) {
@@ -121,7 +123,11 @@ import { SpeedDialStyle } from './style/speeddialstyle';
                                 [unstyled]="unstyled()"
                             >
                                 @if (item.icon) {
-                                    <span pButtonIcon [pt]="getPTOptions(_id() + '_' + i, 'actionIcon')" [class]="item.icon"></span>
+                                    @if (iconData(item.icon); as data) {
+                                        <svg pIcon [icon]="data" pButtonIcon [pt]="getPTOptions(_id() + '_' + i, 'actionIcon')"></svg>
+                                    } @else {
+                                        <span pButtonIcon [pt]="getPTOptions(_id() + '_' + i, 'actionIcon')" [class]="item.icon"></span>
+                                    }
                                 }
                             </button>
                         }
@@ -139,6 +145,8 @@ import { SpeedDialStyle } from './style/speeddialstyle';
     hostDirectives: [Bind]
 })
 export class SpeedDial extends BaseComponent<SpeedDialPassThrough> {
+    protected readonly iconData = iconData;
+
     componentName = 'SpeedDial';
 
     bindDirectiveInstance = inject(Bind, { self: true });
@@ -252,15 +260,15 @@ export class SpeedDial extends BaseComponent<SpeedDialPassThrough> {
      */
     readonly maskClassName = input<string | undefined>();
     /**
-     * Show icon of the button element.
+     * Show icon of the button element: a CSS class such as `pi pi-plus`, or an icon of `@exhaustive-ui/icons` such as `plus`, drawn inline as an svg.
      * @group Props
      */
-    readonly showIcon = input<string | undefined>();
+    readonly showIcon = input<IconValue | undefined>();
     /**
-     * Hide icon of the button element.
+     * Hide icon of the button element: a CSS class such as `pi pi-plus`, or an icon of `@exhaustive-ui/icons` such as `plus`, drawn inline as an svg.
      * @group Props
      */
-    readonly hideIcon = input<string | undefined>();
+    readonly hideIcon = input<IconValue | undefined>();
     /**
      * Defined to rotate showIcon when hideIcon is not present.
      * @group Props

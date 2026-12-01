@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { MeterGroupModule } from '@exhaustive-ui/core/metergroup';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { cog, image, inbox, table } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'icon-doc',
@@ -19,9 +20,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 })
 export class IconDoc {
     value = [
-        { label: 'Apps', color: '#34d399', value: 16, icon: 'pi pi-table' },
-        { label: 'Messages', color: '#fbbf24', value: 8, icon: 'pi pi-inbox' },
-        { label: 'Media', color: '#60a5fa', value: 24, icon: 'pi pi-image' },
-        { label: 'System', color: '#c084fc', value: 10, icon: 'pi pi-cog' }
+        { label: 'Apps', color: '#34d399', value: 16, icon: table },
+        { label: 'Messages', color: '#fbbf24', value: 8, icon: inbox },
+        { label: 'Media', color: '#60a5fa', value: 24, icon: image },
+        { label: 'System', color: '#c084fc', value: 10, icon: cog }
     ];
 }

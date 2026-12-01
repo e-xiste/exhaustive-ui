@@ -6,6 +6,7 @@ import { AutoCompleteModule } from '@exhaustive-ui/core/autocomplete';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
+import { plus } from '@exhaustive-ui/icons/round';
 
 interface AutoCompleteCompleteEvent {
     originalEvent: Event;
@@ -32,7 +33,7 @@ interface AutoCompleteCompleteEvent {
                 </ng-template>
                 <ng-template #footer>
                     <div class="px-3 py-3">
-                        <p-button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+                        <p-button label="Add New" fluid severity="secondary" text size="small" [icon]="plus" />
                     </div>
                 </ng-template>
             </p-auto-complete>
@@ -40,6 +41,8 @@ interface AutoCompleteCompleteEvent {
         <app-code></app-code>`
 })
 export class TemplateDoc {
+    plus = plus;
+
     countries: any[] | undefined;
 
     selectedCountryAdvanced: any[] | undefined;

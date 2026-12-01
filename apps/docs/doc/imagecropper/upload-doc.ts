@@ -6,6 +6,7 @@ import { FileInputModule } from '@exhaustive-ui/core/fileinput';
 import { ImageCropper, ImageCropperModule } from '@exhaustive-ui/core/imagecropper';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { check } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'upload-doc',
@@ -27,7 +28,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             @if (file) {
                 <p-image-cropper [src]="file" [aspectRatio]="16 / 9" ariaLabel="Crop the selected image" />
                 <div class="flex flex-wrap items-center gap-4">
-                    <p-button icon="pi pi-check" label="Crop" (onClick)="cropImage()" />
+                    <p-button [icon]="check" label="Crop" (onClick)="cropImage()" />
                     @if (result(); as cropped) {
                         <span class="text-sm">{{ cropped.width }} × {{ cropped.height }} JPEG, {{ cropped.size / 1024 | number: '1.0-1' }} KB</span>
                     }
@@ -41,6 +42,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class UploadDoc {
+    check = check;
+
     cropper = viewChild(ImageCropper);
 
     file: File | null = null;

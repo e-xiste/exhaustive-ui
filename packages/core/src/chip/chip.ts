@@ -3,8 +3,10 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject,
 import { PrimeTemplate, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { TimesCircleIcon } from '@exhaustive-ui/core/icons';
 import { ChipProps, ChipPassThrough } from '@exhaustive-ui/core/types/chip';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { ChipStyle } from './style/chipstyle';
 
 /**
@@ -13,14 +15,18 @@ import { ChipStyle } from './style/chipstyle';
  */
 @Component({
     selector: 'p-chip',
-    imports: [CommonModule, TimesCircleIcon, SharedModule, Bind],
+    imports: [CommonModule, TimesCircleIcon, SvgIcon, SharedModule, Bind],
     template: `
         <ng-content></ng-content>
         @if (_image()) {
             <img [pBind]="ptm('image')" [class]="cx('image')" [src]="_image()" (error)="imageError($event)" [alt]="_alt()" />
         } @else {
             @if (_icon()) {
-                <span [pBind]="ptm('icon')" [class]="_icon()" [ngClass]="cx('icon')"></span>
+                @if (iconData(_icon()); as data) {
+                    <svg pIcon [icon]="data" [pBind]="ptm('icon')" [ngClass]="cx('icon')"></svg>
+                } @else {
+                    <span [pBind]="ptm('icon')" [class]="_icon()" [ngClass]="cx('icon')"></span>
+                }
             }
         }
         @if (_label()) {
@@ -29,17 +35,33 @@ import { ChipStyle } from './style/chipstyle';
         @if (_removable()) {
             @if (!removeIconTemplate() && !_removeIconTemplate()) {
                 @if (_removeIcon()) {
-                    <span
-                        [pBind]="ptm('removeIcon')"
-                        [class]="_removeIcon()"
-                        [ngClass]="cx('removeIcon')"
-                        (click)="close($event)"
-                        (keydown)="onKeydown($event)"
-                        [attr.tabindex]="removeIconFocusable() ? (disabled() ? -1 : 0) : undefined"
-                        [attr.aria-label]="removeIconFocusable() ? removeAriaLabel : undefined"
-                        [attr.aria-hidden]="removeIconFocusable() ? undefined : true"
-                        [attr.role]="removeIconFocusable() ? 'button' : undefined"
-                    ></span>
+                    @if (iconData(_removeIcon()); as data) {
+                        <!-- The remove icon can be a focusable button: the svg, hidden from assistive technologies, goes in the span that carries the button semantics, as with the remove icon template. -->
+                        <span
+                            [pBind]="ptm('removeIcon')"
+                            [ngClass]="cx('removeIcon')"
+                            (click)="close($event)"
+                            (keydown)="onKeydown($event)"
+                            [attr.tabindex]="removeIconFocusable() ? (disabled() ? -1 : 0) : undefined"
+                            [attr.aria-label]="removeIconFocusable() ? removeAriaLabel : undefined"
+                            [attr.aria-hidden]="removeIconFocusable() ? undefined : true"
+                            [attr.role]="removeIconFocusable() ? 'button' : undefined"
+                        >
+                            <svg pIcon [icon]="data" style="display: block"></svg>
+                        </span>
+                    } @else {
+                        <span
+                            [pBind]="ptm('removeIcon')"
+                            [class]="_removeIcon()"
+                            [ngClass]="cx('removeIcon')"
+                            (click)="close($event)"
+                            (keydown)="onKeydown($event)"
+                            [attr.tabindex]="removeIconFocusable() ? (disabled() ? -1 : 0) : undefined"
+                            [attr.aria-label]="removeIconFocusable() ? removeAriaLabel : undefined"
+                            [attr.aria-hidden]="removeIconFocusable() ? undefined : true"
+                            [attr.role]="removeIconFocusable() ? 'button' : undefined"
+                        ></span>
+                    }
                 }
                 @if (!_removeIcon()) {
                     <svg
@@ -85,6 +107,8 @@ import { ChipStyle } from './style/chipstyle';
 export class Chip extends BaseComponent<ChipPassThrough> {
     componentName = 'Chip';
 
+    protected readonly iconData = iconData;
+
     bindDirectiveInstance = inject(Bind, { self: true });
 
     constructor() {
@@ -97,10 +121,10 @@ export class Chip extends BaseComponent<ChipPassThrough> {
      */
     readonly label = input<string | undefined>();
     /**
-     * Defines the icon to display.
+     * Icon to display: a CSS class such as `pi pi-user`, or an icon of `@exhaustive-ui/icons` such as `user`, drawn inline as an svg.
      * @group Props
      */
-    readonly icon = input<string | undefined>();
+    readonly icon = input<IconValue | undefined>();
     /**
      * Defines the image to display.
      * @group Props
@@ -128,10 +152,10 @@ export class Chip extends BaseComponent<ChipPassThrough> {
      */
     readonly removeIconFocusable = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
-     * Icon of the remove element.
+     * Icon of the remove element: a CSS class such as `pi pi-times`, or an icon of `@exhaustive-ui/icons` such as `x`, drawn inline as an svg.
      * @group Props
      */
-    readonly removeIcon = input<string | undefined>();
+    readonly removeIcon = input<IconValue | undefined>();
     /**
      * Callback to invoke when a chip is removed.
      * @param {MouseEvent} event - Mouse event.

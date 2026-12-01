@@ -22,8 +22,8 @@ import { RouterModule } from '@angular/router';
 
             <h3>What replaced PrimeIcons?</h3>
             <p>
-                <a [routerLink]="'/icons'" class="doc-link">OpenNG Icons</a>, installed as <i>&#64;openng/icons</i>. The <i>pi pi-&#123;icon&#125;</i> class names are unchanged, so templates do not need editing — only the package name and the
-                stylesheet import, both of which the migration schematic rewrites.
+                <a [routerLink]="'/exhaustive-icons'" class="doc-link">Exhaustive Icons</a>, installed as <i>&#64;exhaustive-ui/icons</i>: inline SVG constants, with no font and no stylesheet, that every <i>icon</i> input and option accepts. The
+                migration schematic moves the PrimeIcons font to <i>&#64;openng/icons</i>, whose <i>pi pi-&#123;icon&#125;</i> class names are unchanged, so existing templates keep working as strings while you switch to the constants.
             </p>
 
             <h3>What about PrimeFlex?</h3>

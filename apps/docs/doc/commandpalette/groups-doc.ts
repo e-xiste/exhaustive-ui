@@ -3,6 +3,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { calculator, calendar, cog, creditCard, envelope, externalLink, thLarge, user } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'groups-doc',
@@ -19,35 +20,37 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-button label="Open" icon="pi pi-th-large" severity="secondary" (onClick)="visible.set(true)" />
+            <p-button label="Open" [icon]="thLarge" severity="secondary" (onClick)="visible.set(true)" />
             <p-command-palette [items]="items" [(visible)]="visible" [shortcut]="false" />
         </div>
         <app-code></app-code>
     `
 })
 export class GroupsDoc {
+    thLarge = thLarge;
+
     visible = signal(false);
 
     items: CommandPaletteItem[] = [
         {
             label: 'Suggestions',
             items: [
-                { label: 'Calendar', icon: 'pi pi-calendar', description: 'Your meetings of the week', shortcut: 'mod+shift+c' },
-                { label: 'Search Emails', icon: 'pi pi-envelope', keywords: ['mail', 'inbox'], shortcut: 'mod+e' },
-                { label: 'Calculator', icon: 'pi pi-calculator', disabled: true }
+                { label: 'Calendar', icon: calendar, description: 'Your meetings of the week', shortcut: 'mod+shift+c' },
+                { label: 'Search Emails', icon: envelope, keywords: ['mail', 'inbox'], shortcut: 'mod+e' },
+                { label: 'Calculator', icon: calculator, disabled: true }
             ]
         },
         {
             label: 'Settings',
             items: [
-                { label: 'Profile', icon: 'pi pi-user', shortcut: 'mod+p' },
-                { label: 'Billing', icon: 'pi pi-credit-card', keywords: ['invoice', 'payment'], shortcut: 'mod+b' },
-                { label: 'Preferences', icon: 'pi pi-cog', shortcut: 'mod+,' }
+                { label: 'Profile', icon: user, shortcut: 'mod+p' },
+                { label: 'Billing', icon: creditCard, keywords: ['invoice', 'payment'], shortcut: 'mod+b' },
+                { label: 'Preferences', icon: cog, shortcut: 'mod+,' }
             ]
         },
         {
             label: 'Links',
-            items: [{ label: 'ExhaustiveUI on GitHub', icon: 'pi pi-github', url: 'https://github.com/e-xiste/exhaustive-ui', target: '_blank' }]
+            items: [{ label: 'ExhaustiveUI on GitHub', icon: externalLink, url: 'https://github.com/e-xiste/exhaustive-ui', target: '_blank' }]
         }
     ];
 }

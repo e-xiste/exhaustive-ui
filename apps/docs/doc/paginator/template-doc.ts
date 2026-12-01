@@ -7,6 +7,7 @@ import { SliderModule } from '@exhaustive-ui/core/slider';
 import { FormsModule } from '@angular/forms';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { search, star } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'template-doc',
@@ -19,13 +20,13 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card flex flex-col gap-4">
             <div class="flex items-center justify-center">
                 <div>
-                    <p-button icon="pi pi-star" ariaLabel="Add to favorites" outlined />
+                    <p-button [icon]="star" ariaLabel="Add to favorites" outlined />
                 </div>
                 <div class="flex-1">
                     <p-paginator (onPageChange)="onPageChange1($event)" [first]="first1" [rows]="rows1" [totalRecords]="120" [rowsPerPageOptions]="[10, 20, 30]" [showFirstLastIcon]="false" />
                 </div>
                 <div class="justify-end">
-                    <p-button icon="pi pi-search" ariaLabel="Search" />
+                    <p-button [icon]="search" ariaLabel="Search" />
                 </div>
             </div>
             <p-divider />
@@ -64,6 +65,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class TemplateDoc {
+    star = star;
+    search = search;
+
     first1: number = 0;
 
     rows1: number = 10;

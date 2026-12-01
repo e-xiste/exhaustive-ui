@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { InputMaskModule } from '@exhaustive-ui/core/inputmask';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { MessageModule } from '@exhaustive-ui/core/message';
+import { timesCircle } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'form-doc',
@@ -17,7 +18,7 @@ import { MessageModule } from '@exhaustive-ui/core/message';
         </app-docsectiontext>
         <div class="card flex justify-center">
             <div class="flex flex-col gap-4">
-                <p-message severity="error" icon="pi pi-times-circle" class="mb-2">Validation Failed</p-message>
+                <p-message severity="error" [icon]="timesCircle" class="mb-2">Validation Failed</p-message>
                 <div class="flex flex-col gap-1">
                     <input pInputText placeholder="Username" [(ngModel)]="username" aria-label="username" [invalid]="!username" />
                     @if (!username) {
@@ -36,6 +37,8 @@ import { MessageModule } from '@exhaustive-ui/core/message';
     `
 })
 export class FormDoc {
+    timesCircle = timesCircle;
+
     username: string | undefined;
 
     phone: string | undefined;

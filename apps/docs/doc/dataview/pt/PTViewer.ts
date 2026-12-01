@@ -5,6 +5,8 @@ import { DataViewModule } from '@exhaustive-ui/core/dataview';
 import { TagModule } from '@exhaustive-ui/core/tag';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ProductService } from '@/service/productservice';
+import { heart, shoppingCart, starSolid } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface Product {
     id?: string;
@@ -22,7 +24,7 @@ interface Product {
 @Component({
     selector: 'dataview-pt-viewer',
     standalone: true,
-    imports: [CommonModule, AppDocPtViewer, DataViewModule, TagModule, ButtonModule],
+    imports: [SvgIcon, CommonModule, AppDocPtViewer, DataViewModule, TagModule, ButtonModule],
     template: `
         <app-docptviewer [docs]="docs">
             <p-data-view [value]="products()">
@@ -53,15 +55,15 @@ interface Product {
                                                 "
                                             >
                                                 <span class="text-surface-900 font-medium text-sm">{{ item.rating }}</span>
-                                                <i class="pi pi-star-fill text-yellow-500"></i>
+                                                <svg pIcon [icon]="starSolid" class="text-yellow-500"></svg>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="flex flex-col md:items-end gap-8">
                                         <span class="text-xl font-semibold">\${{ item.price }}</span>
                                         <div class="flex flex-row-reverse md:flex-row gap-2">
-                                            <p-button icon="pi pi-heart" variant="outlined"></p-button>
-                                            <p-button icon="pi pi-shopping-cart" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap"></p-button>
+                                            <p-button [icon]="heart" variant="outlined"></p-button>
+                                            <p-button [icon]="shoppingCart" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap"></p-button>
                                         </div>
                                     </div>
                                 </div>
@@ -75,6 +77,10 @@ interface Product {
     providers: [ProductService]
 })
 export class PTViewer implements OnInit {
+    starSolid = starSolid;
+    heart = heart;
+    shoppingCart = shoppingCart;
+
     products = signal<Product[]>([]);
 
     docs = [

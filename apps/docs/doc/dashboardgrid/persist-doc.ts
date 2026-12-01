@@ -4,6 +4,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DashboardGridItem, DashboardGridItemPosition, DashboardGridLayoutChangeEvent, DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { refresh } from '@exhaustive-ui/icons/round';
 
 const STORAGE_KEY = 'exhaustive-ui-dashboardgrid-demo';
 
@@ -29,7 +30,7 @@ const defaultLayout = (): DashboardGridItem[] => [
         </app-docsectiontext>
         <div class="card">
             <div class="flex flex-wrap items-center gap-3 mb-4">
-                <p-button label="Reset the layout" icon="pi pi-refresh" severity="secondary" size="small" (onClick)="reset()" />
+                <p-button label="Reset the layout" [icon]="refresh" severity="secondary" size="small" (onClick)="reset()" />
                 <span class="text-sm text-muted-color" aria-live="polite">{{ status }}</span>
             </div>
             <p-dashboard-grid [(layout)]="layout" editable [rowHeight]="56" (onLayoutChange)="save($event)" ariaLabel="Saved dashboard">
@@ -43,6 +44,8 @@ const defaultLayout = (): DashboardGridItem[] => [
     `
 })
 export class PersistDoc {
+    refresh = refresh;
+
     platformId = inject(PLATFORM_ID);
 
     layout = this.load();

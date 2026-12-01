@@ -18,11 +18,14 @@ import { SelectButtonModule } from '@exhaustive-ui/core/selectbutton';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
+import { bell, creditCard, download, ellipsisH, refresh, search, upload, wallet } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'overview-app',
     standalone: true,
     imports: [
+        SvgIcon,
         CommonModule,
         RouterModule,
         ChartModule,
@@ -51,12 +54,12 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                 </div>
                 <div class="flex gap-2 whitespace-nowrap flex-nowrap">
                     <p-icon-field iconPosition="left">
-                        <p-input-icon class="pi pi-search"></p-input-icon>
+                        <p-input-icon [icon]="search"></p-input-icon>
                         <input type="text" pInputText placeholder="Search" aria-label="Search" />
                     </p-icon-field>
                     <p-button severity="secondary" ariaLabel="Notifications" outlined>
                         <p-overlay-badge severity="danger" styleClass="min-w-0! w-2.5! h-2.5!">
-                            <i class="pi pi-bell"></i>
+                            <svg pIcon [icon]="bell"></svg>
                         </p-overlay-badge>
                     </p-button>
                 </div>
@@ -64,7 +67,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
             <div class="mt-4 flex flex-wrap gap-6 items-center justify-between p-1">
                 <p-select-button [(ngModel)]="selectedTime" [options]="timeOptions" [allowEmpty]="false" (onChange)="changeSelect()" />
                 <div class="flex items-center gap-2">
-                    <p-button label="Download" icon="pi pi-download" iconPos="right" />
+                    <p-button label="Download" [icon]="download" iconPos="right" />
                     <p-date-picker [(ngModel)]="dates" ariaLabel="Date range" appendTo="body" dateFormat="dd.mm.yy" selectionMode="range" showIcon iconDisplay="input" placeholder="06/11/2024 - 06/22/2024" />
                 </div>
             </div>
@@ -85,7 +88,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                     <div class="flex-1 border border-surface rounded-2xl py-5 px-7">
                         <div class="flex items-center gap-6 mb-4">
                             <div class="flex-1 text-color font-semibold leading-6">Transactions</div>
-                            <p-button type="button" icon="pi pi-ellipsis-h" severity="secondary" text (click)="transactionsMenu.toggle($event)" ariaLabel="Transactions options" ariaControls="transactions_menu" />
+                            <p-button type="button" [icon]="ellipsisH" severity="secondary" text (click)="transactionsMenu.toggle($event)" ariaLabel="Transactions options" ariaControls="transactions_menu" />
                             <p-menu #transactionsMenu id="transactions_menu" [model]="menuItems" [popup]="true" />
                         </div>
                         <p-table
@@ -123,13 +126,9 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                                     </td>
                                     <td class="w-1/6">
                                         <div class="flex items-center">
-                                            <i
-                                                class="pi"
-                                                [ngClass]="{
-                                                    'pi-bitcoin text-yellow-500 text-3xl!': item.coin !== 'btc',
-                                                    'pi-ethereum bg-surface-950 text-surface-0 dark:bg-surface-0 dark:text-surface-950 w-7 h-7 rounded-full flex! items-center justify-center': item.coin !== 'eth'
-                                                }"
-                                            ></i>
+                                            <span class="bg-surface-950 text-surface-0 dark:bg-surface-0 dark:text-surface-950 w-7 h-7 rounded-full flex items-center justify-center"
+                                                ><svg pIcon [icon]="item.coin === 'btc' ? wallet : creditCard"></svg
+                                            ></span>
                                         </div>
                                     </td>
                                     <td class="w-1/6">
@@ -149,7 +148,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                         <div>
                             <div class="flex items-center mb-6">
                                 <div class="flex-1 text-color font-semibold leading-6">My Wallet</div>
-                                <p-button type="button" icon="pi pi-ellipsis-h" severity="secondary" text (click)="walletMenu.toggle($event)" ariaLabel="Wallet options" ariaControls="wallet_menu" />
+                                <p-button type="button" [icon]="ellipsisH" severity="secondary" text (click)="walletMenu.toggle($event)" ariaLabel="Wallet options" ariaControls="wallet_menu" />
                                 <p-menu #walletMenu id="wallet_menu" [model]="menuItems" [popup]="true" styleClass="ml-6" />
                             </div>
                             <p-meter-group [value]="metersData" labelPosition="end" ariaLabel="Wallet allocation">
@@ -181,6 +180,13 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class OverviewApp {
+    wallet = wallet;
+    creditCard = creditCard;
+    search = search;
+    bell = bell;
+    download = download;
+    ellipsisH = ellipsisH;
+
     chartData: any;
 
     chartOptions: any;
@@ -227,11 +233,11 @@ export class OverviewApp {
         this.menuItems = [
             {
                 label: 'Refresh',
-                icon: 'pi pi-refresh'
+                icon: refresh
             },
             {
                 label: 'Export',
-                icon: 'pi pi-upload'
+                icon: upload
             }
         ];
 

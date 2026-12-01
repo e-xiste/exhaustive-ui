@@ -4,6 +4,7 @@ import { Component, OnInit } from '@angular/core';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SpeedDialModule } from '@exhaustive-ui/core/speeddial';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { pencil, refresh, trash } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'speeddial-pt-viewer',
@@ -27,19 +28,19 @@ export class PTViewer implements OnInit {
     ngOnInit() {
         this.items = [
             {
-                icon: 'pi pi-pencil',
+                icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
-                icon: 'pi pi-trash',
+                icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }

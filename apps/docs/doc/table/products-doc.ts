@@ -23,6 +23,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
 import { TextareaModule } from '@exhaustive-ui/core/textarea';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ToolbarModule } from '@exhaustive-ui/core/toolbar';
+import { check, exclamationTriangle, pencil, plus, search, times, trash, upload } from '@exhaustive-ui/icons/round';
 
 interface Column {
     field: string;
@@ -69,13 +70,13 @@ interface ExportColumn {
                 <p-toast />
                 <p-toolbar class="mb-6">
                     <ng-template #start>
-                        <p-button label="New" icon="pi pi-plus" class="mr-2" (onClick)="openNew()" />
-                        <p-button severity="danger" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length" />
+                        <p-button label="New" [icon]="plus" class="mr-2" (onClick)="openNew()" />
+                        <p-button severity="danger" label="Delete" [icon]="trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length" />
                     </ng-template>
 
                     <ng-template #end>
                         <p-file-upload mode="basic" accept="image/*" [maxFileSize]="1000000" chooseLabel="Import" auto customUpload class="mr-2 inline-block" [chooseButtonProps]="{ severity: 'secondary' }" />
-                        <p-button label="Export" icon="pi pi-upload" severity="secondary" (onClick)="exportCSV($event)" />
+                        <p-button label="Export" [icon]="upload" severity="secondary" (onClick)="exportCSV($event)" />
                     </ng-template>
                 </p-toolbar>
 
@@ -97,7 +98,7 @@ interface ExportColumn {
                         <div class="flex items-center justify-between">
                             <h5 class="m-0">Manage Products</h5>
                             <p-icon-field>
-                                <p-input-icon class="pi pi-search" />
+                                <p-input-icon [icon]="search" />
                                 <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Search..." />
                             </p-icon-field>
                         </div>
@@ -161,8 +162,8 @@ interface ExportColumn {
                                 <p-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
                             </td>
                             <td>
-                                <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" />
-                                <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" />
+                                <p-button [icon]="pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" />
+                                <p-button [icon]="trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" />
                             </td>
                         </tr>
                     </ng-template>
@@ -223,8 +224,8 @@ interface ExportColumn {
                     </ng-template>
 
                     <ng-template #footer>
-                        <p-button label="Cancel" icon="pi pi-times" text (click)="hideDialog()" />
-                        <p-button label="Save" icon="pi pi-check" (click)="saveProduct()" />
+                        <p-button label="Cancel" [icon]="times" text (click)="hideDialog()" />
+                        <p-button label="Save" [icon]="check" (click)="saveProduct()" />
                     </ng-template>
                 </p-dialog>
 
@@ -236,6 +237,14 @@ interface ExportColumn {
     providers: [MessageService, ConfirmationService]
 })
 export class ProductsDoc {
+    plus = plus;
+    trash = trash;
+    upload = upload;
+    search = search;
+    pencil = pencil;
+    times = times;
+    check = check;
+
     productDialog: boolean = false;
 
     products!: Product[];
@@ -303,7 +312,7 @@ export class ProductsDoc {
         this.confirmationService.confirm({
             message: 'Are you sure you want to delete the selected products?',
             header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
+            icon: exclamationTriangle,
             rejectButtonProps: {
                 label: 'No',
                 severity: 'secondary',
@@ -335,7 +344,7 @@ export class ProductsDoc {
         this.confirmationService.confirm({
             message: 'Are you sure you want to delete ' + product.name + '?',
             header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
+            icon: exclamationTriangle,
             rejectButtonProps: {
                 label: 'No',
                 severity: 'secondary',

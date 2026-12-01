@@ -6,6 +6,8 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
 import { Tag } from '@exhaustive-ui/core/tag';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { userPlus, users as usersIcon } from '@exhaustive-ui/icons/round';
+
 interface Users {
     id: number;
     name: string;
@@ -68,7 +70,7 @@ export class CommandDoc implements OnInit {
         this.items = [
             {
                 label: 'Roles',
-                icon: 'pi pi-users',
+                icon: usersIcon,
                 items: [
                     {
                         label: 'Admin',
@@ -92,7 +94,7 @@ export class CommandDoc implements OnInit {
             },
             {
                 label: 'Invite',
-                icon: 'pi pi-user-plus',
+                icon: userPlus,
                 command: () => {
                     this.messageService.add({
                         severity: 'success',

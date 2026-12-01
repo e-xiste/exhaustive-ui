@@ -3,6 +3,7 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { ButtonGroupModule } from '@exhaustive-ui/core/buttongroup';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { check, times, trash } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'buttongroup-doc',
@@ -14,12 +15,16 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
         </app-docsectiontext>
         <div class="card flex justify-center">
             <p-button-group>
-                <p-button label="Save" icon="pi pi-check" />
-                <p-button label="Delete" icon="pi pi-trash" />
-                <p-button label="Cancel" icon="pi pi-times" />
+                <p-button label="Save" [icon]="check" />
+                <p-button label="Delete" [icon]="trash" />
+                <p-button label="Cancel" [icon]="times" />
             </p-button-group>
         </div>
         <app-code></app-code>
     `
 })
-export class ButtonGroupDoc {}
+export class ButtonGroupDoc {
+    check = check;
+    trash = trash;
+    times = times;
+}

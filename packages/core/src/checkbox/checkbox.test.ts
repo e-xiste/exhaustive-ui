@@ -1875,3 +1875,51 @@ describe('Checkbox - several checkboxes on one reactive form control (optimus-ui
         expect(fixture.componentInstance.form.value).toEqual({ aliases: ['c'] });
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [Checkbox, ReactiveFormsModule],
+        template: `<p-checkbox [binary]="true" [formControl]="ctrl" [checkboxIcon]="icon" />`
+    })
+    class IconDataHost {
+        icon: any = check;
+        ctrl = new FormControl(true);
+    }
+
+    function create(): ComponentFixture<IconDataHost> {
+        const fixture = TestBed.configureTestingModule({ imports: [IconDataHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).createComponent(IconDataHost);
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        return fixture;
+    }
+
+    function setIcon(fixture: ComponentFixture<IconDataHost>, icon: any) {
+        fixture.componentInstance.icon = icon;
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+    }
+
+    it('draws an IconData as an svg with the theme class and pt section', () => {
+        const fixture = create();
+        const svg = fixture.nativeElement.querySelector('svg.p-checkbox-icon') as SVGSVGElement;
+        expect(svg).toBeTruthy();
+        expect(svg.getAttribute('data-pc-section')).toBe('icon');
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(svg.getAttribute('aria-hidden')).toBe('true');
+        expect(fixture.nativeElement.innerHTML).not.toContain('[object');
+        expect(fixture.nativeElement.querySelector('span.p-checkbox-icon')).toBeNull();
+    });
+
+    it('keeps a CSS class icon as the original element', () => {
+        const fixture = create();
+        setIcon(fixture, 'pi pi-check');
+        const span = fixture.nativeElement.querySelector('span.p-checkbox-icon') as HTMLElement;
+        expect(span).toBeTruthy();
+        expect(span.classList.contains('pi-check')).toBe(true);
+
+        expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
+    });
+});

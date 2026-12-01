@@ -4,6 +4,8 @@ import { MultiSelectModule } from '@exhaustive-ui/core/multiselect';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { map, mapMarker, plus, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface Country {
     name: string;
@@ -13,7 +15,7 @@ interface Country {
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [FormsModule, MultiSelectModule, ButtonModule, AppCodeModule, AppDocSectionText],
+    imports: [SvgIcon, FormsModule, MultiSelectModule, ButtonModule, AppCodeModule, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>Available options and the selected options support customization with <i>item</i> and <i>selecteditems</i> templates respectively. In addition, header, footer and filter sections can be templated as well.</p>
@@ -27,18 +29,18 @@ interface Country {
                     </div>
                 </ng-template>
                 <ng-template #dropdownicon>
-                    <i class="pi pi-map"></i>
+                    <svg pIcon [icon]="map"></svg>
                 </ng-template>
                 <ng-template #filtericon>
-                    <i class="pi pi-map-marker"></i>
+                    <svg pIcon [icon]="mapMarker"></svg>
                 </ng-template>
                 <ng-template #header>
                     <div class="font-medium px-3 py-2">Available Countries</div>
                 </ng-template>
                 <ng-template #footer>
                     <div class="p-3 flex justify-between">
-                        <p-button label="Add New" severity="secondary" text size="small" icon="pi pi-plus" />
-                        <p-button label="Remove All" severity="danger" text size="small" icon="pi pi-times" />
+                        <p-button label="Add New" severity="secondary" text size="small" [icon]="plus" />
+                        <p-button label="Remove All" severity="danger" text size="small" [icon]="times" />
                     </div>
                 </ng-template>
             </p-multi-select>
@@ -47,6 +49,11 @@ interface Country {
     `
 })
 export class TemplateDoc implements OnInit {
+    map = map;
+    mapMarker = mapMarker;
+    plus = plus;
+    times = times;
+
     countries!: Country[];
 
     selectedCountries!: Country[];

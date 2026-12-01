@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 import { ConfirmationService } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ConfirmPopupModule } from '@exhaustive-ui/core/confirmpopup';
+import { exclamationTriangle } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'confirmpopup-pt-viewer',
@@ -24,7 +25,7 @@ export class PTViewer {
         this.confirmationService.confirm({
             target: event.currentTarget as EventTarget,
             message: 'Are you sure you want to proceed?',
-            icon: 'pi pi-exclamation-triangle',
+            icon: exclamationTriangle,
             rejectButtonProps: {
                 label: 'Cancel',
                 severity: 'secondary',

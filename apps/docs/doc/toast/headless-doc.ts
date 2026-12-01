@@ -5,11 +5,13 @@ import { AppCode } from '@/components/doc/app.code';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ProgressBar } from '@exhaustive-ui/core/progressbar';
+import { cloudUpload } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'headless-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCode, ToastModule, ButtonModule, ProgressBar],
+    imports: [SvgIcon, AppDocSectionText, AppCode, ToastModule, ButtonModule, ProgressBar],
     template: `
         <app-docsectiontext>
             <p><i>Headless</i> mode allows you to customize the entire user interface instead of the default elements.</p>
@@ -19,7 +21,7 @@ import { ProgressBar } from '@exhaustive-ui/core/progressbar';
                 <ng-template let-message #headless let-closeFn="closeFn">
                     <section class="flex flex-col p-4 gap-4 w-full bg-primary/70 rounded-xl">
                         <div class="flex items-center gap-5">
-                            <i class="pi pi-cloud-upload text-white dark:text-black text-2xl"></i>
+                            <svg pIcon [icon]="cloudUpload" class="text-white dark:text-black text-2xl"></svg>
                             <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
                         </div>
                         <div class="flex flex-col gap-2">
@@ -50,6 +52,8 @@ import { ProgressBar } from '@exhaustive-ui/core/progressbar';
     providers: [MessageService]
 })
 export class HeadlessDoc {
+    cloudUpload = cloudUpload;
+
     private messageService = inject(MessageService);
 
     visible: boolean = false;

@@ -9,11 +9,13 @@ import { FocusTrapModule } from '@exhaustive-ui/core/focustrap';
 import { IconFieldModule } from '@exhaustive-ui/core/iconfield';
 import { InputIconModule } from '@exhaustive-ui/core/inputicon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { envelope, user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'basic-doc',
     standalone: true,
-    imports: [FormsModule, AppCode, AppDocSectionText, AutoFocusModule, ButtonModule, CheckboxModule, FocusTrapModule, IconFieldModule, InputIconModule, InputTextModule],
+    imports: [SvgIcon, FormsModule, AppCode, AppDocSectionText, AutoFocusModule, ButtonModule, CheckboxModule, FocusTrapModule, IconFieldModule, InputIconModule, InputTextModule],
     template: `
         <app-docsectiontext>
             <p>FocusTrap is applied to a container element with the <i>pFocusTrap</i> directive.</p>
@@ -22,14 +24,14 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
             <div pFocusTrap class="w-full sm:w-80 flex flex-col gap-6">
                 <p-icon-field>
                     <p-input-icon>
-                        <i class="pi pi-user"></i>
+                        <svg pIcon [icon]="user"></svg>
                     </p-input-icon>
                     <input type="text" pInputText id="input" [(ngModel)]="name" type="text" placeholder="Name" [pAutoFocus]="true" [fluid]="true" />
                 </p-icon-field>
 
                 <p-icon-field>
                     <p-input-icon>
-                        <i class="pi pi-envelope"> </i>
+                        <svg pIcon [icon]="envelope"></svg>
                     </p-input-icon>
                     <input type="text" pInputText id="email" [(ngModel)]="email" type="email" placeholder="Email" [fluid]="true" />
                 </p-icon-field>
@@ -46,6 +48,9 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
     `
 })
 export class BasicDoc {
+    user = user;
+    envelope = envelope;
+
     name: string = '';
 
     email: string = '';

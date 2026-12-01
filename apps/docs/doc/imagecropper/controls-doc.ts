@@ -6,6 +6,7 @@ import { ImageCropperModule } from '@exhaustive-ui/core/imagecropper';
 import { SliderModule } from '@exhaustive-ui/core/slider';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { arrowsH, refresh, replay, undo } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'controls-doc',
@@ -31,16 +32,21 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 </div>
             </div>
             <div class="flex flex-wrap gap-2">
-                <p-button icon="pi pi-replay" severity="secondary" outlined ariaLabel="Rotate left" (onClick)="cropper.rotate(-90)" />
-                <p-button icon="pi pi-refresh" severity="secondary" outlined ariaLabel="Rotate right" (onClick)="cropper.rotate(90)" />
-                <p-button icon="pi pi-arrows-h" label="Mirror" severity="secondary" outlined (onClick)="flipped = !flipped" />
-                <p-button icon="pi pi-undo" label="Reset" severity="secondary" outlined (onClick)="cropper.reset()" />
+                <p-button [icon]="replay" severity="secondary" outlined ariaLabel="Rotate left" (onClick)="cropper.rotate(-90)" />
+                <p-button [icon]="refresh" severity="secondary" outlined ariaLabel="Rotate right" (onClick)="cropper.rotate(90)" />
+                <p-button [icon]="arrowsH" label="Mirror" severity="secondary" outlined (onClick)="flipped = !flipped" />
+                <p-button [icon]="undo" label="Reset" severity="secondary" outlined (onClick)="cropper.reset()" />
             </div>
         </div>
         <app-code></app-code>
     `
 })
 export class ControlsDoc {
+    replay = replay;
+    refresh = refresh;
+    arrowsH = arrowsH;
+    undo = undo;
+
     zoom = 1;
 
     rotation = 0;

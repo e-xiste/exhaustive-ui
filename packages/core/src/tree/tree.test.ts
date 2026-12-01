@@ -3832,3 +3832,79 @@ describe('Tree virtual scroll layout with a theme', () => {
         expect(last.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(viewport.getBoundingClientRect().bottom - 2);
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+    const folderOpen = Object.freeze({ n: 'folder-open', d: 'M3 7h18v12H3z', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [Tree],
+        template: `<p-tree [value]="nodes" [loading]="loading" [loadingIcon]="loadingIcon" />`
+    })
+    class IconDataTreeHost {
+        nodes: TreeNode[] = [
+            { key: '0', label: 'Leaf', icon: check },
+            { key: '1', label: 'Folder', expanded: true, expandedIcon: folderOpen, collapsedIcon: 'pi pi-folder', children: [{ key: '1-0', label: 'Child', icon: 'pi pi-file' }] }
+        ];
+        loading = false;
+        loadingIcon: any;
+    }
+
+    function create(): ComponentFixture<IconDataTreeHost> {
+        const fixture = TestBed.configureTestingModule({ imports: [IconDataTreeHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).createComponent(IconDataTreeHost);
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        return fixture;
+    }
+
+    function nodeIcons(fixture: ComponentFixture<IconDataTreeHost>): Element[] {
+        return Array.from(fixture.nativeElement.querySelectorAll('[data-pc-section="nodeicon"]'));
+    }
+
+    it('draws a node icon IconData as an svg with the node icon class', () => {
+        const fixture = create();
+        const svg = nodeIcons(fixture)[0] as SVGSVGElement;
+        expect(svg.tagName.toLowerCase()).toBe('svg');
+        expect(svg.classList.contains('p-tree-node-icon')).toBe(true);
+        expect(svg.getAttribute('class')).not.toContain('[object');
+        expect(svg.getAttribute('class')).not.toContain('undefined');
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+    });
+
+    it('draws an expandedIcon IconData and switches to the collapsedIcon class', () => {
+        const fixture = create();
+        const folderIcon = nodeIcons(fixture)[1] as SVGSVGElement;
+        expect(folderIcon.tagName.toLowerCase()).toBe('svg');
+        expect(folderIcon.querySelector('path')?.getAttribute('d')).toBe(folderOpen.d);
+
+        fixture.componentInstance.nodes = [fixture.componentInstance.nodes[0], { ...fixture.componentInstance.nodes[1], expanded: false }];
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        const collapsed = nodeIcons(fixture)[1] as HTMLElement;
+        expect(collapsed.tagName.toLowerCase()).toBe('span');
+        expect(collapsed.classList.contains('pi-folder')).toBe(true);
+        expect(collapsed.classList.contains('p-tree-node-icon')).toBe(true);
+    });
+
+    it('keeps a CSS class node icon as a span', () => {
+        const fixture = create();
+        const child = nodeIcons(fixture)[2] as HTMLElement;
+        expect(child.tagName.toLowerCase()).toBe('span');
+        expect(child.className).toContain('pi pi-file');
+        expect(fixture.nativeElement.querySelector('span[class*="[object"]')).toBeNull();
+    });
+
+    it('spins an IconData loading icon', () => {
+        const fixture = create();
+        fixture.componentInstance.loading = true;
+        fixture.componentInstance.loadingIcon = check;
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        const svg = fixture.nativeElement.querySelector('svg[data-pc-section="loadingicon"]') as SVGSVGElement;
+        expect(svg.classList.contains('p-tree-loading-icon')).toBe(true);
+        expect(svg.hasAttribute('data-spin')).toBe(true);
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(fixture.nativeElement.querySelector('i[data-pc-section="loadingicon"]')).toBeNull();
+    });
+});

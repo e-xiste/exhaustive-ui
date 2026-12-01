@@ -33,6 +33,29 @@ export function provideIcons(...sets: (Readonly<Record<string, IconData>> | read
 }
 
 /**
+ * Whether an icon input holds an icon of `@exhaustive-ui/icons` (an IconData) rather than a CSS class.
+ * @param value Value of an icon input, such as `check` or `'pi pi-check'`.
+ * @group Functions
+ */
+export function isIconData(value: unknown): value is IconData {
+    return !!value && typeof (value as IconData).d == 'string';
+}
+
+/**
+ * The IconData of an icon input, undefined for a CSS class: `@if (iconData(icon()); as i) { <svg pIcon [icon]="i" /> }`.
+ * @param value Value of an icon input.
+ * @group Functions
+ */
+export const iconData = (value: unknown): IconData | undefined => (isIconData(value) ? value : undefined);
+
+/**
+ * The CSS class of an icon input, undefined for an IconData.
+ * @param value Value of an icon input.
+ * @group Functions
+ */
+export const iconClass = (value: unknown): string | undefined => (typeof value == 'string' ? value : undefined);
+
+/**
  * Stroke widths of the weights, by style: round, then sharp.
  */
 const WIDTHS: Record<'r' | 's', Record<IconWeight, number>> = {

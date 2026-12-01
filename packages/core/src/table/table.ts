@@ -59,7 +59,9 @@ import { RadioButton, RadioButtonClickEvent, RadioButtonModule } from '@exhausti
 import { Scroller, ScrollerModule } from '@exhaustive-ui/core/scroller';
 import { SelectModule } from '@exhaustive-ui/core/select';
 import { SelectButtonModule } from '@exhaustive-ui/core/selectbutton';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import {
     ColumnFilterFieldTemplateContext,
     ColumnFilterIconTemplateContext,
@@ -143,8 +145,12 @@ export class TableService {
     template: `
         @if (loading() && showLoader()) {
             <div [class]="cx('mask')" [pBind]="ptm('mask')" animate.enter="p-overlay-mask-enter-active" animate.leave="p-overlay-mask-leave-active">
-                @if (loadingIcon()) {
-                    <i [class]="cn(cx('loadingIcon'), loadingIcon())" [pBind]="ptm('loadingIcon')"></i>
+                @if (loadingIcon(); as li) {
+                    @if (iconData(li); as data) {
+                        <svg pIcon [icon]="data" [spin]="true" [class]="cx('loadingIcon')" [pBind]="ptm('loadingIcon')"></svg>
+                    } @else {
+                        <i [class]="cn(cx('loadingIcon'), li)" [pBind]="ptm('loadingIcon')"></i>
+                    }
                 }
                 @if (!loadingIcon()) {
                     @if (!loadingIconTemplate() && !_loadingIconTemplate()) {
@@ -419,6 +425,8 @@ export class TableService {
 })
 export class Table<RowData = any> extends BaseComponent<TablePassThrough> implements BlockableUI {
     componentName = 'DataTable';
+
+    protected readonly iconData = iconData;
     /**
      * An array of objects to display as frozen.
      * @group Props
@@ -686,10 +694,10 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
      */
     readonly loading = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });
     /**
-     * The icon to show while indicating data load is in progress.
+     * The icon to show while indicating data load is in progress: a CSS class, or an icon of `@exhaustive-ui/icons`, which spins.
      * @group Props
      */
-    readonly loadingIcon = input<string | undefined>();
+    readonly loadingIcon = input<IconValue | undefined>();
     /**
      * Whether to show the loading mask when loading property is true.
      * @group Props
@@ -7340,6 +7348,7 @@ export class ColumnFilterFormElement extends BaseComponent<ColumnFilterPassThrou
         ArrowDownIcon,
         ArrowUpIcon,
         SpinnerIcon,
+        SvgIcon,
         SortAltIcon,
         SortAmountUpAltIcon,
         SortAmountDownIcon,

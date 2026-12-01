@@ -5,6 +5,7 @@ import { isEmpty, setAttribute, uuid } from '@exhaustive-ui/utils';
 import { MessageService, PrimeTemplate, SharedModule, ToastMessageOptions } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { CheckIcon, ExclamationTriangleIcon, InfoCircleIcon, TimesCircleIcon, TimesIcon } from '@exhaustive-ui/core/icons';
 import { MotionModule } from '@exhaustive-ui/core/motion';
 import { ToastCloseEvent, ToastHeadlessTemplateContext, ToastItemCloseEvent, ToastMessageTemplateContext, ToastPassThrough, ToastPositionType } from '@exhaustive-ui/core/types/toast';
@@ -17,7 +18,7 @@ import { ToastStyle } from './style/toaststyle';
  */
 @Component({
     selector: 'p-toast-item, p-toastItem',
-    imports: [CommonModule, CheckIcon, ExclamationTriangleIcon, InfoCircleIcon, TimesCircleIcon, TimesIcon, SharedModule, Bind, MotionModule],
+    imports: [CommonModule, CheckIcon, ExclamationTriangleIcon, InfoCircleIcon, TimesCircleIcon, TimesIcon, SvgIcon, SharedModule, Bind, MotionModule],
     template: `
         <div
             #container
@@ -43,7 +44,11 @@ import { ToastStyle } from './style/toaststyle';
                 <div [pBind]="ptm('messageContent')" [class]="cn(cx('messageContent'), message()?.contentStyleClass)">
                     @if (!template()) {
                         @if (message()?.icon) {
-                            <span [pBind]="ptm('messageIcon')" [class]="cn(cx('messageIcon'), message()?.icon)"></span>
+                            @if (iconData(message()?.icon); as data) {
+                                <svg pIcon [icon]="data" [pBind]="ptm('messageIcon')" [class]="cx('messageIcon')"></svg>
+                            } @else {
+                                <span [pBind]="ptm('messageIcon')" [class]="cn(cx('messageIcon'), message()?.icon)"></span>
+                            }
                         } @else {
                             @switch (message()?.severity) {
                                 @case ('success') {
@@ -84,7 +89,11 @@ import { ToastStyle } from './style/toaststyle';
                                 [attr.data-p]="dataP()"
                             >
                                 @if (message()?.closeIcon) {
-                                    <span [pBind]="ptm('closeIcon')" [class]="cn(cx('closeIcon'), message()?.closeIcon)"></span>
+                                    @if (iconData(message()?.closeIcon); as data) {
+                                        <svg pIcon [icon]="data" [pBind]="ptm('closeIcon')" [class]="cx('closeIcon')"></svg>
+                                    } @else {
+                                        <span [pBind]="ptm('closeIcon')" [class]="cn(cx('closeIcon'), message()?.closeIcon)"></span>
+                                    }
                                 } @else {
                                     <svg [pBind]="ptm('closeIcon')" data-p-icon="times" [class]="cx('closeIcon')" [attr.aria-hidden]="true" />
                                 }
@@ -101,6 +110,8 @@ import { ToastStyle } from './style/toaststyle';
 })
 export class ToastItem extends BaseComponent<ToastPassThrough> {
     private zone = inject(NgZone);
+
+    protected readonly iconData = iconData;
 
     readonly message = input<ToastMessageOptions | null | undefined>();
 

@@ -2426,3 +2426,48 @@ describe('Dialog template inputs', () => {
         fixture.destroy();
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [Dialog],
+        template: `<p-dialog [visible]="true" header="Title" [maximizable]="true" [closeIcon]="closeIcon" [maximizeIcon]="maximizeIcon"><p>Body</p></p-dialog>`
+    })
+    class IconDataDialogHost {
+        closeIcon: any = check;
+        maximizeIcon: any = check;
+    }
+
+    async function create(): Promise<ComponentFixture<IconDataDialogHost>> {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [IconDataDialogHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).compileComponents();
+        const fixture = TestBed.createComponent(IconDataDialogHost);
+        await fixture.whenStable();
+        return fixture;
+    }
+
+    it('draws IconData close and maximize icons as svgs', async () => {
+        const fixture = await create();
+        const el = fixture.nativeElement as HTMLElement;
+        const close = el.querySelector('.p-dialog-close-button svg[data-pi]') as SVGSVGElement;
+        expect(close).toBeTruthy();
+        expect(close.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        const maximize = el.querySelector('.p-dialog-maximize-button svg[data-pi]') as SVGSVGElement;
+        expect(maximize.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(el.querySelector('.p-dialog-close-button span[class*="object"]')).toBeNull();
+        expect(el.innerHTML).not.toContain('[object Object]');
+    });
+
+    it('keeps a CSS class close icon as a span', async () => {
+        const fixture = await create();
+        fixture.componentInstance.closeIcon = 'pi pi-ban';
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const el = fixture.nativeElement as HTMLElement;
+        expect(el.querySelector('.p-dialog-close-button span.pi-ban')).toBeTruthy();
+        expect(el.querySelector('.p-dialog-close-button svg[data-pi]')).toBeNull();
+    });
+});

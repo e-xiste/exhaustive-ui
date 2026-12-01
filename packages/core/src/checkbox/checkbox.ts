@@ -26,8 +26,10 @@ import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { CheckIcon } from '@exhaustive-ui/core/icons/check';
 import { MinusIcon } from '@exhaustive-ui/core/icons/minus';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { CheckboxChangeEvent, CheckboxIconTemplateContext, CheckboxPassThrough } from '@exhaustive-ui/core/types/checkbox';
 import { CheckboxStyle } from './style/checkboxstyle';
 
@@ -42,7 +44,7 @@ export const CHECKBOX_VALUE_ACCESSOR: any = {
  */
 @Component({
     selector: 'p-checkbox, p-checkBox, p-check-box',
-    imports: [CommonModule, AutoFocus, SharedModule, CheckIcon, MinusIcon, BindModule],
+    imports: [CommonModule, AutoFocus, SharedModule, CheckIcon, MinusIcon, SvgIcon, BindModule],
     template: `
         <input
             #input
@@ -69,7 +71,11 @@ export const CHECKBOX_VALUE_ACCESSOR: any = {
             @if (!checkboxIconTemplate() && !_checkboxIconTemplate()) {
                 @if (checked()) {
                     @if (checkboxIcon()) {
-                        <span [class]="cx('icon')" [ngClass]="checkboxIcon()" [pBind]="ptm('icon')" [attr.data-p]="dataP()"></span>
+                        @if (iconData(checkboxIcon()); as data) {
+                            <svg pIcon [icon]="data" [class]="cx('icon')" [pBind]="ptm('icon')" [attr.data-p]="dataP()"></svg>
+                        } @else {
+                            <span [class]="cx('icon')" [ngClass]="checkboxIcon()" [pBind]="ptm('icon')" [attr.data-p]="dataP()"></span>
+                        }
                     }
                     @if (!checkboxIcon()) {
                         <svg data-p-icon="check" [class]="cx('icon')" [pBind]="ptm('icon')" [attr.data-p]="dataP()" />
@@ -96,6 +102,8 @@ export const CHECKBOX_VALUE_ACCESSOR: any = {
 })
 export class Checkbox extends BaseEditableHolder<CheckboxPassThrough> {
     componentName = 'Checkbox';
+
+    protected readonly iconData = iconData;
 
     readonly hostName = input<any>('');
     /**
@@ -149,10 +157,10 @@ export class Checkbox extends BaseEditableHolder<CheckboxPassThrough> {
      */
     readonly formControl = input<FormControl | undefined>();
     /**
-     * Icon class of the checkbox icon.
+     * Icon of the checkbox when checked: a CSS class such as `pi pi-check`, or an icon of `@exhaustive-ui/icons` such as `check`, drawn inline as an svg.
      * @group Props
      */
-    readonly checkboxIcon = input<string | undefined>();
+    readonly checkboxIcon = input<IconValue | undefined>();
     /**
      * When present, it specifies that the component cannot be edited.
      * @group Props

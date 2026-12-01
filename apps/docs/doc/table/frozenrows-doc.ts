@@ -7,11 +7,13 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { TableModule } from '@exhaustive-ui/core/table';
+import { lock, lockOpen } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'frozenrows-doc',
     standalone: true,
-    imports: [TableModule, ButtonModule, RippleModule, AppDocSectionText, AppCode, DeferredDemo],
+    imports: [SvgIcon, TableModule, ButtonModule, RippleModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>Frozen rows are used to fix certain rows while scrolling, this data is defined with the <i>frozenValue</i> property.</p>
         </app-docsectiontext>
@@ -35,7 +37,7 @@ import { TableModule } from '@exhaustive-ui/core/table';
                             <td>{{ customer.representative.name }}</td>
                             <td>
                                 <button pButton pRipple type="button" (click)="toggleLock(customer, true, index)" size="small" text>
-                                    <i class="pi pi-lock-open" pButtonIcon></i>
+                                    <svg pIcon [icon]="lockOpen" pButtonIcon></svg>
                                 </button>
                             </td>
                         </tr>
@@ -48,7 +50,7 @@ import { TableModule } from '@exhaustive-ui/core/table';
                             <td>{{ customer.representative.name }}</td>
                             <td>
                                 <button pButton pRipple type="button" [disabled]="lockedCustomers.length >= 2" (click)="toggleLock(customer, false, index)" size="small" text>
-                                    <i class="pi pi-lock" pButtonIcon></i>
+                                    <svg pIcon [icon]="lock" pButtonIcon></svg>
                                 </button>
                             </td>
                         </tr>
@@ -60,6 +62,9 @@ import { TableModule } from '@exhaustive-ui/core/table';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FrozenRowsDoc {
+    lockOpen = lockOpen;
+    lock = lock;
+
     unlockedCustomers!: Customer[];
 
     lockedCustomers!: Customer[];

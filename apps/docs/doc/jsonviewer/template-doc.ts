@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { JsonViewerModule, JsonViewerNodeSelectEvent } from '@exhaustive-ui/core/jsonviewer';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { checkCircle, timesCircle } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'template-doc',
@@ -29,7 +30,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     }
                 </ng-template>
                 <ng-template #boolean let-value>
-                    <span class="inline-flex items-center gap-1"><i [class]="value ? 'pi pi-check-circle' : 'pi pi-times-circle'" aria-hidden="true"></i>{{ value ? 'yes' : 'no' }}</span>
+                    <span class="inline-flex items-center gap-1"><i [class]="value ? checkCircle : timesCircle" aria-hidden="true"></i>{{ value ? 'yes' : 'no' }}</span>
                 </ng-template>
             </p-json-viewer>
         </div>
@@ -37,6 +38,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class TemplateDoc {
+    checkCircle = checkCircle;
+    timesCircle = timesCircle;
     repository = {
         name: 'exhaustive-ui',
         homepage: 'https://exhaustive-ui.com',

@@ -71,7 +71,9 @@
                     position: relative;
                     background-color: transparent;
 
-                    i {
+                    i,
+
+                    svg {
                         color: var(--text-color);
                         transition: all .2s;
                     }
@@ -97,7 +99,9 @@
                     .menu-icon {
                         background-color: var(--card-background);
 
-                        i {
+                        i,
+
+                        svg {
                             color: var(--primary-text-color);
                         }
                     }
@@ -111,7 +115,8 @@
                     color: var(--primary-text-color);
 
                     >.menu-icon {
-                        i {
+                        i,
+                        svg {
                             color: var(--primary-text-color);
                         }
                     }
@@ -217,7 +222,9 @@
                 flex-shrink: 0;
                 background-color: transparent;
 
-                i {
+                i,
+
+                svg {
                     color: var(--text-color);
                 }
             }

@@ -7,11 +7,13 @@ import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { MenuModule } from '@exhaustive-ui/core/menu';
 import { Ripple } from '@exhaustive-ui/core/ripple';
+import { cog, inbox, plus, search, signOut } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [CommonModule, MenuModule, BadgeModule, AvatarModule, Ripple, AppCodeModule, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, MenuModule, BadgeModule, AvatarModule, Ripple, AppCodeModule, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -60,7 +62,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
                 </ng-template>
                 <ng-template #item let-item>
                     <a pRipple class="flex items-center px-3 py-2 cursor-pointer" [class]="item.linkClass">
-                        <span [class]="item.icon"></span>
+                        <svg pIcon [icon]="item.icon"></svg>
                         <span class="ms-2">{{ item.label }}</span>
                         <p-badge *ngIf="item.badge" class="ms-auto" [value]="item.badge" />
                         <span *ngIf="item.shortcut" class="ms-auto border border-surface rounded-sm bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
@@ -93,12 +95,12 @@ export class TemplateDoc implements OnInit {
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus',
+                        icon: plus,
                         shortcut: '⌘+N'
                     },
                     {
                         label: 'Search',
-                        icon: 'pi pi-search',
+                        icon: search,
                         shortcut: '⌘+S'
                     }
                 ]
@@ -108,17 +110,17 @@ export class TemplateDoc implements OnInit {
                 items: [
                     {
                         label: 'Settings',
-                        icon: 'pi pi-cog',
+                        icon: cog,
                         shortcut: '⌘+O'
                     },
                     {
                         label: 'Messages',
-                        icon: 'pi pi-inbox',
+                        icon: inbox,
                         badge: '2'
                     },
                     {
                         label: 'Logout',
-                        icon: 'pi pi-sign-out',
+                        icon: signOut,
                         shortcut: '⌘+Q',
                         linkClass: 'text-red-700! dark:text-red-400!'
                     }

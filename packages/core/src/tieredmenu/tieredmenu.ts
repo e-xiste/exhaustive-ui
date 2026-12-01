@@ -49,6 +49,7 @@ import { MenuItem, OverlayService, PrimeTemplate, SharedModule } from '@exhausti
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { ConnectedOverlayScrollHandler } from '@exhaustive-ui/core/dom';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { AngleRightIcon } from '@exhaustive-ui/core/icons';
 import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Ripple } from '@exhaustive-ui/core/ripple';
@@ -67,7 +68,7 @@ const TIEREDMENUSUB_INSTANCE = new InjectionToken<TieredMenuSub>('TIEREDMENUSUB_
 @Component({
     changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'p-tiered-menu-sub, p-tieredMenuSub, p-tieredmenusub',
-    imports: [CommonModule, RouterModule, Ripple, TooltipModule, AngleRightIcon, SharedModule, BindModule, MotionModule],
+    imports: [CommonModule, RouterModule, Ripple, TooltipModule, AngleRightIcon, SharedModule, BindModule, MotionModule, SvgIcon],
     template: `
         @if (render()) {
             <ul
@@ -146,13 +147,24 @@ const TIEREDMENUSUB_INSTANCE = new InjectionToken<TieredMenuSub>('TIEREDMENUSUB_
                                             pRipple
                                         >
                                             @if (getItemProp(processedItem, 'icon')) {
-                                                <span
-                                                    [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
-                                                    [ngStyle]="getItemProp(processedItem, 'iconStyle')"
-                                                    [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
-                                                    [attr.tabindex]="-1"
-                                                >
-                                                </span>
+                                                @if (iconData(getItemProp(processedItem, 'icon')); as data) {
+                                                    <svg
+                                                        pIcon
+                                                        [icon]="data"
+                                                        [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'iconClass'))"
+                                                        [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                        [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                                        [attr.tabindex]="-1"
+                                                    ></svg>
+                                                } @else {
+                                                    <span
+                                                        [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
+                                                        [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                        [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                                        [attr.tabindex]="-1"
+                                                    >
+                                                    </span>
+                                                }
                                             }
                                             @if (getItemProp(processedItem, 'escape')) {
                                                 <span [class]="cn(cx('itemLabel'), getItemProp(processedItem, 'labelClass'))" [ngStyle]="getItemProp(processedItem, 'labelStyle')" [pBind]="getPTOptions(processedItem, index, 'itemLabel')">
@@ -200,14 +212,25 @@ const TIEREDMENUSUB_INSTANCE = new InjectionToken<TieredMenuSub>('TIEREDMENUSUB_
                                             pRipple
                                         >
                                             @if (getItemProp(processedItem, 'icon')) {
-                                                <span
-                                                    [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
-                                                    [ngStyle]="getItemProp(processedItem, 'iconStyle')"
-                                                    [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
-                                                    [attr.aria-hidden]="true"
-                                                    [attr.tabindex]="-1"
-                                                >
-                                                </span>
+                                                @if (iconData(getItemProp(processedItem, 'icon')); as data) {
+                                                    <svg
+                                                        pIcon
+                                                        [icon]="data"
+                                                        [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'iconClass'))"
+                                                        [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                        [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                                        [attr.tabindex]="-1"
+                                                    ></svg>
+                                                } @else {
+                                                    <span
+                                                        [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
+                                                        [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                        [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                                        [attr.aria-hidden]="true"
+                                                        [attr.tabindex]="-1"
+                                                    >
+                                                    </span>
+                                                }
                                             }
                                             @if (getItemProp(processedItem, 'escape')) {
                                                 <span [class]="cn(cx('itemLabel'), getItemProp(processedItem, 'labelClass'))" [ngStyle]="getItemProp(processedItem, 'labelStyle')" [pBind]="getPTOptions(processedItem, index, 'itemLabel')">
@@ -271,6 +294,8 @@ const TIEREDMENUSUB_INSTANCE = new InjectionToken<TieredMenuSub>('TIEREDMENUSUB_
     hostDirectives: [Bind]
 })
 export class TieredMenuSub extends BaseComponent<TieredMenuPassThrough> {
+    protected readonly iconData = iconData;
+
     el = inject(ElementRef);
     renderer = inject(Renderer2);
     tieredMenu = inject(TieredMenu);

@@ -4,6 +4,31 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { SplitButtonModule } from '@exhaustive-ui/core/splitbutton';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import {
+    alignCenter,
+    alignJustify,
+    alignLeft,
+    alignRight,
+    bars,
+    bookmark,
+    calendar,
+    calendarMinus,
+    calendarPlus,
+    calendarTimes,
+    externalLink,
+    file,
+    filter,
+    pencil,
+    plus,
+    powerOff,
+    print,
+    trash,
+    user,
+    userMinus,
+    userPlus,
+    users,
+    video
+} from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'nested-doc',
@@ -28,85 +53,85 @@ export class NestedDoc {
         this.items = [
             {
                 label: 'File',
-                icon: 'pi pi-fw pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-fw pi-plus',
+                        icon: plus,
                         items: [
                             {
                                 label: 'Bookmark',
-                                icon: 'pi pi-fw pi-bookmark'
+                                icon: bookmark
                             },
                             {
                                 label: 'Video',
-                                icon: 'pi pi-fw pi-video'
+                                icon: video
                             }
                         ]
                     },
                     {
                         label: 'Delete',
-                        icon: 'pi pi-fw pi-trash'
+                        icon: trash
                     },
                     {
                         separator: true
                     },
                     {
                         label: 'Export',
-                        icon: 'pi pi-fw pi-external-link'
+                        icon: externalLink
                     }
                 ]
             },
             {
                 label: 'Edit',
-                icon: 'pi pi-fw pi-pencil',
+                icon: pencil,
                 items: [
                     {
                         label: 'Left',
-                        icon: 'pi pi-fw pi-align-left'
+                        icon: alignLeft
                     },
                     {
                         label: 'Right',
-                        icon: 'pi pi-fw pi-align-right'
+                        icon: alignRight
                     },
                     {
                         label: 'Center',
-                        icon: 'pi pi-fw pi-align-center'
+                        icon: alignCenter
                     },
                     {
                         label: 'Justify',
-                        icon: 'pi pi-fw pi-align-justify'
+                        icon: alignJustify
                     }
                 ]
             },
             {
                 label: 'Users',
-                icon: 'pi pi-fw pi-user',
+                icon: user,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-fw pi-user-plus'
+                        icon: userPlus
                     },
                     {
                         label: 'Delete',
-                        icon: 'pi pi-fw pi-user-minus'
+                        icon: userMinus
                     },
                     {
                         label: 'Search',
-                        icon: 'pi pi-fw pi-users',
+                        icon: users,
                         items: [
                             {
                                 label: 'Filter',
-                                icon: 'pi pi-fw pi-filter',
+                                icon: filter,
                                 items: [
                                     {
                                         label: 'Print',
-                                        icon: 'pi pi-fw pi-print'
+                                        icon: print
                                     }
                                 ]
                             },
                             {
-                                icon: 'pi pi-fw pi-bars',
+                                icon: bars,
                                 label: 'List'
                             }
                         ]
@@ -115,29 +140,29 @@ export class NestedDoc {
             },
             {
                 label: 'Events',
-                icon: 'pi pi-fw pi-calendar',
+                icon: calendar,
                 items: [
                     {
                         label: 'Edit',
-                        icon: 'pi pi-fw pi-pencil',
+                        icon: pencil,
                         items: [
                             {
                                 label: 'Save',
-                                icon: 'pi pi-fw pi-calendar-plus'
+                                icon: calendarPlus
                             },
                             {
                                 label: 'Delete',
-                                icon: 'pi pi-fw pi-calendar-minus'
+                                icon: calendarMinus
                             }
                         ]
                     },
                     {
                         label: 'Archieve',
-                        icon: 'pi pi-fw pi-calendar-times',
+                        icon: calendarTimes,
                         items: [
                             {
                                 label: 'Remove',
-                                icon: 'pi pi-fw pi-calendar-minus'
+                                icon: calendarMinus
                             }
                         ]
                     }
@@ -148,7 +173,7 @@ export class NestedDoc {
             },
             {
                 label: 'Quit',
-                icon: 'pi pi-fw pi-power-off'
+                icon: powerOff
             }
         ];
     }

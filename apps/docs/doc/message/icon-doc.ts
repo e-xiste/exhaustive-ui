@@ -3,6 +3,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component, OnInit } from '@angular/core';
 import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { MessageModule } from '@exhaustive-ui/core/message';
+import { send } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'icon-doc',
@@ -13,7 +14,7 @@ import { MessageModule } from '@exhaustive-ui/core/message';
             <p>The icon of a message is specified with the <i>icon</i> property.</p>
         </app-docsectiontext>
         <div class="card flex justify-center items-center gap-4">
-            <p-message severity="info" icon="pi pi-send" class="h-full">Info Message</p-message>
+            <p-message severity="info" [icon]="send" class="h-full">Info Message</p-message>
             <p-message severity="success">
                 <ng-template #icon>
                     <p-avatar image="https://exhaustive-ui.com/demo/avatar/amyelsner.png" ariaLabel="Amy Elsner" shape="circle" />
@@ -25,5 +26,7 @@ import { MessageModule } from '@exhaustive-ui/core/message';
     `
 })
 export class IconDoc implements OnInit {
+    send = send;
+
     ngOnInit() {}
 }

@@ -3,6 +3,7 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { PanelMenu } from '@exhaustive-ui/core/panelmenu';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { checkCircle, cloud, cloudDownload, cloudUpload, desktop, file, filePdf, image, mobile, refresh, stop, tablet, users } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'basic-doc',
@@ -25,39 +26,39 @@ export class BasicDoc implements OnInit {
         this.items = [
             {
                 label: 'Files',
-                icon: 'pi pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'Documents',
-                        icon: 'pi pi-file',
+                        icon: file,
                         items: [
                             {
                                 label: 'Invoices',
-                                icon: 'pi pi-file-pdf',
+                                icon: filePdf,
                                 items: [
                                     {
                                         label: 'Pending',
-                                        icon: 'pi pi-stop'
+                                        icon: stop
                                     },
                                     {
                                         label: 'Paid',
-                                        icon: 'pi pi-check-circle'
+                                        icon: checkCircle
                                     }
                                 ]
                             },
                             {
                                 label: 'Clients',
-                                icon: 'pi pi-users'
+                                icon: users
                             }
                         ]
                     },
                     {
                         label: 'Images',
-                        icon: 'pi pi-image',
+                        icon: image,
                         items: [
                             {
                                 label: 'Logos',
-                                icon: 'pi pi-image'
+                                icon: image
                             }
                         ]
                     }
@@ -65,37 +66,37 @@ export class BasicDoc implements OnInit {
             },
             {
                 label: 'Cloud',
-                icon: 'pi pi-cloud',
+                icon: cloud,
                 items: [
                     {
                         label: 'Upload',
-                        icon: 'pi pi-cloud-upload'
+                        icon: cloudUpload
                     },
                     {
                         label: 'Download',
-                        icon: 'pi pi-cloud-download'
+                        icon: cloudDownload
                     },
                     {
                         label: 'Sync',
-                        icon: 'pi pi-refresh'
+                        icon: refresh
                     }
                 ]
             },
             {
                 label: 'Devices',
-                icon: 'pi pi-desktop',
+                icon: desktop,
                 items: [
                     {
                         label: 'Phone',
-                        icon: 'pi pi-mobile'
+                        icon: mobile
                     },
                     {
                         label: 'Desktop',
-                        icon: 'pi pi-desktop'
+                        icon: desktop
                     },
                     {
                         label: 'Tablet',
-                        icon: 'pi pi-tablet'
+                        icon: tablet
                     }
                 ]
             }

@@ -11,21 +11,35 @@ import { RouterModule } from '@angular/router';
     template: `
         <app-docsectiontext>
             <p>
-                ExhaustiveUI components ship their own SVG icons, so an icon library is optional: install one only for the icons you add yourself, through an <i>icon</i> input or a template. Every example in this documentation uses the
-                <i>pi pi-&#123;icon&#125;</i> classes from <a [routerLink]="'/icons'" class="doc-link">OpenNG Icons</a>; install it if you want the demos to look the way they do here.
+                ExhaustiveUI components ship their own SVG icons, so an icon library is optional: install one only for the icons you add yourself, through an <i>icon</i> input or a template. Every example in this documentation uses
+                <a [routerLink]="'/exhaustive-icons'" class="doc-link">Exhaustive Icons</a>, inline SVG constants with no font and no stylesheet; install the package if you want the demos to look the way they do here.
             </p>
             <app-code [code]="installCode" [hideToggleCode]="true" class="block mb-4"></app-code>
-            <p>Then import the stylesheet, either from your global stylesheet or from the <i>styles</i> array in <i>angular.json</i>.</p>
+            <p>Then import the icons you use and pass them to the <i>icon</i> input of a component, or draw them with <i>svg[pIcon]</i>. Only the imported icons are bundled. The CSS class of an icon font still works as an <i>icon</i> value.</p>
             <app-code [code]="importCode" [hideToggleCode]="true"></app-code>
         </app-docsectiontext>
     `
 })
 export class InstallationIconsDoc {
     installCode: Code = {
-        command: `npm install @openng/icons`
+        command: `npm install @exhaustive-ui/icons`
     };
 
     importCode: Code = {
-        scss: `@import "@openng/icons/openng-icons.css";`
+        typescript: `import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { ButtonModule } from '@exhaustive-ui/core/button';
+import { check, trash } from '@exhaustive-ui/icons/round';
+
+@Component({
+    imports: [ButtonModule, SvgIcon],
+    template: \`
+        <p-button label="Save" [icon]="check" />
+        <svg pIcon [icon]="trash"></svg>
+    \`
+})
+export class Example {
+    check = check;
+    trash = trash;
+}`
     };
 }

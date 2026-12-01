@@ -3,11 +3,13 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CopyButtonModule } from '@exhaustive-ui/core/copybutton';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { check, link as linkIcon } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'directive-doc',
     standalone: true,
-    imports: [CopyButtonModule, ButtonModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CopyButtonModule, ButtonModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -18,7 +20,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-6">
             <button pButton type="button" pCopyToClipboard="https://exhaustive-ui.com/copybutton" #copy="pCopyToClipboard" [outlined]="true">
-                <i pButtonIcon [class]="copy.state() === 'copied' ? 'pi pi-check' : 'pi pi-link'" aria-hidden="true"></i>
+                <svg pIcon pButtonIcon [icon]="copy.state() === 'copied' ? check : linkIcon"></svg>
                 <span pButtonLabel>{{ copy.state() === 'copied' ? 'Link copied' : 'Copy the link' }}</span>
             </button>
             <code pCopyToClipboard aria-label="Copy pnpm add &#64;exhaustive-ui/core" class="copy-chip px-3 py-2 rounded-border bg-surface-100 dark:bg-surface-800 cursor-pointer">pnpm add &#64;exhaustive-ui/core</code>
@@ -32,4 +34,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         }
     `
 })
-export class DirectiveDoc {}
+export class DirectiveDoc {
+    check = check;
+    linkIcon = linkIcon;
+}

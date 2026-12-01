@@ -30,6 +30,7 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { ConnectedOverlayScrollHandler } from '@exhaustive-ui/core/dom';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
@@ -63,7 +64,7 @@ export class SafeHtmlPipe implements PipeTransform {
 @Component({
     changeDetection: ChangeDetectionStrategy.OnPush,
     selector: '[pMenuItemContent]',
-    imports: [CommonModule, RouterModule, Ripple, TooltipModule, BadgeModule, SharedModule, SafeHtmlPipe, BindModule],
+    imports: [CommonModule, RouterModule, Ripple, TooltipModule, BadgeModule, SharedModule, SafeHtmlPipe, BindModule, SvgIcon],
     template: ` <div [class]="cx('itemContent')" (click)="onItemClick($event, item())" [attr.data-pc-section]="'content'" [pBind]="getPTOptions('itemContent')">
         @if (!itemTemplate()) {
             @if (!item()?.routerLink) {
@@ -113,7 +114,11 @@ export class SafeHtmlPipe implements PipeTransform {
 
         <ng-template #itemContent>
             @if (item().icon) {
-                <span [class]="cn(cx('itemIcon', { item: item() }), item().iconClass)" [pBind]="getPTOptions('itemIcon')" [ngStyle]="item().iconStyle" [attr.data-pc-section]="'itemicon'"></span>
+                @if (iconData(item().icon); as data) {
+                    <svg pIcon [icon]="data" [class]="cn(cx('itemIcon', { item: item() }), item().iconClass)" [pBind]="getPTOptions('itemIcon')" [ngStyle]="item().iconStyle" [attr.data-pc-section]="'itemicon'"></svg>
+                } @else {
+                    <span [class]="cn(cx('itemIcon', { item: item() }), item().iconClass)" [pBind]="getPTOptions('itemIcon')" [ngStyle]="item().iconStyle" [attr.data-pc-section]="'itemicon'"></span>
+                }
             }
             @if (item().escape !== false) {
                 <span [class]="cn(cx('itemLabel'), item().labelClass)" [ngStyle]="item().labelStyle" [pBind]="getPTOptions('itemLabel')" [attr.data-pc-section]="'itemlabel'">{{ item().label }}</span>
@@ -129,6 +134,8 @@ export class SafeHtmlPipe implements PipeTransform {
     providers: [MenuStyle]
 })
 export class MenuItemContent extends BaseComponent {
+    protected readonly iconData = iconData;
+
     item = input<MenuItem | undefined>(undefined, { alias: 'pMenuItemContent' });
 
     itemTemplate = input<any | undefined>(undefined);

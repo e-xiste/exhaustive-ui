@@ -27,7 +27,9 @@ import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponen
 import { Bind } from '@exhaustive-ui/core/bind';
 import { SpinnerIcon } from '@exhaustive-ui/core/icons';
 import { PaginatorModule } from '@exhaustive-ui/core/paginator';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import {
     DataViewGridTemplateContext,
     DataViewLayoutChangeEvent,
@@ -51,13 +53,17 @@ const DATAVIEW_INSTANCE = new InjectionToken<DataView>('DATAVIEW_INSTANCE');
  */
 @Component({
     selector: 'p-data-view, p-dataView, p-dataview',
-    imports: [CommonModule, PaginatorModule, SpinnerIcon, SharedModule, Bind],
+    imports: [CommonModule, PaginatorModule, SpinnerIcon, SvgIcon, SharedModule, Bind],
     template: `
         @if (loading()) {
             <div [pBind]="ptm('loading')" [class]="cx('loading')">
                 <div [pBind]="ptm('loadingOverlay')" [class]="cx('loadingOverlay')">
-                    @if (loadingIcon()) {
-                        <i [class]="cn(cx('loadingIcon'), 'pi-spin' + loadingIcon())"></i>
+                    @if (loadingIcon(); as li) {
+                        @if (iconData(li); as data) {
+                            <svg pIcon [icon]="data" [spin]="true" [class]="cx('loadingIcon')"></svg>
+                        } @else {
+                            <i [class]="cn(cx('loadingIcon'), 'pi-spin' + li)"></i>
+                        }
                     } @else {
                         <ng-container>
                             <svg [pBind]="ptm('loadingIcon')" data-p-icon="spinner" [spin]="true" [class]="cx('loadingIcon')" />
@@ -169,6 +175,8 @@ const DATAVIEW_INSTANCE = new InjectionToken<DataView>('DATAVIEW_INSTANCE');
 })
 export class DataView extends BaseComponent<DataViewPassThrough> implements BlockableUI {
     componentName = 'DataView';
+
+    protected readonly iconData = iconData;
 
     bindDirectiveInstance = inject(Bind, { self: true });
 
@@ -315,10 +323,10 @@ export class DataView extends BaseComponent<DataViewPassThrough> implements Bloc
      */
     readonly loading = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });
     /**
-     * The icon to show while indicating data load is in progress.
+     * The icon to show while indicating data load is in progress: a CSS class, or an icon of `@exhaustive-ui/icons`, which spins.
      * @group Props
      */
-    readonly loadingIcon = input<string | undefined>();
+    readonly loadingIcon = input<IconValue | undefined>();
     /**
      * Index of the first row to be displayed.
      * @group Props

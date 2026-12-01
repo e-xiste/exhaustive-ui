@@ -5,6 +5,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { upload as uploadIcon } from '@exhaustive-ui/icons/round';
 
 interface UploadEvent {
     originalEvent: Event;
@@ -21,7 +22,7 @@ interface UploadEvent {
         </app-docsectiontext>
         <p-toast />
         <div class="card flex flex-wrap gap-6 items-center justify-between">
-            <p-file-upload #fu mode="basic" chooseLabel="Choose" chooseIcon="pi pi-upload" name="demo[]" url="https://exhaustive-ui.com/api/upload" accept="image/*" maxFileSize="1000000" (onUpload)="onUpload($event)" />
+            <p-file-upload #fu mode="basic" chooseLabel="Choose" [chooseIcon]="uploadIcon" name="demo[]" url="https://exhaustive-ui.com/api/upload" accept="image/*" maxFileSize="1000000" (onUpload)="onUpload($event)" />
             <p-button label="Upload" (onClick)="fu.upload()" severity="secondary" />
         </div>
         <app-code></app-code>
@@ -29,6 +30,8 @@ interface UploadEvent {
     providers: [MessageService]
 })
 export class BasicDoc {
+    uploadIcon = uploadIcon;
+
     constructor(private messageService: MessageService) {}
 
     onUpload(event: UploadEvent) {

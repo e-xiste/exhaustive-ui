@@ -53,11 +53,11 @@ import { Component } from '@angular/core';
 })
 export class AccessibilityDoc {
     code: Code = {
-        html: `<p-button icon="pi pi-check" ariaLabel="Submit" />
-<p-button icon="pi pi-check" label="Submit" />
+        html: `<p-button [icon]="check" ariaLabel="Submit" />
+<p-button [icon]="check" label="Submit" />
 
 <p-button class="youtube p-0" ariaLabel="Youtube">
-    <i class="pi pi-youtube px-2"></i>
+    <svg pIcon [icon]="play" class="px-2"></svg>
     <span class="px-4">Youtube</span>
 </p-button>`
     };

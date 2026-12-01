@@ -6,6 +6,8 @@ import { ProductService } from '@/service/productservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
 import { TableModule } from '@exhaustive-ui/core/table';
+import { bars } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface Column {
     field: string;
@@ -15,7 +17,7 @@ interface Column {
 @Component({
     selector: 'reorder-doc',
     standalone: true,
-    imports: [CommonModule, TableModule, AppDocSectionText, AppCode, DeferredDemo],
+    imports: [SvgIcon, CommonModule, TableModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>
                 Order of the columns and rows can be changed using drag and drop. Column reordering is configured by adding
@@ -40,7 +42,7 @@ interface Column {
                     <ng-template #body let-rowData let-columns="columns" let-index="rowIndex">
                         <tr [pReorderableRow]="index">
                             <td>
-                                <span class="pi pi-bars" pReorderableRowHandle></span>
+                                <svg pIcon [icon]="bars" pReorderableRowHandle></svg>
                             </td>
                             <td *ngFor="let col of columns">
                                 {{ rowData[col.field] }}
@@ -54,6 +56,8 @@ interface Column {
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ReorderDoc {
+    bars = bars;
+
     products!: Product[];
 
     cols!: Column[];

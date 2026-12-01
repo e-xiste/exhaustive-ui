@@ -9,6 +9,7 @@ import { MessageService } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { search } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'columnselection-doc',
@@ -37,7 +38,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
                             <td>{{ product.category }}</td>
                             <td>{{ product.quantity }}</td>
                             <td>
-                                <p-button icon="pi pi-search" (click)="selectProduct(product)" severity="secondary" rounded />
+                                <p-button [icon]="search" (click)="selectProduct(product)" severity="secondary" rounded />
                             </td>
                         </tr>
                     </ng-template>
@@ -49,6 +50,8 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
     providers: [MessageService]
 })
 export class ColumnSelectionDoc {
+    search = search;
+
     products!: Product[];
 
     selectedProduct!: Product;

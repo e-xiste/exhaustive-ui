@@ -5,6 +5,7 @@ import { AppCode } from '@/components/doc/app.code';
 import { SpeedDialModule } from '@exhaustive-ui/core/speeddial';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { RouterModule } from '@angular/router';
+import { externalLink, pencil, refresh, trash, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'mask-doc',
@@ -32,29 +33,29 @@ export class MaskDoc implements OnInit {
     ngOnInit() {
         this.items = [
             {
-                icon: 'pi pi-pencil',
+                icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
-                icon: 'pi pi-trash',
+                icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }
             },
             {
-                icon: 'pi pi-upload',
+                icon: upload,
                 routerLink: ['/fileupload']
             },
             {
-                icon: 'pi pi-external-link',
+                icon: externalLink,
                 target: '_blank',
                 url: 'https://angular.dev'
             }

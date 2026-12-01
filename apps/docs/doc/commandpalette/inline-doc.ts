@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { code, desktop, megaphone, mobile, palette as paletteIcon, server } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'inline-doc',
@@ -28,17 +29,17 @@ export class InlineDoc {
         {
             label: 'Projects',
             items: [
-                { id: 'website', label: 'Website redesign', icon: 'pi pi-desktop', command: () => this.last.set('Website redesign') },
-                { id: 'mobile', label: 'Mobile app', icon: 'pi pi-mobile', command: () => this.last.set('Mobile app') },
-                { id: 'api', label: 'Public API', icon: 'pi pi-server', command: () => this.last.set('Public API') }
+                { id: 'website', label: 'Website redesign', icon: desktop, command: () => this.last.set('Website redesign') },
+                { id: 'mobile', label: 'Mobile app', icon: mobile, command: () => this.last.set('Mobile app') },
+                { id: 'api', label: 'Public API', icon: server, command: () => this.last.set('Public API') }
             ]
         },
         {
             label: 'Teams',
             items: [
-                { id: 'design', label: 'Design', icon: 'pi pi-palette', command: () => this.last.set('Design') },
-                { id: 'engineering', label: 'Engineering', icon: 'pi pi-code', command: () => this.last.set('Engineering') },
-                { id: 'marketing', label: 'Marketing', icon: 'pi pi-megaphone', command: () => this.last.set('Marketing') }
+                { id: 'design', label: 'Design', icon: paletteIcon, command: () => this.last.set('Design') },
+                { id: 'engineering', label: 'Engineering', icon: code, command: () => this.last.set('Engineering') },
+                { id: 'marketing', label: 'Marketing', icon: megaphone, command: () => this.last.set('Marketing') }
             ]
         }
     ];

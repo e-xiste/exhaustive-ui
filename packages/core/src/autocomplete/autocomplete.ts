@@ -35,12 +35,14 @@ import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Chip } from '@exhaustive-ui/core/chip';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { ChevronDownIcon, SpinnerIcon, TimesCircleIcon, TimesIcon } from '@exhaustive-ui/core/icons';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { Overlay } from '@exhaustive-ui/core/overlay';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { Scroller } from '@exhaustive-ui/core/scroller';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import {
     AutoCompleteAddEvent,
     AutoCompleteCompleteEvent,
@@ -71,7 +73,7 @@ export const AUTOCOMPLETE_VALUE_ACCESSOR: any = {
  */
 @Component({
     selector: 'p-auto-complete, p-autoComplete, p-autocomplete',
-    imports: [CommonModule, Overlay, InputText, Ripple, Scroller, AutoFocus, TimesCircleIcon, SpinnerIcon, ChevronDownIcon, Chip, SharedModule, TimesIcon, BindModule],
+    imports: [CommonModule, Overlay, InputText, Ripple, Scroller, AutoFocus, TimesCircleIcon, SpinnerIcon, ChevronDownIcon, SvgIcon, Chip, SharedModule, TimesIcon, BindModule],
     template: `
         @if (!multiple()) {
             <input
@@ -255,7 +257,11 @@ export const AUTOCOMPLETE_VALUE_ACCESSOR: any = {
                 [attr.tabindex]="tabindex()"
             >
                 @if (dropdownIcon()) {
-                    <span [ngClass]="dropdownIcon()" [attr.aria-hidden]="true"></span>
+                    @if (iconData(dropdownIcon()); as data) {
+                        <svg pIcon [icon]="data"></svg>
+                    } @else {
+                        <span [ngClass]="dropdownIcon()" [attr.aria-hidden]="true"></span>
+                    }
                 }
                 @if (!dropdownIcon()) {
                     @if (!dropdownIconTemplate() && !_dropdownIconTemplate()) {
@@ -389,6 +395,8 @@ export class AutoComplete<T = any> extends BaseInput<AutoCompletePassThrough> {
 
     componentName = 'AutoComplete';
 
+    protected readonly iconData = iconData;
+
     $pcAutoComplete: AutoComplete | undefined = inject(AUTOCOMPLETE_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
 
     bindDirectiveInstance = inject(Bind, { self: true });
@@ -489,10 +497,10 @@ export class AutoComplete<T = any> extends BaseInput<AutoCompletePassThrough> {
      */
     ariaLabelledBy = input<string | undefined>();
     /**
-     * Icon class of the dropdown icon.
+     * Icon of the dropdown button: a CSS class such as `pi pi-chevron-down`, or an icon of `@exhaustive-ui/icons` such as `chevronDown`, drawn inline as an svg.
      * @group Props
      */
-    dropdownIcon = input<string | undefined>();
+    dropdownIcon = input<IconValue | undefined>();
     /**
      * Ensures uniqueness of selected items on multiple mode.
      * @group Props

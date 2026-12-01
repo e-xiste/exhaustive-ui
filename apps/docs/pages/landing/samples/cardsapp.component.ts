@@ -24,11 +24,14 @@ import { Slider } from '@exhaustive-ui/core/slider';
 import { Tag } from '@exhaustive-ui/core/tag';
 import { ToggleSwitchModule } from '@exhaustive-ui/core/toggleswitch';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
+import { arrowRight, arrowUpRight, bell, bookmark, bookmarkSolid, cloudUpload, cog, envelope, globe, images, mapMarker, moneyBill, moon, shield, signIn, stopwatch, sun, sync, times, users, volumeDown, wifi } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'cards-app',
     standalone: true,
     imports: [
+        SvgIcon,
         CommonModule,
         RouterModule,
         InputNumber,
@@ -118,35 +121,29 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                             <div class="text-color font-medium leading-7">Jacob Jones</div>
                             <div class="text-muted-color text-sm mt-1">hi&#64;jacobjones.co</div>
                         </div>
-                        <p-button icon="pi pi-bell" ariaLabel="Notifications" severity="contrast" text />
+                        <p-button [icon]="bell" ariaLabel="Notifications" severity="contrast" text />
                     </div>
                     <div class="mt-4 flex flex-col gap-1">
                         <button class="w-full flex items-center gap-2 text-color p-2 bg-transparent hover:bg-emphasis active:bg-surface-200 dark:active:bg-surface-700 cursor-pointer rounded-lg transition-all select-none">
-                            <i class="pi pi-envelope text-lg w-7 h-7 flex items-center justify-center"></i>
+                            <svg pIcon [icon]="envelope" class="text-lg w-7 h-7 flex items-center justify-center"></svg>
                             <div class="font-medium leading-normal flex-1 text-left">Messages</div>
                         </button>
                         <button class="w-full flex items-center gap-2 text-color p-2 bg-transparent hover:bg-emphasis active:bg-surface-200 dark:active:bg-surface-700 cursor-pointer rounded-lg transition-all select-none">
-                            <i class="pi pi-cog text-lg w-7 h-7 flex items-center justify-center"></i>
+                            <svg pIcon [icon]="cog" class="text-lg w-7 h-7 flex items-center justify-center"></svg>
                             <div class="font-medium leading-normal flex-1 text-left">Settings</div>
                         </button>
                         <button class="w-full flex items-center gap-2 text-color p-2 bg-transparent hover:bg-emphasis active:bg-surface-200 dark:active:bg-surface-700 cursor-pointer rounded-lg transition-all select-none">
-                            <i class="pi pi-sync text-lg w-7 h-7 flex items-center justify-center"></i>
+                            <svg pIcon [icon]="sync" class="text-lg w-7 h-7 flex items-center justify-center"></svg>
                             <div class="font-medium leading-normal flex-1 text-left">Switch Accounts</div>
                         </button>
                         <button class="w-full flex items-center gap-2 text-color p-2 bg-transparent hover:bg-emphasis active:bg-surface-200 dark:active:bg-surface-700 cursor-pointer rounded-lg transition-all select-none">
-                            <i class="pi pi-sign-in text-lg w-7 h-7 flex items-center justify-center"></i>
+                            <svg pIcon [icon]="signIn" class="text-lg w-7 h-7 flex items-center justify-center"></svg>
                             <div class="font-medium leading-normal flex-1 text-left">Log out</div>
                         </button>
                     </div>
                     <p-divider />
                     <div class="w-full flex items-center gap-2 text-color p-2 bg-transparent cursor-pointer rounded-lg transition-all select-none">
-                        <i
-                            class="pi text-lg w-7 h-7 flex items-center justify-center"
-                            [ngClass]="{
-                                'pi-moon': !darkMode,
-                                'pi-sun': darkMode
-                            }"
-                        ></i>
+                        <span class="text-lg w-7 h-7 flex items-center justify-center"><svg pIcon [icon]="darkMode ? sun : moon"></svg></span>
                         <label for="cards-dark-mode" class="font-medium leading-normal flex-1 text-left cursor-pointer">Switch to {{ darkMode ? 'Light' : 'Dark' }}</label>
                         <p-toggle-switch [(ngModel)]="darkMode" inputId="cards-dark-mode" />
                     </div>
@@ -158,26 +155,19 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                                 <div class="text-2xl text-color font-medium">Data Analyst</div>
                                 <div class="mt-2 text-color">Data Insights Ltd.</div>
                             </div>
-                            <p-button
-                                (click)="jobApplication = !jobApplication"
-                                [icon]="jobApplication ? 'pi pi-bookmark-fill' : 'pi pi-bookmark'"
-                                [ariaLabel]="jobApplication ? 'Remove job from bookmarks' : 'Bookmark job'"
-                                severity="secondary"
-                                outlined
-                                rounded
-                            />
+                            <p-button (click)="jobApplication = !jobApplication" [icon]="jobApplication ? bookmarkSolid : bookmark" [ariaLabel]="jobApplication ? 'Remove job from bookmarks' : 'Bookmark job'" severity="secondary" outlined rounded />
                         </div>
                         <div class="flex flex-wrap gap-1 items-center justify-between">
                             <div class="flex items-center gap-2 whitespace-nowrap text-muted-color">
-                                <i class="pi pi-users text-xl"></i>
+                                <svg pIcon [icon]="users" class="text-xl"></svg>
                                 <div class="font-medium leading-none">Senior</div>
                             </div>
                             <div class="flex items-center gap-2 whitespace-nowrap text-muted-color">
-                                <i class="pi pi-stopwatch text-xl"></i>
+                                <svg pIcon [icon]="stopwatch" class="text-xl"></svg>
                                 <div class="font-medium leading-none">Full-Time</div>
                             </div>
                             <div class="flex items-center gap-2 whitespace-nowrap text-muted-color">
-                                <i class="pi pi-money-bill text-xl"></i>
+                                <svg pIcon [icon]="moneyBill" class="text-xl"></svg>
                                 <div class="font-medium leading-none">$80,000</div>
                             </div>
                         </div>
@@ -199,7 +189,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                             </div>
                             <div class="flex items-center gap-2">
                                 <div class="font-medium leading-6">12 Applicants</div>
-                                <i class="pi pi-arrow-right"></i>
+                                <svg pIcon [icon]="arrowRight"></svg>
                             </div>
                         </button>
                     </div>
@@ -208,9 +198,9 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
             <div class="flex-1 flex flex-col gap-6">
                 <div class="border border-surface rounded-3xl p-6 flex flex-col gap-6">
                     <div class="flex items-center gap-2 text-color">
-                        <i class="pi pi-cloud-upload text-xl"></i>
+                        <svg pIcon [icon]="cloudUpload" class="text-xl"></svg>
                         <div class="flex-1 font-medium leading-6">Upload Files</div>
-                        <p-button icon="pi pi-times" ariaLabel="Close upload" text rounded />
+                        <p-button [icon]="times" ariaLabel="Close upload" text rounded />
                     </div>
                     <div>
                         <label for="document-name" class="text-color font-medium leading-6">Document Name </label>
@@ -222,13 +212,13 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                             <ng-template #header let-chooseCallback="chooseCallback" let-clearCallback="clearCallback" let-uploadCallback="uploadCallback">
                                 <div *ngIf="files.length > 0 || uploadedFiles.length > 0" class="flex w-full flex-wrap justify-between items-center flex-1 gap-4 border-b border-surface pb-4">
                                     <div class="flex gap-2">
-                                        <p-button (click)="chooseCallback()" icon="pi pi-images" ariaLabel="Choose files" rounded outlined severity="secondary"></p-button>
-                                        <p-button (click)="uploadEvent(uploadCallback)" icon="pi pi-cloud-upload" ariaLabel="Upload files" rounded outlined severity="success" [disabled]="!files || files.length === 0"></p-button>
-                                        <p-button (click)="clearCallback()" icon="pi pi-times" ariaLabel="Clear files" rounded outlined severity="danger" [disabled]="!files || files.length === 0"></p-button>
+                                        <p-button (click)="chooseCallback()" [icon]="images" ariaLabel="Choose files" rounded outlined severity="secondary"></p-button>
+                                        <p-button (click)="uploadEvent(uploadCallback)" [icon]="cloudUpload" ariaLabel="Upload files" rounded outlined severity="success" [disabled]="!files || files.length === 0"></p-button>
+                                        <p-button (click)="clearCallback()" [icon]="times" ariaLabel="Clear files" rounded outlined severity="danger" [disabled]="!files || files.length === 0"></p-button>
                                     </div>
                                 </div>
                                 <div *ngIf="files.length <= 0 && uploadedFiles.length <= 0" class="flex flex-col items-center justify-center p-6 cursor-pointer" (click)="chooseCallback()">
-                                    <i class="pi pi-cloud-upload text-4xl text-color"></i>
+                                    <svg pIcon [icon]="cloudUpload" class="text-4xl text-color"></svg>
                                     <div class="text-sm text-color font-medium mt-2">Click to upload <span class="text-muted-color">or and drop</span></div>
                                     <p class="mt-2 mb-0 text-sm text-muted-color text-center">PDF, JPG, PNG, JPEG, DOC, CSV, XML, XMLX, XLS, XLSX (max 10MB)</p>
                                 </div>
@@ -246,7 +236,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                                             <span class="text-sm text-muted-color">{{ formatSize(file.size) }}</span>
                                             <div class="grow flex flex-col gap-2 justify-end">
                                                 <p-badge value="Pending" severity="warn" />
-                                                <p-button icon="pi pi-times text-sm leading-none" (click)="onRemoveTemplatingFile(file, removeCallback, i)" class="text-sm! leading-none!" label="Cancel" text severity="danger" />
+                                                <p-button [icon]="times" (click)="onRemoveTemplatingFile(file, removeCallback, i)" class="text-sm! leading-none!" label="Cancel" text severity="danger" />
                                             </div>
                                         </div>
                                     </div>
@@ -263,7 +253,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                                             <span class="text-sm text-muted-color">{{ formatSize(file.size) }}</span>
                                             <div class="grow flex flex-col gap-2 justify-end">
                                                 <p-badge value="Completed" class="mt-3" severity="success" />
-                                                <p-button icon="pi pi-times text-sm leading-none" class="text-sm! leading-none!" label="Cancel" text severity="danger" />
+                                                <p-button [icon]="times" class="text-sm! leading-none!" label="Cancel" text severity="danger" />
                                             </div>
                                         </div>
                                     </div>
@@ -277,7 +267,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                     </div>
                     <div class="flex items-center gap-2">
                         <label *ngFor="let permission of permissions" [for]="permission.key" class="cursor-pointer flex-1 flex items-center gap-1 p-2 rounded-border border border-surface hover:bg-emphasis transition-all select-none">
-                            <i class="text-color" [ngClass]="permission.icon"></i>
+                            <svg pIcon [icon]="permission.icon" class="text-color"></svg>
                             <div class="flex-1 text-sm leading-5 text-color">{{ permission.name }}</div>
                             <p-radio-button [(ngModel)]="selectedPermission" [inputId]="permission.key" variant="filled" name="dynamic" [value]="permission.name" />
                         </label>
@@ -306,7 +296,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                             <p-avatar image="/demo/landing/apps/avatar10.jpg" shape="circle" class="rounded-lg overflow-hidden" />
                             <p-avatar image="/demo/landing/apps/avatar12.jpg" shape="circle" class="rounded-lg overflow-hidden" />
                         </div>
-                        <p-button icon="pi pi-arrow-up-right" ariaLabel="Open avatars" rounded text />
+                        <p-button [icon]="arrowUpRight" ariaLabel="Open avatars" rounded text />
                     </div>
                     <div class="text-2xl font-medium text-color mt-6 leading-8">That's your avatar</div>
                     <div class="leading-6 text-muted-color mt-2">Easy to use! place it, watch it.</div>
@@ -314,7 +304,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                 <div class="border border-surface rounded-3xl p-6 flex flex-col gap-6">
                     <div class="flex items-center justify-between gap-2">
                         <div class="text-2xl font-medium leading-8 flex-1">Add Member</div>
-                        <p-button icon="pi pi-times" ariaLabel="Close add member" rounded text severity="secondary" />
+                        <p-button [icon]="times" ariaLabel="Close add member" rounded text severity="secondary" />
                     </div>
                     <div>
                         <label id="member-email-label" for="member-email" class="block text-muted-color leading-6">Email</label>
@@ -367,32 +357,32 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                     <p-select-button [(ngModel)]="userProfiles" [options]="userProfilesOptions" class="w-full" styleClass="flex-1 w-full" />
                     <div class="flex flex-col gap-4 mt-6">
                         <div class="flex items-center gap-3">
-                            <i class="pi pi-volume-down text-color text-xl"></i>
+                            <svg pIcon [icon]="volumeDown" class="text-color text-xl"></svg>
                             <label for="profile-sound" class="leading-6 text-color flex-1">Sound</label>
                             <p-toggle-switch [(ngModel)]="userProfilesValues[0]" inputId="profile-sound" />
                         </div>
                         <div class="flex items-center gap-3">
-                            <i class="pi pi-wifi text-color text-xl"></i>
+                            <svg pIcon [icon]="wifi" class="text-color text-xl"></svg>
                             <label for="profile-wi-fi" class="leading-6 text-color flex-1">Wi-Fi</label>
                             <p-toggle-switch [(ngModel)]="userProfilesValues[1]" inputId="profile-wi-fi" />
                         </div>
                         <div class="flex items-center gap-3">
-                            <i class="pi pi-moon text-color text-xl"></i>
+                            <svg pIcon [icon]="moon" class="text-color text-xl"></svg>
                             <label for="profile-dark-mode" class="leading-6 text-color flex-1">Dark Mode</label>
                             <p-toggle-switch [(ngModel)]="userProfilesValues[2]" inputId="profile-dark-mode" />
                         </div>
                         <div class="flex items-center gap-3">
-                            <i class="pi pi-map-marker text-color text-xl"></i>
+                            <svg pIcon [icon]="mapMarker" class="text-color text-xl"></svg>
                             <label for="profile-location-services" class="leading-6 text-color flex-1">Location Services</label>
                             <p-toggle-switch [(ngModel)]="userProfilesValues[3]" inputId="profile-location-services" />
                         </div>
                         <div class="flex items-center gap-3">
-                            <i class="pi pi-shield text-color text-xl"></i>
+                            <svg pIcon [icon]="shield" class="text-color text-xl"></svg>
                             <label for="profile-privacy-settings" class="leading-6 text-color flex-1">Privacy Settings</label>
                             <p-toggle-switch [(ngModel)]="userProfilesValues[4]" inputId="profile-privacy-settings" />
                         </div>
                         <div class="flex items-center gap-3">
-                            <i class="pi pi-sync text-color text-xl"></i>
+                            <svg pIcon [icon]="sync" class="text-color text-xl"></svg>
                             <label for="profile-auto-update" class="leading-6 text-color flex-1">Auto Update</label>
                             <p-toggle-switch [(ngModel)]="userProfilesValues[5]" inputId="profile-auto-update" />
                         </div>
@@ -460,6 +450,28 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CardsApp {
+    bookmarkSolid = bookmarkSolid;
+    bookmark = bookmark;
+    sun = sun;
+    bell = bell;
+    envelope = envelope;
+    cog = cog;
+    sync = sync;
+    signIn = signIn;
+    users = users;
+    stopwatch = stopwatch;
+    moneyBill = moneyBill;
+    arrowRight = arrowRight;
+    cloudUpload = cloudUpload;
+    times = times;
+    images = images;
+    arrowUpRight = arrowUpRight;
+    volumeDown = volumeDown;
+    wifi = wifi;
+    moon = moon;
+    mapMarker = mapMarker;
+    shield = shield;
+
     files = [];
 
     uploadedFiles: any[] = [];
@@ -537,8 +549,8 @@ export class CardsApp {
         ];
 
         this.permissions = [
-            { name: 'Everyone', icon: 'pi pi-globe', key: 'E' },
-            { name: 'Admins only', icon: 'pi pi-users', key: 'A' }
+            { name: 'Everyone', icon: globe, key: 'E' },
+            { name: 'Admins only', icon: users, key: 'A' }
         ];
     }
 

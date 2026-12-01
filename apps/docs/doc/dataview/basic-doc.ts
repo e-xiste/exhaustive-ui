@@ -7,11 +7,13 @@ import { Component, inject, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DataViewModule } from '@exhaustive-ui/core/dataview';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { heart, shoppingCart, starSolid } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'basic-doc',
     standalone: true,
-    imports: [CommonModule, DataViewModule, ButtonModule, TagModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, DataViewModule, ButtonModule, TagModule, AppCode, AppDocSectionText],
     providers: [ProductService],
     template: `
         <app-docsectiontext>
@@ -39,15 +41,15 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                                                 style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)"
                                             >
                                                 <span class="text-surface-900 dark:text-surface-0 font-medium text-sm">{{ item.rating }}</span>
-                                                <i class="pi pi-star-fill text-yellow-500"></i>
+                                                <svg pIcon [icon]="starSolid" class="text-yellow-500"></svg>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="flex flex-col md:items-end gap-8">
                                         <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">{{ '$' + item.price }}</span>
                                         <div class="flex flex-row-reverse md:flex-row gap-2">
-                                            <p-button icon="pi pi-heart" ariaLabel="Add to favorites" [outlined]="true" />
-                                            <p-button icon="pi pi-shopping-cart" class="flex-auto md:flex-initial whitespace-nowrap" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" />
+                                            <p-button [icon]="heart" ariaLabel="Add to favorites" [outlined]="true" />
+                                            <p-button [icon]="shoppingCart" class="flex-auto md:flex-initial whitespace-nowrap" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" />
                                         </div>
                                     </div>
                                 </div>
@@ -61,6 +63,10 @@ import { TagModule } from '@exhaustive-ui/core/tag';
     `
 })
 export class BasicDoc {
+    starSolid = starSolid;
+    heart = heart;
+    shoppingCart = shoppingCart;
+
     products = signal<any>([]);
 
     productService = inject(ProductService);

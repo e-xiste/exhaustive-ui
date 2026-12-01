@@ -4,11 +4,13 @@ import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/co
 import { TagModule } from '@exhaustive-ui/core/tag';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { userPlus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [CommandPaletteModule, AvatarModule, TagModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CommandPaletteModule, AvatarModule, TagModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -46,7 +48,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     }
                 </ng-template>
                 <ng-template #empty let-query="query">
-                    <span class="flex flex-col items-center gap-2"><i class="pi pi-user-plus text-xl" aria-hidden="true"></i>Nobody named “{{ query }}” yet.</span>
+                    <span class="flex flex-col items-center gap-2"><svg pIcon [icon]="userPlus" class="text-xl" aria-hidden="true"></svg>Nobody named “{{ query }}” yet.</span>
                 </ng-template>
                 <ng-template #footer let-count="count">
                     <span class="flex-1">{{ count }} people</span>
@@ -58,6 +60,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class TemplateDoc {
+    userPlus = userPlus;
+
     items: CommandPaletteItem[] = [
         {
             label: 'Design',

@@ -3,11 +3,13 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ImageCropperModule } from '@exhaustive-ui/core/imagecropper';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { exclamationCircle, image as imageIcon, spinner as spinnerIcon } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [ButtonModule, ImageCropperModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, ButtonModule, ImageCropperModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -23,15 +25,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </div>
             <p-image-cropper [src]="src()" ariaLabel="Crop with templates">
                 <ng-template #empty>
-                    <i class="pi pi-image !text-3xl" aria-hidden="true"></i>
+                    <svg pIcon [icon]="imageIcon" class="!text-3xl" aria-hidden="true"></svg>
                     <span>Choose a photo to crop</span>
                 </ng-template>
                 <ng-template #loading>
-                    <i class="pi pi-spin pi-spinner !text-2xl" aria-hidden="true"></i>
+                    <svg pIcon [icon]="spinnerIcon" spin class="!text-2xl" aria-hidden="true"></svg>
                     <span>Preparing the photo…</span>
                 </ng-template>
                 <ng-template #error let-reload="reload">
-                    <i class="pi pi-exclamation-circle !text-3xl" aria-hidden="true"></i>
+                    <svg pIcon [icon]="exclamationCircle" class="!text-3xl" aria-hidden="true"></svg>
                     <span>This photo is not available.</span>
                     <p-button label="Try again" size="small" severity="secondary" (onClick)="reload()" />
                 </ng-template>
@@ -41,5 +43,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class TemplateDoc {
+    imageIcon = imageIcon;
+    spinnerIcon = spinnerIcon;
+    exclamationCircle = exclamationCircle;
+
     src = signal<string | null>(null);
 }

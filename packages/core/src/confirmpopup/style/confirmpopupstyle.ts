@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { style } from '@exhaustive-ui/styles/confirmpopup';
 import { BaseStyle } from '@exhaustive-ui/core/base';
+import { iconClass } from '@exhaustive-ui/core/icon';
 
 const classes = {
     root: () => ['p-confirmpopup p-component'],
     content: 'p-confirmpopup-content',
-    icon: ({ instance }) => ['p-confirmpopup-icon', instance.confirmation?.icon],
+    icon: ({ instance }) => ['p-confirmpopup-icon', iconClass(instance.confirmation()?.icon)],
     message: 'p-confirmpopup-message',
     footer: 'p-confirmpopup-footer',
     pcRejectButton: 'p-confirmpopup-reject-button',

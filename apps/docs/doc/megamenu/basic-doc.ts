@@ -3,6 +3,7 @@ import { MegaMenuItem } from '@exhaustive-ui/core/api';
 import { MegaMenuModule } from '@exhaustive-ui/core/megamenu';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { box, clock, mobile } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'basic-doc',
@@ -25,7 +26,7 @@ export class BasicDoc implements OnInit {
         this.items = [
             {
                 label: 'Furniture',
-                icon: 'pi pi-box',
+                icon: box,
                 items: [
                     [
                         {
@@ -59,7 +60,7 @@ export class BasicDoc implements OnInit {
             },
             {
                 label: 'Electronics',
-                icon: 'pi pi-mobile',
+                icon: mobile,
                 items: [
                     [
                         {
@@ -89,7 +90,7 @@ export class BasicDoc implements OnInit {
             },
             {
                 label: 'Sports',
-                icon: 'pi pi-clock',
+                icon: clock,
                 items: [
                     [
                         {

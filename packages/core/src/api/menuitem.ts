@@ -1,4 +1,5 @@
 import { QueryParamsHandling } from '@angular/router';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { MegaMenuItem } from './megamenuitem';
 import { TooltipOptions } from './tooltipoptions';
 
@@ -12,9 +13,9 @@ export interface MenuItem {
      */
     label?: string;
     /**
-     * Icon of the item.
+     * Icon of the item: a CSS class such as `pi pi-check`, or an icon of `@exhaustive-ui/icons` such as `check`, drawn inline as an svg.
      */
-    icon?: string;
+    icon?: IconValue;
     /**
      * Callback to execute when item is clicked.
      */

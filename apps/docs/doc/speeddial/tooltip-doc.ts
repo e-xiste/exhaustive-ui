@@ -6,6 +6,7 @@ import { AppCode } from '@/components/doc/app.code';
 import { SpeedDialModule } from '@exhaustive-ui/core/speeddial';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { RouterModule } from '@angular/router';
+import { externalLink, pencil, refresh, trash, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'tooltip-doc',
@@ -38,35 +39,35 @@ export class TooltipDoc implements OnInit {
         this.items = [
             {
                 label: 'Add',
-                icon: 'pi pi-pencil',
+                icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
                 label: 'Update',
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-trash',
+                icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }
             },
             {
                 label: 'Upload',
-                icon: 'pi pi-upload',
+                icon: upload,
                 command: () => {
                     this.router.navigate(['/fileupload']);
                 }
             },
             {
                 label: 'Angular.dev',
-                icon: 'pi pi-external-link',
+                icon: externalLink,
                 target: '_blank',
                 url: 'https://angular.dev'
             }

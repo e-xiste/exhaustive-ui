@@ -95,7 +95,7 @@
                 border-color: var(--primary-color);
             }
 
-            i, span {
+            i, span, svg {
                 color: var(--text-color);
             }
         }
@@ -108,7 +108,8 @@
         .config-item {
             background-color: var(--primary-color);
 
-            i {
+            i,
+            svg {
                 color: var(--primary-contrast-color);
             }
         }

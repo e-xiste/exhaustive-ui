@@ -3,6 +3,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { play } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'placement-doc',
@@ -17,13 +18,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-6">
             <div id="tour-placement-target" class="flex items-center justify-center w-40 h-24 rounded-border bg-primary text-primary-contrast font-semibold">Target</div>
-            <p-button label="Show the placements" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button label="Show the placements" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible" />
         </div>
         <app-code></app-code>
     `
 })
 export class PlacementDoc {
+    play = play;
+
     visible = false;
 
     steps: TourStep[] = [

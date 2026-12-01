@@ -1,5 +1,6 @@
 import { Type } from '@angular/core';
 import type { DialogPassThrough } from '@exhaustive-ui/core/types/dialog';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 
 /**
  * Dialogs can be created dynamically with any component as the content using a DialogService.
@@ -137,15 +138,15 @@ export class DynamicDialogConfig<DataType = any, InputValuesType extends Record<
      */
     maximizable?: boolean = false;
     /**
-     * Name of the maximize icon.
+     * Icon of the maximize button: a CSS class such as `pi pi-window-maximize`, or an icon of `@exhaustive-ui/icons` such as `windowMaximize`, drawn inline as an svg.
      * @group Props
      */
-    maximizeIcon?: string;
+    maximizeIcon?: IconValue;
     /**
-     * Name of the minimize icon.
+     * Icon of the minimize button: a CSS class such as `pi pi-window-minimize`, or an icon of `@exhaustive-ui/icons` such as `windowMinimize`, drawn inline as an svg.
      * @group Props
      */
-    minimizeIcon?: string;
+    minimizeIcon?: IconValue;
     /**
      * Position of the dialog, options are "center", "top", "bottom", "left", "right", "topleft", "topright", "bottomleft" or "bottomright".
      * @group Props

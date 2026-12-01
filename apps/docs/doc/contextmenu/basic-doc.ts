@@ -3,6 +3,7 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { copy, fileEdit } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'basic-doc',
@@ -27,8 +28,8 @@ export class BasicDoc implements OnInit {
 
     ngOnInit() {
         this.items = [
-            { label: 'Copy', icon: 'pi pi-copy' },
-            { label: 'Rename', icon: 'pi pi-file-edit' }
+            { label: 'Copy', icon: copy },
+            { label: 'Rename', icon: fileEdit }
         ];
     }
 }

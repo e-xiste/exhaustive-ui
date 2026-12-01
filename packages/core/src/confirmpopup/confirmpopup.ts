@@ -30,6 +30,7 @@ import { Bind } from '@exhaustive-ui/core/bind';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { blockBodyScroll, ConnectedOverlayScrollHandler, unblockBodyScroll } from '@exhaustive-ui/core/dom';
 import { FocusTrap } from '@exhaustive-ui/core/focustrap';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import { ConfirmPopupContentTemplateContext, ConfirmPopupHeadlessTemplateContext, ConfirmPopupPassThrough } from '@exhaustive-ui/core/types/confirmpopup';
@@ -45,7 +46,7 @@ const CONFIRMPOPUP_INSTANCE = new InjectionToken<ConfirmPopup>('CONFIRMPOPUP_INS
  */
 @Component({
     selector: 'p-confirm-popup, p-confirmpopup',
-    imports: [CommonModule, SharedModule, ButtonModule, FocusTrap, Bind, MotionModule],
+    imports: [CommonModule, SharedModule, ButtonModule, FocusTrap, Bind, MotionModule, SvgIcon],
     providers: [ConfirmPopupStyle, { provide: CONFIRMPOPUP_INSTANCE, useExisting: ConfirmPopup }, { provide: PARENT_INSTANCE, useExisting: ConfirmPopup }],
     hostDirectives: [Bind],
     template: `
@@ -72,7 +73,11 @@ const CONFIRMPOPUP_INSTANCE = new InjectionToken<ConfirmPopup>('CONFIRMPOPUP_INS
                             <ng-container *ngTemplateOutlet="contentTemplate() || _contentTemplate(); context: { $implicit: confirmation() }"></ng-container>
                         } @else {
                             @if (confirmation()?.icon) {
-                                <i [pBind]="ptm('icon')" [class]="cx('icon')"></i>
+                                @if (iconData(confirmation()?.icon); as data) {
+                                    <svg pIcon [icon]="data" [pBind]="ptm('icon')" [class]="cx('icon')"></svg>
+                                } @else {
+                                    <i [pBind]="ptm('icon')" [class]="cx('icon')"></i>
+                                }
                             }
                             <span [pBind]="ptm('message')" [class]="cx('message')">{{ confirmation()?.message }}</span>
                         }
@@ -95,7 +100,11 @@ const CONFIRMPOPUP_INSTANCE = new InjectionToken<ConfirmPopup>('CONFIRMPOPUP_INS
                             >
                                 <ng-template #icon>
                                     @if (confirmation()?.rejectIcon && !rejectIconTemplate() && !_rejectIconTemplate()) {
-                                        <i [class]="confirmation()?.rejectIcon"></i>
+                                        @if (iconData(confirmation()?.rejectIcon); as data) {
+                                            <svg pIcon [icon]="data"></svg>
+                                        } @else {
+                                            <i [class]="confirmation()?.rejectIcon"></i>
+                                        }
                                     }
                                     <ng-template *ngTemplateOutlet="rejectIconTemplate() || _rejectIconTemplate()"></ng-template>
                                 </ng-template>
@@ -117,7 +126,11 @@ const CONFIRMPOPUP_INSTANCE = new InjectionToken<ConfirmPopup>('CONFIRMPOPUP_INS
                             >
                                 <ng-template #icon>
                                     @if (confirmation()?.acceptIcon && !acceptIconTemplate() && !_acceptIconTemplate()) {
-                                        <i [class]="confirmation()?.acceptIcon"></i>
+                                        @if (iconData(confirmation()?.acceptIcon); as data) {
+                                            <svg pIcon [icon]="data"></svg>
+                                        } @else {
+                                            <i [class]="confirmation()?.acceptIcon"></i>
+                                        }
                                     }
                                     <ng-template *ngTemplateOutlet="acceptIconTemplate() || _acceptIconTemplate()"></ng-template>
                                 </ng-template>
@@ -140,6 +153,8 @@ export class ConfirmPopup extends BaseComponent<ConfirmPopupPassThrough> {
     document = inject<Document>(DOCUMENT);
 
     componentName = 'ConfirmPopup';
+
+    protected readonly iconData = iconData;
 
     $pcConfirmPopup: ConfirmPopup | undefined = inject(CONFIRMPOPUP_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
 

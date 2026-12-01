@@ -2,6 +2,7 @@ import { TemplateRef } from '@angular/core';
 import type { PassThrough, PassThroughOption } from '@exhaustive-ui/core/api';
 import type { DialogPassThrough } from '@exhaustive-ui/core/types/dialog';
 import type { VirtualScrollerPassThrough } from '@exhaustive-ui/core/types/scroller';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 
 /**
  * Custom pass-through(pt) options.
@@ -153,9 +154,9 @@ export interface CommandPaletteItem {
      */
     description?: string;
     /**
-     * Icon class of the command, `pi pi-file` for instance.
+     * Icon of the command: a CSS class such as `pi pi-file`, or an icon of `@exhaustive-ui/icons` such as `file`, drawn inline as an svg.
      */
-    icon?: string;
+    icon?: IconValue;
     /**
      * Other words that find the command, such as synonyms. They are searched but not shown.
      */

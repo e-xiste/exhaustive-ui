@@ -8,6 +8,7 @@ import { MenuItem, MessageService, TreeNode } from '@exhaustive-ui/core/api';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { TreeTableModule } from '@exhaustive-ui/core/treetable';
+import { search, sort } from '@exhaustive-ui/icons/round';
 
 interface Column {
     field: string;
@@ -88,8 +89,8 @@ export class ContextMenuDoc {
         ];
 
         this.items = [
-            { label: 'View', icon: 'pi pi-search', command: (event) => this.viewFile(this.selectedNode) },
-            { label: 'Toggle', icon: 'pi pi-sort', command: (event) => this.toggleFile(this.selectedNode) }
+            { label: 'View', icon: search, command: (event) => this.viewFile(this.selectedNode) },
+            { label: 'Toggle', icon: sort, command: (event) => this.toggleFile(this.selectedNode) }
         ];
     }
 

@@ -3,6 +3,7 @@ import { DrawerModule } from '@exhaustive-ui/core/drawer';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { arrowRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'basic-doc',
@@ -19,11 +20,13 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     consequat.
                 </p>
             </p-drawer>
-            <p-button (click)="visible = true" icon="pi pi-arrow-right" ariaLabel="Open drawer" />
+            <p-button (click)="visible = true" [icon]="arrowRight" ariaLabel="Open drawer" />
         </div>
         <app-code></app-code>
     `
 })
 export class BasicDoc {
+    arrowRight = arrowRight;
+
     visible: boolean = false;
 }

@@ -26,6 +26,7 @@ import { equals, findLast, findSingle, focus, getAttribute, isEmpty, isNotEmpty,
 import { MenuItem, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { iconClass, iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { ChevronDownIcon, ChevronRightIcon } from '@exhaustive-ui/core/icons';
 import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Ripple } from '@exhaustive-ui/core/ripple';
@@ -42,7 +43,7 @@ const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INS
 @Component({
     changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'ul[pPanelMenuSub]',
-    imports: [CommonModule, RouterModule, Ripple, TooltipModule, ChevronDownIcon, ChevronRightIcon, SharedModule, BindModule, MotionModule],
+    imports: [CommonModule, RouterModule, Ripple, TooltipModule, ChevronDownIcon, ChevronRightIcon, SharedModule, BindModule, MotionModule, SvgIcon],
     template: `
         @for (processedItem of items(); track processedItem.key; let index = $index) {
             @if (processedItem.separator) {
@@ -89,7 +90,7 @@ const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INS
                                             @if (isItemActive(processedItem)) {
                                                 <svg
                                                     data-p-icon="chevron-down"
-                                                    [class]="cn(cx('submenuIcon'), getItemProp(processedItem, 'icon'))"
+                                                    [class]="cn(cx('submenuIcon'), iconClass(getItemProp(processedItem, 'icon')))"
                                                     [ngStyle]="getItemProp(processedItem, 'iconStyle')"
                                                     [pBind]="getPTOptions(processedItem, index, 'submenuIcon')"
                                                 />
@@ -97,7 +98,7 @@ const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INS
                                             @if (!isItemActive(processedItem)) {
                                                 <svg
                                                     data-p-icon="chevron-right"
-                                                    [class]="cn(cx('submenuIcon'), getItemProp(processedItem, 'icon'))"
+                                                    [class]="cn(cx('submenuIcon'), iconClass(getItemProp(processedItem, 'icon')))"
                                                     [ngStyle]="getItemProp(processedItem, 'iconStyle')"
                                                     [pBind]="getPTOptions(processedItem, index, 'submenuIcon')"
                                                 />
@@ -106,11 +107,21 @@ const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INS
                                         <ng-template *ngTemplateOutlet="panelMenu.submenuIconTemplate() || panelMenu._submenuIconTemplate()"></ng-template>
                                     }
                                     @if (processedItem.icon) {
-                                        <span
-                                            [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
-                                            [ngStyle]="getItemProp(processedItem, 'iconStyle')"
-                                            [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
-                                        ></span>
+                                        @if (iconData(getItemProp(processedItem, 'icon')); as data) {
+                                            <svg
+                                                pIcon
+                                                [icon]="data"
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            ></svg>
+                                        } @else {
+                                            <span
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            ></span>
+                                        }
                                     }
                                     @if (processedItem.item?.escape !== false) {
                                         <span [class]="cn(cx('itemLabel'), getItemProp(processedItem, 'labelClass'))" [ngStyle]="getItemProp(processedItem, 'labelStyle')" [pBind]="getPTOptions(processedItem, index, 'itemLabel')">{{
@@ -155,7 +166,7 @@ const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INS
                                             @if (isItemActive(processedItem)) {
                                                 <svg
                                                     data-p-icon="chevron-down"
-                                                    [class]="cn(cx('submenuIcon'), getItemProp(processedItem, 'icon'))"
+                                                    [class]="cn(cx('submenuIcon'), iconClass(getItemProp(processedItem, 'icon')))"
                                                     [ngStyle]="getItemProp(processedItem, 'iconStyle')"
                                                     [pBind]="getPTOptions(processedItem, index, 'submenuIcon')"
                                                 />
@@ -163,7 +174,7 @@ const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INS
                                             @if (!isItemActive(processedItem)) {
                                                 <svg
                                                     data-p-icon="chevron-right"
-                                                    [class]="cn(cx('submenuIcon'), getItemProp(processedItem, 'icon'))"
+                                                    [class]="cn(cx('submenuIcon'), iconClass(getItemProp(processedItem, 'icon')))"
                                                     [ngStyle]="getItemProp(processedItem, 'iconStyle')"
                                                     [pBind]="getPTOptions(processedItem, index, 'submenuIcon')"
                                                 />
@@ -172,11 +183,21 @@ const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INS
                                         <ng-template *ngTemplateOutlet="panelMenu.submenuIconTemplate() || panelMenu._submenuIconTemplate()"></ng-template>
                                     }
                                     @if (processedItem.icon) {
-                                        <span
-                                            [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
-                                            [ngStyle]="getItemProp(processedItem, 'iconStyle')"
-                                            [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
-                                        ></span>
+                                        @if (iconData(getItemProp(processedItem, 'icon')); as data) {
+                                            <svg
+                                                pIcon
+                                                [icon]="data"
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            ></svg>
+                                        } @else {
+                                            <span
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            ></span>
+                                        }
                                     }
                                     @if (getItemProp(processedItem, 'label')) {
                                         <span
@@ -238,6 +259,9 @@ const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INS
     hostDirectives: [Bind]
 })
 export class PanelMenuSub extends BaseComponent {
+    protected readonly iconData = iconData;
+    protected readonly iconClass = iconClass;
+
     hostName = 'PanelMenu';
 
     panelId = input<string | undefined>(undefined);
@@ -811,7 +835,7 @@ export class PanelMenuList extends BaseComponent {
  */
 @Component({
     selector: 'p-panel-menu, p-panelMenu, p-panelmenu',
-    imports: [CommonModule, PanelMenuList, RouterModule, Ripple, TooltipModule, ChevronDownIcon, ChevronRightIcon, SharedModule, BindModule, MotionModule],
+    imports: [CommonModule, PanelMenuList, RouterModule, Ripple, TooltipModule, ChevronDownIcon, ChevronRightIcon, SharedModule, BindModule, MotionModule, SvgIcon],
     template: `
         @for (item of model(); track $index; let f = $first; let l = $last; let i = $index) {
             @if (isItemVisible(item)) {
@@ -861,7 +885,11 @@ export class PanelMenuList extends BaseComponent {
                                             <ng-template *ngTemplateOutlet="headerIconTemplate() || _headerIconTemplate()"></ng-template>
                                         }
                                         @if (item.icon) {
-                                            <span [class]="cn(cx('headerIcon'), item.icon, getItemProp(item, 'iconClass'))" [ngStyle]="getItemProp(item, 'iconStyle')" [pBind]="getPTOptions('headerIcon', item, i)"></span>
+                                            @if (iconData(item.icon); as data) {
+                                                <svg pIcon [icon]="data" [class]="cn(cx('headerIcon'), getItemProp(item, 'iconClass'))" [ngStyle]="getItemProp(item, 'iconStyle')" [pBind]="getPTOptions('headerIcon', item, i)"></svg>
+                                            } @else {
+                                                <span [class]="cn(cx('headerIcon'), item.icon, getItemProp(item, 'iconClass'))" [ngStyle]="getItemProp(item, 'iconStyle')" [pBind]="getPTOptions('headerIcon', item, i)"></span>
+                                            }
                                         }
                                         @if (getItemProp(item, 'escape') !== false) {
                                             <span [class]="cn(cx('headerLabel'), getItemProp(item, 'labelClass'))" [ngStyle]="getItemProp(item, 'labelStyle')" [pBind]="getPTOptions('headerLabel', item, i)">{{ getItemProp(item, 'label') }}</span>
@@ -913,7 +941,11 @@ export class PanelMenuList extends BaseComponent {
                                         <ng-template *ngTemplateOutlet="headerIconTemplate() || _headerIconTemplate()"></ng-template>
                                     }
                                     @if (item.icon) {
-                                        <span [class]="cn(cx('headerIcon'), item.icon, getItemProp(item, 'iconClass'))" [ngStyle]="getItemProp(item, 'iconStyle')" [pBind]="getPTOptions('headerIcon', item, i)"></span>
+                                        @if (iconData(item.icon); as data) {
+                                            <svg pIcon [icon]="data" [class]="cn(cx('headerIcon'), getItemProp(item, 'iconClass'))" [ngStyle]="getItemProp(item, 'iconStyle')" [pBind]="getPTOptions('headerIcon', item, i)"></svg>
+                                        } @else {
+                                            <span [class]="cn(cx('headerIcon'), item.icon, getItemProp(item, 'iconClass'))" [ngStyle]="getItemProp(item, 'iconStyle')" [pBind]="getPTOptions('headerIcon', item, i)"></span>
+                                        }
                                     }
                                     @if (getItemProp(item, 'escape') !== false) {
                                         <span [class]="cn(cx('headerLabel'), getItemProp(item, 'labelClass'))" [ngStyle]="getItemProp(item, 'labelStyle')" [pBind]="getPTOptions('headerLabel', item, i)">{{ getItemProp(item, 'label') }}</span>
@@ -967,6 +999,8 @@ export class PanelMenuList extends BaseComponent {
     hostDirectives: [Bind]
 })
 export class PanelMenu extends BaseComponent<PanelMenuPassThrough> {
+    protected readonly iconData = iconData;
+
     componentName = 'PanelMenu';
 
     /**

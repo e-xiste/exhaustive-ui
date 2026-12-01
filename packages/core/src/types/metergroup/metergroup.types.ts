@@ -1,5 +1,6 @@
 import type { TemplateRef } from '@angular/core';
 import type { PassThrough, PassThroughOption } from '@exhaustive-ui/core/api';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 
 /**
  * Custom pass-through(pt) options.
@@ -119,9 +120,9 @@ export interface MeterGroupIconTemplateContext {
      */
     $implicit: MeterItem;
     /**
-     * Icon class of the meter item.
+     * Icon of the meter item: a CSS class, or an icon of `@exhaustive-ui/icons`.
      */
-    icon: string | undefined;
+    icon: IconValue | undefined;
 }
 
 /**
@@ -173,7 +174,7 @@ export interface MeterItem {
      */
     color?: string;
     /**
-     * Icon of the meter item.
+     * Icon of the meter item: a CSS class such as `pi pi-table`, or an icon of `@exhaustive-ui/icons` such as `table`, drawn inline as an svg.
      */
-    icon?: string;
+    icon?: IconValue;
 }

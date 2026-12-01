@@ -9,6 +9,8 @@ import { InputGroupAddonModule } from '@exhaustive-ui/core/inputgroupaddon';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { CommonModule } from '@angular/common';
+import { search, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface Country {
     name: string;
@@ -18,7 +20,7 @@ interface Country {
 @Component({
     selector: 'customfilter-doc',
     standalone: true,
-    imports: [CommonModule, AppDocSectionText, AppCode, FormsModule, SelectModule, InputGroupModule, InputGroupAddonModule, ButtonModule, InputTextModule],
+    imports: [SvgIcon, CommonModule, AppDocSectionText, AppCode, FormsModule, SelectModule, InputGroupModule, InputGroupAddonModule, ButtonModule, InputTextModule],
     template: `
         <app-docsectiontext>
             <p>The filter input can be replaced with the <i>filter</i> template, which receives <i>options</i> with the <i>filter</i> and <i>reset</i> functions. The <i>filterBy</i> property is required.</p>
@@ -28,10 +30,10 @@ interface Country {
                 <ng-template #filter let-options="options">
                     <div class="flex gap-1">
                         <p-input-group (click)="$event.stopPropagation()">
-                            <p-input-group-addon><i class="pi pi-search"></i></p-input-group-addon>
+                            <p-input-group-addon><svg pIcon [icon]="search"></svg></p-input-group-addon>
                             <input type="text" pInputText placeholder="Filter" aria-label="Filter" [(ngModel)]="filterValue" (keyup)="customFilterFunction($event, options)" />
                         </p-input-group>
-                        <p-button icon="pi pi-times" (click)="resetFunction(options)" severity="secondary" ariaLabel="Reset the filter" />
+                        <p-button [icon]="times" (click)="resetFunction(options)" severity="secondary" ariaLabel="Reset the filter" />
                     </div>
                 </ng-template>
                 <ng-template #selectedItem let-selectedOption>
@@ -52,6 +54,9 @@ interface Country {
     `
 })
 export class CustomFilterDoc implements OnInit {
+    search = search;
+    times = times;
+
     countries: Country[] | undefined;
 
     selectedCountry: Country | undefined;

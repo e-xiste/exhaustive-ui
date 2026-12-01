@@ -3,11 +3,13 @@ import { FormsModule } from '@angular/forms';
 import { MentionModule, MentionSearchEvent } from '@exhaustive-ui/core/mention';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { hashtag, user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'triggers-doc',
     standalone: true,
-    imports: [FormsModule, MentionModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, FormsModule, MentionModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -19,9 +21,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p-mention [(ngModel)]="text" [triggers]="['@', '#']" [suggestions]="suggestions" (onSearch)="search($event)" [rows]="4" placeholder="Mention a user with @ or add a tag with #" ariaLabel="Post" fluid>
                 <ng-template #item let-option let-trigger="trigger">
                     @if (trigger === '#') {
-                        <i class="pi pi-hashtag" aria-hidden="true"></i>
+                        <svg pIcon [icon]="hashtag" aria-hidden="true"></svg>
                     } @else {
-                        <i class="pi pi-user" aria-hidden="true"></i>
+                        <svg pIcon [icon]="user" aria-hidden="true"></svg>
                     }
                     <span>{{ option }}</span>
                 </ng-template>
@@ -31,6 +33,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class TriggersDoc {
+    hashtag = hashtag;
+    user = user;
+
     text = '';
 
     users = ['amyelsner', 'annafali', 'asiyajavayant', 'bernardodominic', 'elwinsharvill', 'ionibowcher', 'onyamalimba', 'xuxuefeng'];

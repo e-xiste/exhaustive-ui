@@ -2,6 +2,7 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { PanelMenuModule } from '@exhaustive-ui/core/panelmenu';
+import { cog, file, inbox, plus, search, signOut, user } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'panelmenu-pt-viewer',
@@ -17,37 +18,37 @@ export class PTViewer {
     items = [
         {
             label: 'Documents',
-            icon: 'pi pi-file',
+            icon: file,
             items: [
                 {
                     label: 'New',
-                    icon: 'pi pi-plus',
+                    icon: plus,
                     shortcut: '⌘+N'
                 },
                 {
                     label: 'Search',
-                    icon: 'pi pi-search',
+                    icon: search,
                     shortcut: '⌘+S'
                 }
             ]
         },
         {
             label: 'Profile',
-            icon: 'pi pi-user',
+            icon: user,
             items: [
                 {
                     label: 'Settings',
-                    icon: 'pi pi-cog',
+                    icon: cog,
                     shortcut: '⌘+O'
                 },
                 {
                     label: 'Messages',
-                    icon: 'pi pi-inbox',
+                    icon: inbox,
                     badge: '2'
                 },
                 {
                     label: 'Logout',
-                    icon: 'pi pi-sign-out',
+                    icon: signOut,
                     shortcut: '⌘+Q'
                 }
             ]

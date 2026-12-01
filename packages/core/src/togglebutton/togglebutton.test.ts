@@ -1609,3 +1609,51 @@ describe('ToggleButton Signal Query API', () => {
         expect(templates[0].template).toBeDefined();
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [ToggleButton, FormsModule],
+        template: `<p-togglebutton [(ngModel)]="checked" [onIcon]="onIcon" offIcon="pi pi-times" onLabel="On" offLabel="Off" />`
+    })
+    class IconDataToggleHost {
+        checked = true;
+        onIcon: any = check;
+    }
+
+    async function render(fixture: ComponentFixture<IconDataToggleHost>) {
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+    }
+
+    async function create(): Promise<ComponentFixture<IconDataToggleHost>> {
+        const fixture = TestBed.configureTestingModule({ imports: [IconDataToggleHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).createComponent(IconDataToggleHost);
+        await render(fixture);
+        return fixture;
+    }
+
+    it('draws an IconData onIcon as an svg with the icon classes and pt section', async () => {
+        const fixture = await create();
+        const svg = fixture.nativeElement.querySelector('svg[data-pc-section="icon"]') as SVGSVGElement;
+        expect(svg).toBeTruthy();
+        expect(svg.classList.contains('p-togglebutton-icon')).toBe(true);
+        expect(svg.classList.contains('p-togglebutton-icon-left')).toBe(true);
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(fixture.nativeElement.querySelector('span.p-togglebutton-icon')).toBeNull();
+        expect(fixture.nativeElement.innerHTML).not.toContain('[object');
+    });
+
+    it('keeps the CSS class offIcon as a span', async () => {
+        const fixture = await create();
+        fixture.componentInstance.checked = false;
+        await render(fixture);
+        const span = fixture.nativeElement.querySelector('span.p-togglebutton-icon') as HTMLElement;
+        expect(span.classList.contains('pi-times')).toBe(true);
+        expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
+    });
+});

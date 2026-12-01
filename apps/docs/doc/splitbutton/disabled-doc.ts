@@ -5,6 +5,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { SplitButtonModule } from '@exhaustive-ui/core/splitbutton';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { RouterModule } from '@angular/router';
+import { plus } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'disabled-doc',
@@ -19,13 +20,15 @@ import { RouterModule } from '@angular/router';
         </app-docsectiontext>
         <div class="card flex justify-center">
             <p-toast />
-            <p-split-button label="Save" icon="pi pi-plus" (onClick)="save('info')" [model]="items" [disabled]="true" />
+            <p-split-button label="Save" [icon]="plus" (onClick)="save('info')" [model]="items" [disabled]="true" />
         </div>
         <app-code></app-code>
     `,
     providers: [MessageService]
 })
 export class DisabledDoc {
+    plus = plus;
+
     constructor(private messageService: MessageService) {
         this.items = [
             {

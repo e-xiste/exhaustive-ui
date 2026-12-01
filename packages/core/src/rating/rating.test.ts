@@ -1674,3 +1674,56 @@ describe('Rating Signal Query API', () => {
         expect(templates[0].template).toBeDefined();
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+    const close = Object.freeze({ n: 'close', d: 'M6 6l12 12M18 6L6 18', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [Rating, FormsModule],
+        template: `<p-rating [(ngModel)]="value" [iconOnClass]="on" [iconOffClass]="off" [iconOnStyle]="{ color: 'red' }" />`
+    })
+    class IconDataRatingHost {
+        value = 2;
+        on: any = check;
+        off: any = close;
+    }
+
+    function create(): ComponentFixture<IconDataRatingHost> {
+        const fixture = TestBed.configureTestingModule({ imports: [IconDataRatingHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).createComponent(IconDataRatingHost);
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        return fixture;
+    }
+
+    it('draws iconOnClass and iconOffClass IconData as svgs with the theme classes', async () => {
+        const fixture = create();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        const onIcons = fixture.nativeElement.querySelectorAll('svg[data-pc-section="onicon"]');
+        const offIcons = fixture.nativeElement.querySelectorAll('svg[data-pc-section="officon"]');
+        expect(onIcons.length).toBe(2);
+        expect(offIcons.length).toBe(3);
+        expect(onIcons[0].classList.contains('p-rating-on-icon')).toBe(true);
+        expect(onIcons[0].querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect((onIcons[0] as SVGSVGElement).style.color).toBe('red');
+        expect(offIcons[0].classList.contains('p-rating-off-icon')).toBe(true);
+        expect(offIcons[0].querySelector('path')?.getAttribute('d')).toBe(close.d);
+        expect(fixture.nativeElement.querySelector('span[class*="[object"]')).toBeNull();
+        expect(fixture.nativeElement.querySelector('span[data-pc-section="onicon"]')).toBeNull();
+    });
+
+    it('keeps a CSS class iconOnClass as a span', async () => {
+        const fixture = create();
+        fixture.componentInstance.on = 'pi pi-heart-fill';
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        const span = fixture.nativeElement.querySelector('span[data-pc-section="onicon"]') as HTMLElement;
+        expect(span.classList.contains('pi-heart-fill')).toBe(true);
+        expect(span.classList.contains('p-rating-on-icon')).toBe(true);
+        expect(fixture.nativeElement.querySelector('svg[data-pc-section="onicon"]')).toBeNull();
+    });
+});

@@ -6,6 +6,8 @@ import { InputGroupModule } from '@exhaustive-ui/core/inputgroup';
 import { InputGroupAddonModule } from '@exhaustive-ui/core/inputgroupaddon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { Popover, PopoverModule } from '@exhaustive-ui/core/popover';
+import { angleDown, copy, shareAlt, users } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface Member {
     name: string;
@@ -17,10 +19,10 @@ interface Member {
 @Component({
     selector: 'popover-pt-viewer',
     standalone: true,
-    imports: [CommonModule, AppDocPtViewer, PopoverModule, ButtonModule, InputTextModule, InputGroupModule, InputGroupAddonModule],
+    imports: [SvgIcon, CommonModule, AppDocPtViewer, PopoverModule, ButtonModule, InputTextModule, InputGroupModule, InputGroupAddonModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-button (click)="op.toggle($event)" icon="pi pi-share-alt" label="Share" />
+            <p-button (click)="op.toggle($event)" [icon]="shareAlt" label="Share" />
             <p-popover #op>
                 <div class="flex flex-col gap-4 w-100">
                     <div>
@@ -28,7 +30,7 @@ interface Member {
                         <p-input-group>
                             <input pInputText value="https://exhaustive-ui.com/s/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-100" />
                             <p-input-group-addon>
-                                <i class="pi pi-copy"></i>
+                                <svg pIcon [icon]="copy"></svg>
                             </p-input-group-addon>
                         </p-input-group>
                     </div>
@@ -38,7 +40,7 @@ interface Member {
                             <p-input-group>
                                 <input pInputText disabled />
                                 <button pButton>
-                                    <i class="pi pi-users" pButtonIcon></i>
+                                    <svg pIcon [icon]="users" pButtonIcon></svg>
                                     <span pButtonLabel>Invite</span>
                                 </button>
                             </p-input-group>
@@ -56,7 +58,7 @@ interface Member {
                                     </div>
                                     <div class="flex items-center gap-2 text-muted-color ml-auto text-sm">
                                         <span>{{ member.role }}</span>
-                                        <i class="pi pi-angle-down"></i>
+                                        <svg pIcon [icon]="angleDown"></svg>
                                     </div>
                                 </li>
                             }
@@ -68,6 +70,11 @@ interface Member {
     `
 })
 export class PTViewer {
+    shareAlt = shareAlt;
+    copy = copy;
+    users = users;
+    angleDown = angleDown;
+
     @ViewChild('op') op!: Popover;
 
     members: Member[] = [

@@ -3,6 +3,7 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { MenuModule } from '@exhaustive-ui/core/menu';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { plus, search } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'basic-doc',
@@ -23,8 +24,8 @@ export class BasicDoc implements OnInit {
 
     ngOnInit() {
         this.items = [
-            { label: 'New', icon: 'pi pi-plus' },
-            { label: 'Search', icon: 'pi pi-search' }
+            { label: 'New', icon: plus },
+            { label: 'Search', icon: search }
         ];
     }
 }

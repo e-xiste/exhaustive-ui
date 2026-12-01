@@ -4,11 +4,13 @@ import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { minus as minusIcon, plus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [AccordionModule, AvatarModule, BadgeModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, AccordionModule, AvatarModule, BadgeModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>Accordion is customized with <i>toggleicon</i> template.</p>
@@ -19,9 +21,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <p-accordion-header>
                         <ng-template #toggleicon let-active="active">
                             @if (active) {
-                                <i class="pi pi-minus"></i>
+                                <svg pIcon [icon]="minusIcon"></svg>
                             } @else {
-                                <i class="pi pi-plus"></i>
+                                <svg pIcon [icon]="plus"></svg>
                             }
                         </ng-template>
                         <span class="flex items-center gap-2 w-full">
@@ -42,9 +44,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <p-accordion-header>
                         <ng-template #toggleicon let-active="active">
                             @if (active) {
-                                <i class="pi pi-minus"></i>
+                                <svg pIcon [icon]="minusIcon"></svg>
                             } @else {
-                                <i class="pi pi-plus"></i>
+                                <svg pIcon [icon]="plus"></svg>
                             }
                         </ng-template>
                         <span class="flex items-center gap-2 w-full">
@@ -64,9 +66,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <p-accordion-header>
                         <ng-template #toggleicon let-active="active">
                             @if (active) {
-                                <i class="pi pi-minus"></i>
+                                <svg pIcon [icon]="minusIcon"></svg>
                             } @else {
-                                <i class="pi pi-plus"></i>
+                                <svg pIcon [icon]="plus"></svg>
                             }
                         </ng-template>
                         <span class="flex items-center gap-2 w-full">
@@ -87,4 +89,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <app-code></app-code>
     `
 })
-export class TemplateDoc {}
+export class TemplateDoc {
+    minusIcon = minusIcon;
+    plus = plus;
+}

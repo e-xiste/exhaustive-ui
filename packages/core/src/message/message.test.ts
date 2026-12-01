@@ -1932,3 +1932,52 @@ describe('Message lifecycle with animations enabled', () => {
         fixture.destroy();
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [Message],
+        template: `<p-message severity="info" text="Saved" [icon]="icon" [closable]="true" [closeIcon]="closeIcon" />`
+    })
+    class IconDataMessageHost {
+        icon: any = check;
+        closeIcon: any = check;
+    }
+
+    async function create(): Promise<ComponentFixture<IconDataMessageHost>> {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [IconDataMessageHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).compileComponents();
+        const fixture = TestBed.createComponent(IconDataMessageHost);
+        await fixture.whenStable();
+        return fixture;
+    }
+
+    it('draws IconData icons as svgs with the theme class and pt section', async () => {
+        const fixture = await create();
+        const el = fixture.nativeElement as HTMLElement;
+        const icon = el.querySelector('svg.p-message-icon') as SVGSVGElement;
+        expect(icon).toBeTruthy();
+        expect(icon.getAttribute('data-pc-section')).toBe('icon');
+        expect(icon.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        const close = el.querySelector('svg.p-message-close-icon') as SVGSVGElement;
+        expect(close.getAttribute('data-pc-section')).toBe('closeicon');
+        expect(close.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(el.querySelector('i.p-message-icon, i.p-message-close-icon')).toBeNull();
+        expect(el.innerHTML).not.toContain('[object Object]');
+    });
+
+    it('keeps CSS class icons as i elements', async () => {
+        const fixture = await create();
+        fixture.componentInstance.icon = 'pi pi-info-circle';
+        fixture.componentInstance.closeIcon = 'pi pi-times';
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const el = fixture.nativeElement as HTMLElement;
+        expect((el.querySelector('i.p-message-icon') as HTMLElement).classList.contains('pi-info-circle')).toBe(true);
+        expect((el.querySelector('i.p-message-close-icon') as HTMLElement).classList.contains('pi-times')).toBe(true);
+        expect(el.querySelector('svg.p-message-icon')).toBeNull();
+    });
+});

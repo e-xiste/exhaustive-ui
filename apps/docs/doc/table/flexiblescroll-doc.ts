@@ -7,11 +7,13 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DialogModule } from '@exhaustive-ui/core/dialog';
 import { TableModule } from '@exhaustive-ui/core/table';
+import { check, externalLink } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'flexiblescroll-doc',
     standalone: true,
-    imports: [TableModule, ButtonModule, DialogModule, AppDocSectionText, AppCode, DeferredDemo],
+    imports: [SvgIcon, TableModule, ButtonModule, DialogModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>
                 Flex scroll feature makes the scrollable viewport section dynamic instead of a fixed value so that it can grow or shrink relative to the parent size of the table. Click the button below to display a maximizable Dialog where data
@@ -22,7 +24,7 @@ import { TableModule } from '@exhaustive-ui/core/table';
             <div class="card">
                 <div class="flex justify-center">
                     <button type="button" (click)="showDialog()" pButton>
-                        <i class="pi pi-external-link" pButtonIcon></i>
+                        <svg pIcon [icon]="externalLink" pButtonIcon></svg>
                         <span pButtonLabel>Show</span>
                     </button>
                 </div>
@@ -46,7 +48,7 @@ import { TableModule } from '@exhaustive-ui/core/table';
                         </ng-template>
                     </p-table>
                     <ng-template #footer>
-                        <p-button label="Ok" icon="pi pi-check" (onClick)="dialogVisible = false" />
+                        <p-button label="Ok" [icon]="check" (onClick)="dialogVisible = false" />
                     </ng-template>
                 </p-dialog>
             </div>
@@ -55,6 +57,9 @@ import { TableModule } from '@exhaustive-ui/core/table';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FlexibleScrollDoc {
+    externalLink = externalLink;
+    check = check;
+
     customers!: Customer[];
 
     dialogVisible: boolean = false;

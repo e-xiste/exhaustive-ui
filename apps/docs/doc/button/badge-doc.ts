@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { users } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'badge-doc',
@@ -13,9 +14,11 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
         </app-docsectiontext>
         <div class="card flex justify-center flex-wrap gap-4">
             <p-button label="Emails" badge="2" styleClass="m-0" />
-            <p-button label="Messages" icon="pi pi-users" badge="2" badgeSeverity="contrast" styleClass="m-0" [outlined]="true" />
+            <p-button label="Messages" [icon]="users" badge="2" badgeSeverity="contrast" styleClass="m-0" [outlined]="true" />
         </div>
         <app-code></app-code>
     `
 })
-export class BadgeDoc {}
+export class BadgeDoc {
+    users = users;
+}

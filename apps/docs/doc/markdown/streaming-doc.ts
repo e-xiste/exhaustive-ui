@@ -3,6 +3,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { highlightJs, MarkdownModule } from '@exhaustive-ui/core/markdown';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { replay, stop as stopIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'streaming-doc',
@@ -22,7 +23,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex flex-col gap-4">
             <div class="flex flex-wrap items-center gap-3">
-                <p-button [label]="streaming() ? 'Stop' : 'Replay the answer'" [icon]="streaming() ? 'pi pi-stop' : 'pi pi-replay'" size="small" (onClick)="streaming() ? stop() : start()" />
+                <p-button [label]="streaming() ? 'Stop' : 'Replay the answer'" [icon]="streaming() ? stopIcon : replay" size="small" (onClick)="streaming() ? stop() : start()" />
                 <span class="text-sm text-muted-color">{{ streaming() ? 'Generating…' : 'Answer complete' }}</span>
             </div>
             <div class="p-4 rounded-border border border-surface">
@@ -33,6 +34,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class StreamingDoc {
+    stopIcon = stopIcon;
+    replay = replay;
     readonly answer = [
         'Here is how to **debounce** a search box with Angular signals.',
         '',

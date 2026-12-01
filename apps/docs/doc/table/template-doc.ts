@@ -10,6 +10,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { RatingModule } from '@exhaustive-ui/core/rating';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { refresh } from '@exhaustive-ui/icons/round';
 
 interface Column {
     field: string;
@@ -29,7 +30,7 @@ interface Column {
                     <ng-template #caption>
                         <div class="flex items-center justify-between">
                             <span class="text-xl font-bold">Products</span>
-                            <p-button icon="pi pi-refresh" rounded raised />
+                            <p-button [icon]="refresh" rounded raised />
                         </div>
                     </ng-template>
                     <ng-template #header>
@@ -68,6 +69,8 @@ interface Column {
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TemplateDoc {
+    refresh = refresh;
+
     products!: Product[];
 
     cols!: Column[];

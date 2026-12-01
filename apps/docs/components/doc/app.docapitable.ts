@@ -2,11 +2,13 @@ import { AppConfigService } from '@/service/appconfigservice';
 import { CommonModule, Location } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, numberAttribute } from '@angular/core';
 import { AppDocSectionText } from './app.docsectiontext';
+import { link } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'app-docapitable',
     standalone: true,
-    imports: [CommonModule, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, AppDocSectionText],
     template: `
         @if (data()) {
             <!-- Parent Section Header -->
@@ -64,7 +66,7 @@ import { AppDocSectionText } from './app.docsectiontext';
                     <span [attr.id]="id() + '.' + entry[1]" class="doc-option-name" [class.line-through]="!!prop.deprecated" [class.cursor-pointer]="!!prop.deprecated" [attr.title]="prop.deprecated">
                         {{ entry[1] || '-' }}
                         <a (click)="navigate($event, entry[1])" class="doc-option-link">
-                            <i class="pi pi-link"></i>
+                            <svg pIcon [icon]="link"></svg>
                         </a>
                     </span>
                 }
@@ -131,6 +133,8 @@ import { AppDocSectionText } from './app.docsectiontext';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppDocApiTable {
+    link = link;
+
     private configService = inject(AppConfigService);
     private location = inject(Location);
 

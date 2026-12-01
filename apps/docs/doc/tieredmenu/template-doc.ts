@@ -6,11 +6,13 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { TieredMenuModule } from '@exhaustive-ui/core/tieredmenu';
+import { angleRight, comments, copy, file, fileEdit, folderOpen, image, phone, plus, print, search, shareAlt, times, video } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCode, TieredMenuModule, BadgeModule, CommonModule, RippleModule],
+    imports: [SvgIcon, AppDocSectionText, AppCode, TieredMenuModule, BadgeModule, CommonModule, RippleModule],
     template: `
         <app-docsectiontext>
             <p>TieredMenu offers item customization with the <i>item</i> template that receives the menuitem instance from the model as a parameter.</p>
@@ -19,11 +21,11 @@ import { TieredMenuModule } from '@exhaustive-ui/core/tieredmenu';
             <p-tiered-menu [model]="items">
                 <ng-template #item let-item let-hasSubmenu="hasSubmenu">
                     <a pRipple class="flex items-center px-4 py-3 cursor-pointer">
-                        <span [class]="item.icon"></span>
+                        <svg pIcon [icon]="item.icon"></svg>
                         <span class="ms-2">{{ item.label }}</span>
                         <p-badge *ngIf="item.badge" class="ml-auto" [value]="item.badge" />
                         <span *ngIf="item.shortcut" class="ml-auto border border-surface rounded-sm bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                        <i *ngIf="hasSubmenu" class="pi pi-angle-right ms-auto rotate-90 lg:rotate-0"></i>
+                        <svg pIcon [icon]="angleRight" *ngIf="hasSubmenu" class="ms-auto rotate-90 lg:rotate-0"></svg>
                     </a>
                 </ng-template>
             </p-tiered-menu>
@@ -32,66 +34,68 @@ import { TieredMenuModule } from '@exhaustive-ui/core/tieredmenu';
     `
 })
 export class TemplateDoc implements OnInit {
+    angleRight = angleRight;
+
     items: MenuItem[] | undefined;
 
     ngOnInit() {
         this.items = [
             {
                 label: 'File',
-                icon: 'pi pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus',
+                        icon: plus,
                         items: [
                             {
                                 label: 'Docs',
-                                icon: 'pi pi-file',
+                                icon: file,
                                 shortcut: '⌘+N'
                             },
                             {
                                 label: 'Image',
-                                icon: 'pi pi-image',
+                                icon: image,
                                 shortcut: '⌘+I'
                             },
                             {
                                 label: 'Video',
-                                icon: 'pi pi-video',
+                                icon: video,
                                 shortcut: '⌘+L'
                             }
                         ]
                     },
                     {
                         label: 'Open',
-                        icon: 'pi pi-folder-open',
+                        icon: folderOpen,
                         shortcut: '⌘+O'
                     },
                     {
                         label: 'Print',
-                        icon: 'pi pi-print',
+                        icon: print,
                         shortcut: '⌘+P'
                     }
                 ]
             },
             {
                 label: 'Edit',
-                icon: 'pi pi-file-edit',
+                icon: fileEdit,
                 items: [
                     {
                         label: 'Copy',
-                        icon: 'pi pi-copy',
+                        icon: copy,
                         shortcut: '⌘+C'
                     },
                     {
                         label: 'Delete',
-                        icon: 'pi pi-times',
+                        icon: times,
                         shortcut: '⌘+D'
                     }
                 ]
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search',
+                icon: search,
                 shortcut: '⌘+S'
             },
             {
@@ -99,16 +103,16 @@ export class TemplateDoc implements OnInit {
             },
             {
                 label: 'Share',
-                icon: 'pi pi-share-alt',
+                icon: shareAlt,
                 items: [
                     {
                         label: 'Slack',
-                        icon: 'pi pi-slack',
+                        icon: comments,
                         badge: '2'
                     },
                     {
                         label: 'Whatsapp',
-                        icon: 'pi pi-whatsapp',
+                        icon: phone,
                         badge: '3'
                     }
                 ]

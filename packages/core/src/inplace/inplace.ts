@@ -6,6 +6,7 @@ import { Bind } from '@exhaustive-ui/core/bind';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TimesIcon } from '@exhaustive-ui/core/icons';
 import { Ripple } from '@exhaustive-ui/core/ripple';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { InplaceContentTemplateContext, InplacePassThrough } from '@exhaustive-ui/core/types/inplace';
 import { InplaceStyle } from './style/inplacestyle';
 
@@ -87,11 +88,11 @@ export class Inplace extends BaseComponent<InplacePassThrough> {
      */
     readonly preventClick = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });
     /**
-     * Icon to display in the close button.
+     * Icon to display in the close button: a CSS class such as `pi pi-times`, or an icon of `@exhaustive-ui/icons` such as `times`, drawn inline as an svg.
      * @deprecated since v20.0.0, use the `closeicon` template instead.
      * @group Props
      */
-    readonly closeIcon = input<string | undefined>();
+    readonly closeIcon = input<IconValue | undefined>();
     /**
      * Establishes a string value that labels the close button.
      * @group Props

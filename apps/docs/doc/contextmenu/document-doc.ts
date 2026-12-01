@@ -3,6 +3,7 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { caretRight, language, pause, print, volumeUp } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'document-doc',
@@ -26,19 +27,19 @@ export class DocumentDoc implements OnInit {
         this.items = [
             {
                 label: 'Translate',
-                icon: 'pi pi-language'
+                icon: language
             },
             {
                 label: 'Speech',
-                icon: 'pi pi-volume-up',
+                icon: volumeUp,
                 items: [
                     {
                         label: 'Start',
-                        icon: 'pi pi-caret-right'
+                        icon: caretRight
                     },
                     {
                         label: 'Stop',
-                        icon: 'pi pi-pause'
+                        icon: pause
                     }
                 ]
             },
@@ -47,7 +48,7 @@ export class DocumentDoc implements OnInit {
             },
             {
                 label: 'Print',
-                icon: 'pi pi-print'
+                icon: print
             }
         ];
     }

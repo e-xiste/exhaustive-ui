@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { CommandPaletteItem, CommandPaletteModule, CommandPaletteSearchEvent } from '@exhaustive-ui/core/commandpalette';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { globe } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'async-doc',
@@ -44,7 +45,7 @@ export class AsyncDoc {
                     this.countries
                         .filter((country) => country.toLowerCase().includes(query))
                         .slice(0, 8)
-                        .map((country) => ({ label: country, icon: 'pi pi-globe' }))
+                        .map((country) => ({ label: country, icon: globe }))
                 );
                 this.loading.set(false);
             }

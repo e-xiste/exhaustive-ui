@@ -6,7 +6,7 @@
             <a *ngIf="announcement?.routerLink" class="layout-news-link" [routerLink]="announcement?.routerLink">{{ announcement.linkText }}</a>
         </div>
         <a tabindex="0" class="layout-news-close" (click)="hideNews()">
-            <span class="pi pi-times"></span>
+            <svg pIcon [icon]="times"></svg>
         </a>
     </div>
 </div>

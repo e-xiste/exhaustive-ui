@@ -2,11 +2,13 @@ import { Component } from '@angular/core';
 import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { lock } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'static-doc',
     standalone: true,
-    imports: [DashboardGridModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, DashboardGridModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -19,7 +21,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <ng-template [pDashboardGridItem]="layout" let-tile>
                     <div class="flex items-center gap-2">
                         @if (tile.static) {
-                            <i class="pi pi-lock text-muted-color" aria-hidden="true"></i>
+                            <svg pIcon [icon]="lock" class="text-muted-color" aria-hidden="true"></svg>
                         }
                         <span class="font-semibold">{{ tile.label }}</span>
                     </div>
@@ -31,6 +33,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class StaticDoc {
+    lock = lock;
+
     layout: DashboardGridItem[] = [
         { id: 'header', label: 'Quarterly overview', x: 0, y: 0, w: 12, h: 1, static: true },
         { id: 'sales', label: 'Sales', x: 0, y: 1, w: 4, h: 2 },

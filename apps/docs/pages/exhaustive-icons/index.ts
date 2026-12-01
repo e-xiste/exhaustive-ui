@@ -1,5 +1,6 @@
 import { AppDoc } from '@/components/doc/app.doc';
 import { AccessibilityDoc } from '@/doc/exhaustive-icons/accessibility-doc';
+import { ComponentsDoc } from '@/doc/exhaustive-icons/components-doc';
 import { CssDoc } from '@/doc/exhaustive-icons/css-doc';
 import { GalleryDoc } from '@/doc/exhaustive-icons/gallery-doc';
 import { InstallationDoc } from '@/doc/exhaustive-icons/installation-doc';
@@ -44,6 +45,11 @@ export class ExhaustiveIconsDemo {
             id: 'usage',
             label: 'Usage',
             component: UsageDoc
+        },
+        {
+            id: 'components',
+            label: 'Components',
+            component: ComponentsDoc
         },
         {
             id: 'solid',

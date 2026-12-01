@@ -6,11 +6,13 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { PanelMenu } from '@exhaustive-ui/core/panelmenu';
 import { Ripple } from '@exhaustive-ui/core/ripple';
+import { chartBar, chartLine, cog, envelope, fileEdit, inbox, list, send, shield, trash, user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [CommonModule, PanelMenu, BadgeModule, Ripple, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, PanelMenu, BadgeModule, Ripple, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>PanelMenu requires a collection of menuitems as its <i>model</i>.</p>
@@ -19,7 +21,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
             <p-panel-menu [model]="items" class="w-full md:w-80">
                 <ng-template #item let-item>
                     <a pRipple class="flex items-center px-4 py-2 cursor-pointer group">
-                        <i [class]="item.icon + ' text-primary group-hover:text-inherit'"></i>
+                        <svg pIcon [icon]="item.icon" class="text-primary group-hover:text-inherit"></svg>
                         <span class="ms-2">{{ item.label }}</span>
                         <p-badge *ngIf="item.badge" class="ms-auto" [value]="item.badge" />
                         <span *ngIf="item.shortcut" class="ms-auto border border-surface rounded-sm bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
@@ -37,61 +39,61 @@ export class TemplateDoc implements OnInit {
         this.items = [
             {
                 label: 'Mail',
-                icon: 'pi pi-envelope',
+                icon: envelope,
                 badge: '5',
                 items: [
                     {
                         label: 'Compose',
-                        icon: 'pi pi-file-edit',
+                        icon: fileEdit,
                         shortcut: '⌘+N'
                     },
                     {
                         label: 'Inbox',
-                        icon: 'pi pi-inbox',
+                        icon: inbox,
                         badge: '5'
                     },
                     {
                         label: 'Sent',
-                        icon: 'pi pi-send',
+                        icon: send,
                         shortcut: '⌘+S'
                     },
                     {
                         label: 'Trash',
-                        icon: 'pi pi-trash',
+                        icon: trash,
                         shortcut: '⌘+T'
                     }
                 ]
             },
             {
                 label: 'Reports',
-                icon: 'pi pi-chart-bar',
+                icon: chartBar,
                 shortcut: '⌘+R',
                 items: [
                     {
                         label: 'Sales',
-                        icon: 'pi pi-chart-line',
+                        icon: chartLine,
                         badge: '3'
                     },
                     {
                         label: 'Products',
-                        icon: 'pi pi-list',
+                        icon: list,
                         badge: '6'
                     }
                 ]
             },
             {
                 label: 'Profile',
-                icon: 'pi pi-user',
+                icon: user,
                 shortcut: '⌘+W',
                 items: [
                     {
                         label: 'Settings',
-                        icon: 'pi pi-cog',
+                        icon: cog,
                         shortcut: '⌘+O'
                     },
                     {
                         label: 'Privacy',
-                        icon: 'pi pi-shield',
+                        icon: shield,
                         shortcut: '⌘+P'
                     }
                 ]

@@ -6,8 +6,10 @@ import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Button, ButtonProps } from '@exhaustive-ui/core/button';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { ChevronUpIcon } from '@exhaustive-ui/core/icons';
 import { MotionDirective } from '@exhaustive-ui/core/motion';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { ScrollTopIconTemplateContext, ScrollTopPassThrough } from '@exhaustive-ui/core/types/scrolltop';
 import { ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { ScrollTopStyle } from './style/scrolltopstyle';
@@ -18,7 +20,7 @@ import { ScrollTopStyle } from './style/scrolltopstyle';
  */
 @Component({
     selector: 'p-scroll-top, p-scrollTop, p-scrolltop',
-    imports: [CommonModule, ChevronUpIcon, Button, SharedModule, MotionDirective],
+    imports: [CommonModule, ChevronUpIcon, SvgIcon, Button, SharedModule, MotionDirective],
     template: `
         @if (render()) {
             <p-button
@@ -41,7 +43,11 @@ import { ScrollTopStyle } from './style/scrolltopstyle';
                 <ng-template #icon>
                     @if (!iconTemplate() && !_iconTemplate()) {
                         @if (this.icon()) {
-                            <span [class]="cn(cx('icon'), this.icon())"></span>
+                            @if (iconData(this.icon()); as data) {
+                                <svg pIcon [icon]="data" [class]="cx('icon')"></svg>
+                            } @else {
+                                <span [class]="cn(cx('icon'), this.icon())"></span>
+                            }
                         }
                         @if (!this.icon()) {
                             <svg data-p-icon="chevron-up" [class]="cx('icon')" />
@@ -60,6 +66,8 @@ import { ScrollTopStyle } from './style/scrolltopstyle';
 })
 export class ScrollTop extends BaseComponent<ScrollTopPassThrough> {
     componentName = 'ScrollTop';
+
+    protected readonly iconData = iconData;
 
     bindDirectiveInstance = inject(Bind, { self: true });
 
@@ -89,10 +97,10 @@ export class ScrollTop extends BaseComponent<ScrollTopPassThrough> {
      */
     readonly threshold = input<number, unknown>(400, { transform: numberAttribute });
     /**
-     * Name of the icon or JSX.Element for icon.
+     * Icon of the button: a CSS class such as `pi pi-arrow-up`, or an icon of `@exhaustive-ui/icons` such as `arrowUp`, drawn inline as an svg.
      * @group Props
      */
-    readonly icon = input<string | undefined>();
+    readonly icon = input<IconValue | undefined>();
     /**
      * Defines the scrolling behavior, "smooth" adds an animation and "auto" scrolls with a jump.
      * @group Props

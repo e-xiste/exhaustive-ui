@@ -4,6 +4,8 @@ import { RouterModule } from '@angular/router';
 import { addClass, find, removeClass } from '@exhaustive-ui/utils/dom';
 import { AppConfigService } from '../../service/appconfigservice';
 import { AppDocSectionText } from './app.docsectiontext';
+import { link } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 export interface PtOptionItem {
     value: number;
@@ -29,7 +31,7 @@ type PtTableData = PtOptionItem[] | DocData[];
 @Component({
     selector: 'app-docpttable',
     standalone: true,
-    imports: [CommonModule, AppDocSectionText, RouterModule],
+    imports: [SvgIcon, CommonModule, AppDocSectionText, RouterModule],
     template: `
         @if (normalizedData().length > 0) {
             <!-- Section Title and Description -->
@@ -94,7 +96,7 @@ type PtTableData = PtOptionItem[] | DocData[];
                                         <span [attr.id]="id() + '.' + item.label" class="doc-option-name">
                                             {{ item.label }}
                                             <a (click)="navigate($event, item.label)" class="doc-option-link">
-                                                <i class="pi pi-link"></i>
+                                                <svg pIcon [icon]="link"></svg>
                                             </a>
                                         </span>
                                     </td>
@@ -126,6 +128,8 @@ type PtTableData = PtOptionItem[] | DocData[];
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppDocPtTable {
+    link = link;
+
     private configService: AppConfigService = inject(AppConfigService);
     private location = inject(Location);
 

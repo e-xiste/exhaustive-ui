@@ -5,6 +5,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { play } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'withoutmask-doc',
@@ -19,13 +20,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-6">
             <input id="tour-nomask-name" pInputText [(ngModel)]="name" placeholder="Project name" aria-label="Project name" />
-            <p-button label="Show the hint" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button label="Show the hint" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible" [mask]="false" />
         </div>
         <app-code></app-code>
     `
 })
 export class WithoutMaskDoc {
+    play = play;
+
     visible = false;
 
     name = '';

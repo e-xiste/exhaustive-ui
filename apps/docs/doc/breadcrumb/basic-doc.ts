@@ -3,6 +3,7 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { BreadcrumbModule } from '@exhaustive-ui/core/breadcrumb';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { home as homeIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'basic-doc',
@@ -26,6 +27,6 @@ export class BasicDoc implements OnInit {
     ngOnInit() {
         this.items = [{ label: 'Electronics' }, { label: 'Computer' }, { label: 'Accessories' }, { label: 'Keyboard' }, { label: 'Wireless' }];
 
-        this.home = { icon: 'pi pi-home' };
+        this.home = { icon: homeIcon };
     }
 }

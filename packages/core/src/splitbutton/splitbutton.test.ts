@@ -1350,3 +1350,59 @@ describe('SplitButton', () => {
         });
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+    const down = Object.freeze({ n: 'chevron-down', d: 'M6 9l6 6 6-6', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [SplitButton],
+        template: `<p-splitbutton label="Save" [icon]="icon" [dropdownIcon]="dropdownIcon" [model]="model" />`
+    })
+    class IconDataSplitButtonHost {
+        icon: any = check;
+        dropdownIcon: any = down;
+        model: MenuItem[] = [{ label: 'Update' }];
+    }
+
+    let fixture: ComponentFixture<IconDataSplitButtonHost>;
+
+    function refresh() {
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        return fixture.whenStable();
+    }
+
+    beforeEach(async () => {
+        fixture = TestBed.configureTestingModule({ imports: [IconDataSplitButtonHost], providers: [provideZonelessChangeDetection()] }).createComponent(IconDataSplitButtonHost);
+        await refresh();
+    });
+
+    it('draws an IconData icon in the default button', () => {
+        const button = fixture.nativeElement.querySelector('.p-splitbutton-button') as HTMLElement;
+        const iconSpan = button.querySelector('[data-pc-section="buttonicon"]') as HTMLElement;
+        expect(iconSpan.className).not.toContain('[object');
+        expect(iconSpan.querySelector('path')?.getAttribute('d')).toBe(check.d);
+    });
+
+    it('draws an IconData dropdown icon as an svg', () => {
+        const dropdown = fixture.nativeElement.querySelector('.p-splitbutton-dropdown') as HTMLElement;
+        const svg = dropdown.querySelector('svg[data-pi]') as SVGSVGElement;
+        expect(svg).toBeTruthy();
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(down.d);
+        expect(dropdown.querySelector('span')).toBeNull();
+        expect(dropdown.querySelector('svg[data-p-icon="chevron-down"]')).toBeNull();
+    });
+
+    it('keeps CSS class icons as before', async () => {
+        fixture.componentInstance.icon = 'pi pi-check';
+        fixture.componentInstance.dropdownIcon = 'pi pi-angle-down';
+        await refresh();
+        const button = fixture.nativeElement.querySelector('.p-splitbutton-button') as HTMLElement;
+        expect((button.querySelector('[data-pc-section="buttonicon"]') as HTMLElement).classList.contains('pi-check')).toBe(true);
+        const dropdown = fixture.nativeElement.querySelector('.p-splitbutton-dropdown') as HTMLElement;
+        expect(dropdown.querySelector('span.pi-angle-down')).toBeTruthy();
+        expect(dropdown.querySelector('svg[data-pi]')).toBeNull();
+    });
+});

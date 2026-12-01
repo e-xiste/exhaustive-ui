@@ -9,6 +9,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { chevronDown, chevronRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'expandablerowgroup-doc',
@@ -36,7 +37,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                         <tr>
                             <td colspan="5">
                                 <button type="button" pButton pRipple [pRowToggler]="customer" text rounded plain class="mr-2">
-                                    <i [class]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" pButtonIcon></i>
+                                    <i [class]="expanded ? chevronDown : chevronRight" pButtonIcon></i>
                                 </button>
                                 <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle; display: inline-block" />
                                 <span class="font-bold ml-2">{{ customer.representative.name }}</span>
@@ -78,6 +79,8 @@ import { TagModule } from '@exhaustive-ui/core/tag';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ExpandableRowGroupDoc {
+    chevronDown = chevronDown;
+    chevronRight = chevronRight;
     customers!: Customer[];
 
     constructor(

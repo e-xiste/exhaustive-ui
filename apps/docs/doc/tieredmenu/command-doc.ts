@@ -4,6 +4,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
 import { TieredMenuModule } from '@exhaustive-ui/core/tieredmenu';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { cloud as cloudIcon, cloudDownload, cloudUpload, file, plus, print, search } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'command-doc',
@@ -30,18 +31,18 @@ export class CommandDoc implements OnInit {
         this.items = [
             {
                 label: 'File',
-                icon: 'pi pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus',
+                        icon: plus,
                         command: () => {
                             this.messageService.add({ severity: 'success', summary: 'Success', detail: 'File created', life: 3000 });
                         }
                     },
                     {
                         label: 'Print',
-                        icon: 'pi pi-print',
+                        icon: print,
                         command: () => {
                             this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No printer connected', life: 3000 });
                         }
@@ -50,7 +51,7 @@ export class CommandDoc implements OnInit {
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search',
+                icon: search,
                 command: () => {
                     this.messageService.add({ severity: 'warn', summary: 'Search Results', detail: 'No results found', life: 3000 });
                 }
@@ -60,11 +61,11 @@ export class CommandDoc implements OnInit {
             },
             {
                 label: 'Sync',
-                icon: 'pi pi-cloud',
+                icon: cloudIcon,
                 items: [
                     {
                         label: 'Import',
-                        icon: 'pi pi-cloud-download',
+                        icon: cloudDownload,
                         command: () => {
                             this.messageService.add({
                                 severity: 'info',
@@ -76,7 +77,7 @@ export class CommandDoc implements OnInit {
                     },
                     {
                         label: 'Export',
-                        icon: 'pi pi-cloud-upload',
+                        icon: cloudUpload,
                         command: () => {
                             this.messageService.add({ severity: 'info', summary: 'Shared', detail: 'Exported to cloud', life: 3000 });
                         }

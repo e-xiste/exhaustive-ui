@@ -2,6 +2,7 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { MenuModule } from '@exhaustive-ui/core/menu';
+import { cog, plus, search, signOut } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'menu-pt-viewer',
@@ -20,11 +21,11 @@ export class PTViewer {
             items: [
                 {
                     label: 'New',
-                    icon: 'pi pi-plus'
+                    icon: plus
                 },
                 {
                     label: 'Search',
-                    icon: 'pi pi-search'
+                    icon: search
                 }
             ]
         },
@@ -36,11 +37,11 @@ export class PTViewer {
             items: [
                 {
                     label: 'Settings',
-                    icon: 'pi pi-cog'
+                    icon: cog
                 },
                 {
                     label: 'Logout',
-                    icon: 'pi pi-sign-out'
+                    icon: signOut
                 }
             ]
         }

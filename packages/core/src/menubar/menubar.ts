@@ -27,6 +27,7 @@ import { MenuItem, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { AngleDownIcon, AngleRightIcon, BarsIcon } from '@exhaustive-ui/core/icons';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
@@ -60,7 +61,7 @@ export class MenubarService {
 @Component({
     changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'p-menubar-sub, p-menubarSub, p-menubarsub, [pMenubarSub]',
-    imports: [CommonModule, RouterModule, Ripple, TooltipModule, AngleDownIcon, AngleRightIcon, BadgeModule, SharedModule, BindModule],
+    imports: [CommonModule, RouterModule, Ripple, TooltipModule, AngleDownIcon, AngleRightIcon, BadgeModule, SharedModule, BindModule, SvgIcon],
     template: `
         @for (processedItem of items(); track processedItem.key; let index = $index) {
             @if (isItemVisible(processedItem) && getItemProp(processedItem, 'separator')) {
@@ -108,13 +109,24 @@ export class MenubarService {
                                     pRipple
                                 >
                                     @if (getItemProp(processedItem, 'icon')) {
-                                        <span
-                                            [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
-                                            [ngStyle]="getItemProp(processedItem, 'iconStyle')"
-                                            [attr.tabindex]="-1"
-                                            [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
-                                        >
-                                        </span>
+                                        @if (iconData(getItemProp(processedItem, 'icon')); as data) {
+                                            <svg
+                                                pIcon
+                                                [icon]="data"
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [attr.tabindex]="-1"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            ></svg>
+                                        } @else {
+                                            <span
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [attr.tabindex]="-1"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            >
+                                            </span>
+                                        }
                                     }
                                     @if (getItemProp(processedItem, 'escape')) {
                                         <span
@@ -172,12 +184,23 @@ export class MenubarService {
                                     pRipple
                                 >
                                     @if (getItemProp(processedItem, 'icon')) {
-                                        <span
-                                            [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
-                                            [ngStyle]="getItemProp(processedItem, 'iconStyle')"
-                                            [attr.tabindex]="-1"
-                                            [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
-                                        ></span>
+                                        @if (iconData(getItemProp(processedItem, 'icon')); as data) {
+                                            <svg
+                                                pIcon
+                                                [icon]="data"
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [attr.tabindex]="-1"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            ></svg>
+                                        } @else {
+                                            <span
+                                                [class]="cn(cx('itemIcon'), getItemProp(processedItem, 'icon'), getItemProp(processedItem, 'iconClass'))"
+                                                [ngStyle]="getItemProp(processedItem, 'iconStyle')"
+                                                [attr.tabindex]="-1"
+                                                [pBind]="getPTOptions(processedItem, index, 'itemIcon')"
+                                            ></span>
+                                        }
                                     }
                                     @if (getItemProp(processedItem, 'escape')) {
                                         <span [class]="cn(cx('itemLabel'), getItemProp(processedItem, 'labelClass'))" [ngStyle]="getItemProp(processedItem, 'labelStyle')" [pBind]="getPTOptions(processedItem, index, 'itemLabel')">{{
@@ -245,6 +268,8 @@ export class MenubarService {
     }
 })
 export class MenubarSub extends BaseComponent<MenubarPassThrough> {
+    protected readonly iconData = iconData;
+
     readonly items = input.required<any[]>();
 
     readonly itemTemplate = input<TemplateRef<MenubarItemTemplateContext> | undefined>(undefined);

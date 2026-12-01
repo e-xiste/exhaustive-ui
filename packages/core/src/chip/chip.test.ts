@@ -1723,3 +1723,80 @@ describe('Chip removeIconFocusable', () => {
         expect(fixture.componentInstance.removed).toBe(1);
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+    const x = Object.freeze({ n: 'x', d: 'M6 6l12 12M18 6L6 18', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [Chip],
+        template: `<p-chip label="Amy" [icon]="icon" [removable]="true" [removeIcon]="removeIcon" (onRemove)="removed = removed + 1" />`
+    })
+    class IconDataChipHost {
+        icon: any = check;
+        removeIcon: any = x;
+        removed = 0;
+    }
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [Chip],
+        template: `<p-chip [chipProps]="props" />`
+    })
+    class IconDataChipPropsHost {
+        props: ChipProps = { label: 'Amy', icon: check, removable: true, removeIcon: x };
+    }
+
+    function create<T>(type: new (...args: any[]) => T): ComponentFixture<T> {
+        const fixture = TestBed.configureTestingModule({ imports: [type], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).createComponent(type);
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        return fixture;
+    }
+
+    it('draws an IconData icon as an svg with the icon class and pt section', () => {
+        const fixture = create(IconDataChipHost);
+        const svg = fixture.nativeElement.querySelector('svg[data-pc-section="icon"]') as SVGSVGElement;
+        expect(svg).toBeTruthy();
+        expect(svg.classList.contains('p-chip-icon')).toBe(true);
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(fixture.nativeElement.querySelector('span.p-chip-icon')).toBeNull();
+        expect(fixture.nativeElement.innerHTML).not.toContain('[object');
+    });
+
+    it('draws an IconData remove icon in the focusable remove button', () => {
+        const fixture = create(IconDataChipHost);
+        const button = fixture.nativeElement.querySelector('[data-pc-section="removeicon"]') as HTMLElement;
+        expect(button.tagName).toBe('SPAN');
+        expect(button.classList.contains('p-chip-remove-icon')).toBe(true);
+        expect(button.getAttribute('role')).toBe('button');
+        expect(button.getAttribute('tabindex')).toBe('0');
+        expect(button.className).not.toContain('[object');
+        const svg = button.querySelector('svg') as SVGSVGElement;
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(x.d);
+        expect(svg.getAttribute('aria-hidden')).toBe('true');
+        expect(fixture.nativeElement.querySelector('svg[data-p-icon="times-circle"]')).toBeNull();
+        button.click();
+        expect(fixture.componentInstance.removed).toBe(1);
+    });
+
+    it('draws the IconData icons of chipProps', () => {
+        const fixture = create(IconDataChipPropsHost);
+        expect(fixture.nativeElement.querySelector('svg.p-chip-icon path')?.getAttribute('d')).toBe(check.d);
+        expect(fixture.nativeElement.querySelector('.p-chip-remove-icon svg path')?.getAttribute('d')).toBe(x.d);
+    });
+
+    it('keeps CSS class icons as spans', () => {
+        const fixture = create(IconDataChipHost);
+        fixture.componentInstance.icon = 'pi pi-user';
+        fixture.componentInstance.removeIcon = 'pi pi-times';
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        expect((fixture.nativeElement.querySelector('span.p-chip-icon') as HTMLElement).classList.contains('pi-user')).toBe(true);
+        const remove = fixture.nativeElement.querySelector('span.p-chip-remove-icon') as HTMLElement;
+        expect(remove.classList.contains('pi-times')).toBe(true);
+        expect(remove.querySelector('svg')).toBeNull();
+        expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
+    });
+});

@@ -1,3 +1,5 @@
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
+
 /**
  * Represents a node in a tree data structure.
  * @group Interface
@@ -13,17 +15,17 @@ export interface TreeNode<T = any> {
      */
     data?: T;
     /**
-     * Icon of the node to display next to content.
+     * Icon of the node to display next to content: a CSS class such as `pi pi-folder`, or an icon of `@exhaustive-ui/icons` such as `folder`, drawn inline as an svg.
      */
-    icon?: string;
+    icon?: IconValue;
     /**
-     * Icon to use in expanded state.
+     * Icon to use in expanded state: a CSS class, or an icon of `@exhaustive-ui/icons`, drawn inline as an svg.
      */
-    expandedIcon?: string;
+    expandedIcon?: IconValue;
     /**
-     * Icon to use in collapsed state.
+     * Icon to use in collapsed state: a CSS class, or an icon of `@exhaustive-ui/icons`, drawn inline as an svg.
      */
-    collapsedIcon?: string;
+    collapsedIcon?: IconValue;
     /**
      * An array of treenodes as children.
      */

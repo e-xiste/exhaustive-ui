@@ -5,10 +5,12 @@ import { findSingle, focus, getAttribute, uuid } from '@exhaustive-ui/utils';
 import { BlockableUI, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { ChevronDownIcon, ChevronUpIcon } from '@exhaustive-ui/core/icons';
 import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { AccordionContentPassThrough, AccordionHeaderPassThrough, AccordionPanelPassThrough, AccordionPassThrough } from '@exhaustive-ui/core/types/accordion';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { transformToBoolean } from '@exhaustive-ui/core/utils';
 import { AccordionStyle } from './style/accordionstyle';
 
@@ -106,7 +108,7 @@ export class AccordionPanel extends BaseComponent<AccordionPanelPassThrough> {
  */
 @Component({
     selector: 'p-accordion-header, p-accordionheader',
-    imports: [CommonModule, ChevronDownIcon, ChevronUpIcon, BindModule],
+    imports: [CommonModule, ChevronDownIcon, ChevronUpIcon, SvgIcon, BindModule],
     template: `
         <ng-content />
         @if (toggleicon()) {
@@ -114,7 +116,11 @@ export class AccordionPanel extends BaseComponent<AccordionPanelPassThrough> {
         } @else {
             @if (active()) {
                 @if (pcAccordion.collapseIcon()) {
-                    <span [class]="cn(cx('toggleicon'), pcAccordion.collapseIcon())" [attr.aria-hidden]="true" [pBind]="ptm('toggleicon')"></span>
+                    @if (iconData(pcAccordion.collapseIcon()); as data) {
+                        <svg pIcon [icon]="data" [class]="cx('toggleicon')" [pBind]="ptm('toggleicon')"></svg>
+                    } @else {
+                        <span [class]="cn(cx('toggleicon'), pcAccordion.collapseIcon())" [attr.aria-hidden]="true" [pBind]="ptm('toggleicon')"></span>
+                    }
                 }
                 @if (!pcAccordion.collapseIcon()) {
                     <svg data-p-icon="chevron-up" [class]="cx('toggleicon')" [pBind]="ptm('toggleicon')" [attr.aria-hidden]="true" />
@@ -122,7 +128,11 @@ export class AccordionPanel extends BaseComponent<AccordionPanelPassThrough> {
             }
             @if (!active()) {
                 @if (pcAccordion.expandIcon()) {
-                    <span [class]="cn(cx('toggleicon'), pcAccordion.expandIcon())" [attr.aria-hidden]="true" [pBind]="ptm('toggleicon')"></span>
+                    @if (iconData(pcAccordion.expandIcon()); as data) {
+                        <svg pIcon [icon]="data" [class]="cx('toggleicon')" [pBind]="ptm('toggleicon')"></svg>
+                    } @else {
+                        <span [class]="cn(cx('toggleicon'), pcAccordion.expandIcon())" [attr.aria-hidden]="true" [pBind]="ptm('toggleicon')"></span>
+                    }
                 }
                 @if (!pcAccordion.expandIcon()) {
                     <svg data-p-icon="chevron-down" [attr.aria-hidden]="true" [pBind]="ptm('toggleicon')" />
@@ -152,6 +162,8 @@ export class AccordionHeader extends BaseComponent<AccordionHeaderPassThrough> {
     bindDirectiveInstance = inject(Bind, { self: true });
 
     componentName = 'AccordionHeader';
+
+    protected readonly iconData = iconData;
 
     constructor() {
         super();
@@ -406,15 +418,15 @@ export class Accordion extends BaseComponent<AccordionPassThrough> implements Bl
      */
     multiple = input<boolean, unknown>(false, { transform: (v: unknown) => transformToBoolean(v) });
     /**
-     * Icon of a collapsed tab.
+     * Icon of a collapsed tab: a CSS class such as `pi pi-plus`, or an icon of `@exhaustive-ui/icons` such as `plus`, drawn inline as an svg.
      * @group Props
      */
-    readonly expandIcon = input<string | undefined>();
+    readonly expandIcon = input<IconValue | undefined>();
     /**
-     * Icon of an expanded tab.
+     * Icon of an expanded tab: a CSS class such as `pi pi-minus`, or an icon of `@exhaustive-ui/icons` such as `minus`, drawn inline as an svg.
      * @group Props
      */
-    readonly collapseIcon = input<string | undefined>();
+    readonly collapseIcon = input<IconValue | undefined>();
     /**
      * When enabled, the focused tab is activated.
      * @defaultValue false

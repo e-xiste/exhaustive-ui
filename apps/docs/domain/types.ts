@@ -152,13 +152,14 @@ import { DialogService, DynamicDialogRef } from '@exhaustive-ui/core/dynamicdial
 import { InfoDemo } from './infodemo';
 import { TableModule } from '@exhaustive-ui/core/table'
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { externalLink, plus } from '@exhaustive-ui/icons/round';
 
 @Component({
     providers: [DialogService, MessageService, ProductService],
     standalone: true,
     imports: [TableModule, ButtonModule],
     template: \`<div class="flex justify-end mt-1 mb-4">
-            <p-button icon="pi pi-external-link" label="Nested Dialog" [outlined]="true" severity="success" (click)="showInfo()" />
+            <p-button [icon]="externalLink" label="Nested Dialog" [outlined]="true" severity="success" (click)="showInfo()" />
         </div>
         <p-table [value]="products" responsiveLayout="scroll" [rows]="5">
             <ng-template pTemplate="header">
@@ -181,13 +182,16 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                         {{ product.quantity }}
                     </td>
                     <td>
-                        <p-button type="button" [text]="true" [rounded]="true" icon="pi pi-plus" (click)="selectProduct(product)" />
+                        <p-button type="button" [text]="true" [rounded]="true" [icon]="plus" (click)="selectProduct(product)" />
                     </td>
                 </tr>
             </ng-template>
         </p-table>\`
 })
 export class ProductListDemo implements OnInit {
+    externalLink = externalLink;
+    plus = plus;
+
     products: Product[];
 
     constructor(private productService: ProductService, private dialogService: DialogService, private ref: DynamicDialogRef) {}
@@ -280,6 +284,7 @@ export class InfoDemo {
         content: `import { Component } from '@angular/core';
 import { DynamicDialogRef } from '@exhaustive-ui/core/dynamicdialog';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { times } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'footer',
@@ -287,10 +292,12 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
     imports: [ButtonModule],
     template:  \`
         <div class="flex w-full justify-end mt-4">
-            <p-button type="button" label="Cancel" icon="pi pi-times" (click)="closeDialog({ buttonType: 'Cancel', summary: 'No Product Selected' })" />
+            <p-button type="button" label="Cancel" [icon]="times" (click)="closeDialog({ buttonType: 'Cancel', summary: 'No Product Selected' })" />
         </div> \`
 })
 export class Footer {
+    times = times;
+
     constructor(public ref: DynamicDialogRef) {}
 
     closeDialog(data) {

@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DatePickerModule } from '@exhaustive-ui/core/datepicker';
+import { times } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'buttonbar-doc',
@@ -24,7 +25,7 @@ import { DatePickerModule } from '@exhaustive-ui/core/datepicker';
                         </div>
                         <div class="flex gap-2">
                             <p-button size="small" label="Today" (click)="todayCallback($event)" variant="outlined" />
-                            <p-button size="small" icon="pi pi-times" severity="danger" variant="text" (click)="clearCallback($event)" />
+                            <p-button size="small" [icon]="times" severity="danger" variant="text" (click)="clearCallback($event)" />
                         </div>
                     </div>
                 </ng-template>
@@ -34,6 +35,8 @@ import { DatePickerModule } from '@exhaustive-ui/core/datepicker';
     `
 })
 export class ButtonBarDoc {
+    times = times;
+
     date: Date | undefined;
 
     dates: Date[] | undefined;

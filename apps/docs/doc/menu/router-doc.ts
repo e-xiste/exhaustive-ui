@@ -4,6 +4,7 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { MenuModule } from '@exhaustive-ui/core/menu';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { home, link, palette } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'router-doc',
@@ -31,19 +32,19 @@ export class RouterDoc implements OnInit {
                 items: [
                     {
                         label: 'Router Link',
-                        icon: 'pi pi-palette',
+                        icon: palette,
                         routerLink: '/theming'
                     },
                     {
                         label: 'Programmatic',
-                        icon: 'pi pi-link',
+                        icon: link,
                         command: () => {
                             this.router.navigate(['/installation']);
                         }
                     },
                     {
                         label: 'External',
-                        icon: 'pi pi-home',
+                        icon: home,
                         url: 'https://angular.io//'
                     }
                 ]

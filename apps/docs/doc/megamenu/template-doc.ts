@@ -7,11 +7,13 @@ import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { MegaMenuModule } from '@exhaustive-ui/core/megamenu';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
+import { comments, file, globe, list, question, search, shield, star, users } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [CommonModule, MegaMenuModule, ButtonModule, AvatarModule, RippleModule, AppCodeModule, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, MegaMenuModule, ButtonModule, AvatarModule, RippleModule, AppCodeModule, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>Custom content can be placed between p-mega-menu tags. Megamenu should be <i>horizontal</i> for custom content.</p>
@@ -51,12 +53,12 @@ import { RippleModule } from '@exhaustive-ui/core/ripple';
                 </ng-template>
                 <ng-template #item let-item>
                     <a *ngIf="item.root" pRipple class="flex items-center cursor-pointer px-4 py-2 overflow-hidden relative font-semibold text-lg uppercase" style="border-radius: 2rem">
-                        <i [ngClass]="item.icon"></i>
+                        <svg pIcon [icon]="item.icon"></svg>
                         <span class="ml-2">{{ item.label }}</span>
                     </a>
                     <a *ngIf="!item.root && !item.image" class="flex items-center p-4 cursor-pointer mb-2 gap-2">
                         <span class="inline-flex items-center justify-center rounded-full bg-primary text-primary-contrast w-12 h-12">
-                            <i [ngClass]="item.icon + ' text-lg'"></i>
+                            <svg pIcon [icon]="item.icon" class="text-lg"></svg>
                         </span>
                         <span class="inline-flex flex-col gap-1">
                             <span class="font-medium text-lg text-surface-900 dark:text-surface-0">{{ item.label }}</span>
@@ -89,27 +91,27 @@ export class TemplateDoc implements OnInit {
                     [
                         {
                             items: [
-                                { label: 'Features', icon: 'pi pi-list', subtext: 'Subtext of item' },
-                                { label: 'Customers', icon: 'pi pi-users', subtext: 'Subtext of item' },
-                                { label: 'Case Studies', icon: 'pi pi-file', subtext: 'Subtext of item' }
+                                { label: 'Features', icon: list, subtext: 'Subtext of item' },
+                                { label: 'Customers', icon: users, subtext: 'Subtext of item' },
+                                { label: 'Case Studies', icon: file, subtext: 'Subtext of item' }
                             ]
                         }
                     ],
                     [
                         {
                             items: [
-                                { label: 'Solutions', icon: 'pi pi-shield', subtext: 'Subtext of item' },
-                                { label: 'Faq', icon: 'pi pi-question', subtext: 'Subtext of item' },
-                                { label: 'Library', icon: 'pi pi-search', subtext: 'Subtext of item' }
+                                { label: 'Solutions', icon: shield, subtext: 'Subtext of item' },
+                                { label: 'Faq', icon: question, subtext: 'Subtext of item' },
+                                { label: 'Library', icon: search, subtext: 'Subtext of item' }
                             ]
                         }
                     ],
                     [
                         {
                             items: [
-                                { label: 'Community', icon: 'pi pi-comments', subtext: 'Subtext of item' },
-                                { label: 'Rewards', icon: 'pi pi-star', subtext: 'Subtext of item' },
-                                { label: 'Investors', icon: 'pi pi-globe', subtext: 'Subtext of item' }
+                                { label: 'Community', icon: comments, subtext: 'Subtext of item' },
+                                { label: 'Rewards', icon: star, subtext: 'Subtext of item' },
+                                { label: 'Investors', icon: globe, subtext: 'Subtext of item' }
                             ]
                         }
                     ]

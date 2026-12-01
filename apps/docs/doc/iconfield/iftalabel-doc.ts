@@ -7,6 +7,7 @@ import { InputIconModule } from '@exhaustive-ui/core/inputicon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { user } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'iftalabel-doc',
@@ -19,7 +20,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card flex justify-center">
             <p-ifta-label>
                 <p-icon-field>
-                    <p-input-icon class="pi pi-user" />
+                    <p-input-icon [icon]="user" />
                     <input pInputText id="username" [(ngModel)]="value" autocomplete="off" />
                 </p-icon-field>
                 <label for="username">Username</label>
@@ -29,5 +30,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class IftaLabelDoc {
+    user = user;
+
     value: string | undefined;
 }

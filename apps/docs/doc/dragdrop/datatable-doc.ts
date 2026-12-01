@@ -7,11 +7,13 @@ import { Component, OnInit } from '@angular/core';
 import { DragDropModule } from '@exhaustive-ui/core/dragdrop';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { tag as tagIcon } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'datatable-doc',
     standalone: true,
-    imports: [CommonModule, DragDropModule, TableModule, TagModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, DragDropModule, TableModule, TagModule, AppCode, AppDocSectionText],
     providers: [ProductService],
     template: `
         <app-docsectiontext>
@@ -26,7 +28,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                         </div>
                         <div class="product-list-detail">
                             <h5 class="mb-2">{{ product.name }}</h5>
-                            <i class="pi pi-tag product-category-icon"></i>
+                            <svg pIcon [icon]="tagIcon" class="product-category-icon"></svg>
                             <span class="product-category">{{ product.category }}</span>
                         </div>
                         <div class="product-list-action">
@@ -61,6 +63,8 @@ import { TagModule } from '@exhaustive-ui/core/tag';
     `
 })
 export class DataTableDoc implements OnInit {
+    tagIcon = tagIcon;
+
     availableProducts: Product[] | undefined;
 
     selectedProducts: Product[] | undefined;

@@ -4,6 +4,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { arrowDown, arrowDownLeft, arrowDownRight, arrowLeft, arrowRight, arrowUp, arrowUpLeft, arrowUpRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'position-doc',
@@ -15,18 +16,18 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card">
             <div class="flex flex-wrap justify-center gap-2 mb-2">
-                <p-button (click)="showDialog('left')" icon="pi pi-arrow-right" label="Left" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="showDialog('right')" icon="pi pi-arrow-left" label="Right" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('left')" [icon]="arrowRight" label="Left" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('right')" [icon]="arrowLeft" label="Right" severity="secondary" styleClass="min-w-40" />
             </div>
             <div class="flex flex-wrap justify-center gap-2 mb-2">
-                <p-button (click)="showDialog('topleft')" icon="pi pi-arrow-down-right" label="TopLeft" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="showDialog('top')" icon="pi pi-arrow-down" label="Top" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="showDialog('topright')" icon="pi pi-arrow-down-left" label="TopRight" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('topleft')" [icon]="arrowDownRight" label="TopLeft" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('top')" [icon]="arrowDown" label="Top" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('topright')" [icon]="arrowDownLeft" label="TopRight" severity="secondary" styleClass="min-w-40" />
             </div>
             <div class="flex flex-wrap justify-center gap-2">
-                <p-button (click)="showDialog('bottomleft')" icon="pi pi-arrow-up-right" label="BottomLeft" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="showDialog('bottom')" icon="pi pi-arrow-up" label="Bottom" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="showDialog('bottomright')" icon="pi pi-arrow-up-left" label="BottomRight" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('bottomleft')" [icon]="arrowUpRight" label="BottomLeft" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('bottom')" [icon]="arrowUp" label="Bottom" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('bottomright')" [icon]="arrowUpLeft" label="BottomRight" severity="secondary" styleClass="min-w-40" />
             </div>
             <p-dialog header="Edit Profile" [modal]="true" [(visible)]="visible" [position]="position" [style]="{ width: '25rem' }">
                 <span class="text-surface-500 dark:text-surface-400 block mb-8">Update your information.</span>
@@ -48,6 +49,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class PositionDoc {
+    arrowRight = arrowRight;
+    arrowLeft = arrowLeft;
+    arrowDownRight = arrowDownRight;
+    arrowDown = arrowDown;
+    arrowDownLeft = arrowDownLeft;
+    arrowUpRight = arrowUpRight;
+    arrowUp = arrowUp;
+    arrowUpLeft = arrowUpLeft;
+
     visible: boolean = false;
 
     position: 'left' | 'right' | 'top' | 'bottom' | 'center' | 'topleft' | 'topright' | 'bottomleft' | 'bottomright' = 'center';

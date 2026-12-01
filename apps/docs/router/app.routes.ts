@@ -28,7 +28,7 @@ export const routes: Routes = [
                 path: 'theming',
                 loadChildren: () => import('@/pages/theming/routes')
             },
-            { path: 'icons', loadChildren: () => import('@/pages/icons/routes') },
+            { path: 'icons', redirectTo: 'exhaustive-icons', pathMatch: 'full' },
             { path: 'exhaustive-icons', loadChildren: () => import('@/pages/exhaustive-icons/routes') },
             {
                 path: 'customicons',

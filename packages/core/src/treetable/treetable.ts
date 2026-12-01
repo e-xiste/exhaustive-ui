@@ -63,7 +63,9 @@ import type { PaginatorDropdownItemTemplateContext, PaginatorTemplateContext } f
 import type { ScrollerLoaderTemplateContext } from '@exhaustive-ui/core/types/scroller';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { Scroller } from '@exhaustive-ui/core/scroller';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import {
     TreeTableBodyTemplateContext,
     TreeTableCheckboxIconTemplateContext,
@@ -147,8 +149,12 @@ export class TreeTableService {
     template: `
         @if (loading() && showLoader()) {
             <div [pBind]="ptm('mask')" [class]="cx('mask')" animate.enter="p-overlay-mask-enter-active" animate.leave="p-overlay-mask-leave-active">
-                @if (loadingIcon()) {
-                    <i [class]="cn(cx('loadingIcon'), 'pi-spin' + loadingIcon())"></i>
+                @if (loadingIcon(); as li) {
+                    @if (iconData(li); as data) {
+                        <svg pIcon [icon]="data" [spin]="true" [class]="cx('loadingIcon')"></svg>
+                    } @else {
+                        <i [class]="cn(cx('loadingIcon'), 'pi-spin' + li)"></i>
+                    }
                 }
                 @if (!loadingIcon()) {
                     @if (!loadingIconTemplate() && !_loadingIconTemplate()) {
@@ -338,6 +344,8 @@ export class TreeTableService {
 export class TreeTable extends BaseComponent<TreeTablePassThrough> implements BlockableUI {
     componentName = 'TreeTable';
 
+    protected readonly iconData = iconData;
+
     _componentStyle = inject(TreeTableStyle);
 
     bindDirectiveInstance = inject(Bind, { self: true });
@@ -506,10 +514,10 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
      */
     readonly loading = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });
     /**
-     * The icon to show while indicating data load is in progress.
+     * The icon to show while indicating data load is in progress: a CSS class, or an icon of `@exhaustive-ui/icons`, which spins.
      * @group Props
      */
-    readonly loadingIcon = input<string | undefined>();
+    readonly loadingIcon = input<IconValue | undefined>();
     /**
      * Whether to show the loading mask when loading property is true.
      * @group Props
@@ -4347,6 +4355,7 @@ export class TreeTableToggler extends BaseComponent {
         Ripple,
         Scroller,
         SpinnerIcon,
+        SvgIcon,
         ArrowDownIcon,
         ArrowUpIcon,
         SortAltIcon,

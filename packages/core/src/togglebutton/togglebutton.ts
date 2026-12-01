@@ -6,8 +6,10 @@ import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { BindModule } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { ToggleButtonChangeEvent, ToggleButtonContentTemplateContext, ToggleButtonIconTemplateContext, ToggleButtonPassThrough } from '@exhaustive-ui/core/types/togglebutton';
 import { ToggleButtonStyle } from './style/togglebuttonstyle';
 
@@ -22,7 +24,7 @@ export const TOGGLEBUTTON_VALUE_ACCESSOR: any = {
  */
 @Component({
     selector: 'p-toggle-button, p-toggleButton, p-togglebutton',
-    imports: [CommonModule, SharedModule, BindModule],
+    imports: [CommonModule, SharedModule, BindModule, SvgIcon],
     hostDirectives: [{ directive: Ripple }, Bind],
     host: {
         '[class]': "cx('root')",
@@ -42,7 +44,11 @@ export const TOGGLEBUTTON_VALUE_ACCESSOR: any = {
         @if (!contentTemplate()) {
             @if (!iconTemplate()) {
                 @if (onIcon() || offIcon()) {
-                    <span [class]="cn(cx('icon'), checked() ? onIcon() : offIcon(), iconPos() === 'left' ? cx('iconLeft') : cx('iconRight'))" [pBind]="ptm('icon')"></span>
+                    @if (iconData(checked() ? onIcon() : offIcon()); as data) {
+                        <svg pIcon [icon]="data" [class]="cn(cx('icon'), iconPos() === 'left' ? cx('iconLeft') : cx('iconRight'))" [pBind]="ptm('icon')"></svg>
+                    } @else {
+                        <span [class]="cn(cx('icon'), checked() ? onIcon() : offIcon(), iconPos() === 'left' ? cx('iconLeft') : cx('iconRight'))" [pBind]="ptm('icon')"></span>
+                    }
                 }
             } @else {
                 <ng-container *ngTemplateOutlet="iconTemplate() || _iconTemplate(); context: { $implicit: checked() }"></ng-container>
@@ -57,6 +63,8 @@ export const TOGGLEBUTTON_VALUE_ACCESSOR: any = {
 })
 export class ToggleButton extends BaseEditableHolder<ToggleButtonPassThrough> {
     componentName = 'ToggleButton';
+
+    protected readonly iconData = iconData;
 
     bindDirectiveInstance = inject(Bind, { self: true });
 
@@ -110,15 +118,15 @@ export class ToggleButton extends BaseEditableHolder<ToggleButtonPassThrough> {
      */
     readonly offLabel = input<string>('No');
     /**
-     * Icon for the on state.
+     * Icon for the on state: a CSS class such as `pi pi-check`, or an icon of `@exhaustive-ui/icons` such as `check`, drawn inline as an svg.
      * @group Props
      */
-    readonly onIcon = input<string | undefined>();
+    readonly onIcon = input<IconValue | undefined>();
     /**
-     * Icon for the off state.
+     * Icon for the off state: a CSS class such as `pi pi-times`, or an icon of `@exhaustive-ui/icons` such as `x`, drawn inline as an svg.
      * @group Props
      */
-    readonly offIcon = input<string | undefined>();
+    readonly offIcon = input<IconValue | undefined>();
     /**
      * Defines a string that labels the input for accessibility.
      * @group Props

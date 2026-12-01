@@ -1,4 +1,5 @@
 import { default as MenuData } from '@/assets/data/menu.json';
+import { githubBrand } from '@/components/brand/brand-icons';
 import { default as Versions } from '@/assets/data/versions.json';
 import { AppConfiguratorComponent } from '@/components/layout/configurator/app.configurator.component';
 import { AppConfigService } from '@/service/appconfigservice';
@@ -13,6 +14,8 @@ import { SelectModule } from '@exhaustive-ui/core/select';
 import { StyleClass } from '@exhaustive-ui/core/styleclass';
 import { Subscription } from 'rxjs';
 import { AppMenuItemComponent } from './app.menuitem.component';
+import { comments, moon, palette, sun, tag } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 export interface MenuItem {
     name?: string;
@@ -32,7 +35,7 @@ export interface MenuItem {
                 <li class="drawer-quickaction drawer-quickaction-divider">
                     <a [href]="githubRepoUrl" target="_blank" rel="noopener noreferrer">
                         <div class="menu-icon">
-                            <i class="pi pi-github"></i>
+                            <svg pIcon [icon]="githubBrand"></svg>
                         </div>
                         <span>GitHub</span>
                     </a>
@@ -40,7 +43,7 @@ export interface MenuItem {
                 <li class="drawer-quickaction">
                     <a [href]="githubDiscussionsUrl" target="_blank" rel="noopener noreferrer">
                         <div class="menu-icon">
-                            <i class="pi pi-comments"></i>
+                            <svg pIcon [icon]="comments"></svg>
                         </div>
                         <span>Discussions</span>
                     </a>
@@ -48,7 +51,7 @@ export interface MenuItem {
                 <li class="drawer-quickaction">
                     <button type="button" (click)="toggleDarkMode()">
                         <div class="menu-icon">
-                            <i class="pi" [ngClass]="{ 'pi-moon': isDarkMode(), 'pi-sun': !isDarkMode() }"></i>
+                            <svg pIcon [icon]="isDarkMode() ? moon : sun"></svg>
                         </div>
                         <span>{{ isDarkMode() ? 'Light Mode' : 'Dark Mode' }}</span>
                     </button>
@@ -56,7 +59,7 @@ export interface MenuItem {
                 <li class="drawer-quickaction relative">
                     <button type="button" enterActiveClass="px-overlay-enter-active" enterFromClass="hidden" leaveActiveClass="px-overlay-leave-active" leaveToClass="hidden" pStyleClass="@next" [hideOnOutsideClick]="true">
                         <div class="menu-icon">
-                            <i class="pi pi-palette"></i>
+                            <svg pIcon [icon]="palette"></svg>
                         </div>
                         <span>Customize Theme</span>
                     </button>
@@ -64,7 +67,7 @@ export interface MenuItem {
                 </li>
                 <li class="drawer-quickaction drawer-version-row">
                     <div class="menu-icon">
-                        <i class="pi pi-tag"></i>
+                        <svg pIcon [icon]="tag"></svg>
                     </div>
                     <p-select
                         [(ngModel)]="selectedVersion"
@@ -87,9 +90,16 @@ export interface MenuItem {
         '[class.active]': 'isActive()'
     },
     standalone: true,
-    imports: [CommonModule, FormsModule, RouterModule, SelectModule, StyleClass, AppConfiguratorComponent, AppMenuItemComponent]
+    imports: [SvgIcon, CommonModule, FormsModule, RouterModule, SelectModule, StyleClass, AppConfiguratorComponent, AppMenuItemComponent]
 })
 export class AppMenuComponent implements OnDestroy {
+    githubBrand = githubBrand;
+    moon = moon;
+    sun = sun;
+    comments = comments;
+    palette = palette;
+    tag = tag;
+
     menu!: MenuItem[];
 
     readonly githubRepoUrl = GITHUB_REPO_URL;

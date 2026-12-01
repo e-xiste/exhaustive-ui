@@ -5,6 +5,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { exclamationTriangle, infoCircle } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'basic-doc',
@@ -37,7 +38,7 @@ export class BasicDoc {
             header: 'Confirmation',
             closable: true,
             closeOnEscape: true,
-            icon: 'pi pi-exclamation-triangle',
+            icon: exclamationTriangle,
             rejectButtonProps: {
                 label: 'Cancel',
                 severity: 'secondary',
@@ -65,7 +66,7 @@ export class BasicDoc {
             target: event.target as EventTarget,
             message: 'Do you want to delete this record?',
             header: 'Danger Zone',
-            icon: 'pi pi-info-circle',
+            icon: infoCircle,
             rejectLabel: 'Cancel',
             rejectButtonProps: {
                 label: 'Cancel',

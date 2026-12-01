@@ -23,11 +23,40 @@ import { CustomersApp } from './samples/customersapp.component';
 import { InboxApp } from './samples/inboxapp.component';
 import { MoviesApp } from './samples/moviesapp.component';
 import { OverviewApp } from './samples/overviewapp.component';
+import {
+    arrowRight,
+    arrowRightArrowLeft,
+    bell,
+    box,
+    calendar,
+    check,
+    clock,
+    cog,
+    comment,
+    comments,
+    copy,
+    download,
+    file,
+    home,
+    inbox,
+    mobile,
+    phone,
+    signOut,
+    sync,
+    thLarge,
+    user as userIcon,
+    video,
+    volumeDown,
+    windowMaximize,
+    windowMinimize
+} from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'hero-section',
     standalone: true,
     imports: [
+        SvgIcon,
         CommonModule,
         RouterModule,
         ChartModule,
@@ -61,21 +90,21 @@ import { OverviewApp } from './samples/overviewapp.component';
                 <div class="flex flex-wrap items-center justify-center gap-4">
                     <a [routerLink]="'installation'" class="linkbox linkbox-primary">
                         <span>Get Started</span>
-                        <i class="pi pi-arrow-right ms-4"></i>
+                        <svg pIcon [icon]="arrowRight" class="ms-4"></svg>
                     </a>
                     <a [routerLink]="'/migration/primeng'" class="linkbox">
                         <span>Migrate from PrimeNG</span>
-                        <i class="pi pi-arrow-right-arrow-left ms-4"></i>
+                        <svg pIcon [icon]="arrowRightArrowLeft" class="ms-4"></svg>
                     </a>
                     <a [routerLink]="'/migration/optimus'" class="linkbox">
                         <span>Migrate from Optimus UI</span>
-                        <i class="pi pi-arrow-right-arrow-left ms-4"></i>
+                        <svg pIcon [icon]="arrowRightArrowLeft" class="ms-4"></svg>
                     </a>
                 </div>
                 <div class="flex items-center gap-3 mt-6 bg-surface-100 dark:bg-surface-800 border border-black/10 dark:border-white/10 rounded-full py-2 pl-5 pr-2">
                     <code class="font-mono text-sm text-surface-700 dark:text-surface-300">{{ installCommand }}</code>
                     <p-button
-                        [icon]="commandCopied ? 'pi pi-check' : 'pi pi-copy'"
+                        [icon]="commandCopied ? check : copy"
                         (onClick)="copyInstallCommand()"
                         [pTooltip]="commandCopied ? 'Copied!' : 'Copy to Clipboard'"
                         tooltipPosition="bottom"
@@ -89,7 +118,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                 <div class="w-full flex lg:hidden items-center justify-center mt-16 mb-4">
                     <p-select-button [(ngModel)]="selectedSampleOption" [options]="sampleOptions" optionLabel="title" styleClass="dark:border dark:border-white/20">
                         <ng-template let-item #item>
-                            <i [class]="item.icon"></i>
+                            <svg pIcon [icon]="item.icon"></svg>
                             <div class="hidden sm:flex flex-1 text-sm font-medium leading-5">{{ item.title }}</div>
                         </ng-template>
                     </p-select-button>
@@ -143,7 +172,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                                         'text-primary-contrast bg-primary hover:bg-primary-emphasis': selectedSampleAppsSidebarNav === navItem.title
                                     }"
                                 >
-                                    <i [class]="navItem.icon"></i>
+                                    <svg pIcon [icon]="navItem.icon"></svg>
                                     <span
                                         [ngClass]="{
                                             hidden: isSlimMenu,
@@ -179,7 +208,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                                 >
                                     <a class="cursor-pointer block p-0 m-0 leading-none">
                                         <a class="cursor-pointer block p-0 m-0 leading-none">
-                                            <i [class]="isSlimMenu ? 'pi pi-window-maximize' : 'pi pi-window-minimize'"></i>
+                                            <i [class]="isSlimMenu ? windowMaximize : windowMinimize"></i>
                                             <span [class]="isSlimMenu ? 'hidden' : 'font-medium leading-8'">・</span>
                                             <span [class]="isSlimMenu ? 'hidden' : 'font-medium leading-none'"> Slim Mode</span>
                                         </a>
@@ -201,7 +230,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                                         'text-primary-contrast bg-primary hover:bg-primary-emphasis': selectedSampleAppsSidebarNav === navItem.title
                                     }"
                                 >
-                                    <i [class]="navItem.icon"></i>
+                                    <svg pIcon [icon]="navItem.icon"></svg>
                                     <span [class]="isSlimMenu ? 'hidden' : 'font-medium leading-8'">・</span>
                                     <span [class]="isSlimMenu ? 'hidden' : 'font-medium leading-none'">{{ navItem.title }}</span>
                                 </button>
@@ -234,7 +263,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                                     <div class="leading-6 text-color font-medium">Brook Simmons</div>
                                     <div class="mt-1 leading-5 text-muted-color text-sm">Sales Executive</div>
                                 </div>
-                                <p-button (onClick)="dashboardSidebarVisible = false" icon="pi pi-sign-out" ariaLabel="Close settings" text rounded severity="secondary" />
+                                <p-button (onClick)="dashboardSidebarVisible = false" [icon]="signOut" ariaLabel="Close settings" text rounded severity="secondary" />
                             </div>
                             <p-select-button [(ngModel)]="selectedSidebarOption" [options]="sidebarOptions" class="w-full px-6 py-3" styleClass="flex-1 w-full py-2.5">
                                 <ng-template #item let-item>
@@ -246,7 +275,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                             <div class="h-1/3 flex flex-col p-3 rounded-xl bg-emphasis">
                                 <div class="flex items-start justify-between">
                                     <div class="leading-6 font-medium text-color">Call Logs</div>
-                                    <p-button icon="pi pi-download text-sm" ariaLabel="Download call logs" styleClass="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all" severity="secondary" text />
+                                    <p-button [icon]="download" ariaLabel="Download call logs" styleClass="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all" severity="secondary" text />
                                 </div>
                                 <div class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 flex flex-col rounded-lg overflow-hidden divide-y divide-surface-200 dark:divide-surface-800">
                                     <div *ngFor="let data of callLogs" class="flex items-center gap-3 p-2">
@@ -258,14 +287,14 @@ import { OverviewApp } from './samples/overviewapp.component';
                                             <div class="text-sm leading-5 font-medium text-color">{{ data.name }}</div>
                                             <div class="mt-1 text-sm leading-5 text-muted-color">{{ data.time }}</div>
                                         </div>
-                                        <p-button icon="pi pi-phone text-sm" [ariaLabel]="'Call ' + data.name" text styleClass="bg-primary/10 dark:bg-primary/20 w-8 h-8" />
+                                        <p-button [icon]="phone" [ariaLabel]="'Call ' + data.name" text styleClass="bg-primary/10 dark:bg-primary/20 w-8 h-8" />
                                     </div>
                                 </div>
                             </div>
                             <div class="h-1/3 flex flex-col p-3 rounded-xl bg-emphasis">
                                 <div class="flex items-start justify-between">
                                     <div class="leading-6 font-medium text-color">Email Records</div>
-                                    <p-button icon="pi pi-download text-sm" ariaLabel="Download email records" styleClass="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all" severity="secondary" text />
+                                    <p-button [icon]="download" ariaLabel="Download email records" styleClass="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all" severity="secondary" text />
                                 </div>
                                 <div
                                     tabindex="0"
@@ -296,13 +325,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                             <div class="h-1/3 flex flex-col p-3 rounded-xl bg-emphasis">
                                 <div class="flex items-start justify-between">
                                     <div class="leading-6 font-medium text-color">Meeting Notes</div>
-                                    <p-button
-                                        icon="pi pi-download text-sm"
-                                        ariaLabel="Download meeting notes"
-                                        styleClass="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all leading-none"
-                                        severity="secondary"
-                                        text
-                                    />
+                                    <p-button [icon]="download" ariaLabel="Download meeting notes" styleClass="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all leading-none" severity="secondary" text />
                                 </div>
                                 <div tabindex="0" role="region" aria-label="Meeting notes" class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 p-4 flex flex-col rounded-lg overflow-hidden">
                                     <div class="flex items-start justify-between gap-1">
@@ -333,7 +356,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                                 <div class="leading-6 font-medium text-color p-2">{{ data.title }}</div>
                                 <div class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 p-4 flex flex-col gap-3 rounded-lg">
                                     <div *ngFor="let pref of data.prefs; let prefIndex = index" class="flex items-center gap-2">
-                                        <i class="text-lg text-color" [class]="pref.icon"></i>
+                                        <svg pIcon [icon]="pref.icon" class="text-lg text-color"></svg>
                                         <label [for]="'hero-pref-' + groupIndex + '-' + prefIndex" class="font-medium text-color flex-1">{{ pref.title }}</label>
                                         <p-toggle-switch [(ngModel)]="pref.checked" [inputId]="'hero-pref-' + groupIndex + '-' + prefIndex" />
                                     </div>
@@ -405,6 +428,16 @@ import { OverviewApp } from './samples/overviewapp.component';
     `
 })
 export class HeroSectionComponent implements OnInit, OnDestroy {
+    download = download;
+    phone = phone;
+    windowMaximize = windowMaximize;
+    windowMinimize = windowMinimize;
+    check = check;
+    copy = copy;
+    arrowRight = arrowRight;
+    arrowRightArrowLeft = arrowRightArrowLeft;
+    signOut = signOut;
+
     readonly installCommand = 'ng add @exhaustive-ui/core';
 
     commandCopied: boolean = false;
@@ -486,32 +519,32 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
     ngOnInit() {
         this.sampleOptions = [
             {
-                icon: 'pi pi-home',
+                icon: home,
                 title: 'Overview',
                 src: '/demo/landing/apps/sampleshots/overview'
             },
             {
-                icon: 'pi pi-comment',
+                icon: comment,
                 title: 'Chat',
                 src: '/demo/landing/apps/sampleshots/chat'
             },
             {
-                icon: 'pi pi-inbox',
+                icon: inbox,
                 title: 'Inbox',
                 src: '/demo/landing/apps/sampleshots/mail'
             },
             {
-                icon: 'pi pi-th-large',
+                icon: thLarge,
                 title: 'Cards',
                 src: '/demo/landing/apps/sampleshots/cards'
             },
             {
-                icon: 'pi pi-user',
+                icon: userIcon,
                 title: 'Customers',
                 src: '/demo/landing/apps/sampleshots/customers'
             },
             {
-                icon: 'pi pi-video',
+                icon: video,
                 title: 'Movies',
                 src: '/demo/landing/apps/sampleshots/movies'
             }
@@ -519,14 +552,14 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
         this.selectedSampleOption = this.sampleOptions[0];
 
         this.sampleAppsSidebarNavs = [
-            { icon: 'pi pi-home', title: 'Overview' },
-            { icon: 'pi pi-comment', title: 'Chat' },
-            { icon: 'pi pi-inbox', title: 'Inbox' },
-            { icon: 'pi pi-th-large', title: 'Cards' },
-            { icon: 'pi pi-user', title: 'Customers' },
-            { icon: 'pi pi-video', title: 'Movies' }
+            { icon: home, title: 'Overview' },
+            { icon: comment, title: 'Chat' },
+            { icon: inbox, title: 'Inbox' },
+            { icon: thLarge, title: 'Cards' },
+            { icon: userIcon, title: 'Customers' },
+            { icon: video, title: 'Movies' }
         ];
-        this.sampleAppsSidebarNavsMore = [{ icon: 'pi pi-cog', title: 'Settings' }];
+        this.sampleAppsSidebarNavsMore = [{ icon: cog, title: 'Settings' }];
 
         this.selectedSampleAppsSidebarNav = 'Overview';
         this.selectButtonValue = { label: 'Styled', value: 1 };
@@ -537,8 +570,8 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
         ];
 
         this.items = [
-            { label: 'Home', icon: 'pi pi-fw pi-home' },
-            { label: 'Calendar', icon: 'pi pi-fw pi-calendar' }
+            { label: 'Home', icon: home },
+            { label: 'Calendar', icon: calendar }
         ];
 
         this.users = [
@@ -551,31 +584,31 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
             {
                 title: 'Email',
                 prefs: [
-                    { icon: 'pi pi-bell', title: 'Notification', checked: true },
-                    { icon: 'pi pi-inbox', title: 'Newsletter', checked: false },
-                    { icon: 'pi pi-sync', title: 'Product Updates', checked: false }
+                    { icon: bell, title: 'Notification', checked: true },
+                    { icon: inbox, title: 'Newsletter', checked: false },
+                    { icon: sync, title: 'Product Updates', checked: false }
                 ]
             },
             {
                 title: 'Telephone',
                 prefs: [
-                    { icon: 'pi pi-mobile', title: 'Phone Call', checked: true },
-                    { icon: 'pi pi-volume-down', title: 'Voicemail', checked: false },
-                    { icon: 'pi pi-comments', title: 'SMS text', checked: false }
+                    { icon: mobile, title: 'Phone Call', checked: true },
+                    { icon: volumeDown, title: 'Voicemail', checked: false },
+                    { icon: comments, title: 'SMS text', checked: false }
                 ]
             },
             {
                 title: 'Social Media',
                 prefs: [
-                    { icon: 'pi pi-clock', title: 'Automated Post', checked: true },
-                    { icon: 'pi pi-user', title: 'Direct Message', checked: false }
+                    { icon: clock, title: 'Automated Post', checked: true },
+                    { icon: userIcon, title: 'Direct Message', checked: false }
                 ]
             },
             {
                 title: 'Data Privacy',
                 prefs: [
-                    { icon: 'pi pi-box', title: 'Share Data with 3rd Parties', checked: true },
-                    { icon: 'pi pi-file', title: 'Cookies', checked: false }
+                    { icon: box, title: 'Share Data with 3rd Parties', checked: true },
+                    { icon: file, title: 'Cookies', checked: false }
                 ]
             }
         ];

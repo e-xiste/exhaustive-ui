@@ -7,11 +7,13 @@ import { SpeedDialModule } from '@exhaustive-ui/core/speeddial';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CommonModule } from '@angular/common';
+import { externalLink, pencil, refresh, trash, upload } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [CommonModule, AppDocSectionText, AppCode, SpeedDialModule, ToastModule, ButtonModule],
+    imports: [SvgIcon, CommonModule, AppDocSectionText, AppCode, SpeedDialModule, ToastModule, ButtonModule],
     template: `
         <app-docsectiontext>
             <p>
@@ -58,7 +60,7 @@ import { CommonModule } from '@angular/common';
                     </ng-template>
                     <ng-template #item let-item let-toggleCallback="toggleCallback">
                         <div class="flex flex-col items-center justify-between gap-2 p-2 border rounded-sm border-surface-200 dark:border-surface-700 w-20 cursor-pointer" (click)="toggleCallback($event, item)">
-                            <span [class]="item.icon"></span>
+                            <svg pIcon [icon]="item.icon"></svg>
                             <span>
                                 {{ item.label }}
                             </span>
@@ -83,35 +85,35 @@ export class TemplateDoc implements OnInit {
         this.items = [
             {
                 label: 'Add',
-                icon: 'pi pi-pencil',
+                icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
                 label: 'Update',
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-trash',
+                icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }
             },
             {
                 label: 'Upload',
-                icon: 'pi pi-upload',
+                icon: upload,
                 command: () => {
                     this.router.navigate(['/fileupload']);
                 }
             },
             {
                 label: 'Website',
-                icon: 'pi pi-external-link',
+                icon: externalLink,
                 command: () => {
                     window.open('https://angular.io/', '_blank');
                 }

@@ -37,6 +37,7 @@ import { Chip } from '@exhaustive-ui/core/chip';
 import { DomHandler, unblockBodyScroll } from '@exhaustive-ui/core/dom';
 import { Fluid } from '@exhaustive-ui/core/fluid';
 import { IconField } from '@exhaustive-ui/core/iconfield';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { CheckIcon, ChevronDownIcon, SearchIcon, SpinnerIcon, TimesIcon } from '@exhaustive-ui/core/icons';
 import { InputIcon } from '@exhaustive-ui/core/inputicon';
 import { InputText } from '@exhaustive-ui/core/inputtext';
@@ -44,6 +45,7 @@ import { Overlay } from '@exhaustive-ui/core/overlay';
 import { Scroller } from '@exhaustive-ui/core/scroller';
 import { Tooltip } from '@exhaustive-ui/core/tooltip';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import {
     MultiSelectBlurEvent,
     MultiSelectChangeEvent,
@@ -197,7 +199,7 @@ export class MultiSelectItem extends BaseComponent {
  */
 @Component({
     selector: 'p-multi-select, p-multiSelect, p-multiselect',
-    imports: [CommonModule, MultiSelectItem, Overlay, SharedModule, Tooltip, Scroller, AutoFocus, CheckIcon, SearchIcon, SpinnerIcon, TimesIcon, ChevronDownIcon, IconField, InputIcon, InputText, Chip, Checkbox, FormsModule, BindModule],
+    imports: [CommonModule, MultiSelectItem, Overlay, SharedModule, Tooltip, Scroller, AutoFocus, CheckIcon, SearchIcon, SpinnerIcon, TimesIcon, ChevronDownIcon, SvgIcon, IconField, InputIcon, InputText, Chip, Checkbox, FormsModule, BindModule],
     hostDirectives: [Bind],
     template: `
         <div class="p-hidden-accessible" [attr.data-p-hidden-accessible]="true" [pBind]="ptm('hiddenInputContainer')">
@@ -305,7 +307,11 @@ export class MultiSelectItem extends BaseComponent {
                 }
                 @if (!loadingIconTemplate() && !_loadingIconTemplate()) {
                     @if (loadingIcon()) {
-                        <span [pBind]="ptm('loadingIcon')" [class]="cn(cx('loadingIcon'), 'pi-spin ' + loadingIcon())" [attr.aria-hidden]="true"></span>
+                        @if (iconData(loadingIcon()); as data) {
+                            <svg pIcon [icon]="data" [spin]="true" [pBind]="ptm('loadingIcon')" [class]="cx('loadingIcon')"></svg>
+                        } @else {
+                            <span [pBind]="ptm('loadingIcon')" [class]="cn(cx('loadingIcon'), 'pi-spin ' + loadingIcon())" [attr.aria-hidden]="true"></span>
+                        }
                     }
                     @if (!loadingIcon()) {
                         <svg data-p-icon="spinner" [pBind]="ptm('loadingIcon')" [class]="cx('loadingIcon')" [spin]="true" [attr.aria-hidden]="true" />
@@ -314,7 +320,11 @@ export class MultiSelectItem extends BaseComponent {
             } @else {
                 @if (!dropdownIconTemplate() && !_dropdownIconTemplate()) {
                     @if (dropdownIcon()) {
-                        <span [pBind]="ptm('dropdownIcon')" [class]="cx('dropdownIcon')" [ngClass]="dropdownIcon()" [attr.aria-hidden]="true" [attr.data-p]="dropdownIconDataP()"></span>
+                        @if (iconData(dropdownIcon()); as data) {
+                            <svg pIcon [icon]="data" [pBind]="ptm('dropdownIcon')" [class]="cx('dropdownIcon')" [attr.data-p]="dropdownIconDataP()"></svg>
+                        } @else {
+                            <span [pBind]="ptm('dropdownIcon')" [class]="cx('dropdownIcon')" [ngClass]="dropdownIcon()" [attr.aria-hidden]="true" [attr.data-p]="dropdownIconDataP()"></span>
+                        }
                     }
                     @if (!dropdownIcon()) {
                         <svg data-p-icon="chevron-down" [pBind]="ptm('dropdownIcon')" [class]="cx('dropdownIcon')" [attr.aria-hidden]="true" [attr.data-p]="dropdownIconDataP()" />
@@ -556,6 +566,8 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
 
     componentName = 'MultiSelect';
 
+    protected readonly iconData = iconData;
+
     /**
      * Unique identifier of the component
      * @group Props
@@ -669,15 +681,15 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
      */
     resetFilterOnHide = input<boolean, unknown>(false, { transform: booleanAttribute });
     /**
-     * Icon class of the dropdown icon.
+     * Icon of the dropdown: a CSS class such as `pi pi-chevron-down`, or an icon of `@exhaustive-ui/icons` such as `chevronDown`, drawn inline as an svg.
      * @group Props
      */
-    dropdownIcon = input<string | undefined>();
+    dropdownIcon = input<IconValue | undefined>();
     /**
-     * Icon class of the chip icon.
+     * Icon of the chip remove button: a CSS class such as `pi pi-times`, or an icon of `@exhaustive-ui/icons` such as `times`, drawn inline as an svg.
      * @group Props
      */
-    chipIcon = input<string | undefined>();
+    chipIcon = input<IconValue | undefined>();
     /**
      * Name of the label field of an option.
      * @group Props
@@ -739,10 +751,10 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
      */
     virtualScrollItemSize = input<number | undefined, unknown>(undefined, { transform: numberAttribute });
     /**
-     * Icon to display in loading state.
+     * Icon to display in loading state: a CSS class such as `pi pi-spinner`, or an icon of `@exhaustive-ui/icons` such as `spinner`, drawn inline as an svg. It spins.
      * @group Props
      */
-    loadingIcon = input<string | undefined>();
+    loadingIcon = input<IconValue | undefined>();
     /**
      * Whether to use the scroller feature. The properties of scroller component can be used like an object in it.
      * @group Props

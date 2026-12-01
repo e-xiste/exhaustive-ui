@@ -31,6 +31,7 @@ import { AutoFocusModule } from '@exhaustive-ui/core/autofocus';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Checkbox } from '@exhaustive-ui/core/checkbox';
+import { iconClass, iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { IconField } from '@exhaustive-ui/core/iconfield';
 import { ChevronDownIcon, ChevronRightIcon, SearchIcon, SpinnerIcon } from '@exhaustive-ui/core/icons';
 import { InputIcon } from '@exhaustive-ui/core/inputicon';
@@ -38,6 +39,7 @@ import { InputText } from '@exhaustive-ui/core/inputtext';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { Scroller } from '@exhaustive-ui/core/scroller';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import {
     TreeCheckboxIconTemplateContext,
     TreeFilterEvent,
@@ -75,7 +77,7 @@ const TREENODE_INSTANCE = new InjectionToken<UITreeNode>('TREENODE_INSTANCE');
  */
 @Component({
     selector: 'p-tree-node, p-treeNode',
-    imports: [CommonModule, Ripple, Checkbox, FormsModule, ChevronRightIcon, ChevronDownIcon, SpinnerIcon, SharedModule, BindModule],
+    imports: [CommonModule, Ripple, Checkbox, FormsModule, ChevronRightIcon, ChevronDownIcon, SpinnerIcon, SvgIcon, SharedModule, BindModule],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         @if (node()) {
@@ -170,7 +172,11 @@ const TREENODE_INSTANCE = new InjectionToken<UITreeNode>('TREENODE_INSTANCE');
                     }
 
                     @if (node()!.icon || node()!.expandedIcon || node()!.collapsedIcon) {
-                        <span [class]="getIcon()" [pBind]="getPTOptions('nodeIcon')"></span>
+                        @if (iconData(getIconValue()); as data) {
+                            <svg pIcon [icon]="data" [class]="getIcon()" [pBind]="getPTOptions('nodeIcon')"></svg>
+                        } @else {
+                            <span [class]="getIcon()" [pBind]="getPTOptions('nodeIcon')"></span>
+                        }
                     }
                     <span [class]="cx('nodeLabel')" [pBind]="getPTOptions('nodeLabel')">
                         @if (!tree.getTemplateForNode(node()!)) {
@@ -203,6 +209,8 @@ export class UITreeNode extends BaseComponent<TreePassThrough> {
     $pcTreeNode: UITreeNode | undefined = inject(TREENODE_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
 
     static ICON_CLASS: string = 'p-tree-node-icon ';
+
+    protected readonly iconData = iconData;
 
     node = input<TreeNode<any> | undefined>();
 
@@ -310,12 +318,21 @@ export class UITreeNode extends BaseComponent<TreePassThrough> {
         }
     }
 
-    getIcon() {
+    /**
+     * Icon of the node in its current state: its icon, else its expanded or collapsed icon.
+     */
+    getIconValue(): IconValue | undefined {
         const node = <TreeNode>this.node();
-        let icon: string | undefined;
+        if (node.icon) return node.icon;
+        return node.expanded && node.children && node.children?.length ? node.expandedIcon : node.collapsedIcon;
+    }
 
-        if (node.icon) icon = node.icon as string;
-        else icon = node.expanded && node.children && node.children?.length ? node.expandedIcon : node.collapsedIcon;
+    /**
+     * Class of the node icon: the theme classes plus the icon when it is a CSS class (an IconData is drawn as an svg instead).
+     */
+    getIcon() {
+        const value = this.getIconValue();
+        const icon = iconData(value) ? '' : iconClass(value);
 
         return UITreeNode.ICON_CLASS + ' ' + icon + ' p-tree-node-icon';
     }
@@ -785,12 +802,16 @@ export class UITreeNode extends BaseComponent<TreePassThrough> {
  */
 @Component({
     selector: 'p-tree',
-    imports: [CommonModule, Scroller, SharedModule, SearchIcon, SpinnerIcon, InputText, FormsModule, IconField, InputIcon, UITreeNode, AutoFocusModule, Bind],
+    imports: [CommonModule, Scroller, SharedModule, SearchIcon, SpinnerIcon, SvgIcon, InputText, FormsModule, IconField, InputIcon, UITreeNode, AutoFocusModule, Bind],
     template: `
         @if (loading() && loadingMode() === 'mask') {
             <div [class]="cx('mask')" [pBind]="ptm('mask')" animate.enter="p-overlay-mask-enter-active" animate.leave="p-overlay-mask-leave-active">
-                @if (loadingIcon()) {
-                    <i [class]="cn(cx('loadingIcon'), 'pi-spin' + loadingIcon())" [pBind]="ptm('loadingIcon')"></i>
+                @if (loadingIcon(); as li) {
+                    @if (iconData(li); as data) {
+                        <svg pIcon [icon]="data" [spin]="true" [class]="cx('loadingIcon')" [pBind]="ptm('loadingIcon')"></svg>
+                    } @else {
+                        <i [class]="cn(cx('loadingIcon'), 'pi-spin' + li)" [pBind]="ptm('loadingIcon')"></i>
+                    }
                 }
                 @if (!loadingIcon()) {
                     @if (!loadingIconTemplate() && !_loadingIconTemplate()) {
@@ -928,6 +949,8 @@ export class UITreeNode extends BaseComponent<TreePassThrough> {
 export class Tree extends BaseComponent<TreePassThrough> implements BlockableUI {
     dragDropService = inject(TreeDragDropService, { optional: true });
 
+    protected readonly iconData = iconData;
+
     componentName = 'Tree';
 
     bindDirectiveInstance = inject(Bind, { self: true });
@@ -1023,10 +1046,10 @@ export class Tree extends BaseComponent<TreePassThrough> implements BlockableUI 
      */
     loading = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });
     /**
-     * The icon to show while indicating data load is in progress.
+     * The icon to show while indicating data load is in progress: a CSS class, or an icon of `@exhaustive-ui/icons`, which spins.
      * @group Props
      */
-    loadingIcon = input<string | undefined>();
+    loadingIcon = input<IconValue | undefined>();
     /**
      * Text to display when there is no data.
      * @group Props

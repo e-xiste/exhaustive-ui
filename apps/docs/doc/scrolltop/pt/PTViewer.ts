@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { ScrollPanelModule } from '@exhaustive-ui/core/scrollpanel';
 import { ScrollTopModule } from '@exhaustive-ui/core/scrolltop';
+import { arrowUp } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'scrolltop-pt-viewer',
@@ -18,12 +19,14 @@ import { ScrollTopModule } from '@exhaustive-ui/core/scrolltop';
                     Cursus sit amet dictum sit amet. Tristique senectus et netus et malesuada fames ac turpis egestas. Et tortor consequat id porta nibh venenatis cras sed. Diam maecenas ultricies mi eget mauris. Eget egestas purus viverra accumsan
                     in nisl nisi. Suscipit adipiscing bibendum est ultricies integer. Mattis aliquam faucibus purus in massa tempor nec.
                 </p>
-                <p-scroll-top target="parent" [threshold]="100" icon="pi pi-arrow-up" [buttonProps]="{ severity: 'contrast', raised: true, rounded: true }" />
+                <p-scroll-top target="parent" [threshold]="100" [icon]="arrowUp" [buttonProps]="{ severity: 'contrast', raised: true, rounded: true }" />
             </div>
         </app-docptviewer>
     `
 })
 export class PTViewer {
+    arrowUp = arrowUp;
+
     docs = [
         {
             data: getPTOptions('ScrollTop'),

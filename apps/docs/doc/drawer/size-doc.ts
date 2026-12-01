@@ -4,6 +4,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { DrawerModule } from '@exhaustive-ui/core/drawer';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { FormsModule } from '@angular/forms';
+import { arrowRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'size-doc',
@@ -20,11 +21,13 @@ import { FormsModule } from '@angular/forms';
                     consequat.
                 </p>
             </p-drawer>
-            <p-button (click)="visible = true" icon="pi pi-arrow-right" ariaLabel="Open drawer" />
+            <p-button (click)="visible = true" [icon]="arrowRight" ariaLabel="Open drawer" />
         </div>
         <app-code></app-code>
     `
 })
 export class SizeDoc {
+    arrowRight = arrowRight;
+
     visible: boolean = false;
 }

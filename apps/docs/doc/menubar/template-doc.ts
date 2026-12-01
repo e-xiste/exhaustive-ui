@@ -8,11 +8,13 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { MenubarModule } from '@exhaustive-ui/core/menubar';
 import { Ripple } from '@exhaustive-ui/core/ripple';
+import { angleDown, angleRight, bolt, home, pencil, search, server } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [CommonModule, MenubarModule, BadgeModule, AvatarModule, InputTextModule, Ripple, AppCodeModule, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, MenubarModule, BadgeModule, AvatarModule, InputTextModule, Ripple, AppCodeModule, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>Custom content can be placed inside the menubar using the <i>start</i> and <i>end</i> templates.</p>
@@ -55,7 +57,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
                         <span>{{ item.label }}</span>
                         <p-badge *ngIf="item.badge" [ngClass]="{ 'ms-auto': !root }" [value]="item.badge" />
                         <span *ngIf="item.shortcut" class="ms-auto border border-surface rounded-sm bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                        <i *ngIf="item.items" [ngClass]="['ms-auto pi', root ? 'pi-angle-down' : 'pi-angle-right']"></i>
+                        <svg pIcon *ngIf="item.items" [icon]="root ? angleDown : angleRight" class="ms-auto"></svg>
                     </a>
                 </ng-template>
                 <ng-template #end>
@@ -70,27 +72,29 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
     `
 })
 export class TemplateDoc implements OnInit {
+    angleDown = angleDown;
+    angleRight = angleRight;
     items: MenuItem[] | undefined;
 
     ngOnInit() {
         this.items = [
             {
                 label: 'Home',
-                icon: 'pi pi-home'
+                icon: home
             },
             {
                 label: 'Projects',
-                icon: 'pi pi-search',
+                icon: search,
                 badge: '3',
                 items: [
                     {
                         label: 'Core',
-                        icon: 'pi pi-bolt',
+                        icon: bolt,
                         shortcut: '⌘+S'
                     },
                     {
                         label: 'Blocks',
-                        icon: 'pi pi-server',
+                        icon: server,
                         shortcut: '⌘+B'
                     },
                     {
@@ -98,7 +102,7 @@ export class TemplateDoc implements OnInit {
                     },
                     {
                         label: 'UI Kit',
-                        icon: 'pi pi-pencil',
+                        icon: pencil,
                         shortcut: '⌘+U'
                     }
                 ]

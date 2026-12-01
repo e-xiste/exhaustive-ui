@@ -3,6 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { MentionModule, MentionSearchEvent } from '@exhaustive-ui/core/mention';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { book } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface Repository {
     name: string;
@@ -12,7 +14,7 @@ interface Repository {
 @Component({
     selector: 'async-doc',
     standalone: true,
-    imports: [FormsModule, MentionModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, FormsModule, MentionModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -36,7 +38,7 @@ interface Repository {
                 fluid
             >
                 <ng-template #item let-repository>
-                    <i class="pi pi-book" aria-hidden="true"></i>
+                    <svg pIcon [icon]="book" aria-hidden="true"></svg>
                     <span class="flex-1">{{ repository.name }}</span>
                     <span class="text-sm text-muted-color">{{ repository.stars }} stars</span>
                 </ng-template>
@@ -46,6 +48,8 @@ interface Repository {
     `
 })
 export class AsyncDoc {
+    book = book;
+
     text = '';
 
     suggestions = signal<Repository[]>([]);

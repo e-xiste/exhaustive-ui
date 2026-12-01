@@ -9,11 +9,13 @@ import { InputIconModule } from '@exhaustive-ui/core/inputicon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { search } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'stateful-doc',
     standalone: true,
-    imports: [TableModule, InputTextModule, TagModule, IconFieldModule, InputIconModule, AppDocSectionText, AppCode, DeferredDemo],
+    imports: [SvgIcon, TableModule, InputTextModule, TagModule, IconFieldModule, InputIconModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>Stateful table allows keeping the state such as page, sort and filtering either at local storage or session storage so that when the page is visited again, table would render the data using the last settings.</p>
             <p>
@@ -39,7 +41,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                     <ng-template #caption>
                         <p-icon-field iconPosition="left">
                             <p-input-icon>
-                                <i class="pi pi-search"></i>
+                                <svg pIcon [icon]="search"></svg>
                             </p-input-icon>
                             <input pInputText type="text" [value]="dt1._filters()['global']?.value" (input)="dt1.filterGlobal($event.target.value, 'contains')" placeholder="Global Search" />
                         </p-icon-field>
@@ -124,6 +126,8 @@ import { TagModule } from '@exhaustive-ui/core/tag';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class StatefulDoc {
+    search = search;
+
     customers!: Customer[];
 
     selectedCustomers!: Customer;

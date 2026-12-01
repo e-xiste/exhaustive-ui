@@ -5,11 +5,13 @@ import { CardModule } from '@exhaustive-ui/core/card';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { cog, image, inbox, table } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [CommonModule, MeterGroupModule, CardModule, ButtonModule, AppCodeModule, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, MeterGroupModule, CardModule, ButtonModule, AppCodeModule, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>MeterGroup provides templating support for labels, meter items, and content around the meters.</p>
@@ -26,7 +28,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                                         <span class="font-bold text-lg">{{ meterItem.value }}%</span>
                                     </div>
                                     <span class="w-8 h-8 rounded-full inline-flex justify-center items-center text-center" [style]="{ 'background-color': meterItem.color1, color: '#ffffff' }">
-                                        <i [class]="meterItem.icon"></i>
+                                        <svg pIcon [icon]="meterItem.icon"></svg>
                                     </span>
                                 </div>
                             </p-card>
@@ -56,9 +58,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 })
 export class TemplateDoc {
     value = [
-        { label: 'Apps', color1: '#34d399', color2: '#fbbf24', value: 25, icon: 'pi pi-table' },
-        { label: 'Messages', color1: '#fbbf24', color2: '#60a5fa', value: 15, icon: 'pi pi-inbox' },
-        { label: 'Media', color1: '#60a5fa', color2: '#c084fc', value: 20, icon: 'pi pi-image' },
-        { label: 'System', color1: '#c084fc', color2: '#c084fc', value: 10, icon: 'pi pi-cog' }
+        { label: 'Apps', color1: '#34d399', color2: '#fbbf24', value: 25, icon: table },
+        { label: 'Messages', color1: '#fbbf24', color2: '#60a5fa', value: 15, icon: inbox },
+        { label: 'Media', color1: '#60a5fa', color2: '#c084fc', value: 20, icon: image },
+        { label: 'System', color1: '#c084fc', color2: '#c084fc', value: 10, icon: cog }
     ];
 }

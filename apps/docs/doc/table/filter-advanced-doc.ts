@@ -16,11 +16,13 @@ import { SelectModule } from '@exhaustive-ui/core/select';
 import { SliderModule } from '@exhaustive-ui/core/slider';
 import { Table, TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { checkCircle, filterSlash, search, timesCircle } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'filter-advanced-doc',
     standalone: true,
-    imports: [CommonModule, FormsModule, TableModule, ButtonModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, SliderModule, ProgressBarModule, AppDocSectionText, AppCode, DeferredDemo],
+    imports: [SvgIcon, CommonModule, FormsModule, TableModule, ButtonModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, SliderModule, ProgressBarModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>Filters are displayed in an overlay.</p>
         </app-docsectiontext>
@@ -29,10 +31,10 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                 <p-table #dt1 [value]="customers()" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]" [loading]="loading()" [paginator]="true" [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']" showGridlines>
                     <ng-template #caption>
                         <div class="flex">
-                            <p-button label="Clear" [outlined]="true" icon="pi pi-filter-slash" (click)="clear(dt1)" />
+                            <p-button label="Clear" [outlined]="true" [icon]="filterSlash" (click)="clear(dt1)" />
                             <p-icon-field iconPosition="left" class="ml-auto">
                                 <p-input-icon>
-                                    <i class="pi pi-search"></i>
+                                    <svg pIcon [icon]="search"></svg>
                                 </p-input-icon>
                                 <input pInputText type="text" (input)="dt1.filterGlobal($event.target.value, 'contains')" placeholder="Search keyword" />
                             </p-icon-field>
@@ -147,13 +149,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                                 <p-progress-bar [value]="customer.activity" [showValue]="false" />
                             </td>
                             <td class="text-center">
-                                <i
-                                    class="pi"
-                                    [ngClass]="{
-                                        'text-green-500 pi-check-circle': customer.verified,
-                                        'text-red-500 pi-times-circle': !customer.verified
-                                    }"
-                                ></i>
+                                <svg pIcon [icon]="customer.verified ? checkCircle : timesCircle" [class]="customer.verified ? 'text-green-500' : 'text-red-500'"></svg>
                             </td>
                         </tr>
                     </ng-template>
@@ -169,6 +165,11 @@ import { TagModule } from '@exhaustive-ui/core/tag';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FilterAdvancedDoc {
+    checkCircle = checkCircle;
+    timesCircle = timesCircle;
+    filterSlash = filterSlash;
+    search = search;
+
     customerService = inject(CustomerService);
 
     customers = signal<Customer[]>([]);

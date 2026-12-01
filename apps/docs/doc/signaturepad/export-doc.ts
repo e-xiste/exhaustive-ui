@@ -3,6 +3,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { SignaturePad, SignaturePadData, SignaturePadModule } from '@exhaustive-ui/core/signaturepad';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { download as downloadIcon, replay, save as saveIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'export-doc',
@@ -19,10 +20,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card flex flex-col gap-4">
             <p-signature-pad #pad ariaLabel="Signature to export" (onChange)="saved.set(null)" />
             <div class="flex flex-wrap gap-2">
-                <p-button icon="pi pi-download" label="Download PNG" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="downloadPng()" />
-                <p-button icon="pi pi-download" label="Download SVG" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="downloadSvg()" />
-                <p-button icon="pi pi-save" label="Save points" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="save()" />
-                <p-button icon="pi pi-replay" label="Restore points" severity="secondary" outlined [disabled]="!points" (onClick)="restore()" />
+                <p-button [icon]="downloadIcon" label="Download PNG" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="downloadPng()" />
+                <p-button [icon]="downloadIcon" label="Download SVG" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="downloadSvg()" />
+                <p-button [icon]="saveIcon" label="Save points" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="save()" />
+                <p-button [icon]="replay" label="Restore points" severity="secondary" outlined [disabled]="!points" (onClick)="restore()" />
             </div>
             @if (saved(); as text) {
                 <p class="m-0 text-sm text-muted-color">{{ text }}</p>
@@ -32,6 +33,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class ExportDoc {
+    downloadIcon = downloadIcon;
+    saveIcon = saveIcon;
+    replay = replay;
+
     pad = viewChild.required<SignaturePad>('pad');
 
     points: SignaturePadData | null = null;

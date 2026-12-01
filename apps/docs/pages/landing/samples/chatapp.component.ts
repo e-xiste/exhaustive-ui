@@ -14,22 +14,24 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { MenuModule } from '@exhaustive-ui/core/menu';
 import { Textarea } from '@exhaustive-ui/core/textarea';
 import { ToggleSwitchModule } from '@exhaustive-ui/core/toggleswitch';
+import { arrowRight, bell, chevronRight, download as downloadIcon, ellipsisH, ellipsisV, faceSmile, infoCircle, paperclip, phone, plus, search as searchIcon, send, signIn, signOut, video, volumeDown } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'chat-app',
     standalone: true,
-    imports: [CommonModule, RouterModule, ChartModule, ToggleSwitchModule, SelectButton, BadgeModule, FormsModule, AvatarModule, IconField, InputIcon, ButtonModule, InputTextModule, MenuModule, Textarea],
+    imports: [SvgIcon, CommonModule, RouterModule, ChartModule, ToggleSwitchModule, SelectButton, BadgeModule, FormsModule, AvatarModule, IconField, InputIcon, ButtonModule, InputTextModule, MenuModule, Textarea],
     template: `
         <div class="w-4/12 xl:w-3/12 min-w-40 overflow-auto flex flex-col gap-6">
             <div class="flex flex-col gap-6 pt-3 pb-2 -mb-2 px-5 sticky top-0 bg-surface-0 dark:bg-surface-950 z-10">
                 <div class="flex items-center justify-between gap-6 text-color">
                     <div class="text-2xl font-medium lead">Chats</div>
-                    <p-button icon="pi pi-plus" ariaLabel="New chat" text />
+                    <p-button [icon]="plus" ariaLabel="New chat" text />
                 </div>
             </div>
             <div class="px-5">
                 <p-icon-field iconPosition="left">
-                    <p-input-icon class="pi pi-search"> </p-input-icon>
+                    <p-input-icon [icon]="searchIcon"> </p-input-icon>
                     <input type="text" pInputText [(ngModel)]="search" placeholder="Search" aria-label="Search chats" class="w-full" />
                 </p-icon-field>
             </div>
@@ -83,9 +85,9 @@ import { ToggleSwitchModule } from '@exhaustive-ui/core/toggleswitch';
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <p-button icon="pi pi-phone" ariaLabel="Call ExhaustiveUI group" text />
-                    <p-button icon="pi pi-search" ariaLabel="Search in conversation" text />
-                    <p-button type="button" icon="pi pi-ellipsis-h" text (click)="chatMenu.toggle($event)" ariaLabel="Conversation options" ariaControls="chat_menu" />
+                    <p-button [icon]="phone" ariaLabel="Call ExhaustiveUI group" text />
+                    <p-button [icon]="searchIcon" ariaLabel="Search in conversation" text />
+                    <p-button type="button" [icon]="ellipsisH" text (click)="chatMenu.toggle($event)" ariaLabel="Conversation options" ariaControls="chat_menu" />
                     <p-menu #chatMenu id="chat_menu" [model]="menuItems" [popup]="true" />
                 </div>
             </div>
@@ -135,11 +137,11 @@ import { ToggleSwitchModule } from '@exhaustive-ui/core/toggleswitch';
             </div>
             <div class="p-4 border-t border-surface flex items-end justify-between gap-2">
                 <div class="flex items-end gap-1 flex-1">
-                    <p-button icon="pi pi-face-smile" ariaLabel="Insert emoji" text />
-                    <p-button icon="pi pi-paperclip" ariaLabel="Attach file" text />
+                    <p-button [icon]="faceSmile" ariaLabel="Insert emoji" text />
+                    <p-button [icon]="paperclip" ariaLabel="Attach file" text />
                     <textarea pTextarea aria-label="Message" class="ml-1 flex-1 border-0 shadow-none max-h-32 min-h-9 bg-emphasis overflow-auto" autoResize rows="1" placeholder="Write your message..."></textarea>
                 </div>
-                <p-button icon="pi pi-send" ariaLabel="Send message" />
+                <p-button [icon]="send" ariaLabel="Send message" />
             </div>
         </div>
         <div class="w-3/12 xl:block hidden min-w-40 py-6 px-3 overflow-auto">
@@ -148,27 +150,27 @@ import { ToggleSwitchModule } from '@exhaustive-ui/core/toggleswitch';
                 <div class="leading-6 font-medium text-color mt-4 w-full text-center">ExhaustiveUI</div>
                 <div class="leading-5 text-sm text-muted-color mt-1 w-full text-center">&#64;exhaustive-ui</div>
                 <div class="flex items-center justify-center flex-wrap gap-1 mt-4">
-                    <p-button icon="pi pi-phone text-muted-color" ariaLabel="Start voice call" severity="secondary" text />
-                    <p-button icon="pi pi-video text-muted-color" ariaLabel="Start video call" severity="secondary" text />
-                    <p-button icon="pi pi-sign-in text-muted-color" ariaLabel="Join group" severity="secondary" text />
-                    <p-button icon="pi pi-info-circle text-muted-color" ariaLabel="Group info" severity="secondary" text />
-                    <p-button type="button" icon="pi pi-ellipsis-v text-muted-color" severity="secondary" text (click)="groupMenu.toggle($event)" ariaLabel="Group options" ariaControls="group_menu" />
+                    <p-button [icon]="phone" ariaLabel="Start voice call" severity="secondary" text />
+                    <p-button [icon]="video" ariaLabel="Start video call" severity="secondary" text />
+                    <p-button [icon]="signIn" ariaLabel="Join group" severity="secondary" text />
+                    <p-button [icon]="infoCircle" ariaLabel="Group info" severity="secondary" text />
+                    <p-button type="button" [icon]="ellipsisV" severity="secondary" text (click)="groupMenu.toggle($event)" ariaLabel="Group options" ariaControls="group_menu" />
                     <p-menu #groupMenu id="group_menu" [model]="menuItems" [popup]="true" />
                 </div>
             </div>
             <div class="flex flex-col gap-4 mt-4">
                 <div class="flex items-center gap-2">
-                    <i class="pi pi-bell text-color"></i>
+                    <svg pIcon [icon]="bell" class="text-color"></svg>
                     <label for="chat-notification" class="leading-6 font-medium text-color flex-1">Notification</label>
                     <p-toggle-switch [(ngModel)]="notification" inputId="chat-notification" />
                 </div>
                 <div class="flex items-center gap-2">
-                    <i class="pi pi-volume-down text-color"></i>
+                    <svg pIcon [icon]="volumeDown" class="text-color"></svg>
                     <label for="chat-sound" class="leading-6 font-medium text-color flex-1">Sound</label>
                     <p-toggle-switch [(ngModel)]="sound" inputId="chat-sound" />
                 </div>
                 <div class="flex items-center gap-2">
-                    <i class="pi pi-download text-color"></i>
+                    <svg pIcon [icon]="downloadIcon" class="text-color"></svg>
                     <label for="chat-download" class="leading-6 font-medium text-color flex-1">Save to downloads</label>
                     <p-toggle-switch [(ngModel)]="download" inputId="chat-download" />
                 </div>
@@ -193,7 +195,7 @@ import { ToggleSwitchModule } from '@exhaustive-ui/core/toggleswitch';
                         <div class="text-sm text-color hover:text-muted-color-emphasis transition-colors font-medium leading-5 flex-1">
                             {{ member.name }}
                         </div>
-                        <i class="pi pi-chevron-right text-xs text-muted-color"></i>
+                        <svg pIcon [icon]="chevronRight" class="text-xs text-muted-color"></svg>
                     </div>
                 </div>
             </div>
@@ -208,7 +210,7 @@ import { ToggleSwitchModule } from '@exhaustive-ui/core/toggleswitch';
                         <span class="text-muted-color font-medium">99+</span>
                     </div>
                 </div>
-                <p-button label="Show more" icon="pi pi-arrow-right" iconPos="right" outlined styleClass="w-full text-left" />
+                <p-button label="Show more" [icon]="arrowRight" iconPos="right" outlined styleClass="w-full text-left" />
             </div>
         </div>
     `,
@@ -218,6 +220,23 @@ import { ToggleSwitchModule } from '@exhaustive-ui/core/toggleswitch';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ChatApp {
+    video = video;
+    signIn = signIn;
+    infoCircle = infoCircle;
+    ellipsisV = ellipsisV;
+    plus = plus;
+    searchIcon = searchIcon;
+    phone = phone;
+    ellipsisH = ellipsisH;
+    faceSmile = faceSmile;
+    paperclip = paperclip;
+    send = send;
+    bell = bell;
+    volumeDown = volumeDown;
+    downloadIcon = downloadIcon;
+    chevronRight = chevronRight;
+    arrowRight = arrowRight;
+
     search: string = '';
 
     download: boolean = false;
@@ -250,11 +269,11 @@ export class ChatApp {
         this.menuItems = [
             {
                 label: 'Group Info',
-                icon: 'pi pi-info-circle'
+                icon: infoCircle
             },
             {
                 label: 'Leave group',
-                icon: 'pi pi-sign-out'
+                icon: signOut
             }
         ];
         this.chats = [

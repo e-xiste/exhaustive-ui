@@ -3,11 +3,13 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { MarkdownModule } from '@exhaustive-ui/core/markdown';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { copy as copyIcon, externalLink } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [MarkdownModule, ButtonModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, MarkdownModule, ButtonModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -22,14 +24,14 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <div class="flex items-center gap-3 p-3 rounded-border bg-surface-950 text-surface-0 font-mono text-sm">
                         <span aria-hidden="true" class="text-surface-400">$</span>
                         <span class="flex-1 overflow-x-auto whitespace-pre">{{ code }}</span>
-                        <p-button icon="pi pi-copy" [text]="true" severity="contrast" size="small" ariaLabel="Copy command" (onClick)="copy()" />
+                        <p-button [icon]="copyIcon" [text]="true" severity="contrast" size="small" ariaLabel="Copy command" (onClick)="copy()" />
                     </div>
                 </ng-template>
                 <ng-template #link let-href let-text="text" let-external="external">
                     <a [href]="href" class="text-primary underline" [attr.target]="external ? '_blank' : null" [attr.rel]="external ? 'noopener noreferrer' : null"
                         >{{ text }}
                         @if (external) {
-                            <i class="pi pi-external-link text-xs" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span>
+                            <svg pIcon [icon]="externalLink" class="text-xs" aria-hidden="true"></svg><span class="sr-only"> (opens in a new tab)</span>
                         }
                     </a>
                 </ng-template>
@@ -47,6 +49,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class TemplateDoc {
+    copyIcon = copyIcon;
+    externalLink = externalLink;
+
     text = [
         'Install the package:',
         '',

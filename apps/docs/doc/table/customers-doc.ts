@@ -16,11 +16,13 @@ import { SelectModule } from '@exhaustive-ui/core/select';
 import { SliderModule } from '@exhaustive-ui/core/slider';
 import { Table, TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { cog, filterSlash, search } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'customers-doc',
     standalone: true,
-    imports: [CommonModule, FormsModule, TableModule, ButtonModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, TagModule, SliderModule, ProgressBarModule, AppDocSectionText, AppCode, DeferredDemo],
+    imports: [SvgIcon, CommonModule, FormsModule, TableModule, ButtonModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, TagModule, SliderModule, ProgressBarModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>DataTable with selection, pagination, filtering, sorting and templating.</p>
         </app-docsectiontext>
@@ -43,10 +45,10 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                 >
                     <ng-template #caption>
                         <div class="flex justify-between">
-                            <p-button [outlined]="true" icon="pi pi-filter-slash" label="Clear" (click)="clear(dt)" />
+                            <p-button [outlined]="true" [icon]="filterSlash" label="Clear" (click)="clear(dt)" />
                             <p-icon-field iconPosition="left">
                                 <p-input-icon>
-                                    <i class="pi pi-search"></i>
+                                    <svg pIcon [icon]="search"></svg>
                                 </p-input-icon>
                                 <input pInputText type="text" [(ngModel)]="searchValue" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Keyboard Search" />
                             </p-icon-field>
@@ -169,7 +171,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                                 <p-progress-bar [value]="customer.activity" [showValue]="false" />
                             </td>
                             <td style="text-align: center">
-                                <p-button rounded icon="pi pi-cog" />
+                                <p-button rounded [icon]="cog" />
                             </td>
                         </tr>
                     </ng-template>
@@ -185,6 +187,10 @@ import { TagModule } from '@exhaustive-ui/core/tag';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CustomersDoc {
+    filterSlash = filterSlash;
+    search = search;
+    cog = cog;
+
     customers!: Customer[];
 
     selectedCustomers!: Customer[];

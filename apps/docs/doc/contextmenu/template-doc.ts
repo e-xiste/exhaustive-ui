@@ -6,10 +6,13 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { ContextMenu, ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
 import { Ripple } from '@exhaustive-ui/core/ripple';
+import { angleRight, camera, phone, shareAlt, shoppingCart, star, tag } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [CommonModule, ContextMenuModule, BadgeModule, Ripple, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, ContextMenuModule, BadgeModule, Ripple, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>ContextMenu offers item customization with the <i>item</i> template that receives the menuitem instance from the model as a parameter.</p>
@@ -27,7 +30,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
                         <div class="flex-1 flex flex-col gap-1">
                             <span class="font-bold">{{ product.name }}</span>
                             <div class="flex items-center gap-2">
-                                <i class="pi pi-tag text-sm"></i>
+                                <svg pIcon [icon]="tag" class="text-sm"></svg>
                                 <span>{{ product.category }}</span>
                             </div>
                         </div>
@@ -39,11 +42,11 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
             <p-context-menu #cm [model]="items" (onHide)="onHide()">
                 <ng-template #item let-item>
                     <a pRipple class="flex items-center px-4 py-3 cursor-pointer">
-                        <span [class]="item.icon"></span>
+                        <svg pIcon [icon]="item.icon"></svg>
                         <span class="ms-2">{{ item.label }}</span>
                         <p-badge *ngIf="item.badge" class="ms-auto" [value]="item.badge" />
                         <span *ngIf="item.shortcut" class="ms-auto border border-surface rounded-sm bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                        <i *ngIf="item.items" class="pi pi-angle-right ms-auto rotate-90 lg:rotate-0"></i>
+                        <svg pIcon [icon]="angleRight" *ngIf="item.items" class="ms-auto rotate-90 lg:rotate-0"></svg>
                     </a>
                 </ng-template>
             </p-context-menu>
@@ -53,6 +56,9 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
     `
 })
 export class TemplateDoc implements OnInit {
+    tag = tag;
+    angleRight = angleRight;
+
     items: MenuItem[] | undefined;
 
     @ViewChild('cm') cm: ContextMenu;
@@ -126,12 +132,12 @@ export class TemplateDoc implements OnInit {
         this.items = [
             {
                 label: 'Favorite',
-                icon: 'pi pi-star',
+                icon: star,
                 shortcut: '⌘+D'
             },
             {
                 label: 'Add',
-                icon: 'pi pi-shopping-cart',
+                icon: shoppingCart,
                 shortcut: '⌘+A'
             },
             {
@@ -139,16 +145,16 @@ export class TemplateDoc implements OnInit {
             },
             {
                 label: 'Share',
-                icon: 'pi pi-share-alt',
+                icon: shareAlt,
                 items: [
                     {
                         label: 'Whatsapp',
-                        icon: 'pi pi-whatsapp',
+                        icon: phone,
                         badge: '2'
                     },
                     {
                         label: 'Instagram',
-                        icon: 'pi pi-instagram',
+                        icon: camera,
                         badge: '3'
                     }
                 ]

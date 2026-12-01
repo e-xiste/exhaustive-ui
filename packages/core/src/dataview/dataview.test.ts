@@ -1851,3 +1851,50 @@ describe('DataView Signal Query API', () => {
         expect(instance.footer()).toBeDefined();
     });
 });
+
+describe('IconData icons', () => {
+    const check = Object.freeze({ n: 'check', d: 'M5 12l5 5L20 7', s: 'r' as const });
+
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [DataView],
+        template: `<p-dataview [value]="items" [loading]="true" [loadingIcon]="loadingIcon">
+            <ng-template #list let-items>
+                @for (item of items; track item) {
+                    <div>{{ item }}</div>
+                }
+            </ng-template>
+        </p-dataview>`
+    })
+    class IconDataDataViewHost {
+        items = ['a', 'b'];
+        loadingIcon: any = check;
+    }
+
+    function create(): ComponentFixture<IconDataDataViewHost> {
+        const fixture = TestBed.configureTestingModule({ imports: [IconDataDataViewHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations()] }).createComponent(IconDataDataViewHost);
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        return fixture;
+    }
+
+    it('spins an IconData loading icon drawn as an svg', () => {
+        const fixture = create();
+        const svg = fixture.nativeElement.querySelector('svg.p-dataview-loading-icon') as SVGSVGElement;
+        expect(svg).toBeTruthy();
+        expect(svg.hasAttribute('data-spin')).toBe(true);
+        expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
+        expect(fixture.nativeElement.querySelector('i.p-dataview-loading-icon')).toBeNull();
+        expect(fixture.nativeElement.querySelector('[class*="[object"]')).toBeNull();
+    });
+
+    it('keeps a CSS class loading icon as an i element', () => {
+        const fixture = create();
+        fixture.componentInstance.loadingIcon = ' pi-spinner';
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        const i = fixture.nativeElement.querySelector('i.p-dataview-loading-icon') as HTMLElement;
+        expect(i.className).toContain('pi-spinner');
+        expect(fixture.nativeElement.querySelector('svg.p-dataview-loading-icon[data-spin]')).toBeNull();
+    });
+});

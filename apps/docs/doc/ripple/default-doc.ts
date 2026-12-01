@@ -2,11 +2,13 @@ import { Component } from '@angular/core';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { palette } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'default-doc',
     standalone: true,
-    imports: [RippleModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, RippleModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>Default Demo Content.</p>
@@ -14,7 +16,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card flex flex-col items-center gap-4">
             <span
                 >Ripple option at the
-                <span class="mx-1 h-8 w-8 rounded-border inline-flex items-center justify-center bg-primary text-primary-contrast"><i class="pi pi-palette"></i></span>
+                <span class="mx-1 h-8 w-8 rounded-border inline-flex items-center justify-center bg-primary text-primary-contrast"><svg pIcon [icon]="palette"></svg></span>
                 configurator needs to be turned on for the demo.</span
             >
             <div pRipple class="ripple-box">Default</div>
@@ -39,4 +41,6 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         `
     ]
 })
-export class DefaultDoc {}
+export class DefaultDoc {
+    palette = palette;
+}

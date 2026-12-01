@@ -2,14 +2,19 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 @Component({
     selector: 'svg-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCode],
+    imports: [AppDocSectionText, AppCode, RouterModule],
     template: `
         <app-docsectiontext>
             <p>Inline SVGs are embedded inside the dom.</p>
+            <p>
+                An icon drawn on a 24×24 grid can also be given to any <i>icon</i> input or option as an object with a name and the path data, <i>&#123; n: 'chevron-down', d: 'M6 9l6 6 6-6', s: 'r' &#125;</i>, the shape of the
+                <a [routerLink]="'/exhaustive-icons'" class="doc-link">Exhaustive Icons</a> constants: the component draws it as an inline svg.
+            </p>
         </app-docsectiontext>
         <app-code [code]="code" [hideToggleCode]="true"></app-code>
     `

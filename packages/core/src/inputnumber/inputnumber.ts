@@ -27,9 +27,11 @@ import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { AngleDownIcon, AngleUpIcon, TimesIcon } from '@exhaustive-ui/core/icons';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import type { InputNumberInputEvent, InputNumberPassThrough } from '@exhaustive-ui/core/types/inputnumber';
 import { InputNumberStyle } from './style/inputnumberstyle';
 
@@ -46,7 +48,7 @@ export const INPUTNUMBER_VALUE_ACCESSOR: any = {
  */
 @Component({
     selector: 'p-input-number, p-inputNumber, p-inputnumber',
-    imports: [CommonModule, InputText, AutoFocus, TimesIcon, AngleUpIcon, AngleDownIcon, SharedModule, BindModule],
+    imports: [CommonModule, InputText, AutoFocus, TimesIcon, AngleUpIcon, AngleDownIcon, SvgIcon, SharedModule, BindModule],
     template: `
         <input
             pInputText
@@ -119,7 +121,11 @@ export const INPUTNUMBER_VALUE_ACCESSOR: any = {
                     [attr.data-p]="dataP()"
                 >
                     @if (incrementButtonIcon()) {
-                        <span [pBind]="ptm('incrementButtonIcon')" [ngClass]="incrementButtonIcon()"></span>
+                        @if (iconData(incrementButtonIcon()); as data) {
+                            <svg pIcon [icon]="data" [pBind]="ptm('incrementButtonIcon')"></svg>
+                        } @else {
+                            <span [pBind]="ptm('incrementButtonIcon')" [ngClass]="incrementButtonIcon()"></span>
+                        }
                     }
                     @if (!incrementButtonIcon()) {
                         @if (!incrementButtonIconTemplate() && !_incrementButtonIconTemplate()) {
@@ -143,7 +149,11 @@ export const INPUTNUMBER_VALUE_ACCESSOR: any = {
                     [attr.data-p]="dataP()"
                 >
                     @if (decrementButtonIcon()) {
-                        <span [pBind]="ptm('decrementButtonIcon')" [ngClass]="decrementButtonIcon()"></span>
+                        @if (iconData(decrementButtonIcon()); as data) {
+                            <svg pIcon [icon]="data" [pBind]="ptm('decrementButtonIcon')"></svg>
+                        } @else {
+                            <span [pBind]="ptm('decrementButtonIcon')" [ngClass]="decrementButtonIcon()"></span>
+                        }
                     }
                     @if (!decrementButtonIcon()) {
                         @if (!decrementButtonIconTemplate() && !_decrementButtonIconTemplate()) {
@@ -170,7 +180,11 @@ export const INPUTNUMBER_VALUE_ACCESSOR: any = {
                 [attr.data-p]="dataP()"
             >
                 @if (incrementButtonIcon()) {
-                    <span [pBind]="ptm('incrementButtonIcon')" [ngClass]="incrementButtonIcon()"></span>
+                    @if (iconData(incrementButtonIcon()); as data) {
+                        <svg pIcon [icon]="data" [pBind]="ptm('incrementButtonIcon')"></svg>
+                    } @else {
+                        <span [pBind]="ptm('incrementButtonIcon')" [ngClass]="incrementButtonIcon()"></span>
+                    }
                 }
                 @if (!incrementButtonIcon()) {
                     @if (!incrementButtonIconTemplate() && !_incrementButtonIconTemplate()) {
@@ -196,7 +210,11 @@ export const INPUTNUMBER_VALUE_ACCESSOR: any = {
                 [attr.data-p]="dataP()"
             >
                 @if (decrementButtonIcon()) {
-                    <span [pBind]="ptm('decrementButtonIcon')" [ngClass]="decrementButtonIcon()"></span>
+                    @if (iconData(decrementButtonIcon()); as data) {
+                        <svg pIcon [icon]="data" [pBind]="ptm('decrementButtonIcon')"></svg>
+                    } @else {
+                        <span [pBind]="ptm('decrementButtonIcon')" [ngClass]="decrementButtonIcon()"></span>
+                    }
                 }
                 @if (!decrementButtonIcon()) {
                     @if (!decrementButtonIconTemplate() && !_decrementButtonIconTemplate()) {
@@ -220,6 +238,8 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
     readonly injector = inject(Injector);
 
     componentName = 'InputNumber';
+
+    protected readonly iconData = iconData;
 
     $pcInputNumber: InputNumber | undefined = inject(INPUTNUMBER_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
 
@@ -303,15 +323,15 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
      */
     decrementButtonClass = input<string | undefined>();
     /**
-     * Style class of the increment button.
+     * Icon of the increment button: a CSS class such as `pi pi-plus`, or an icon of `@exhaustive-ui/icons` such as `plus`, drawn inline as an svg.
      * @group Props
      */
-    incrementButtonIcon = input<string | undefined>();
+    incrementButtonIcon = input<IconValue | undefined>();
     /**
-     * Style class of the decrement button.
+     * Icon of the decrement button: a CSS class such as `pi pi-minus`, or an icon of `@exhaustive-ui/icons` such as `minus`, drawn inline as an svg.
      * @group Props
      */
-    decrementButtonIcon = input<string | undefined>();
+    decrementButtonIcon = input<IconValue | undefined>();
     /**
      * When present, it specifies that an input field is read-only.
      * @group Props

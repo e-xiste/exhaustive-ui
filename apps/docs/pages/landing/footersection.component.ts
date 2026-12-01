@@ -1,13 +1,16 @@
 import { EXISTE_URL, GITHUB_DISCUSSIONS_URL, GITHUB_REPO_URL } from '@/utils/constants';
+import { githubBrand } from '@/components/brand/brand-icons';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { AnalyticsService } from '@/service/analyticsservice';
 import { RouterModule } from '@angular/router';
+import { comments } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'footer-section',
     standalone: true,
-    imports: [CommonModule, RouterModule, NgOptimizedImage],
+    imports: [SvgIcon, CommonModule, RouterModule, NgOptimizedImage],
     template: `
         <footer class="landing-footer pt-20 px-8 lg:px-20">
             <div class="landing-footer-container">
@@ -64,10 +67,10 @@ import { RouterModule } from '@angular/router';
                     <img ngSrc="logo.svg" height="40" width="200" alt="" class="dark:invert" />
                     <div class="flex items-center gap-2">
                         <a [href]="githubRepoUrl" target="_blank" rel="noopener noreferrer" aria-label="ExhaustiveUI on GitHub" class="linkbox linkbox-icon">
-                            <i class="pi pi-github"></i>
+                            <svg pIcon [icon]="githubBrand"></svg>
                         </a>
                         <a [href]="githubDiscussionsUrl" aria-label="GitHub Discussions" class="linkbox linkbox-icon">
-                            <i class="pi pi-comments"></i>
+                            <svg pIcon [icon]="comments"></svg>
                         </a>
                     </div>
                 </div>
@@ -76,6 +79,9 @@ import { RouterModule } from '@angular/router';
     `
 })
 export class FooterSectionComponent {
+    githubBrand = githubBrand;
+    comments = comments;
+
     readonly analytics = inject(AnalyticsService);
 
     readonly githubRepoUrl = GITHUB_REPO_URL;

@@ -26,11 +26,13 @@ import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { ButtonDirective } from '@exhaustive-ui/core/button';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { ChevronDownIcon } from '@exhaustive-ui/core/icons';
 import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TieredMenu } from '@exhaustive-ui/core/tieredmenu';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import type { ButtonSeverity } from '@exhaustive-ui/core/types/button';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { ButtonProps, MenuButtonProps, SplitButtonPassThrough } from '@exhaustive-ui/core/types/splitbutton';
 import { SplitButtonStyle } from './style/splitbuttonstyle';
 
@@ -43,7 +45,7 @@ type SplitButtonIconPosition = 'left' | 'right';
  */
 @Component({
     selector: 'p-split-button, p-splitbutton, p-splitButton',
-    imports: [CommonModule, ButtonDirective, TieredMenu, AutoFocus, ChevronDownIcon, Ripple, TooltipModule, SharedModule],
+    imports: [CommonModule, ButtonDirective, TieredMenu, AutoFocus, ChevronDownIcon, Ripple, TooltipModule, SharedModule, SvgIcon],
     template: `
         @if (contentTemplate() || _contentTemplate()) {
             <button
@@ -117,7 +119,11 @@ type SplitButtonIconPosition = 'left' | 'right';
             [unstyled]="unstyled()"
         >
             @if (dropdownIcon()) {
-                <span [class]="dropdownIcon()"></span>
+                @if (iconData(dropdownIcon()); as data) {
+                    <svg pIcon [icon]="data"></svg>
+                } @else {
+                    <span [class]="dropdownIcon()"></span>
+                }
             }
             @if (!dropdownIcon()) {
                 @if (!dropdownIconTemplate() && !_dropdownIconTemplate()) {
@@ -151,6 +157,8 @@ type SplitButtonIconPosition = 'left' | 'right';
     hostDirectives: [Bind]
 })
 export class SplitButton extends BaseComponent<SplitButtonPassThrough> {
+    protected readonly iconData = iconData;
+
     componentName = 'SplitButton';
     $pcSplitButton: SplitButton | undefined = inject(SPLITBUTTON_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
 
@@ -196,10 +204,10 @@ export class SplitButton extends BaseComponent<SplitButtonPassThrough> {
      */
     readonly size = input<'small' | 'large' | undefined | null>(null);
     /**
-     * Name of the icon.
+     * Icon of the button: a CSS class such as `pi pi-check`, or an icon of `@exhaustive-ui/icons` such as `check`, drawn inline as an svg.
      * @group Props
      */
-    readonly icon = input<string | undefined>();
+    readonly icon = input<IconValue | undefined>();
     /**
      * Position of the icon.
      * @group Props
@@ -231,10 +239,10 @@ export class SplitButton extends BaseComponent<SplitButtonPassThrough> {
      */
     readonly menuStyleClass = input<string | undefined>();
     /**
-     * Name of the dropdown icon.
+     * Icon of the dropdown button: a CSS class such as `pi pi-chevron-down`, or an icon of `@exhaustive-ui/icons` such as `chevron-down`, drawn inline as an svg.
      * @group Props
      */
-    readonly dropdownIcon = input<string | undefined>();
+    readonly dropdownIcon = input<IconValue | undefined>();
     /**
      * Target element to attach the overlay, valid values are "body" or a local ng-template variable of another element (note: use binding with brackets for template variables, e.g. [appendTo]="mydiv" for a div element having #mydiv as variable name).
      * @defaultValue 'body'

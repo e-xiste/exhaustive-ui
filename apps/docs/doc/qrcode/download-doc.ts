@@ -3,6 +3,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { QRCodeModule } from '@exhaustive-ui/core/qrcode';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { download as downloadIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'download-doc',
@@ -18,11 +19,13 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card flex flex-col items-center gap-4">
             <p-qr-code #qrcode value="https://exhaustive-ui.com" icon="/logo-icon.svg" moduleStyle="rounded" finderStyle="rounded" />
             <div class="flex flex-wrap justify-center gap-2">
-                <p-button label="PNG" icon="pi pi-download" (onClick)="qrcode.download('exhaustive-ui', 'png', 512)" />
-                <p-button label="SVG" icon="pi pi-download" severity="secondary" (onClick)="qrcode.download('exhaustive-ui', 'svg')" />
+                <p-button label="PNG" [icon]="downloadIcon" (onClick)="qrcode.download('exhaustive-ui', 'png', 512)" />
+                <p-button label="SVG" [icon]="downloadIcon" severity="secondary" (onClick)="qrcode.download('exhaustive-ui', 'svg')" />
             </div>
         </div>
         <app-code></app-code>
     `
 })
-export class DownloadDoc {}
+export class DownloadDoc {
+    downloadIcon = downloadIcon;
+}

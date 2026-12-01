@@ -29,9 +29,11 @@ import { Bind } from '@exhaustive-ui/core/bind';
 import { Button, ButtonProps } from '@exhaustive-ui/core/button';
 import { blockBodyScroll, DomHandler, unblockBodyScroll } from '@exhaustive-ui/core/dom';
 import { FocusTrap } from '@exhaustive-ui/core/focustrap';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { TimesIcon, WindowMaximizeIcon, WindowMinimizeIcon } from '@exhaustive-ui/core/icons';
 import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { DialogHeaderTemplateContext, DialogPassThrough } from '@exhaustive-ui/core/types/dialog';
 import { ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { DialogStyle } from './style/dialogstyle';
@@ -44,7 +46,7 @@ const DIALOG_INSTANCE = new InjectionToken<Dialog>('DIALOG_INSTANCE');
  */
 @Component({
     selector: 'p-dialog',
-    imports: [CommonModule, Button, FocusTrap, TimesIcon, WindowMaximizeIcon, WindowMinimizeIcon, SharedModule, Bind, MotionModule],
+    imports: [CommonModule, Button, FocusTrap, TimesIcon, WindowMaximizeIcon, WindowMinimizeIcon, SvgIcon, SharedModule, Bind, MotionModule],
     template: `
         @if (renderMask()) {
             <div
@@ -110,7 +112,11 @@ const DIALOG_INSTANCE = new InjectionToken<Dialog>('DIALOG_INSTANCE');
                                             >
                                                 <ng-template #icon>
                                                     @if (maximizeIcon() && !_maximizeiconTemplate() && !_minimizeiconTemplate()) {
-                                                        <span [ngClass]="maximized() ? minimizeIcon() : maximizeIcon()"></span>
+                                                        @if (iconData(maximized() ? minimizeIcon() : maximizeIcon()); as data) {
+                                                            <svg pIcon [icon]="data"></svg>
+                                                        } @else {
+                                                            <span [ngClass]="maximized() ? minimizeIcon() : maximizeIcon()"></span>
+                                                        }
                                                     }
                                                     @if (!maximizeIcon() && !maximizeButtonProps()?.icon) {
                                                         @if (!maximized() && !_maximizeiconTemplate() && !maximizeIconTemplate() && !maximizeIconT()) {
@@ -144,7 +150,11 @@ const DIALOG_INSTANCE = new InjectionToken<Dialog>('DIALOG_INSTANCE');
                                                 <ng-template #icon>
                                                     @if (!_closeiconTemplate() && !closeIconTemplate() && !closeIconT() && !closeButtonProps()?.icon) {
                                                         @if (closeIcon()) {
-                                                            <span [class]="closeIcon()"></span>
+                                                            @if (iconData(closeIcon()); as data) {
+                                                                <svg pIcon [icon]="data"></svg>
+                                                            } @else {
+                                                                <span [class]="closeIcon()"></span>
+                                                            }
                                                         }
                                                         @if (!closeIcon()) {
                                                             <svg data-p-icon="times" />
@@ -184,6 +194,8 @@ const DIALOG_INSTANCE = new InjectionToken<Dialog>('DIALOG_INSTANCE');
 })
 export class Dialog extends BaseComponent<DialogPassThrough> {
     componentName = 'Dialog';
+
+    protected readonly iconData = iconData;
 
     hostName = input<string>('');
 
@@ -336,10 +348,10 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
         };
     });
     /**
-     * Name of the close icon.
+     * Icon of the close button: a CSS class such as `pi pi-times`, or an icon of `@exhaustive-ui/icons` such as `times`, drawn inline as an svg.
      * @group Props
      */
-    closeIcon = input<string | undefined>(undefined);
+    closeIcon = input<IconValue | undefined>(undefined);
     /**
      * Defines a string that labels the close button for accessibility.
      * @group Props
@@ -351,15 +363,15 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
      */
     closeTabindex = input<string>('0');
     /**
-     * Name of the minimize icon.
+     * Icon of the minimize button: a CSS class such as `pi pi-window-minimize`, or an icon of `@exhaustive-ui/icons` such as `windowMinimize`, drawn inline as an svg.
      * @group Props
      */
-    minimizeIcon = input<string | undefined>(undefined);
+    minimizeIcon = input<IconValue | undefined>(undefined);
     /**
-     * Name of the maximize icon.
+     * Icon of the maximize button: a CSS class such as `pi pi-window-maximize`, or an icon of `@exhaustive-ui/icons` such as `windowMaximize`, drawn inline as an svg.
      * @group Props
      */
-    maximizeIcon = input<string | undefined>(undefined);
+    maximizeIcon = input<IconValue | undefined>(undefined);
     /**
      * Used to pass all properties of the ButtonProps to the Button component.
      * @group Props

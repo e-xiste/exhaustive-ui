@@ -5,11 +5,13 @@ import { FormsModule } from '@angular/forms';
 import { SelectModule } from '@exhaustive-ui/core/select';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CommonModule } from '@angular/common';
+import { map, plus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [CommonModule, AppDocSectionText, AppCode, FormsModule, SelectModule, ButtonModule],
+    imports: [SvgIcon, CommonModule, AppDocSectionText, AppCode, FormsModule, SelectModule, ButtonModule],
     template: `
         <app-docsectiontext>
             <p>
@@ -33,14 +35,14 @@ import { CommonModule } from '@angular/common';
                     </div>
                 </ng-template>
                 <ng-template #dropdownicon>
-                    <i class="pi pi-map"></i>
+                    <svg pIcon [icon]="map"></svg>
                 </ng-template>
                 <ng-template #header>
                     <div class="font-medium p-3">Available Countries</div>
                 </ng-template>
                 <ng-template #footer>
                     <div class="p-3">
-                        <p-button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+                        <p-button label="Add New" fluid severity="secondary" text size="small" [icon]="plus" />
                     </div>
                 </ng-template>
             </p-select>
@@ -49,6 +51,9 @@ import { CommonModule } from '@angular/common';
     `
 })
 export class TemplateDoc implements OnInit {
+    map = map;
+    plus = plus;
+
     countries: any[] | undefined;
 
     selectedCountry: string | undefined;

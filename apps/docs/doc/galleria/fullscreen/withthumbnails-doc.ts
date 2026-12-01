@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, model, OnInit } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { GalleriaModule } from '@exhaustive-ui/core/galleria';
+import { externalLink } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'with-thumbnails-doc',
@@ -15,7 +16,7 @@ import { GalleriaModule } from '@exhaustive-ui/core/galleria';
             <p>Full screen mode is enabled by adding <i>fullScreen</i> property.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-button icon="pi pi-external-link" label="Show" (click)="displayBasic = true" />
+            <p-button [icon]="externalLink" label="Show" (click)="displayBasic = true" />
             <p-galleria [value]="images" [(visible)]="displayBasic" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '50%' }" [numVisible]="9" [circular]="true" [fullScreen]="true" [showItemNavigators]="true">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%; display: block;" />
@@ -29,6 +30,8 @@ import { GalleriaModule } from '@exhaustive-ui/core/galleria';
     `
 })
 export class WithThumbnailsDoc implements OnInit {
+    externalLink = externalLink;
+
     private photoService = inject(PhotoService);
 
     displayBasic: boolean | undefined;

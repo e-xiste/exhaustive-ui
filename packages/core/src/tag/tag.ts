@@ -3,7 +3,9 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject,
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
+import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import type { BadgeSeverity } from '@exhaustive-ui/core/types/badge';
+import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { TagPassThrough } from '@exhaustive-ui/core/types/tag';
 import { TagStyle } from './style/tagstyle';
 
@@ -13,12 +15,16 @@ import { TagStyle } from './style/tagstyle';
  */
 @Component({
     selector: 'p-tag',
-    imports: [CommonModule, SharedModule, Bind],
+    imports: [CommonModule, SharedModule, Bind, SvgIcon],
     template: `
         <ng-content></ng-content>
         @if (!iconTemplate() && !_iconTemplate()) {
             @if (icon()) {
-                <span [class]="cx('icon')" [ngClass]="icon()" [pBind]="ptm('icon')"></span>
+                @if (iconData(icon()); as data) {
+                    <svg pIcon [icon]="data" [class]="cx('icon')" [pBind]="ptm('icon')"></svg>
+                } @else {
+                    <span [class]="cx('icon')" [ngClass]="icon()" [pBind]="ptm('icon')"></span>
+                }
             }
         }
         @if (iconTemplate() || _iconTemplate()) {
@@ -40,6 +46,8 @@ import { TagStyle } from './style/tagstyle';
 export class Tag extends BaseComponent<TagPassThrough> {
     componentName = 'Tag';
 
+    protected readonly iconData = iconData;
+
     bindDirectiveInstance = inject(Bind, { self: true });
 
     constructor() {
@@ -58,10 +66,10 @@ export class Tag extends BaseComponent<TagPassThrough> {
      */
     readonly value = input<string | undefined>();
     /**
-     * Icon of the tag to display next to the value.
+     * Icon of the tag to display next to the value: a CSS class such as `pi pi-check`, or an icon of `@exhaustive-ui/icons` such as `check`, drawn inline as an svg.
      * @group Props
      */
-    readonly icon = input<string | undefined>();
+    readonly icon = input<IconValue | undefined>();
     /**
      * Whether the corners of the tag are rounded.
      * @group Props

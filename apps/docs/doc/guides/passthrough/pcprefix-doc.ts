@@ -3,6 +3,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { PanelModule } from '@exhaustive-ui/core/panel';
+import { inbox } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'pcprefix-doc',
@@ -19,7 +20,7 @@ import { PanelModule } from '@exhaustive-ui/core/panel';
             <p-button
                 type="button"
                 label="Messages"
-                icon="pi pi-inbox"
+                [icon]="inbox"
                 badge="2"
                 variant="outlined"
                 severity="secondary"
@@ -36,4 +37,6 @@ import { PanelModule } from '@exhaustive-ui/core/panel';
         <app-code />
     `
 })
-export class PcPrefixDoc {}
+export class PcPrefixDoc {
+    inbox = inbox;
+}

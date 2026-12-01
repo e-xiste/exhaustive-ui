@@ -4,11 +4,13 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePickerModule } from '@exhaustive-ui/core/datepicker';
 import { FluidModule } from '@exhaustive-ui/core/fluid';
+import { clock } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'icon-doc',
     standalone: true,
-    imports: [FormsModule, DatePickerModule, FluidModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, FormsModule, DatePickerModule, FluidModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>An additional icon is displayed next to the input field when <i>showIcon</i> is present.</p>
@@ -28,7 +30,7 @@ import { FluidModule } from '@exhaustive-ui/core/fluid';
                 <label for="templatedisplay" class="font-bold block mb-2"> Custom Icon </label>
                 <p-date-picker [(ngModel)]="date3" [iconDisplay]="'input'" [showIcon]="true" [timeOnly]="true" inputId="templatedisplay">
                     <ng-template #inputicon let-clickCallBack="clickCallBack">
-                        <i class="pi pi-clock" (click)="clickCallBack($event)"></i>
+                        <svg pIcon [icon]="clock" (click)="clickCallBack($event)"></svg>
                     </ng-template>
                 </p-date-picker>
             </div>
@@ -37,6 +39,8 @@ import { FluidModule } from '@exhaustive-ui/core/fluid';
     `
 })
 export class IconDoc {
+    clock = clock;
+
     date1: Date | undefined;
 
     date2: Date | undefined;

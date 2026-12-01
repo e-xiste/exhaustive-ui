@@ -5,11 +5,13 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit, PLATFORM_ID, signal, ViewChild } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { Galleria, GalleriaModule } from '@exhaustive-ui/core/galleria';
+import { pause, play, thLarge, windowMaximize, windowMinimize } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'advanced-doc',
     standalone: true,
-    imports: [CommonModule, GalleriaModule, ButtonModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, GalleriaModule, ButtonModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>Galleria can be extended further to implement complex requirements.</p>
@@ -46,7 +48,7 @@ import { Galleria, GalleriaModule } from '@exhaustive-ui/core/galleria';
                             aria-label="Toggle thumbnails"
                             class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3"
                         >
-                            <i class="pi pi-th-large" pButtonIcon></i>
+                            <svg pIcon [icon]="thLarge" pButtonIcon></svg>
                         </button>
                         <button
                             type="button"
@@ -55,7 +57,7 @@ import { Galleria, GalleriaModule } from '@exhaustive-ui/core/galleria';
                             [attr.aria-label]="isAutoPlay ? 'Pause slideshow' : 'Play slideshow'"
                             class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3"
                         >
-                            <i [class]="slideButtonIcon()" pButtonIcon></i>
+                            <svg pIcon pButtonIcon [icon]="slideButtonIcon()"></svg>
                         </button>
                         <span *ngIf="images()" class="flex items-center gap-4 ml-3">
                             <span class="text-sm">{{ activeIndex + 1 }}/{{ images().length }}</span>
@@ -69,7 +71,7 @@ import { Galleria, GalleriaModule } from '@exhaustive-ui/core/galleria';
                             [attr.aria-label]="fullscreen ? 'Exit full screen' : 'Enter full screen'"
                             class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3 ml-auto"
                         >
-                            <i [class]="fullScreenIcon()" pButtonIcon></i>
+                            <svg pIcon pButtonIcon [icon]="fullScreenIcon()"></svg>
                         </button>
                     </div>
                 </ng-template>
@@ -79,6 +81,8 @@ import { Galleria, GalleriaModule } from '@exhaustive-ui/core/galleria';
     `
 })
 export class AdvancedDoc implements OnInit, OnDestroy {
+    thLarge = thLarge;
+
     private platformId = inject(PLATFORM_ID);
     private photoService = inject(PhotoService);
 
@@ -201,10 +205,10 @@ export class AdvancedDoc implements OnInit, OnDestroy {
     }
 
     slideButtonIcon() {
-        return this.isAutoPlay ? 'pi pi-pause' : 'pi pi-play';
+        return this.isAutoPlay ? pause : play;
     }
 
     fullScreenIcon() {
-        return `pi ${this.fullscreen ? 'pi-window-minimize' : 'pi-window-maximize'}`;
+        return this.fullscreen ? windowMinimize : windowMaximize;
     }
 }

@@ -17,6 +17,7 @@ import { TableModule } from '@exhaustive-ui/core/table';
 import { Tag } from '@exhaustive-ui/core/tag';
 import { ToggleSwitchModule } from '@exhaustive-ui/core/toggleswitch';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
+import { chevronLeft, chevronRight, circleSolid, filter, refresh, search as searchIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'customers-app',
@@ -46,20 +47,20 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                 <div class="text-2xl leading-8 text-color font-medium">Customers</div>
                 <div class="mt-1 leading-6 text-muted-color">The analysis list here shows all users</div>
             </div>
-            <p-button icon="pi pi-circle-fill text-green-500" label="950 Active User" outlined severity="secondary" />
+            <p-button [icon]="circleSolid" [pt]="{ icon: { class: 'text-green-500' } }" label="950 Active User" outlined severity="secondary" />
         </div>
         <div class="mt-10 mb-4 flex items-center justify-between">
             <p-icon-field iconPosition="left">
-                <p-input-icon class="pi pi-search"> </p-input-icon>
+                <p-input-icon [icon]="searchIcon"> </p-input-icon>
                 <input pInputText type="text" [(ngModel)]="search" placeholder="Search" aria-label="Search customers" />
             </p-icon-field>
             <div class="flex items-center gap-3">
-                <p-button icon="pi pi-filter" ariaLabel="Filter" outlined severity="secondary" />
+                <p-button [icon]="filter" ariaLabel="Filter" outlined severity="secondary" />
                 <p-divider layout="vertical" class="m-0 p-0" />
-                <p-button icon="pi pi-refresh" ariaLabel="Refresh" outlined severity="secondary" />
+                <p-button [icon]="refresh" ariaLabel="Refresh" outlined severity="secondary" />
                 <p-button label="1 of 15" outlined severity="secondary" />
-                <p-button icon="pi pi-chevron-left" ariaLabel="Previous page" outlined severity="secondary" />
-                <p-button icon="pi pi-chevron-right" ariaLabel="Next page" outlined severity="secondary" />
+                <p-button [icon]="chevronLeft" ariaLabel="Previous page" outlined severity="secondary" />
+                <p-button [icon]="chevronRight" ariaLabel="Next page" outlined severity="secondary" />
             </div>
         </div>
         <div class="flex-1 [&>td]:last:border-0 rounded-lg border border-surface w-full overflow-auto">
@@ -122,7 +123,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
                         </td>
                         <td>
                             <div class="flex justify-end w-full">
-                                <p-button (onClick)="displayPopover($event, op)" icon="pi pi-search" [ariaLabel]="'Show actions for ' + data.name" rounded outlined severity="secondary" />
+                                <p-button (onClick)="displayPopover($event, op)" [icon]="searchIcon" [ariaLabel]="'Show actions for ' + data.name" rounded outlined severity="secondary" />
                             </div>
                         </td>
                     </tr>
@@ -144,6 +145,13 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CustomersApp {
+    circleSolid = circleSolid;
+    searchIcon = searchIcon;
+    filter = filter;
+    refresh = refresh;
+    chevronLeft = chevronLeft;
+    chevronRight = chevronRight;
+
     search: string = '';
 
     tableData: any = [];

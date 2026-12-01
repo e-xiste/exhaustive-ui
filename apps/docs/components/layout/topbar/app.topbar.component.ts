@@ -1,4 +1,5 @@
 import Versions from '@/assets/data/versions.json';
+import { githubBrand } from '@/components/brand/brand-icons';
 import { AppConfiguratorComponent } from '@/components/layout/configurator/app.configurator.component';
 import { AppConfigService } from '@/service/appconfigservice';
 import { GITHUB_DISCUSSIONS_URL, GITHUB_REPO_URL } from '@/utils/constants';
@@ -9,11 +10,13 @@ import { RouterModule } from '@angular/router';
 import { DomHandler } from '@exhaustive-ui/core/dom';
 import { StyleClass } from '@exhaustive-ui/core/styleclass';
 import { SelectModule } from '@exhaustive-ui/core/select';
+import { bars, comments, moon, palette, sun } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'app-topbar',
     standalone: true,
-    imports: [CommonModule, FormsModule, StyleClass, RouterModule, AppConfiguratorComponent, SelectModule, NgOptimizedImage],
+    imports: [SvgIcon, CommonModule, FormsModule, StyleClass, RouterModule, AppConfiguratorComponent, SelectModule, NgOptimizedImage],
     template: `<header class="layout-topbar">
         <div class="layout-topbar-inner">
             <div class="layout-topbar-logo-container">
@@ -28,17 +31,17 @@ import { SelectModule } from '@exhaustive-ui/core/select';
             <ul class="topbar-items">
                 <li class="topbar-desktop-item">
                     <a [href]="githubRepoUrl" target="_blank" rel="noopener noreferrer" class="topbar-item" aria-label="GitHub repository">
-                        <i class="pi pi-github text-surface-700 dark:text-surface-100"></i>
+                        <svg pIcon [icon]="githubBrand" class="text-surface-700 dark:text-surface-100"></svg>
                     </a>
                 </li>
                 <li class="topbar-desktop-item">
                     <a [href]="githubDiscussionsUrl" target="_blank" rel="noopener noreferrer" class="topbar-item" aria-label="GitHub discussions">
-                        <i class="pi pi-comments text-surface-700 dark:text-surface-100"></i>
+                        <svg pIcon [icon]="comments" class="text-surface-700 dark:text-surface-100"></svg>
                     </a>
                 </li>
                 <li class="topbar-desktop-item">
                     <button type="button" class="topbar-item" (click)="toggleDarkMode()" [attr.aria-label]="isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'">
-                        <i class="pi" [ngClass]="{ 'pi-moon': isDarkMode(), 'pi-sun': !isDarkMode() }"></i>
+                        <svg pIcon [icon]="isDarkMode() ? moon : sun"></svg>
                     </button>
                 </li>
                 <li *ngIf="showConfigurator" class="relative topbar-desktop-item">
@@ -53,7 +56,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
                         pStyleClass="@next"
                         [hideOnOutsideClick]="true"
                     >
-                        <i class="pi pi-palette"></i>
+                        <svg pIcon [icon]="palette"></svg>
                     </button>
                     <app-configurator />
                 </li>
@@ -74,7 +77,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
                 </li>
                 <li *ngIf="showMenuButton" class="menu-button">
                     <button type="button" class="topbar-item menu-button" (click)="toggleMenu()" aria-label="Menu">
-                        <i class="pi pi-bars"></i>
+                        <svg pIcon [icon]="bars"></svg>
                     </button>
                 </li>
             </ul>
@@ -82,6 +85,13 @@ import { SelectModule } from '@exhaustive-ui/core/select';
     </header>`
 })
 export class AppTopBarComponent implements OnDestroy {
+    githubBrand = githubBrand;
+    moon = moon;
+    sun = sun;
+    comments = comments;
+    palette = palette;
+    bars = bars;
+
     readonly githubRepoUrl = GITHUB_REPO_URL;
     readonly githubDiscussionsUrl = GITHUB_DISCUSSIONS_URL;
     @Input({ transform: booleanAttribute }) showConfigurator = true;

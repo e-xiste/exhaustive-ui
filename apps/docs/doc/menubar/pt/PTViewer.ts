@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { MenubarModule } from '@exhaustive-ui/core/menubar';
+import { bolt, envelope, home, palette, pencil, search, server, star } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'menubar-pt-viewer',
@@ -21,39 +22,39 @@ export class PTViewer implements OnInit {
         this.items = [
             {
                 label: 'Home',
-                icon: 'pi pi-home'
+                icon: home
             },
             {
                 label: 'Features',
-                icon: 'pi pi-star'
+                icon: star
             },
             {
                 label: 'Projects',
-                icon: 'pi pi-search',
+                icon: search,
                 items: [
                     {
                         label: 'Components',
-                        icon: 'pi pi-bolt'
+                        icon: bolt
                     },
                     {
                         label: 'Blocks',
-                        icon: 'pi pi-server'
+                        icon: server
                     },
                     {
                         label: 'UI Kit',
-                        icon: 'pi pi-pencil'
+                        icon: pencil
                     },
                     {
                         label: 'Templates',
-                        icon: 'pi pi-palette',
+                        icon: palette,
                         items: [
                             {
                                 label: 'Apollo',
-                                icon: 'pi pi-palette'
+                                icon: palette
                             },
                             {
                                 label: 'Ultima',
-                                icon: 'pi pi-palette'
+                                icon: palette
                             }
                         ]
                     }
@@ -61,7 +62,7 @@ export class PTViewer implements OnInit {
             },
             {
                 label: 'Contact',
-                icon: 'pi pi-envelope'
+                icon: envelope
             }
         ];
     }

@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { IconFieldModule } from '@exhaustive-ui/core/iconfield';
 import { InputIconModule } from '@exhaustive-ui/core/inputicon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { search } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'iconfield-pt-viewer',
@@ -13,13 +14,15 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
     template: `
         <app-docptviewer [docs]="docs">
             <p-icon-field>
-                <p-input-icon class="pi pi-search" />
+                <p-input-icon [icon]="search" />
                 <input pInputText [(ngModel)]="value" placeholder="Search" />
             </p-icon-field>
         </app-docptviewer>
     `
 })
 export class PTViewer {
+    search = search;
+
     value: string | null = null;
 
     docs = [
