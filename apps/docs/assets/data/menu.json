@@ -617,6 +617,10 @@
             "icon": "pi pi-eye",
             "children": [
                 {
+                    "name": "Exhaustive Icons",
+                    "routerLink": "/exhaustive-icons"
+                },
+                {
                     "name": "OpenNG Icons",
                     "routerLink": "/icons"
                 },

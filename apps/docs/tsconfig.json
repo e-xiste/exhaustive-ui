@@ -16,6 +16,7 @@
             "@exhaustive-ui/utils/*": ["../../packages/utils/src/*/index", "../../packages/utils/src/*"],
             "@exhaustive-ui/themes": ["../../packages/themes/src/index"],
             "@exhaustive-ui/themes/types": ["../../packages/themes/types/index"],
+            "@exhaustive-ui/icons/*": ["../../packages/icons/src/*/index"],
             "@exhaustive-ui/themes/types/*": ["../../packages/themes/types/*/index"],
             // extension-less on purpose: resolves the tracked tokens.ts source before the generated tokens/ dir
             "@exhaustive-ui/themes/tokens": ["../../packages/themes/tokens"],
