@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AnimateOnScroll } from '@exhaustive-ui/core/animateonscroll';
@@ -22,6 +22,9 @@ import { RichTextEditorModule, RichTextEditorToolbar } from '@exhaustive-ui/core
 import { SignaturePadModule } from '@exhaustive-ui/core/signaturepad';
 import { SchedulerEvent, SchedulerEventChangeEvent, SchedulerModule } from '@exhaustive-ui/core/scheduler';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
+import * as R from '@exhaustive-ui/icons/round';
+import * as S from '@exhaustive-ui/icons/sharp';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { SelectButton } from '@exhaustive-ui/core/selectbutton';
 import { Tag } from '@exhaustive-ui/core/tag';
 
@@ -41,6 +44,15 @@ interface NewComponent {
  * a live demo in the `@switch` of the template.
  */
 const NEW_COMPONENTS: NewComponent[] = [
+    {
+        id: 'icons',
+        name: 'Exhaustive Icons',
+        route: '/exhaustive-icons',
+        since: '22.12',
+        wide: true,
+        summary: '278 original SVG icons in two styles, Round and Sharp, with Light, Regular, Bold and Solid weights. No font, no request, no layout shift: only the icons you import end up in your bundle.',
+        highlights: ['About 45 bytes per icon, rendered on the server', 'Size, colour and weight follow Tailwind text classes', 'Round and Sharp styles, four weights', 'Accessible: decorative or labelled']
+    },
     {
         id: 'chat',
         name: 'Chat',
@@ -192,6 +204,16 @@ const NEW_COMPONENTS: NewComponent[] = [
     }
 ];
 
+const ROUND_ICONS = {
+    stroke: [R.bell, R.calendar, R.camera, R.cog, R.envelope, R.heart, R.home, R.lock, R.search, R.sparkles, R.trash, R.user],
+    solid: [R.bellSolid, R.calendarSolid, R.cameraSolid, R.cogSolid, R.envelopeSolid, R.heartSolid, R.homeSolid, R.lockSolid, R.searchSolid, R.sparklesSolid, R.trashSolid, R.userSolid]
+};
+
+const SHARP_ICONS = {
+    stroke: [S.bell, S.calendar, S.camera, S.cog, S.envelope, S.heart, S.home, S.lock, S.search, S.sparkles, S.trash, S.user],
+    solid: [S.bellSolid, S.calendarSolid, S.cameraSolid, S.cogSolid, S.envelopeSolid, S.heartSolid, S.homeSolid, S.lockSolid, S.searchSolid, S.sparklesSolid, S.trashSolid, S.userSolid]
+};
+
 @Component({
     selector: 'new-components-section',
     standalone: true,
@@ -218,6 +240,7 @@ const NEW_COMPONENTS: NewComponent[] = [
         RichTextEditorModule,
         SchedulerModule,
         SelectButton,
+        SvgIcon,
         SignaturePadModule,
         Tag,
         TourModule
@@ -245,6 +268,19 @@ const NEW_COMPONENTS: NewComponent[] = [
                         </div>
                         <div class="new-component-demo">
                             @switch (component.id) {
+                                @case ('icons') {
+                                    <div class="flex flex-wrap gap-4 mb-6">
+                                        <p-select-button [options]="iconStyles" [(ngModel)]="iconStyle" optionLabel="label" optionValue="value" [allowEmpty]="false" ariaLabelledBy="icons-style-label" />
+                                        <p-select-button [options]="iconWeights" [(ngModel)]="iconWeight" optionLabel="label" optionValue="value" [allowEmpty]="false" ariaLabelledBy="icons-weight-label" />
+                                        <span id="icons-style-label" class="sr-only">Icon style</span>
+                                        <span id="icons-weight-label" class="sr-only">Icon weight</span>
+                                    </div>
+                                    <div class="grid grid-cols-6 gap-6 text-3xl text-surface-700 dark:text-surface-200">
+                                        @for (icon of shownIcons(); track icon.n) {
+                                            <svg pIcon [icon]="icon" [weight]="iconWeight() === 'solid' ? null : iconWeight()"></svg>
+                                        }
+                                    </div>
+                                }
                                 @case ('chat') {
                                     <p-chat class="h-[26rem]" [messages]="chatMessages()" [generating]="chatGenerating()" [suggestions]="chatSuggestions" placeholder="Ask the demo assistant" (send)="sendChat($event)" (stop)="stopChat()" />
                                 }
@@ -425,6 +461,27 @@ export class NewComponentsSectionComponent {
             ]
         }
     ];
+
+    readonly iconStyles = [
+        { label: 'Round', value: 'round' },
+        { label: 'Sharp', value: 'sharp' }
+    ];
+
+    readonly iconWeights = [
+        { label: 'Light', value: 'light' },
+        { label: 'Regular', value: 'regular' },
+        { label: 'Bold', value: 'bold' },
+        { label: 'Solid', value: 'solid' }
+    ];
+
+    readonly iconStyle = signal<'round' | 'sharp'>('round');
+
+    readonly iconWeight = signal<'light' | 'regular' | 'bold' | 'solid'>('regular');
+
+    readonly shownIcons = computed(() => {
+        const set = this.iconStyle() === 'round' ? ROUND_ICONS : SHARP_ICONS;
+        return this.iconWeight() === 'solid' ? set.solid : set.stroke;
+    });
 
     readonly chatMessages = signal<ChatMessage[]>([{ id: 1, role: 'assistant', content: 'Hi! I am a **demo assistant**: my answers are written in advance and streamed, with no network.' }]);
 
