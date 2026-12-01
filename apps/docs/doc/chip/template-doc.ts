@@ -13,8 +13,8 @@ import { ChipModule } from '@exhaustive-ui/core/chip';
         </app-docsectiontext>
         <div class="card">
             <p-chip class="py-0! pl-0! pr-4!">
-                <span class="bg-primary text-primary-contrast rounded-full w-8 h-8 flex items-center justify-center">P</span>
-                <span class="ml-2 font-medium">PRIME</span>
+                <span class="bg-primary text-primary-contrast rounded-full w-8 h-8 flex items-center justify-center">E</span>
+                <span class="ml-2 font-medium">ExhaustiveUI</span>
             </p-chip>
         </div>
         <app-code></app-code>
