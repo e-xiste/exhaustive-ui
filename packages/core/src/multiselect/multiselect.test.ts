@@ -5012,7 +5012,10 @@ describe('MultiSelect - PageDown and PageUp (optimus-ui#721)', () => {
         expect(multiSelect.focusedOptionIndex()).toBe(1);
 
         const container = fixture.nativeElement.querySelector('.p-multiselect-list-container') as HTMLElement;
-        const optionHeight = (fixture.nativeElement.querySelector(`li[id="${multiSelect.focusedOptionId()}"]`) as HTMLElement).offsetHeight;
+        const focusedOption = () => fixture.nativeElement.querySelector(`li[id="${multiSelect.focusedOptionId()}"]`) as HTMLElement | null;
+        // The overlay can still be laying out on a busy runner: wait until the list and its options have a size.
+        await expect.poll(() => (focusedOption()?.offsetHeight ?? 0) > 0 && container.clientHeight > 0).toBe(true);
+        const optionHeight = focusedOption()!.offsetHeight;
         const pageSize = Math.floor(container.clientHeight / optionHeight);
         expect(pageSize).toBeGreaterThan(1);
 
