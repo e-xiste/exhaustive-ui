@@ -48,6 +48,7 @@
         "migrations": "./schematics/migrations.json",
         "packageGroup": [
             "@exhaustive-ui/core",
+            "@exhaustive-ui/icons",
             "@exhaustive-ui/locale",
             "@exhaustive-ui/motion",
             "@exhaustive-ui/styled",

@@ -1,0 +1,49 @@
+{
+    "name": "@exhaustive-ui/icons",
+    "version": "22.11.0",
+    "author": "e-xiste",
+    "description": "SVG icons for ExhaustiveUI: one tree-shakable constant per icon, Round and Sharp styles, rendered inline by p-icon. No font, no CSS file, no extra request.",
+    "keywords": ["icons", "svg", "svg icons", "tree-shakable", "exhaustive-ui", "angular", "tailwind"],
+    "homepage": "https://exhaustive-ui.com/exhaustive-icons",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/e-xiste/exhaustive-ui.git",
+        "directory": "packages/icons"
+    },
+    "bugs": {
+        "url": "https://github.com/e-xiste/exhaustive-ui/issues"
+    },
+    "type": "module",
+    "exports": {
+        "./round": {
+            "types": "./dist/round/index.d.mts",
+            "import": "./dist/round/index.mjs",
+            "default": "./dist/round/index.mjs"
+        },
+        "./sharp": {
+            "types": "./dist/sharp/index.d.mts",
+            "import": "./dist/sharp/index.mjs",
+            "default": "./dist/sharp/index.mjs"
+        },
+        "./names": {
+            "types": "./dist/names/index.d.mts",
+            "import": "./dist/names/index.mjs",
+            "default": "./dist/names/index.mjs"
+        },
+        "./package.json": "./package.json"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "sideEffects": false,
+    "files": ["dist", "README.md", "LICENSE"],
+    "scripts": {
+        "build": "cross-env NODE_ENV=production pnpm run build:package",
+        "build:package": "node ./scripts/generate.mjs --check && tsdown",
+        "generate": "node ./scripts/generate.mjs",
+        "import": "node ./scripts/import.mjs",
+        "test": "node --test \"test/*.test.mjs\"",
+        "dev:link": "pnpm link --global && npm link"
+    }
+}
