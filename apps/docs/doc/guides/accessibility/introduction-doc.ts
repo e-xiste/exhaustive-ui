@@ -19,8 +19,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>
                 Blindness, low-level vision or color blindness are the common types of visual impairments. Screen magnifiers and the color blind mode are usually built-in features of the browsers whereas for people who rely on screen readers, page
                 developers are required to make sure content is readable by the readers. Popular readers are
-                <a href="https://www.nvaccess.org" alt="NVDA Reader">NVDA</a>, <a href="https://www.freedomscientific.com/Products/software/JAWS/" alt="JAWS Reader">JAWS</a> and
-                <a href="https://www.chromevox.com" alt="ChromeVox Reader">ChromeVox</a>.
+                <a href="https://www.nvaccess.org">NVDA</a>, <a href="https://www.freedomscientific.com/Products/software/JAWS/">JAWS</a> and <a href="https://support.google.com/chromebook/answer/7031755">ChromeVox</a>.
             </p>
 
             <h3>Hearing Impairments</h3>

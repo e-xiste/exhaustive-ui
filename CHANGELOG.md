@@ -12,6 +12,7 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ### Documentation
 
+- **docs:** the Markdown template demo loads its image from the site instead of the PrimeTek CDN; the Editor accessibility and ChromeVox links point to live pages; the Exhaustive Icons page no longer links to the removed OpenNG Icons page.
 - **galleria:** the demos pass `images()` to `value` again, so the galleries show their images; the TreeSelect lazy demo passes `loading()` so the loader only shows while nodes load.
 
 ## 22.13.1 (2026-12-01)

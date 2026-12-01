@@ -19,7 +19,10 @@ import { RouterLink } from '@angular/router';
                 <li><b>Follows the text</b>: size, color and, with Tailwind, the stroke weight come from the surrounding text.</li>
                 <li><b>Typed</b>: a missing icon is a compile error, and editors show a preview of each icon.</li>
             </ul>
-            <p>The <a [routerLink]="'/icons'">OpenNG Icons</a> font stays available and supported; the two can be used side by side during a migration.</p>
+            <p>
+                The <i>&#64;openng/icons</i> font that the PrimeNG migration installs keeps working: <i>pi pi-*</i> classes are still accepted as strings, so the two can be used side by side, and the
+                <a [routerLink]="'/exhaustive-icons'" fragment="migration">icons migration</a> moves a project to the SVG icons.
+            </p>
         </app-docsectiontext>
     `
 })
