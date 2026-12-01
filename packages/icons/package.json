@@ -1,6 +1,6 @@
 {
     "name": "@exhaustive-ui/icons",
-    "version": "22.11.0",
+    "version": "22.12.0",
     "author": "e-xiste",
     "description": "SVG icons for ExhaustiveUI: one tree-shakable constant per icon, Round and Sharp styles, rendered inline by p-icon. No font, no CSS file, no extra request.",
     "keywords": ["icons", "svg", "svg icons", "tree-shakable", "exhaustive-ui", "angular", "tailwind"],

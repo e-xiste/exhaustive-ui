@@ -4,7 +4,9 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
-## Unreleased
+## 22.12.0 (2026-12-01)
+
+Exhaustive Icons: 278 original SVG icons in Round and Sharp styles, with Light, Regular, Bold and Solid weights, rendered inline with no font.
 
 ### Features
 
