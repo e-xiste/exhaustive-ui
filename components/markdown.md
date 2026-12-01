@@ -386,7 +386,7 @@ export class MarkdownTemplateDemo {
         '',
         'Then read the [installation guide](https://exhaustive-ui.com/installation) or the [theming page](https://exhaustive-ui.com/theming/styled).',
         '',
-        '![Galleria thumbnail](https://primefaces.org/cdn/primeng/images/galleria/galleria1s.jpg "A thumbnail with a caption")',
+        '![Galleria thumbnail](https://exhaustive-ui.com/demo/galleria/galleria1s.jpg "A thumbnail with a caption")',
         '',
         '```ts',
         "import { Markdown } from '@exhaustive-ui/core/markdown';",

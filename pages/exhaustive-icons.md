@@ -13,7 +13,8 @@ the `p-icon` component of `@exhaustive-ui/core/icon` draws it as inline SVG.
 - **Follows the text**: size, color and, with Tailwind, the stroke weight come from the surrounding text.
 - **Typed**: a missing icon is a compile error, and editors show a preview of each icon.
 
-The [OpenNG Icons](https://exhaustive-ui.com/icons) font stays available and supported; the two can be used side by side during a migration.
+The `@openng/icons` font that the PrimeNG migration installs keeps working: `pi pi-*` classes are still accepted as strings, so the two can be used side by side, and the
+[icons migration](https://exhaustive-ui.com/exhaustive-icons) moves a project to the SVG icons.
 
 ## Installation
 

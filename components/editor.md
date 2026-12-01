@@ -48,7 +48,7 @@ import { EditorModule } from '@exhaustive-ui/core/editor';
     imports: [FormsModule, EditorModule]
 })
 export class EditorReadonlyDemo {
-    text: string = 'Always bet on Prime!';
+    text: string = 'Always bet on ExhaustiveUI!';
 }
 ```
 

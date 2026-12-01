@@ -66,8 +66,7 @@ Types of disabilities are diverse so you need to know your audience well and how
 
 Blindness, low-level vision or color blindness are the common types of visual impairments. Screen magnifiers and the color blind mode are usually built-in features of the browsers whereas for people who rely on screen readers, page
 developers are required to make sure content is readable by the readers. Popular readers are
-[NVDA](https://www.nvaccess.org), [JAWS](https://www.freedomscientific.com/Products/software/JAWS/) and
-[ChromeVox](https://www.chromevox.com).
+[NVDA](https://www.nvaccess.org), [JAWS](https://www.freedomscientific.com/Products/software/JAWS/) and [ChromeVox](https://support.google.com/chromebook/answer/7031755).
 
 ### Hearing Impairments
 
@@ -133,7 +132,7 @@ element like `aria-checked`, `aria-disabled`.
 Consider the following case of a native checkbox. It has built-in keyboard and screen reader support.
 
 ```html
-<input type="checkbox" value="Prime" name="ui" checked/>
+<input type="checkbox" value="ExhaustiveUI" name="ui" checked/>
 ```
 
 A fancy checkbox with css animations might look more appealing but accessibility might be lacking. Checkbox below may display a checked font icon with animations however it is not tabbable, cannot be checked with space key and cannot
