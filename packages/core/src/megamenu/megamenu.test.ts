@@ -360,6 +360,28 @@ describe('MegaMenu', () => {
         fixture.detectChanges();
     });
 
+    describe('Accessible name of templated items', () => {
+        it('should name templated items by their content, not by an aria-label', async () => {
+            const templateFixture = TestBed.createComponent(TestTemplateMegaMenuComponent);
+            templateFixture.detectChanges();
+            await templateFixture.whenStable();
+
+            const items = templateFixture.debugElement.queryAll(By.css('li[role="menuitem"]'));
+            expect(items.length).toBeGreaterThan(0);
+            items.forEach((item) => expect(item.nativeElement.hasAttribute('aria-label')).toBe(false));
+        });
+
+        it('should keep the label as aria-label without an item template', async () => {
+            const basicFixture = TestBed.createComponent(TestBasicMegaMenuComponent);
+            basicFixture.detectChanges();
+            await basicFixture.whenStable();
+
+            const items = basicFixture.debugElement.queryAll(By.css('li[role="menuitem"]'));
+            expect(items.length).toBeGreaterThan(0);
+            expect(items[0].nativeElement.getAttribute('aria-label')).toBeTruthy();
+        });
+    });
+
     describe('Component Initialization', () => {
         it('should create the component', () => {
             expect(megaMenuInstance).toBeTruthy();

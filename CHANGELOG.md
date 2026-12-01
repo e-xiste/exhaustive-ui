@@ -14,6 +14,8 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 - **table:** the row selection checkbox and radio button are named by `aria.selectRow` / `aria.unselectRow` from the first render, not only after the first selection change.
 - **table:** icon-only `pRowToggler`, `pInitEditableRow`, `pSaveEditableRow` and `pCancelEditableRow` controls are named by the `aria.expandRow` / `aria.collapseRow`, `aria.editRow`, `aria.saveEdit` and `aria.cancelEdit` locale keys, as documented, and a row toggler exposes `aria-expanded`. A name of the template or a visible text is kept.
 - **table:** the table container joins the tab sequence while its content overflows it, such as a table wider than its container without `scrollable`, so that the keyboard can scroll it (WCAG 2.1.1).
+- **menubar, tieredmenu, contextmenu, megamenu, panelmenu:** with a custom item template, a menuitem (and a PanelMenu header or tree item) is named by what the template renders instead of an `aria-label` holding only the label, as Menu does, so a shortcut, badge or extra text in the template no longer mismatches its accessible name (WCAG 2.5.3).
+- **panelmenu:** an `item` template given with `pTemplate="item"` is rendered in the panel headers too, not only in the submenu items.
 
 ### Documentation
 

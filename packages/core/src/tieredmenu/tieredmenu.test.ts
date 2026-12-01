@@ -292,6 +292,25 @@ describe('TieredMenu', () => {
         });
     });
 
+    describe('Accessible name of templated items', () => {
+        it('should name templated items by their content, not by an aria-label', async () => {
+            const templateFixture = TestBed.createComponent(TestContentTemplateTieredMenuComponent);
+            templateFixture.detectChanges();
+            await templateFixture.whenStable();
+
+            const items = templateFixture.debugElement.queryAll(By.css('li[role="menuitem"]'));
+            expect(items.length).toBeGreaterThan(0);
+            items.forEach((item) => expect(item.nativeElement.hasAttribute('aria-label')).toBe(false));
+        });
+
+        it('should keep the label as aria-label without an item template', async () => {
+            await fixture.whenStable();
+            const items = fixture.debugElement.queryAll(By.css('li[role="menuitem"]'));
+            expect(items.length).toBeGreaterThan(0);
+            expect(items[0].nativeElement.getAttribute('aria-label')).toBeTruthy();
+        });
+    });
+
     describe('Component Initialization', () => {
         it('should create', () => {
             expect(component).toBeTruthy();

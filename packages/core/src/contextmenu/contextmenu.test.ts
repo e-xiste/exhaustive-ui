@@ -299,6 +299,34 @@ describe('ContextMenu', () => {
         await fixture.whenStable();
     });
 
+    describe('Accessible name of templated items', () => {
+        const showEvent = () => ({ pageX: 10, pageY: 10, stopPropagation: vi.fn(), preventDefault: vi.fn() });
+
+        it('should name templated items by their content, not by an aria-label', async () => {
+            const templateFixture = TestBed.createComponent(TestItemTemplateContextMenuComponent);
+            await templateFixture.whenStable();
+            templateFixture.debugElement.query(By.directive(ContextMenu)).componentInstance.show(showEvent());
+            templateFixture.changeDetectorRef.markForCheck();
+            await templateFixture.whenStable();
+
+            const items = templateFixture.debugElement.queryAll(By.css('li[role="menuitem"]'));
+            expect(items.length).toBeGreaterThan(0);
+            items.forEach((item) => expect(item.nativeElement.hasAttribute('aria-label')).toBe(false));
+        });
+
+        it('should keep the label as aria-label without an item template', async () => {
+            const basicFixture = TestBed.createComponent(TestBasicContextMenuComponent);
+            await basicFixture.whenStable();
+            basicFixture.debugElement.query(By.directive(ContextMenu)).componentInstance.show(showEvent());
+            basicFixture.changeDetectorRef.markForCheck();
+            await basicFixture.whenStable();
+
+            const items = basicFixture.debugElement.queryAll(By.css('li[role="menuitem"]'));
+            expect(items.length).toBeGreaterThan(0);
+            expect(items[0].nativeElement.getAttribute('aria-label')).toBeTruthy();
+        });
+    });
+
     describe('Component Initialization', () => {
         it('should create the component', () => {
             expect(contextMenuInstance).toBeTruthy();
