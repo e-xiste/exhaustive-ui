@@ -165,7 +165,23 @@ export class Exhaustive extends ThemeProvider {
             moreOptions: 'More options',
             showOptions: 'Show options',
             filterLabel: 'Filter',
-            otpLabel: 'Please enter one time password character {0}'
+            otpLabel: 'Please enter one time password character {0}',
+            bold: 'Bold',
+            italic: 'Italic',
+            underline: 'Underline',
+            heading: 'Heading',
+            font: 'Font',
+            textColor: 'Text Color',
+            backgroundColor: 'Background Color',
+            textAlign: 'Text Alignment',
+            orderedList: 'Ordered List',
+            unorderedList: 'Unordered List',
+            insertLink: 'Insert Link',
+            insertImage: 'Insert Image',
+            insertCodeBlock: 'Insert Code Block',
+            removeStyles: 'Remove Styles',
+            uploadProgress: 'Upload Progress',
+            comparisonSlider: 'Comparison Slider'
         }
     };
 

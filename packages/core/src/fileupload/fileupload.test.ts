@@ -898,6 +898,7 @@ describe('FileUpload', () => {
             fixture.detectChanges();
             expect(component.progress()).toBe(50);
             expect(fixture.debugElement.query(By.css('p-progressbar')).componentInstance.value()).toBe(50);
+            expect(fixture.debugElement.query(By.css('p-progressbar')).nativeElement.getAttribute('aria-label')).toBe('Upload Progress');
 
             req.flush({}, { status: 200, statusText: 'OK' });
             fixture.detectChanges();

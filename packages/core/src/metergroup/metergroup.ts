@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, forwardRef, inject, input, NgModule, TemplateRef, ViewEncapsulation, contentChild, contentChildren } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, forwardRef, HostAttributeToken, inject, input, NgModule, TemplateRef, ViewEncapsulation, contentChild, contentChildren } from '@angular/core';
 import { getOuterHeight } from '@exhaustive-ui/utils';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
@@ -116,8 +116,8 @@ export class MeterGroupLabel extends BaseComponent<MeterGroupPassThrough> {
         '[attr.role]': '"meter"',
         '[attr.aria-valuemax]': 'max()',
         '[attr.aria-valuenow]': 'totalPercent()',
-        '[attr.aria-label]': 'ariaLabel()',
-        '[attr.aria-labelledby]': 'ariaLabelledBy()',
+        '[attr.aria-label]': 'ariaLabel() ?? hostAriaLabel',
+        '[attr.aria-labelledby]': 'ariaLabelledBy() ?? hostAriaLabelledBy',
         '[attr.data-p]': 'dataP()',
         '[class]': "cx('root')"
     },
@@ -177,6 +177,13 @@ export class MeterGroup extends BaseComponent<MeterGroupPassThrough> {
      * @group Props
      */
     readonly ariaLabelledBy = input<string | undefined>();
+
+    /**
+     * A static aria-label or aria-labelledby attribute written on the host, kept when the matching input is not set.
+     */
+    protected readonly hostAriaLabel = inject(new HostAttributeToken('aria-label'), { optional: true }) ?? undefined;
+
+    protected readonly hostAriaLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true }) ?? undefined;
 
     readonly vertical = computed(() => this.orientation() === 'vertical');
 

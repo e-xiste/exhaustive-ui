@@ -73,7 +73,10 @@ export class Tab extends BaseComponent<TabPassThrough> {
 
     id = computed(() => `${this.pcTabs.id()}_tab_${this.value()}`);
 
-    ariaControls = computed(() => `${this.pcTabs.id()}_tabpanel_${this.value()}`);
+    /**
+     * aria-controls is only rendered when a p-tabpanel with the same value exists, so a tab menu without panels references no missing element.
+     */
+    ariaControls = computed(() => (this.pcTabs.hasPanel(this.value()) ? `${this.pcTabs.id()}_tabpanel_${this.value()}` : undefined));
 
     active = computed(() => equals(this.pcTabs.value(), this.value()));
 

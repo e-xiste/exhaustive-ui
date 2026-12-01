@@ -193,7 +193,23 @@
       "zoomIn": "Чоңойтуу",
       "zoomOut": "Кичирейтүү",
       "columnMoved": "Мамыча {total} ичинен {position} орунга жылдырылды",
-      "rowMoved": "Сап {total} ичинен {position} орунга жылдырылды"
+      "rowMoved": "Сап {total} ичинен {position} орунга жылдырылды",
+      "bold": "Калың",
+      "italic": "Курсив",
+      "underline": "Асты сызылган",
+      "heading": "Аталыш",
+      "font": "Арип",
+      "textColor": "Тексттин түсү",
+      "backgroundColor": "Фондун түсү",
+      "textAlign": "Текстти тегиздөө",
+      "orderedList": "Номерленген тизме",
+      "unorderedList": "Белгиленген тизме",
+      "insertLink": "Шилтеме кыстаруу",
+      "insertImage": "Сүрөт кыстаруу",
+      "insertCodeBlock": "Код блогун кыстаруу",
+      "removeStyles": "Стилдерди өчүрүү",
+      "uploadProgress": "Жүктөөнүн жүрүшү",
+      "comparisonSlider": "Салыштыруу сыдырмасы"
     }
   }
 }

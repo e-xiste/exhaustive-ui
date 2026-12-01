@@ -193,7 +193,23 @@
       "zoomIn": "تكبير",
       "zoomOut": "تصغير",
       "columnMoved": "تم نقل العمود إلى الموضع {position} من {total}",
-      "rowMoved": "تم نقل الصف إلى الموضع {position} من {total}"
+      "rowMoved": "تم نقل الصف إلى الموضع {position} من {total}",
+      "bold": "غامق",
+      "italic": "مائل",
+      "underline": "تسطير",
+      "heading": "عنوان",
+      "font": "الخط",
+      "textColor": "لون النص",
+      "backgroundColor": "لون الخلفية",
+      "textAlign": "محاذاة النص",
+      "orderedList": "قائمة مرقمة",
+      "unorderedList": "قائمة نقطية",
+      "insertLink": "إدراج رابط",
+      "insertImage": "إدراج صورة",
+      "insertCodeBlock": "إدراج كتلة برمجية",
+      "removeStyles": "إزالة التنسيق",
+      "uploadProgress": "تقدم الرفع",
+      "comparisonSlider": "شريط المقارنة"
     }
   }
 }

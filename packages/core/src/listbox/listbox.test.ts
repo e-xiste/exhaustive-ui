@@ -265,6 +265,16 @@ describe('Listbox', () => {
             const checkboxes = testFixture.debugElement.queryAll(By.css('.p-checkbox'));
             expect(checkboxes.length).toBeGreaterThan(0);
         });
+
+        it('should make the option checkboxes inert so that an option has no focusable descendant', () => {
+            const option = testFixture.debugElement.query(By.css('li[role="option"]')).nativeElement as HTMLElement;
+            const checkbox = option.querySelector('.p-checkbox') as HTMLElement;
+            const input = checkbox.querySelector('input') as HTMLInputElement;
+
+            expect(checkbox.hasAttribute('inert')).toBe(true);
+            input.focus();
+            expect(document.activeElement).not.toBe(input);
+        });
     });
 
     describe('Disabled State', () => {
@@ -276,6 +286,12 @@ describe('Listbox', () => {
         it('should be disabled when disabled property is true', () => {
             const listbox = testFixture.debugElement.query(By.css('.p-listbox'));
             expect(listbox.nativeElement.classList).toContain('p-disabled');
+        });
+
+        it('should mark every option as disabled', () => {
+            const options = testFixture.debugElement.queryAll(By.css('li[role="option"]'));
+            expect(options.length).toBeGreaterThan(0);
+            options.forEach((option) => expect(option.nativeElement.getAttribute('aria-disabled')).toBe('true'));
         });
 
         it('should not respond to clicks when disabled', async () => {

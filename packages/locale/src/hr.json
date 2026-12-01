@@ -193,7 +193,23 @@
       "zoomIn": "Povećaj",
       "zoomOut": "Smanji",
       "columnMoved": "Stupac premješten na poziciju {position} od {total}",
-      "rowMoved": "Redak premješten na poziciju {position} od {total}"
+      "rowMoved": "Redak premješten na poziciju {position} od {total}",
+      "bold": "Podebljano",
+      "italic": "Kurziv",
+      "underline": "Podcrtano",
+      "heading": "Naslov",
+      "font": "Font",
+      "textColor": "Boja teksta",
+      "backgroundColor": "Boja pozadine",
+      "textAlign": "Poravnanje teksta",
+      "orderedList": "Numerirani popis",
+      "unorderedList": "Popis s grafičkim oznakama",
+      "insertLink": "Umetni poveznicu",
+      "insertImage": "Umetni sliku",
+      "insertCodeBlock": "Umetni blok koda",
+      "removeStyles": "Ukloni stilove",
+      "uploadProgress": "Napredak prijenosa",
+      "comparisonSlider": "Klizač za usporedbu"
     }
   }
 }

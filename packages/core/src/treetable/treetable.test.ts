@@ -5413,3 +5413,53 @@ describe('TreeTable virtualScrollDelay', () => {
         expect(scroller().delay()).toBe(0);
     });
 });
+
+@Component({
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [TreeTableModule, SharedModule],
+    template: `
+        <p-treetable [value]="nodes" selectionMode="checkbox" dataKey="key" [selectionKeys]="selectionKeys()" (selectionKeysChange)="selectionKeys.set($event)">
+            <ng-template #header>
+                <tr>
+                    <th><p-treeTableHeaderCheckbox /> Name</th>
+                </tr>
+            </ng-template>
+            <ng-template #body let-rowNode let-rowData="rowData">
+                <tr [ttRow]="rowNode">
+                    <td>
+                        <p-treetable-checkbox [value]="rowNode" />
+                        {{ rowData.name }}
+                    </td>
+                </tr>
+            </ng-template>
+        </p-treetable>
+    `
+})
+class TreeTableUnlabelledCheckboxHostComponent {
+    nodes: TreeNode[] = [
+        { key: '0', data: { name: 'Root' } },
+        { key: '1', data: { name: 'Other' } }
+    ];
+    selectionKeys = signal<any>({ '1': { checked: true, partialChecked: false } });
+}
+
+describe('TreeTable checkboxes without a label', () => {
+    it('should name the row and header checkboxes from the aria locale keys from the first render, as Table does', async () => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({
+            imports: [TreeTableUnlabelledCheckboxHostComponent],
+            providers: [provideZonelessChangeDetection()]
+        });
+        const fixture = TestBed.createComponent(TreeTableUnlabelledCheckboxHostComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+
+        const rows = fixture.debugElement.queryAll(By.css('p-treetable-checkbox input[type="checkbox"]')).map((input) => input.nativeElement as HTMLInputElement);
+        expect(rows.map((input) => input.getAttribute('aria-label'))).toEqual(['Row Unselected', 'Row Selected']);
+
+        const header = fixture.debugElement.query(By.css('p-treeTableHeaderCheckbox input[type="checkbox"]')).nativeElement as HTMLInputElement;
+        expect(header.getAttribute('aria-label')).toBe('All items unselected');
+    });
+});

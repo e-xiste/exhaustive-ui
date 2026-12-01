@@ -133,7 +133,23 @@
          "zoomIn": "Zmadho",
          "zoomOut": "Zvogëlo",
          "columnMoved": "Kolona u zhvendos në pozicionin {position} nga {total}",
-         "rowMoved": "Rreshti u zhvendos në pozicionin {position} nga {total}"
+         "rowMoved": "Rreshti u zhvendos në pozicionin {position} nga {total}",
+         "bold": "I trashë",
+         "italic": "I pjerrët",
+         "underline": "I nënvizuar",
+         "heading": "Titull",
+         "font": "Shkronja",
+         "textColor": "Ngjyra e tekstit",
+         "backgroundColor": "Ngjyra e sfondit",
+         "textAlign": "Rreshtimi i tekstit",
+         "orderedList": "Listë e numëruar",
+         "unorderedList": "Listë me pika",
+         "insertLink": "Fut lidhje",
+         "insertImage": "Fut imazh",
+         "insertCodeBlock": "Fut bllok kodi",
+         "removeStyles": "Hiq stilet",
+         "uploadProgress": "Ecuria e ngarkimit",
+         "comparisonSlider": "Rrëshqitësi i krahasimit"
       }
    }
 }

@@ -193,7 +193,23 @@
       "zoomIn": "Vergrößern",
       "zoomOut": "Verkleinern",
       "columnMoved": "Spalte an Position {position} von {total} verschoben",
-      "rowMoved": "Zeile an Position {position} von {total} verschoben"
+      "rowMoved": "Zeile an Position {position} von {total} verschoben",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "underline": "Unterstrichen",
+      "heading": "Überschrift",
+      "font": "Schriftart",
+      "textColor": "Textfarbe",
+      "backgroundColor": "Hintergrundfarbe",
+      "textAlign": "Textausrichtung",
+      "orderedList": "Nummerierte Liste",
+      "unorderedList": "Aufzählung",
+      "insertLink": "Link einfügen",
+      "insertImage": "Bild einfügen",
+      "insertCodeBlock": "Codeblock einfügen",
+      "removeStyles": "Formatierung entfernen",
+      "uploadProgress": "Upload-Fortschritt",
+      "comparisonSlider": "Vergleichsregler"
     }
   }
 }

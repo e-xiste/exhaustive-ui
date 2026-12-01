@@ -193,7 +193,23 @@
       "zoomIn": "הגדל",
       "zoomOut": "הקטן",
       "columnMoved": "העמודה הועברה למיקום {position} מתוך {total}",
-      "rowMoved": "השורה הועברה למיקום {position} מתוך {total}"
+      "rowMoved": "השורה הועברה למיקום {position} מתוך {total}",
+      "bold": "מודגש",
+      "italic": "נטוי",
+      "underline": "קו תחתון",
+      "heading": "כותרת",
+      "font": "גופן",
+      "textColor": "צבע טקסט",
+      "backgroundColor": "צבע רקע",
+      "textAlign": "יישור טקסט",
+      "orderedList": "רשימה ממוספרת",
+      "unorderedList": "רשימת תבליטים",
+      "insertLink": "הוספת קישור",
+      "insertImage": "הוספת תמונה",
+      "insertCodeBlock": "הוספת בלוק קוד",
+      "removeStyles": "הסרת עיצוב",
+      "uploadProgress": "התקדמות ההעלאה",
+      "comparisonSlider": "מחוון השוואה"
     }
   }
 }

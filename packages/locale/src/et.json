@@ -193,7 +193,23 @@
       "zoomIn": "Suumi sisse",
       "zoomOut": "Suumi välja",
       "columnMoved": "Veerg teisaldati positsioonile {position}/{total}",
-      "rowMoved": "Rida teisaldati positsioonile {position}/{total}"
+      "rowMoved": "Rida teisaldati positsioonile {position}/{total}",
+      "bold": "Paks",
+      "italic": "Kaldkiri",
+      "underline": "Allajoonitud",
+      "heading": "Pealkiri",
+      "font": "Font",
+      "textColor": "Teksti värv",
+      "backgroundColor": "Taustavärv",
+      "textAlign": "Teksti joondus",
+      "orderedList": "Nummerdatud loend",
+      "unorderedList": "Täpploend",
+      "insertLink": "Lisa link",
+      "insertImage": "Lisa pilt",
+      "insertCodeBlock": "Lisa koodiplokk",
+      "removeStyles": "Eemalda stiilid",
+      "uploadProgress": "Üleslaadimise edenemine",
+      "comparisonSlider": "Võrdluse liugur"
     }
   }
 }

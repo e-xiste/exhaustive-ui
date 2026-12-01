@@ -193,7 +193,23 @@
       "zoomIn": "Povečaj",
       "zoomOut": "Zmanjšaj",
       "columnMoved": "Stolpec premaknjen na mesto {position} od {total}",
-      "rowMoved": "Vrstica premaknjena na mesto {position} od {total}"
+      "rowMoved": "Vrstica premaknjena na mesto {position} od {total}",
+      "bold": "Krepko",
+      "italic": "Ležeče",
+      "underline": "Podčrtano",
+      "heading": "Naslov",
+      "font": "Pisava",
+      "textColor": "Barva besedila",
+      "backgroundColor": "Barva ozadja",
+      "textAlign": "Poravnava besedila",
+      "orderedList": "Oštevilčen seznam",
+      "unorderedList": "Označen seznam",
+      "insertLink": "Vstavi povezavo",
+      "insertImage": "Vstavi sliko",
+      "insertCodeBlock": "Vstavi blok kode",
+      "removeStyles": "Odstrani sloge",
+      "uploadProgress": "Napredek nalaganja",
+      "comparisonSlider": "Drsnik za primerjavo"
     }
   }
 }

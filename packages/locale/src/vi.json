@@ -193,7 +193,23 @@
       "zoomIn": "Phóng to",
       "zoomOut": "Thu nhỏ",
       "columnMoved": "Đã chuyển cột đến vị trí {position} trên {total}",
-      "rowMoved": "Đã chuyển hàng đến vị trí {position} trên {total}"
+      "rowMoved": "Đã chuyển hàng đến vị trí {position} trên {total}",
+      "bold": "In đậm",
+      "italic": "In nghiêng",
+      "underline": "Gạch chân",
+      "heading": "Tiêu đề",
+      "font": "Phông chữ",
+      "textColor": "Màu chữ",
+      "backgroundColor": "Màu nền",
+      "textAlign": "Căn lề văn bản",
+      "orderedList": "Danh sách đánh số",
+      "unorderedList": "Danh sách dấu đầu dòng",
+      "insertLink": "Chèn liên kết",
+      "insertImage": "Chèn hình ảnh",
+      "insertCodeBlock": "Chèn khối mã",
+      "removeStyles": "Xóa định dạng",
+      "uploadProgress": "Tiến trình tải lên",
+      "comparisonSlider": "Thanh trượt so sánh"
     }
   }
 }

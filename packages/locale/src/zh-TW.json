@@ -193,7 +193,23 @@
       "zoomIn": "放大",
       "zoomOut": "縮小",
       "columnMoved": "欄已移至第 {position} 欄，共 {total} 欄",
-      "rowMoved": "列已移至第 {position} 列，共 {total} 列"
+      "rowMoved": "列已移至第 {position} 列，共 {total} 列",
+      "bold": "粗體",
+      "italic": "斜體",
+      "underline": "底線",
+      "heading": "標題",
+      "font": "字型",
+      "textColor": "文字顏色",
+      "backgroundColor": "背景顏色",
+      "textAlign": "文字對齊",
+      "orderedList": "編號清單",
+      "unorderedList": "項目符號清單",
+      "insertLink": "插入連結",
+      "insertImage": "插入圖片",
+      "insertCodeBlock": "插入程式碼區塊",
+      "removeStyles": "清除樣式",
+      "uploadProgress": "上傳進度",
+      "comparisonSlider": "比較滑桿"
     }
   }
 }

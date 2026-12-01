@@ -193,7 +193,23 @@
       "zoomIn": "বড় করুন",
       "zoomOut": "ছোট করুন",
       "columnMoved": "কলাম {total}-এর মধ্যে {position} নম্বর অবস্থানে সরানো হয়েছে",
-      "rowMoved": "সারি {total}-এর মধ্যে {position} নম্বর অবস্থানে সরানো হয়েছে"
+      "rowMoved": "সারি {total}-এর মধ্যে {position} নম্বর অবস্থানে সরানো হয়েছে",
+      "bold": "বোল্ড",
+      "italic": "ইটালিক",
+      "underline": "আন্ডারলাইন",
+      "heading": "শিরোনাম",
+      "font": "ফন্ট",
+      "textColor": "লেখার রং",
+      "backgroundColor": "পটভূমির রং",
+      "textAlign": "লেখার সারিবদ্ধতা",
+      "orderedList": "ক্রমিক তালিকা",
+      "unorderedList": "বুলেট তালিকা",
+      "insertLink": "লিংক যোগ করুন",
+      "insertImage": "ছবি যোগ করুন",
+      "insertCodeBlock": "কোড ব্লক যোগ করুন",
+      "removeStyles": "স্টাইল সরান",
+      "uploadProgress": "আপলোডের অগ্রগতি",
+      "comparisonSlider": "তুলনা স্লাইডার"
     }
   }
 }

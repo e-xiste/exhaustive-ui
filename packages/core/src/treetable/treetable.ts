@@ -3555,7 +3555,7 @@ export class TTContextMenuRow extends BaseComponent {
             [indeterminate]="partialChecked()"
             [class]="cx('pcNodeCheckbox')"
             [tabIndex]="-1"
-            [ariaLabel]="ariaLabel()"
+            [ariaLabel]="checkboxAriaLabel()"
             [ariaLabelledBy]="ariaLabelledBy()"
             [unstyled]="unstyled()"
         >
@@ -3594,6 +3594,16 @@ export class TTCheckbox extends BaseComponent {
     readonly checked = signal<boolean | undefined>(undefined);
 
     readonly partialChecked = signal<boolean | undefined>(undefined);
+
+    /**
+     * Name of the checkbox: the ariaLabel, otherwise the aria.selectRow / aria.unselectRow locale keys as Table does, unless ariaLabelledBy names it.
+     */
+    readonly checkboxAriaLabel = computed(() => {
+        const ariaLabel = this.ariaLabel();
+        if (ariaLabel || this.ariaLabelledBy()) return ariaLabel;
+        const aria = this.config.translation.aria;
+        return aria ? (this.checked() ? aria.selectRow : aria.unselectRow) : undefined;
+    });
 
     readonly focused = signal<boolean | undefined>(undefined);
 
@@ -3673,7 +3683,7 @@ export class TTCheckbox extends BaseComponent {
             (onChange)="onClick($event)"
             [binary]="true"
             [disabled]="!tt.value() || tt.value()!.length === 0"
-            [ariaLabel]="ariaLabel()"
+            [ariaLabel]="checkboxAriaLabel()"
             [ariaLabelledBy]="ariaLabelledBy()"
             [unstyled]="unstyled()"
         >
@@ -3703,6 +3713,16 @@ export class TTHeaderCheckbox extends BaseComponent {
     readonly ariaLabelledBy = input<string | undefined>();
 
     readonly checked = signal<boolean | undefined>(undefined);
+
+    /**
+     * Name of the checkbox: the ariaLabel, otherwise the aria.selectAll / aria.unselectAll locale keys as Table does, unless ariaLabelledBy names it.
+     */
+    readonly checkboxAriaLabel = computed(() => {
+        const ariaLabel = this.ariaLabel();
+        if (ariaLabel || this.ariaLabelledBy()) return ariaLabel;
+        const aria = this.config.translation.aria;
+        return aria ? (this.checked() ? aria.selectAll : aria.unselectAll) : undefined;
+    });
 
     disabled: boolean | undefined;
 

@@ -193,7 +193,23 @@
       "zoomIn": "放大",
       "zoomOut": "缩小",
       "columnMoved": "列已移至第 {position} 位，共 {total} 列",
-      "rowMoved": "行已移至第 {position} 行，共 {total} 行"
+      "rowMoved": "行已移至第 {position} 行，共 {total} 行",
+      "bold": "粗体",
+      "italic": "斜体",
+      "underline": "下划线",
+      "heading": "标题",
+      "font": "字体",
+      "textColor": "文字颜色",
+      "backgroundColor": "背景颜色",
+      "textAlign": "文本对齐",
+      "orderedList": "有序列表",
+      "unorderedList": "无序列表",
+      "insertLink": "插入链接",
+      "insertImage": "插入图片",
+      "insertCodeBlock": "插入代码块",
+      "removeStyles": "清除样式",
+      "uploadProgress": "上传进度",
+      "comparisonSlider": "对比滑块"
     }
   }
 }

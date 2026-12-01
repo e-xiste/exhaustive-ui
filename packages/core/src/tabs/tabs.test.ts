@@ -1599,3 +1599,61 @@ describe('Scrollable TabList paging and tab changes (optimus-ui#124, #695, #696)
         fixture.nativeElement.remove();
     });
 });
+
+@Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: true,
+    imports: [TabsModule],
+    template: `
+        <p-tabs value="dashboard">
+            <p-tablist>
+                <p-tab value="dashboard">Dashboard</p-tab>
+                <p-tab value="products">Products</p-tab>
+            </p-tablist>
+            @if (withPanels()) {
+                <p-tabpanels>
+                    <p-tabpanel value="dashboard">Dashboard content</p-tabpanel>
+                </p-tabpanels>
+            }
+        </p-tabs>
+    `
+})
+class TabsWithoutPanelsHostComponent {
+    withPanels = signal(false);
+}
+
+describe('Tab aria-controls', () => {
+    let fixture: ComponentFixture<TabsWithoutPanelsHostComponent>;
+
+    beforeEach(async () => {
+        TestBed.configureTestingModule({
+            imports: [TabsWithoutPanelsHostComponent],
+            providers: [provideZonelessChangeDetection(), provideNoopAnimations()]
+        });
+        fixture = TestBed.createComponent(TabsWithoutPanelsHostComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+    });
+
+    it('should not reference a missing panel in a tab menu without panels', () => {
+        const tabs = fixture.debugElement.queryAll(By.css('p-tab'));
+        expect(tabs.length).toBe(2);
+        tabs.forEach((tab) => expect(tab.nativeElement.hasAttribute('aria-controls')).toBe(false));
+    });
+
+    it('should reference only the panels that exist, and follow them as they come and go', async () => {
+        fixture.componentInstance.withPanels.set(true);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const tabs = fixture.debugElement.queryAll(By.css('p-tab'));
+        const panel = fixture.debugElement.query(By.css('p-tabpanel')).nativeElement as HTMLElement;
+        expect(tabs[0].nativeElement.getAttribute('aria-controls')).toBe(panel.id);
+        expect(tabs[1].nativeElement.hasAttribute('aria-controls')).toBe(false);
+
+        fixture.componentInstance.withPanels.set(false);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(tabs[0].nativeElement.hasAttribute('aria-controls')).toBe(false);
+    });
+});

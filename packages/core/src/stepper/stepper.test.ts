@@ -137,6 +137,32 @@ class TestPTStepperComponent {
 })
 class TestStepsOnlyStepperComponent {}
 
+@Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false,
+    template: `
+        <p-stepper [value]="1">
+            <p-step-list>
+                <p-step [value]="1">
+                    <ng-template #content let-activateCallback="activateCallback">
+                        <button type="button" class="custom-step" (click)="activateCallback()">Account</button>
+                    </ng-template>
+                </p-step>
+                <p-step [value]="2">
+                    <ng-template #content let-activateCallback="activateCallback">
+                        <button type="button" class="custom-step" (click)="activateCallback()">Profile</button>
+                    </ng-template>
+                </p-step>
+            </p-step-list>
+            <p-step-panels>
+                <p-step-panel [value]="1"><div>Panel 1</div></p-step-panel>
+                <p-step-panel [value]="2"><div>Panel 2</div></p-step-panel>
+            </p-step-panels>
+        </p-stepper>
+    `
+})
+class TestAllTemplatedStepsComponent {}
+
 describe('Stepper', () => {
     let fixture: ComponentFixture<TestStepperComponent>;
     let component: TestStepperComponent;
@@ -146,7 +172,7 @@ describe('Stepper', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [Stepper, StepList, StepPanels, StepPanel, StepItem, Step],
-            declarations: [TestStepperComponent, TestVerticalStepperComponent, TestTemplateStepperComponent, TestPTStepperComponent, TestStepsOnlyStepperComponent],
+            declarations: [TestStepperComponent, TestVerticalStepperComponent, TestTemplateStepperComponent, TestPTStepperComponent, TestStepsOnlyStepperComponent, TestAllTemplatedStepsComponent],
             providers: [provideZonelessChangeDetection()]
         });
 
@@ -455,6 +481,29 @@ describe('Stepper', () => {
             expect(tablists[0].nativeElement.tagName.toLowerCase()).toBe('p-step-list');
             stepButtons.forEach((button) => expect(button.nativeElement.closest('[role="tablist"]')).toBe(tablists[0].nativeElement));
             expect(tablists[0].nativeElement.querySelector('[role="tabpanel"]')).toBeNull();
+        });
+
+        it('should not make a tablist of steps that all render a content template, which holds no tab', async () => {
+            const templatedFixture = TestBed.createComponent(TestAllTemplatedStepsComponent);
+            templatedFixture.detectChanges();
+            await templatedFixture.whenStable();
+            templatedFixture.detectChanges();
+
+            const root = templatedFixture.debugElement.query(By.css('p-stepper')).nativeElement;
+            expect(root.querySelector('p-step-list').getAttribute('role')).toBeNull();
+            expect(root.querySelector('[role="tab"], [role="tablist"], [role="tabpanel"]')).toBeNull();
+            expect(root.querySelector('p-step-panel').getAttribute('role')).toBeNull();
+        });
+
+        it('should keep the tablist when a step renders the default header next to templated steps', async () => {
+            const templateFixture = TestBed.createComponent(TestTemplateStepperComponent);
+            templateFixture.detectChanges();
+            await templateFixture.whenStable();
+            templateFixture.detectChanges();
+
+            const stepList = templateFixture.debugElement.query(By.css('p-step-list')).nativeElement;
+            expect(stepList.getAttribute('role')).toBe('tablist');
+            expect(stepList.querySelector('[role="tab"]')).toBeTruthy();
         });
 
         it('should not put a tablist role on the stepper of a vertical stepper, whose headers are disclosure buttons', async () => {

@@ -193,7 +193,23 @@
       "zoomIn": "Ampliar",
       "zoomOut": "Reduir",
       "columnMoved": "Columna moguda a la posició {position} de {total}",
-      "rowMoved": "Fila moguda a la posició {position} de {total}"
+      "rowMoved": "Fila moguda a la posició {position} de {total}",
+      "bold": "Negreta",
+      "italic": "Cursiva",
+      "underline": "Subratllat",
+      "heading": "Encapçalament",
+      "font": "Tipus de lletra",
+      "textColor": "Color del text",
+      "backgroundColor": "Color de fons",
+      "textAlign": "Alineació del text",
+      "orderedList": "Llista numerada",
+      "unorderedList": "Llista de pics",
+      "insertLink": "Insereix un enllaç",
+      "insertImage": "Insereix una imatge",
+      "insertCodeBlock": "Insereix un bloc de codi",
+      "removeStyles": "Elimina els estils",
+      "uploadProgress": "Progrés de la càrrega",
+      "comparisonSlider": "Control lliscant de comparació"
     }
   }
 }

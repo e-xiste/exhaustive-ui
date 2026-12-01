@@ -193,7 +193,23 @@
       "zoomIn": "Zoom Masuk",
       "zoomOut": "Zoom Keluar",
       "columnMoved": "Lajur dialihkan ke kedudukan {position} daripada {total}",
-      "rowMoved": "Baris dialihkan ke kedudukan {position} daripada {total}"
+      "rowMoved": "Baris dialihkan ke kedudukan {position} daripada {total}",
+      "bold": "Tebal",
+      "italic": "Condong",
+      "underline": "Garis Bawah",
+      "heading": "Tajuk",
+      "font": "Fon",
+      "textColor": "Warna Teks",
+      "backgroundColor": "Warna Latar Belakang",
+      "textAlign": "Penjajaran Teks",
+      "orderedList": "Senarai Bernombor",
+      "unorderedList": "Senarai Bertitik",
+      "insertLink": "Sisipkan Pautan",
+      "insertImage": "Sisipkan Imej",
+      "insertCodeBlock": "Sisipkan Blok Kod",
+      "removeStyles": "Buang Gaya",
+      "uploadProgress": "Kemajuan Muat Naik",
+      "comparisonSlider": "Peluncur Perbandingan"
     }
   }
 }

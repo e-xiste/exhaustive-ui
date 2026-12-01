@@ -193,7 +193,23 @@
       "zoomIn": "Zooma in",
       "zoomOut": "Zooma ut",
       "columnMoved": "Kolumnen flyttades till position {position} av {total}",
-      "rowMoved": "Raden flyttades till position {position} av {total}"
+      "rowMoved": "Raden flyttades till position {position} av {total}",
+      "bold": "Fetstil",
+      "italic": "Kursiv",
+      "underline": "Understruken",
+      "heading": "Rubrik",
+      "font": "Teckensnitt",
+      "textColor": "Textfärg",
+      "backgroundColor": "Bakgrundsfärg",
+      "textAlign": "Textjustering",
+      "orderedList": "Numrerad lista",
+      "unorderedList": "Punktlista",
+      "insertLink": "Infoga länk",
+      "insertImage": "Infoga bild",
+      "insertCodeBlock": "Infoga kodblock",
+      "removeStyles": "Ta bort format",
+      "uploadProgress": "Uppladdningsförlopp",
+      "comparisonSlider": "Jämförelsereglage"
     }
   }
 }

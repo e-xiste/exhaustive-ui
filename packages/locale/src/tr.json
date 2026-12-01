@@ -193,7 +193,23 @@
       "zoomIn": "Yakınlaştır",
       "zoomOut": "Uzaklaştır",
       "columnMoved": "Sütun {total} içinde {position}. konuma taşındı",
-      "rowMoved": "Satır {total} içinde {position}. konuma taşındı"
+      "rowMoved": "Satır {total} içinde {position}. konuma taşındı",
+      "bold": "Kalın",
+      "italic": "İtalik",
+      "underline": "Altı çizili",
+      "heading": "Başlık",
+      "font": "Yazı tipi",
+      "textColor": "Metin rengi",
+      "backgroundColor": "Arka plan rengi",
+      "textAlign": "Metin hizalama",
+      "orderedList": "Numaralı liste",
+      "unorderedList": "Madde işaretli liste",
+      "insertLink": "Bağlantı ekle",
+      "insertImage": "Resim ekle",
+      "insertCodeBlock": "Kod bloğu ekle",
+      "removeStyles": "Stilleri kaldır",
+      "uploadProgress": "Yükleme ilerlemesi",
+      "comparisonSlider": "Karşılaştırma kaydırıcısı"
     }
   }
 }

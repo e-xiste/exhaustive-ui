@@ -193,7 +193,23 @@
       "zoomIn": "I-zoom In",
       "zoomOut": "I-zoom Out",
       "columnMoved": "Inilipat ang column sa posisyon {position} ng {total}",
-      "rowMoved": "Inilipat ang hilera sa posisyon {position} ng {total}"
+      "rowMoved": "Inilipat ang hilera sa posisyon {position} ng {total}",
+      "bold": "Makapal",
+      "italic": "Pahilig",
+      "underline": "May Salungguhit",
+      "heading": "Heading",
+      "font": "Font",
+      "textColor": "Kulay ng Teksto",
+      "backgroundColor": "Kulay ng Background",
+      "textAlign": "Pagkakahanay ng Teksto",
+      "orderedList": "Listang May Numero",
+      "unorderedList": "Listang May Bullet",
+      "insertLink": "Magsingit ng Link",
+      "insertImage": "Magsingit ng Larawan",
+      "insertCodeBlock": "Magsingit ng Code Block",
+      "removeStyles": "Alisin ang mga Estilo",
+      "uploadProgress": "Progreso ng Pag-upload",
+      "comparisonSlider": "Slider ng Paghahambing"
     }
   }
 }

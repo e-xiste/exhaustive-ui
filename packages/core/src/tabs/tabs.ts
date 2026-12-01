@@ -1,5 +1,5 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, inject, InjectionToken, input, model, numberAttribute, signal, ViewEncapsulation } from '@angular/core';
-import { uuid } from '@exhaustive-ui/utils';
+import { equals, uuid } from '@exhaustive-ui/utils';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { TabsPassThrough } from '@exhaustive-ui/core/types/tabs';
@@ -81,6 +81,26 @@ export class Tabs extends BaseComponent<TabsPassThrough> {
     id = signal<string>(uuid('pn_id_'));
 
     _componentStyle = inject(TabsStyle);
+
+    /**
+     * Values of the p-tabpanel elements of the tabs, so that a tab references only a panel that exists.
+     */
+    readonly panelValues = signal<ReadonlyArray<() => unknown>>([]);
+
+    /**
+     * Registers the value of a p-tabpanel and returns the function that unregisters it.
+     */
+    registerPanel(value: () => unknown): () => void {
+        this.panelValues.update((values) => [...values, value]);
+        return () => this.panelValues.update((values) => values.filter((v) => v !== value));
+    }
+
+    /**
+     * Whether a p-tabpanel has the given value.
+     */
+    hasPanel(value: unknown): boolean {
+        return this.panelValues().some((panelValue) => equals(panelValue(), value));
+    }
 
     updateValue(newValue) {
         this.value.update(() => newValue);

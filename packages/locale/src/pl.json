@@ -193,7 +193,23 @@
       "zoomIn": "Przybliż",
       "zoomOut": "Oddal",
       "columnMoved": "Kolumna przeniesiona na pozycję {position} z {total}",
-      "rowMoved": "Wiersz przeniesiony na pozycję {position} z {total}"
+      "rowMoved": "Wiersz przeniesiony na pozycję {position} z {total}",
+      "bold": "Pogrubienie",
+      "italic": "Kursywa",
+      "underline": "Podkreślenie",
+      "heading": "Nagłówek",
+      "font": "Czcionka",
+      "textColor": "Kolor tekstu",
+      "backgroundColor": "Kolor tła",
+      "textAlign": "Wyrównanie tekstu",
+      "orderedList": "Lista numerowana",
+      "unorderedList": "Lista punktowana",
+      "insertLink": "Wstaw link",
+      "insertImage": "Wstaw obraz",
+      "insertCodeBlock": "Wstaw blok kodu",
+      "removeStyles": "Usuń style",
+      "uploadProgress": "Postęp przesyłania",
+      "comparisonSlider": "Suwak porównania"
     }
   }
 }

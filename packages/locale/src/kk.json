@@ -193,7 +193,23 @@
       "zoomIn": "Үлкейту",
       "zoomOut": "Кішірейту",
       "columnMoved": "Баған {total} ішінен {position} орынға жылжытылды",
-      "rowMoved": "Жол {total} ішінен {position} орынға жылжытылды"
+      "rowMoved": "Жол {total} ішінен {position} орынға жылжытылды",
+      "bold": "Қалың",
+      "italic": "Курсив",
+      "underline": "Асты сызылған",
+      "heading": "Тақырып",
+      "font": "Қаріп",
+      "textColor": "Мәтін түсі",
+      "backgroundColor": "Фон түсі",
+      "textAlign": "Мәтінді туралау",
+      "orderedList": "Нөмірленген тізім",
+      "unorderedList": "Таңбалауышты тізім",
+      "insertLink": "Сілтеме кірістіру",
+      "insertImage": "Сурет кірістіру",
+      "insertCodeBlock": "Код блогын кірістіру",
+      "removeStyles": "Стильдерді жою",
+      "uploadProgress": "Жүктеп салу барысы",
+      "comparisonSlider": "Салыстыру жүгірткісі"
     }
   }
 }
