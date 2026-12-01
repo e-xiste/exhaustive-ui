@@ -3,7 +3,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
 import { Icon } from '@exhaustive-ui/core/icon';
-import { bell, bellSolid, heart, heartSolid, star, starSolid } from '@exhaustive-ui/icons/round';
+import { bell, bellSolid, check, checkSolid, heart, heartSolid, star, starSolid } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'solid-doc',
@@ -12,8 +12,8 @@ import { bell, bellSolid, heart, heartSolid, star, starSolid } from '@exhaustive
     template: `
         <app-docsectiontext>
             <p>
-                The solid variant of an icon is a separate constant with the <i>Solid</i> suffix, such as <i>starSolid</i>: it is filled with the current color. Icons made of lines only (arrows, chevrons, check, plus...) have no separate solid
-                drawing, their solid look is the stroke at the bold weight: <i>weight="bold"</i>.
+                Every icon has a solid variant, a separate constant with the <i>Solid</i> suffix such as <i>starSolid</i>, filled with the current color. Icons made of lines only (arrows, chevrons, check, plus...) have no shape to fill: their
+                <i>Solid</i> constant, such as <i>checkSolid</i>, is the same path drawn at the Bold width of its style, whatever the weight of the text. It reuses the path of the stroke constant, so importing both costs only a few bytes.
             </p>
             <app-code [code]="code" [hideToggleCode]="true" [hideStackBlitz]="true" />
         </app-docsectiontext>
@@ -24,6 +24,8 @@ import { bell, bellSolid, heart, heartSolid, star, starSolid } from '@exhaustive
             <p-icon [icon]="heartSolid" />
             <p-icon [icon]="bell" />
             <p-icon [icon]="bellSolid" />
+            <p-icon [icon]="check" />
+            <p-icon [icon]="checkSolid" />
         </div>
     `
 })
@@ -40,10 +42,15 @@ export class SolidDoc {
 
     bellSolid = bellSolid;
 
+    check = check;
+
+    checkSolid = checkSolid;
+
     code: Code = {
-        typescript: `import { star, starSolid } from '@exhaustive-ui/icons/round';
+        typescript: `import { check, checkSolid, star, starSolid } from '@exhaustive-ui/icons/round';
 
 // template
-<p-icon [icon]="favorite() ? starSolid : star" />`
+<p-icon [icon]="favorite() ? starSolid : star" />
+<p-icon [icon]="done() ? checkSolid : check" />`
     };
 }

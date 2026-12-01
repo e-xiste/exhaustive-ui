@@ -7,6 +7,9 @@ import { Icon, provideIcons, SvgIcon } from './icon';
 const check: IconData = Object.freeze({ n: 'check', d: 'm4.5 12.5 5 5L19.5 7', s: 'r' });
 const checkSolid: IconData = Object.freeze({ n: 'check-solid', d: 'm3.7 13.3 5 5a1.13 1.13 0 0 0 1.61-.02l10-10.5a1.13 1.13 0 0 0-1.62-1.56l-9.21 9.67L5.3 11.7a1.13 1.13 0 0 0-1.6 1.6Z' });
 const sharpCheck: IconData = Object.freeze({ n: 'check', d: 'M5 12.5 9.5 17 19 7.5', s: 's' });
+// Solid of a linear icon: the stroke path, drawn at the Bold width
+const linearSolid: IconData = Object.freeze({ n: 'check-solid', d: 'm4.5 12.5 5 5L19.5 7', s: 'r', b: 1 });
+const sharpLinearSolid: IconData = Object.freeze({ n: 'check-solid', d: 'M5 12.5 9.5 17 19 7.5', s: 's', b: 1 });
 const arrowDownLeft: IconData = Object.freeze({ n: 'arrow-down-left', d: 'M17 7 7 17m0-8v8h8', s: 'r' });
 
 @Component({
@@ -221,6 +224,30 @@ describe('Icon', () => {
                 fixture.componentInstance.weight.set(weight);
                 await fixture.whenStable();
                 for (const svg of svgs(fixture.nativeElement)) expect(svg.getAttribute('stroke-width')).toBe(width);
+            }
+        });
+
+        it('draws the solid of a linear icon at the Bold width, whatever the text and the weight input', async () => {
+            const fixture = await create(TestHost);
+            fixture.componentInstance.roundVar.set('1.25');
+            const text = fixture.nativeElement.querySelector('#text') as HTMLElement;
+            text.style.setProperty('--p-icon-stroke-sharp', '1.25');
+            for (const [icon, width] of [
+                [linearSolid, '2.25'],
+                [sharpLinearSolid, '2']
+            ] as [IconData, string][]) {
+                for (const weight of [undefined, 'light'] as (IconWeight | undefined)[]) {
+                    fixture.componentInstance.icon.set(icon);
+                    fixture.componentInstance.weight.set(weight);
+                    await fixture.whenStable();
+                    for (const svg of svgs(fixture.nativeElement)) {
+                        expect(svg.getAttribute('fill')).toBe('none');
+                        expect(svg.getAttribute('stroke')).toBe('currentColor');
+                        expect(svg.getAttribute('stroke-width')).toBe(width);
+                        expect(svg.getAttribute('data-pi')).toBe('');
+                        expect(getComputedStyle(svg).strokeWidth).toBe(`${width}px`);
+                    }
+                }
             }
         });
 

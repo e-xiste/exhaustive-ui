@@ -16,7 +16,7 @@ import { check, starSolid } from '@exhaustive-ui/icons/round';
 
 @Component({
     imports: [Icon],
-    template: `<p-icon [icon]="check" /> <p-icon [icon]="starSolid" weight="bold" />`
+    template: `<p-icon [icon]="check" weight="bold" /> <p-icon [icon]="starSolid" />`
 })
 export class Example {
     check = check;
@@ -28,11 +28,11 @@ export class Example {
 
 | Path | Exports |
 | --- | --- |
-| `@exhaustive-ui/icons/round` | one constant per icon: `check` (stroke), `checkSolid` (fill, when the icon has a solid drawing) |
+| `@exhaustive-ui/icons/round` | two constants per icon: `check` (stroke) and `checkSolid` (fill; for a linear icon such as `check`, the same path drawn at the Bold width) |
 | `@exhaustive-ui/icons/sharp` | the same names in the Sharp style |
 | `@exhaustive-ui/icons/names` | `ICON_NAMES` and the `IconName` type, for tooling; never needed by an app |
 
-An icon is a frozen `{ n, d, s }` object: `n` its kebab case name, `d` the path data on a 24×24 grid, `s` `'r'` or `'s'` for a stroke icon (absent for a solid one).
+An icon is a frozen `{ n, d, s, b }` object: `n` its kebab case name, `d` the path data on a 24×24 grid, `s` `'r'` or `'s'` for a stroke icon (absent for a filled one), `b` `1` for the solid of a linear icon, drawn at the Bold width. A linear icon and its solid share one path string in the bundle.
 
 ## Adding icons
 
@@ -44,7 +44,7 @@ node scripts/generate.mjs                                                    # r
 pnpm test                                                                    # budgets, generated sources in sync, tree-shaking
 ```
 
-A stroke path must stay under 700 bytes. `solid: null` means the solid look is the stroke at the Bold weight. `data/aliases.json` maps the OpenNG Icons font names that changed.
+A stroke path must stay under 700 bytes. `solid: null` marks a linear icon: its `Solid` constant reuses the stroke path, drawn at the Bold width. `data/aliases.json` maps the OpenNG Icons font names that changed.
 
 ## License
 
