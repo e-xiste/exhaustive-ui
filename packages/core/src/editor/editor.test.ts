@@ -1484,3 +1484,47 @@ describe('Editor inside a Dialog (optimus-ui#815)', () => {
         fixture.destroy();
     });
 });
+
+@Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [Editor],
+    template: `<p-editor [style]="{ height: '100px' }" />`
+})
+class EditorDefaultToolbarHostComponent {}
+
+describe('Editor default toolbar names', () => {
+    const render = async (translation?: any) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({
+            imports: [EditorDefaultToolbarHostComponent],
+            providers: [provideZonelessChangeDetection(), ...(translation ? [provideExhaustive({ translation })] : [])]
+        });
+        const fixture = TestBed.createComponent(EditorDefaultToolbarHostComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const host = fixture.nativeElement as HTMLElement;
+        await vi.waitFor(() => expect(host.querySelectorAll('.ql-picker-label').length).toBe(5));
+        return host;
+    };
+    const pickerName = (host: HTMLElement, format: string) => host.querySelector(`.ql-picker.ql-${format} .ql-picker-label`)!.getAttribute('aria-label');
+
+    it('should name the picker buttons that Quill draws in place of the selects, and their options', async () => {
+        const host = await render();
+
+        expect(['header', 'font', 'color', 'background', 'align'].map((format) => pickerName(host, format))).toEqual(['Heading', 'Font', 'Text Color', 'Background Color', 'Text Alignment']);
+        host.querySelectorAll('.ql-picker').forEach((picker) => expect(picker.hasAttribute('aria-label')).toBe(false));
+        expect(host.querySelector('.ql-picker.ql-header .ql-picker-item[data-value="1"]')!.getAttribute('aria-label')).toBe('Heading');
+        expect(host.querySelector('.ql-picker.ql-color .ql-picker-item[data-value="#e60000"]')!.getAttribute('aria-label')).toBe('#e60000');
+        expect(host.querySelector('button.ql-bold')!.getAttribute('aria-label')).toBe('Bold');
+        expect(host.querySelector('button.ql-list[value="bullet"]')!.getAttribute('aria-label')).toBe('Unordered List');
+    });
+
+    it('should take the names from the aria translation, with an English fallback for the missing keys', async () => {
+        const host = await render({ aria: { bold: 'Gras', heading: 'Titre' } });
+
+        expect(host.querySelector('button.ql-bold')!.getAttribute('aria-label')).toBe('Gras');
+        expect(pickerName(host, 'header')).toBe('Titre');
+        expect(host.querySelector('button.ql-italic')!.getAttribute('aria-label')).toBe('Italic');
+        expect(pickerName(host, 'font')).toBe('Font');
+    });
+});

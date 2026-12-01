@@ -193,7 +193,23 @@
       "zoomIn": "Přiblížit",
       "zoomOut": "Oddálit",
       "columnMoved": "Sloupec přesunut na pozici {position} z {total}",
-      "rowMoved": "Řádek přesunut na pozici {position} z {total}"
+      "rowMoved": "Řádek přesunut na pozici {position} z {total}",
+      "bold": "Tučné",
+      "italic": "Kurzíva",
+      "underline": "Podtržení",
+      "heading": "Nadpis",
+      "font": "Písmo",
+      "textColor": "Barva textu",
+      "backgroundColor": "Barva pozadí",
+      "textAlign": "Zarovnání textu",
+      "orderedList": "Číslovaný seznam",
+      "unorderedList": "Odrážkový seznam",
+      "insertLink": "Vložit odkaz",
+      "insertImage": "Vložit obrázek",
+      "insertCodeBlock": "Vložit blok kódu",
+      "removeStyles": "Odstranit styly",
+      "uploadProgress": "Průběh nahrávání",
+      "comparisonSlider": "Posuvník porovnání"
     }
   }
 }

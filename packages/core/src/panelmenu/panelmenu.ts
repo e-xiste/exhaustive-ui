@@ -53,7 +53,7 @@ const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INS
                 <li
                     role="treeitem"
                     [attr.id]="getItemId(processedItem)"
-                    [attr.aria-label]="getItemProp(processedItem, 'label')"
+                    [attr.aria-label]="itemTemplate() ? null : getItemProp(processedItem, 'label')"
                     [attr.aria-expanded]="isItemGroup(processedItem) ? isItemActive(processedItem) : undefined"
                     [attr.aria-level]="level() + 1"
                     [attr.aria-setsize]="getAriaSetSize()"
@@ -850,7 +850,7 @@ export class PanelMenuList extends BaseComponent {
                         role="button"
                         [tooltipOptions]="getItemProp(item, 'tooltipOptions')"
                         [attr.aria-expanded]="isItemActive(item)"
-                        [attr.aria-label]="getItemProp(item, 'label')"
+                        [attr.aria-label]="itemTemplate() || _itemTemplate() ? null : getItemProp(item, 'label')"
                         [attr.aria-controls]="getContentId(item, i)"
                         [attr.aria-disabled]="isItemDisabled(item)"
                         [attr.data-p-highlight]="isItemActive(item)"
@@ -907,7 +907,7 @@ export class PanelMenuList extends BaseComponent {
                                     </a>
                                 }
                             }
-                            <ng-container *ngTemplateOutlet="itemTemplate(); context: { $implicit: item }"></ng-container>
+                            <ng-container *ngTemplateOutlet="itemTemplate() || _itemTemplate(); context: { $implicit: item }"></ng-container>
                             @if (getItemProp(item, 'routerLink')) {
                                 <a
                                     [routerLink]="getItemProp(item, 'routerLink')"

@@ -193,7 +193,23 @@
       "zoomIn": "Măriți",
       "zoomOut": "Micșorați",
       "columnMoved": "Coloana a fost mutată pe poziția {position} din {total}",
-      "rowMoved": "Rândul a fost mutat pe poziția {position} din {total}"
+      "rowMoved": "Rândul a fost mutat pe poziția {position} din {total}",
+      "bold": "Aldin",
+      "italic": "Cursiv",
+      "underline": "Subliniat",
+      "heading": "Titlu",
+      "font": "Font",
+      "textColor": "Culoarea textului",
+      "backgroundColor": "Culoarea fundalului",
+      "textAlign": "Alinierea textului",
+      "orderedList": "Listă numerotată",
+      "unorderedList": "Listă cu marcatori",
+      "insertLink": "Inserează link",
+      "insertImage": "Inserează imagine",
+      "insertCodeBlock": "Inserează bloc de cod",
+      "removeStyles": "Elimină stilurile",
+      "uploadProgress": "Progresul încărcării",
+      "comparisonSlider": "Glisor de comparație"
     }
   }
 }

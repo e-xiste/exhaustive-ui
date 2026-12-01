@@ -193,7 +193,23 @@
       "zoomIn": "Збільшити",
       "zoomOut": "Зменшити",
       "columnMoved": "Стовпець переміщено на позицію {position} з {total}",
-      "rowMoved": "Рядок переміщено на позицію {position} з {total}"
+      "rowMoved": "Рядок переміщено на позицію {position} з {total}",
+      "bold": "Жирний",
+      "italic": "Курсив",
+      "underline": "Підкреслений",
+      "heading": "Заголовок",
+      "font": "Шрифт",
+      "textColor": "Колір тексту",
+      "backgroundColor": "Колір фону",
+      "textAlign": "Вирівнювання тексту",
+      "orderedList": "Нумерований список",
+      "unorderedList": "Маркований список",
+      "insertLink": "Вставити посилання",
+      "insertImage": "Вставити зображення",
+      "insertCodeBlock": "Вставити блок коду",
+      "removeStyles": "Видалити стилі",
+      "uploadProgress": "Перебіг завантаження",
+      "comparisonSlider": "Повзунок порівняння"
     }
   }
 }

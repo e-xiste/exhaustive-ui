@@ -193,7 +193,23 @@
       "zoomIn": "þysja að",
       "zoomOut": "þysja frá",
       "columnMoved": "Dálkur færður í stöðu {position} af {total}",
-      "rowMoved": "Röð færð í stöðu {position} af {total}"
+      "rowMoved": "Röð færð í stöðu {position} af {total}",
+      "bold": "Feitletrað",
+      "italic": "Skáletrað",
+      "underline": "Undirstrikað",
+      "heading": "Fyrirsögn",
+      "font": "Leturgerð",
+      "textColor": "Litur texta",
+      "backgroundColor": "Bakgrunnslitur",
+      "textAlign": "Jöfnun texta",
+      "orderedList": "Númeraður listi",
+      "unorderedList": "Punktalisti",
+      "insertLink": "Setja inn tengil",
+      "insertImage": "Setja inn mynd",
+      "insertCodeBlock": "Setja inn kóðablokk",
+      "removeStyles": "Fjarlægja stíla",
+      "uploadProgress": "Framvinda upphleðslu",
+      "comparisonSlider": "Samanburðarsleði"
     }
   }
 }

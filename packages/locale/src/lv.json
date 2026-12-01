@@ -193,7 +193,23 @@
       "zoomIn": "Pietuvināt",
       "zoomOut": "Attālināt",
       "columnMoved": "Kolonna pārvietota uz pozīciju {position} no {total}",
-      "rowMoved": "Rinda pārvietota uz pozīciju {position} no {total}"
+      "rowMoved": "Rinda pārvietota uz pozīciju {position} no {total}",
+      "bold": "Treknraksts",
+      "italic": "Slīpraksts",
+      "underline": "Pasvītrojums",
+      "heading": "Virsraksts",
+      "font": "Fonts",
+      "textColor": "Teksta krāsa",
+      "backgroundColor": "Fona krāsa",
+      "textAlign": "Teksta līdzinājums",
+      "orderedList": "Numurēts saraksts",
+      "unorderedList": "Aizzīmju saraksts",
+      "insertLink": "Ievietot saiti",
+      "insertImage": "Ievietot attēlu",
+      "insertCodeBlock": "Ievietot koda bloku",
+      "removeStyles": "Noņemt stilus",
+      "uploadProgress": "Augšupielādes norise",
+      "comparisonSlider": "Salīdzināšanas slīdnis"
     }
   }
 }

@@ -1117,6 +1117,20 @@ describe('MeterGroup Signal Query API', () => {
     });
 });
 
+@Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: true,
+    imports: [MeterGroup],
+    template: `
+        <p-metergroup id="static" [value]="meterValue" aria-label="Storage usage" />
+        <p-metergroup id="labelledby" [value]="meterValue" aria-labelledby="storage-title" />
+        <p-metergroup id="input" [value]="meterValue" aria-label="Static name" ariaLabel="Input name" />
+    `
+})
+class MeterGroupStaticNameHostComponent {
+    meterValue = [{ label: 'Apps', value: 10, color: 'red' }];
+}
+
 describe('MeterGroup accessible name', () => {
     beforeEach(async () => {
         TestBed.resetTestingModule();
@@ -1137,5 +1151,20 @@ describe('MeterGroup accessible name', () => {
         fixture.componentRef.setInput('ariaLabelledBy', 'storage-title');
         fixture.detectChanges();
         expect(host.getAttribute('aria-labelledby')).toBe('storage-title');
+    });
+
+    it('keeps a static aria-label or aria-labelledby attribute written on the host', () => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({
+            imports: [MeterGroupStaticNameHostComponent],
+            providers: [provideZonelessChangeDetection()]
+        });
+        const fixture = TestBed.createComponent(MeterGroupStaticNameHostComponent);
+        fixture.detectChanges();
+        const host = fixture.nativeElement as HTMLElement;
+
+        expect(host.querySelector('#static')!.getAttribute('aria-label')).toBe('Storage usage');
+        expect(host.querySelector('#labelledby')!.getAttribute('aria-labelledby')).toBe('storage-title');
+        expect(host.querySelector('#input')!.getAttribute('aria-label')).toBe('Input name');
     });
 });

@@ -474,6 +474,70 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                         <td>aria.rotateLeft</td>
                         <td>Rotate Left</td>
                     </tr>
+                    <tr>
+                        <td>aria.bold</td>
+                        <td>Bold</td>
+                    </tr>
+                    <tr>
+                        <td>aria.italic</td>
+                        <td>Italic</td>
+                    </tr>
+                    <tr>
+                        <td>aria.underline</td>
+                        <td>Underline</td>
+                    </tr>
+                    <tr>
+                        <td>aria.heading</td>
+                        <td>Heading</td>
+                    </tr>
+                    <tr>
+                        <td>aria.font</td>
+                        <td>Font</td>
+                    </tr>
+                    <tr>
+                        <td>aria.textColor</td>
+                        <td>Text Color</td>
+                    </tr>
+                    <tr>
+                        <td>aria.backgroundColor</td>
+                        <td>Background Color</td>
+                    </tr>
+                    <tr>
+                        <td>aria.textAlign</td>
+                        <td>Text Alignment</td>
+                    </tr>
+                    <tr>
+                        <td>aria.orderedList</td>
+                        <td>Ordered List</td>
+                    </tr>
+                    <tr>
+                        <td>aria.unorderedList</td>
+                        <td>Unordered List</td>
+                    </tr>
+                    <tr>
+                        <td>aria.insertLink</td>
+                        <td>Insert Link</td>
+                    </tr>
+                    <tr>
+                        <td>aria.insertImage</td>
+                        <td>Insert Image</td>
+                    </tr>
+                    <tr>
+                        <td>aria.insertCodeBlock</td>
+                        <td>Insert Code Block</td>
+                    </tr>
+                    <tr>
+                        <td>aria.removeStyles</td>
+                        <td>Remove Styles</td>
+                    </tr>
+                    <tr>
+                        <td>aria.uploadProgress</td>
+                        <td>Upload Progress</td>
+                    </tr>
+                    <tr>
+                        <td>aria.comparisonSlider</td>
+                        <td>Comparison Slider</td>
+                    </tr>
                 </tbody>
             </table>
         </div>

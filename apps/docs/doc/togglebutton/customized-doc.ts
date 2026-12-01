@@ -14,7 +14,7 @@ import { check, lock, lockOpen, times } from '@exhaustive-ui/icons/round';
             <p>Icons and Labels can be customized using <i>onLabel</i>, <i>offLabel</i>, <i>onIcon</i> and <i>offIcon</i> properties.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-toggle-button [(ngModel)]="checked" onLabel="Locked" offLabel="Unlocked" [onIcon]="check" [offIcon]="times" [onIcon]="lock" [offIcon]="lockOpen" class="w-36" ariaLabel="Do you confirm" />
+            <p-toggle-button [(ngModel)]="checked" onLabel="Locked" offLabel="Unlocked" [onIcon]="check" [offIcon]="times" [onIcon]="lock" [offIcon]="lockOpen" class="w-36" />
         </div>
         <app-code></app-code>
     `

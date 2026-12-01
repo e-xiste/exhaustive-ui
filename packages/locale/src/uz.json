@@ -193,7 +193,23 @@
       "zoomIn": "Kattalashtirish",
       "zoomOut": "Kichiklashtirish",
       "columnMoved": "Ustun {total} tadan {position}-oʻringa koʻchirildi",
-      "rowMoved": "Qator {total} tadan {position}-oʻringa koʻchirildi"
+      "rowMoved": "Qator {total} tadan {position}-oʻringa koʻchirildi",
+      "bold": "Qalin",
+      "italic": "Kursiv",
+      "underline": "Tagiga chizilgan",
+      "heading": "Sarlavha",
+      "font": "Shrift",
+      "textColor": "Matn rangi",
+      "backgroundColor": "Fon rangi",
+      "textAlign": "Matnni tekislash",
+      "orderedList": "Raqamli roʻyxat",
+      "unorderedList": "Belgili roʻyxat",
+      "insertLink": "Havola qoʻshish",
+      "insertImage": "Rasm qoʻshish",
+      "insertCodeBlock": "Kod blokini qoʻshish",
+      "removeStyles": "Uslublarni olib tashlash",
+      "uploadProgress": "Yuklash jarayoni",
+      "comparisonSlider": "Taqqoslash slayderi"
     }
   }
 }

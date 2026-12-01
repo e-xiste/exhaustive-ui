@@ -193,7 +193,23 @@
       "zoomIn": "بزرگنمایی",
       "zoomOut": "کوچک نمایی",
       "columnMoved": "ستون به موقعیت {position} از {total} منتقل شد",
-      "rowMoved": "سطر به موقعیت {position} از {total} منتقل شد"
+      "rowMoved": "سطر به موقعیت {position} از {total} منتقل شد",
+      "bold": "پررنگ",
+      "italic": "مورب",
+      "underline": "زیرخط",
+      "heading": "سرتیتر",
+      "font": "قلم",
+      "textColor": "رنگ متن",
+      "backgroundColor": "رنگ پس‌زمینه",
+      "textAlign": "تراز متن",
+      "orderedList": "فهرست شماره‌دار",
+      "unorderedList": "فهرست نشانه‌دار",
+      "insertLink": "درج پیوند",
+      "insertImage": "درج تصویر",
+      "insertCodeBlock": "درج بلوک کد",
+      "removeStyles": "حذف سبک‌ها",
+      "uploadProgress": "پیشرفت بارگذاری",
+      "comparisonSlider": "لغزنده مقایسه"
     }
   }
 }

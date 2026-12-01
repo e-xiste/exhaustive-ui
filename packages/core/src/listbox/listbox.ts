@@ -259,7 +259,7 @@ export const LISTBOX_VALUE_ACCESSOR: any = {
                                     [ngStyle]="{ height: scrollerOptions.itemSize + 'px' }"
                                     [attr.aria-label]="itemTemplate() || _itemTemplate() ? undefined : getOptionLabel(option)"
                                     [attr.aria-selected]="isSelected(option)"
-                                    [attr.aria-disabled]="isOptionDisabled(option)"
+                                    [attr.aria-disabled]="$disabled() || isOptionDisabled(option)"
                                     [attr.aria-setsize]="ariaSetSize()"
                                     [attr.aria-posinset]="getAriaPosInset(getOptionIndex(i, scrollerOptions))"
                                     [attr.data-p-selected]="isSelected(option)"
@@ -279,6 +279,7 @@ export const LISTBOX_VALUE_ACCESSOR: any = {
                                 >
                                     @if (checkbox() && multiple()) {
                                         <p-checkbox
+                                            inert
                                             [class]="cx('optionCheckIcon')"
                                             [ngModel]="isSelected(option)"
                                             [ngModelOptions]="{ standalone: true }"

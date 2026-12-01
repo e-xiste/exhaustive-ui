@@ -193,7 +193,23 @@
       "zoomIn": "Ampliar",
       "zoomOut": "Reduzir",
       "columnMoved": "Coluna movida para a posição {position} de {total}",
-      "rowMoved": "Linha movida para a posição {position} de {total}"
+      "rowMoved": "Linha movida para a posição {position} de {total}",
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "underline": "Sublinhado",
+      "heading": "Título",
+      "font": "Fonte",
+      "textColor": "Cor do texto",
+      "backgroundColor": "Cor de fundo",
+      "textAlign": "Alinhamento do texto",
+      "orderedList": "Lista numerada",
+      "unorderedList": "Lista com marcadores",
+      "insertLink": "Inserir link",
+      "insertImage": "Inserir imagem",
+      "insertCodeBlock": "Inserir bloco de código",
+      "removeStyles": "Remover estilos",
+      "uploadProgress": "Progresso do envio",
+      "comparisonSlider": "Controle deslizante de comparação"
     }
   }
 }

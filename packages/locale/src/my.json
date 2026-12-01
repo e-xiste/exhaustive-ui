@@ -193,7 +193,23 @@
       "zoomIn": "ချဲ့ရန်",
       "zoomOut": "ချုံ့ရန်",
       "columnMoved": "ကော်လံကို {total} အနက် နေရာ {position} သို့ ရွှေ့ပြီးပါပြီ",
-      "rowMoved": "အတန်းကို {total} အနက် နေရာ {position} သို့ ရွှေ့ပြီးပါပြီ"
+      "rowMoved": "အတန်းကို {total} အနက် နေရာ {position} သို့ ရွှေ့ပြီးပါပြီ",
+      "bold": "စာလုံးထူ",
+      "italic": "စာလုံးစောင်း",
+      "underline": "အောက်မျဉ်းသား",
+      "heading": "ခေါင်းစဉ်",
+      "font": "ဖောင့်",
+      "textColor": "စာသားအရောင်",
+      "backgroundColor": "နောက်ခံအရောင်",
+      "textAlign": "စာသားညှိခြင်း",
+      "orderedList": "နံပါတ်စဉ်စာရင်း",
+      "unorderedList": "အမှတ်အသားစာရင်း",
+      "insertLink": "လင့်ခ်ထည့်ရန်",
+      "insertImage": "ပုံထည့်ရန်",
+      "insertCodeBlock": "ကုဒ်ဘလောက်ထည့်ရန်",
+      "removeStyles": "ပုံစံများဖယ်ရှားရန်",
+      "uploadProgress": "အပ်လုဒ်တိုးတက်မှု",
+      "comparisonSlider": "နှိုင်းယှဉ်ဆလိုက်ဒါ"
     }
   }
 }

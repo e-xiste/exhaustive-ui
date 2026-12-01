@@ -193,7 +193,23 @@
       "zoomIn": "Zoom In",
       "zoomOut": "Zoom Out",
       "columnMoved": "Column moved to position {position} of {total}",
-      "rowMoved": "Row moved to position {position} of {total}"
+      "rowMoved": "Row moved to position {position} of {total}",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "heading": "Heading",
+      "font": "Font",
+      "textColor": "Text Color",
+      "backgroundColor": "Background Color",
+      "textAlign": "Text Alignment",
+      "orderedList": "Ordered List",
+      "unorderedList": "Unordered List",
+      "insertLink": "Insert Link",
+      "insertImage": "Insert Image",
+      "insertCodeBlock": "Insert Code Block",
+      "removeStyles": "Remove Styles",
+      "uploadProgress": "Upload Progress",
+      "comparisonSlider": "Comparison Slider"
     }
   }
 }

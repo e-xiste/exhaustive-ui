@@ -80,7 +80,7 @@ export interface StepPanelContentTemplateContext {
     encapsulation: ViewEncapsulation.None,
     host: {
         '[class]': 'cx("root")',
-        '[attr.role]': '"tablist"'
+        '[attr.role]': 'hasTabs() ? "tablist" : undefined'
     },
     providers: [StepListStyle, { provide: STEPLIST_INSTANCE, useExisting: StepList }, { provide: PARENT_INSTANCE, useExisting: StepList }],
     hostDirectives: [Bind]
@@ -93,6 +93,11 @@ export class StepList extends BaseComponent<StepListPassThrough> {
     componentName = 'StepList';
 
     steps = contentChildren(forwardRef(() => Step));
+
+    /**
+     * The list is a tablist only when a step renders its default header, which is the tab; steps drawn by a content template carry their own controls.
+     */
+    hasTabs = computed(() => this.steps().some((step) => step.hasDefaultHeader()));
 
     _componentStyle = inject(StepListStyle);
 
@@ -357,7 +362,7 @@ export class Step extends BaseComponent<StepPassThrough> {
     encapsulation: ViewEncapsulation.None,
     host: {
         '[class]': 'cx("root")',
-        '[attr.role]': 'pcStepper.stepList() ? "tabpanel" : "region"',
+        '[attr.role]': 'pcStepper.stepList() ? (pcStepper.stepList().hasTabs() ? "tabpanel" : undefined) : "region"',
         '[attr.aria-labelledby]': 'hasHeader() ? ariaLabelledBy() : undefined',
         '[attr.id]': 'id()',
         '[attr.data-p-active]': 'active()',

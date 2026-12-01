@@ -193,7 +193,23 @@
       "zoomIn": "Nagyítás",
       "zoomOut": "Kicsinyítés",
       "columnMoved": "Oszlop áthelyezve: {position}. pozíció / {total}",
-      "rowMoved": "Sor áthelyezve: {position}. pozíció / {total}"
+      "rowMoved": "Sor áthelyezve: {position}. pozíció / {total}",
+      "bold": "Félkövér",
+      "italic": "Dőlt",
+      "underline": "Aláhúzott",
+      "heading": "Címsor",
+      "font": "Betűtípus",
+      "textColor": "Szövegszín",
+      "backgroundColor": "Háttérszín",
+      "textAlign": "Szövegigazítás",
+      "orderedList": "Számozott lista",
+      "unorderedList": "Felsorolás",
+      "insertLink": "Hivatkozás beszúrása",
+      "insertImage": "Kép beszúrása",
+      "insertCodeBlock": "Kódblokk beszúrása",
+      "removeStyles": "Stílusok eltávolítása",
+      "uploadProgress": "Feltöltés állapota",
+      "comparisonSlider": "Összehasonlító csúszka"
     }
   }
 }

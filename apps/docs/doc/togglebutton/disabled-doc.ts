@@ -14,7 +14,7 @@ import { check, times } from '@exhaustive-ui/icons/round';
             <p>When <i>disabled</i> is present, the element cannot be edited and focused.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-toggle-button disabled="true" [onIcon]="check" [offIcon]="times" [(ngModel)]="checked" onLabel="Yes" offLabel="No" class="w-full sm:w-40" ariaLabel="Confirmation" />
+            <p-toggle-button disabled="true" [onIcon]="check" [offIcon]="times" [(ngModel)]="checked" onLabel="Yes" offLabel="No" class="w-full sm:w-40" />
         </div>
         <app-code></app-code>
     `

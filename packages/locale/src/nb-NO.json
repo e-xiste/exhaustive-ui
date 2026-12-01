@@ -193,7 +193,23 @@
       "zoomIn": "Forstørr",
       "zoomOut": "Forminsk",
       "columnMoved": "Kolonne flyttet til posisjon {position} av {total}",
-      "rowMoved": "Rad flyttet til posisjon {position} av {total}"
+      "rowMoved": "Rad flyttet til posisjon {position} av {total}",
+      "bold": "Fet",
+      "italic": "Kursiv",
+      "underline": "Understreket",
+      "heading": "Overskrift",
+      "font": "Skrifttype",
+      "textColor": "Tekstfarge",
+      "backgroundColor": "Bakgrunnsfarge",
+      "textAlign": "Tekstjustering",
+      "orderedList": "Nummerert liste",
+      "unorderedList": "Punktliste",
+      "insertLink": "Sett inn lenke",
+      "insertImage": "Sett inn bilde",
+      "insertCodeBlock": "Sett inn kodeblokk",
+      "removeStyles": "Fjern stiler",
+      "uploadProgress": "Opplastingsfremdrift",
+      "comparisonSlider": "Sammenligningsglidebryter"
     }
   }
 }

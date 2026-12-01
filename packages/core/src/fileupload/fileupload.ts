@@ -287,7 +287,7 @@ export class FileContent extends BaseComponent {
                         ></ng-container>
                     } @else {
                         @if (hasFiles()) {
-                            <p-progressbar [value]="progress()" [showValue]="false" [pt]="ptm('pcProgressBar')"></p-progressbar>
+                            <p-progressbar [value]="progress()" [showValue]="false" [ariaLabel]="uploadProgressLabel()" [pt]="ptm('pcProgressBar')"></p-progressbar>
                         }
                         @for (message of msgs(); track message) {
                             <p-message [severity]="message.severity" [text]="message.text" [pt]="ptm('pcMessage')" [unstyled]="unstyled()"></p-message>
@@ -1283,6 +1283,11 @@ export class FileUpload extends BaseComponent<FileUploadPassThrough> implements 
     browseFilesLabel = computed<string>(() => this.translation()[TranslationKeys.ARIA][TranslationKeys.BROWSE_FILES]);
 
     pendingLabel = computed(() => this.translation()[TranslationKeys.PENDING]);
+
+    /**
+     * Name of the progress bar shown during an upload, from the aria.uploadProgress translation.
+     */
+    uploadProgressLabel = computed<string>(() => this.translation()[TranslationKeys.ARIA]?.uploadProgress ?? 'Upload Progress');
 
     onDestroy() {
         const content = this.content();

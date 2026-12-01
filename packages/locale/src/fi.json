@@ -193,7 +193,23 @@
       "zoomIn": "Zoomaa lähemmäs",
       "zoomOut": "Zoomaa kauemmas",
       "columnMoved": "Sarake siirretty kohtaan {position}/{total}",
-      "rowMoved": "Rivi siirretty kohtaan {position}/{total}"
+      "rowMoved": "Rivi siirretty kohtaan {position}/{total}",
+      "bold": "Lihavointi",
+      "italic": "Kursivointi",
+      "underline": "Alleviivaus",
+      "heading": "Otsikko",
+      "font": "Fontti",
+      "textColor": "Tekstin väri",
+      "backgroundColor": "Taustaväri",
+      "textAlign": "Tekstin tasaus",
+      "orderedList": "Numeroitu luettelo",
+      "unorderedList": "Luettelomerkit",
+      "insertLink": "Lisää linkki",
+      "insertImage": "Lisää kuva",
+      "insertCodeBlock": "Lisää koodilohko",
+      "removeStyles": "Poista tyylit",
+      "uploadProgress": "Latauksen edistyminen",
+      "comparisonSlider": "Vertailun liukusäädin"
     }
   }
 }

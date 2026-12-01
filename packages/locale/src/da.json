@@ -193,7 +193,23 @@
       "zoomIn": "Zoom ind",
       "zoomOut": "Zoom ud",
       "columnMoved": "Kolonne flyttet til position {position} af {total}",
-      "rowMoved": "Række flyttet til position {position} af {total}"
+      "rowMoved": "Række flyttet til position {position} af {total}",
+      "bold": "Fed",
+      "italic": "Kursiv",
+      "underline": "Understreget",
+      "heading": "Overskrift",
+      "font": "Skrifttype",
+      "textColor": "Tekstfarve",
+      "backgroundColor": "Baggrundsfarve",
+      "textAlign": "Tekstjustering",
+      "orderedList": "Nummereret liste",
+      "unorderedList": "Punktopstilling",
+      "insertLink": "Indsæt link",
+      "insertImage": "Indsæt billede",
+      "insertCodeBlock": "Indsæt kodeblok",
+      "removeStyles": "Fjern typografier",
+      "uploadProgress": "Uploadstatus",
+      "comparisonSlider": "Sammenligningsskyder"
     }
   }
 }

@@ -291,6 +291,42 @@ describe('PanelMenu', () => {
         fixture.detectChanges();
     });
 
+    describe('Accessible name of templated items', () => {
+        it('should name templated headers and items by their content, not by an aria-label', async () => {
+            const templateFixture = TestBed.createComponent(TestContentItemTemplatePanelMenuComponent);
+            templateFixture.detectChanges();
+            await templateFixture.whenStable();
+
+            const header = templateFixture.debugElement.query(By.css('[data-pc-section="header"]'));
+            expect(header.nativeElement.hasAttribute('aria-label')).toBe(false);
+            expect(header.nativeElement.textContent).toContain('Content Template Item');
+
+            header.nativeElement.click();
+            templateFixture.detectChanges();
+            await templateFixture.whenStable();
+
+            const items = templateFixture.debugElement.queryAll(By.css('li[role="treeitem"]'));
+            expect(items.length).toBeGreaterThan(0);
+            items.forEach((item) => expect(item.nativeElement.hasAttribute('aria-label')).toBe(false));
+        });
+
+        it('should render a pTemplate item in the header and name it by its content', async () => {
+            const templateFixture = TestBed.createComponent(TestTemplatePanelMenuComponent);
+            templateFixture.detectChanges();
+            await templateFixture.whenStable();
+
+            const header = templateFixture.debugElement.query(By.css('[data-pc-section="header"]'));
+            expect(header.query(By.css('.custom-item')).nativeElement.textContent).toBe('Custom Template');
+            expect(header.nativeElement.hasAttribute('aria-label')).toBe(false);
+        });
+
+        it('should keep the label as aria-label without an item template', async () => {
+            await fixture.whenStable();
+            const header = fixture.debugElement.query(By.css('[data-pc-section="header"]'));
+            expect(header.nativeElement.getAttribute('aria-label')).toBeTruthy();
+        });
+    });
+
     describe('Component Initialization', () => {
         it('should create', () => {
             expect(component).toBeTruthy();

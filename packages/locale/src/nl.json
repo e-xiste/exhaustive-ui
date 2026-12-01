@@ -193,7 +193,23 @@
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom uit",
       "columnMoved": "Kolom verplaatst naar positie {position} van {total}",
-      "rowMoved": "Rij verplaatst naar positie {position} van {total}"
+      "rowMoved": "Rij verplaatst naar positie {position} van {total}",
+      "bold": "Vet",
+      "italic": "Cursief",
+      "underline": "Onderstrepen",
+      "heading": "Kop",
+      "font": "Lettertype",
+      "textColor": "Tekstkleur",
+      "backgroundColor": "Achtergrondkleur",
+      "textAlign": "Tekstuitlijning",
+      "orderedList": "Genummerde lijst",
+      "unorderedList": "Lijst met opsommingstekens",
+      "insertLink": "Link invoegen",
+      "insertImage": "Afbeelding invoegen",
+      "insertCodeBlock": "Codeblok invoegen",
+      "removeStyles": "Stijlen verwijderen",
+      "uploadProgress": "Uploadvoortgang",
+      "comparisonSlider": "Vergelijkingsschuif"
     }
   }
 }

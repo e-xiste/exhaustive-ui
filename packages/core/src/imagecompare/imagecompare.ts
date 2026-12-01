@@ -19,7 +19,7 @@ const IMAGECOMPARE_INSTANCE = new InjectionToken<ImageCompare>('IMAGECOMPARE_INS
         <ng-template *ngTemplateOutlet="leftTemplate() || _leftTemplate()"></ng-template>
         <ng-template *ngTemplateOutlet="rightTemplate() || _rightTemplate()"></ng-template>
 
-        <input type="range" min="0" max="100" value="50" [attr.tabindex]="tabindex()" [attr.aria-label]="ariaLabel()" [attr.aria-labelledby]="ariaLabelledBy()" (input)="onSlide($event)" [class]="cx('slider')" [pBind]="ptm('slider')" />
+        <input type="range" min="0" max="100" value="50" [attr.tabindex]="tabindex()" [attr.aria-label]="sliderAriaLabel()" [attr.aria-labelledby]="ariaLabelledBy()" (input)="onSlide($event)" [class]="cx('slider')" [pBind]="ptm('slider')" />
     `,
     host: {
         '[class]': "cx('root')"
@@ -56,6 +56,15 @@ export class ImageCompare extends BaseComponent<ImageComparePassThrough> {
      * @group Props
      */
     readonly ariaLabel = input<string | undefined>();
+
+    /**
+     * Name of the range input: ariaLabel, otherwise the aria.comparisonSlider translation unless ariaLabelledBy names it.
+     */
+    readonly sliderAriaLabel = computed(() => {
+        const ariaLabel = this.ariaLabel();
+        if (ariaLabel || this.ariaLabelledBy()) return ariaLabel;
+        return (this.config.translation.aria as Record<string, string | undefined> | undefined)?.['comparisonSlider'] ?? 'Comparison Slider';
+    });
 
     /**
      * Custom left side template.

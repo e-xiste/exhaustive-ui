@@ -193,7 +193,23 @@
       "zoomIn": "ซูมเข้า",
       "zoomOut": "ซูมออก",
       "columnMoved": "ย้ายคอลัมน์ไปยังตำแหน่ง {position} จาก {total}",
-      "rowMoved": "ย้ายแถวไปยังตำแหน่ง {position} จาก {total}"
+      "rowMoved": "ย้ายแถวไปยังตำแหน่ง {position} จาก {total}",
+      "bold": "ตัวหนา",
+      "italic": "ตัวเอียง",
+      "underline": "ขีดเส้นใต้",
+      "heading": "หัวเรื่อง",
+      "font": "แบบอักษร",
+      "textColor": "สีข้อความ",
+      "backgroundColor": "สีพื้นหลัง",
+      "textAlign": "การจัดแนวข้อความ",
+      "orderedList": "รายการลำดับเลข",
+      "unorderedList": "รายการสัญลักษณ์",
+      "insertLink": "แทรกลิงก์",
+      "insertImage": "แทรกรูปภาพ",
+      "insertCodeBlock": "แทรกบล็อกโค้ด",
+      "removeStyles": "ลบสไตล์",
+      "uploadProgress": "ความคืบหน้าการอัปโหลด",
+      "comparisonSlider": "แถบเลื่อนเปรียบเทียบ"
     }
   }
 }

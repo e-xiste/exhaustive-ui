@@ -193,7 +193,23 @@
       "zoomIn": "Zoomer",
       "zoomOut": "Dézoomer",
       "columnMoved": "Colonne déplacée en position {position} sur {total}",
-      "rowMoved": "Ligne déplacée en position {position} sur {total}"
+      "rowMoved": "Ligne déplacée en position {position} sur {total}",
+      "bold": "Gras",
+      "italic": "Italique",
+      "underline": "Souligné",
+      "heading": "Titre",
+      "font": "Police",
+      "textColor": "Couleur du texte",
+      "backgroundColor": "Couleur de fond",
+      "textAlign": "Alignement du texte",
+      "orderedList": "Liste numérotée",
+      "unorderedList": "Liste à puces",
+      "insertLink": "Insérer un lien",
+      "insertImage": "Insérer une image",
+      "insertCodeBlock": "Insérer un bloc de code",
+      "removeStyles": "Supprimer les styles",
+      "uploadProgress": "Progression du téléversement",
+      "comparisonSlider": "Curseur de comparaison"
     }
   }
 }

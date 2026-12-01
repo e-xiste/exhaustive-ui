@@ -193,7 +193,23 @@
       "zoomIn": "بڑا کریں",
       "zoomOut": "چھوٹا کریں",
       "columnMoved": "کالم کو {total} میں سے مقام {position} پر منتقل کر دیا گیا",
-      "rowMoved": "قطار کو {total} میں سے مقام {position} پر منتقل کر دیا گیا"
+      "rowMoved": "قطار کو {total} میں سے مقام {position} پر منتقل کر دیا گیا",
+      "bold": "بولڈ",
+      "italic": "ترچھا",
+      "underline": "خط کشیدہ",
+      "heading": "سرخی",
+      "font": "فونٹ",
+      "textColor": "متن کا رنگ",
+      "backgroundColor": "پس منظر کا رنگ",
+      "textAlign": "متن کی سیدھ",
+      "orderedList": "نمبر وار فہرست",
+      "unorderedList": "نکاتی فہرست",
+      "insertLink": "لنک داخل کریں",
+      "insertImage": "تصویر داخل کریں",
+      "insertCodeBlock": "کوڈ بلاک داخل کریں",
+      "removeStyles": "اسٹائل ہٹائیں",
+      "uploadProgress": "اپ لوڈ کی پیش رفت",
+      "comparisonSlider": "موازنہ سلائیڈر"
     }
   }
 }

@@ -12,6 +12,28 @@ import { EditorStyle } from './style/editorstyle';
 
 const EDITOR_INSTANCE = new InjectionToken<Editor>('EDITOR_INSTANCE');
 
+/**
+ * English names of the default toolbar controls, used when the aria translation lacks a key.
+ */
+const EDITOR_ARIA_DEFAULTS = {
+    bold: 'Bold',
+    italic: 'Italic',
+    underline: 'Underline',
+    heading: 'Heading',
+    font: 'Font',
+    textColor: 'Text Color',
+    backgroundColor: 'Background Color',
+    textAlign: 'Text Alignment',
+    orderedList: 'Ordered List',
+    unorderedList: 'Unordered List',
+    insertLink: 'Insert Link',
+    insertImage: 'Insert Image',
+    insertCodeBlock: 'Insert Code Block',
+    removeStyles: 'Remove Styles'
+} as const;
+
+export type EditorAriaKey = keyof typeof EDITOR_ARIA_DEFAULTS;
+
 export const EDITOR_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
     useExisting: forwardRef(() => Editor),
@@ -34,30 +56,30 @@ export const EDITOR_VALUE_ACCESSOR: any = {
         @if (!toolbar() && !headerTemplate() && !_headerTemplate()) {
             <div [class]="cx('toolbar')" [pBind]="ptm('toolbar')">
                 <span class="ql-formats" [pBind]="ptm('formats')">
-                    <select class="ql-header" [pBind]="ptm('header')">
+                    <select class="ql-header" [attr.aria-label]="ariaText('heading')" [pBind]="ptm('header')">
                         <option value="1" [pBind]="ptm('option')">Heading</option>
                         <option value="2" [pBind]="ptm('option')">Subheading</option>
                         <option selected [pBind]="ptm('option')">Normal</option>
                     </select>
-                    <select class="ql-font" [pBind]="ptm('select')">
+                    <select class="ql-font" [attr.aria-label]="ariaText('font')" [pBind]="ptm('select')">
                         <option selected [pBind]="ptm('option')">Sans Serif</option>
                         <option value="serif" [pBind]="ptm('option')">Serif</option>
                         <option value="monospace" [pBind]="ptm('option')">Monospace</option>
                     </select>
                 </span>
                 <span class="ql-formats" [pBind]="ptm('formats')">
-                    <button class="ql-bold" aria-label="Bold" type="button" [pBind]="ptm('bold')"></button>
-                    <button class="ql-italic" aria-label="Italic" type="button" [pBind]="ptm('italic')"></button>
-                    <button class="ql-underline" aria-label="Underline" type="button" [pBind]="ptm('underline')"></button>
+                    <button class="ql-bold" [attr.aria-label]="ariaText('bold')" type="button" [pBind]="ptm('bold')"></button>
+                    <button class="ql-italic" [attr.aria-label]="ariaText('italic')" type="button" [pBind]="ptm('italic')"></button>
+                    <button class="ql-underline" [attr.aria-label]="ariaText('underline')" type="button" [pBind]="ptm('underline')"></button>
                 </span>
                 <span class="ql-formats" [pBind]="ptm('formats')">
-                    <select class="ql-color" [pBind]="ptm('color')"></select>
-                    <select class="ql-background" [pBind]="ptm('background')"></select>
+                    <select class="ql-color" [attr.aria-label]="ariaText('textColor')" [pBind]="ptm('color')"></select>
+                    <select class="ql-background" [attr.aria-label]="ariaText('backgroundColor')" [pBind]="ptm('background')"></select>
                 </span>
                 <span class="ql-formats" [pBind]="ptm('formats')">
-                    <button class="ql-list" value="ordered" aria-label="Ordered List" type="button" [pBind]="ptm('list')"></button>
-                    <button class="ql-list" value="bullet" aria-label="Unordered List" type="button" [pBind]="ptm('list')"></button>
-                    <select class="ql-align" [pBind]="ptm('select')">
+                    <button class="ql-list" value="ordered" [attr.aria-label]="ariaText('orderedList')" type="button" [pBind]="ptm('list')"></button>
+                    <button class="ql-list" value="bullet" [attr.aria-label]="ariaText('unorderedList')" type="button" [pBind]="ptm('list')"></button>
+                    <select class="ql-align" [attr.aria-label]="ariaText('textAlign')" [pBind]="ptm('select')">
                         <option selected [pBind]="ptm('option')"></option>
                         <option value="center" [pBind]="ptm('option')">center</option>
                         <option value="right" [pBind]="ptm('option')">right</option>
@@ -65,12 +87,12 @@ export const EDITOR_VALUE_ACCESSOR: any = {
                     </select>
                 </span>
                 <span class="ql-formats" [pBind]="ptm('formats')">
-                    <button class="ql-link" aria-label="Insert Link" type="button" [pBind]="ptm('link')"></button>
-                    <button class="ql-image" aria-label="Insert Image" type="button" [pBind]="ptm('image')"></button>
-                    <button class="ql-code-block" aria-label="Insert Code Block" type="button" [pBind]="ptm('codeBlock')"></button>
+                    <button class="ql-link" [attr.aria-label]="ariaText('insertLink')" type="button" [pBind]="ptm('link')"></button>
+                    <button class="ql-image" [attr.aria-label]="ariaText('insertImage')" type="button" [pBind]="ptm('image')"></button>
+                    <button class="ql-code-block" [attr.aria-label]="ariaText('insertCodeBlock')" type="button" [pBind]="ptm('codeBlock')"></button>
                 </span>
                 <span class="ql-formats" [pBind]="ptm('formats')">
-                    <button class="ql-clean" aria-label="Remove Styles" type="button" [pBind]="ptm('clean')"></button>
+                    <button class="ql-clean" [attr.aria-label]="ariaText('removeStyles')" type="button" [pBind]="ptm('clean')"></button>
                 </span>
             </div>
         }
@@ -300,6 +322,32 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
         }
     }
 
+    /**
+     * Name of a default toolbar control, from the aria translation with an English fallback.
+     */
+    ariaText(key: EditorAriaKey): string {
+        return (this.config.translation.aria as Record<string, string | undefined> | undefined)?.[key] ?? EDITOR_ARIA_DEFAULTS[key];
+    }
+
+    /**
+     * Quill replaces each toolbar select with a picker whose button (role="button") has no name. The aria-label of the select,
+     * which Quill copies on the picker container, names that button instead; the options of the picker are named by their label or value.
+     */
+    private nameToolbarPickers(toolbarElement: HTMLElement | null | undefined): void {
+        toolbarElement?.querySelectorAll<HTMLElement>('.ql-picker').forEach((picker) => {
+            const label = picker.querySelector<HTMLElement>('.ql-picker-label');
+            const name = picker.getAttribute('aria-label');
+            if (label && name) {
+                !label.hasAttribute('aria-label') && label.setAttribute('aria-label', name);
+                picker.removeAttribute('aria-label');
+            }
+            picker.querySelectorAll<HTMLElement>('.ql-picker-item').forEach((item) => {
+                const itemName = item.getAttribute('data-label') || item.getAttribute('data-value');
+                itemName && !item.hasAttribute('aria-label') && item.setAttribute('aria-label', itemName);
+            });
+        });
+    }
+
     private createQuillEditor(): void {
         this.initQuillElements();
 
@@ -318,6 +366,7 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
             scrollingContainer: this.scrollingContainer()
         });
         this.quill.set(quill);
+        this.nameToolbarPickers(toolbarElement);
 
         const isQuill2 = dynamicQuill.version.startsWith('2');
 

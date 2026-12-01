@@ -15,6 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 >
                 of the header and <i>aria-labelledby</i> reference to the header as the accessible name.
             </p>
+            <p>A tab refers to a content element with <i>aria-controls</i> only when a <i>p-tabpanel</i> with the same value exists, so tabs used as a navigation menu without panels point to no missing element.</p>
             <h3>Tab Header Keyboard Support</h3>
             <div class="doc-tablewrapper" tabindex="0">
                 <table class="doc-table">

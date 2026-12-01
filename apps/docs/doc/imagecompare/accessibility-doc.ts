@@ -1,16 +1,20 @@
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { RouterModule } from '@angular/router';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCodeModule],
+    imports: [AppDocSectionText, AppCodeModule, RouterModule],
     template: ` <div>
         <app-docsectiontext id="accessibility" label="Accessibility">
             <h3>Screen Reader</h3>
-            <p>ImageComponent component uses a native range <i>slider</i> internally. Value to describe the component can be defined using <i>aria-labelledby</i> and <i>aria-label</i> props.</p>
+            <p>
+                ImageComponent component uses a native range <i>slider</i> internally. Value to describe the component can be defined using <i>aria-labelledby</i> and <i>aria-label</i> props, otherwise the slider is named by the
+                <i>comparisonSlider</i> key of the <i>aria</i> property of the <a routerLink="/configuration" fragment="locale">locale</a> API.
+            </p>
             <app-code [code]="code" [hideToggleCode]="true"></app-code>
             <h3>Keyboard Support</h3>
             <div class="doc-tablewrapper" tabindex="0">

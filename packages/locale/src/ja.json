@@ -193,7 +193,23 @@
       "zoomIn": "拡大",
       "zoomOut": "縮小",
       "columnMoved": "列を {total} 中 {position} 番目に移動しました",
-      "rowMoved": "行を {total} 中 {position} 番目に移動しました"
+      "rowMoved": "行を {total} 中 {position} 番目に移動しました",
+      "bold": "太字",
+      "italic": "斜体",
+      "underline": "下線",
+      "heading": "見出し",
+      "font": "フォント",
+      "textColor": "文字色",
+      "backgroundColor": "背景色",
+      "textAlign": "文字の配置",
+      "orderedList": "番号付きリスト",
+      "unorderedList": "箇条書きリスト",
+      "insertLink": "リンクを挿入",
+      "insertImage": "画像を挿入",
+      "insertCodeBlock": "コードブロックを挿入",
+      "removeStyles": "スタイルを削除",
+      "uploadProgress": "アップロードの進行状況",
+      "comparisonSlider": "比較スライダー"
     }
   }
 }

@@ -148,4 +148,20 @@ export interface Aria {
     copy?: string;
     copied?: string;
     copyFailed?: string;
+    bold?: string;
+    italic?: string;
+    underline?: string;
+    heading?: string;
+    font?: string;
+    textColor?: string;
+    backgroundColor?: string;
+    textAlign?: string;
+    orderedList?: string;
+    unorderedList?: string;
+    insertLink?: string;
+    insertImage?: string;
+    insertCodeBlock?: string;
+    removeStyles?: string;
+    uploadProgress?: string;
+    comparisonSlider?: string;
 }

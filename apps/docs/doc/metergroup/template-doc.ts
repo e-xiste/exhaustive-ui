@@ -14,7 +14,10 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
     imports: [SvgIcon, CommonModule, MeterGroupModule, CardModule, ButtonModule, AppCodeModule, AppDocSectionText],
     template: `
         <app-docsectiontext>
-            <p>MeterGroup provides templating support for labels, meter items, and content around the meters.</p>
+            <p>
+                MeterGroup provides templating support for labels, meter items, and content around the meters. The meter role hides the controls it contains from assistive technologies, so buttons go after the component rather than in its
+                <i>end</i> template.
+            </p>
         </app-docsectiontext>
         <div class="card">
             <p-meter-group [value]="value" aria-label="Storage usage" labelPosition="start">
@@ -45,13 +48,11 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                         <span class="font-medium">1TB</span>
                     </div>
                 </ng-template>
-                <ng-template #end>
-                    <div class="flex justify-between mt-4">
-                        <p-button label="Manage Storage" [outlined]="true" size="small" />
-                        <p-button label="Update Plan" size="small" />
-                    </div>
-                </ng-template>
             </p-meter-group>
+            <div class="flex justify-between mt-4">
+                <p-button label="Manage Storage" [outlined]="true" size="small" />
+                <p-button label="Update Plan" size="small" />
+            </div>
         </div>
         <app-code></app-code>
     `

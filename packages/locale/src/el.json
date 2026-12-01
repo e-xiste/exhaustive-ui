@@ -193,7 +193,23 @@
       "zoomIn": "Μεγέθυνση",
       "zoomOut": "Σμίκρυνση",
       "columnMoved": "Η στήλη μετακινήθηκε στη θέση {position} από {total}",
-      "rowMoved": "Η γραμμή μετακινήθηκε στη θέση {position} από {total}"
+      "rowMoved": "Η γραμμή μετακινήθηκε στη θέση {position} από {total}",
+      "bold": "Έντονα",
+      "italic": "Πλάγια",
+      "underline": "Υπογράμμιση",
+      "heading": "Επικεφαλίδα",
+      "font": "Γραμματοσειρά",
+      "textColor": "Χρώμα κειμένου",
+      "backgroundColor": "Χρώμα φόντου",
+      "textAlign": "Στοίχιση κειμένου",
+      "orderedList": "Αριθμημένη λίστα",
+      "unorderedList": "Λίστα με κουκκίδες",
+      "insertLink": "Εισαγωγή συνδέσμου",
+      "insertImage": "Εισαγωγή εικόνας",
+      "insertCodeBlock": "Εισαγωγή μπλοκ κώδικα",
+      "removeStyles": "Αφαίρεση στυλ",
+      "uploadProgress": "Πρόοδος μεταφόρτωσης",
+      "comparisonSlider": "Ρυθμιστικό σύγκρισης"
     }
   }
 }

@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, forwardRef, inject, InjectionToken, input, model, TemplateRef, ViewEncapsulation } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, forwardRef, inject, InjectionToken, input, model, TemplateRef, ViewEncapsulation } from '@angular/core';
 import { equals } from '@exhaustive-ui/utils';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
@@ -47,6 +47,11 @@ export class TabPanel extends BaseComponent<TabPanelPassThrough> {
     bindDirectiveInstance = inject(Bind, { self: true });
 
     pcTabs = inject<Tabs>(forwardRef(() => Tabs));
+
+    constructor() {
+        super();
+        inject(DestroyRef).onDestroy(this.pcTabs.registerPanel(() => this.value()));
+    }
 
     onAfterViewChecked(): void {
         this.bindDirectiveInstance.setAttrs(this.ptms(['host', 'root']));

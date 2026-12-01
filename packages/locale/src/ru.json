@@ -193,7 +193,23 @@
       "zoomIn": "Увеличить",
       "zoomOut": "Уменьшить",
       "columnMoved": "Столбец перемещён на позицию {position} из {total}",
-      "rowMoved": "Строка перемещена на позицию {position} из {total}"
+      "rowMoved": "Строка перемещена на позицию {position} из {total}",
+      "bold": "Полужирный",
+      "italic": "Курсив",
+      "underline": "Подчёркнутый",
+      "heading": "Заголовок",
+      "font": "Шрифт",
+      "textColor": "Цвет текста",
+      "backgroundColor": "Цвет фона",
+      "textAlign": "Выравнивание текста",
+      "orderedList": "Нумерованный список",
+      "unorderedList": "Маркированный список",
+      "insertLink": "Вставить ссылку",
+      "insertImage": "Вставить изображение",
+      "insertCodeBlock": "Вставить блок кода",
+      "removeStyles": "Удалить стили",
+      "uploadProgress": "Ход загрузки",
+      "comparisonSlider": "Ползунок сравнения"
     }
   }
 }

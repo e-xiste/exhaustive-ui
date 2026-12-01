@@ -193,7 +193,23 @@
       "zoomIn": "Perbesar",
       "zoomOut": "Perkecil",
       "columnMoved": "Kolom dipindahkan ke posisi {position} dari {total}",
-      "rowMoved": "Baris dipindahkan ke posisi {position} dari {total}"
+      "rowMoved": "Baris dipindahkan ke posisi {position} dari {total}",
+      "bold": "Tebal",
+      "italic": "Miring",
+      "underline": "Garis Bawah",
+      "heading": "Judul",
+      "font": "Font",
+      "textColor": "Warna Teks",
+      "backgroundColor": "Warna Latar",
+      "textAlign": "Perataan Teks",
+      "orderedList": "Daftar Bernomor",
+      "unorderedList": "Daftar Berpoin",
+      "insertLink": "Sisipkan Tautan",
+      "insertImage": "Sisipkan Gambar",
+      "insertCodeBlock": "Sisipkan Blok Kode",
+      "removeStyles": "Hapus Gaya",
+      "uploadProgress": "Progres Unggahan",
+      "comparisonSlider": "Penggeser Perbandingan"
     }
   }
 }

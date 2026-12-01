@@ -193,7 +193,23 @@
       "zoomIn": "بزرێنە",
       "zoomOut": "بچووکەوە",
       "columnMoved": "Stûn bo cihê {position} ji {total} hate guhastin",
-      "rowMoved": "Rêz bo cihê {position} ji {total} hate guhastin"
+      "rowMoved": "Rêz bo cihê {position} ji {total} hate guhastin",
+      "bold": "ئەستوور",
+      "italic": "لار",
+      "underline": "هێڵی ژێرەوە",
+      "heading": "سەردێڕ",
+      "font": "فۆنت",
+      "textColor": "ڕەنگی دەق",
+      "backgroundColor": "ڕەنگی باکگراوند",
+      "textAlign": "ڕێکخستنی دەق",
+      "orderedList": "لیستی ژمارەدار",
+      "unorderedList": "لیستی خاڵدار",
+      "insertLink": "دانانی بەستەر",
+      "insertImage": "دانانی وێنە",
+      "insertCodeBlock": "دانانی بلۆکی کۆد",
+      "removeStyles": "لابردنی شێوازەکان",
+      "uploadProgress": "پێشکەوتنی بارکردن",
+      "comparisonSlider": "سلایدەری بەراوردکردن"
     }
   }
 }

@@ -193,7 +193,23 @@
       "zoomIn": "ពង្រីក",
       "zoomOut": "ពង្រួម",
       "columnMoved": "បានផ្លាស់ទីជួរឈរទៅទីតាំង {position} នៃ {total}",
-      "rowMoved": "បានផ្លាស់ទីជួរដេកទៅទីតាំង {position} នៃ {total}"
+      "rowMoved": "បានផ្លាស់ទីជួរដេកទៅទីតាំង {position} នៃ {total}",
+      "bold": "ដិត",
+      "italic": "ទ្រេត",
+      "underline": "គូសបន្ទាត់ក្រោម",
+      "heading": "ចំណងជើង",
+      "font": "ពុម្ពអក្សរ",
+      "textColor": "ពណ៌អត្ថបទ",
+      "backgroundColor": "ពណ៌ផ្ទៃខាងក្រោយ",
+      "textAlign": "ការតម្រឹមអត្ថបទ",
+      "orderedList": "បញ្ជីមានលេខ",
+      "unorderedList": "បញ្ជីចំណុច",
+      "insertLink": "បញ្ចូលតំណ",
+      "insertImage": "បញ្ចូលរូបភាព",
+      "insertCodeBlock": "បញ្ចូលប្លុកកូដ",
+      "removeStyles": "លុបរចនាប័ទ្ម",
+      "uploadProgress": "វឌ្ឍនភាពនៃការផ្ទុកឡើង",
+      "comparisonSlider": "គ្រាប់រំកិលប្រៀបធៀប"
     }
   }
 }

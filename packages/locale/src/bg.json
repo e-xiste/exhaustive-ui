@@ -193,7 +193,23 @@
       "zoomIn": "Увеличавам",
       "zoomOut": "Отдалечавам",
       "columnMoved": "Колоната е преместена на позиция {position} от {total}",
-      "rowMoved": "Редът е преместен на позиция {position} от {total}"
+      "rowMoved": "Редът е преместен на позиция {position} от {total}",
+      "bold": "Удебелен",
+      "italic": "Курсив",
+      "underline": "Подчертан",
+      "heading": "Заглавие",
+      "font": "Шрифт",
+      "textColor": "Цвят на текста",
+      "backgroundColor": "Цвят на фона",
+      "textAlign": "Подравняване на текста",
+      "orderedList": "Номериран списък",
+      "unorderedList": "Списък с водачи",
+      "insertLink": "Вмъкване на връзка",
+      "insertImage": "Вмъкване на изображение",
+      "insertCodeBlock": "Вмъкване на блок с код",
+      "removeStyles": "Премахване на стиловете",
+      "uploadProgress": "Напредък на качването",
+      "comparisonSlider": "Плъзгач за сравнение"
     }
   }
 }

@@ -161,6 +161,21 @@ describe('ImageCompare', () => {
             expect(imageCompareInstance.ariaLabel()).toBe('Image Compare');
         });
 
+        it('should name the slider from the aria.comparisonSlider translation without ariaLabel or ariaLabelledBy', () => {
+            fixture.detectChanges();
+            const slider = fixture.debugElement.query(By.css('input[type="range"]')).nativeElement as HTMLInputElement;
+            expect(slider.getAttribute('aria-label')).toBe('Comparison Slider');
+
+            fixture.componentRef.setInput('ariaLabelledBy', 'compare-title');
+            fixture.detectChanges();
+            expect(slider.hasAttribute('aria-label')).toBe(false);
+            expect(slider.getAttribute('aria-labelledby')).toBe('compare-title');
+
+            fixture.componentRef.setInput('ariaLabel', 'Before and after');
+            fixture.detectChanges();
+            expect(slider.getAttribute('aria-label')).toBe('Before and after');
+        });
+
         it('should render slider input element', () => {
             fixture.detectChanges();
             const sliderInput = fixture.debugElement.query(By.css('input[type="range"]'));

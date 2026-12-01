@@ -193,7 +193,23 @@
       "zoomIn": "Zoume Anndan",
       "zoomOut": "Zoume Deyò",
       "columnMoved": "Kolòn deplase nan pozisyon {position} sou {total}",
-      "rowMoved": "Ranje deplase nan pozisyon {position} sou {total}"
+      "rowMoved": "Ranje deplase nan pozisyon {position} sou {total}",
+      "bold": "Gra",
+      "italic": "Italik",
+      "underline": "Souliye",
+      "heading": "Tit",
+      "font": "Polis",
+      "textColor": "Koulè tèks",
+      "backgroundColor": "Koulè fon",
+      "textAlign": "Aliyman tèks",
+      "orderedList": "Lis nimewote",
+      "unorderedList": "Lis ak pwen",
+      "insertLink": "Mete yon lyen",
+      "insertImage": "Mete yon imaj",
+      "insertCodeBlock": "Mete yon blòk kòd",
+      "removeStyles": "Retire estil yo",
+      "uploadProgress": "Pwogrè telechajman",
+      "comparisonSlider": "Glisyè konparezon"
     }
   }
 }

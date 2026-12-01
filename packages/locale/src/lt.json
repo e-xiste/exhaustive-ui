@@ -193,7 +193,23 @@
       "zoomIn": "Priartinti",
       "zoomOut": "Atitolinti",
       "columnMoved": "Stulpelis perkeltas į {position} poziciją iš {total}",
-      "rowMoved": "Eilutė perkelta į {position} poziciją iš {total}"
+      "rowMoved": "Eilutė perkelta į {position} poziciją iš {total}",
+      "bold": "Paryškintas",
+      "italic": "Kursyvas",
+      "underline": "Pabrauktas",
+      "heading": "Antraštė",
+      "font": "Šriftas",
+      "textColor": "Teksto spalva",
+      "backgroundColor": "Fono spalva",
+      "textAlign": "Teksto lygiuotė",
+      "orderedList": "Numeruotas sąrašas",
+      "unorderedList": "Ženklinimo sąrašas",
+      "insertLink": "Įterpti nuorodą",
+      "insertImage": "Įterpti paveikslėlį",
+      "insertCodeBlock": "Įterpti kodo bloką",
+      "removeStyles": "Pašalinti stilius",
+      "uploadProgress": "Įkėlimo eiga",
+      "comparisonSlider": "Palyginimo slankiklis"
     }
   }
 }

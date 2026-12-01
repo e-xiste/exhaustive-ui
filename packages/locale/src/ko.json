@@ -193,7 +193,23 @@
       "zoomIn": "확대",
       "zoomOut": "축소",
       "columnMoved": "열이 {total}개 중 {position}번째 위치로 이동했습니다",
-      "rowMoved": "행이 {total}개 중 {position}번째 위치로 이동했습니다"
+      "rowMoved": "행이 {total}개 중 {position}번째 위치로 이동했습니다",
+      "bold": "굵게",
+      "italic": "기울임꼴",
+      "underline": "밑줄",
+      "heading": "제목",
+      "font": "글꼴",
+      "textColor": "글자 색",
+      "backgroundColor": "배경색",
+      "textAlign": "텍스트 정렬",
+      "orderedList": "번호 매기기 목록",
+      "unorderedList": "글머리 기호 목록",
+      "insertLink": "링크 삽입",
+      "insertImage": "이미지 삽입",
+      "insertCodeBlock": "코드 블록 삽입",
+      "removeStyles": "스타일 제거",
+      "uploadProgress": "업로드 진행률",
+      "comparisonSlider": "비교 슬라이더"
     }
   }
 }
