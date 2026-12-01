@@ -1,0 +1,34 @@
+{
+    "$schema": "http://json-schema.org/schema",
+    "$id": "ExhaustiveUiIconsMigration",
+    "title": "Migrate from the icon font to Exhaustive Icons",
+    "description": "Replace the @openng/icons font classes (pi pi-<name>) with the SVG icons of @exhaustive-ui/icons drawn by svg[pIcon].",
+    "type": "object",
+    "properties": {
+        "style": {
+            "type": "string",
+            "enum": ["round", "sharp"],
+            "default": "round",
+            "description": "The style to import the icons from: @exhaustive-ui/icons/round or @exhaustive-ui/icons/sharp."
+        },
+        "inputs": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also rewrite the icon inputs of the components (icon=\"pi pi-check\" to [icon]=\"check\") and the 'pi pi-check' strings and OpenngIcons constants of icon properties in TypeScript (menu items...). Requires @exhaustive-ui/core 22.13 or later."
+        },
+        "removeFont": {
+            "type": "boolean",
+            "default": false,
+            "description": "When no pi- icon class is left, remove the @openng/icons stylesheet from angular.json and the global stylesheets, and the @openng/icons dependency."
+        },
+        "path": {
+            "type": "string",
+            "description": "Restrict the migration to the files under this workspace path (e.g. \"src/app/admin\"). Defaults to the whole workspace."
+        },
+        "skipInstall": {
+            "type": "boolean",
+            "default": false,
+            "description": "Skip scheduling the package install task after adding @exhaustive-ui/icons."
+        }
+    }
+}

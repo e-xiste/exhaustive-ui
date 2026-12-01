@@ -3,6 +3,7 @@ import { AccessibilityDoc } from '@/doc/exhaustive-icons/accessibility-doc';
 import { CssDoc } from '@/doc/exhaustive-icons/css-doc';
 import { GalleryDoc } from '@/doc/exhaustive-icons/gallery-doc';
 import { InstallationDoc } from '@/doc/exhaustive-icons/installation-doc';
+import { MigrationDoc } from '@/doc/exhaustive-icons/migration-doc';
 import { NamesDoc } from '@/doc/exhaustive-icons/names-doc';
 import { PerformanceDoc } from '@/doc/exhaustive-icons/performance-doc';
 import { SolidDoc } from '@/doc/exhaustive-icons/solid-doc';
@@ -83,6 +84,11 @@ export class ExhaustiveIconsDemo {
             id: 'accessibility',
             label: 'Accessibility',
             component: AccessibilityDoc
+        },
+        {
+            id: 'migration',
+            label: 'Migrating from the icon font',
+            component: MigrationDoc
         },
         {
             id: 'gallery',
