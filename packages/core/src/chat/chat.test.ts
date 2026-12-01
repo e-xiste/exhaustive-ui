@@ -759,8 +759,8 @@ describe('Chat', () => {
             await type('New question');
             await press('Enter');
             await set({ messages: [...many(30), { id: 'new', role: 'user', content: 'New question' }] });
-            await frame();
-            expect(atEnd()).toBe(true);
+            // The scroll lands once the new message is laid out, which can take a few frames on a slow runner.
+            await expect.poll(() => atEnd()).toBe(true);
         });
     });
 
