@@ -750,7 +750,16 @@ export class GalleriaItemSlot extends BaseComponent<GalleriaPassThrough> {
     template: `
         <div [pBind]="ptm('items')" [class]="cx('items')">
             @if (showItemNavigators()) {
-                <button type="button" [attr.aria-label]="ariaPrevButtonLabel()" [pBind]="ptm('prevButton')" [class]="cx('prevButton')" (click)="navBackward($event)" (focus)="onButtonFocus('left')" (blur)="onButtonBlur('left')" data-pc-group-section="itemnavigator">
+                <button
+                    type="button"
+                    [attr.aria-label]="ariaPrevButtonLabel()"
+                    [pBind]="ptm('prevButton')"
+                    [class]="cx('prevButton')"
+                    (click)="navBackward($event)"
+                    (focus)="onButtonFocus('left')"
+                    (blur)="onButtonBlur('left')"
+                    data-pc-group-section="itemnavigator"
+                >
                     @if (!galleria.itemPreviousIconTemplate() && !galleria._itemPreviousIconTemplate()) {
                         <svg data-p-icon="chevron-left" [pBind]="ptm('prevIcon')" [class]="cx('prevIcon')" />
                     }
@@ -772,7 +781,16 @@ export class GalleriaItemSlot extends BaseComponent<GalleriaPassThrough> {
                 [attr.aria-roledescription]="ariaSlideLabel()"
             ></div>
             @if (showItemNavigators()) {
-                <button type="button" [pBind]="ptm('nextButton')" [class]="cx('nextButton')" (click)="navForward($event)" [attr.aria-label]="ariaNextButtonLabel()" (focus)="onButtonFocus('right')" (blur)="onButtonBlur('right')" data-pc-group-section="itemnavigator">
+                <button
+                    type="button"
+                    [pBind]="ptm('nextButton')"
+                    [class]="cx('nextButton')"
+                    (click)="navForward($event)"
+                    [attr.aria-label]="ariaNextButtonLabel()"
+                    (focus)="onButtonFocus('right')"
+                    (blur)="onButtonBlur('right')"
+                    data-pc-group-section="itemnavigator"
+                >
                     @if (!galleria.itemNextIconTemplate() && !galleria._itemNextIconTemplate()) {
                         <svg data-p-icon="chevron-right" [pBind]="ptm('nextIcon')" [class]="cx('nextIcon')" />
                     }
