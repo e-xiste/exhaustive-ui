@@ -15,7 +15,7 @@ import { PhotoService } from '@/service/photoservice';
 @Component({
     template: `
         <div class="card">
-            <p-galleria ariaLabel="Photo gallery" [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
+            <p-galleria ariaLabel="Photo gallery" [value]="images()" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width:100%" />
                 </ng-template>
@@ -70,7 +70,7 @@ import { PhotoService } from '@/service/photoservice';
                 <p-button type="button" [icon]="minus" ariaLabel="Previous image" (click)="prev()" />
                 <p-button type="button" [icon]="plus" ariaLabel="Next image" (click)="next()" severity="secondary" styleClass="ml-2" />
             </div>
-            <p-galleria ariaLabel="Controlled photo gallery" [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5" [(activeIndex)]="activeIndex">
+            <p-galleria ariaLabel="Controlled photo gallery" [value]="images()" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5" [(activeIndex)]="activeIndex">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%;" />
                 </ng-template>
@@ -222,7 +222,7 @@ import { PhotoService } from '@/service/photoservice';
 @Component({
     template: `
         <div class="card">
-            <p-galleria ariaLabel="Responsive photo gallery" [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="7" [circular]="true">
+            <p-galleria ariaLabel="Responsive photo gallery" [value]="images()" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="7" [circular]="true">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%; display: block;" />
                 </ng-template>
@@ -271,7 +271,7 @@ import { PhotoService } from '@/service/photoservice';
 @Component({
     template: `
         <div class="card">
-            <p-galleria ariaLabel="Autoplay photo gallery" [value]="images" [autoPlay]="true" [circular]="true" [responsiveOptions]="responsiveOptions" [numVisible]="5" [containerStyle]="{ 'max-width': '640px' }">
+            <p-galleria ariaLabel="Autoplay photo gallery" [value]="images()" [autoPlay]="true" [circular]="true" [responsiveOptions]="responsiveOptions" [numVisible]="5" [containerStyle]="{ 'max-width': '640px' }">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%; display: block" />
                 </ng-template>
@@ -320,7 +320,7 @@ import { PhotoService } from '@/service/photoservice';
 @Component({
     template: `
         <div class="card">
-            <p-galleria ariaLabel="Photo gallery with captions" [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
+            <p-galleria ariaLabel="Photo gallery with captions" [value]="images()" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%; display: block;" />
                 </ng-template>
@@ -379,7 +379,7 @@ import { PhotoService } from '@/service/photoservice';
             <p-galleria
                 ariaLabel="Advanced photo gallery"
                 #galleria
-                [value]="images"
+                [value]="images()"
                 [(activeIndex)]="activeIndex"
                 [numVisible]="5"
                 [showThumbnails]="showThumbnails"
