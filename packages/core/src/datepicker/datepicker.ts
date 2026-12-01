@@ -310,6 +310,7 @@ const DATEPICKER_INSTANCE = new InjectionToken<DatePicker>('DATEPICKER_INSTANCE'
                                                                         [ngClass]="dayClass(date)"
                                                                         (click)="onDateSelect($event, date)"
                                                                         draggable="false"
+                                                                        [attr.aria-disabled]="$disabled() || !date.selectable ? true : null"
                                                                         [attr.data-date]="formatDateKey(formatDateMetaToDate(date))"
                                                                         (keydown)="onDateCellKeydown($event, date, i)"
                                                                         pRipple
@@ -344,7 +345,14 @@ const DATEPICKER_INSTANCE = new InjectionToken<DatePicker>('DATEPICKER_INSTANCE'
                         @if (currentView() === 'month') {
                             <div [class]="cx('monthView')" [pBind]="ptm('monthView')">
                                 @for (m of monthPickerValues(); track $index; let i = $index) {
-                                    <span (click)="onMonthSelect($event, i)" (keydown)="onMonthCellKeydown($event, i)" [class]="cx('month', { month: m, index: i })" pRipple [pBind]="ptm('month')">
+                                    <span
+                                        (click)="onMonthSelect($event, i)"
+                                        (keydown)="onMonthCellKeydown($event, i)"
+                                        [class]="cx('month', { month: m, index: i })"
+                                        [attr.aria-disabled]="isMonthDisabled(i) ? true : null"
+                                        pRipple
+                                        [pBind]="ptm('month')"
+                                    >
                                         {{ m }}
                                         @if (isMonthSelected(i)) {
                                             <div class="p-hidden-accessible" aria-live="polite">
