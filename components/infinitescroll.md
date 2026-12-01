@@ -427,7 +427,7 @@ import { RouterLink } from '@angular/router';
 
 @Component({
     template: `
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

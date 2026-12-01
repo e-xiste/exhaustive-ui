@@ -323,7 +323,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
             </div>
         </div>
         <h3>Animations</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -428,7 +428,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
             </table>
         </div>
         <h3>Animation Duration</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -485,7 +485,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
             </table>
         </div>
         <h3>Animation Delay</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -538,7 +538,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
             </table>
         </div>
         <h3>Iteration Count</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -563,7 +563,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
             </table>
         </div>
         <h3>Direction</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -592,7 +592,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
             </table>
         </div>
         <h3>Timing Function</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -621,7 +621,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
             </table>
         </div>
         <h3>Fill Mode</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -650,7 +650,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
             </table>
         </div>
         <h3>Play State</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -671,7 +671,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
             </table>
         </div>
         <h3>Backface Visibility State</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
