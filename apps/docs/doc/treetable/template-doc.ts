@@ -30,7 +30,11 @@ interface Column {
                         <tr>
                             @for (col of columns; let last = $last; track col) {
                                 <th [class]="{ 'w-40': last }">
-                                    {{ col.header }}
+                                    @if (last) {
+                                        <span class="sr-only">Actions</span>
+                                    } @else {
+                                        {{ col.header }}
+                                    }
                                 </th>
                             }
                         </tr>
@@ -46,8 +50,8 @@ interface Column {
                                         </div>
                                     } @else if (last) {
                                         <div class="flex flex-wrap gap-2">
-                                            <p-button [icon]="search" rounded="true" severity="secondary" />
-                                            <p-button [icon]="pencil" rounded="true" severity="secondary" />
+                                            <p-button [icon]="search" rounded="true" severity="secondary" ariaLabel="View" />
+                                            <p-button [icon]="pencil" rounded="true" severity="secondary" ariaLabel="Edit" />
                                         </div>
                                     } @else {
                                         <span>{{ rowData[col.field] }}</span>

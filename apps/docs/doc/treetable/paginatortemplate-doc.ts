@@ -54,11 +54,11 @@ interface Column {
                         </tr>
                     </ng-template>
                     <ng-template #paginatorleft>
-                        <p-button [icon]="refresh" text />
+                        <p-button [icon]="refresh" text ariaLabel="Refresh" />
                     </ng-template>
 
                     <ng-template #paginatorright>
-                        <p-button [icon]="download" text />
+                        <p-button [icon]="download" text ariaLabel="Download" />
                     </ng-template>
                 </p-tree-table>
             </p-deferred-demo>

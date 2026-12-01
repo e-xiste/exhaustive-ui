@@ -27,7 +27,16 @@ interface Column {
                 <p-tree-table [value]="files" [columns]="selectedColumns" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #caption>
                         <div style="text-align:left">
-                            <p-multi-select [options]="cols" [(ngModel)]="selectedColumns" optionLabel="header" selectedItemsLabel="{0} columns selected" [style]="{ width: '20em' }" placeholder="Choose Columns" display="chip" />
+                            <p-multi-select
+                                [options]="cols"
+                                [(ngModel)]="selectedColumns"
+                                optionLabel="header"
+                                selectedItemsLabel="{0} columns selected"
+                                [style]="{ width: '20em' }"
+                                placeholder="Choose Columns"
+                                ariaLabel="Choose Columns"
+                                display="chip"
+                            />
                         </div>
                     </ng-template>
                     <ng-template #header let-columns>

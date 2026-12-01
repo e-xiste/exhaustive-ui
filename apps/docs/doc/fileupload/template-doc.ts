@@ -34,7 +34,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                             <p-button (onClick)="uploadEvent(uploadCallback)" [icon]="cloudUpload" ariaLabel="Upload" [rounded]="true" [outlined]="true" severity="success" [disabled]="!files || files.length === 0" />
                             <p-button (onClick)="clearCallback()" [icon]="times" ariaLabel="Clear" [rounded]="true" [outlined]="true" severity="danger" [disabled]="!files || files.length === 0" />
                         </div>
-                        <p-progress-bar [value]="totalSizePercent" aria-label="Total size" [showValue]="false" class="w-full" class="md:w-20rem h-1 w-full md:ml-auto">
+                        <p-progress-bar [value]="totalSizePercent" ariaLabel="Total size" [showValue]="false" class="md:w-20rem h-1 w-full md:ml-auto">
                             <span class="whitespace-nowrap">{{ totalSize }}B / 1Mb</span>
                         </p-progress-bar>
                     </div>
