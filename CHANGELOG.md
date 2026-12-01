@@ -4,6 +4,12 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **schematics:** new `icons-migration` schematic, also run by `ng update`, from the `@openng/icons` font to the SVG icons of `@exhaustive-ui/icons`: an empty `<i>` or `<span>` whose static class names one icon (`class="pi pi-check text-xl"`) becomes `<svg pIcon [icon]="check" class="text-xl">` in inline and external templates, keeping its other classes and attributes (`pi-spin` becomes `spin`, `pi-fw` is dropped, `aria-label` becomes `label`), and `<p-inputicon class="pi pi-search">` draws the svg inside. The constants are imported and exposed on the component (renamed `iconCheck` on a clash with a member, an import or a template variable), `SvgIcon` is added to the standalone imports or to the NgModule declaring the component, the renamed font icons follow `data/aliases.json` (`pi-star-fill` to `starSolid`) and `@exhaustive-ui/icons` is added to `package.json` with the range of `@exhaustive-ui/core`. `--style=sharp` imports from `@exhaustive-ui/icons/sharp`; `--inputs` also rewrites the `icon` inputs (`icon="pi pi-check"` to `[icon]="check"`) and the `'pi pi-check'` strings and `OpenngIcons` constants of TypeScript icon properties such as menu items, which requires `@exhaustive-ui/core` 22.13 or later; `--remove-font` removes the font stylesheet and dependency once no `pi-` class is left. Bound or interpolated class lists, brand logos and unknown names are left as they are and listed with their file and line. Running it twice changes nothing: `ng generate @exhaustive-ui/core:icons-migration`.
+
 ## 22.12.0 (2026-12-01)
 
 Exhaustive Icons: 278 original SVG icons in Round and Sharp styles, with Light, Regular, Bold and Solid weights, rendered inline with no font.

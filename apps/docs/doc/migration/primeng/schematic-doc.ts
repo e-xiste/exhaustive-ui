@@ -1,12 +1,13 @@
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
 
 @Component({
     selector: 'primeng-schematic-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCode],
+    imports: [AppDocSectionText, AppCode, RouterModule],
     template: `
         <app-docsectiontext>
             <p>The schematic visits every file of the workspace except <i>node_modules</i>, build output and the files your <i>.gitignore</i> excludes.</p>
@@ -32,7 +33,8 @@ import { AppCode } from '@/components/doc/app.code';
             <h3>Stylesheets and angular.json</h3>
             <p>
                 <i>&#64;import</i>, <i>&#64;use</i>, <i>&#64;plugin</i> and <i>url()</i> references in stylesheets, and the <i>styles</i> and <i>scripts</i> entries of <i>angular.json</i> and <i>project.json</i>, follow the new package names.
-                <i>primeicons/primeicons.css</i> becomes <i>&#64;openng/icons/openng-icons.css</i>; the <i>pi pi-*</i> classes in templates do not change.
+                <i>primeicons/primeicons.css</i> becomes <i>&#64;openng/icons/openng-icons.css</i>; the <i>pi pi-*</i> classes in templates do not change. To move them to the SVG icons of <i>&#64;exhaustive-ui/icons</i> afterwards, see
+                <a routerLink="/exhaustive-icons" fragment="migration" class="doc-link">Migrating from the icon font</a>.
             </p>
             <h3>CSS cascade layer</h3>
             <p>

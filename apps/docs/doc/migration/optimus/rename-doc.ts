@@ -1,12 +1,13 @@
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
 
 @Component({
     selector: 'optimus-rename-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCode],
+    imports: [AppDocSectionText, AppCode, RouterModule],
     template: `
         <app-docsectiontext>
             <p>The schematic visits every file of the workspace except <i>node_modules</i>, build output and the files your <i>.gitignore</i> excludes.</p>
@@ -18,7 +19,10 @@ import { AppCode } from '@/components/doc/app.code';
                     <i>&#64;openng/optimus-ui-themes</i>, <i>-tailwindcss</i>, <i>-locale</i>, <i>-styled</i>, <i>-styles</i>, <i>-utils</i> and <i>-motion</i> become <i>&#64;exhaustive-ui/themes</i>, <i>tailwindcss</i>, <i>locale</i>, <i>styled</i>,
                     <i>styles</i>, <i>utils</i> and <i>motion</i>
                 </li>
-                <li><i>&#64;openng/icons</i> stays: ExhaustiveUI uses the same icon set.</li>
+                <li>
+                    <i>&#64;openng/icons</i> stays: ExhaustiveUI uses the same icon set. To move to the SVG icons of <i>&#64;exhaustive-ui/icons</i> afterwards, see
+                    <a routerLink="/exhaustive-icons" fragment="migration" class="doc-link">Migrating from the icon font</a>.
+                </li>
             </ul>
             <h3>TypeScript</h3>
             <p>

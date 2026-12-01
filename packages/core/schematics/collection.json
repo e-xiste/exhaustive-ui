@@ -21,6 +21,11 @@
             "factory": "./migrate-from-primeflex/index#migrateFromPrimeflex",
             "schema": "./migrate-from-primeflex/schema.json"
         },
+        "icons-migration": {
+            "description": "Replace the @openng/icons font classes (pi pi-<name>) with the SVG icons of @exhaustive-ui/icons drawn by svg[pIcon]. Options: --style=round|sharp, --inputs (icon inputs and TypeScript icon strings, requires @exhaustive-ui/core 22.13 or later), --remove-font.",
+            "factory": "./icons-migration/index#iconsMigration",
+            "schema": "./icons-migration/schema.json"
+        },
         "ai-config": {
             "description": "Set up AI coding tools (Claude Code, Cursor, Gemini CLI, OpenAI Codex, VS Code) with the ExhaustiveUI MCP server and instructions.",
             "factory": "./ai-config/index#aiConfig",

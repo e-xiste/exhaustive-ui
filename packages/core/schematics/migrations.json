@@ -41,6 +41,11 @@
             "factory": "./migrations/removed-exports/migration",
             "description": "Update imports of exports renamed or removed in this version: Password_VALUE_ACCESSOR becomes PASSWORD_VALUE_ACCESSOR; the empty InplaceDisplay/InplaceContent wrapper components are dropped from imports and their <p-inplacedisplay>/<p-inplacecontent> elements become <span> (Inplace projects the pInplaceDisplay/pInplaceContent attributes). Imports of rendering internals that are no longer exported (the SelectItem option component of Select, SafeHtmlPipe, MapperPipe, RadioControlRegistry, MenubarService) are reported for manual review."
         },
+        "icons-migration": {
+            "version": "22.13.0",
+            "factory": "./migrations/icons-migration/migration",
+            "description": "Replace the @openng/icons font in templates with the SVG icons of @exhaustive-ui/icons: an empty <i> or <span> whose static class names one icon (class=\"pi pi-check\") becomes <svg pIcon [icon]=\"check\">, keeping its other classes and attributes (pi-spin becomes spin, pi-fw is dropped, aria-label becomes label); <p-inputicon class=\"pi pi-search\"> draws the svg inside. The constants are imported from @exhaustive-ui/icons/round and exposed on the component (renamed icon<Name> on a clash), SvgIcon is added to the standalone imports or to the NgModule declaring the component, and @exhaustive-ui/icons is added to package.json. Bound or interpolated class lists, brand logos, unknown names, icon inputs and TypeScript strings are listed with their file and line. To also rewrite the icon inputs (icon=\"pi pi-check\" to [icon]=\"check\") and the icon strings and OpenngIcons constants of TypeScript objects, which requires @exhaustive-ui/core 22.13 or later, to use the Sharp style or to remove the font, run ng generate @exhaustive-ui/core:icons-migration --inputs --style=sharp --remove-font."
+        },
         "renamed-inputs": {
             "version": "22.0.0",
             "factory": "./migrations/renamed-inputs/migration",

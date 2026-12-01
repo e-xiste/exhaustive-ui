@@ -47,6 +47,17 @@ versions['@openng/icons'] = iconsCatalogEntry[1];
 
 fs.writeJsonSync(path.join(schematicsDir, 'utils/versions.json'), versions, { spaces: 4 });
 
+// The icons-migration schematic maps the font names (pi pi-<name>) to the constants of
+// @exhaustive-ui/icons: it needs the icon names (identical in both styles) and the aliases.
+const iconsDataDir = path.join(packagesDir, 'icons/data');
+const roundIcons = Object.keys(fs.readJsonSync(path.join(iconsDataDir, 'round.json')));
+const sharpIcons = Object.keys(fs.readJsonSync(path.join(iconsDataDir, 'sharp.json')));
+if (roundIcons.length !== sharpIcons.length || roundIcons.some((name) => !sharpIcons.includes(name))) {
+    throw new Error('@exhaustive-ui/icons: the round and sharp styles must provide the same icon names');
+}
+const { renamed, removed } = fs.readJsonSync(path.join(iconsDataDir, 'aliases.json'));
+fs.writeJsonSync(path.join(schematicsDir, 'utils/icon-names.json'), { names: roundIcons.sort(), renamed, removed }, { spaces: 4 });
+
 fs.removeSync(outDir);
 execSync('npx tsc -p tsconfig.json', { cwd: schematicsDir, stdio: 'inherit' });
 
@@ -59,10 +70,11 @@ fs.writeJsonSync(path.join(outDir, 'package.json'), { type: 'commonjs' }, { spac
 fs.copySync(path.join(schematicsDir, 'collection.json'), path.join(outDir, 'collection.json'));
 fs.copySync(path.join(schematicsDir, 'migrations.json'), path.join(outDir, 'migrations.json'));
 fs.copySync(path.join(schematicsDir, 'utils/versions.json'), path.join(outDir, 'utils/versions.json'));
+fs.copySync(path.join(schematicsDir, 'utils/icon-names.json'), path.join(outDir, 'utils/icon-names.json'));
 // tsc does not emit imported .json files, so copy the PrimeFlex -> Tailwind dictionary that
 // utils/primeflex.ts requires at runtime.
 fs.copySync(path.join(schematicsDir, 'utils/primeflex-translations.json'), path.join(outDir, 'utils/primeflex-translations.json'));
-for (const name of ['ng-add', 'migrate-from-primeng', 'migrate-from-optimus', 'migrate-from-primeflex', 'ai-config']) {
+for (const name of ['ng-add', 'migrate-from-primeng', 'migrate-from-optimus', 'migrate-from-primeflex', 'ai-config', 'icons-migration']) {
     fs.copySync(path.join(schematicsDir, name, 'schema.json'), path.join(outDir, name, 'schema.json'));
 }
 
