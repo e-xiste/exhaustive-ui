@@ -85,20 +85,20 @@ export class AccessibilityDoc {
 this.confirmationService.confirm({
     message: 'Are you sure that you want to proceed?',
     header: 'Confirmation',
-    icon: 'pi pi-exclamation-triangle',
+    icon: exclamationTriangle,
     accept: () => acceptFunc(),
     reject: () => rejectFunc()
 });
 
-<p-button (click)="confirm1()" icon="pi pi-check" label="Confirm" />
+<p-button (click)="confirm1()" [icon]="check" label="Confirm" />
 
 <p-confirm-dialog />
         `
     };
 
     code2: Code = {
-        html: `<p-confirm-dialog id="dialog" [visible]="visible" (onHide)="visible = false" message="Are you sure you want to proceed?" header="Confirmation" icon="pi pi-exclamation-triangle" />
+        html: `<p-confirm-dialog id="dialog" [visible]="visible" (onHide)="visible = false" message="Are you sure you want to proceed?" header="Confirmation" [icon]="exclamationTriangle" />
 
-<p-button (click)="visible = true" icon="pi pi-check" label="Confirm" aria-controls="{{visible ? 'dialog' : null}} aria-expanded="{{visible ? true : false}}" />`
+<p-button (click)="visible = true" [icon]="check" label="Confirm" aria-controls="{{visible ? 'dialog' : null}} aria-expanded="{{visible ? true : false}}" />`
     };
 }

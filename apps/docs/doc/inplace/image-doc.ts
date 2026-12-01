@@ -2,11 +2,13 @@ import { Component } from '@angular/core';
 import { InplaceModule } from '@exhaustive-ui/core/inplace';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { image as imageIcon } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'image-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCodeModule, InplaceModule],
+    imports: [SvgIcon, AppDocSectionText, AppCodeModule, InplaceModule],
     template: `
         <app-docsectiontext>
             <p>Any content such as an image can be placed inside an Inplace.</p>
@@ -15,7 +17,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p-inplace>
                 <ng-template #display>
                     <span class="inline-flex items-center gap-2">
-                        <span class="pi pi-image" style="vertical-align: middle"></span>
+                        <svg pIcon [icon]="imageIcon" style="vertical-align: middle"></svg>
                         <span class="ml-2">View Photo</span>
                     </span>
                 </ng-template>
@@ -27,4 +29,6 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <app-code></app-code>
     `
 })
-export class ImageDoc {}
+export class ImageDoc {
+    imageIcon = imageIcon;
+}

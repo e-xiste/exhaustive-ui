@@ -1,11 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { AppDocSectionText } from './app.docsectiontext';
+import { externalLink } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'app-docstyledpreset',
     standalone: true,
-    imports: [CommonModule, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, AppDocSectionText],
     template: `<app-docsectiontext title="Built-in Presets" id="built-in-presets" [level]="3">
         <p>ExhaustiveUI offers various preset options that allow you to customize the component's styling to match your application's design system. Below you'll find links to the implementation and type definitions for each preset.</p>
         <div class="doc-tablewrapper mt-4">
@@ -30,7 +32,7 @@ import { AppDocSectionText } from './app.docsectiontext';
                                 class="inline-flex rounded-full px-3 py-1 bg-surface-200 hover:bg-surface-300 transition-all duration-200 gap-2 items-center text-sm dark:bg-surface-800 dark:hover:bg-surface-700"
                             >
                                 <span class="text-surface-900 dark:text-surface-50 font-medium">{{ preset }}</span>
-                                <i class="pi pi-external-link text-xs! text-surface-900 dark:text-surface-50"></i>
+                                <svg pIcon [icon]="externalLink" class="text-xs! text-surface-900 dark:text-surface-50"></svg>
                             </a>
                         </td>
                         <td [class]="'doc-option-preset-type-{{preset.toLowerCase()}}'">
@@ -41,7 +43,7 @@ import { AppDocSectionText } from './app.docsectiontext';
                                 class="inline-flex rounded-full px-3 py-1 bg-surface-200 hover:bg-surface-300 transition-all duration-200 gap-2 items-center text-sm dark:bg-surface-800 dark:hover:bg-surface-700"
                             >
                                 <span class="text-surface-900 dark:text-surface-50 font-medium">{{ preset }}</span>
-                                <i class="pi pi-external-link text-xs! text-surface-900 dark:text-surface-50"></i>
+                                <svg pIcon [icon]="externalLink" class="text-xs! text-surface-900 dark:text-surface-50"></svg>
                             </a>
                         </td>
                     </tr>
@@ -51,6 +53,8 @@ import { AppDocSectionText } from './app.docsectiontext';
     </app-docsectiontext>`
 })
 export class AppDocStyledPreset {
+    externalLink = externalLink;
+
     @Input() data: string;
 
     headers: string[] = ['Preset', 'Implementation', 'Types'];

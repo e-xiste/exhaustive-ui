@@ -6,6 +6,7 @@ import { MenuItem, MessageService, TreeNode } from '@exhaustive-ui/core/api';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { TreeModule } from '@exhaustive-ui/core/tree';
+import { search, sort } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'contextmenu-doc',
@@ -43,8 +44,8 @@ export class ContextMenuDoc implements OnInit {
         this.nodeService.getFiles().then((files) => this.files.set(files));
 
         this.items = [
-            { label: 'View', icon: 'pi pi-search', command: () => this.viewFile(this.contextMenuNode()) },
-            { label: 'Toggle', icon: 'pi pi-sort', command: () => this.toggleFile(this.contextMenuNode()) }
+            { label: 'View', icon: search, command: () => this.viewFile(this.contextMenuNode()) },
+            { label: 'Toggle', icon: sort, command: () => this.toggleFile(this.contextMenuNode()) }
         ];
     }
 

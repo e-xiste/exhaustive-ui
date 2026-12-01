@@ -3,6 +3,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component, OnInit, signal } from '@angular/core';
 import { TreeDragDropService, TreeNode } from '@exhaustive-ui/core/api';
 import { TreeModule } from '@exhaustive-ui/core/tree';
+import { file as fileIcon, folder as folderIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'multiple-drag-drop-doc',
@@ -50,19 +51,19 @@ export class MultipleDragDropDoc implements OnInit {
                 key: '0',
                 label: '.github',
                 data: '.github folder',
-                icon: 'pi pi-fw pi-folder',
+                icon: folderIcon,
                 children: [
                     {
                         key: '0-0',
                         label: 'workflows',
                         data: 'workflows folder',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: folderIcon,
                         children: [
                             {
                                 key: '0-0-0',
                                 label: 'node.js.yml',
                                 data: 'node.js.yml file',
-                                icon: 'pi pi-fw pi-file'
+                                icon: fileIcon
                             }
                         ]
                     }
@@ -72,13 +73,13 @@ export class MultipleDragDropDoc implements OnInit {
                 key: '1',
                 label: '.vscode',
                 data: '.vscode folder',
-                icon: 'pi pi-fw pi-folder',
+                icon: folderIcon,
                 children: [
                     {
                         key: '1-0',
                         label: 'extensions.json',
                         data: 'extensions.json file',
-                        icon: 'pi pi-fw pi-file'
+                        icon: fileIcon
                     }
                 ]
             },
@@ -86,13 +87,13 @@ export class MultipleDragDropDoc implements OnInit {
                 key: '2',
                 label: 'public',
                 data: 'public folder',
-                icon: 'pi pi-fw pi-folder',
+                icon: folderIcon,
                 children: [
                     {
                         key: '2-0',
                         label: 'vite.svg',
                         data: 'vite.svg file',
-                        icon: 'pi pi-fw pi-file'
+                        icon: fileIcon
                     }
                 ]
             },
@@ -100,19 +101,19 @@ export class MultipleDragDropDoc implements OnInit {
                 key: '3',
                 label: 'src',
                 data: 'src folder',
-                icon: 'pi pi-fw pi-folder',
+                icon: folderIcon,
                 children: [
                     {
                         key: '3-0',
                         label: 'assets',
                         data: 'assets folder',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: folderIcon,
                         children: [
                             {
                                 key: '3-0-0',
                                 label: 'vue.svg',
                                 data: 'vue.svg file',
-                                icon: 'pi pi-fw pi-file'
+                                icon: fileIcon
                             }
                         ]
                     },
@@ -120,13 +121,13 @@ export class MultipleDragDropDoc implements OnInit {
                         key: '3-1',
                         label: 'components',
                         data: 'components folder',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: folderIcon,
                         children: [
                             {
                                 key: '3-1-0',
                                 label: 'HelloWorld.vue',
                                 data: 'HelloWorld.vue file',
-                                icon: 'pi pi-fw pi-file'
+                                icon: fileIcon
                             }
                         ]
                     },
@@ -134,19 +135,19 @@ export class MultipleDragDropDoc implements OnInit {
                         key: '3-2',
                         label: 'App.vue',
                         data: 'App.vue file',
-                        icon: 'pi pi-fw pi-file'
+                        icon: fileIcon
                     },
                     {
                         key: '3-3',
                         label: 'main.js',
                         data: 'main.js file',
-                        icon: 'pi pi-fw pi-file'
+                        icon: fileIcon
                     },
                     {
                         key: '3-4',
                         label: 'style.css',
                         data: 'style.css file',
-                        icon: 'pi pi-fw pi-file'
+                        icon: fileIcon
                     }
                 ]
             },
@@ -154,19 +155,19 @@ export class MultipleDragDropDoc implements OnInit {
                 key: '4',
                 label: 'index.html',
                 data: 'index.html file',
-                icon: 'pi pi-fw pi-file'
+                icon: fileIcon
             },
             {
                 key: '5',
                 label: 'package.json',
                 data: 'package.json file',
-                icon: 'pi pi-fw pi-file'
+                icon: fileIcon
             },
             {
                 key: '6',
                 label: 'vite.config.js',
                 data: 'vite.config.js file',
-                icon: 'pi pi-fw pi-file'
+                icon: fileIcon
             }
         ]);
 
@@ -174,7 +175,7 @@ export class MultipleDragDropDoc implements OnInit {
             {
                 key: '1-0',
                 label: '/etc',
-                icon: 'pi pi-fw pi-folder'
+                icon: folderIcon
             }
         ]);
 

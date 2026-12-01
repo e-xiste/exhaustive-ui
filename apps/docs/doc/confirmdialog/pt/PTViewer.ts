@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ConfirmationService } from '@exhaustive-ui/core/api';
 import { ConfirmDialogModule } from '@exhaustive-ui/core/confirmdialog';
+import { exclamationTriangle } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'confirmdialog-pt-viewer',
@@ -30,7 +31,7 @@ export class PTViewer implements OnInit {
         this.confirmationService.confirm({
             message: 'Are you sure you want to proceed?',
             header: 'Confirmation',
-            icon: 'pi pi-exclamation-triangle',
+            icon: exclamationTriangle,
             rejectButtonProps: {
                 label: 'Cancel',
                 severity: 'secondary',

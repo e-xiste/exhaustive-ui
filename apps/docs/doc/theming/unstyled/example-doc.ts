@@ -5,6 +5,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { search } from '@exhaustive-ui/icons/round';
 
 interface City {
     name: string;
@@ -30,7 +31,7 @@ interface City {
             <div class="card flex justify-center">
                 <p-button
                     label="Search"
-                    icon="pi pi-search"
+                    [icon]="search"
                     [unstyled]="true"
                     [pt]="{
                         root: 'bg-teal-700 hover:bg-teal-800 active:bg-teal-900 cursor-pointer py-2 px-4 rounded-full border-0 flex gap-2',
@@ -44,10 +45,12 @@ interface City {
     `
 })
 export class ExampleDoc {
+    search = search;
+
     code: Code = {
         html: `<p-button
     label="Search"
-    icon="pi pi-search"
+    [icon]="search"
     [unstyled]="true"
     [pt]="{
         root: 'bg-teal-700 hover:bg-teal-800 active:bg-teal-900 cursor-pointer py-2 px-4 rounded-full border-0 flex gap-2',

@@ -8,7 +8,7 @@ import { RouterModule } from '@angular/router';
     standalone: true,
     imports: [RouterModule],
     template: `
-        <div class="layout-footer">
+        <footer class="layout-footer">
             <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
                 <span>ExhaustiveUI {{ version }} by <a [href]="exhaustiveUrl" target="_blank" rel="noopener noreferrer">e-xiste</a></span>
                 <a [routerLink]="'/philosophy'">Philosophy</a>
@@ -19,7 +19,7 @@ import { RouterModule } from '@angular/router';
                 <a [href]="licenseUrl" target="_blank" rel="noopener noreferrer">MIT License</a>
                 <button type="button" class="layout-consent-link" (click)="analytics.reset()">Cookie settings</button>
             </div>
-        </div>
+        </footer>
     `
 })
 export class AppFooterComponent {

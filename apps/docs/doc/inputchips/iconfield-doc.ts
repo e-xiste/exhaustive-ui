@@ -6,6 +6,7 @@ import { InputIconModule } from '@exhaustive-ui/core/inputicon';
 import { RouterModule } from '@angular/router';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { tag } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'iconfield-doc',
@@ -17,7 +18,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex justify-center">
             <p-icon-field class="w-full md:w-[30rem]">
-                <p-input-icon class="pi pi-tag" />
+                <p-input-icon [icon]="tag" />
                 <p-input-chips [(ngModel)]="value" ariaLabel="Labels" placeholder="Labels" fluid />
             </p-icon-field>
         </div>
@@ -25,5 +26,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class IconFieldDoc {
+    tag = tag;
+
     value: string[] = [];
 }

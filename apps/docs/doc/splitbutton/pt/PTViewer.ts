@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { SplitButtonModule } from '@exhaustive-ui/core/splitbutton';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { check, cog } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'splitbutton-pt-viewer',
@@ -12,11 +13,14 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
     template: `
         <app-docptviewer [docs]="docs">
             <p-toast />
-            <p-split-button label="Save" icon="pi pi-check" dropdownIcon="pi pi-cog" [model]="items" />
+            <p-split-button label="Save" [icon]="check" [dropdownIcon]="cog" [model]="items" />
         </app-docptviewer>
     `
 })
 export class PTViewer {
+    check = check;
+    cog = cog;
+
     items: MenuItem[];
 
     constructor() {

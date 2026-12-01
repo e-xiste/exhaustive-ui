@@ -3,11 +3,13 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { bars } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'draghandle-doc',
     standalone: true,
-    imports: [DashboardGridModule, ButtonModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, DashboardGridModule, ButtonModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -20,7 +22,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <ng-template [pDashboardGridItem]="layout" let-tile>
                     <div class="flex items-center gap-2 mb-2">
                         <span class="drag-handle flex items-center justify-center w-6 h-6 rounded-border text-muted-color hover:bg-emphasis" aria-hidden="true">
-                            <i class="pi pi-bars"></i>
+                            <svg pIcon [icon]="bars"></svg>
                         </span>
                         <span class="font-semibold">{{ tile.label }}</span>
                     </div>
@@ -34,6 +36,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class DragHandleDoc {
+    bars = bars;
+
     opened = '';
 
     layout: DashboardGridItem<{ text: string }>[] = [

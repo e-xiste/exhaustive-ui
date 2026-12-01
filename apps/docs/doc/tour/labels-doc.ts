@@ -3,6 +3,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TourLabels, TourModule, TourStep } from '@exhaustive-ui/core/tour';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { play, shareAlt } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'labels-doc',
@@ -16,14 +17,17 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-6">
-            <p-button id="tour-labels-share" label="Partager" icon="pi pi-share-alt" severity="secondary" />
-            <p-button label="Lancer la visite" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button id="tour-labels-share" label="Partager" [icon]="shareAlt" severity="secondary" />
+            <p-button label="Lancer la visite" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible" [labels]="labels" />
         </div>
         <app-code></app-code>
     `
 })
 export class LabelsDoc {
+    shareAlt = shareAlt;
+    play = play;
+
     visible = false;
 
     labels: Partial<TourLabels> = {

@@ -14,11 +14,13 @@ import { SelectModule } from '@exhaustive-ui/core/select';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { check, pencil, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'rowedit-doc',
     standalone: true,
-    imports: [CommonModule, FormsModule, TableModule, ToastModule, InputTextModule, SelectModule, TagModule, ButtonModule, RippleModule, AppDocSectionText, AppCode, DeferredDemo],
+    imports: [SvgIcon, CommonModule, FormsModule, TableModule, ToastModule, InputTextModule, SelectModule, TagModule, ButtonModule, RippleModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>
                 Row editing toggles the visibility of all the editors in the row at once and provides additional options to save and cancel editing. Row editing functionality is enabled by setting the <i>editMode</i> to "row" on table, defining a
@@ -92,13 +94,13 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
                             <td>
                                 <div class="flex items-center justify-center gap-2">
                                     <button *ngIf="!editing" pButton pRipple type="button" pInitEditableRow (click)="onRowEditInit(product)" text rounded severity="secondary">
-                                        <i class="pi pi-pencil" pButtonIcon></i>
+                                        <svg pIcon [icon]="pencil" pButtonIcon></svg>
                                     </button>
                                     <button *ngIf="editing" pButton pRipple type="button" pSaveEditableRow (click)="onRowEditSave(product)" text rounded severity="secondary">
-                                        <i class="pi pi-check" pButtonIcon></i>
+                                        <svg pIcon [icon]="check" pButtonIcon></svg>
                                     </button>
                                     <button *ngIf="editing" pButton pRipple type="button" pCancelEditableRow (click)="onRowEditCancel(product, ri)" text rounded severity="secondary">
-                                        <i class="pi pi-times" pButtonIcon></i>
+                                        <svg pIcon [icon]="times" pButtonIcon></svg>
                                     </button>
                                 </div>
                             </td>
@@ -112,6 +114,10 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
     providers: [MessageService]
 })
 export class RowEditDoc {
+    pencil = pencil;
+    check = check;
+    times = times;
+
     products!: Product[];
 
     statuses!: SelectItem[];

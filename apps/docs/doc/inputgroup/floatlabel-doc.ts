@@ -7,11 +7,13 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { FloatLabelModule } from '@exhaustive-ui/core/floatlabel';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'floatlabel-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCodeModule, FormsModule, RouterModule, InputGroupModule, InputGroupAddonModule, InputTextModule, FloatLabelModule],
+    imports: [SvgIcon, AppDocSectionText, AppCodeModule, FormsModule, RouterModule, InputGroupModule, InputGroupAddonModule, InputTextModule, FloatLabelModule],
     template: `
         <app-docsectiontext>
             <p>
@@ -22,7 +24,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card flex flex-col md:items-end md:flex-row gap-4">
             <p-input-group>
                 <p-input-group-addon>
-                    <i class="pi pi-user"></i>
+                    <svg pIcon [icon]="user"></svg>
                 </p-input-group-addon>
                 <p-float-label>
                     <input pInputText id="over_label" [(ngModel)]="value1" />
@@ -51,6 +53,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class FloatLabelDoc {
+    user = user;
+
     value1: string | undefined;
 
     value2: string | undefined;

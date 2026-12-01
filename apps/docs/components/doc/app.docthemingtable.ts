@@ -2,6 +2,8 @@ import { AppConfigService } from '@/service/appconfigservice';
 import { CommonModule, Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { AppDocSectionText } from './app.docsectiontext';
+import { link } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 type ThemingTableType = 'classes' | 'tokens';
 
@@ -19,7 +21,7 @@ interface TokenItem {
 @Component({
     selector: 'app-docthemingtable',
     standalone: true,
-    imports: [CommonModule, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, AppDocSectionText],
     template: `
         @if (data() && data().length > 0) {
             <!-- Section Title and Description -->
@@ -44,7 +46,7 @@ interface TokenItem {
                                         <span [attr.id]="id() + '.' + item.class" class="doc-option-name">
                                             {{ item.class }}
                                             <a (click)="navigate($event, item.class)" class="doc-option-link">
-                                                <i class="pi pi-link"></i>
+                                                <svg pIcon [icon]="link"></svg>
                                             </a>
                                         </span>
                                     </td>
@@ -72,7 +74,7 @@ interface TokenItem {
                                         <span [attr.id]="id() + '.' + item.name" class="doc-option-name">
                                             {{ item.name }}
                                             <a (click)="navigate($event, item.name)" class="doc-option-link">
-                                                <i class="pi pi-link"></i>
+                                                <svg pIcon [icon]="link"></svg>
                                             </a>
                                         </span>
                                     </td>
@@ -95,6 +97,8 @@ interface TokenItem {
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppDocThemingTable {
+    link = link;
+
     private configService = inject(AppConfigService);
     private location = inject(Location);
 

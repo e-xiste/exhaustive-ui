@@ -14,16 +14,18 @@ import { OverlayBadgeModule } from '@exhaustive-ui/core/overlaybadge';
 import { ProgressBar } from '@exhaustive-ui/core/progressbar';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { Tag } from '@exhaustive-ui/core/tag';
+import { bookmark, bookmarkSolid, chevronLeft, chevronRight, envelope, exclamationCircle, file, fileImport, filter, inbox, infoCircle, plus, refresh, search as searchIcon, send, star, tag as tagIcon, trash } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'inbox-app',
     standalone: true,
-    imports: [CommonModule, RouterModule, FormsModule, DividerModule, AvatarModule, IconField, InputIcon, ButtonModule, TableModule, InputTextModule, MenuModule, Tag, ProgressBar, Checkbox, OverlayBadgeModule],
+    imports: [SvgIcon, CommonModule, RouterModule, FormsModule, DividerModule, AvatarModule, IconField, InputIcon, ButtonModule, TableModule, InputTextModule, MenuModule, Tag, ProgressBar, Checkbox, OverlayBadgeModule],
     template: `
         <div class="w-64 h-full overflow-hidden border border-surface rounded-2xl flex flex-col">
             <div class="flex items-center justify-between gap-2 p-4 border-b border-surface">
                 <div class="text-xl font-medium leading-7 text-color">Mails</div>
-                <p-button icon="pi pi-plus" ariaLabel="Compose mail" styleClass="w-8 h-8" />
+                <p-button [icon]="plus" ariaLabel="Compose mail" styleClass="w-8 h-8" />
             </div>
             <div class="flex-1 flex flex-col overflow-auto justify-between gap-4 pt-4 pb-4 px-4">
                 <div class="flex-1 overflow-auto flex flex-col gap-2">
@@ -42,7 +44,7 @@ import { Tag } from '@exhaustive-ui/core/tag';
                             }"
                             class="px-4 py-2 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-emphasis transition-all"
                         >
-                            <i [class]="nav.icon"></i>
+                            <svg pIcon [icon]="nav.icon"></svg>
                             <span class="font-medium">{{ nav.name }}</span>
                         </button>
                     </div>
@@ -66,23 +68,23 @@ import { Tag } from '@exhaustive-ui/core/tag';
                     <div class="flex xl:items-center justify-between gap-2 flex-col xl:flex-row">
                         <div class="flex items-center gap-2">
                             <p-checkbox [binary]="true" ariaLabel="Select all mails" class="mr-1" />
-                            <p-button icon="pi pi-envelope" ariaLabel="Mark as read" outlined severity="secondary" />
-                            <p-button icon="pi pi-exclamation-circle" ariaLabel="Report spam" outlined severity="secondary" />
-                            <p-button icon="pi pi-tag" ariaLabel="Add label" outlined severity="secondary" />
-                            <p-button icon="pi pi-inbox" label="Archive" outlined severity="secondary" />
-                            <p-button icon="pi pi-trash" label="Trash" outlined severity="secondary" />
+                            <p-button [icon]="envelope" ariaLabel="Mark as read" outlined severity="secondary" />
+                            <p-button [icon]="exclamationCircle" ariaLabel="Report spam" outlined severity="secondary" />
+                            <p-button [icon]="tagIcon" ariaLabel="Add label" outlined severity="secondary" />
+                            <p-button [icon]="inbox" label="Archive" outlined severity="secondary" />
+                            <p-button [icon]="trash" label="Trash" outlined severity="secondary" />
                         </div>
                         <div class="flex items-center gap-2">
                             <p-icon-field iconPosition="left" class="w-6/12 xl:max-w-36">
-                                <p-input-icon class="pi pi-search"></p-input-icon>
+                                <p-input-icon [icon]="searchIcon"></p-input-icon>
                                 <input type="text" pInputText [(ngModel)]="search" placeholder="Search" aria-label="Search mails" class="w-full" />
                             </p-icon-field>
-                            <p-button icon="pi pi-filter" ariaLabel="Filter" outlined severity="secondary" />
+                            <p-button [icon]="filter" ariaLabel="Filter" outlined severity="secondary" />
                             <p-divider layout="vertical" class="m-0" />
-                            <p-button icon="pi pi-refresh" ariaLabel="Refresh" outlined severity="secondary" />
+                            <p-button [icon]="refresh" ariaLabel="Refresh" outlined severity="secondary" />
                             <p-button label="1 of 15" class="whitespace-nowrap!" outlined severity="secondary" />
-                            <p-button icon="pi pi-chevron-left" ariaLabel="Previous page" outlined severity="secondary" />
-                            <p-button icon="pi pi-chevron-right" ariaLabel="Next page" outlined severity="secondary" />
+                            <p-button [icon]="chevronLeft" ariaLabel="Previous page" outlined severity="secondary" />
+                            <p-button [icon]="chevronRight" ariaLabel="Next page" outlined severity="secondary" />
                         </div>
                     </div>
                 </ng-template>
@@ -94,7 +96,7 @@ import { Tag } from '@exhaustive-ui/core/tag';
 
                         <td style="width: 1rem; padding: 0.5rem">
                             <button type="button" class="block cursor-pointer" [attr.aria-label]="'Bookmark mail from ' + data.name" [attr.aria-pressed]="!!data.bookmarked" (click)="$event.stopPropagation(); data.bookmarked = !data.bookmarked">
-                                <i [ngClass]="data.bookmarked ? 'pi pi-bookmark-fill' : 'pi pi-bookmark'"></i>
+                                <i [ngClass]="data.bookmarked ? bookmarkSolid : bookmark"></i>
                             </button>
                         </td>
                         <td>
@@ -139,6 +141,20 @@ import { Tag } from '@exhaustive-ui/core/tag';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InboxApp {
+    bookmark = bookmark;
+    bookmarkSolid = bookmarkSolid;
+    plus = plus;
+    envelope = envelope;
+    exclamationCircle = exclamationCircle;
+    tagIcon = tagIcon;
+    inbox = inbox;
+    trash = trash;
+    searchIcon = searchIcon;
+    filter = filter;
+    refresh = refresh;
+    chevronLeft = chevronLeft;
+    chevronRight = chevronRight;
+
     search: string | undefined;
 
     activeInboxNav: string = 'Inbox';
@@ -166,23 +182,23 @@ export class InboxApp {
             {
                 title: 'Navigation',
                 navs: [
-                    { name: 'Inbox', icon: 'pi pi-inbox' },
-                    { name: 'Starry', icon: 'pi pi-star' },
-                    { name: 'Drafts', icon: 'pi pi-file-o' },
-                    { name: 'Important', icon: 'pi pi-file-import' },
-                    { name: 'Sent', icon: 'pi pi-send' },
-                    { name: 'Archive', icon: 'pi pi-inbox' },
-                    { name: 'Spam', icon: 'pi pi-info-circle' },
-                    { name: 'Trash', icon: 'pi pi-trash' }
+                    { name: 'Inbox', icon: inbox },
+                    { name: 'Starry', icon: star },
+                    { name: 'Drafts', icon: file },
+                    { name: 'Important', icon: fileImport },
+                    { name: 'Sent', icon: send },
+                    { name: 'Archive', icon: inbox },
+                    { name: 'Spam', icon: infoCircle },
+                    { name: 'Trash', icon: trash }
                 ]
             },
             {
                 title: 'Other',
                 navs: [
-                    { name: 'Security', icon: 'pi pi-tag' },
-                    { name: 'Update', icon: 'pi pi-tag' },
-                    { name: 'Marketing', icon: 'pi pi-tag' },
-                    { name: 'HR', icon: 'pi pi-tag' }
+                    { name: 'Security', icon: tagIcon },
+                    { name: 'Update', icon: tagIcon },
+                    { name: 'Marketing', icon: tagIcon },
+                    { name: 'HR', icon: tagIcon }
                 ]
             }
         ];

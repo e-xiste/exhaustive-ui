@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DrawerModule } from '@exhaustive-ui/core/drawer';
+import { windowMaximize } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'fullscreen-doc',
@@ -20,11 +21,13 @@ import { DrawerModule } from '@exhaustive-ui/core/drawer';
                     consequat.
                 </p>
             </p-drawer>
-            <p-button (click)="visible = true" icon="pi pi-window-maximize" ariaLabel="Open full screen drawer" />
+            <p-button (click)="visible = true" [icon]="windowMaximize" ariaLabel="Open full screen drawer" />
         </div>
         <app-code></app-code>
     `
 })
 export class FullScreenDoc {
+    windowMaximize = windowMaximize;
+
     visible: boolean = false;
 }

@@ -11,6 +11,7 @@ import { InputIconModule } from '@exhaustive-ui/core/inputicon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { SelectButtonModule } from '@exhaustive-ui/core/selectbutton';
 import { TreeTableModule } from '@exhaustive-ui/core/treetable';
+import { search as searchIcon } from '@exhaustive-ui/icons/round';
 
 interface Column {
     field: string;
@@ -37,7 +38,7 @@ interface Column {
                     <ng-template #caption>
                         <div class="flex justify-end items-center">
                             <p-icon-field>
-                                <p-input-icon class="pi pi-search" />
+                                <p-input-icon [icon]="searchIcon" />
                                 <input type="text" pInputText placeholder="Global Search" (input)="tt.filterGlobal($event.target.value, 'contains')" />
                             </p-icon-field>
                         </div>
@@ -87,6 +88,8 @@ interface Column {
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FilterDoc {
+    searchIcon = searchIcon;
+
     filterMode = 'lenient';
 
     filterModes = [

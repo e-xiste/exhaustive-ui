@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TableModule } from '@exhaustive-ui/core/table';
+import { externalLink } from '@exhaustive-ui/icons/round';
 
 interface Column {
     field: string;
@@ -31,7 +32,7 @@ interface ExportColumn {
                 <p-table #dt [columns]="cols" [value]="products" [exportHeader]="'customExportHeader'" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #caption>
                         <div class="text-end pb-4">
-                            <p-button icon="pi pi-external-link" label="Export" (click)="dt.exportCSV()" />
+                            <p-button [icon]="externalLink" label="Export" (click)="dt.exportCSV()" />
                         </div>
                     </ng-template>
                     <ng-template #header let-columns>
@@ -55,6 +56,8 @@ interface ExportColumn {
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ExportDoc {
+    externalLink = externalLink;
+
     products!: Product[];
 
     selectedProducts!: Product[];

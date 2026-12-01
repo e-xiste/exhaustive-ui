@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { ChipModule } from '@exhaustive-ui/core/chip';
+import { calendar, cog, envelope, home } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'icon-doc',
@@ -9,15 +10,20 @@ import { ChipModule } from '@exhaustive-ui/core/chip';
     imports: [AppCode, AppDocSectionText, ChipModule],
     template: `
         <app-docsectiontext>
-            <p>A font icon next to the label can be displayed with the <i>icon</i> property.</p>
+            <p>An icon next to the label can be displayed with the <i>icon</i> property.</p>
         </app-docsectiontext>
         <div class="card flex items-center gap-2 flex-wrap">
-            <p-chip label="Apple" icon="pi pi-apple" />
-            <p-chip label="Facebook" icon="pi pi-facebook" />
-            <p-chip label="Google" icon="pi pi-google" />
-            <p-chip label="Microsoft" icon="pi pi-microsoft" [removable]="true" />
+            <p-chip label="Home" [icon]="home" />
+            <p-chip label="Settings" [icon]="cog" />
+            <p-chip label="Messages" [icon]="envelope" />
+            <p-chip label="Calendar" [icon]="calendar" [removable]="true" />
         </div>
         <app-code></app-code>
     `
 })
-export class IconDoc {}
+export class IconDoc {
+    home = home;
+    cog = cog;
+    envelope = envelope;
+    calendar = calendar;
+}

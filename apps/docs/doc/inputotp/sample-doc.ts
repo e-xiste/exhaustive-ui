@@ -5,11 +5,13 @@ import { InputOtpModule } from '@exhaustive-ui/core/inputotp';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { minus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'sample-doc',
     standalone: true,
-    imports: [CommonModule, FormsModule, InputOtpModule, ButtonModule, AppCodeModule, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, FormsModule, InputOtpModule, ButtonModule, AppCodeModule, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>A sample UI implementation with templating and additional elements.</p>
@@ -22,7 +24,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <ng-template #input let-token let-events="events" let-index="index">
                         <input type="text" [maxLength]="1" (input)="events.input($event)" (keydown)="events.keydown($event)" [attr.value]="token" class="custom-otp-input" [attr.aria-label]="'Digit ' + index" />
                         <div *ngIf="index === 3" class="px-4">
-                            <i class="pi pi-minus"></i>
+                            <svg pIcon [icon]="minus"></svg>
                         </div>
                     </ng-template>
                 </p-input-otp>
@@ -79,5 +81,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     ]
 })
 export class SampleDoc {
+    minus = minus;
+
     value: any;
 }

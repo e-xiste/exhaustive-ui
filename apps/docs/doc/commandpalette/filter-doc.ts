@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommandPaletteFilter, CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { download, filePlus, home, shoppingCart, users } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'filter-doc',
@@ -23,11 +24,11 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 })
 export class FilterDoc {
     items: CommandPaletteItem[] = [
-        { label: 'Go to Dashboard', icon: 'pi pi-home', keywords: ['home', 'overview'] },
-        { label: 'Go to Orders', icon: 'pi pi-shopping-cart', keywords: ['sales', 'purchases'] },
-        { label: 'Go to Customers', icon: 'pi pi-users', keywords: ['clients', 'accounts'] },
-        { label: 'Create Invoice', icon: 'pi pi-file-plus', keywords: ['bill', 'sales'] },
-        { label: 'Export Report', icon: 'pi pi-download', keywords: ['csv', 'excel'] }
+        { label: 'Go to Dashboard', icon: home, keywords: ['home', 'overview'] },
+        { label: 'Go to Orders', icon: shoppingCart, keywords: ['sales', 'purchases'] },
+        { label: 'Go to Customers', icon: users, keywords: ['clients', 'accounts'] },
+        { label: 'Create Invoice', icon: filePlus, keywords: ['bill', 'sales'] },
+        { label: 'Export Report', icon: download, keywords: ['csv', 'excel'] }
     ];
 
     filter: CommandPaletteFilter = (item, query) => {

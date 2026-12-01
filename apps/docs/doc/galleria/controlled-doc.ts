@@ -5,6 +5,7 @@ import { GalleriaModule } from '@exhaustive-ui/core/galleria';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { minus, plus } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'controlled-doc',
@@ -16,8 +17,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card">
             <div class="mb-4">
-                <p-button type="button" icon="pi pi-minus" ariaLabel="Previous image" (click)="prev()" />
-                <p-button type="button" icon="pi pi-plus" ariaLabel="Next image" (click)="next()" severity="secondary" styleClass="ml-2" />
+                <p-button type="button" [icon]="minus" ariaLabel="Previous image" (click)="prev()" />
+                <p-button type="button" [icon]="plus" ariaLabel="Next image" (click)="next()" severity="secondary" styleClass="ml-2" />
             </div>
             <p-galleria [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5" [(activeIndex)]="activeIndex">
                 <ng-template #item let-item>
@@ -32,6 +33,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class ControlledDoc implements OnInit {
+    minus = minus;
+    plus = plus;
+
     private photoService = inject(PhotoService);
 
     images = model([]);

@@ -9,6 +9,7 @@ import { RouterModule } from '@angular/router';
 import { DataViewModule } from '@exhaustive-ui/core/dataview';
 import { SelectButtonModule } from '@exhaustive-ui/core/selectbutton';
 import { SkeletonModule } from '@exhaustive-ui/core/skeleton';
+import { bars, table } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'loading-doc',
@@ -25,7 +26,7 @@ import { SkeletonModule } from '@exhaustive-ui/core/skeleton';
                     <div class="flex justify-end">
                         <p-select-button [(ngModel)]="layout" [options]="options" [allowEmpty]="false">
                             <ng-template #item let-option>
-                                <i [class]="option === 'list' ? 'pi pi-bars' : 'pi pi-table'"></i>
+                                <i [class]="option === 'list' ? bars : table"></i>
                             </ng-template>
                         </p-select-button>
                     </div>
@@ -81,6 +82,8 @@ import { SkeletonModule } from '@exhaustive-ui/core/skeleton';
     `
 })
 export class LoadingDoc {
+    bars = bars;
+    table = table;
     layout: 'grid' | 'list' = 'grid';
 
     products = signal<any>([]);

@@ -3,11 +3,13 @@ import { CopyButtonModule } from '@exhaustive-ui/core/copybutton';
 import type { CopyButtonCopyEvent, CopyButtonErrorEvent } from '@exhaustive-ui/core/copybutton';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { clone, thumbsUp } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'feedback-doc',
     standalone: true,
-    imports: [CopyButtonModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CopyButtonModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -22,7 +24,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <p-copy-button [value]="failing" severity="danger" variant="outlined" [labels]="{ copy: 'Copy (always fails)' }" (copyError)="log('copyError', $event)" />
                 <p-copy-button value="Custom icon" variant="text">
                     <ng-template #icon let-state let-iconClass="class">
-                        <i [class]="iconClass + ' pi ' + (state === 'copied' ? 'pi-thumbs-up' : 'pi-clone')" aria-hidden="true"></i>
+                        <svg pIcon [icon]="state === 'copied' ? thumbsUp : clone" [class]="iconClass"></svg>
                     </ng-template>
                 </p-copy-button>
             </div>
@@ -36,6 +38,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class FeedbackDoc {
+    thumbsUp = thumbsUp;
+    clone = clone;
     events: { id: number; text: string }[] = [];
 
     private id = 0;

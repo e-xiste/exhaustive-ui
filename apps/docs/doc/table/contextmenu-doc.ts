@@ -9,6 +9,7 @@ import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { search, times } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'contextmenu-doc',
@@ -69,8 +70,8 @@ export class ContextMenuDoc {
         });
 
         this.items = [
-            { label: 'View', icon: 'pi pi-fw pi-search', command: () => this.viewProduct(this.selectedProduct) },
-            { label: 'Delete', icon: 'pi pi-fw pi-times', command: () => this.deleteProduct(this.selectedProduct) }
+            { label: 'View', icon: search, command: () => this.viewProduct(this.selectedProduct) },
+            { label: 'Delete', icon: times, command: () => this.deleteProduct(this.selectedProduct) }
         ];
     }
 

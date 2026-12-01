@@ -4,11 +4,13 @@ import { BreadcrumbModule } from '@exhaustive-ui/core/breadcrumb';
 import { RouterModule } from '@angular/router';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { book, calculator, home as homeIcon, shoppingBag, sitemap, wallet } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [BreadcrumbModule, RouterModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, BreadcrumbModule, RouterModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>Custom content can be placed inside the items using the <i>item</i> template. The divider between the items has its own <i>separator</i> template.</p>
@@ -17,7 +19,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p-breadcrumb [model]="items" [home]="home">
                 <ng-template #item let-item>
                     <a class="cursor-pointer" [routerLink]="item.url">
-                        <i [class]="item.icon"></i>
+                        <svg pIcon [icon]="item.icon"></svg>
                     </a>
                 </ng-template>
                 <ng-template #separator> / </ng-template>
@@ -32,8 +34,8 @@ export class TemplateDoc implements OnInit {
     home: MenuItem | undefined;
 
     ngOnInit() {
-        this.items = [{ icon: 'pi pi-sitemap' }, { icon: 'pi pi-book' }, { icon: 'pi pi-wallet' }, { icon: 'pi pi-shopping-bag' }, { icon: 'pi pi-calculator' }];
+        this.items = [{ icon: sitemap }, { icon: book }, { icon: wallet }, { icon: shoppingBag }, { icon: calculator }];
 
-        this.home = { icon: 'pi pi-home' };
+        this.home = { icon: homeIcon };
     }
 }

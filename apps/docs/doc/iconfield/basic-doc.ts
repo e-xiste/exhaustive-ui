@@ -4,11 +4,13 @@ import { InputIconModule } from '@exhaustive-ui/core/inputicon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { search, spinner } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'basic-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCodeModule, IconFieldModule, InputIconModule, InputTextModule],
+    imports: [SvgIcon, AppDocSectionText, AppCodeModule, IconFieldModule, InputIconModule, InputTextModule],
     template: `
         <app-docsectiontext>
             <p>
@@ -18,15 +20,18 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex flex-wrap justify-center gap-4">
             <p-icon-field>
-                <p-input-icon class="pi pi-search" />
+                <p-input-icon [icon]="search" />
                 <input type="text" pInputText placeholder="Search" />
             </p-icon-field>
             <p-icon-field>
                 <input type="text" pInputText aria-label="Username" />
-                <p-input-icon class="pi pi-spinner pi-spin" />
+                <p-input-icon><svg pIcon [icon]="spinner" spin></svg></p-input-icon>
             </p-icon-field>
         </div>
         <app-code></app-code>
     `
 })
-export class BasicDoc {}
+export class BasicDoc {
+    search = search;
+    spinner = spinner;
+}

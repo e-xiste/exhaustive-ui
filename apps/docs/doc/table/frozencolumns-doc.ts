@@ -8,6 +8,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/
 import { FormsModule } from '@angular/forms';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { ToggleButtonModule } from '@exhaustive-ui/core/togglebutton';
+import { lock, lockOpen } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'frozencolumns-doc',
@@ -18,7 +19,7 @@ import { ToggleButtonModule } from '@exhaustive-ui/core/togglebutton';
         </app-docsectiontext>
         <p-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-toggle-button [(ngModel)]="balanceFrozen" [onIcon]="'pi pi-lock'" offIcon="pi pi-lock-open" [onLabel]="'Balance'" offLabel="Balance" />
+                <p-toggle-button [(ngModel)]="balanceFrozen" [onIcon]="lock" [offIcon]="lockOpen" [onLabel]="'Balance'" offLabel="Balance" />
 
                 <p-table [value]="customers" [scrollable]="true" scrollHeight="400px" class="mt-4">
                     <ng-template #header>
@@ -56,6 +57,9 @@ import { ToggleButtonModule } from '@exhaustive-ui/core/togglebutton';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FrozenColumnsDoc {
+    lock = lock;
+    lockOpen = lockOpen;
+
     balanceFrozen: boolean = false;
 
     customers!: Customer[];

@@ -4,6 +4,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { DrawerModule } from '@exhaustive-ui/core/drawer';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { FormsModule } from '@angular/forms';
+import { arrowDown, arrowLeft, arrowRight, arrowUp } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'position-doc',
@@ -42,16 +43,21 @@ import { FormsModule } from '@angular/forms';
                 </p>
             </p-drawer>
             <div class="flex gap-2 justify-center">
-                <p-button type="button" (click)="visible1 = true" icon="pi pi-arrow-right" ariaLabel="Open left drawer" />
-                <p-button type="button" (click)="visible2 = true" icon="pi pi-arrow-left" ariaLabel="Open right drawer" />
-                <p-button type="button" (click)="visible3 = true" icon="pi pi-arrow-down" ariaLabel="Open top drawer" />
-                <p-button type="button" (click)="visible4 = true" icon="pi pi-arrow-up" ariaLabel="Open bottom drawer" />
+                <p-button type="button" (click)="visible1 = true" [icon]="arrowRight" ariaLabel="Open left drawer" />
+                <p-button type="button" (click)="visible2 = true" [icon]="arrowLeft" ariaLabel="Open right drawer" />
+                <p-button type="button" (click)="visible3 = true" [icon]="arrowDown" ariaLabel="Open top drawer" />
+                <p-button type="button" (click)="visible4 = true" [icon]="arrowUp" ariaLabel="Open bottom drawer" />
             </div>
         </div>
         <app-code></app-code>
     `
 })
 export class PositionDoc {
+    arrowRight = arrowRight;
+    arrowLeft = arrowLeft;
+    arrowDown = arrowDown;
+    arrowUp = arrowUp;
+
     visible1: boolean = false;
 
     visible2: boolean = false;

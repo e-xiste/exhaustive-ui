@@ -3,6 +3,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
 import { StepperModule } from '@exhaustive-ui/core/stepper';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { arrowLeft, arrowRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'linear-doc',
@@ -26,7 +27,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-sm bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content I</div>
                             </div>
                             <div class="flex pt-6 justify-end">
-                                <p-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(2)" />
+                                <p-button label="Next" [icon]="arrowRight" iconPos="right" (onClick)="activateCallback(2)" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -37,8 +38,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-sm bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content II</div>
                             </div>
                             <div class="flex pt-6 justify-between">
-                                <p-button label="Back" severity="secondary" icon="pi pi-arrow-left" (onClick)="activateCallback(1)" />
-                                <p-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(3)" />
+                                <p-button label="Back" severity="secondary" [icon]="arrowLeft" (onClick)="activateCallback(1)" />
+                                <p-button label="Next" [icon]="arrowRight" iconPos="right" (onClick)="activateCallback(3)" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -49,7 +50,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-sm bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content III</div>
                             </div>
                             <div class="flex pt-6 justify-start">
-                                <p-button label="Back" icon="pi pi-arrow-left" iconPos="right" (onClick)="activateCallback(2)" />
+                                <p-button label="Back" [icon]="arrowLeft" iconPos="right" (onClick)="activateCallback(2)" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -59,4 +60,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
         <app-code></app-code>
     `
 })
-export class LinearDoc {}
+export class LinearDoc {
+    arrowRight = arrowRight;
+    arrowLeft = arrowLeft;
+}

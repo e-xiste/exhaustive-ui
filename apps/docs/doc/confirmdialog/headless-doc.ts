@@ -6,11 +6,13 @@ import { ConfirmationService, MessageService } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ConfirmDialogModule } from '@exhaustive-ui/core/confirmdialog';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { question } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'headless-doc',
     standalone: true,
-    imports: [CommonModule, ConfirmDialogModule, ToastModule, ButtonModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, ConfirmDialogModule, ToastModule, ButtonModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p><i>Headless</i> mode allows you to customize the entire user interface instead of the default elements.</p>
@@ -22,7 +24,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
                     @if (message) {
                         <div class="flex flex-col items-center p-8 bg-surface-0 dark:bg-surface-900 rounded-sm">
                             <div class="rounded-full bg-primary text-primary-contrast inline-flex justify-center items-center h-24 w-24 -mt-20">
-                                <i class="pi pi-question text-5xl!"></i>
+                                <svg pIcon [icon]="question" class="text-5xl!"></svg>
                             </div>
                             <span class="font-bold text-2xl block mb-2 mt-6">{{ message.header }}</span>
                             <p class="mb-0">{{ message.message }}</p>
@@ -41,6 +43,8 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
     providers: [ConfirmationService, MessageService]
 })
 export class HeadlessDoc {
+    question = question;
+
     constructor(
         private confirmationService: ConfirmationService,
         private messageService: MessageService

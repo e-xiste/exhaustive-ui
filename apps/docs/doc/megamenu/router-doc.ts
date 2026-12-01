@@ -4,6 +4,7 @@ import { MegaMenuItem } from '@exhaustive-ui/core/api';
 import { MegaMenuModule } from '@exhaustive-ui/core/megamenu';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { home, link, palette } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'router-doc',
@@ -28,7 +29,7 @@ export class RouterDoc implements OnInit {
         this.items = [
             {
                 label: 'Router',
-                icon: 'pi pi-palette',
+                icon: palette,
                 items: [
                     [
                         {
@@ -40,14 +41,14 @@ export class RouterDoc implements OnInit {
             },
             {
                 label: 'Programmatic',
-                icon: 'pi pi-link',
+                icon: link,
                 command: () => {
                     this.router.navigate(['/installation']);
                 }
             },
             {
                 label: 'External',
-                icon: 'pi pi-home',
+                icon: home,
                 items: [
                     [
                         {

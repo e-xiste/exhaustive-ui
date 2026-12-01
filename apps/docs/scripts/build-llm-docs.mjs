@@ -101,12 +101,6 @@ const GUIDE_PAGES = [
         description: 'Theming ExhaustiveUI with alternative styling approaches.'
     },
     {
-        route: 'icons',
-        docPath: 'icons',
-        title: 'Icons',
-        description: 'OpenNG Icons is the default icon library of ExhaustiveUI with over 250 open source icons.'
-    },
-    {
         route: 'customicons',
         docPath: 'customicons',
         title: 'Custom Icons',

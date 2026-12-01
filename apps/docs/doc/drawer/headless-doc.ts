@@ -8,11 +8,13 @@ import { FormsModule } from '@angular/forms';
 import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
+import { bars, bookmark, calendar, chartBar, chartLine, chevronDown, cog, comments, folder, home, search, table, times, users } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'headless-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText, DrawerModule, ButtonModule, FormsModule, AvatarModule, RippleModule, StyleClassModule],
+    imports: [SvgIcon, AppCode, AppDocSectionText, DrawerModule, ButtonModule, FormsModule, AvatarModule, RippleModule, StyleClassModule],
     template: `
         <app-docsectiontext>
             <p><i>Headless</i> mode allows you to customize the entire user interface instead of the default elements.</p>
@@ -55,7 +57,7 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                 <span class="font-semibold text-2xl text-primary">Your Logo</span>
                             </span>
                             <span>
-                                <p-button type="button" (click)="closeCallback($event)" icon="pi pi-times" ariaLabel="Close" rounded="true" outlined="true" styleClass="h-8 w-8"></p-button>
+                                <p-button type="button" (click)="closeCallback($event)" [icon]="times" ariaLabel="Close" rounded="true" outlined="true" styleClass="h-8 w-8"></p-button>
                             </span>
                         </div>
                         <div class="overflow-y-auto">
@@ -71,18 +73,18 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                         class="p-4 flex items-center justify-between text-surface-600 dark:text-surface-200 cursor-pointer p-ripple"
                                     >
                                         <span class="font-medium">FAVORITES</span>
-                                        <i class="pi pi-chevron-down"></i>
+                                        <svg pIcon [icon]="chevronDown"></svg>
                                     </div>
                                     <ul class="list-none p-0 m-0 overflow-hidden">
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-home mr-2"></i>
+                                                <svg pIcon [icon]="home" class="mr-2"></svg>
                                                 <span class="font-medium">Dashboard</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-bookmark mr-2"></i>
+                                                <svg pIcon [icon]="bookmark" class="mr-2"></svg>
                                                 <span class="font-medium">Bookmarks</span>
                                             </a>
                                         </li>
@@ -96,9 +98,9 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                                 leaveActiveClass="animate-slideup"
                                                 class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
                                             >
-                                                <i class="pi pi-chart-line mr-2"></i>
+                                                <svg pIcon [icon]="chartLine" class="mr-2"></svg>
                                                 <span class="font-medium">Reports</span>
-                                                <i class="pi pi-chevron-down ml-auto"></i>
+                                                <svg pIcon [icon]="chevronDown" class="ml-auto"></svg>
                                             </a>
                                             <ul class="list-none py-0 pl-4 pr-0 m-0 hidden overflow-y-hidden transition-all duration-400 ease-in-out">
                                                 <li>
@@ -111,9 +113,9 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                                         leaveActiveClass="animate-slideup"
                                                         class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
                                                     >
-                                                        <i class="pi pi-chart-line mr-2"></i>
+                                                        <svg pIcon [icon]="chartLine" class="mr-2"></svg>
                                                         <span class="font-medium">Revenue</span>
-                                                        <i class="pi pi-chevron-down ml-auto"></i>
+                                                        <svg pIcon [icon]="chevronDown" class="ml-auto"></svg>
                                                     </a>
                                                     <ul class="list-none py-0 pl-4 pr-0 m-0 hidden overflow-y-hidden transition-all duration-400 ease-in-out">
                                                         <li>
@@ -121,7 +123,7 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                                                 pRipple
                                                                 class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
                                                             >
-                                                                <i class="pi pi-table mr-2"></i>
+                                                                <svg pIcon [icon]="table" class="mr-2"></svg>
                                                                 <span class="font-medium">View</span>
                                                             </a>
                                                         </li>
@@ -130,7 +132,7 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                                                 pRipple
                                                                 class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
                                                             >
-                                                                <i class="pi pi-search mr-2"></i>
+                                                                <svg pIcon [icon]="search" class="mr-2"></svg>
                                                                 <span class="font-medium">Search</span>
                                                             </a>
                                                         </li>
@@ -138,7 +140,7 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                                 </li>
                                                 <li>
                                                     <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                        <i class="pi pi-chart-line mr-2"></i>
+                                                        <svg pIcon [icon]="chartLine" class="mr-2"></svg>
                                                         <span class="font-medium">Expenses</span>
                                                     </a>
                                                 </li>
@@ -146,26 +148,26 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-users mr-2"></i>
+                                                <svg pIcon [icon]="users" class="mr-2"></svg>
                                                 <span class="font-medium">Team</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-comments mr-2"></i>
+                                                <svg pIcon [icon]="comments" class="mr-2"></svg>
                                                 <span class="font-medium">Messages</span>
                                                 <span class="inline-flex items-center justify-center ml-auto bg-primary text-primary-contrast rounded-full" style="min-width: 1.5rem; height: 1.5rem">3</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-calendar mr-2"></i>
+                                                <svg pIcon [icon]="calendar" class="mr-2"></svg>
                                                 <span class="font-medium">Calendar</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-cog mr-2"></i>
+                                                <svg pIcon [icon]="cog" class="mr-2"></svg>
                                                 <span class="font-medium">Settings</span>
                                             </a>
                                         </li>
@@ -184,24 +186,24 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                         class="p-4 flex items-center justify-between text-surface-600 dark:text-surface-200 cursor-pointer p-ripple"
                                     >
                                         <span class="font-medium">APPLICATION</span>
-                                        <i class="pi pi-chevron-down"></i>
+                                        <svg pIcon [icon]="chevronDown"></svg>
                                     </div>
                                     <ul class="list-none p-0 m-0 overflow-hidden">
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-folder mr-2"></i>
+                                                <svg pIcon [icon]="folder" class="mr-2"></svg>
                                                 <span class="font-medium">Projects</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-chart-bar mr-2"></i>
+                                                <svg pIcon [icon]="chartBar" class="mr-2"></svg>
                                                 <span class="font-medium">Performance</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-cog mr-2"></i>
+                                                <svg pIcon [icon]="cog" class="mr-2"></svg>
                                                 <span class="font-medium">Settings</span>
                                             </a>
                                         </li>
@@ -219,12 +221,27 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                     </div>
                 </ng-template>
             </p-drawer>
-            <p-button (click)="visible = true" icon="pi pi-bars" ariaLabel="Open menu" />
+            <p-button (click)="visible = true" [icon]="bars" ariaLabel="Open menu" />
         </div>
         <app-code></app-code>
     `
 })
 export class HeadlessDoc {
+    times = times;
+    chevronDown = chevronDown;
+    home = home;
+    bookmark = bookmark;
+    chartLine = chartLine;
+    table = table;
+    search = search;
+    users = users;
+    comments = comments;
+    calendar = calendar;
+    cog = cog;
+    folder = folder;
+    chartBar = chartBar;
+    bars = bars;
+
     @ViewChild('drawerRef') drawerRef!: Drawer;
 
     closeCallback(e): void {

@@ -7,17 +7,19 @@ import { InputGroupAddonModule } from '@exhaustive-ui/core/inputgroupaddon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { angleDown, copy, shareAlt, users } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'basic-doc',
     standalone: true,
-    imports: [CommonModule, PopoverModule, ButtonModule, InputGroupModule, InputGroupAddonModule, InputTextModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, PopoverModule, ButtonModule, InputGroupModule, InputGroupAddonModule, InputTextModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>Popover is accessed via its reference and visibility is controlled using <i>toggle</i>, <i>show</i> and <i>hide</i> methods with an event of the target.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-button (click)="op.toggle($event)" icon="pi pi-share-alt" label="Share" />
+            <p-button (click)="op.toggle($event)" [icon]="shareAlt" label="Share" />
             <p-popover #op>
                 <div class="flex flex-col gap-4 w-100">
                     <div>
@@ -25,7 +27,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                         <p-input-group>
                             <input pInputText aria-label="Share link" value="https://exhaustive-ui.com/s/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-100" />
                             <p-input-group-addon>
-                                <i class="pi pi-copy"></i>
+                                <svg pIcon [icon]="copy"></svg>
                             </p-input-group-addon>
                         </p-input-group>
                     </div>
@@ -35,7 +37,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                             <p-input-group>
                                 <input pInputText aria-label="Member email" disabled />
                                 <button pButton>
-                                    <i class="pi pi-users" pButtonIcon></i>
+                                    <svg pIcon [icon]="users" pButtonIcon></svg>
                                     <span pButtonLabel>Invite</span>
                                 </button>
                             </p-input-group>
@@ -53,7 +55,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                                     </div>
                                     <div class="flex items-center gap-2 text-muted-color ml-auto text-sm">
                                         <span>{{ member.role }}</span>
-                                        <i class="pi pi-angle-down"></i>
+                                        <svg pIcon [icon]="angleDown"></svg>
                                     </div>
                                 </li>
                             }
@@ -66,6 +68,11 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class BasicDoc {
+    shareAlt = shareAlt;
+    copy = copy;
+    users = users;
+    angleDown = angleDown;
+
     members = [
         { name: 'Amy Elsner', image: 'amyelsner.png', email: 'amy@email.com', role: 'Owner' },
         { name: 'Bernardo Dominic', image: 'bernardodominic.png', email: 'bernardo@email.com', role: 'Editor' },

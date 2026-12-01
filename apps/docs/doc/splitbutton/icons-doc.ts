@@ -4,6 +4,7 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { SplitButtonModule } from '@exhaustive-ui/core/splitbutton';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { check, cog, powerOff, refresh, times } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'icons-doc',
@@ -15,27 +16,30 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
         </app-docsectiontext>
         <div class="card flex justify-center">
             <p-toast />
-            <p-split-button label="Save" icon="pi pi-check" dropdownIcon="pi pi-cog" [model]="items" />
+            <p-split-button label="Save" [icon]="check" [dropdownIcon]="cog" [model]="items" />
         </div>
         <app-code></app-code>
     `,
     providers: [MessageService]
 })
 export class IconsDoc {
+    check = check;
+    cog = cog;
+
     items: MenuItem[];
 
     constructor(private messageService: MessageService) {
         this.items = [
             {
                 label: 'Update',
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Updated', detail: 'Data Updated', life: 3000 });
                 }
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-times',
+                icon: times,
                 command: () => {
                     this.messageService.add({ severity: 'warn', summary: 'Delete', detail: 'Data Deleted', life: 3000 });
                 }
@@ -45,7 +49,7 @@ export class IconsDoc {
             },
             {
                 label: 'Quit',
-                icon: 'pi pi-power-off',
+                icon: powerOff,
                 command: () => {
                     window.open('https://angular.io/', '_blank');
                 }

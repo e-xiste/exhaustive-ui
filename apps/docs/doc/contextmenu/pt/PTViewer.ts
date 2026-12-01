@@ -2,6 +2,7 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
+import { comment, copy, fileEdit, send, shareAlt } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'contextmenu-pt-viewer',
@@ -18,26 +19,26 @@ export class PTViewer {
     items = [
         {
             label: 'Copy',
-            icon: 'pi pi-copy'
+            icon: copy
         },
         {
             label: 'Rename',
-            icon: 'pi pi-file-edit'
+            icon: fileEdit
         },
         {
             separator: true
         },
         {
             label: 'Share',
-            icon: 'pi pi-share-alt',
+            icon: shareAlt,
             items: [
                 {
                     label: 'Facebook',
-                    icon: 'pi pi-facebook'
+                    icon: send
                 },
                 {
                     label: 'Twitter',
-                    icon: 'pi pi-twitter'
+                    icon: comment
                 }
             ]
         }

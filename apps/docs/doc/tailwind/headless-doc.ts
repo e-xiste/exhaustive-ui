@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DialogModule } from '@exhaustive-ui/core/dialog';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { user } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'headless-doc',
@@ -14,7 +15,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
             <p>A headless ExhaustiveUI dialog with a custom UI.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-button (click)="showDialog()" icon="pi pi-user" label="Login" />
+            <p-button (click)="showDialog()" [icon]="user" label="Login" />
             <p-dialog maskStyleClass="backdrop-blur-xs" [(visible)]="visible" styleClass="border-0! bg-transparent!">
                 <ng-template #headless>
                     <div class="flex flex-col px-8 py-8 gap-6 rounded-2xl" style="border-radius: 12px; background-image: radial-gradient(circle at left top, var(--p-primary-400), var(--p-primary-700))">
@@ -67,6 +68,8 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
     `
 })
 export class HeadlessDoc {
+    user = user;
+
     visible: boolean = false;
 
     showDialog() {

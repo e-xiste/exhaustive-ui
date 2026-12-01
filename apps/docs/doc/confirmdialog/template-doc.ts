@@ -6,11 +6,13 @@ import { ConfirmationService, MessageService } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ConfirmDialogModule } from '@exhaustive-ui/core/confirmdialog';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { check, exclamationCircle, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [CommonModule, ConfirmDialogModule, ToastModule, ButtonModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, ConfirmDialogModule, ToastModule, ButtonModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -28,7 +30,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
                 <ng-template #message let-message>
                     @if (message) {
                         <div class="flex flex-col items-center w-full gap-4 border-b border-surface-200 dark:border-surface-700">
-                            <i [ngClass]="message.icon" class="text-6xl! text-primary-500"></i>
+                            <svg pIcon [icon]="message.icon" class="text-6xl! text-primary-500"></svg>
                             <p>{{ message.message }}</p>
                         </div>
                     }
@@ -50,16 +52,16 @@ export class TemplateDoc {
         this.confirmationService.confirm({
             header: 'Confirmation',
             message: 'Please confirm to proceed moving forward.',
-            icon: 'pi pi-exclamation-circle',
+            icon: exclamationCircle,
             rejectButtonProps: {
                 label: 'Cancel',
-                icon: 'pi pi-times',
+                icon: times,
                 variant: 'outlined',
                 size: 'small'
             },
             acceptButtonProps: {
                 label: 'Save',
-                icon: 'pi pi-check',
+                icon: check,
                 size: 'small'
             },
             accept: () => {

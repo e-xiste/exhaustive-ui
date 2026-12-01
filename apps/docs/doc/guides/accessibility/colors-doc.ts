@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { checkCircle, timesCircle } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'colors-doc',
     standalone: true,
-    imports: [AppDocSectionText],
+    imports: [SvgIcon, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>Colors on a web page should aim a contrast ratio of at least <strong>4.5:1</strong> and consider a selection of colors that do not cause vibration.</p>
@@ -35,14 +37,17 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <div class="flex">
                 <div class="h-32 w-32 flex flex-col justify-center items-center mr-8 font-bold bg-gray-900" style="border-radius: 10px;">
                     <span class="text-indigo-500">Indigo 500</span>
-                    <i class="text-indigo-500 pi pi-times-circle mt-4 text-xl"></i>
+                    <svg pIcon [icon]="timesCircle" class="text-indigo-500 mt-4 text-xl"></svg>
                 </div>
                 <div class="h-32 w-32 flex flex-col justify-center items-center mr-8 font-bold bg-gray-900" style="border-radius: 10px;">
                     <span class="text-indigo-200">Indigo 200</span>
-                    <i class="text-indigo-200 pi pi-check-circle mt-4 text-xl"></i>
+                    <svg pIcon [icon]="checkCircle" class="text-indigo-200 mt-4 text-xl"></svg>
                 </div>
             </div>
         </app-docsectiontext>
     `
 })
-export class ColorsDoc {}
+export class ColorsDoc {
+    timesCircle = timesCircle;
+    checkCircle = checkCircle;
+}

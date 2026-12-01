@@ -5,11 +5,13 @@ import { DialogService, DynamicDialogRef } from '@exhaustive-ui/core/dynamicdial
 import { InfoDemo } from './infodemo';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TableModule } from '@exhaustive-ui/core/table';
+import { externalLink, plus } from '@exhaustive-ui/icons/round';
+
 @Component({
     standalone: true,
     imports: [ButtonModule, TableModule],
     template: ` <div class="flex justify-end mt-1 mb-4">
-            <p-button icon="pi pi-external-link" label="Nested Dialog" [outlined]="true" severity="success" (click)="showInfo()" />
+            <p-button [icon]="externalLink" label="Nested Dialog" [outlined]="true" severity="success" (click)="showInfo()" />
         </div>
         <p-table [value]="products()" [rows]="5">
             <ng-template #header>
@@ -34,13 +36,16 @@ import { TableModule } from '@exhaustive-ui/core/table';
                         {{ product.quantity }}
                     </td>
                     <td>
-                        <p-button type="button" [text]="true" [rounded]="true" icon="pi pi-plus" (click)="selectProduct(product)"></p-button>
+                        <p-button type="button" [text]="true" [rounded]="true" [icon]="plus" (click)="selectProduct(product)"></p-button>
                     </td>
                 </tr>
             </ng-template>
         </p-table>`
 })
 export class ProductListDemo implements OnInit {
+    externalLink = externalLink;
+    plus = plus;
+
     products = signal(<Product[] | null>[]);
 
     constructor(

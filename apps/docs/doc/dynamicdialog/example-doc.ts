@@ -7,6 +7,7 @@ import { DialogService, DynamicDialogRef } from '@exhaustive-ui/core/dynamicdial
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { Footer } from './footer';
 import { ProductListDemo } from './productlistdemo';
+import { search } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'example-doc',
@@ -21,13 +22,15 @@ import { ProductListDemo } from './productlistdemo';
         </app-docsectiontext>
         <div class="card flex justify-center">
             <p-toast />
-            <p-button (click)="show()" icon="pi pi-search" label="Select a Product" />
+            <p-button (click)="show()" [icon]="search" label="Select a Product" />
         </div>
         <app-code [extFiles]="['Product']" [routeFiles]="['ProductListDemo', 'InfoDemo', 'Footer']"></app-code>
     `,
     providers: [DialogService, MessageService]
 })
 export class ExampleDoc implements OnDestroy {
+    search = search;
+
     constructor(
         public dialogService: DialogService,
         public messageService: MessageService

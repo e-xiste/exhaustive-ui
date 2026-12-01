@@ -24,7 +24,7 @@ export class ComponentsDoc {
 <p-multi-select [options]="cities" [(ngModel)]="selectedCities" />
 
 <p-icon-field>
-    <p-input-icon class="pi pi-search" />
+    <p-input-icon [icon]="search" />
     <input pInputText placeholder="Search" />
 </p-icon-field>
 

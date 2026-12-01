@@ -75,7 +75,7 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<p-button
-    icon="pi pi-arrow-right"
+    [icon]="arrowRight"
     (click)="visible = true"
     aria-controls="{{visible ? 'drawer' : null}}"
     aria-expanded="{{visible ? true : false}}"

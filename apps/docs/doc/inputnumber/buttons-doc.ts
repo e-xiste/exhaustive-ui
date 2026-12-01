@@ -4,11 +4,13 @@ import { InputNumberModule } from '@exhaustive-ui/core/inputnumber';
 import { FluidModule } from '@exhaustive-ui/core/fluid';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { minus, plus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'buttons-doc',
     standalone: true,
-    imports: [FormsModule, InputNumberModule, FluidModule, AppCodeModule, AppDocSectionText],
+    imports: [SvgIcon, FormsModule, InputNumberModule, FluidModule, AppCodeModule, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -29,10 +31,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <label class="mb-2 block font-bold" for="horizontal">Horizontal with Step</label>
                 <p-input-number [(ngModel)]="value3" [showButtons]="true" buttonLayout="horizontal" inputId="horizontal" [step]="0.25" mode="currency" currency="EUR">
                     <ng-template #incrementbuttonicon>
-                        <span class="pi pi-plus"></span>
+                        <svg pIcon [icon]="plus"></svg>
                     </ng-template>
                     <ng-template #decrementbuttonicon>
-                        <span class="pi pi-minus"></span>
+                        <svg pIcon [icon]="minus"></svg>
                     </ng-template>
                 </p-input-number>
             </div>
@@ -41,6 +43,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class ButtonsDoc {
+    plus = plus;
+    minus = minus;
+
     value1: number = 20;
 
     value2: number = 10.5;

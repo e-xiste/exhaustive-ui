@@ -7,6 +7,8 @@ import { InputNumberModule } from '@exhaustive-ui/core/inputnumber';
 import { SelectModule } from '@exhaustive-ui/core/select';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { map, user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface City {
     name: string;
@@ -15,7 +17,7 @@ interface City {
 @Component({
     selector: 'basic-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCodeModule, FormsModule, InputGroupModule, InputGroupAddonModule, InputTextModule, InputNumberModule, SelectModule],
+    imports: [SvgIcon, AppDocSectionText, AppCodeModule, FormsModule, InputGroupModule, InputGroupAddonModule, InputTextModule, InputNumberModule, SelectModule],
     template: `
         <app-docsectiontext>
             <p>A group is created by wrapping the input and add-ons with the <i>p-input-group</i> component. Each add-on element is defined as a child of <i>p-input-group-addon</i> component.</p>
@@ -23,7 +25,7 @@ interface City {
         <div class="card grid grid-cols-1 md:grid-cols-2 gap-4">
             <p-input-group>
                 <p-input-group-addon>
-                    <i class="pi pi-user"></i>
+                    <svg pIcon [icon]="user"></svg>
                 </p-input-group-addon>
                 <input pInputText [(ngModel)]="text1" placeholder="Username" />
             </p-input-group>
@@ -41,7 +43,7 @@ interface City {
 
             <p-input-group>
                 <p-input-group-addon>
-                    <i class="pi pi-map"></i>
+                    <svg pIcon [icon]="map"></svg>
                 </p-input-group-addon>
                 <p-select [(ngModel)]="selectedCity" [options]="cities" optionLabel="name" placeholder="City" />
             </p-input-group>
@@ -50,6 +52,9 @@ interface City {
     `
 })
 export class BasicDoc {
+    user = user;
+    map = map;
+
     text1: string | undefined;
 
     text2: string | undefined;

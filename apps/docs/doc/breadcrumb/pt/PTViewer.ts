@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { BreadcrumbModule } from '@exhaustive-ui/core/breadcrumb';
+import { home as homeIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'breadcrumb-pt-viewer',
@@ -22,7 +23,7 @@ export class PTViewer implements OnInit {
     ngOnInit() {
         this.items = [{ label: 'Electronics' }, { label: 'Computer' }, { label: 'Accessories' }, { label: 'Keyboard' }, { label: 'Wireless' }];
 
-        this.home = { icon: 'pi pi-home' };
+        this.home = { icon: homeIcon };
     }
 
     docs = [

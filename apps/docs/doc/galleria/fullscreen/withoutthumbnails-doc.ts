@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, model, OnInit } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { GalleriaModule } from '@exhaustive-ui/core/galleria';
+import { externalLink } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'without-thumbnails-doc',
@@ -15,7 +16,7 @@ import { GalleriaModule } from '@exhaustive-ui/core/galleria';
             <p>Thumbnails can also be hidden in full screen mode.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-button icon="pi pi-external-link" label="Show" (click)="displayBasic = true" />
+            <p-button [icon]="externalLink" label="Show" (click)="displayBasic = true" />
             <p-galleria
                 [value]="images"
                 [(visible)]="displayBasic"
@@ -36,6 +37,8 @@ import { GalleriaModule } from '@exhaustive-ui/core/galleria';
     `
 })
 export class WithoutThumbnailsDoc implements OnInit {
+    externalLink = externalLink;
+
     private photoService = inject(PhotoService);
 
     displayBasic: boolean | undefined;

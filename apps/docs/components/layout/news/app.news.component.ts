@@ -3,15 +3,18 @@ import { AppConfigService } from '@/service/appconfigservice';
 import { CommonModule } from '@angular/common';
 import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { times } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'app-news',
     standalone: true,
     templateUrl: './app.news.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [CommonModule, RouterModule]
+    imports: [CommonModule, RouterModule, SvgIcon]
 })
 export class AppNewsComponent {
+    times = times;
     storageKey: string = 'exhaustive-ui';
 
     announcement: any;

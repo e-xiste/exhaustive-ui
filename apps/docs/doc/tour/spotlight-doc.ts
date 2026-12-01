@@ -3,6 +3,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { heart, play } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'spotlight-doc',
@@ -17,16 +18,19 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-6">
             <div class="flex gap-6 items-center">
-                <p-button id="tour-spotlight-round" icon="pi pi-heart" [rounded]="true" ariaLabel="Favorite" />
+                <p-button id="tour-spotlight-round" [icon]="heart" [rounded]="true" ariaLabel="Favorite" />
                 <p-button id="tour-spotlight-locked" label="Delete account" severity="danger" (onClick)="deleted = deleted + 1" />
             </div>
-            <p-button label="Start the tour" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button label="Start the tour" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible" [dismissableMask]="true" />
         </div>
         <app-code></app-code>
     `
 })
 export class SpotlightDoc {
+    heart = heart;
+    play = play;
+
     visible = false;
 
     deleted = 0;

@@ -13,22 +13,24 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { ProgressBar } from '@exhaustive-ui/core/progressbar';
 import { Carousel } from '@exhaustive-ui/core/carousel';
 import { OverlayBadgeModule } from '@exhaustive-ui/core/overlaybadge';
+import { bell, bookmarkSolid, chevronLeft, chevronRight, search as searchIcon } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'movies-app',
     standalone: true,
-    imports: [CommonModule, RouterModule, SelectButton, FormsModule, AvatarModule, TooltipModule, IconField, InputIcon, ButtonModule, InputTextModule, ProgressBar, Carousel, OverlayBadgeModule],
+    imports: [SvgIcon, CommonModule, RouterModule, SelectButton, FormsModule, AvatarModule, TooltipModule, IconField, InputIcon, ButtonModule, InputTextModule, ProgressBar, Carousel, OverlayBadgeModule],
     template: `
         <div class="flex flex-wrap gap-4 items-center justify-between">
             <p-select-button [(ngModel)]="value" [options]="options" />
             <div class="flex gap-2.5 items-center">
                 <p-icon-field iconPosition="left">
-                    <p-input-icon class="pi pi-search"></p-input-icon>
+                    <p-input-icon [icon]="searchIcon"></p-input-icon>
                     <input type="text" pInputText [(ngModel)]="search" placeholder="Search" aria-label="Search movies" />
                 </p-icon-field>
                 <p-button severity="secondary" ariaLabel="Notifications" outlined>
                     <p-overlay-badge severity="danger" badgeSize="small" styleClass="min-w-0! w-2.5! h-2.5!">
-                        <i class="pi pi-bell"></i>
+                        <svg pIcon [icon]="bell"></svg>
                     </p-overlay-badge>
                 </p-button>
                 <p-avatar image="/demo/landing/apps/avatar11.jpg" shape="circle" class="w-9 h-9 cursor-pointer" />
@@ -38,12 +40,12 @@ import { OverlayBadgeModule } from '@exhaustive-ui/core/overlaybadge';
             <div class="flex items-center justify-between gap-2 mb-6">
                 <div class="text-color text-xl font-medium leading-7">Keep watching</div>
                 <div class="xl:flex hidden items-center gap-2">
-                    <p-button [disabled]="page === 0" (click)="previousPage()" icon="pi pi-chevron-left" ariaLabel="Previous movies" severity="secondary" outlined />
-                    <p-button [disabled]="page === carouselData.length - page" (click)="nextPage()" icon="pi pi-chevron-right" ariaLabel="Next movies" severity="secondary" outlined />
+                    <p-button [disabled]="page === 0" (click)="previousPage()" [icon]="chevronLeft" ariaLabel="Previous movies" severity="secondary" outlined />
+                    <p-button [disabled]="page === carouselData.length - page" (click)="nextPage()" [icon]="chevronRight" ariaLabel="Next movies" severity="secondary" outlined />
                 </div>
                 <div class="xl:hidden flex items-center gap-2">
-                    <p-button [disabled]="page === 0" (click)="previousPage()" icon="pi pi-chevron-left" ariaLabel="Previous movies" severity="secondary" outlined />
-                    <p-button [disabled]="page === carouselData.length - 3" (click)="nextPage()" icon="pi pi-chevron-right" ariaLabel="Next movies" severity="secondary" outlined />
+                    <p-button [disabled]="page === 0" (click)="previousPage()" [icon]="chevronLeft" ariaLabel="Previous movies" severity="secondary" outlined />
+                    <p-button [disabled]="page === carouselData.length - 3" (click)="nextPage()" [icon]="chevronRight" ariaLabel="Next movies" severity="secondary" outlined />
                 </div>
             </div>
             <p-carousel [value]="carouselData" [page]="page" [numVisible]="5" [numScroll]="1" [responsiveOptions]="responsiveOptions" [showIndicators]="false" [showNavigators]="false">
@@ -71,7 +73,7 @@ import { OverlayBadgeModule } from '@exhaustive-ui/core/overlaybadge';
                                     {{ item.categories.join(', ') }}
                                 </div>
                             </div>
-                            <p-button *ngIf="item.bookmarked" icon="pi pi-bookmark-fill" [ariaLabel]="'Remove ' + item.name + ' from bookmarks'" severity="contrast" text rounded />
+                            <p-button *ngIf="item.bookmarked" [icon]="bookmarkSolid" [ariaLabel]="'Remove ' + item.name + ' from bookmarks'" severity="contrast" text rounded />
                         </div>
                     </div>
                 </ng-template>
@@ -102,7 +104,7 @@ import { OverlayBadgeModule } from '@exhaustive-ui/core/overlaybadge';
                                 {{ movie.categories.join(', ') }}
                             </div>
                         </div>
-                        <p-button *ngIf="movie.bookmarked" icon="pi pi-bookmark-fill" [ariaLabel]="'Remove ' + movie.name + ' from bookmarks'" severity="contrast" text rounded />
+                        <p-button *ngIf="movie.bookmarked" [icon]="bookmarkSolid" [ariaLabel]="'Remove ' + movie.name + ' from bookmarks'" severity="contrast" text rounded />
                     </div>
                 </div>
             </div>
@@ -114,6 +116,12 @@ import { OverlayBadgeModule } from '@exhaustive-ui/core/overlaybadge';
     }
 })
 export class MoviesApp {
+    searchIcon = searchIcon;
+    bell = bell;
+    chevronLeft = chevronLeft;
+    chevronRight = chevronRight;
+    bookmarkSolid = bookmarkSolid;
+
     search: string | undefined;
 
     page: number = 0;

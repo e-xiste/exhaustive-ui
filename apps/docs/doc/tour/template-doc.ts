@@ -3,11 +3,13 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { arrowLeft, calendar as calendarIcon, inbox as inboxIcon, play } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [TourModule, ButtonModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, TourModule, ButtonModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -18,15 +20,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-6">
             <div class="flex gap-2">
-                <p-button id="tour-template-inbox" label="Inbox" icon="pi pi-inbox" severity="secondary" />
-                <p-button id="tour-template-calendar" label="Calendar" icon="pi pi-calendar" severity="secondary" />
+                <p-button id="tour-template-inbox" label="Inbox" [icon]="inboxIcon" severity="secondary" />
+                <p-button id="tour-template-calendar" label="Calendar" [icon]="calendarIcon" severity="secondary" />
             </div>
-            <p-button label="Start the tour" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button label="Start the tour" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible">
                 <ng-template #step let-step let-index="index" let-total="total" let-first="first" let-last="last" let-next="next" let-prev="prev" let-close="close" let-titleId="titleId" let-contentId="contentId">
                     <div class="flex items-center gap-3">
                         <span class="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-primary-contrast">
-                            <i [class]="step.data.icon" aria-hidden="true"></i>
+                            <svg pIcon [icon]="step.data.icon" aria-hidden="true"></svg>
                         </span>
                         <div class="flex flex-col">
                             <span class="text-sm text-muted-color">Step {{ index + 1 }} of {{ total }}</span>
@@ -38,7 +40,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                         <p-button label="Skip" severity="secondary" [text]="true" size="small" (onClick)="close()" />
                         <div class="flex gap-2">
                             @if (!first) {
-                                <p-button icon="pi pi-arrow-left" severity="secondary" [outlined]="true" size="small" ariaLabel="Back" (onClick)="prev()" />
+                                <p-button [icon]="arrowLeft" severity="secondary" [outlined]="true" size="small" ariaLabel="Back" (onClick)="prev()" />
                             }
                             <p-button [label]="last ? 'Start working' : 'Continue'" size="small" (onClick)="next()" />
                         </div>
@@ -50,10 +52,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class TemplateDoc {
+    inboxIcon = inboxIcon;
+    calendarIcon = calendarIcon;
+    play = play;
+    arrowLeft = arrowLeft;
+
     visible = false;
 
     steps: TourStep[] = [
-        { target: '#tour-template-inbox', title: 'Your inbox', content: 'Messages from your team and your clients land here.', data: { icon: 'pi pi-inbox' } },
-        { target: '#tour-template-calendar', title: 'Your calendar', content: 'Meetings and deadlines, synchronized with your agenda.', data: { icon: 'pi pi-calendar' } }
+        { target: '#tour-template-inbox', title: 'Your inbox', content: 'Messages from your team and your clients land here.', data: { icon: inboxIcon } },
+        { target: '#tour-template-calendar', title: 'Your calendar', content: 'Meetings and deadlines, synchronized with your agenda.', data: { icon: calendarIcon } }
     ];
 }

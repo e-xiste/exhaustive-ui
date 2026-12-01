@@ -24,6 +24,8 @@ import { SchedulerEvent, SchedulerEventChangeEvent, SchedulerModule } from '@exh
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
 import { SelectButton } from '@exhaustive-ui/core/selectbutton';
 import { Tag } from '@exhaustive-ui/core/tag';
+import { arrowRight, bars, checkCircle, cog, file as fileIcon, folderOpen, moon, play, plus, replay, save, shareAlt, spinner, stop as stopIcon } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface NewComponent {
     id: string;
@@ -196,6 +198,7 @@ const NEW_COMPONENTS: NewComponent[] = [
     selector: 'new-components-section',
     standalone: true,
     imports: [
+        SvgIcon,
         FormsModule,
         RouterModule,
         AnimateOnScroll,
@@ -238,10 +241,10 @@ const NEW_COMPONENTS: NewComponent[] = [
                             <p class="mt-0 mb-6 text-surface-600 dark:text-surface-300 font-medium leading-normal">{{ component.summary }}</p>
                             <ul class="list-none p-0 mt-0 mb-8 flex flex-col gap-3">
                                 @for (highlight of component.highlights; track highlight) {
-                                    <li class="flex items-center gap-2 font-medium"><i class="pi pi-check-circle text-primary" aria-hidden="true"></i>{{ highlight }}</li>
+                                    <li class="flex items-center gap-2 font-medium"><svg pIcon [icon]="checkCircle" class="text-primary" aria-hidden="true"></svg>{{ highlight }}</li>
                                 }
                             </ul>
-                            <a [routerLink]="component.route" class="new-component-link font-semibold">Read the {{ component.name }} docs <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+                            <a [routerLink]="component.route" class="new-component-link font-semibold">Read the {{ component.name }} docs <svg pIcon [icon]="arrowRight" aria-hidden="true"></svg></a>
                         </div>
                         <div class="new-component-demo">
                             @switch (component.id) {
@@ -277,7 +280,7 @@ const NEW_COMPONENTS: NewComponent[] = [
                                 }
                                 @case ('markdown') {
                                     <div class="flex flex-wrap items-center gap-3 mb-4">
-                                        <p-button [label]="streaming() ? 'Stop' : 'Replay the answer'" [icon]="streaming() ? 'pi pi-stop' : 'pi pi-replay'" size="small" (onClick)="streaming() ? stopAnswer() : startAnswer()" />
+                                        <p-button [label]="streaming() ? 'Stop' : 'Replay the answer'" [icon]="streaming() ? stopIcon : replay" size="small" (onClick)="streaming() ? stopAnswer() : startAnswer()" />
                                         <span class="text-sm text-surface-600 dark:text-surface-300">{{ streaming() ? 'Generating…' : 'Answer complete' }}</span>
                                     </div>
                                     <div class="p-4 rounded-border border border-surface new-component-markdown">
@@ -328,7 +331,7 @@ const NEW_COMPONENTS: NewComponent[] = [
                                             </article>
                                         }
                                         @if (feedLoading()) {
-                                            <div class="flex items-center justify-center gap-2 p-4 text-surface-600 dark:text-surface-300"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Loading...</div>
+                                            <div class="flex items-center justify-center gap-2 p-4 text-surface-600 dark:text-surface-300"><svg pIcon [icon]="spinner" spin aria-hidden="true"></svg> Loading...</div>
                                         }
                                         @if (!feedHasMore()) {
                                             <div class="p-4 text-center text-surface-600 dark:text-surface-300">You have seen all 60 articles.</div>
@@ -362,11 +365,11 @@ const NEW_COMPONENTS: NewComponent[] = [
                                 }
                                 @case ('tour') {
                                     <div class="flex flex-wrap items-center gap-2 p-3 border border-surface rounded-border mb-4">
-                                        <p-button id="landing-tour-new" label="New" icon="pi pi-plus" size="small" />
+                                        <p-button id="landing-tour-new" label="New" [icon]="plus" size="small" />
                                         <input id="landing-tour-search" pInputText placeholder="Search" aria-label="Search" class="flex-1 min-w-32" />
-                                        <p-button id="landing-tour-settings" icon="pi pi-cog" severity="secondary" size="small" ariaLabel="Settings" />
+                                        <p-button id="landing-tour-settings" [icon]="cog" severity="secondary" size="small" ariaLabel="Settings" />
                                     </div>
-                                    <p-button label="Start the tour" icon="pi pi-play" (onClick)="tourVisible.set(true)" />
+                                    <p-button label="Start the tour" [icon]="play" (onClick)="tourVisible.set(true)" />
                                     <p-tour [steps]="tourSteps" [(visible)]="tourVisible" />
                                 }
                                 @case ('fileinput') {
@@ -395,6 +398,15 @@ const NEW_COMPONENTS: NewComponent[] = [
     `
 })
 export class NewComponentsSectionComponent {
+    stopIcon = stopIcon;
+    replay = replay;
+    checkCircle = checkCircle;
+    arrowRight = arrowRight;
+    spinner = spinner;
+    plus = plus;
+    cog = cog;
+    play = play;
+
     readonly components = NEW_COMPONENTS.slice(0, 6);
 
     readonly highlighter = highlightJs(() => import('highlight.js/lib/common'));
@@ -411,17 +423,17 @@ export class NewComponentsSectionComponent {
         {
             label: 'File',
             items: [
-                { label: 'New File', icon: 'pi pi-file', shortcut: 'Ctrl+N', command: () => this.lastCommand.set('New File') },
-                { label: 'Open Folder', icon: 'pi pi-folder-open', command: () => this.lastCommand.set('Open Folder') },
-                { label: 'Save All', icon: 'pi pi-save', shortcut: 'Ctrl+S', command: () => this.lastCommand.set('Save All') }
+                { label: 'New File', icon: fileIcon, shortcut: 'Ctrl+N', command: () => this.lastCommand.set('New File') },
+                { label: 'Open Folder', icon: folderOpen, command: () => this.lastCommand.set('Open Folder') },
+                { label: 'Save All', icon: save, shortcut: 'Ctrl+S', command: () => this.lastCommand.set('Save All') }
             ]
         },
         {
             label: 'View',
             items: [
-                { label: 'Toggle Sidebar', icon: 'pi pi-bars', command: () => this.lastCommand.set('Toggle Sidebar') },
-                { label: 'Toggle Dark Mode', icon: 'pi pi-moon', keywords: ['theme'], command: () => this.lastCommand.set('Toggle Dark Mode') },
-                { label: 'Share', icon: 'pi pi-share-alt', keywords: ['link', 'invite'], command: () => this.lastCommand.set('Share') }
+                { label: 'Toggle Sidebar', icon: bars, command: () => this.lastCommand.set('Toggle Sidebar') },
+                { label: 'Toggle Dark Mode', icon: moon, keywords: ['theme'], command: () => this.lastCommand.set('Toggle Dark Mode') },
+                { label: 'Share', icon: shareAlt, keywords: ['link', 'invite'], command: () => this.lastCommand.set('Share') }
             ]
         }
     ];

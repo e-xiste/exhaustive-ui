@@ -3,6 +3,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { SignaturePadModule } from '@exhaustive-ui/core/signaturepad';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { refresh, trash, undo as undoIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'toolbar-doc',
@@ -18,12 +19,16 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card flex flex-col gap-4">
             <p-signature-pad #pad [showToolbar]="false" [allowTyping]="false" ariaLabel="Signature with custom controls" />
             <div class="flex flex-wrap gap-2">
-                <p-button icon="pi pi-undo" label="Undo" severity="secondary" outlined [disabled]="!pad.canUndo()" (onClick)="pad.undo()" />
-                <p-button icon="pi pi-refresh" label="Redo" severity="secondary" outlined [disabled]="!pad.canRedo()" (onClick)="pad.redo()" />
-                <p-button icon="pi pi-trash" label="Start over" severity="danger" outlined [disabled]="pad.isEmpty()" (onClick)="pad.clear()" />
+                <p-button [icon]="undoIcon" label="Undo" severity="secondary" outlined [disabled]="!pad.canUndo()" (onClick)="pad.undo()" />
+                <p-button [icon]="refresh" label="Redo" severity="secondary" outlined [disabled]="!pad.canRedo()" (onClick)="pad.redo()" />
+                <p-button [icon]="trash" label="Start over" severity="danger" outlined [disabled]="pad.isEmpty()" (onClick)="pad.clear()" />
             </div>
         </div>
         <app-code></app-code>
     `
 })
-export class ToolbarDoc {}
+export class ToolbarDoc {
+    undoIcon = undoIcon;
+    refresh = refresh;
+    trash = trash;
+}

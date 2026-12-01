@@ -9,11 +9,13 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { Popover, PopoverModule } from '@exhaustive-ui/core/popover';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { heart, search, shoppingCart, starSolid } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'datatable-doc',
     standalone: true,
-    imports: [CommonModule, PopoverModule, TableModule, ButtonModule, TagModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, PopoverModule, TableModule, ButtonModule, TagModule, AppCode, AppDocSectionText],
     providers: [MessageService, ProductService],
     template: `
         <app-docsectiontext>
@@ -41,7 +43,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                             <img [src]="'https://exhaustive-ui.com/demo/product/' + product.image" [alt]="product.image" class="w-16 shadow-xs" />
                         </td>
                         <td>
-                            <p-button (onClick)="displayProduct($event, product)" icon="pi pi-search" [ariaLabel]="'View ' + product.name" severity="secondary" rounded />
+                            <p-button (onClick)="displayProduct($event, product)" [icon]="search" [ariaLabel]="'View ' + product.name" severity="secondary" rounded />
                         </td>
                     </tr>
                 </ng-template>
@@ -64,20 +66,20 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                                 <div class="bg-surface-100 p-1" style="border-radius: 30px">
                                     <div class="bg-surface-0 flex items-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                                         <span class="text-surface-900 font-medium text-sm">{{ selectedProduct().rating }}</span>
-                                        <i class="pi pi-star-fill text-yellow-500"></i>
+                                        <svg pIcon [icon]="starSolid" class="text-yellow-500"></svg>
                                     </div>
                                 </div>
                             </div>
                             <div class="flex gap-2">
                                 <p-button
-                                    icon="pi pi-shopping-cart"
+                                    [icon]="shoppingCart"
                                     [label]="'Buy Now | $' + selectedProduct().price"
                                     [disabled]="selectedProduct().inventoryStatus === 'OUTOFSTOCK'"
                                     class="flex-auto"
                                     styleClass="w-full whitespace-nowrap"
                                     (onClick)="hidePopover()"
                                 />
-                                <p-button icon="pi pi-heart" ariaLabel="Add to favorites" outlined (onClick)="hidePopover()" />
+                                <p-button [icon]="heart" ariaLabel="Add to favorites" outlined (onClick)="hidePopover()" />
                             </div>
                         </div>
                     </div>
@@ -88,6 +90,11 @@ import { TagModule } from '@exhaustive-ui/core/tag';
     `
 })
 export class DataTableDoc implements OnInit {
+    search = search;
+    starSolid = starSolid;
+    shoppingCart = shoppingCart;
+    heart = heart;
+
     private productService = inject(ProductService);
 
     @ViewChild('op') op!: Popover;

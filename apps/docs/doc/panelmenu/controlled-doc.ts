@@ -4,6 +4,7 @@ import { PanelMenu } from '@exhaustive-ui/core/panelmenu';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { calendar, server, users } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'controlled-doc',
@@ -28,7 +29,7 @@ export class ControlledDoc implements OnInit {
             {
                 key: '0',
                 label: 'Users',
-                icon: 'pi pi-users',
+                icon: users,
                 items: [
                     {
                         key: '0_1',
@@ -53,7 +54,7 @@ export class ControlledDoc implements OnInit {
             {
                 key: '1',
                 label: 'Tasks',
-                icon: 'pi pi-server',
+                icon: server,
                 items: [
                     {
                         key: '1_0',
@@ -72,7 +73,7 @@ export class ControlledDoc implements OnInit {
             {
                 key: '2',
                 label: 'Calendar',
-                icon: 'pi pi-calendar',
+                icon: calendar,
                 items: [
                     {
                         key: '2_0',

@@ -4,6 +4,7 @@ import { MenuModule } from '@exhaustive-ui/core/menu';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { ellipsisV, refresh, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'popup-doc',
@@ -15,13 +16,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex justify-center">
             <p-menu #menu [model]="items" [popup]="true" />
-            <p-button (click)="menu.toggle($event)" icon="pi pi-ellipsis-v" ariaLabel="Show options" />
+            <p-button (click)="menu.toggle($event)" [icon]="ellipsisV" ariaLabel="Show options" />
         </div>
         <app-code></app-code>
     `,
     providers: [MessageService]
 })
 export class PopupDoc implements OnInit {
+    ellipsisV = ellipsisV;
+
     items: MenuItem[] | undefined;
 
     ngOnInit() {
@@ -31,11 +34,11 @@ export class PopupDoc implements OnInit {
                 items: [
                     {
                         label: 'Refresh',
-                        icon: 'pi pi-refresh'
+                        icon: refresh
                     },
                     {
                         label: 'Export',
-                        icon: 'pi pi-upload'
+                        icon: upload
                     }
                 ]
             }

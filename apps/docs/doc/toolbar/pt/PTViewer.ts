@@ -6,6 +6,7 @@ import { IconFieldModule } from '@exhaustive-ui/core/iconfield';
 import { InputIconModule } from '@exhaustive-ui/core/inputicon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { ToolbarModule } from '@exhaustive-ui/core/toolbar';
+import { plus, print, search, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'toolbar-pt-viewer',
@@ -15,13 +16,13 @@ import { ToolbarModule } from '@exhaustive-ui/core/toolbar';
         <app-docptviewer [docs]="docs">
             <p-toolbar class="w-full">
                 <ng-template #start>
-                    <p-button icon="pi pi-plus" class="mr-2" text severity="secondary" />
-                    <p-button icon="pi pi-print" class="mr-2" text severity="secondary" />
-                    <p-button icon="pi pi-upload" text severity="secondary" />
+                    <p-button [icon]="plus" class="mr-2" text severity="secondary" />
+                    <p-button [icon]="print" class="mr-2" text severity="secondary" />
+                    <p-button [icon]="upload" text severity="secondary" />
                 </ng-template>
                 <ng-template #center>
                     <p-icon-field iconPosition="left">
-                        <p-input-icon class="pi pi-search" />
+                        <p-input-icon [icon]="search" />
                         <input type="text" pInputText placeholder="Search" />
                     </p-icon-field>
                 </ng-template>
@@ -33,6 +34,11 @@ import { ToolbarModule } from '@exhaustive-ui/core/toolbar';
     `
 })
 export class PTViewer {
+    plus = plus;
+    print = print;
+    upload = upload;
+    search = search;
+
     docs = [
         {
             data: getPTOptions('Toolbar'),

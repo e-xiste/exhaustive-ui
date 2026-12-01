@@ -2,6 +2,7 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { TieredMenuModule } from '@exhaustive-ui/core/tieredmenu';
+import { comments, copy, file, fileEdit, folderOpen, image, phone, plus, print, search, shareAlt, times, video } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'tieredmenu-pt-viewer',
@@ -17,68 +18,68 @@ export class PTViewer {
     items = [
         {
             label: 'File',
-            icon: 'pi pi-file',
+            icon: file,
             items: [
                 {
                     label: 'New',
-                    icon: 'pi pi-plus',
+                    icon: plus,
                     items: [
                         {
                             label: 'Document',
-                            icon: 'pi pi-file'
+                            icon: file
                         },
                         {
                             label: 'Image',
-                            icon: 'pi pi-image'
+                            icon: image
                         },
                         {
                             label: 'Video',
-                            icon: 'pi pi-video'
+                            icon: video
                         }
                     ]
                 },
                 {
                     label: 'Open',
-                    icon: 'pi pi-folder-open'
+                    icon: folderOpen
                 },
                 {
                     label: 'Print',
-                    icon: 'pi pi-print'
+                    icon: print
                 }
             ]
         },
         {
             label: 'Edit',
-            icon: 'pi pi-file-edit',
+            icon: fileEdit,
             items: [
                 {
                     label: 'Copy',
-                    icon: 'pi pi-copy'
+                    icon: copy
                 },
                 {
                     label: 'Delete',
-                    icon: 'pi pi-times'
+                    icon: times
                 }
             ]
         },
         {
             label: 'Search',
-            icon: 'pi pi-search'
+            icon: search
         },
         {
             separator: true
         },
         {
             label: 'Share',
-            icon: 'pi pi-share-alt',
+            icon: shareAlt,
             items: [
                 {
                     label: 'Slack',
-                    icon: 'pi pi-slack'
+                    icon: comments
                 },
                 {
                     label: 'Whatsapp',
-                    icon: 'pi pi-whatsapp'
+                    icon: phone
                 }
             ]
         }

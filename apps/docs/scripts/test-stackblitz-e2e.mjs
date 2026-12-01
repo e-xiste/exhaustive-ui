@@ -106,7 +106,7 @@ function generateStackBlitzProject(demo, selector) {
             '@angular/platform-browser-dynamic': '^21.0.0',
             '@angular/router': '^21.0.0',
             '@exhaustive-ui/themes': '^2.0.2',
-            '@openng/icons': '^1.0.0',
+            '@exhaustive-ui/icons': '^22.12.0',
             '@exhaustive-ui/core': '21.0.0',
             rxjs: '~7.8.0',
             tailwindcss: '^3.4.10',

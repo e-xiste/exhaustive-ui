@@ -3,6 +3,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { language as languageIcon, palette, refresh, sitemap } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'pages-doc',
@@ -16,7 +17,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-4">
-            <p-button label="Open" icon="pi pi-sitemap" severity="secondary" (onClick)="visible.set(true)" />
+            <p-button label="Open" [icon]="sitemap" severity="secondary" (onClick)="visible.set(true)" />
             <p class="m-0 text-muted-color">Theme: {{ theme() }}, language: {{ language() }}</p>
             <p-command-palette [items]="items" [(visible)]="visible" [shortcut]="false" />
         </div>
@@ -24,6 +25,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class PagesDoc {
+    sitemap = sitemap;
+
     visible = signal(false);
 
     theme = signal('System');
@@ -33,13 +36,13 @@ export class PagesDoc {
     items: CommandPaletteItem[] = [
         {
             label: 'Change Theme…',
-            icon: 'pi pi-palette',
+            icon: palette,
             placeholder: 'Choose a theme',
             children: ['Light', 'Dark', 'System'].map((theme) => ({ label: theme, command: () => this.theme.set(theme) }))
         },
         {
             label: 'Change Language…',
-            icon: 'pi pi-language',
+            icon: languageIcon,
             placeholder: 'Choose a language',
             children: [
                 {
@@ -52,6 +55,6 @@ export class PagesDoc {
                 }
             ]
         },
-        { label: 'Reset Preferences', icon: 'pi pi-refresh', command: () => (this.theme.set('System'), this.language.set('English')) }
+        { label: 'Reset Preferences', icon: refresh, command: () => (this.theme.set('System'), this.language.set('English')) }
     ];
 }

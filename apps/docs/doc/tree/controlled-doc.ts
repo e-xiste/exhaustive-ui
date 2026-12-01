@@ -5,6 +5,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { TreeNode } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TreeModule } from '@exhaustive-ui/core/tree';
+import { minus, plus } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'controlled-doc',
@@ -16,8 +17,8 @@ import { TreeModule } from '@exhaustive-ui/core/tree';
         </app-docsectiontext>
         <div class="card">
             <div class="flex flex-wrap gap-2 mb-6">
-                <p-button icon="pi pi-plus" label="Expand all" (click)="expandAll()" />
-                <p-button icon="pi pi-minus" label="Collapse all" (click)="collapseAll()" />
+                <p-button [icon]="plus" label="Expand all" (click)="expandAll()" />
+                <p-button [icon]="minus" label="Collapse all" (click)="collapseAll()" />
             </div>
             <p-tree [value]="files()" class="w-full md:w-120" />
         </div>
@@ -25,6 +26,9 @@ import { TreeModule } from '@exhaustive-ui/core/tree';
     `
 })
 export class ControlledDoc implements OnInit {
+    plus = plus;
+    minus = minus;
+
     files = signal<TreeNode[]>(undefined);
 
     constructor(private nodeService: NodeService) {}

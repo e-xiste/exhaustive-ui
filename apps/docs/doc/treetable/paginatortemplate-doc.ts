@@ -7,6 +7,7 @@ import { RouterModule } from '@angular/router';
 import { TreeNode } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TreeTableModule } from '@exhaustive-ui/core/treetable';
+import { download, refresh } from '@exhaustive-ui/icons/round';
 
 interface Column {
     field: string;
@@ -53,11 +54,11 @@ interface Column {
                         </tr>
                     </ng-template>
                     <ng-template #paginatorleft>
-                        <p-button icon="pi pi-refresh" text />
+                        <p-button [icon]="refresh" text />
                     </ng-template>
 
                     <ng-template #paginatorright>
-                        <p-button icon="pi pi-download" text />
+                        <p-button [icon]="download" text />
                     </ng-template>
                 </p-tree-table>
             </p-deferred-demo>
@@ -67,6 +68,9 @@ interface Column {
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PaginatorTemplateDoc {
+    refresh = refresh;
+    download = download;
+
     files!: TreeNode[];
 
     cols!: Column[];

@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
 import { TabsModule } from '@exhaustive-ui/core/tabs';
+import { chartLine, home, inbox, list } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'tabmenu-doc',
     standalone: true,
-    imports: [CommonModule, AppDocSectionText, AppCode, TabsModule],
+    imports: [SvgIcon, CommonModule, AppDocSectionText, AppCode, TabsModule],
     template: `
         <app-docsectiontext>
             <p>
@@ -20,7 +22,7 @@ import { TabsModule } from '@exhaustive-ui/core/tabs';
                 <p-tab-list>
                     @for (tab of tabs; track tab.route) {
                         <p-tab [value]="tab.route" class="flex items-center gap-2! text-inherit">
-                            <i [class]="tab.icon"></i>
+                            <svg pIcon [icon]="tab.icon"></svg>
                             <span>{{ tab.label }}</span>
                         </p-tab>
                     }
@@ -33,9 +35,9 @@ import { TabsModule } from '@exhaustive-ui/core/tabs';
 })
 export class TabmenuDoc {
     tabs = [
-        { route: 'dashboard', label: 'Dashboard', icon: 'pi pi-home' },
-        { route: 'transactions', label: 'Transactions', icon: 'pi pi-chart-line' },
-        { route: 'products', label: 'Products', icon: 'pi pi-list' },
-        { route: 'messages', label: 'Messages', icon: 'pi pi-inbox' }
+        { route: 'dashboard', label: 'Dashboard', icon: home },
+        { route: 'transactions', label: 'Transactions', icon: chartLine },
+        { route: 'products', label: 'Products', icon: list },
+        { route: 'messages', label: 'Messages', icon: inbox }
     ];
 }

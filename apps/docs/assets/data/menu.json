@@ -2,7 +2,7 @@
     "data": [
         {
             "name": "Getting Started",
-            "icon": "pi pi-home",
+            "icon": "home",
             "children": [
                 {
                     "name": "Philosophy",
@@ -28,7 +28,7 @@
         },
         {
             "name": "Theming",
-            "icon": "pi pi-palette",
+            "icon": "palette",
             "children": [
                 {
                     "name": "Styled Mode",
@@ -40,14 +40,14 @@
                 },
                 {
                     "name": "Tailwind CSS",
-                    "icon": "pi pi-heart",
+                    "icon": "heart",
                     "routerLink": "/tailwind"
                 }
             ]
         },
         {
             "name": "AI Tools",
-            "icon": "pi pi-sparkles",
+            "icon": "sparkles",
             "children": [
                 {
                     "name": "LLMs.txt",
@@ -57,7 +57,7 @@
         },
         {
             "name": "Components",
-            "icon": "pi pi-compass",
+            "icon": "compass",
             "children": [
                 {
                     "name": "Form",
@@ -583,12 +583,12 @@
         },
         {
             "name": "Pass Through",
-            "icon": "pi pi-directions",
+            "icon": "directions",
             "routerLink": "/passthrough"
         },
         {
             "name": "Guides",
-            "icon": "pi pi-book",
+            "icon": "book",
             "children": [
                 {
                     "name": "Accessibility",
@@ -614,15 +614,11 @@
         },
         {
             "name": "Icons",
-            "icon": "pi pi-eye",
+            "icon": "eye",
             "children": [
                 {
                     "name": "Exhaustive Icons",
                     "routerLink": "/exhaustive-icons"
-                },
-                {
-                    "name": "OpenNG Icons",
-                    "routerLink": "/icons"
                 },
                 {
                     "name": "Custom Icons",
@@ -632,7 +628,7 @@
         },
         {
             "name": "Migration",
-            "icon": "pi pi-arrow-up",
+            "icon": "arrow-up",
             "children": [
                 {
                     "name": "From PrimeNG",
@@ -658,7 +654,7 @@
         },
         {
             "name": "Support",
-            "icon": "pi pi-question",
+            "icon": "question",
             "children": [
                 {
                     "name": "FAQ",
@@ -676,7 +672,7 @@
         },
         {
             "name": "Discover",
-            "icon": "pi pi-search",
+            "icon": "search",
             "children": [
                 {
                     "name": "Roadmap",
@@ -693,7 +689,7 @@
                 {
                     "name": "Contribution",
                     "routerLink": "/contribution",
-                    "icon": "pi pi-users"
+                    "icon": "users"
                 }
             ]
         }

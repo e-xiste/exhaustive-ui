@@ -3,6 +3,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { bars, file, folderOpen, save, search as searchIcon, shareAlt, signOut } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'basic-doc',
@@ -16,7 +17,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-4">
-            <p-button label="Search commands" icon="pi pi-search" severity="secondary" (onClick)="visible.set(true)" />
+            <p-button label="Search commands" [icon]="searchIcon" severity="secondary" (onClick)="visible.set(true)" />
             <p class="m-0 text-muted-color">Last command: {{ last() }}</p>
             <p-command-palette [items]="items" [(visible)]="visible" />
         </div>
@@ -24,16 +25,18 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class BasicDoc {
+    searchIcon = searchIcon;
+
     visible = signal(false);
 
     last = signal('none');
 
     items: CommandPaletteItem[] = [
-        { label: 'New File', icon: 'pi pi-file', command: () => this.last.set('New File') },
-        { label: 'Open Folder', icon: 'pi pi-folder-open', command: () => this.last.set('Open Folder') },
-        { label: 'Save All', icon: 'pi pi-save', command: () => this.last.set('Save All') },
-        { label: 'Toggle Sidebar', icon: 'pi pi-bars', command: () => this.last.set('Toggle Sidebar') },
-        { label: 'Share', icon: 'pi pi-share-alt', keywords: ['link', 'invite'], command: () => this.last.set('Share') },
-        { label: 'Sign Out', icon: 'pi pi-sign-out', command: () => this.last.set('Sign Out') }
+        { label: 'New File', icon: file, command: () => this.last.set('New File') },
+        { label: 'Open Folder', icon: folderOpen, command: () => this.last.set('Open Folder') },
+        { label: 'Save All', icon: save, command: () => this.last.set('Save All') },
+        { label: 'Toggle Sidebar', icon: bars, command: () => this.last.set('Toggle Sidebar') },
+        { label: 'Share', icon: shareAlt, keywords: ['link', 'invite'], command: () => this.last.set('Share') },
+        { label: 'Sign Out', icon: signOut, command: () => this.last.set('Sign Out') }
     ];
 }

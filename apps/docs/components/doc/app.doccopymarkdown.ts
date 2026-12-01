@@ -1,10 +1,12 @@
 import { GITHUB_REPO_HEAD } from '@/utils/constants';
+import { githubBrand } from '@/components/brand/brand-icons';
 import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Component, inject, input, OnInit, PLATFORM_ID } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SplitButtonModule } from '@exhaustive-ui/core/splitbutton';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { comment, comments, copy as copyIcon, link as linkIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'app-doccopymarkdown',
@@ -13,10 +15,12 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
     providers: [MessageService],
     template: `
         <p-toast position="top-right" />
-        <p-split-button label="Copy Markdown" icon="pi pi-copy" severity="secondary" outlined [model]="menuItems" (onClick)="copyMarkdown()" appendTo="body" [menuStyleClass]="'min-w-56'" />
+        <p-split-button label="Copy Markdown" [icon]="copyIcon" severity="secondary" outlined [model]="menuItems" (onClick)="copyMarkdown()" appendTo="body" [menuStyleClass]="'min-w-56'" />
     `
 })
 export class AppDocCopyMarkdown implements OnInit {
+    copyIcon = copyIcon;
+
     componentName = input<string>('');
     docType = input<'component' | 'page'>('component');
 
@@ -85,22 +89,22 @@ export class AppDocCopyMarkdown implements OnInit {
         this.menuItems = [
             {
                 label: 'Copy Markdown Link',
-                icon: 'pi pi-link',
+                icon: linkIcon,
                 command: () => this.copyMarkdownLink()
             },
             {
                 label: 'Open in GitHub',
-                icon: 'pi pi-github',
+                icon: githubBrand,
                 command: () => this.openGithub()
             },
             {
                 label: 'Open in ChatGPT',
-                icon: 'pi pi-comments',
+                icon: comments,
                 command: () => this.openChatGPT()
             },
             {
                 label: 'Open in Claude',
-                icon: 'pi pi-comment',
+                icon: comment,
                 command: () => this.openClaude()
             }
         ];

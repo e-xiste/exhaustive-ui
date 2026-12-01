@@ -139,6 +139,11 @@ export interface DeclarationRef {
     declaration: ManifestDeclaration;
 }
 
+/** The attribute of a directive selector, also when it is restricted to an element (`svg[pIcon]`). */
+function directiveAttributeName(selector: string): string | undefined {
+    return attributeSelectorName(selector) ?? /^[a-z][\w-]*\[([^\]=]+)(?:=[^\]]*)?\]$/i.exec(selector.trim())?.[1];
+}
+
 const selectorIndexes = new WeakMap<Catalog, SelectorIndex>();
 
 export function selectorIndex(catalog: Catalog): SelectorIndex {
@@ -150,7 +155,7 @@ export function selectorIndex(catalog: Catalog): SelectorIndex {
         for (const component of [...catalog.components, ...catalog.parts]) {
             for (const declaration of component.declarations) {
                 for (const selector of splitSelectors(declaration.selector)) {
-                    const attribute = attributeSelectorName(selector);
+                    const attribute = directiveAttributeName(selector);
 
                     if (attribute) {
                         index.attributes.set(attribute.toLowerCase(), { component, declaration });
@@ -299,7 +304,7 @@ function checkElement(component: ComponentEntry, element: TemplateElement, match
     for (const ref of matches) {
         // The attribute that applies a directive (pButton, pTooltip...) is a selector, not an input.
         for (const selector of splitSelectors(ref.declaration.selector)) {
-            const attribute = attributeSelectorName(selector);
+            const attribute = directiveAttributeName(selector);
 
             if (attribute) {
                 everyInput.add(attribute.toLowerCase());
@@ -321,7 +326,7 @@ function checkElement(component: ComponentEntry, element: TemplateElement, match
 
     // the attribute directives of this component applied on the element (pButton, pTooltip...)
     const directiveAttributes = own
-        .flatMap((declaration) => splitSelectors(declaration.selector).map(attributeSelectorName))
+        .flatMap((declaration) => splitSelectors(declaration.selector).map(directiveAttributeName))
         .filter((attribute): attribute is string => !!attribute && element.attributes.some((candidate) => candidate.name.toLowerCase() === attribute.toLowerCase()));
     const removedHint = (name: string) => (isOwnElement ? removedInputHint(element.name, name) : directiveAttributes.map((attribute) => removedInputHint(`[${attribute}]`, name)).find(Boolean));
     const allowedProps = [...inputs.keys()].sort().join(', ');

@@ -9,6 +9,7 @@ import { KnobModule } from '@exhaustive-ui/core/knob';
 import { MeterGroupModule } from '@exhaustive-ui/core/metergroup';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { bullseye, chartBar, chartLine, database, times } from '@exhaustive-ui/icons/round';
 
 type Widget = { type: 'line' | 'bar' | 'goal' | 'storage' };
 
@@ -26,16 +27,16 @@ type Widget = { type: 'line' | 'bar' | 'goal' | 'storage' };
         </app-docsectiontext>
         <div class="card">
             <div class="flex flex-wrap gap-2 mb-4">
-                <p-button label="Add a line chart" icon="pi pi-chart-line" severity="secondary" size="small" (onClick)="add('line')" />
-                <p-button label="Add a bar chart" icon="pi pi-chart-bar" severity="secondary" size="small" (onClick)="add('bar')" />
-                <p-button label="Add a goal" icon="pi pi-bullseye" severity="secondary" size="small" (onClick)="add('goal')" />
-                <p-button label="Add storage" icon="pi pi-database" severity="secondary" size="small" (onClick)="add('storage')" />
+                <p-button label="Add a line chart" [icon]="chartLine" severity="secondary" size="small" (onClick)="add('line')" />
+                <p-button label="Add a bar chart" [icon]="chartBar" severity="secondary" size="small" (onClick)="add('bar')" />
+                <p-button label="Add a goal" [icon]="bullseye" severity="secondary" size="small" (onClick)="add('goal')" />
+                <p-button label="Add storage" [icon]="database" severity="secondary" size="small" (onClick)="add('storage')" />
             </div>
             <p-dashboard-grid #grid [(layout)]="layout" editable dragHandle=".widget-title" [rowHeight]="72" ariaLabel="Analytics dashboard">
                 <ng-template [pDashboardGridItem]="layout" let-tile>
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <span class="widget-title font-semibold grow truncate">{{ tile.label }}</span>
-                        <p-button icon="pi pi-times" text rounded size="small" severity="secondary" [ariaLabel]="'Remove ' + tile.label" (onClick)="grid.removeItem(tile.id)" />
+                        <p-button [icon]="times" text rounded size="small" severity="secondary" [ariaLabel]="'Remove ' + tile.label" (onClick)="grid.removeItem(tile.id)" />
                     </div>
                     @switch (tile.data?.type) {
                         @case ('line') {
@@ -66,6 +67,12 @@ type Widget = { type: 'line' | 'bar' | 'goal' | 'storage' };
     `
 })
 export class AddRemoveDoc {
+    chartLine = chartLine;
+    chartBar = chartBar;
+    bullseye = bullseye;
+    database = database;
+    times = times;
+
     dashboard = viewChild.required<DashboardGrid>('grid');
 
     platformId = inject(PLATFORM_ID);

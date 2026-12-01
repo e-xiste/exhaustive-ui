@@ -13,11 +13,37 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { TreeModule } from '@exhaustive-ui/core/tree';
 import { Subscription } from 'rxjs';
+import {
+    alignCenter,
+    alignJustify,
+    alignLeft,
+    alignRight,
+    bars,
+    bookmark,
+    calendarMinus,
+    calendarPlus,
+    calendarTimes,
+    desktop,
+    externalLink,
+    filter,
+    pencil,
+    plus,
+    print,
+    search,
+    trash,
+    userMinus,
+    userPlus,
+    users,
+    video,
+    volumeUp,
+    wifi
+} from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'advanced-doc',
     standalone: true,
-    imports: [Dock, DialogModule, GalleriaModule, MenubarModule, TerminalModule, ToastModule, TooltipModule, TreeModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, Dock, DialogModule, GalleriaModule, MenubarModule, TerminalModule, ToastModule, TooltipModule, TreeModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>A mock desktop UI implemented with various components in addition to Dock.</p>
@@ -25,15 +51,15 @@ import { Subscription } from 'rxjs';
         <div class="card dock-demo">
             <p-menubar [model]="menubarItems">
                 <ng-template #start>
-                    <i class="pi pi-apple px-2"></i>
+                    <svg pIcon [icon]="desktop" class="px-2"></svg>
                 </ng-template>
                 <ng-template #end>
-                    <i class="pi pi-video px-2"></i>
-                    <i class="pi pi-wifi px-2"></i>
-                    <i class="pi pi-volume-up px-2"></i>
+                    <svg pIcon [icon]="video" class="px-2"></svg>
+                    <svg pIcon [icon]="wifi" class="px-2"></svg>
+                    <svg pIcon [icon]="volumeUp" class="px-2"></svg>
                     <span class="px-2">Fri 13:07</span>
-                    <i class="pi pi-search px-2"></i>
-                    <i class="pi pi-bars px-2"></i>
+                    <svg pIcon [icon]="search" class="px-2"></svg>
+                    <svg pIcon [icon]="bars" class="px-2"></svg>
                 </ng-template>
             </p-menubar>
             <div class="dock-window">
@@ -97,6 +123,13 @@ import { Subscription } from 'rxjs';
     providers: [MessageService, TerminalService, PhotoService, NodeService]
 })
 export class AdvancedDoc implements OnInit, OnDestroy {
+    desktop = desktop;
+    video = video;
+    wifi = wifi;
+    volumeUp = volumeUp;
+    search = search;
+    bars = bars;
+
     displayTerminal: boolean | undefined;
 
     displayFinder: boolean | undefined;
@@ -227,28 +260,28 @@ export class AdvancedDoc implements OnInit, OnDestroy {
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-fw pi-plus',
+                        icon: plus,
                         items: [
                             {
                                 label: 'Bookmark',
-                                icon: 'pi pi-fw pi-bookmark'
+                                icon: bookmark
                             },
                             {
                                 label: 'Video',
-                                icon: 'pi pi-fw pi-video'
+                                icon: video
                             }
                         ]
                     },
                     {
                         label: 'Delete',
-                        icon: 'pi pi-fw pi-trash'
+                        icon: trash
                     },
                     {
                         separator: true
                     },
                     {
                         label: 'Export',
-                        icon: 'pi pi-fw pi-external-link'
+                        icon: externalLink
                     }
                 ]
             },
@@ -257,19 +290,19 @@ export class AdvancedDoc implements OnInit, OnDestroy {
                 items: [
                     {
                         label: 'Left',
-                        icon: 'pi pi-fw pi-align-left'
+                        icon: alignLeft
                     },
                     {
                         label: 'Right',
-                        icon: 'pi pi-fw pi-align-right'
+                        icon: alignRight
                     },
                     {
                         label: 'Center',
-                        icon: 'pi pi-fw pi-align-center'
+                        icon: alignCenter
                     },
                     {
                         label: 'Justify',
-                        icon: 'pi pi-fw pi-align-justify'
+                        icon: alignJustify
                     }
                 ]
             },
@@ -278,28 +311,28 @@ export class AdvancedDoc implements OnInit, OnDestroy {
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-fw pi-user-plus'
+                        icon: userPlus
                     },
                     {
                         label: 'Delete',
-                        icon: 'pi pi-fw pi-user-minus'
+                        icon: userMinus
                     },
                     {
                         label: 'Search',
-                        icon: 'pi pi-fw pi-users',
+                        icon: users,
                         items: [
                             {
                                 label: 'Filter',
-                                icon: 'pi pi-fw pi-filter',
+                                icon: filter,
                                 items: [
                                     {
                                         label: 'Print',
-                                        icon: 'pi pi-fw pi-print'
+                                        icon: print
                                     }
                                 ]
                             },
                             {
-                                icon: 'pi pi-fw pi-bars',
+                                icon: bars,
                                 label: 'List'
                             }
                         ]
@@ -311,25 +344,25 @@ export class AdvancedDoc implements OnInit, OnDestroy {
                 items: [
                     {
                         label: 'Edit',
-                        icon: 'pi pi-fw pi-pencil',
+                        icon: pencil,
                         items: [
                             {
                                 label: 'Save',
-                                icon: 'pi pi-fw pi-calendar-plus'
+                                icon: calendarPlus
                             },
                             {
                                 label: 'Delete',
-                                icon: 'pi pi-fw pi-calendar-minus'
+                                icon: calendarMinus
                             }
                         ]
                     },
                     {
                         label: 'Archieve',
-                        icon: 'pi pi-fw pi-calendar-times',
+                        icon: calendarTimes,
                         items: [
                             {
                                 label: 'Remove',
-                                icon: 'pi pi-fw pi-calendar-minus'
+                                icon: calendarMinus
                             }
                         ]
                     }

@@ -4,6 +4,7 @@ import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { PanelMenu } from '@exhaustive-ui/core/panelmenu';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { bookmark, eraser, heart, home, link, palette, star } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'router-doc',
@@ -29,39 +30,39 @@ export class RouterDoc implements OnInit {
         this.items = [
             {
                 label: 'Router',
-                icon: 'pi pi-palette',
+                icon: palette,
                 items: [
                     {
                         label: 'Installation',
-                        icon: 'pi pi-eraser',
+                        icon: eraser,
                         routerLink: '/installation'
                     },
                     {
                         label: 'Configuration',
-                        icon: 'pi pi-heart',
+                        icon: heart,
                         routerLink: '/configuration'
                     }
                 ]
             },
             {
                 label: 'Programmatic',
-                icon: 'pi pi-link',
+                icon: link,
                 command: () => {
                     this.router.navigate(['/installation']);
                 }
             },
             {
                 label: 'External',
-                icon: 'pi pi-home',
+                icon: home,
                 items: [
                     {
                         label: 'Angular',
-                        icon: 'pi pi-star',
+                        icon: star,
                         url: 'https://angular.io/'
                     },
                     {
                         label: 'Vite.js',
-                        icon: 'pi pi-bookmark',
+                        icon: bookmark,
                         url: 'https://vitejs.dev/'
                     }
                 ]

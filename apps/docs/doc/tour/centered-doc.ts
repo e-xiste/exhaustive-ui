@@ -3,6 +3,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { play, user } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'centered-doc',
@@ -16,14 +17,17 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-6">
-            <p-button id="tour-centered-profile" label="Your profile" icon="pi pi-user" severity="secondary" />
-            <p-button label="Start the tour" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button id="tour-centered-profile" label="Your profile" [icon]="user" severity="secondary" />
+            <p-button label="Start the tour" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible" />
         </div>
         <app-code></app-code>
     `
 })
 export class CenteredDoc {
+    user = user;
+    play = play;
+
     visible = false;
 
     steps: TourStep[] = [

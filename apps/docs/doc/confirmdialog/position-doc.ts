@@ -5,6 +5,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { arrowDown, arrowLeft, arrowRight, arrowUp, infoCircle } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'position-doc',
@@ -18,18 +19,18 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p-toast />
             <p-confirm-dialog key="positionDialog" [position]="position" />
             <div class="flex flex-wrap justify-center gap-2 mb-4">
-                <p-button (click)="confirmPosition('left')" icon="pi pi-arrow-right" label="Left" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="confirmPosition('right')" icon="pi pi-arrow-left" label="Right" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('left')" [icon]="arrowRight" label="Left" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('right')" [icon]="arrowLeft" label="Right" severity="secondary" styleClass="min-w-40" />
             </div>
             <div class="flex flex-wrap justify-center gap-2 mb-4">
-                <p-button (click)="confirmPosition('topleft')" icon="pi pi-arrow-down" label="TopLeft" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="confirmPosition('top')" icon="pi pi-arrow-down" label="Top" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="confirmPosition('topright')" icon="pi pi-arrow-down" label="TopRight" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('topleft')" [icon]="arrowDown" label="TopLeft" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('top')" [icon]="arrowDown" label="Top" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('topright')" [icon]="arrowDown" label="TopRight" severity="secondary" styleClass="min-w-40" />
             </div>
             <div class="flex flex-wrap justify-center gap-2">
-                <p-button (click)="confirmPosition('bottomleft')" icon="pi pi-arrow-up" label="BottomLeft" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="confirmPosition('bottom')" icon="pi pi-arrow-up" label="Bottom" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="confirmPosition('bottomright')" icon="pi pi-arrow-up" label="BottomRight" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('bottomleft')" [icon]="arrowUp" label="BottomLeft" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('bottom')" [icon]="arrowUp" label="Bottom" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('bottomright')" [icon]="arrowUp" label="BottomRight" severity="secondary" styleClass="min-w-40" />
             </div>
         </div>
         <app-code></app-code>
@@ -37,6 +38,11 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     providers: [ConfirmationService, MessageService]
 })
 export class PositionDoc {
+    arrowRight = arrowRight;
+    arrowLeft = arrowLeft;
+    arrowDown = arrowDown;
+    arrowUp = arrowUp;
+
     position: 'left' | 'right' | 'top' | 'bottom' | 'center' | 'topleft' | 'topright' | 'bottomleft' | 'bottomright' = 'center';
 
     constructor(
@@ -50,7 +56,7 @@ export class PositionDoc {
         this.confirmationService.confirm({
             message: 'Are you sure you want to proceed?',
             header: 'Confirmation',
-            icon: 'pi pi-info-circle',
+            icon: infoCircle,
             rejectButtonStyleClass: 'p-button-text',
             rejectButtonProps: {
                 label: 'Cancel',

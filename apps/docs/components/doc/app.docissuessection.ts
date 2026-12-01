@@ -1,7 +1,11 @@
 import { ChangeDetectionStrategy, Component, Input, ViewEncapsulation } from '@angular/core';
+import { githubBrand } from '@/components/brand/brand-icons';
+import { book, lightbulb, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'app-docissuessection',
+    imports: [SvgIcon],
     standalone: true,
     template: ` <div class="doc-main">
         <div class="doc-intro">
@@ -25,7 +29,7 @@ import { ChangeDetectionStrategy, Component, Input, ViewEncapsulation } from '@a
                     style="text-decoration: none;"
                 >
                     <div class="flex items-center gap-2 mb-2">
-                        <i class="pi pi-github text-xl text-primary-500"></i>
+                        <svg pIcon [icon]="githubBrand" class="text-xl text-primary-500"></svg>
                         <span class="font-semibold text-lg text-surface-900 dark:text-surface-0">Open Issues</span>
                     </div>
                     <p class="m-0 text-surface-600 dark:text-surface-400 text-sm">Browse currently known open issues for the {{ componentName }} component.</p>
@@ -39,7 +43,7 @@ import { ChangeDetectionStrategy, Component, Input, ViewEncapsulation } from '@a
                     style="text-decoration: none;"
                 >
                     <div class="flex items-center gap-2 mb-2">
-                        <i class="pi pi-book text-xl text-primary-500"></i>
+                        <svg pIcon [icon]="book" class="text-xl text-primary-500"></svg>
                         <span class="font-semibold text-lg text-surface-900 dark:text-surface-0">Contribution Guide</span>
                     </div>
                     <p class="m-0 text-surface-600 dark:text-surface-400 text-sm">Read the guide on how to help improve ExhaustiveUI.</p>
@@ -53,7 +57,7 @@ import { ChangeDetectionStrategy, Component, Input, ViewEncapsulation } from '@a
                     style="text-decoration: none;"
                 >
                     <div class="flex items-center gap-2 mb-2">
-                        <i class="pi pi-times text-xl text-primary-500"></i>
+                        <svg pIcon [icon]="times" class="text-xl text-primary-500"></svg>
                         <span class="font-semibold text-lg text-surface-900 dark:text-surface-0">Report a Bug</span>
                     </div>
                     <p class="m-0 text-surface-600 dark:text-surface-400 text-sm">Found a new bug? Let us know so we can fix it.</p>
@@ -67,7 +71,7 @@ import { ChangeDetectionStrategy, Component, Input, ViewEncapsulation } from '@a
                     style="text-decoration: none;"
                 >
                     <div class="flex items-center gap-2 mb-2">
-                        <i class="pi pi-lightbulb text-xl text-primary-500"></i>
+                        <svg pIcon [icon]="lightbulb" class="text-xl text-primary-500"></svg>
                         <span class="font-semibold text-lg text-surface-900 dark:text-surface-0">Feature Request</span>
                     </div>
                     <p class="m-0 text-surface-600 dark:text-surface-400 text-sm">Have a great idea? Share it with the community.</p>
@@ -82,6 +86,11 @@ import { ChangeDetectionStrategy, Component, Input, ViewEncapsulation } from '@a
     }
 })
 export class AppDocIssuesSection {
+    githubBrand = githubBrand;
+    book = book;
+    times = times;
+    lightbulb = lightbulb;
+
     @Input() count: number = 0;
 
     @Input() componentName: string = '';

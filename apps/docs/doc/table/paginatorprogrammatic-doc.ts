@@ -6,6 +6,7 @@ import { CustomerService } from '@/service/customerservice';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TableModule } from '@exhaustive-ui/core/table';
+import { chevronLeft, chevronRight, refresh } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'paginatorprogrammatic-doc',
@@ -18,9 +19,9 @@ import { TableModule } from '@exhaustive-ui/core/table';
         <p-deferred-demo (load)="loadDemoData()">
             <div class="card">
                 <div class="mb-4 flex gap-1">
-                    <p-button type="button" icon="pi pi-chevron-left" (click)="prev()" [disabled]="isFirstPage()" text />
-                    <p-button type="button" icon="pi pi-refresh" (click)="reset()" text />
-                    <p-button type="button" icon="pi pi-chevron-right" (click)="next()" [disabled]="isLastPage()" text />
+                    <p-button type="button" [icon]="chevronLeft" (click)="prev()" [disabled]="isFirstPage()" text />
+                    <p-button type="button" [icon]="refresh" (click)="reset()" text />
+                    <p-button type="button" [icon]="chevronRight" (click)="next()" [disabled]="isLastPage()" text />
                 </div>
                 <p-table
                     [value]="customers"
@@ -57,6 +58,10 @@ import { TableModule } from '@exhaustive-ui/core/table';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PaginatorProgrammaticDoc {
+    chevronLeft = chevronLeft;
+    refresh = refresh;
+    chevronRight = chevronRight;
+
     customers!: Customer[];
 
     first = 0;

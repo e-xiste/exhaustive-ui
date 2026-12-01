@@ -7,6 +7,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TreeNode } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TreeTableModule } from '@exhaustive-ui/core/treetable';
+import { pencil, refresh, search } from '@exhaustive-ui/icons/round';
 
 interface Column {
     field: string;
@@ -45,8 +46,8 @@ interface Column {
                                         </div>
                                     } @else if (last) {
                                         <div class="flex flex-wrap gap-2">
-                                            <p-button icon="pi pi-search" rounded="true" severity="secondary" />
-                                            <p-button icon="pi pi-pencil" rounded="true" severity="secondary" />
+                                            <p-button [icon]="search" rounded="true" severity="secondary" />
+                                            <p-button [icon]="pencil" rounded="true" severity="secondary" />
                                         </div>
                                     } @else {
                                         <span>{{ rowData[col.field] }}</span>
@@ -57,7 +58,7 @@ interface Column {
                     </ng-template>
                     <ng-template #summary>
                         <div style="text-align:left">
-                            <p-button icon="pi pi-refresh" label="Reload" severity="warn" />
+                            <p-button [icon]="refresh" label="Reload" severity="warn" />
                         </div>
                     </ng-template>
                 </p-tree-table>
@@ -68,6 +69,10 @@ interface Column {
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TemplateDoc {
+    search = search;
+    pencil = pencil;
+    refresh = refresh;
+
     files!: TreeNode[];
 
     cols!: Column[];

@@ -4,6 +4,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { cog, play, plus } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'basic-doc',
@@ -18,12 +19,12 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex flex-col gap-6">
             <div class="flex flex-wrap items-center gap-2 p-3 border border-surface rounded-border">
-                <p-button id="tour-basic-new" label="New" icon="pi pi-plus" size="small" />
+                <p-button id="tour-basic-new" label="New" [icon]="plus" size="small" />
                 <input id="tour-basic-search" pInputText placeholder="Search" aria-label="Search" class="flex-1 min-w-40" />
-                <p-button id="tour-basic-settings" icon="pi pi-cog" severity="secondary" size="small" ariaLabel="Settings" />
+                <p-button id="tour-basic-settings" [icon]="cog" severity="secondary" size="small" ariaLabel="Settings" />
             </div>
             <div class="flex justify-center">
-                <p-button label="Start the tour" icon="pi pi-play" (onClick)="visible = true" />
+                <p-button label="Start the tour" [icon]="play" (onClick)="visible = true" />
             </div>
             <p-tour [steps]="steps" [(visible)]="visible" />
         </div>
@@ -31,6 +32,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class BasicDoc {
+    plus = plus;
+    cog = cog;
+    play = play;
+
     visible = false;
 
     steps: TourStep[] = [

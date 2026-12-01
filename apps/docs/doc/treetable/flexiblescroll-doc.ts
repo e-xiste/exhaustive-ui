@@ -7,6 +7,7 @@ import { TreeNode } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DialogModule } from '@exhaustive-ui/core/dialog';
 import { TreeTableModule } from '@exhaustive-ui/core/treetable';
+import { check, externalLink } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'flexiblescroll-doc',
@@ -20,7 +21,7 @@ import { TreeTableModule } from '@exhaustive-ui/core/treetable';
         </app-docsectiontext>
         <div class="card flex justify-center">
             <p-deferred-demo (load)="loadDemoData()">
-                <p-button label="Show" icon="pi pi-external-link" (onClick)="dialogVisible = true" />
+                <p-button label="Show" [icon]="externalLink" (onClick)="dialogVisible = true" />
                 <p-dialog [(visible)]="dialogVisible" header="Flex Scroll" [style]="{ width: '75vw' }" maximizable modal [contentStyle]="{ height: '300px' }">
                     <ng-template #content>
                         <p-tree-table [value]="files" [scrollable]="true" scrollHeight="flex" [tableStyle]="{ 'min-width': '50rem' }">
@@ -46,7 +47,7 @@ import { TreeTableModule } from '@exhaustive-ui/core/treetable';
                         </p-tree-table>
                     </ng-template>
                     <ng-template #footer>
-                        <p-button label="Ok" icon="pi pi-check" (onClick)="dialogVisible = false" />
+                        <p-button label="Ok" [icon]="check" (onClick)="dialogVisible = false" />
                     </ng-template>
                 </p-dialog>
             </p-deferred-demo>
@@ -55,6 +56,9 @@ import { TreeTableModule } from '@exhaustive-ui/core/treetable';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ScrollFlexibleDoc {
+    externalLink = externalLink;
+    check = check;
+
     files!: TreeNode[];
 
     dialogVisible: boolean = false;

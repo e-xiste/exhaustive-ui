@@ -13,11 +13,13 @@ import { SelectModule } from '@exhaustive-ui/core/select';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
 import { DeferredDemo } from '@/components/demo/deferreddemo';
+import { checkCircle, search as searchIcon, timesCircle } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'filterbasic-doc',
     standalone: true,
-    imports: [CommonModule, FormsModule, TableModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, AppDocSectionText, AppCode, DeferredDemo],
+    imports: [SvgIcon, CommonModule, FormsModule, TableModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>
                 Data filtering is enabled by defining the <i>filters</i> property, an object of <i>FilterMetadata</i> keyed by field. Each column to filter also requires a <i>p-column-filter</i> element. Built-in filter element is an input field and
@@ -42,7 +44,7 @@ import { DeferredDemo } from '@/components/demo/deferreddemo';
                         <div class="flex">
                             <p-icon-field iconPosition="left" class="ml-auto">
                                 <p-input-icon>
-                                    <i class="pi pi-search"></i>
+                                    <svg pIcon [icon]="searchIcon"></svg>
                                 </p-input-icon>
                                 <input pInputText type="text" (input)="dt2.filterGlobal($event.target.value, 'contains')" placeholder="Search keyword" />
                             </p-icon-field>
@@ -114,13 +116,7 @@ import { DeferredDemo } from '@/components/demo/deferreddemo';
                                 <p-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
                             </td>
                             <td>
-                                <i
-                                    class="pi"
-                                    [ngClass]="{
-                                        'text-green-500 pi-check-circle': customer.verified,
-                                        'text-red-500 pi-times-circle': !customer.verified
-                                    }"
-                                ></i>
+                                <svg pIcon [icon]="customer.verified ? checkCircle : timesCircle" [class]="customer.verified ? 'text-green-500' : 'text-red-500'"></svg>
                             </td>
                         </tr>
                     </ng-template>
@@ -136,6 +132,10 @@ import { DeferredDemo } from '@/components/demo/deferreddemo';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FilterBasicDoc {
+    checkCircle = checkCircle;
+    timesCircle = timesCircle;
+    searchIcon = searchIcon;
+
     customers!: Customer[];
 
     representatives!: Representative[];

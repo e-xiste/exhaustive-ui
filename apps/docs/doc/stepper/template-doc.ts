@@ -8,11 +8,13 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { PasswordModule } from '@exhaustive-ui/core/password';
 import { ToggleButtonModule } from '@exhaustive-ui/core/togglebutton';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { arrowLeft, arrowRight, idCard, star, user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [CommonModule, FormsModule, AppDocSectionText, AppCode, StepperModule, ButtonModule, PasswordModule, ToggleButtonModule, InputTextModule],
+    imports: [SvgIcon, CommonModule, FormsModule, AppDocSectionText, AppCode, StepperModule, ButtonModule, PasswordModule, ToggleButtonModule, InputTextModule],
     template: `
         <app-docsectiontext>
             <p>Stepper provides various templating options to customize the default UI design.</p>
@@ -30,7 +32,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                         'border-surface': value > activeStep
                                     }"
                                 >
-                                    <i class="pi pi-user"></i>
+                                    <svg pIcon [icon]="user"></svg>
                                 </span>
                             </button>
                         </ng-template>
@@ -46,7 +48,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                         'border-surface': value > activeStep
                                     }"
                                 >
-                                    <i class="pi pi-star"></i>
+                                    <svg pIcon [icon]="star"></svg>
                                 </span>
                             </button>
                         </ng-template>
@@ -62,7 +64,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                         'border-surface': value > activeStep
                                     }"
                                 >
-                                    <i class="pi pi-id-card"></i>
+                                    <svg pIcon [icon]="idCard"></svg>
                                 </span>
                             </button>
                         </ng-template>
@@ -85,7 +87,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                 </div>
                             </div>
                             <div class="flex pt-6 justify-end">
-                                <p-button (onClick)="activateCallback(2)" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+                                <p-button (onClick)="activateCallback(2)" label="Next" [icon]="arrowRight" iconPos="right" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -108,8 +110,8 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                 </div>
                             </div>
                             <div class="flex pt-6 justify-between">
-                                <p-button (onClick)="activateCallback(1)" label="Back" severity="secondary" icon="pi pi-arrow-left" />
-                                <p-button (onClick)="activateCallback(3)" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+                                <p-button (onClick)="activateCallback(1)" label="Back" severity="secondary" [icon]="arrowLeft" />
+                                <p-button (onClick)="activateCallback(3)" label="Next" [icon]="arrowRight" iconPos="right" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -123,7 +125,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                 </div>
                             </div>
                             <div class="flex pt-6 justify-start">
-                                <p-button (onClick)="activateCallback(2)" label="Back" severity="secondary" icon="pi pi-arrow-left" />
+                                <p-button (onClick)="activateCallback(2)" label="Back" severity="secondary" [icon]="arrowLeft" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -134,6 +136,12 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
     `
 })
 export class TemplateDoc {
+    user = user;
+    star = star;
+    idCard = idCard;
+    arrowRight = arrowRight;
+    arrowLeft = arrowLeft;
+
     activeStep: number = 1;
 
     name: string | undefined = null;

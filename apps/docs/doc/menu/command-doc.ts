@@ -4,6 +4,7 @@ import { MenuModule } from '@exhaustive-ui/core/menu';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { plus, search } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'command-doc',
@@ -30,14 +31,14 @@ export class CommandDoc implements OnInit {
         this.items = [
             {
                 label: 'New',
-                icon: 'pi pi-plus',
+                icon: plus,
                 command: () => {
                     this.update();
                 }
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search',
+                icon: search,
                 command: () => {
                     this.delete();
                 }

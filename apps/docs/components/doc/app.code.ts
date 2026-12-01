@@ -7,18 +7,20 @@ import { ActivatedRoute } from '@angular/router';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { useCodeSandbox, useStackBlitz } from './codeeditor';
+import { arrowsV, copy } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'app-code',
     standalone: true,
-    imports: [CommonModule, ButtonModule, TooltipModule],
+    imports: [SvgIcon, CommonModule, ButtonModule, TooltipModule],
     template: `
         @if (resolvedCode()) {
             <div class="doc-section-code">
                 <div class="doc-section-code-buttons animate-scalein animate-duration-300">
                     @if (!hideToggleCode()) {
                         <button [pTooltip]="fullCodeVisible() ? 'Collapse' : 'Expand'" tooltipStyleClass="doc-section-code-tooltip" tooltipPosition="bottom" class="h-8 w-8 p-0 inline-flex items-center justify-center" (click)="toggleCode()">
-                            <i class="pi pi-arrows-v"></i>
+                            <svg pIcon [icon]="arrowsV"></svg>
                         </button>
                     }
                     @if (!hideStackBlitz() && !hideToggleCode()) {
@@ -29,22 +31,22 @@ import { useCodeSandbox, useStackBlitz } from './codeeditor';
                         </button>
                     }
                     <button type="button" class="h-8 w-8 p-0 inline-flex items-center justify-center" (click)="copyCode()" pTooltip="Copy Code" tooltipPosition="bottom" tooltipStyleClass="doc-section-code-tooltip">
-                        <i class="pi pi-copy"></i>
+                        <svg pIcon [icon]="copy"></svg>
                     </button>
                 </div>
 
                 <div dir="ltr">
                     @if (lang() === 'typescript') {
-                        <pre [style]="{ 'max-height': codeHeight() }" class="language-typescript"><code #codeElement>{{ resolvedCode()!.typescript }}</code></pre>
+                        <pre [style]="{ 'max-height': codeHeight() }" class="language-typescript"><code #codeElement tabindex="0">{{ resolvedCode()!.typescript }}</code></pre>
                     }
                     @if (lang() === 'html') {
-                        <pre [style]="{ 'max-height': codeHeight() }" class="language-markup"><code #codeElement>{{ resolvedCode()!.html }}</code></pre>
+                        <pre [style]="{ 'max-height': codeHeight() }" class="language-markup"><code #codeElement tabindex="0">{{ resolvedCode()!.html }}</code></pre>
                     }
                     @if (lang() === 'scss') {
-                        <pre [style]="{ 'max-height': codeHeight() }" class="language-scss"><code #codeElement>{{ resolvedCode()!.scss }}</code></pre>
+                        <pre [style]="{ 'max-height': codeHeight() }" class="language-scss"><code #codeElement tabindex="0">{{ resolvedCode()!.scss }}</code></pre>
                     }
                     @if (lang() === 'command') {
-                        <pre class="language-shell"><code #codeElement>{{ resolvedCode()!.command }}</code></pre>
+                        <pre class="language-shell"><code #codeElement tabindex="0">{{ resolvedCode()!.command }}</code></pre>
                     }
                 </div>
             </div>
@@ -52,6 +54,9 @@ import { useCodeSandbox, useStackBlitz } from './codeeditor';
     `
 })
 export class AppCode {
+    arrowsV = arrowsV;
+    copy = copy;
+
     code = input<Code>();
     service = input<any>();
     selector = input<string>();
@@ -171,8 +176,6 @@ export class AppCode {
             if (window['Prism'] && this.codeElement && !this.codeElement.nativeElement.classList.contains('prism')) {
                 window['Prism'].highlightElement(this.codeElement.nativeElement);
                 this.codeElement.nativeElement.classList.add('prism');
-                // the <pre> scrolls: keyboard users must be able to focus it to scroll the code
-                this.codeElement.nativeElement.parentElement?.setAttribute('tabindex', '0');
             }
         }
     }

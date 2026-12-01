@@ -4,11 +4,13 @@ import { AppCode } from '@/components/doc/app.code';
 import { TabsModule } from '@exhaustive-ui/core/tabs';
 import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
+import { minus as minusIcon, plus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'customtemplate-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCode, TabsModule, AvatarModule, BadgeModule],
+    imports: [SvgIcon, AppDocSectionText, AppCode, TabsModule, AvatarModule, BadgeModule],
     template: `
         <app-docsectiontext>
             <p>Custom content for a tab is defined with the default ng-content.</p>
@@ -17,7 +19,7 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
             <p-tabs value="0" scrollable>
                 <p-tab-list>
                     <ng-template #previcon>
-                        <i class="pi pi-minus"></i>
+                        <svg pIcon [icon]="minusIcon"></svg>
                     </ng-template>
                     <p-tab value="0" class="flex items-center gap-2!">
                         <p-avatar image="https://exhaustive-ui.com/demo/avatar/amyelsner.png" ariaLabel="Amy Elsner" shape="circle" />
@@ -33,7 +35,7 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
                         <p-badge value="2" />
                     </p-tab>
                     <ng-template #nexticon>
-                        <i class="pi pi-plus"></i>
+                        <svg pIcon [icon]="plus"></svg>
                     </ng-template>
                 </p-tab-list>
                 <p-tab-panels>
@@ -62,4 +64,7 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
         <app-code></app-code>
     `
 })
-export class TemplateDoc {}
+export class TemplateDoc {
+    minusIcon = minusIcon;
+    plus = plus;
+}

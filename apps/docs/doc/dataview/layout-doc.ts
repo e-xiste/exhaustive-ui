@@ -9,11 +9,13 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DataViewModule } from '@exhaustive-ui/core/dataview';
 import { SelectButtonModule } from '@exhaustive-ui/core/selectbutton';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { bars, heart, shoppingCart, starSolid, table } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'layout-doc',
     standalone: true,
-    imports: [CommonModule, FormsModule, DataViewModule, ButtonModule, TagModule, SelectButtonModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, CommonModule, FormsModule, DataViewModule, ButtonModule, TagModule, SelectButtonModule, AppCode, AppDocSectionText],
     providers: [ProductService],
     template: `
         <app-docsectiontext>
@@ -25,7 +27,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                     <div class="flex justify-end">
                         <p-select-button [(ngModel)]="layout" [options]="options" [allowEmpty]="false">
                             <ng-template #item let-item>
-                                <i class="pi " [ngClass]="{ 'pi-bars': item === 'list', 'pi-table': item === 'grid' }"></i>
+                                <svg pIcon [icon]="item === 'list' ? bars : table"></svg>
                             </ng-template>
                         </p-select-button>
                     </div>
@@ -46,7 +48,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                                     <div class="bg-surface-100 p-1" style="border-radius: 30px">
                                         <div class="bg-surface-0 flex items-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                                             <span class="text-surface-900 font-medium text-sm">{{ item.rating }}</span>
-                                            <i class="pi pi-star-fill text-yellow-500"></i>
+                                            <svg pIcon [icon]="starSolid" class="text-yellow-500"></svg>
                                         </div>
                                     </div>
                                 </div>
@@ -54,10 +56,10 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                                     <span class="text-xl font-semibold">{{ item.price | currency: 'USD' }}</span>
                                     <div class="flex flex-row-reverse md:flex-row gap-2">
                                         <button pButton [outlined]="true" aria-label="Add to favorites">
-                                            <i class="pi pi-heart" pButtonIcon></i>
+                                            <svg pIcon [icon]="heart" pButtonIcon></svg>
                                         </button>
                                         <button pButton [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap">
-                                            <i class="pi pi-shopping-cart" pButtonIcon></i>
+                                            <svg pIcon [icon]="shoppingCart" pButtonIcon></svg>
                                             <span pButtonLabel>Buy Now</span>
                                         </button>
                                     </div>
@@ -85,7 +87,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                                         <div class="bg-surface-100 p-1" style="border-radius: 30px; height:100%">
                                             <div class="bg-surface-0 flex products-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                                                 <span class="text-surface-900 font-medium text-sm">{{ product.rating }}</span>
-                                                <i class="pi pi-star-fill text-yellow-500"></i>
+                                                <svg pIcon [icon]="starSolid" class="text-yellow-500"></svg>
                                             </div>
                                         </div>
                                     </div>
@@ -93,11 +95,11 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                                         <span class="text-2xl font-semibold">{{ product.price | currency: 'USD' }}</span>
                                         <div class="flex gap-2">
                                             <button pButton [disabled]="product.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap">
-                                                <i class="pi pi-shopping-cart" pButtonIcon></i>
+                                                <svg pIcon [icon]="shoppingCart" pButtonIcon></svg>
                                                 <span pButtonLabel>Buy Now</span>
                                             </button>
                                             <button pButton outlined aria-label="Add to favorites">
-                                                <i class="pi pi-heart" pButtonIcon></i>
+                                                <svg pIcon [icon]="heart" pButtonIcon></svg>
                                             </button>
                                         </div>
                                     </div>
@@ -112,6 +114,12 @@ import { TagModule } from '@exhaustive-ui/core/tag';
     `
 })
 export class LayoutDoc {
+    bars = bars;
+    table = table;
+    starSolid = starSolid;
+    heart = heart;
+    shoppingCart = shoppingCart;
+
     layout: 'grid' | 'list' = 'grid';
 
     products = signal<any>([]);

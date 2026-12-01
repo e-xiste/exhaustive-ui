@@ -13,6 +13,7 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 ### Bug Fixes
 
 - **confirmpopup:** the `icon` CSS class of a confirmation is applied to the icon element again (the style read the confirmation signal as an object, so the class was always missing).
+- **mcp:** `check` recognizes a directive whose selector is restricted to an element, so `<svg pIcon pButtonIcon [icon]="check">` no longer reports `pIcon` and `icon` as unknown inputs of ButtonIcon.
 
 ## 22.12.0 (2026-12-01)
 

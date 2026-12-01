@@ -2,6 +2,8 @@ import { Component, signal } from '@angular/core';
 import { InfiniteScroll, InfiniteScrollEvent } from '@exhaustive-ui/core/infinitescroll';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { spinner } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface Article {
     id: number;
@@ -11,7 +13,7 @@ interface Article {
 @Component({
     selector: 'basic-doc',
     standalone: true,
-    imports: [InfiniteScroll, AppCode, AppDocSectionText],
+    imports: [SvgIcon, InfiniteScroll, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -35,7 +37,7 @@ interface Article {
                     </article>
                 }
                 @if (loading()) {
-                    <div class="flex items-center justify-center gap-2 p-4 text-muted-color"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Loading...</div>
+                    <div class="flex items-center justify-center gap-2 p-4 text-muted-color"><svg pIcon [icon]="spinner" spin aria-hidden="true"></svg> Loading...</div>
                 }
                 @if (!hasMore()) {
                     <div class="p-4 text-center text-muted-color">You have seen all the articles.</div>
@@ -46,6 +48,8 @@ interface Article {
     `
 })
 export class BasicDoc {
+    spinner = spinner;
+
     articles = signal<Article[]>([]);
 
     loading = signal(false);

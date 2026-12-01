@@ -6,6 +6,7 @@ import { Component, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CarouselModule } from '@exhaustive-ui/core/carousel';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { heart, shoppingCart } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'carousel-pt-viewer',
@@ -26,8 +27,8 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                         <div class="flex justify-between items-center">
                             <div class="mt-0 font-semibold text-xl">{{ '$' + product.price }}</div>
                             <span>
-                                <p-button icon="pi pi-heart" severity="secondary" [outlined]="true" />
-                                <p-button icon="pi pi-shopping-cart" styleClass="ml-2" />
+                                <p-button [icon]="heart" severity="secondary" [outlined]="true" />
+                                <p-button [icon]="shoppingCart" styleClass="ml-2" />
                             </span>
                         </div>
                     </div>
@@ -38,6 +39,9 @@ import { TagModule } from '@exhaustive-ui/core/tag';
     providers: [ProductService]
 })
 export class PTViewer {
+    heart = heart;
+    shoppingCart = shoppingCart;
+
     products = signal<Product[]>([]);
 
     responsiveOptions: any[] | undefined;

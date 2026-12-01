@@ -4,6 +4,7 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { FileUploadModule } from '@exhaustive-ui/core/fileupload';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { upload as uploadIcon } from '@exhaustive-ui/icons/round';
 
 interface UploadEvent {
     originalEvent: Event;
@@ -20,13 +21,15 @@ interface UploadEvent {
         </app-docsectiontext>
         <div class="card flex justify-center">
             <p-toast />
-            <p-file-upload mode="basic" name="demo[]" chooseIcon="pi pi-upload" url="https://exhaustive-ui.com/api/upload" accept="image/*" maxFileSize="1000000" (onUpload)="onBasicUploadAuto($event)" [auto]="true" chooseLabel="Browse" />
+            <p-file-upload mode="basic" name="demo[]" [chooseIcon]="uploadIcon" url="https://exhaustive-ui.com/api/upload" accept="image/*" maxFileSize="1000000" (onUpload)="onBasicUploadAuto($event)" [auto]="true" chooseLabel="Browse" />
         </div>
         <app-code></app-code>
     `,
     providers: [MessageService]
 })
 export class AutoDoc {
+    uploadIcon = uploadIcon;
+
     constructor(private messageService: MessageService) {}
 
     onBasicUploadAuto(event: UploadEvent) {

@@ -3,6 +3,7 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { BreadcrumbModule } from '@exhaustive-ui/core/breadcrumb';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
+import { home as homeIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'router-doc',
@@ -21,5 +22,5 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 export class RouterDoc {
     items: MenuItem[] = [{ label: 'Components' }, { label: 'Form' }, { label: 'InputText', routerLink: '/inputtext' }];
 
-    home: MenuItem = { icon: 'pi pi-home', routerLink: '/' };
+    home: MenuItem = { icon: homeIcon, routerLink: '/' };
 }

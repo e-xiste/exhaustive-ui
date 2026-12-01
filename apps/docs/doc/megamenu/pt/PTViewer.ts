@@ -2,6 +2,7 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { MegaMenuModule } from '@exhaustive-ui/core/megamenu';
+import { box, clock, mobile } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'megamenu-pt-viewer',
@@ -17,7 +18,7 @@ export class PTViewer {
     items = [
         {
             label: 'Furniture',
-            icon: 'pi pi-box',
+            icon: box,
             items: [
                 [
                     {
@@ -39,7 +40,7 @@ export class PTViewer {
         },
         {
             label: 'Electronics',
-            icon: 'pi pi-mobile',
+            icon: mobile,
             items: [
                 [
                     {
@@ -57,7 +58,7 @@ export class PTViewer {
         },
         {
             label: 'Sports',
-            icon: 'pi pi-clock',
+            icon: clock,
             items: [
                 [
                     {

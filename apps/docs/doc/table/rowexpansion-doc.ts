@@ -13,6 +13,7 @@ import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { TableModule, TableRowCollapseEvent, TableRowExpandEvent } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { chevronDown, chevronRight, minus, plus, search } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'rowexpansion-doc',
@@ -30,8 +31,8 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
                 <p-table [value]="products" dataKey="id" [tableStyle]="{ 'min-width': '60rem' }" [expandedRowKeys]="expandedRows" (onRowExpand)="onRowExpand($event)" (onRowCollapse)="onRowCollapse($event)">
                     <ng-template #caption>
                         <div class="flex flex-wrap justify-end gap-2">
-                            <p-button label="Expand All" icon="pi pi-plus" text (onClick)="expandAll()" />
-                            <p-button label="Collapse All" icon="pi pi-minus" text (onClick)="collapseAll()" />
+                            <p-button label="Expand All" [icon]="plus" text (onClick)="expandAll()" />
+                            <p-button label="Collapse All" [icon]="minus" text (onClick)="collapseAll()" />
                         </div>
                     </ng-template>
                     <ng-template #header>
@@ -48,7 +49,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
                     <ng-template #body let-product let-expanded="expanded">
                         <tr>
                             <td>
-                                <p-button type="button" pRipple [pRowToggler]="product" [text]="true" severity="secondary" [rounded]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+                                <p-button type="button" pRipple [pRowToggler]="product" [text]="true" severity="secondary" [rounded]="true" [icon]="expanded ? chevronDown : chevronRight" />
                             </td>
                             <td>{{ product.name }}</td>
                             <td>
@@ -115,7 +116,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
                                                     <p-tag [value]="order.status" [severity]="getStatusSeverity(order.status)" />
                                                 </td>
                                                 <td>
-                                                    <p-button type="button" icon="pi pi-search" />
+                                                    <p-button type="button" [icon]="search" />
                                                 </td>
                                             </tr>
                                         </ng-template>
@@ -137,6 +138,12 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
     providers: [MessageService]
 })
 export class RowExpansionDoc {
+    chevronDown = chevronDown;
+    chevronRight = chevronRight;
+    plus = plus;
+    minus = minus;
+    search = search;
+
     products!: Product[];
 
     expandedRows = {};
