@@ -19,7 +19,7 @@ import { externalLink } from '@exhaustive-ui/icons/round';
             <p-button [icon]="externalLink" label="Show" (click)="displayBasic = true" />
             <p-galleria
                 ariaLabel="Fullscreen photo gallery"
-                [value]="images"
+                [value]="images()"
                 [(visible)]="displayBasic"
                 [responsiveOptions]="responsiveOptions"
                 [containerStyle]="{ 'max-width': '50%' }"

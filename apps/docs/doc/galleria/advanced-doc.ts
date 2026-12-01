@@ -20,7 +20,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
             <p-galleria
                 ariaLabel="Advanced photo gallery"
                 #galleria
-                [value]="images"
+                [value]="images()"
                 [(activeIndex)]="activeIndex"
                 [numVisible]="5"
                 [showThumbnails]="showThumbnails"

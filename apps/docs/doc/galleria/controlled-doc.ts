@@ -20,7 +20,7 @@ import { minus, plus } from '@exhaustive-ui/icons/round';
                 <p-button type="button" [icon]="minus" ariaLabel="Previous image" (click)="prev()" />
                 <p-button type="button" [icon]="plus" ariaLabel="Next image" (click)="next()" severity="secondary" styleClass="ml-2" />
             </div>
-            <p-galleria ariaLabel="Controlled photo gallery" [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5" [(activeIndex)]="activeIndex">
+            <p-galleria ariaLabel="Controlled photo gallery" [value]="images()" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5" [(activeIndex)]="activeIndex">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%;" />
                 </ng-template>

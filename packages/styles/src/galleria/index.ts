@@ -284,6 +284,11 @@ export const style = /*css*/ `
         background: dt('galleria.indicator.button.hover.background');
     }
 
+    .p-galleria-indicator:focus-visible {
+        outline: 0 none;
+    }
+
+    .p-galleria-indicator:focus-visible .p-galleria-indicator-button,
     .p-galleria-indicator-button:focus-visible {
         box-shadow: dt('galleria.indicator.button.focus.ring.shadow');
         outline: dt('galleria.indicator.button.focus.ring.width') dt('galleria.indicator.button.focus.ring.style') dt('galleria.indicator.button.focus.ring.color');

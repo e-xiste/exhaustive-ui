@@ -21,7 +21,7 @@ import { GalleriaModule } from '@exhaustive-ui/core/galleria';
             </div>
             <p-galleria
                 ariaLabel="Fullscreen photo gallery, custom content"
-                [value]="images"
+                [value]="images()"
                 [(visible)]="displayCustom"
                 [(activeIndex)]="activeIndex"
                 [responsiveOptions]="responsiveOptions"

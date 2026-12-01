@@ -16,7 +16,7 @@ import { GalleriaModule } from '@exhaustive-ui/core/galleria';
         <div class="card">
             <p-galleria
                 ariaLabel="Photo gallery with item navigators, no thumbnails"
-                [value]="images"
+                [value]="images()"
                 [numVisible]="5"
                 [circular]="true"
                 [showItemNavigators]="true"

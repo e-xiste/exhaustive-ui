@@ -16,7 +16,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card">
             <p-galleria
                 ariaLabel="Photo gallery with navigators and indicators"
-                [value]="images"
+                [value]="images()"
                 [showItemNavigators]="true"
                 [showThumbnails]="false"
                 [showIndicators]="true"

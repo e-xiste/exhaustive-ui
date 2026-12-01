@@ -26,7 +26,7 @@ import { TreeSelectModule } from '@exhaustive-ui/core/treeselect';
                 [metaKeySelection]="false"
                 selectionMode="checkbox"
                 placeholder="Select Item"
-                [loading]="loading"
+                [loading]="loading()"
                 loadingMode="icon"
             />
         </div>

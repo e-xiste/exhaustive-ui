@@ -32,7 +32,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </div>
             <p-galleria
                 ariaLabel="Photo gallery with positioned indicators"
-                [value]="images"
+                [value]="images()"
                 [indicatorsPosition]="position"
                 [showIndicators]="true"
                 [showThumbnails]="false"

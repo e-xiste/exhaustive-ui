@@ -750,7 +750,7 @@ export class GalleriaItemSlot extends BaseComponent<GalleriaPassThrough> {
     template: `
         <div [pBind]="ptm('items')" [class]="cx('items')">
             @if (showItemNavigators()) {
-                <button type="button" role="navigation" [pBind]="ptm('prevButton')" [class]="cx('prevButton')" (click)="navBackward($event)" (focus)="onButtonFocus('left')" (blur)="onButtonBlur('left')" data-pc-group-section="itemnavigator">
+                <button type="button" [attr.aria-label]="ariaPrevButtonLabel()" [pBind]="ptm('prevButton')" [class]="cx('prevButton')" (click)="navBackward($event)" (focus)="onButtonFocus('left')" (blur)="onButtonBlur('left')" data-pc-group-section="itemnavigator">
                     @if (!galleria.itemPreviousIconTemplate() && !galleria._itemPreviousIconTemplate()) {
                         <svg data-p-icon="chevron-left" [pBind]="ptm('prevIcon')" [class]="cx('prevIcon')" />
                     }
@@ -772,7 +772,7 @@ export class GalleriaItemSlot extends BaseComponent<GalleriaPassThrough> {
                 [attr.aria-roledescription]="ariaSlideLabel()"
             ></div>
             @if (showItemNavigators()) {
-                <button type="button" [pBind]="ptm('nextButton')" [class]="cx('nextButton')" (click)="navForward($event)" role="navigation" (focus)="onButtonFocus('right')" (blur)="onButtonBlur('right')" data-pc-group-section="itemnavigator">
+                <button type="button" [pBind]="ptm('nextButton')" [class]="cx('nextButton')" (click)="navForward($event)" [attr.aria-label]="ariaNextButtonLabel()" (focus)="onButtonFocus('right')" (blur)="onButtonBlur('right')" data-pc-group-section="itemnavigator">
                     @if (!galleria.itemNextIconTemplate() && !galleria._itemNextIconTemplate()) {
                         <svg data-p-icon="chevron-right" [pBind]="ptm('nextIcon')" [class]="cx('nextIcon')" />
                     }
@@ -784,10 +784,11 @@ export class GalleriaItemSlot extends BaseComponent<GalleriaPassThrough> {
             }
         </div>
         @if (showIndicators()) {
-            <ul [pBind]="ptm('indicatorList')" [class]="cx('indicatorList')">
+            <ul [pBind]="ptm('indicatorList')" [class]="cx('indicatorList')" role="tablist">
                 @for (item of value(); track item; let index = $index) {
                     <li
                         [pBind]="getIndicatorPTOptions(index)"
+                        role="tab"
                         tabindex="0"
                         (click)="onIndicatorClick(index)"
                         (mouseenter)="onIndicatorMouseEnter(index)"
@@ -800,7 +801,7 @@ export class GalleriaItemSlot extends BaseComponent<GalleriaPassThrough> {
                         [attr.data-p-active]="isIndicatorItemActive(index)"
                     >
                         @if (!indicatorFacet() && !galleria.indicatorTemplate()) {
-                            <button type="button" tabIndex="-1" [pBind]="ptm('indicatorButton', getIndicatorPTOptions(index))" [class]="cx('indicatorButton')"></button>
+                            <span aria-hidden="true" [pBind]="ptm('indicatorButton', getIndicatorPTOptions(index))" [class]="cx('indicatorButton')"></span>
                         }
                         @if (indicatorFacet() || galleria.indicatorTemplate()) {
                             <div pGalleriaItemSlot type="indicator" [index]="index" [templates]="templates()" [pBind]="ptm('item')" [unstyled]="unstyled()"></div>
@@ -987,6 +988,14 @@ export class GalleriaItem extends BaseComponent<GalleriaPassThrough> {
 
     ariaPageLabel(value: any) {
         return this.galleria.config.translation.aria ? this.galleria.config.translation.aria.pageLabel?.replace(/{page}/g, value) : undefined;
+    }
+
+    ariaPrevButtonLabel() {
+        return this.galleria.config.translation.aria ? this.galleria.config.translation.aria.prevPageLabel : undefined;
+    }
+
+    ariaNextButtonLabel() {
+        return this.galleria.config.translation.aria ? this.galleria.config.translation.aria.nextPageLabel : undefined;
     }
 }
 

@@ -2199,4 +2199,46 @@ describe('Galleria region name', () => {
         expect(region('unlabelled').hasAttribute('aria-labelledby')).toBe(false);
         expect(region('pt-labelled').getAttribute('aria-label')).toBe('From pt');
     });
+
+describe('Galleria - item navigator and indicator accessibility', () => {
+    @Component({
+        standalone: true,
+        imports: [GalleriaModule],
+        template: `<p-galleria [value]="images" [showItemNavigators]="true" [showIndicators]="true" [showThumbnails]="false">
+            <ng-template #item let-item><img [src]="item.src" alt="" /></ng-template>
+        </p-galleria>`
+    })
+    class A11yGalleria {
+        images = [{ src: 'a.jpg' }, { src: 'b.jpg' }, { src: 'c.jpg' }];
+    }
+
+    it('names the previous and next buttons without the navigation landmark role', async () => {
+        const fixture = TestBed.createComponent(A11yGalleria);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const prev = fixture.nativeElement.querySelector('.p-galleria-prev-button') as HTMLButtonElement;
+        const next = fixture.nativeElement.querySelector('.p-galleria-next-button') as HTMLButtonElement;
+        expect(prev.getAttribute('role')).toBeNull();
+        expect(next.getAttribute('role')).toBeNull();
+        expect(prev.getAttribute('aria-label')).toBe('Previous Page');
+        expect(next.getAttribute('aria-label')).toBe('Next Page');
+    });
+
+    it('renders the indicators as tabs with a decorative dot and no nested button', async () => {
+        const fixture = TestBed.createComponent(A11yGalleria);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const list = fixture.nativeElement.querySelector('.p-galleria-indicator-list') as HTMLElement;
+        expect(list.getAttribute('role')).toBe('tablist');
+        const tabs = list.querySelectorAll('li');
+        expect(tabs.length).toBe(3);
+        tabs.forEach((tab) => {
+            expect(tab.getAttribute('role')).toBe('tab');
+            expect(tab.querySelector('button')).toBeNull();
+            expect(tab.querySelector('.p-galleria-indicator-button')!.getAttribute('aria-hidden')).toBe('true');
+        });
+        expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+    });
+});
+
 });
