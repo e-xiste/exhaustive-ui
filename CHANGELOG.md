@@ -4,7 +4,9 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
-## Unreleased
+## 22.13.0 (2026-12-01)
+
+Component icon inputs take the SVG icons of @exhaustive-ui/icons, the docs site no longer loads an icon font, and a new migration moves projects from the pi pi-* font to the SVG icons.
 
 ### Features
 

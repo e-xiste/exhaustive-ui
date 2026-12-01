@@ -26,7 +26,7 @@ import { Component } from '@angular/core';
                     <tbody>
                         <tr>
                             <th scope="row">Version</th>
-                            <td>22.12.0</td>
+                            <td>22.13.0</td>
                             <td>22.1.6</td>
                             <td>2.2.0</td>
                             <td>22.3.0</td>
