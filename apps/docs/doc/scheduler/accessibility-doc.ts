@@ -23,7 +23,7 @@ import { Component } from '@angular/core';
 
         <h3>Keyboard Support</h3>
         <p>The month grid and the time grid each have a single tab stop, on the focused day or slot, followed by the events.</p>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

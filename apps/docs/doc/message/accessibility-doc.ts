@@ -15,7 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Close element is a <i>button</i> with an <i>aria-label</i> that refers to the <i>aria.close</i> property of the <a href="/configuration/#locale">locale</a> API by default.</p>
 
             <h3>Close Button Keyboard Support</h3>
-            <div class="doc-tablewrapper">
+            <div class="doc-tablewrapper" tabindex="0">
                 <table class="doc-table">
                     <thead>
                         <tr>

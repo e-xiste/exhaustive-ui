@@ -19,8 +19,8 @@ import { RouterModule } from '@angular/router';
             <p-split-button label="Save" (onClick)="save()" severity="contrast" [model]="items">
                 <ng-template #content>
                     <span class="flex items-center font-bold">
-                        <img alt="logo" src="logo-icon.svg" style="height: 1rem; margin-right: 0.5rem" />
-                        <span>ExhaustiveUI</span>
+                        <img alt="" src="logo-icon.svg" style="height: 1rem; margin-right: 0.5rem" />
+                        <span>Save</span>
                     </span>
                 </ng-template>
             </p-split-button>

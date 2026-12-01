@@ -12,7 +12,7 @@ import { Component } from '@angular/core';
                 so existing templates keep working, but the documentation, the examples and the generated code only use the kebab case form. Every component accepts the kebab case form.
             </p>
         </app-docsectiontext>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

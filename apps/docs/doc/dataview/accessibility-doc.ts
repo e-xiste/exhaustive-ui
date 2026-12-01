@@ -14,7 +14,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
             <p>Refer to <a href="/paginator" class="">paginator</a> accessibility documentation for the paginator of the component.</p>
             <h3>Keyboard Support</h3>
-            <div class="doc-tablewrapper">
+            <div class="doc-tablewrapper" tabindex="0">
                 <table class="doc-table">
                     <thead>
                         <tr>

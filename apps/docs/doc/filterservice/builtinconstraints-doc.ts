@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
     selector: 'builtinconstraints-doc',
     standalone: true,
     template: `
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

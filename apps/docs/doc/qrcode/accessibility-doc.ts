@@ -27,7 +27,7 @@ import { Component } from '@angular/core';
 
         <h3>Keyboard Support</h3>
         <p>The code itself is not focusable. The refresh button of an expired code is in the tab order.</p>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

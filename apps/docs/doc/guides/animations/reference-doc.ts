@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
     template: `
         <app-docsectiontext>
             <p>List of class names of the CSS animations used by the components.</p>
-            <div class="doc-tablewrapper">
+            <div class="doc-tablewrapper" tabindex="0">
                 <table class="doc-table">
                     <thead>
                         <tr>

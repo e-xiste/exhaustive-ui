@@ -9,7 +9,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <app-docsectiontext>
             <h3>Locale Options</h3>
         </app-docsectiontext>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

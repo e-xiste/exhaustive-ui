@@ -665,6 +665,22 @@ describe('Menu', () => {
             expect(itemTemplateFixture.debugElement.queryAll(By.css('.custom-menu-item')).length).toBe(2);
         });
 
+        it('should name templated items by their content, not by an aria-label', async () => {
+            const itemTemplateFixture = TestBed.createComponent(TestItemTemplateMenuComponent);
+            itemTemplateFixture.detectChanges();
+            await itemTemplateFixture.whenStable();
+
+            const items = itemTemplateFixture.debugElement.queryAll(By.css('li[role="menuitem"]'));
+            expect(items.length).toBeGreaterThan(0);
+            items.forEach((item) => expect(item.nativeElement.hasAttribute('aria-label')).toBe(false));
+        });
+
+        it('should keep the label as aria-label without an item template', async () => {
+            const items = fixture.debugElement.queryAll(By.css('li[role="menuitem"]'));
+            expect(items.length).toBeGreaterThan(0);
+            expect(items[0].nativeElement.getAttribute('aria-label')).toBeTruthy();
+        });
+
         it('should handle pTemplate processing', async () => {
             const pTemplateFixture = TestBed.createComponent(TestPTemplateMenuComponent);
             pTemplateFixture.detectChanges();

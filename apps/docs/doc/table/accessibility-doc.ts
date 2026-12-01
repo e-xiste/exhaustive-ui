@@ -38,7 +38,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <i>space</i> and <i>enter</i> keys.
         </p>
         <h3>Sortable Headers Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -63,7 +63,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </table>
         </div>
         <h3>Filter Menu Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -88,7 +88,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </table>
         </div>
         <h3>Selection Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -153,7 +153,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </table>
         </div>
         <h3>Reorder Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

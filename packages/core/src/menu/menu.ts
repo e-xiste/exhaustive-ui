@@ -256,7 +256,7 @@ export class MenuItemContent extends BaseComponent {
                                         [pTooltipUnstyled]="unstyled()"
                                         [unstyled]="unstyled()"
                                         role="menuitem"
-                                        [attr.aria-label]="label(item.label)"
+                                        [attr.aria-label]="itemAriaLabel(item)"
                                         [attr.data-p-focused]="isItemFocused(menuitemId(item, _id(), i, j))"
                                         [attr.data-p-disabled]="disabled(item.disabled)"
                                         [attr.aria-disabled]="disabled(item.disabled)"
@@ -286,7 +286,7 @@ export class MenuItemContent extends BaseComponent {
                                     [unstyled]="unstyled()"
                                     [pTooltipUnstyled]="unstyled()"
                                     role="menuitem"
-                                    [attr.aria-label]="label(item.label)"
+                                    [attr.aria-label]="itemAriaLabel(item)"
                                     [attr.data-p-focused]="isItemFocused(menuitemId(item, _id(), i))"
                                     [attr.data-p-disabled]="disabled(item.disabled)"
                                     [attr.aria-disabled]="disabled(item.disabled)"
@@ -633,6 +633,14 @@ export class Menu extends BaseComponent<MenuPassThrough> {
 
     label(label: any) {
         return typeof label === 'function' ? label() : label;
+    }
+
+    /**
+     * Name of a menuitem. With a custom item template the item is named by what the template renders
+     * (a shortcut or a badge next to the label), so no aria-label overrides it.
+     */
+    itemAriaLabel(item: MenuItem) {
+        return (this.itemTemplate() ?? this._itemTemplate()) ? null : this.label(item.label);
     }
 
     disabled(disabled: any) {

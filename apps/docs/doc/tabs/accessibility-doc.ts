@@ -16,7 +16,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 of the header and <i>aria-labelledby</i> reference to the header as the accessible name.
             </p>
             <h3>Tab Header Keyboard Support</h3>
-            <div class="doc-tablewrapper">
+            <div class="doc-tablewrapper" tabindex="0">
                 <table class="doc-table">
                     <thead>
                         <tr>

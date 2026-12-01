@@ -26,7 +26,7 @@ import { Component } from '@angular/core';
 
         <h3>Keyboard Support</h3>
         <p>The button, and an element with the directive, are in the tab order.</p>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

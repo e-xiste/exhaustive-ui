@@ -10,7 +10,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <h3>Screen Reader</h3>
             <p>Splitter bar defines <i>separator</i> as the role with <i>aria-orientation</i> set to either horizontal or vertical.</p>
             <h3>Keyboard Support</h3>
-            <div class="doc-tablewrapper">
+            <div class="doc-tablewrapper" tabindex="0">
                 <table class="doc-table">
                     <thead>
                         <tr>

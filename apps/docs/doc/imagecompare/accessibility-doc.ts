@@ -13,7 +13,7 @@ import { Component } from '@angular/core';
             <p>ImageComponent component uses a native range <i>slider</i> internally. Value to describe the component can be defined using <i>aria-labelledby</i> and <i>aria-label</i> props.</p>
             <app-code [code]="code" [hideToggleCode]="true"></app-code>
             <h3>Keyboard Support</h3>
-            <div class="doc-tablewrapper">
+            <div class="doc-tablewrapper" tabindex="0">
                 <table class="doc-table">
                     <thead>
                         <tr>

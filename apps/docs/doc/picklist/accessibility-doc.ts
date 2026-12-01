@@ -24,7 +24,7 @@ import { RouterModule } from '@angular/router';
         <app-code [code]="code" [hideToggleCode]="true"></app-code>
 
         <h3>PickList Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -89,7 +89,7 @@ import { RouterModule } from '@angular/router';
             </table>
         </div>
         <h3>Buttons Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

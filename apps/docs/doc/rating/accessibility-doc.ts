@@ -17,7 +17,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
         <h3>Keyboard Support</h3>
         <p>Keyboard interaction is derived from the native browser handling of radio buttons in a group.</p>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

@@ -19,7 +19,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <i>navigation</i> key of the <i>aria</i> property from the <a href="/configuration/#locale">locale</a> API is used as the <i>aria-label</i> of the button.
             </p>
             <h3>Keyboard Support</h3>
-            <div class="doc-tablewrapper">
+            <div class="doc-tablewrapper" tabindex="0">
                 <table class="doc-table">
                     <thead>
                         <tr>

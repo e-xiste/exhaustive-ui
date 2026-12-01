@@ -14,7 +14,7 @@ import { Component } from '@angular/core';
             implicitly and added to each treeitem.
         </p>
         <h3>Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

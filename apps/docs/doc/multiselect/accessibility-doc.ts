@@ -28,7 +28,7 @@ import { RouterModule } from '@angular/router';
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>
 
         <h3>Closed State Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -66,7 +66,7 @@ import { RouterModule } from '@angular/router';
         </div>
 
         <h3>Popup Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -138,7 +138,7 @@ import { RouterModule } from '@angular/router';
         </div>
 
         <h3>Toggle All Checkbox Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -164,7 +164,7 @@ import { RouterModule } from '@angular/router';
         </div>
 
         <h3>Filter Input Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -190,7 +190,7 @@ import { RouterModule } from '@angular/router';
         </div>
 
         <h3>Close Button Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

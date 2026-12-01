@@ -26,7 +26,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <p>In full screen mode, modal element uses <i>dialog</i> role with <i>aria-modal</i> enabled. The close button retrieves <i>aria-label</i> from the <i>aria.close</i> property of the <a href="/configuration/#locale">locale</a> API.</p>
 
         <h3>Next/Prev Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -52,7 +52,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </div>
 
         <h3>Quick Navigation Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

@@ -21,7 +21,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 When the popup gets opened, the first focusable element receives the focus and this can be customized by adding
                 <i>autofocus</i> to an element within the popup.
             </p>
-            <div class="doc-tablewrapper">
+            <div class="doc-tablewrapper" tabindex="0">
                 <table class="doc-table">
                     <thead>
                         <tr>
@@ -46,7 +46,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 </table>
             </div>
             <h3>Close Button Keyboard Support</h3>
-            <div class="doc-tablewrapper">
+            <div class="doc-tablewrapper" tabindex="0">
                 <table class="doc-table">
                     <thead>
                         <tr>

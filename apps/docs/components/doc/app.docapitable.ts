@@ -25,7 +25,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
 
             <!-- Main Table (when data has no nested data) -->
             @if (!hasNestedData()) {
-                <div class="doc-tablewrapper mt-4">
+                <div class="doc-tablewrapper mt-4" tabindex="0">
                     <table class="doc-table">
                         <thead>
                             <tr>

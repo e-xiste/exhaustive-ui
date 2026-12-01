@@ -74,7 +74,7 @@ type PtTableData = PtOptionItem[] | DocData[];
 
             <!-- PT Options Table -->
             @if (showTable()) {
-                <div class="doc-tablewrapper mt-4">
+                <div class="doc-tablewrapper mt-4" tabindex="0">
                     <table class="doc-table">
                         <thead>
                             <tr>

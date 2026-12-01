@@ -15,7 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
 
         <h3>Closed State Keyboard Support of Popup ColorPicker</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -41,7 +41,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </div>
 
         <h3>Popup Keyboard Support</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -73,7 +73,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </div>
 
         <h3>Color Picker Slider</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
@@ -93,7 +93,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </div>
 
         <h3>Hue Slider</h3>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

@@ -13,7 +13,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 items, so the DOM grows with every page. The Scroller renders only the rows in view, with a fixed item size, and asks for the rows of any range the user jumps to, so it stays fast with hundreds of thousands of rows.
             </p>
         </app-docsectiontext>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

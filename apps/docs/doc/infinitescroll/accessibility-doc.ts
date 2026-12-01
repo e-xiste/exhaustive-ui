@@ -28,7 +28,7 @@ import { Component } from '@angular/core';
             Loading by scrolling alone does not suit keyboard users: the content after the list keeps moving away. The directive moves the focus between the items, as in the feed pattern, and Page Down on the last item loads the next page. Offer a
             load more button as well, with <i>manual</i>, at least after a few pages, so that the footer can be reached, and move the focus to the first new item after a load.
         </p>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>

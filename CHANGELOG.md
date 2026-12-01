@@ -4,6 +4,16 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Bug Fixes
+
+- **menu:** with a custom item template, a menuitem is named by what the template renders instead of an `aria-label` holding only the label, so a shortcut or badge in the template no longer mismatches its accessible name (WCAG 2.5.3).
+
+### Documentation
+
+- **a11y:** the scrolling API and accessibility tables can be reached and scrolled with the keyboard, and the SplitButton template demo shows the text its accessible name announces.
+
 ## 22.13.0 (2026-12-01)
 
 Component icon inputs take the SVG icons of @exhaustive-ui/icons, the docs site no longer loads an icon font, and a new migration moves projects from the pi pi-* font to the SVG icons.

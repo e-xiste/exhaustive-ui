@@ -29,7 +29,7 @@ interface TokenItem {
                 <p>{{ description() }}</p>
             </app-docsectiontext>
 
-            <div class="doc-tablewrapper mt-4">
+            <div class="doc-tablewrapper mt-4" tabindex="0">
                 <table class="doc-table">
                     <!-- CSS Classes Table -->
                     @if (tableType() === 'classes') {
