@@ -4,7 +4,9 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
-## Unreleased
+## 22.13.1 (2026-12-01)
+
+Accessibility pass: every demo of the docs site passes axe; fixes in Table, TreeTable, the menus, Editor, Stepper, Tabs, FileUpload, ImageCompare, Listbox, MeterGroup, ProgressBar, DatePicker, ToggleButton and Galleria, plus a Chat scroll fix.
 
 ### Bug Fixes
 
