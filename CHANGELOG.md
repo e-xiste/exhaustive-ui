@@ -8,6 +8,7 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ### Bug Fixes
 
+- **chat:** after sending a message the conversation always scrolls to it, even when a scroll event queued before the send arrives late and the render that scrolls comes later.
 - **menu:** with a custom item template, a menuitem is named by what the template renders instead of an `aria-label` holding only the label, so a shortcut or badge in the template no longer mismatches its accessible name (WCAG 2.5.3).
 - **table:** the operator and constraint dropdowns of the column filter menu are named by the `aria.filterOperator` and `aria.filterConstraint` locale keys, as documented, instead of having no accessible name.
 - **table:** an enabled `pReorderableRowHandle` takes the focus, so it is no longer left `aria-hidden` when it is drawn with an unlabelled `svg[pIcon]`.

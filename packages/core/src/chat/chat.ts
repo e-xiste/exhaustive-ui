@@ -885,6 +885,9 @@ export class Chat extends BaseComponent<ChatPassThrough> {
 
     private copiedTimer?: ReturnType<typeof setTimeout>;
 
+    /** A scroll to the end was asked for (a message was sent) and has not landed yet. */
+    private followPending = false;
+
     private scrollCleanup: VoidFunction | null = null;
 
     /******************** Template helpers ********************/
@@ -1210,16 +1213,25 @@ export class Chat extends BaseComponent<ChatPassThrough> {
         }
         const onScroll = () => {
             const atBottom = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight <= BOTTOM_THRESHOLD;
+            if (this.followPending && !atBottom) {
+                // a scroll event queued before the message was sent: the end still wins
+                scroller.scrollTop = scroller.scrollHeight;
+                return;
+            }
             if (atBottom !== this.atBottom()) {
                 this.atBottom.set(atBottom);
             }
         };
         scroller.addEventListener('scroll', onScroll, { passive: true });
+        // the reader takes over: a pending scroll to the end no longer applies
+        const onIntent = () => (this.followPending = false);
+        const intents = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+        intents.forEach((type) => scroller.addEventListener(type, onIntent, { passive: true }));
         let observer: ResizeObserver | null = null;
         if (typeof ResizeObserver === 'function' && list) {
             // the answer grows while it streams: stay at the end only if the reader is there
             observer = new ResizeObserver(() => {
-                if (this.atBottom()) {
+                if (this.atBottom() || this.followPending) {
                     scroller.scrollTop = scroller.scrollHeight;
                 }
             });
@@ -1227,13 +1239,34 @@ export class Chat extends BaseComponent<ChatPassThrough> {
         }
         this.scrollCleanup = () => {
             scroller.removeEventListener('scroll', onScroll);
+            intents.forEach((type) => scroller.removeEventListener(type, onIntent));
             observer?.disconnect();
         };
         this.scrollToBottom();
     }
 
     private scrollToBottomAfterRender() {
-        afterNextRender(() => this.scrollToBottom(), { injector: this.injector });
+        // Follow the end right away: the list observer keeps the new message in view as soon as it is laid out, and a
+        // scroll event queued before the send cannot pull the view back up. Two frames later the reader is in charge again.
+        this.followPending = true;
+        this.atBottom.set(true);
+        const land = () => {
+            if (this.followPending) {
+                this.scrollToBottom();
+            }
+        };
+        afterNextRender(land, { injector: this.injector });
+        if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(() => {
+                land();
+                requestAnimationFrame(() => {
+                    land();
+                    this.followPending = false;
+                });
+            });
+        } else {
+            this.followPending = false;
+        }
     }
 
     /******************** Announcements ********************/
