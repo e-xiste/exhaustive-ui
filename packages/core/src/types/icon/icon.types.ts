@@ -15,6 +15,10 @@ export interface IconData {
      * Style of a stroke icon: `r` (round caps and joins) or `s` (sharp: square caps, miter joins). Absent for a solid icon, which is filled.
      */
     readonly s?: 'r' | 's';
+    /**
+     * `1` for the solid variant of a linear icon, such as `checkSolid`: the stroke drawn at the Bold width of its style, whatever the weight input and the weight of the text.
+     */
+    readonly b?: 1;
 }
 
 /**

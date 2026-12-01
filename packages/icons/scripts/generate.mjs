@@ -6,7 +6,8 @@
  *   node scripts/generate.mjs --check   fails when the committed sources differ from the data
  *
  * Each icon becomes one exported constant, so bundlers keep only the icons an app imports:
- * `check` (stroke data) and `checkSolid` (fill data, only when the icon has a drawn solid).
+ * `check` (stroke data) and `checkSolid`: the fill data, or for a linear icon (solid null) the same path, shared,
+ * flagged to be drawn at the Bold width.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,6 +25,8 @@ const ATTRS = {
     sharp: 'fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="square"'
 };
 
+const BOLD = { round: '2.25', sharp: '2' };
+
 /** A small preview shown by editors when hovering the constant. */
 const preview = (name, attrs, d) => {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" ${attrs} style="background:#fff;border-radius:2px"><path d="${d}"/></svg>`;
@@ -35,11 +38,18 @@ function styleModule(style, data) {
     const lines = [HEADER(`data/${style}.json`), `import { icon } from '../icon';`, '', `export type { IconData } from '../icon';`, ''];
     for (const [name, { stroke, solid }] of Object.entries(data)) {
         const id = camel(name);
-        lines.push(`/** \`${name}\` (${style}, stroke). ${preview(name, ATTRS[style], stroke)} */`);
-        lines.push(`export const ${id} = /*#__PURE__*/ icon('${name}', '${stroke}', '${code}');`);
         if (solid !== null) {
+            lines.push(`/** \`${name}\` (${style}, stroke). ${preview(name, ATTRS[style], stroke)} */`);
+            lines.push(`export const ${id} = /*#__PURE__*/ icon('${name}', '${stroke}', '${code}');`);
             lines.push(`/** \`${name}\` (${style}, solid). ${preview(name, 'fill="#000"', solid)} */`);
             lines.push(`export const ${id}Solid = /*#__PURE__*/ icon('${name}-solid', '${solid}');`);
+        } else {
+            // a linear icon: its solid is the same path drawn at the Bold width, the path string is shared
+            lines.push(`const d_${id} = '${stroke}';`);
+            lines.push(`/** \`${name}\` (${style}, stroke). ${preview(name, ATTRS[style], stroke)} */`);
+            lines.push(`export const ${id} = /*#__PURE__*/ icon('${name}', d_${id}, '${code}');`);
+            lines.push(`/** \`${name}\` (${style}, solid: the stroke at the Bold width). ${preview(name, ATTRS[style].replace(/stroke-width="[\d.]+"/, `stroke-width="${BOLD[style]}"`), stroke)} */`);
+            lines.push(`export const ${id}Solid = /*#__PURE__*/ icon('${name}-solid', d_${id}, '${code}', 1);`);
         }
     }
     return lines.join('\n') + '\n';

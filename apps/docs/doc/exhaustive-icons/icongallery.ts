@@ -71,13 +71,13 @@ export class IconGallery {
         const query = this.query().trim().toLowerCase().replace(/\s+/g, '-');
         return ICON_NAMES.filter((name) => name.includes(query)).map((name) => {
             const id = camel(name);
-            const solid = variant === 'solid' ? set[`${id}Solid`] : undefined;
+            const solid = variant === 'solid';
             return {
                 name,
                 constant: solid ? `${id}Solid` : id,
-                icon: solid ?? set[id],
-                // a linear icon has no solid drawing: its solid look is the bold stroke
-                weight: (variant === 'solid' ? 'bold' : variant) as IconWeight
+                icon: set[solid ? `${id}Solid` : id],
+                // ignored by the solid constants
+                weight: (solid ? null : variant) as IconWeight | null
             };
         });
     });

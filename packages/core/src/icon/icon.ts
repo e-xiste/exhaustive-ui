@@ -68,7 +68,7 @@ export abstract class IconBase {
      */
     readonly name = input<string | null | undefined>();
     /**
-     * Stroke weight. By default the weight follows the text through the `--p-icon-stroke-round` and `--p-icon-stroke-sharp` CSS variables, which the Tailwind plugin sets with font-thin to font-black. Ignored by solid icons.
+     * Stroke weight. By default the weight follows the text through the `--p-icon-stroke-round` and `--p-icon-stroke-sharp` CSS variables, which the Tailwind plugin sets with font-thin to font-black. Ignored by solid icons, including the solid of a linear icon such as `checkSolid`, always drawn at the Bold width.
      * @group Props
      */
     readonly weight = input<IconWeight | null | undefined>();
@@ -103,11 +103,12 @@ export abstract class IconBase {
     /**
      * `r` or `s` while the stroke width follows the CSS variables, empty otherwise. Also the hook of the size rules.
      */
-    protected readonly mark = computed(() => (this.weight() ? '' : (this.styleCode() ?? '')));
+    protected readonly mark = computed(() => (this.weight() || this.data()?.b ? '' : (this.styleCode() ?? '')));
 
     protected readonly strokeWidth = computed(() => {
-        const s = this.styleCode();
-        return s ? WIDTHS[s][this.weight() || 'regular'] : null;
+        const data = this.data();
+        const s = data?.s;
+        return s ? WIDTHS[s][data.b ? 'bold' : this.weight() || 'regular'] : null;
     });
 }
 
