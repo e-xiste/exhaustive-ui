@@ -17,7 +17,17 @@ import { externalLink } from '@exhaustive-ui/icons/round';
         </app-docsectiontext>
         <div class="card flex justify-center">
             <p-button [icon]="externalLink" label="Show" (click)="displayBasic = true" />
-            <p-galleria [value]="images" [(visible)]="displayBasic" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '50%' }" [numVisible]="9" [circular]="true" [fullScreen]="true" [showItemNavigators]="true">
+            <p-galleria
+                ariaLabel="Fullscreen photo gallery"
+                [value]="images"
+                [(visible)]="displayBasic"
+                [responsiveOptions]="responsiveOptions"
+                [containerStyle]="{ 'max-width': '50%' }"
+                [numVisible]="9"
+                [circular]="true"
+                [fullScreen]="true"
+                [showItemNavigators]="true"
+            >
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%; display: block;" />
                 </ng-template>
