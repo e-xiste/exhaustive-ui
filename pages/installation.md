@@ -101,17 +101,23 @@ export const appConfig: ApplicationConfig = {
 
 ## Icons
 
-ExhaustiveUI components ship their own SVG icons, so an icon library is optional: install one only for the icons you add yourself, through an `icon` input or a template. Every example in this documentation uses the
-`pi pi-{icon}` classes from [OpenNG Icons](https://exhaustive-ui.com/icons); install it if you want the demos to look the way they do here.
+ExhaustiveUI components ship their own SVG icons, so an icon library is optional: install one only for the icons you add yourself, through an `icon` input or a template. Every example in this documentation uses
+[Exhaustive Icons](https://exhaustive-ui.com/exhaustive-icons), inline SVG constants with no font and no stylesheet; install the package if you want the demos to look the way they do here.
 
 ```bash
-npm install @openng/icons
+npm install @exhaustive-ui/icons
 ```
 
-Then import the stylesheet, either from your global stylesheet or from the `styles` array in `angular.json`.
+Then import the icons you use and pass them to the `icon` input of a component, or draw them with `svg[pIcon]`. Only the imported icons are bundled. The CSS class of an icon font still works as an `icon` value.
 
-```scss
-@import "@openng/icons/openng-icons.css";
+```typescript
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { ButtonModule } from '@exhaustive-ui/core/button';
+import { check, trash } from '@exhaustive-ui/icons/round';
+
+@Component({
+    imports: [ButtonModule, SvgIcon],
+    template: \
 ```
 
 ## Verify

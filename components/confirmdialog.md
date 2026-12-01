@@ -12,6 +12,7 @@ import { ConfirmationService, MessageService } from '@exhaustive-ui/core/api';
 import { ConfirmDialogModule } from '@exhaustive-ui/core/confirmdialog';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { exclamationTriangle, infoCircle } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -37,7 +38,7 @@ export class ConfirmdialogBasicDemo {
             header: 'Confirmation',
             closable: true,
             closeOnEscape: true,
-            icon: 'pi pi-exclamation-triangle',
+            icon: exclamationTriangle,
             rejectButtonProps: {
                 label: 'Cancel',
                 severity: 'secondary',
@@ -65,7 +66,7 @@ export class ConfirmdialogBasicDemo {
             target: event.target as EventTarget,
             message: 'Do you want to delete this record?',
             header: 'Danger Zone',
-            icon: 'pi pi-info-circle',
+            icon: infoCircle,
             rejectLabel: 'Cancel',
             rejectButtonProps: {
                 label: 'Cancel',
@@ -98,6 +99,7 @@ import { ConfirmationService, MessageService } from '@exhaustive-ui/core/api';
 import { ConfirmDialogModule } from '@exhaustive-ui/core/confirmdialog';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { arrowDown, arrowLeft, arrowRight, arrowUp, infoCircle } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -105,18 +107,18 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
             <p-toast />
             <p-confirm-dialog key="positionDialog" [position]="position" />
             <div class="flex flex-wrap justify-center gap-2 mb-4">
-                <p-button (click)="confirmPosition('left')" icon="pi pi-arrow-right" label="Left" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="confirmPosition('right')" icon="pi pi-arrow-left" label="Right" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('left')" [icon]="arrowRight" label="Left" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('right')" [icon]="arrowLeft" label="Right" severity="secondary" styleClass="min-w-40" />
             </div>
             <div class="flex flex-wrap justify-center gap-2 mb-4">
-                <p-button (click)="confirmPosition('topleft')" icon="pi pi-arrow-down" label="TopLeft" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="confirmPosition('top')" icon="pi pi-arrow-down" label="Top" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="confirmPosition('topright')" icon="pi pi-arrow-down" label="TopRight" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('topleft')" [icon]="arrowDown" label="TopLeft" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('top')" [icon]="arrowDown" label="Top" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('topright')" [icon]="arrowDown" label="TopRight" severity="secondary" styleClass="min-w-40" />
             </div>
             <div class="flex flex-wrap justify-center gap-2">
-                <p-button (click)="confirmPosition('bottomleft')" icon="pi pi-arrow-up" label="BottomLeft" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="confirmPosition('bottom')" icon="pi pi-arrow-up" label="Bottom" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="confirmPosition('bottomright')" icon="pi pi-arrow-up" label="BottomRight" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('bottomleft')" [icon]="arrowUp" label="BottomLeft" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('bottom')" [icon]="arrowUp" label="Bottom" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="confirmPosition('bottomright')" [icon]="arrowUp" label="BottomRight" severity="secondary" styleClass="min-w-40" />
             </div>
         </div>
     `,
@@ -128,6 +130,11 @@ export class ConfirmdialogPositionDemo {
     private confirmationService = inject(ConfirmationService);
     private messageService = inject(MessageService);
 
+    arrowRight = arrowRight;
+    arrowLeft = arrowLeft;
+    arrowDown = arrowDown;
+    arrowUp = arrowUp;
+
     position: 'left' | 'right' | 'top' | 'bottom' | 'center' | 'topleft' | 'topright' | 'bottomleft' | 'bottomright' = 'center';
 
     confirmPosition(position: 'left' | 'right' | 'top' | 'bottom' | 'center' | 'topleft' | 'topright' | 'bottomleft' | 'bottomright') {
@@ -136,7 +143,7 @@ export class ConfirmdialogPositionDemo {
         this.confirmationService.confirm({
             message: 'Are you sure you want to proceed?',
             header: 'Confirmation',
-            icon: 'pi pi-info-circle',
+            icon: infoCircle,
             rejectButtonStyleClass: 'p-button-text',
             rejectButtonProps: {
                 label: 'Cancel',
@@ -175,6 +182,8 @@ import { ConfirmationService, MessageService } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ConfirmDialogModule } from '@exhaustive-ui/core/confirmdialog';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { check, exclamationCircle, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -184,7 +193,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
                 <ng-template #message let-message>
                     @if (message) {
                         <div class="flex flex-col items-center w-full gap-4 border-b border-surface-200 dark:border-surface-700">
-                            <i [ngClass]="message.icon" class="text-6xl! text-primary-500"></i>
+                            <svg pIcon [icon]="message.icon" class="text-6xl! text-primary-500"></svg>
                             <p>{{ message.message }}</p>
                         </div>
                     }
@@ -194,7 +203,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, ConfirmDialogModule, ToastModule, ButtonModule],
+    imports: [SvgIcon, CommonModule, ConfirmDialogModule, ToastModule, ButtonModule],
     providers: [ConfirmationService, MessageService]
 })
 export class ConfirmdialogTemplateDemo {
@@ -205,16 +214,16 @@ export class ConfirmdialogTemplateDemo {
         this.confirmationService.confirm({
             header: 'Confirmation',
             message: 'Please confirm to proceed moving forward.',
-            icon: 'pi pi-exclamation-circle',
+            icon: exclamationCircle,
             rejectButtonProps: {
                 label: 'Cancel',
-                icon: 'pi pi-times',
+                icon: times,
                 variant: 'outlined',
                 size: 'small'
             },
             acceptButtonProps: {
                 label: 'Save',
-                icon: 'pi pi-check',
+                icon: check,
                 size: 'small'
             },
             accept: () => {
@@ -239,6 +248,8 @@ import { ConfirmationService, MessageService } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ConfirmDialogModule } from '@exhaustive-ui/core/confirmdialog';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { question } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -249,7 +260,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
                     @if (message) {
                         <div class="flex flex-col items-center p-8 bg-surface-0 dark:bg-surface-900 rounded-sm">
                             <div class="rounded-full bg-primary text-primary-contrast inline-flex justify-center items-center h-24 w-24 -mt-20">
-                                <i class="pi pi-question text-5xl!"></i>
+                                <svg pIcon [icon]="question" class="text-5xl!"></svg>
                             </div>
                             <span class="font-bold text-2xl block mb-2 mt-6">{{ message.header }}</span>
                             <p class="mb-0">{{ message.message }}</p>
@@ -265,12 +276,14 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, ConfirmDialogModule, ToastModule, ButtonModule],
+    imports: [SvgIcon, CommonModule, ConfirmDialogModule, ToastModule, ButtonModule],
     providers: [ConfirmationService, MessageService]
 })
 export class ConfirmdialogHeadlessDemo {
     private confirmationService = inject(ConfirmationService);
     private messageService = inject(MessageService);
+
+    question = question;
 
     confirm() {
         this.confirmationService.confirm({
@@ -304,15 +317,15 @@ ConfirmDialog uses a Dialog UI that is integrated with the Confirmation API.
 | pt | ConfirmDialogPassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | header | string | - | Title text of the dialog. |
-| icon | string | - | Icon to display next to message. |
+| icon | IconValue | - | Icon to display next to message: a CSS class such as  `pi pi-exclamation-triangle` , or an icon of  `@exhaustive-ui/icons`  such as  `exclamationTriangle` , drawn inline as an svg. |
 | message | string | - | Message of the confirmation. |
 | style | { [klass: string]: any } | - | Inline style of the element. |
 | styleClass | string | - | Class of the element. |
 | maskStyleClass | string | - | Specify the CSS class(es) for styling the mask element |
-| acceptIcon | string | - | Icon of the accept button. |
+| acceptIcon | IconValue | - | Icon of the accept button: a CSS class such as  `pi pi-check` , or an icon of  `@exhaustive-ui/icons`  such as  `check` , drawn inline as an svg. |
 | acceptLabel | string | - | Label of the accept button. |
 | acceptVisible | boolean | true | Visibility of the accept button. |
-| rejectIcon | string | - | Icon of the reject button. |
+| rejectIcon | IconValue | - | Icon of the reject button: a CSS class such as  `pi pi-times` , or an icon of  `@exhaustive-ui/icons`  such as  `times` , drawn inline as an svg. |
 | rejectLabel | string | - | Label of the reject button. |
 | rejectVisible | boolean | true | Visibility of the reject button. |
 | acceptButtonStyleClass | string | - | Style class of the accept button. |

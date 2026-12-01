@@ -41,6 +41,28 @@ import { check, search, times, user } from '@exhaustive-ui/icons/round';
     template: \
 ```
 
+## Components
+
+Every `icon` input and option of the components takes an icon constant as well as a CSS class: `icon` of Button, Tag, Chip or Message, `loadingIcon`, `dropdownIcon`, `closeIcon`, and the `icon` of
+`MenuItem`, `TreeNode`, `ToastMessageOptions` or `Confirmation`. The component draws it as an inline svg with the classes and pass-through options of its icon element, so the theme sizes and spaces it as before. A
+string keeps rendering the class, and the `IconValue` type of `@exhaustive-ui/core/types/icon` accepts both.
+
+In a custom template, `iconData()` and `iconClass()` of `@exhaustive-ui/core/icon` tell the two forms apart.
+
+```typescript
+import { Component } from '@angular/core';
+import { MenuItem } from '@exhaustive-ui/core/api';
+import { ButtonModule } from '@exhaustive-ui/core/button';
+import { MenuModule } from '@exhaustive-ui/core/menu';
+import { TagModule } from '@exhaustive-ui/core/tag';
+import { check, cog, download, plus, signOut, starSolid } from '@exhaustive-ui/icons/round';
+
+@Component({
+    selector: 'app-actions',
+    imports: [ButtonModule, MenuModule, TagModule],
+    template: \
+```
+
 ## Solid
 
 Every icon has a solid variant, a separate constant with the `Solid` suffix such as `starSolid`, filled with the current color. Icons made of lines only (arrows, chevrons, check, plus...) have no shape to fill: their
@@ -177,6 +199,48 @@ An icon is decorative by default: the svg has `aria-hidden="true"` and `focusabl
 ### Contrast and motion
 
 Icons use the current text color, so they meet the contrast of the text. The light weight is meant for large sizes; keep regular or bold below 20px. `spin` stops when the user prefers reduced motion.
+
+## Migrating from the icon font
+
+The `icons-migration` schematic moves an application from the `@openng/icons` font to these icons. It also runs once with `ng update`, with the default options, and can be run again at any time: a second run changes
+nothing.
+
+```bash
+ng generate @exhaustive-ui/core:icons-migration
+ng generate @exhaustive-ui/core:icons-migration --style=sharp --inputs --remove-font
+```
+
+An empty `<i>` or `<span>` whose static class names one icon becomes `svg[pIcon]`, in inline and external templates. The other classes and attributes stay, `pi-spin` becomes `spin`, `pi-fw` is
+dropped and `aria-label` becomes `label`. The icon is imported and exposed on the component, renamed `iconCheck` when the component already has a `check`; `SvgIcon` is added to the imports of the component, or
+of the NgModule declaring it, and `@exhaustive-ui/icons` to `package.json`. The renamed font icons follow `data/aliases.json`: `pi-star-fill` becomes `starSolid`.
+
+```typescript
+<!-- before -->
+<i class="pi pi-check text-xl" aria-hidden="true"></i>
+<p-button icon="pi pi-trash" />
+
+<!-- after, the button with --inputs -->
+<svg pIcon [icon]="check" class="text-xl" aria-hidden="true"></svg>
+<p-button [icon]="trash" />
+
+// the component
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { check, trash } from '@exhaustive-ui/icons/round';
+
+@Component({ imports: [SvgIcon], ... })
+export class App {
+    protected readonly check = check;
+    protected readonly trash = trash;
+}
+```
+
+- `--style=sharp` imports the icons from `@exhaustive-ui/icons/sharp` instead of `round`.
+- `--inputs` also rewrites the `icon` input of the components, `icon="pi pi-check"` to `[icon]="check"`, and the `'pi pi-check'` strings and `OpenngIcons` constants set as the icon of a TypeScript object, such as a menu item. It requires `@exhaustive-ui/core` 22.13 or later.
+- `--remove-font` removes the font stylesheet from `angular.json` and the global stylesheets, and the `@openng/icons` dependency, once no `pi-` class is left.
+- `--path` limits the migration to a folder, `--skip-install` leaves the install to you.
+
+Bound or interpolated class lists (`[ngClass]`, `[class]="'pi pi-' + name"`, an interpolation), brand logos, which this set does not draw, and unknown names are left as they are, and listed at the end with their file and
+line, along with what the options would rewrite.
 
 ## Gallery
 

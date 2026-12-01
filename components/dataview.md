@@ -12,6 +12,8 @@ import { Component, inject, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DataViewModule } from '@exhaustive-ui/core/dataview';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { heart, shoppingCart, starSolid } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -39,15 +41,15 @@ import { ProductService } from '@/service/productservice';
                                                 style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)"
                                             >
                                                 <span class="text-surface-900 dark:text-surface-0 font-medium text-sm">{{ item.rating }}</span>
-                                                <i class="pi pi-star-fill text-yellow-500"></i>
+                                                <svg pIcon [icon]="starSolid" class="text-yellow-500"></svg>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="flex flex-col md:items-end gap-8">
                                         <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">{{ '$' + item.price }}</span>
                                         <div class="flex flex-row-reverse md:flex-row gap-2">
-                                            <p-button icon="pi pi-heart" ariaLabel="Add to favorites" [outlined]="true" />
-                                            <p-button icon="pi pi-shopping-cart" class="flex-auto md:flex-initial whitespace-nowrap" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" />
+                                            <p-button [icon]="heart" ariaLabel="Add to favorites" [outlined]="true" />
+                                            <p-button [icon]="shoppingCart" class="flex-auto md:flex-initial whitespace-nowrap" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" />
                                         </div>
                                     </div>
                                 </div>
@@ -59,10 +61,14 @@ import { ProductService } from '@/service/productservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, DataViewModule, ButtonModule, TagModule],
+    imports: [SvgIcon, CommonModule, DataViewModule, ButtonModule, TagModule],
     providers: [ProductService]
 })
 export class DataviewBasicDemo {
+    starSolid = starSolid;
+    heart = heart;
+    shoppingCart = shoppingCart;
+
     products = signal<any>([]);
 
     productService = inject(ProductService);
@@ -103,6 +109,8 @@ import { RouterModule } from '@angular/router';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DataViewModule } from '@exhaustive-ui/core/dataview';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { heart, shoppingCart, starSolid } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -130,15 +138,15 @@ import { ProductService } from '@/service/productservice';
                                                 style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)"
                                             >
                                                 <span class="text-surface-900 dark:text-surface-0 font-medium text-sm">{{ item.rating }}</span>
-                                                <i class="pi pi-star-fill text-yellow-500"></i>
+                                                <svg pIcon [icon]="starSolid" class="text-yellow-500"></svg>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="flex flex-col md:items-end gap-8">
                                         <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">{{ '$' + item.price }}</span>
                                         <div class="flex flex-row-reverse md:flex-row gap-2">
-                                            <p-button icon="pi pi-heart" ariaLabel="Add to favorites" [outlined]="true" />
-                                            <p-button icon="pi pi-shopping-cart" class="flex-auto md:flex-initial whitespace-nowrap" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" />
+                                            <p-button [icon]="heart" ariaLabel="Add to favorites" [outlined]="true" />
+                                            <p-button [icon]="shoppingCart" class="flex-auto md:flex-initial whitespace-nowrap" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" />
                                         </div>
                                     </div>
                                 </div>
@@ -150,11 +158,15 @@ import { ProductService } from '@/service/productservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, RouterModule, DataViewModule, ButtonModule, TagModule],
+    imports: [SvgIcon, CommonModule, RouterModule, DataViewModule, ButtonModule, TagModule],
     providers: [ProductService]
 })
 export class DataviewPaginationDemo {
     private productService = inject(ProductService);
+
+    starSolid = starSolid;
+    heart = heart;
+    shoppingCart = shoppingCart;
 
     products = signal<any>([]);
 
@@ -195,6 +207,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DataViewModule } from '@exhaustive-ui/core/dataview';
 import { SelectModule } from '@exhaustive-ui/core/select';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { heart, shoppingCart, starSolid } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -227,15 +241,15 @@ import { ProductService } from '@/service/productservice';
                                                 style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)"
                                             >
                                                 <span class="text-surface-900 dark:text-surface-0 font-medium text-sm">{{ item.rating }}</span>
-                                                <i class="pi pi-star-fill text-yellow-500"></i>
+                                                <svg pIcon [icon]="starSolid" class="text-yellow-500"></svg>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="flex flex-col md:items-end gap-8">
                                         <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">{{ '$' + item.price }}</span>
                                         <div class="flex flex-row-reverse md:flex-row gap-2">
-                                            <p-button icon="pi pi-heart" ariaLabel="Add to favorites" [outlined]="true" />
-                                            <p-button icon="pi pi-shopping-cart" class="flex-auto md:flex-initial whitespace-nowrap" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" />
+                                            <p-button [icon]="heart" ariaLabel="Add to favorites" [outlined]="true" />
+                                            <p-button [icon]="shoppingCart" class="flex-auto md:flex-initial whitespace-nowrap" label="Buy Now" [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" />
                                         </div>
                                     </div>
                                 </div>
@@ -247,11 +261,15 @@ import { ProductService } from '@/service/productservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, DataViewModule, ButtonModule, TagModule, SelectModule],
+    imports: [SvgIcon, CommonModule, FormsModule, DataViewModule, ButtonModule, TagModule, SelectModule],
     providers: [ProductService]
 })
 export class DataviewSortingDemo {
     private productService = inject(ProductService);
+
+    starSolid = starSolid;
+    heart = heart;
+    shoppingCart = shoppingCart;
 
     sortOptions!: SelectItem[];
 
@@ -314,6 +332,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DataViewModule } from '@exhaustive-ui/core/dataview';
 import { SelectButtonModule } from '@exhaustive-ui/core/selectbutton';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { bars, heart, shoppingCart, starSolid, table } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -325,7 +345,7 @@ import { ProductService } from '@/service/productservice';
                     <div class="flex justify-end">
                         <p-select-button [(ngModel)]="layout" [options]="options" [allowEmpty]="false">
                             <ng-template #item let-item>
-                                <i class="pi " [ngClass]="{ 'pi-bars': item === 'list', 'pi-table': item === 'grid' }"></i>
+                                <svg pIcon [icon]="item === 'list' ? bars : table"></svg>
                             </ng-template>
                         </p-select-button>
                     </div>
@@ -346,7 +366,7 @@ import { ProductService } from '@/service/productservice';
                                     <div class="bg-surface-100 p-1" style="border-radius: 30px">
                                         <div class="bg-surface-0 flex items-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                                             <span class="text-surface-900 font-medium text-sm">{{ item.rating }}</span>
-                                            <i class="pi pi-star-fill text-yellow-500"></i>
+                                            <svg pIcon [icon]="starSolid" class="text-yellow-500"></svg>
                                         </div>
                                     </div>
                                 </div>
@@ -354,10 +374,10 @@ import { ProductService } from '@/service/productservice';
                                     <span class="text-xl font-semibold">{{ item.price | currency: 'USD' }}</span>
                                     <div class="flex flex-row-reverse md:flex-row gap-2">
                                         <button pButton [outlined]="true" aria-label="Add to favorites">
-                                            <i class="pi pi-heart" pButtonIcon></i>
+                                            <svg pIcon [icon]="heart" pButtonIcon></svg>
                                         </button>
                                         <button pButton [disabled]="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap">
-                                            <i class="pi pi-shopping-cart" pButtonIcon></i>
+                                            <svg pIcon [icon]="shoppingCart" pButtonIcon></svg>
                                             <span pButtonLabel>Buy Now</span>
                                         </button>
                                     </div>
@@ -385,7 +405,7 @@ import { ProductService } from '@/service/productservice';
                                         <div class="bg-surface-100 p-1" style="border-radius: 30px; height:100%">
                                             <div class="bg-surface-0 flex products-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                                                 <span class="text-surface-900 font-medium text-sm">{{ product.rating }}</span>
-                                                <i class="pi pi-star-fill text-yellow-500"></i>
+                                                <svg pIcon [icon]="starSolid" class="text-yellow-500"></svg>
                                             </div>
                                         </div>
                                     </div>
@@ -393,11 +413,11 @@ import { ProductService } from '@/service/productservice';
                                         <span class="text-2xl font-semibold">{{ product.price | currency: 'USD' }}</span>
                                         <div class="flex gap-2">
                                             <button pButton [disabled]="product.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap">
-                                                <i class="pi pi-shopping-cart" pButtonIcon></i>
+                                                <svg pIcon [icon]="shoppingCart" pButtonIcon></svg>
                                                 <span pButtonLabel>Buy Now</span>
                                             </button>
                                             <button pButton outlined aria-label="Add to favorites">
-                                                <i class="pi pi-heart" pButtonIcon></i>
+                                                <svg pIcon [icon]="heart" pButtonIcon></svg>
                                             </button>
                                         </div>
                                     </div>
@@ -410,11 +430,17 @@ import { ProductService } from '@/service/productservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, DataViewModule, ButtonModule, TagModule, SelectButtonModule],
+    imports: [SvgIcon, CommonModule, FormsModule, DataViewModule, ButtonModule, TagModule, SelectButtonModule],
     providers: [ProductService]
 })
 export class DataviewLayoutDemo {
     private productService = inject(ProductService);
+
+    bars = bars;
+    table = table;
+    starSolid = starSolid;
+    heart = heart;
+    shoppingCart = shoppingCart;
 
     layout: 'grid' | 'list' = 'grid';
 
@@ -458,6 +484,7 @@ import { RouterModule } from '@angular/router';
 import { DataViewModule } from '@exhaustive-ui/core/dataview';
 import { SelectButtonModule } from '@exhaustive-ui/core/selectbutton';
 import { SkeletonModule } from '@exhaustive-ui/core/skeleton';
+import { bars, table } from '@exhaustive-ui/icons/round';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -469,7 +496,7 @@ import { ProductService } from '@/service/productservice';
                     <div class="flex justify-end">
                         <p-select-button [(ngModel)]="layout" [options]="options" [allowEmpty]="false">
                             <ng-template #item let-option>
-                                <i [class]="option === 'list' ? 'pi pi-bars' : 'pi pi-table'"></i>
+                                <i [class]="option === 'list' ? bars : table"></i>
                             </ng-template>
                         </p-select-button>
                     </div>
@@ -528,6 +555,8 @@ import { ProductService } from '@/service/productservice';
 export class DataviewLoadingDemo {
     private productService = inject(ProductService);
 
+    bars = bars;
+    table = table;
     layout: 'grid' | 'list' = 'grid';
 
     products = signal<any>([]);
@@ -597,7 +626,7 @@ DataView displays data in grid or list layout with pagination and sorting featur
 | filterBy | string | - | Comma separated list of fields in the object graph to search against. |
 | filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
 | loading | boolean | - | Displays a loader to indicate data load is in progress. |
-| loadingIcon | string | - | The icon to show while indicating data load is in progress. |
+| loadingIcon | IconValue | - | The icon to show while indicating data load is in progress: a CSS class, or an icon of  `@exhaustive-ui/icons` , which spins. |
 | first | number | 0 | Index of the first row to be displayed. |
 | sortField | string | - | Property name of data to use in sorting by default. |
 | sortOrder | number | - | Order to sort the data by default. |

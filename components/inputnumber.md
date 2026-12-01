@@ -191,6 +191,8 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputNumberModule } from '@exhaustive-ui/core/inputnumber';
 import { FluidModule } from '@exhaustive-ui/core/fluid';
+import { minus, plus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -207,19 +209,22 @@ import { FluidModule } from '@exhaustive-ui/core/fluid';
                 <label class="mb-2 block font-bold" for="horizontal">Horizontal with Step</label>
                 <p-input-number [(ngModel)]="value3" [showButtons]="true" buttonLayout="horizontal" inputId="horizontal" [step]="0.25" mode="currency" currency="EUR">
                     <ng-template #incrementbuttonicon>
-                        <span class="pi pi-plus"></span>
+                        <svg pIcon [icon]="plus"></svg>
                     </ng-template>
                     <ng-template #decrementbuttonicon>
-                        <span class="pi pi-minus"></span>
+                        <svg pIcon [icon]="minus"></svg>
                     </ng-template>
                 </p-input-number>
             </div>
         </p-fluid>
     `,
     standalone: true,
-    imports: [FormsModule, InputNumberModule, FluidModule]
+    imports: [SvgIcon, FormsModule, InputNumberModule, FluidModule]
 })
 export class InputnumberButtonsDemo {
+    plus = plus;
+    minus = minus;
+
     value1: number = 20;
 
     value2: number = 10.5;
@@ -236,24 +241,29 @@ Buttons can also placed vertically by setting buttonLayout as vertical .
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputNumberModule } from '@exhaustive-ui/core/inputnumber';
+import { minus, plus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex justify-center">
             <p-input-number [(ngModel)]="value1" [showButtons]="true" buttonLayout="vertical" inputId="vertical" ariaLabel="Quantity" [inputStyle]="{ width: '3rem' }">
                 <ng-template #incrementbuttonicon>
-                    <span class="pi pi-plus"></span>
+                    <svg pIcon [icon]="plus"></svg>
                 </ng-template>
                 <ng-template #decrementbuttonicon>
-                    <span class="pi pi-minus"></span>
+                    <svg pIcon [icon]="minus"></svg>
                 </ng-template>
             </p-input-number>
         </div>
     `,
     standalone: true,
-    imports: [FormsModule, InputNumberModule]
+    imports: [SvgIcon, FormsModule, InputNumberModule]
 })
 export class InputnumberVerticalDemo {
+    plus = plus;
+    minus = minus;
+
     value1: number = 50;
 }
 ```
@@ -680,8 +690,8 @@ InputNumber is an input component to provide numerical input.
 | autocomplete | string | - | Used to define a string that autocomplete attribute the current element. |
 | incrementButtonClass | string | - | Style class of the increment button. |
 | decrementButtonClass | string | - | Style class of the decrement button. |
-| incrementButtonIcon | string | - | Style class of the increment button. |
-| decrementButtonIcon | string | - | Style class of the decrement button. |
+| incrementButtonIcon | IconValue | - | Icon of the increment button: a CSS class such as  `pi pi-plus` , or an icon of  `@exhaustive-ui/icons`  such as  `plus` , drawn inline as an svg. |
+| decrementButtonIcon | IconValue | - | Icon of the decrement button: a CSS class such as  `pi pi-minus` , or an icon of  `@exhaustive-ui/icons`  such as  `minus` , drawn inline as an svg. |
 | readonly | boolean | - | When present, it specifies that an input field is read-only. |
 | allowEmpty | boolean | true | Determines whether the input field is empty. |
 | locale | string | - | Locale to be used in formatting. |

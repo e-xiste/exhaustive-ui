@@ -1,6 +1,6 @@
-# ExhaustiveUI 22.12.0: guide for AI coding agents
+# ExhaustiveUI 22.13.0: guide for AI coding agents
 
-This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.12.0), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
+This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.13.0), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
 
 ## Rules
 
@@ -25,7 +25,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-Icons: the `pi pi-*` classes, from `@openng/icons/openng-icons.css` (not `primeicons`). Themes come from `@exhaustive-ui/themes` (not `@primeuix/themes`).
+Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustive-ui/icons/round` (`check`, `checkSolid`), draw it with `<svg pIcon [icon]="check"></svg>` (`SvgIcon` from `@exhaustive-ui/core/icon`) and give it to the icon inputs and options of the components (`<p-button [icon]="check">`, `{ label: 'Save', icon: check }`). The `pi pi-*` classes of `@openng/icons` still work as strings (not `primeicons`). Themes come from `@exhaustive-ui/themes` (not `@primeuix/themes`).
 
 ## If you know PrimeNG
 

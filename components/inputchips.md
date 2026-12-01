@@ -151,6 +151,8 @@ The chip template replaces the content of a chip; its context gives the value, i
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputChipsModule } from '@exhaustive-ui/core/inputchips';
+import { code, times, trash } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -158,25 +160,29 @@ import { InputChipsModule } from '@exhaustive-ui/core/inputchips';
             <p-input-chips [(ngModel)]="languages" ariaLabel="Languages" class="w-full md:w-[30rem]">
                 <ng-template #chip let-value let-remove="remove" let-removable="removable">
                     <span class="inline-flex items-center gap-2 rounded-border px-2 py-1 bg-primary text-primary-contrast">
-                        <i class="pi pi-code text-xs" aria-hidden="true"></i>
+                        <svg pIcon [icon]="code" class="text-xs" aria-hidden="true"></svg>
                         {{ value }}
                         @if (removable) {
-                            <i class="pi pi-times text-xs cursor-pointer" aria-hidden="true" (click)="remove($event)"></i>
+                            <svg pIcon [icon]="times" class="text-xs cursor-pointer" aria-hidden="true" (click)="remove($event)"></svg>
                         }
                     </span>
                 </ng-template>
             </p-input-chips>
             <p-input-chips [(ngModel)]="topics" ariaLabel="Topics" class="w-full md:w-[30rem]">
                 <ng-template #removeicon let-class="class">
-                    <i [class]="class + ' pi pi-trash'" aria-hidden="true"></i>
+                    <svg pIcon [icon]="trash" [class]="class"></svg>
                 </ng-template>
             </p-input-chips>
         </div>
     `,
     standalone: true,
-    imports: [FormsModule, InputChipsModule]
+    imports: [SvgIcon, FormsModule, InputChipsModule]
 })
 export class InputchipsTemplateDemo {
+    trash = trash;
+    code = code;
+    times = times;
+
     languages: string[] = ['TypeScript', 'Rust'];
 
     topics: string[] = ['forms', 'accessibility'];
@@ -262,12 +268,13 @@ import { RouterModule } from '@angular/router';
 import { InputChipsModule } from '@exhaustive-ui/core/inputchips';
 import { IconFieldModule } from '@exhaustive-ui/core/iconfield';
 import { InputIconModule } from '@exhaustive-ui/core/inputicon';
+import { tag } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center">
             <p-icon-field class="w-full md:w-[30rem]">
-                <p-input-icon class="pi pi-tag" />
+                <p-input-icon [icon]="tag" />
                 <p-input-chips [(ngModel)]="value" ariaLabel="Labels" placeholder="Labels" fluid />
             </p-icon-field>
         </div>
@@ -276,6 +283,8 @@ import { InputIconModule } from '@exhaustive-ui/core/inputicon';
     imports: [FormsModule, InputChipsModule, IconFieldModule, InputIconModule, RouterModule]
 })
 export class InputchipsIconfieldDemo {
+    tag = tag;
+
     value: string[] = [];
 }
 ```

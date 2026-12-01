@@ -12,6 +12,7 @@ import { MessageService } from '@exhaustive-ui/core/api';
 import { FileUploadModule } from '@exhaustive-ui/core/fileupload';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { upload as uploadIcon } from '@exhaustive-ui/icons/round';
 
 interface UploadEvent {
     originalEvent: Event;
@@ -22,7 +23,7 @@ interface UploadEvent {
     template: `
         <p-toast />
         <div class="card flex flex-wrap gap-6 items-center justify-between">
-            <p-file-upload #fu mode="basic" chooseLabel="Choose" chooseIcon="pi pi-upload" name="demo[]" url="https://exhaustive-ui.com/api/upload" accept="image/*" maxFileSize="1000000" (onUpload)="onUpload($event)" />
+            <p-file-upload #fu mode="basic" chooseLabel="Choose" [chooseIcon]="uploadIcon" name="demo[]" url="https://exhaustive-ui.com/api/upload" accept="image/*" maxFileSize="1000000" (onUpload)="onUpload($event)" />
             <p-button label="Upload" (onClick)="fu.upload()" severity="secondary" />
         </div>
     `,
@@ -32,6 +33,8 @@ interface UploadEvent {
 })
 export class FileuploadBasicDemo {
     private messageService = inject(MessageService);
+
+    uploadIcon = uploadIcon;
 
     onUpload(event: UploadEvent) {
         this.messageService.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded with Basic Mode' });
@@ -48,6 +51,7 @@ import { Component, inject } from '@angular/core';
 import { MessageService } from '@exhaustive-ui/core/api';
 import { FileUploadModule } from '@exhaustive-ui/core/fileupload';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { upload as uploadIcon } from '@exhaustive-ui/icons/round';
 
 interface UploadEvent {
     originalEvent: Event;
@@ -58,7 +62,7 @@ interface UploadEvent {
     template: `
         <div class="card flex justify-center">
             <p-toast />
-            <p-file-upload mode="basic" name="demo[]" chooseIcon="pi pi-upload" url="https://exhaustive-ui.com/api/upload" accept="image/*" maxFileSize="1000000" (onUpload)="onBasicUploadAuto($event)" [auto]="true" chooseLabel="Browse" />
+            <p-file-upload mode="basic" name="demo[]" [chooseIcon]="uploadIcon" url="https://exhaustive-ui.com/api/upload" accept="image/*" maxFileSize="1000000" (onUpload)="onBasicUploadAuto($event)" [auto]="true" chooseLabel="Browse" />
         </div>
     `,
     standalone: true,
@@ -67,6 +71,8 @@ interface UploadEvent {
 })
 export class FileuploadAutoDemo {
     private messageService = inject(MessageService);
+
+    uploadIcon = uploadIcon;
 
     onBasicUploadAuto(event: UploadEvent) {
         this.messageService.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded with Auto Mode' });
@@ -170,6 +176,8 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { ProgressBarModule } from '@exhaustive-ui/core/progressbar';
+import { cloudUpload, images, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -186,9 +194,9 @@ import { ProgressBarModule } from '@exhaustive-ui/core/progressbar';
                 <ng-template #header let-files let-chooseCallback="chooseCallback" let-clearCallback="clearCallback" let-uploadCallback="uploadCallback">
                     <div class="flex flex-wrap justify-between items-center flex-1 gap-4">
                         <div class="flex gap-2">
-                            <p-button (onClick)="choose($event, chooseCallback)" icon="pi pi-images" ariaLabel="Choose files" [rounded]="true" [outlined]="true" />
-                            <p-button (onClick)="uploadEvent(uploadCallback)" icon="pi pi-cloud-upload" ariaLabel="Upload" [rounded]="true" [outlined]="true" severity="success" [disabled]="!files || files.length === 0" />
-                            <p-button (onClick)="clearCallback()" icon="pi pi-times" ariaLabel="Clear" [rounded]="true" [outlined]="true" severity="danger" [disabled]="!files || files.length === 0" />
+                            <p-button (onClick)="choose($event, chooseCallback)" [icon]="images" ariaLabel="Choose files" [rounded]="true" [outlined]="true" />
+                            <p-button (onClick)="uploadEvent(uploadCallback)" [icon]="cloudUpload" ariaLabel="Upload" [rounded]="true" [outlined]="true" severity="success" [disabled]="!files || files.length === 0" />
+                            <p-button (onClick)="clearCallback()" [icon]="times" ariaLabel="Clear" [rounded]="true" [outlined]="true" severity="danger" [disabled]="!files || files.length === 0" />
                         </div>
                         <p-progress-bar [value]="totalSizePercent" aria-label="Total size" [showValue]="false" class="w-full" class="md:w-20rem h-1 w-full md:ml-auto">
                             <span class="whitespace-nowrap">{{ totalSize }}B / 1Mb</span>
@@ -207,7 +215,7 @@ import { ProgressBarModule } from '@exhaustive-ui/core/progressbar';
                                     <span class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
                                     <div>{{ formatSize(file.size) }}</div>
                                     <p-badge value="Pending" severity="warn" />
-                                    <p-button icon="pi pi-times" (click)="onRemoveTemplatingFile($event, file, removeFileCallback, i)" [ariaLabel]="'Remove ' + file.name" [outlined]="true" [rounded]="true" severity="danger" />
+                                    <p-button [icon]="times" (click)="onRemoveTemplatingFile($event, file, removeFileCallback, i)" [ariaLabel]="'Remove ' + file.name" [outlined]="true" [rounded]="true" severity="danger" />
                                 </div>
                             </div>
                         </div>
@@ -221,7 +229,7 @@ import { ProgressBarModule } from '@exhaustive-ui/core/progressbar';
                                     <span class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
                                     <div>{{ formatSize(file.size) }}</div>
                                     <p-badge value="Completed" class="mt-4" severity="success" />
-                                    <p-button icon="pi pi-times" (onClick)="removeUploadedFileCallback(i)" [ariaLabel]="'Remove ' + file.name" [outlined]="true" [rounded]="true" severity="danger" />
+                                    <p-button [icon]="times" (onClick)="removeUploadedFileCallback(i)" [ariaLabel]="'Remove ' + file.name" [outlined]="true" [rounded]="true" severity="danger" />
                                 </div>
                             </div>
                         </div>
@@ -230,7 +238,7 @@ import { ProgressBarModule } from '@exhaustive-ui/core/progressbar';
                 <ng-template #file></ng-template>
                 <ng-template #empty>
                     <div class="flex items-center justify-center flex-col">
-                        <i class="pi pi-cloud-upload border-2! rounded-full! p-8! text-4xl! text-muted-color!"></i>
+                        <svg pIcon [icon]="cloudUpload" class="border-2! rounded-full! p-8! text-4xl! text-muted-color!"></svg>
                         <p class="mt-6 mb-0">Drag and drop files to here to upload.</p>
                     </div>
                 </ng-template>
@@ -238,12 +246,16 @@ import { ProgressBarModule } from '@exhaustive-ui/core/progressbar';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FileUploadModule, ToastModule, ButtonModule, BadgeModule, ProgressBarModule],
+    imports: [SvgIcon, CommonModule, FileUploadModule, ToastModule, ButtonModule, BadgeModule, ProgressBarModule],
     providers: [MessageService]
 })
 export class FileuploadTemplateDemo {
     private config = inject(Exhaustive);
     private messageService = inject(MessageService);
+
+    images = images;
+    cloudUpload = cloudUpload;
+    times = times;
 
     files = [];
 
@@ -336,9 +348,9 @@ FileUpload is an advanced uploader with dragdrop support, multi file uploads, au
 | chooseLabel | string | - | Label of the choose button. Defaults to Exhaustive Locale configuration. |
 | uploadLabel | string | - | Label of the upload button. Defaults to Exhaustive Locale configuration. |
 | cancelLabel | string | - | Label of the cancel button. Defaults to Exhaustive Locale configuration. |
-| chooseIcon | string | - | Icon of the choose button. |
-| uploadIcon | string | - | Icon of the upload button. |
-| cancelIcon | string | - | Icon of the cancel button. |
+| chooseIcon | IconValue | - | Icon of the choose button: a CSS class such as  `pi pi-plus` , or an icon of  `@exhaustive-ui/icons`  such as  `plus` , drawn inline as an svg. |
+| uploadIcon | IconValue | - | Icon of the upload button: a CSS class such as  `pi pi-upload` , or an icon of  `@exhaustive-ui/icons`  such as  `upload` , drawn inline as an svg. |
+| cancelIcon | IconValue | - | Icon of the cancel button: a CSS class such as  `pi pi-times` , or an icon of  `@exhaustive-ui/icons`  such as  `times` , drawn inline as an svg. |
 | showUploadButton | boolean | true | Whether to show the upload button. |
 | showCancelButton | boolean | true | Whether to show the cancel button. |
 | mode | "basic" \| "advanced" | 'advanced' | Defines the UI of the component. |

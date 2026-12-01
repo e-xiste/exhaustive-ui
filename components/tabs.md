@@ -294,6 +294,8 @@ import { Component } from '@angular/core';
 import { TabsModule } from '@exhaustive-ui/core/tabs';
 import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
+import { minus as minusIcon, plus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -301,7 +303,7 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
             <p-tabs value="0" scrollable>
                 <p-tab-list>
                     <ng-template #previcon>
-                        <i class="pi pi-minus"></i>
+                        <svg pIcon [icon]="minusIcon"></svg>
                     </ng-template>
                     <p-tab value="0" class="flex items-center gap-2!">
                         <p-avatar image="https://exhaustive-ui.com/demo/avatar/amyelsner.png" ariaLabel="Amy Elsner" shape="circle" />
@@ -317,7 +319,7 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
                         <p-badge value="2" />
                     </p-tab>
                     <ng-template #nexticon>
-                        <i class="pi pi-plus"></i>
+                        <svg pIcon [icon]="plus"></svg>
                     </ng-template>
                 </p-tab-list>
                 <p-tab-panels>
@@ -345,9 +347,11 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
         </div>
     `,
     standalone: true,
-    imports: [TabsModule, AvatarModule, BadgeModule]
+    imports: [SvgIcon, TabsModule, AvatarModule, BadgeModule]
 })
 export class TabsCustomtemplateDemo {
+    minusIcon = minusIcon;
+    plus = plus;
 }
 ```
 
@@ -359,6 +363,8 @@ A navigation menu is implemented using tabs without the panels where the content
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TabsModule } from '@exhaustive-ui/core/tabs';
+import { chartLine, home, inbox, list } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -367,7 +373,7 @@ import { TabsModule } from '@exhaustive-ui/core/tabs';
                 <p-tab-list>
                     @for (tab of tabs; track tab.route) {
                         <p-tab [value]="tab.route" class="flex items-center gap-2! text-inherit">
-                            <i [class]="tab.icon"></i>
+                            <svg pIcon [icon]="tab.icon"></svg>
                             <span>{{ tab.label }}</span>
                         </p-tab>
                     }
@@ -377,14 +383,14 @@ import { TabsModule } from '@exhaustive-ui/core/tabs';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, TabsModule]
+    imports: [SvgIcon, CommonModule, TabsModule]
 })
 export class TabsTabmenuDemo {
     tabs = [
-        { route: 'dashboard', label: 'Dashboard', icon: 'pi pi-home' },
-        { route: 'transactions', label: 'Transactions', icon: 'pi pi-chart-line' },
-        { route: 'products', label: 'Products', icon: 'pi pi-list' },
-        { route: 'messages', label: 'Messages', icon: 'pi pi-inbox' }
+        { route: 'dashboard', label: 'Dashboard', icon: home },
+        { route: 'transactions', label: 'Transactions', icon: chartLine },
+        { route: 'products', label: 'Products', icon: list },
+        { route: 'messages', label: 'Messages', icon: inbox }
     ];
 }
 ```

@@ -43,6 +43,8 @@ import { InplaceModule } from '@exhaustive-ui/core/inplace';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { AutoFocusModule } from '@exhaustive-ui/core/autofocus';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -55,7 +57,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                     <span class="inline-flex gap-2">
                         <input type="text" pInputText [pAutoFocus]="true" />
                         <button type="button" pButton (click)="closeCallback($event)" text severity="danger">
-                            <i class="pi pi-times" pButtonIcon></i>
+                            <svg pIcon [icon]="times" pButtonIcon></svg>
                         </button>
                     </span>
                 </ng-template>
@@ -63,9 +65,10 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
         </div>
     `,
     standalone: true,
-    imports: [InplaceModule, InputTextModule, AutoFocusModule, ButtonModule]
+    imports: [SvgIcon, InplaceModule, InputTextModule, AutoFocusModule, ButtonModule]
 })
 export class InplaceInputDemo {
+    times = times;
 }
 ```
 
@@ -76,6 +79,8 @@ Any content such as an image can be placed inside an Inplace.
 ```typescript
 import { Component } from '@angular/core';
 import { InplaceModule } from '@exhaustive-ui/core/inplace';
+import { image as imageIcon } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -83,7 +88,7 @@ import { InplaceModule } from '@exhaustive-ui/core/inplace';
             <p-inplace>
                 <ng-template #display>
                     <span class="inline-flex items-center gap-2">
-                        <span class="pi pi-image" style="vertical-align: middle"></span>
+                        <svg pIcon [icon]="imageIcon" style="vertical-align: middle"></svg>
                         <span class="ml-2">View Photo</span>
                     </span>
                 </ng-template>
@@ -94,9 +99,10 @@ import { InplaceModule } from '@exhaustive-ui/core/inplace';
         </div>
     `,
     standalone: true,
-    imports: [InplaceModule]
+    imports: [SvgIcon, InplaceModule]
 })
 export class InplaceImageDemo {
+    imageIcon = imageIcon;
 }
 ```
 
@@ -176,7 +182,7 @@ Inplace provides an easy to do editing and display at the same time where clicki
 | closable | boolean | false | Displays a button to switch back to display mode. **(Deprecated)** |
 | disabled | boolean | false | When present, it specifies that the element should be disabled. |
 | preventClick | boolean | - | Allows to prevent clicking. |
-| closeIcon | string | - | Icon to display in the close button. **(Deprecated)** |
+| closeIcon | IconValue | - | Icon to display in the close button: a CSS class such as  `pi pi-times` , or an icon of  `@exhaustive-ui/icons`  such as  `times` , drawn inline as an svg. **(Deprecated)** |
 | closeAriaLabel | string | - | Establishes a string value that labels the close button. |
 
 ### Emits

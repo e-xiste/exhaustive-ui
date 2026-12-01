@@ -92,6 +92,7 @@ import { FormsModule } from '@angular/forms';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ImageCropperModule } from '@exhaustive-ui/core/imagecropper';
 import { SliderModule } from '@exhaustive-ui/core/slider';
+import { arrowsH, refresh, replay, undo } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -108,10 +109,10 @@ import { SliderModule } from '@exhaustive-ui/core/slider';
                 </div>
             </div>
             <div class="flex flex-wrap gap-2">
-                <p-button icon="pi pi-replay" severity="secondary" outlined ariaLabel="Rotate left" (onClick)="cropper.rotate(-90)" />
-                <p-button icon="pi pi-refresh" severity="secondary" outlined ariaLabel="Rotate right" (onClick)="cropper.rotate(90)" />
-                <p-button icon="pi pi-arrows-h" label="Mirror" severity="secondary" outlined (onClick)="flipped = !flipped" />
-                <p-button icon="pi pi-undo" label="Reset" severity="secondary" outlined (onClick)="cropper.reset()" />
+                <p-button [icon]="replay" severity="secondary" outlined ariaLabel="Rotate left" (onClick)="cropper.rotate(-90)" />
+                <p-button [icon]="refresh" severity="secondary" outlined ariaLabel="Rotate right" (onClick)="cropper.rotate(90)" />
+                <p-button [icon]="arrowsH" label="Mirror" severity="secondary" outlined (onClick)="flipped = !flipped" />
+                <p-button [icon]="undo" label="Reset" severity="secondary" outlined (onClick)="cropper.reset()" />
             </div>
         </div>
     `,
@@ -119,6 +120,11 @@ import { SliderModule } from '@exhaustive-ui/core/slider';
     imports: [DecimalPipe, FormsModule, ButtonModule, ImageCropperModule, SliderModule]
 })
 export class ImagecropperControlsDemo {
+    replay = replay;
+    refresh = refresh;
+    arrowsH = arrowsH;
+    undo = undo;
+
     zoom = 1;
 
     rotation = 0;
@@ -186,6 +192,7 @@ import { FormsModule } from '@angular/forms';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { FileInputModule } from '@exhaustive-ui/core/fileinput';
 import { ImageCropper, ImageCropperModule } from '@exhaustive-ui/core/imagecropper';
+import { check } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -194,7 +201,7 @@ import { ImageCropper, ImageCropperModule } from '@exhaustive-ui/core/imagecropp
             @if (file) {
                 <p-image-cropper [src]="file" [aspectRatio]="16 / 9" ariaLabel="Crop the selected image" />
                 <div class="flex flex-wrap items-center gap-4">
-                    <p-button icon="pi pi-check" label="Crop" (onClick)="cropImage()" />
+                    <p-button [icon]="check" label="Crop" (onClick)="cropImage()" />
                     @if (result(); as cropped) {
                         <span class="text-sm">{{ cropped.width }} × {{ cropped.height }} JPEG, {{ cropped.size / 1024 | number: '1.0-1' }} KB</span>
                     }
@@ -209,6 +216,8 @@ import { ImageCropper, ImageCropperModule } from '@exhaustive-ui/core/imagecropp
     imports: [DecimalPipe, FormsModule, ButtonModule, FileInputModule, ImageCropperModule]
 })
 export class ImagecropperUploadDemo {
+    check = check;
+
     cropper = viewChild(ImageCropper);
 
     file: File | null = null;
@@ -251,6 +260,8 @@ The empty template replaces the message shown without an image, loading the spin
 import { Component, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ImageCropperModule } from '@exhaustive-ui/core/imagecropper';
+import { exclamationCircle, image as imageIcon, spinner as spinnerIcon } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -262,15 +273,15 @@ import { ImageCropperModule } from '@exhaustive-ui/core/imagecropper';
             </div>
             <p-image-cropper [src]="src()" ariaLabel="Crop with templates">
                 <ng-template #empty>
-                    <i class="pi pi-image !text-3xl" aria-hidden="true"></i>
+                    <svg pIcon [icon]="imageIcon" class="!text-3xl" aria-hidden="true"></svg>
                     <span>Choose a photo to crop</span>
                 </ng-template>
                 <ng-template #loading>
-                    <i class="pi pi-spin pi-spinner !text-2xl" aria-hidden="true"></i>
+                    <svg pIcon [icon]="spinnerIcon" spin class="!text-2xl" aria-hidden="true"></svg>
                     <span>Preparing the photo…</span>
                 </ng-template>
                 <ng-template #error let-reload="reload">
-                    <i class="pi pi-exclamation-circle !text-3xl" aria-hidden="true"></i>
+                    <svg pIcon [icon]="exclamationCircle" class="!text-3xl" aria-hidden="true"></svg>
                     <span>This photo is not available.</span>
                     <p-button label="Try again" size="small" severity="secondary" (onClick)="reload()" />
                 </ng-template>
@@ -278,9 +289,13 @@ import { ImageCropperModule } from '@exhaustive-ui/core/imagecropper';
         </div>
     `,
     standalone: true,
-    imports: [ButtonModule, ImageCropperModule]
+    imports: [SvgIcon, ButtonModule, ImageCropperModule]
 })
 export class ImagecropperTemplateDemo {
+    imageIcon = imageIcon;
+    spinnerIcon = spinnerIcon;
+    exclamationCircle = exclamationCircle;
+
     src = signal<string | null>(null);
 }
 ```

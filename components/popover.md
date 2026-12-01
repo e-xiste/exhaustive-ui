@@ -14,11 +14,13 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { InputGroupModule } from '@exhaustive-ui/core/inputgroup';
 import { InputGroupAddonModule } from '@exhaustive-ui/core/inputgroupaddon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { angleDown, copy, shareAlt, users } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex justify-center">
-            <p-button (click)="op.toggle($event)" icon="pi pi-share-alt" label="Share" />
+            <p-button (click)="op.toggle($event)" [icon]="shareAlt" label="Share" />
             <p-popover #op>
                 <div class="flex flex-col gap-4 w-100">
                     <div>
@@ -26,7 +28,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                         <p-input-group>
                             <input pInputText aria-label="Share link" value="https://exhaustive-ui.com/s/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-100" />
                             <p-input-group-addon>
-                                <i class="pi pi-copy"></i>
+                                <svg pIcon [icon]="copy"></svg>
                             </p-input-group-addon>
                         </p-input-group>
                     </div>
@@ -36,7 +38,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                             <p-input-group>
                                 <input pInputText aria-label="Member email" disabled />
                                 <button pButton>
-                                    <i class="pi pi-users" pButtonIcon></i>
+                                    <svg pIcon [icon]="users" pButtonIcon></svg>
                                     <span pButtonLabel>Invite</span>
                                 </button>
                             </p-input-group>
@@ -54,7 +56,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                     </div>
                                     <div class="flex items-center gap-2 text-muted-color ml-auto text-sm">
                                         <span>{{ member.role }}</span>
-                                        <i class="pi pi-angle-down"></i>
+                                        <svg pIcon [icon]="angleDown"></svg>
                                     </div>
                                 </li>
                             }
@@ -65,9 +67,14 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, PopoverModule, ButtonModule, InputGroupModule, InputGroupAddonModule, InputTextModule]
+    imports: [SvgIcon, CommonModule, PopoverModule, ButtonModule, InputGroupModule, InputGroupAddonModule, InputTextModule]
 })
 export class PopoverBasicDemo {
+    shareAlt = shareAlt;
+    copy = copy;
+    users = users;
+    angleDown = angleDown;
+
     members = [
         { name: 'Amy Elsner', image: 'amyelsner.png', email: 'amy@email.com', role: 'Owner' },
         { name: 'Bernardo Dominic', image: 'bernardodominic.png', email: 'bernardo@email.com', role: 'Editor' },
@@ -145,6 +152,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { Popover, PopoverModule } from '@exhaustive-ui/core/popover';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { heart, search, shoppingCart, starSolid } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -172,7 +181,7 @@ import { ProductService } from '@/service/productservice';
                             <img [src]="'https://exhaustive-ui.com/demo/product/' + product.image" [alt]="product.image" class="w-16 shadow-xs" />
                         </td>
                         <td>
-                            <p-button (onClick)="displayProduct($event, product)" icon="pi pi-search" [ariaLabel]="'View ' + product.name" severity="secondary" rounded />
+                            <p-button (onClick)="displayProduct($event, product)" [icon]="search" [ariaLabel]="'View ' + product.name" severity="secondary" rounded />
                         </td>
                     </tr>
                 </ng-template>
@@ -195,20 +204,20 @@ import { ProductService } from '@/service/productservice';
                                 <div class="bg-surface-100 p-1" style="border-radius: 30px">
                                     <div class="bg-surface-0 flex items-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                                         <span class="text-surface-900 font-medium text-sm">{{ selectedProduct().rating }}</span>
-                                        <i class="pi pi-star-fill text-yellow-500"></i>
+                                        <svg pIcon [icon]="starSolid" class="text-yellow-500"></svg>
                                     </div>
                                 </div>
                             </div>
                             <div class="flex gap-2">
                                 <p-button
-                                    icon="pi pi-shopping-cart"
+                                    [icon]="shoppingCart"
                                     [label]="'Buy Now | $' + selectedProduct().price"
                                     [disabled]="selectedProduct().inventoryStatus === 'OUTOFSTOCK'"
                                     class="flex-auto"
                                     styleClass="w-full whitespace-nowrap"
                                     (onClick)="hidePopover()"
                                 />
-                                <p-button icon="pi pi-heart" ariaLabel="Add to favorites" outlined (onClick)="hidePopover()" />
+                                <p-button [icon]="heart" ariaLabel="Add to favorites" outlined (onClick)="hidePopover()" />
                             </div>
                         </div>
                     </div>
@@ -217,10 +226,15 @@ import { ProductService } from '@/service/productservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, PopoverModule, TableModule, ButtonModule, TagModule],
+    imports: [SvgIcon, CommonModule, PopoverModule, TableModule, ButtonModule, TagModule],
     providers: [MessageService, ProductService]
 })
 export class PopoverDatatableDemo implements OnInit {
+    search = search;
+    starSolid = starSolid;
+    shoppingCart = shoppingCart;
+    heart = heart;
+
     private productService = inject(ProductService);
 
     @ViewChild('op') op!: Popover;
@@ -279,6 +293,7 @@ Content of the OverlayPanel is defined by content template.
 import { Component } from '@angular/core';
 import { PopoverModule } from '@exhaustive-ui/core/popover';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { image } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -288,13 +303,14 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                     <h4>Custom Content</h4>
                 </ng-template>
             </p-popover>
-            <p-button (click)="op.toggle($event)" icon="pi pi-image" label="Show"></p-button>
+            <p-button (click)="op.toggle($event)" [icon]="image" label="Show"></p-button>
         </div>
     `,
     standalone: true,
     imports: [PopoverModule, ButtonModule]
 })
 export class PopoverTemplateDemo {
+    image = image;
 }
 ```
 
@@ -306,11 +322,12 @@ show method takes two parameters, first one is the event and it is mandatory. By
 import { Component } from '@angular/core';
 import { PopoverModule } from '@exhaustive-ui/core/popover';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { image } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-4">
-            <p-button (click)="op.show($event, targetEl)" icon="pi pi-image" label="Show"></p-button>
+            <p-button (click)="op.show($event, targetEl)" [icon]="image" label="Show"></p-button>
             <div #targetEl class="mt-8 w-40 h-20 border border-surface rounded-border flex items-center justify-center">
                 <span>Target Element</span>
             </div>
@@ -323,6 +340,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
     imports: [PopoverModule, ButtonModule]
 })
 export class PopoverTargetDemo {
+    image = image;
 }
 ```
 

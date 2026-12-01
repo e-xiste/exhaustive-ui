@@ -81,8 +81,8 @@ full under [styled mode](https://exhaustive-ui.com/theming/styled).
 
 ### What replaced PrimeIcons?
 
-[OpenNG Icons](https://exhaustive-ui.com/icons), installed as `@openng/icons`. The `pi pi-{icon}` class names are unchanged, so templates do not need editing — only the package name and the
-stylesheet import, both of which the migration schematic rewrites.
+[Exhaustive Icons](https://exhaustive-ui.com/exhaustive-icons), installed as `@exhaustive-ui/icons`: inline SVG constants, with no font and no stylesheet, that every `icon` input and option accepts. The
+migration schematic moves the PrimeIcons font to `@openng/icons`, whose `pi pi-{icon}` class names are unchanged, so existing templates keep working as strings while you switch to the constants.
 
 ### What about PrimeFlex?
 

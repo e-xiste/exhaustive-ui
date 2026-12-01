@@ -72,12 +72,13 @@ import { Component, inject } from '@angular/core';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SplitButtonModule } from '@exhaustive-ui/core/splitbutton';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { check, cog, powerOff, refresh, times } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center">
             <p-toast />
-            <p-split-button label="Save" icon="pi pi-check" dropdownIcon="pi pi-cog" [model]="items" />
+            <p-split-button label="Save" [icon]="check" [dropdownIcon]="cog" [model]="items" />
         </div>
     `,
     standalone: true,
@@ -87,20 +88,23 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
 export class SplitbuttonIconsDemo {
     private messageService = inject(MessageService);
 
+    check = check;
+    cog = cog;
+
     items: MenuItem[];
 
     constructor() {
         this.items = [
             {
                 label: 'Update',
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Updated', detail: 'Data Updated', life: 3000 });
                 }
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-times',
+                icon: times,
                 command: () => {
                     this.messageService.add({ severity: 'warn', summary: 'Delete', detail: 'Data Deleted', life: 3000 });
                 }
@@ -110,7 +114,7 @@ export class SplitbuttonIconsDemo {
             },
             {
                 label: 'Quit',
-                icon: 'pi pi-power-off',
+                icon: powerOff,
                 command: () => {
                     window.open('https://angular.io/', '_blank');
                 }
@@ -129,6 +133,7 @@ import { Component, inject } from '@angular/core';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SplitButtonModule } from '@exhaustive-ui/core/splitbutton';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { alignCenter, alignJustify, alignLeft, alignRight, bars, bookmark, calendar, calendarMinus, calendarPlus, calendarTimes, externalLink, file, filter, pencil, plus, powerOff, print, trash, user, userMinus, userPlus, users, video } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -150,85 +155,85 @@ export class SplitbuttonNestedDemo {
         this.items = [
             {
                 label: 'File',
-                icon: 'pi pi-fw pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-fw pi-plus',
+                        icon: plus,
                         items: [
                             {
                                 label: 'Bookmark',
-                                icon: 'pi pi-fw pi-bookmark'
+                                icon: bookmark
                             },
                             {
                                 label: 'Video',
-                                icon: 'pi pi-fw pi-video'
+                                icon: video
                             }
                         ]
                     },
                     {
                         label: 'Delete',
-                        icon: 'pi pi-fw pi-trash'
+                        icon: trash
                     },
                     {
                         separator: true
                     },
                     {
                         label: 'Export',
-                        icon: 'pi pi-fw pi-external-link'
+                        icon: externalLink
                     }
                 ]
             },
             {
                 label: 'Edit',
-                icon: 'pi pi-fw pi-pencil',
+                icon: pencil,
                 items: [
                     {
                         label: 'Left',
-                        icon: 'pi pi-fw pi-align-left'
+                        icon: alignLeft
                     },
                     {
                         label: 'Right',
-                        icon: 'pi pi-fw pi-align-right'
+                        icon: alignRight
                     },
                     {
                         label: 'Center',
-                        icon: 'pi pi-fw pi-align-center'
+                        icon: alignCenter
                     },
                     {
                         label: 'Justify',
-                        icon: 'pi pi-fw pi-align-justify'
+                        icon: alignJustify
                     }
                 ]
             },
             {
                 label: 'Users',
-                icon: 'pi pi-fw pi-user',
+                icon: user,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-fw pi-user-plus'
+                        icon: userPlus
                     },
                     {
                         label: 'Delete',
-                        icon: 'pi pi-fw pi-user-minus'
+                        icon: userMinus
                     },
                     {
                         label: 'Search',
-                        icon: 'pi pi-fw pi-users',
+                        icon: users,
                         items: [
                             {
                                 label: 'Filter',
-                                icon: 'pi pi-fw pi-filter',
+                                icon: filter,
                                 items: [
                                     {
                                         label: 'Print',
-                                        icon: 'pi pi-fw pi-print'
+                                        icon: print
                                     }
                                 ]
                             },
                             {
-                                icon: 'pi pi-fw pi-bars',
+                                icon: bars,
                                 label: 'List'
                             }
                         ]
@@ -237,29 +242,29 @@ export class SplitbuttonNestedDemo {
             },
             {
                 label: 'Events',
-                icon: 'pi pi-fw pi-calendar',
+                icon: calendar,
                 items: [
                     {
                         label: 'Edit',
-                        icon: 'pi pi-fw pi-pencil',
+                        icon: pencil,
                         items: [
                             {
                                 label: 'Save',
-                                icon: 'pi pi-fw pi-calendar-plus'
+                                icon: calendarPlus
                             },
                             {
                                 label: 'Delete',
-                                icon: 'pi pi-fw pi-calendar-minus'
+                                icon: calendarMinus
                             }
                         ]
                     },
                     {
                         label: 'Archieve',
-                        icon: 'pi pi-fw pi-calendar-times',
+                        icon: calendarTimes,
                         items: [
                             {
                                 label: 'Remove',
-                                icon: 'pi pi-fw pi-calendar-minus'
+                                icon: calendarMinus
                             }
                         ]
                     }
@@ -270,7 +275,7 @@ export class SplitbuttonNestedDemo {
             },
             {
                 label: 'Quit',
-                icon: 'pi pi-fw pi-power-off'
+                icon: powerOff
             }
         ];
     }
@@ -359,12 +364,13 @@ import { RouterModule } from '@angular/router';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SplitButtonModule } from '@exhaustive-ui/core/splitbutton';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { plus } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center">
             <p-toast />
-            <p-split-button label="Save" icon="pi pi-plus" (onClick)="save('info')" [model]="items" [disabled]="true" />
+            <p-split-button label="Save" [icon]="plus" (onClick)="save('info')" [model]="items" [disabled]="true" />
         </div>
     `,
     standalone: true,
@@ -373,6 +379,8 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
 })
 export class SplitbuttonDisabledDemo {
     private messageService = inject(MessageService);
+
+    plus = plus;
 
     items: MenuItem[];
 
@@ -904,14 +912,14 @@ SplitButton groups a set of commands in an overlay with a default command.
 | text | boolean | false | Add a textual class to the button without a background initially. |
 | outlined | boolean | false | Add a border class without a background initially. |
 | size | "small" \| "large" | - | Defines the size of the button. |
-| icon | string | - | Name of the icon. |
+| icon | IconValue | - | Icon of the button: a CSS class such as  `pi pi-check` , or an icon of  `@exhaustive-ui/icons`  such as  `check` , drawn inline as an svg. |
 | iconPos | SplitButtonIconPosition | 'left' | Position of the icon. |
 | label | string | - | Text of the button. |
 | tooltip | string | - | Tooltip for the main button. |
 | tooltipOptions | TooltipOptions | - | Tooltip options for the main button. |
 | menuStyle | { [klass: string]: any } | - | Inline style of the overlay menu. |
 | menuStyleClass | string | - | Style class of the overlay menu. |
-| dropdownIcon | string | - | Name of the dropdown icon. |
+| dropdownIcon | IconValue | - | Icon of the dropdown button: a CSS class such as  `pi pi-chevron-down` , or an icon of  `@exhaustive-ui/icons`  such as  `chevron-down` , drawn inline as an svg. |
 | appendTo | any | 'body' | Target element to attach the overlay, valid values are "body" or a local ng-template variable of another element (note: use binding with brackets for template variables, e.g. [appendTo]="mydiv" for a div element having #mydiv as variable name). |
 | expandAriaLabel | string | - | Defines a string that labels the expand button for accessibility. |
 | motionOptions | MotionOptions | - | The motion options. |

@@ -77,15 +77,16 @@ The toolbar under the pad undoes the last stroke, redoes it and clears the pad; 
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { SignaturePadModule } from '@exhaustive-ui/core/signaturepad';
+import { refresh, trash, undo as undoIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col gap-4">
             <p-signature-pad #pad [showToolbar]="false" [allowTyping]="false" ariaLabel="Signature with custom controls" />
             <div class="flex flex-wrap gap-2">
-                <p-button icon="pi pi-undo" label="Undo" severity="secondary" outlined [disabled]="!pad.canUndo()" (onClick)="pad.undo()" />
-                <p-button icon="pi pi-refresh" label="Redo" severity="secondary" outlined [disabled]="!pad.canRedo()" (onClick)="pad.redo()" />
-                <p-button icon="pi pi-trash" label="Start over" severity="danger" outlined [disabled]="pad.isEmpty()" (onClick)="pad.clear()" />
+                <p-button [icon]="undoIcon" label="Undo" severity="secondary" outlined [disabled]="!pad.canUndo()" (onClick)="pad.undo()" />
+                <p-button [icon]="refresh" label="Redo" severity="secondary" outlined [disabled]="!pad.canRedo()" (onClick)="pad.redo()" />
+                <p-button [icon]="trash" label="Start over" severity="danger" outlined [disabled]="pad.isEmpty()" (onClick)="pad.clear()" />
             </div>
         </div>
     `,
@@ -93,6 +94,9 @@ import { SignaturePadModule } from '@exhaustive-ui/core/signaturepad';
     imports: [ButtonModule, SignaturePadModule]
 })
 export class SignaturepadToolbarDemo {
+    undoIcon = undoIcon;
+    refresh = refresh;
+    trash = trash;
 }
 ```
 
@@ -104,16 +108,17 @@ toDataURL gives the signature as an image data URL, toBlob as a Blob to upload o
 import { Component, signal, viewChild } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { SignaturePad, SignaturePadData, SignaturePadModule } from '@exhaustive-ui/core/signaturepad';
+import { download as downloadIcon, replay, save as saveIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col gap-4">
             <p-signature-pad #pad ariaLabel="Signature to export" (onChange)="saved.set(null)" />
             <div class="flex flex-wrap gap-2">
-                <p-button icon="pi pi-download" label="Download PNG" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="downloadPng()" />
-                <p-button icon="pi pi-download" label="Download SVG" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="downloadSvg()" />
-                <p-button icon="pi pi-save" label="Save points" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="save()" />
-                <p-button icon="pi pi-replay" label="Restore points" severity="secondary" outlined [disabled]="!points" (onClick)="restore()" />
+                <p-button [icon]="downloadIcon" label="Download PNG" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="downloadPng()" />
+                <p-button [icon]="downloadIcon" label="Download SVG" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="downloadSvg()" />
+                <p-button [icon]="saveIcon" label="Save points" severity="secondary" outlined [disabled]="pad.isEmpty()" (onClick)="save()" />
+                <p-button [icon]="replay" label="Restore points" severity="secondary" outlined [disabled]="!points" (onClick)="restore()" />
             </div>
             @if (saved(); as text) {
                 <p class="m-0 text-sm text-muted-color">{{ text }}</p>
@@ -124,6 +129,10 @@ import { SignaturePad, SignaturePadData, SignaturePadModule } from '@exhaustive-
     imports: [ButtonModule, SignaturePadModule]
 })
 export class SignaturepadExportDemo {
+    downloadIcon = downloadIcon;
+    saveIcon = saveIcon;
+    replay = replay;
+
     pad = viewChild.required<SignaturePad>('pad');
 
     points: SignaturePadData | null = null;

@@ -27,8 +27,8 @@ Alternatively even in the default styled mode, a particular component can still 
 
 ```html
 <div class="card flex justify-center items-center gap-2">
-    <p-button label="Styled" icon="pi pi-check" />
-    <p-button label="Unstyled" icon="pi pi-check" [unstyled]="true" />
+    <p-button label="Styled" [icon]="check" />
+    <p-button label="Unstyled" [icon]="check" [unstyled]="true" />
 </div>
 ```
 
@@ -44,7 +44,7 @@ example, we'll target the `root`, `label` and `icon` elements to apply custom st
 ```html
 <p-button
     label="Search"
-    icon="pi pi-search"
+    [icon]="search"
     [unstyled]="true"
     [pt]="{
         root: 'bg-teal-700 hover:bg-teal-800 active:bg-teal-900 cursor-pointer py-2 px-4 rounded-full border-0 flex gap-2',

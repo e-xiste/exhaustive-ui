@@ -81,25 +81,30 @@ A badge can be added to any element by encapsulating the content with the Overla
 ```typescript
 import { Component } from '@angular/core';
 import { OverlayBadgeModule } from '@exhaustive-ui/core/overlaybadge';
+import { bell, calendar, envelope } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex flex-wrap justify-center gap-6">
             <p-overlay-badge value="2">
-                <i class="pi pi-bell" style="font-size: 2rem"></i>
+                <svg pIcon [icon]="bell" style="font-size: 2rem"></svg>
             </p-overlay-badge>
             <p-overlay-badge value="4" severity="danger">
-                <i class="pi pi-calendar" style="font-size: 2rem"></i>
+                <svg pIcon [icon]="calendar" style="font-size: 2rem"></svg>
             </p-overlay-badge>
             <p-overlay-badge severity="danger">
-                <i class="pi pi-envelope" style="font-size: 2rem"></i>
+                <svg pIcon [icon]="envelope" style="font-size: 2rem"></svg>
             </p-overlay-badge>
         </div>
     `,
     standalone: true,
-    imports: [OverlayBadgeModule]
+    imports: [SvgIcon, OverlayBadgeModule]
 })
 export class BadgeOverlayDemo {
+    bell = bell;
+    calendar = calendar;
+    envelope = envelope;
 }
 ```
 
@@ -110,18 +115,21 @@ Buttons have built-in support for badges to display a badge inline.
 ```typescript
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { bell, inbox } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center flex-wrap gap-4">
-            <p-button label="Emails" icon="pi pi-bell" label="Notifications" badge="2" />
-            <p-button label="Inbox" icon="pi pi-inbox" badge="2" badgeSeverity="contrast" outlined />
+            <p-button label="Emails" [icon]="bell" label="Notifications" badge="2" />
+            <p-button label="Inbox" [icon]="inbox" badge="2" badgeSeverity="contrast" outlined />
         </div>
     `,
     standalone: true,
     imports: [ButtonModule]
 })
 export class BadgeButtonDemo {
+    bell = bell;
+    inbox = inbox;
 }
 ```
 

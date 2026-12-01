@@ -12,6 +12,7 @@ import { ConfirmationService, MessageService } from '@exhaustive-ui/core/api';
 import { ConfirmPopupModule } from '@exhaustive-ui/core/confirmpopup';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { exclamationTriangle, infoCircle } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -34,7 +35,7 @@ export class ConfirmpopupBasicDemo {
         this.confirmationService.confirm({
             target: event.currentTarget as EventTarget,
             message: 'Are you sure you want to proceed?',
-            icon: 'pi pi-exclamation-triangle',
+            icon: exclamationTriangle,
             rejectButtonProps: {
                 label: 'Cancel',
                 severity: 'secondary',
@@ -56,7 +57,7 @@ export class ConfirmpopupBasicDemo {
         this.confirmationService.confirm({
             target: event.currentTarget as EventTarget,
             message: 'Do you want to delete this record?',
-            icon: 'pi pi-info-circle',
+            icon: infoCircle,
             rejectButtonProps: {
                 label: 'Cancel',
                 severity: 'secondary',
@@ -88,6 +89,8 @@ import { ConfirmationService, MessageService } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ConfirmPopupModule } from '@exhaustive-ui/core/confirmpopup';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { check, exclamationCircle, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -96,7 +99,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
             <p-confirm-popup>
                 <ng-template #content let-message>
                     <div class="flex flex-col items-center w-full gap-4 border-b border-surface-200 dark:border-surface-700 p-4 mb-4 pb-0">
-                        <i [class]="message.icon" class="text-6xl! text-primary-500"></i>
+                        <svg pIcon [icon]="message.icon" class="text-6xl! text-primary-500"></svg>
                         <p>{{ message.message }}</p>
                     </div>
                 </ng-template>
@@ -105,7 +108,7 @@ import { ToastModule } from '@exhaustive-ui/core/toast';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, ConfirmPopupModule, ToastModule, ButtonModule],
+    imports: [SvgIcon, CommonModule, ConfirmPopupModule, ToastModule, ButtonModule],
     providers: [ConfirmationService, MessageService]
 })
 export class ConfirmpopupTemplateDemo {
@@ -116,14 +119,14 @@ export class ConfirmpopupTemplateDemo {
         this.confirmationService.confirm({
             target: event.target as EventTarget,
             message: 'Please confirm to proceed moving forward.',
-            icon: 'pi pi-exclamation-circle',
+            icon: exclamationCircle,
             rejectButtonProps: {
-                icon: 'pi pi-times',
+                icon: times,
                 label: 'Cancel',
                 outlined: true
             },
             acceptButtonProps: {
-                icon: 'pi pi-check',
+                icon: check,
                 label: 'Confirm'
             },
             accept: () => {

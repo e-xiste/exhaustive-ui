@@ -256,6 +256,8 @@ import { Component } from '@angular/core';
 import { AccordionModule } from '@exhaustive-ui/core/accordion';
 import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
+import { minus as minusIcon, plus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -265,9 +267,9 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
                     <p-accordion-header>
                         <ng-template #toggleicon let-active="active">
                             @if (active) {
-                                <i class="pi pi-minus"></i>
+                                <svg pIcon [icon]="minusIcon"></svg>
                             } @else {
-                                <i class="pi pi-plus"></i>
+                                <svg pIcon [icon]="plus"></svg>
                             }
                         </ng-template>
                         <span class="flex items-center gap-2 w-full">
@@ -288,9 +290,9 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
                     <p-accordion-header>
                         <ng-template #toggleicon let-active="active">
                             @if (active) {
-                                <i class="pi pi-minus"></i>
+                                <svg pIcon [icon]="minusIcon"></svg>
                             } @else {
-                                <i class="pi pi-plus"></i>
+                                <svg pIcon [icon]="plus"></svg>
                             }
                         </ng-template>
                         <span class="flex items-center gap-2 w-full">
@@ -310,9 +312,9 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
                     <p-accordion-header>
                         <ng-template #toggleicon let-active="active">
                             @if (active) {
-                                <i class="pi pi-minus"></i>
+                                <svg pIcon [icon]="minusIcon"></svg>
                             } @else {
-                                <i class="pi pi-plus"></i>
+                                <svg pIcon [icon]="plus"></svg>
                             }
                         </ng-template>
                         <span class="flex items-center gap-2 w-full">
@@ -332,9 +334,11 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
         </div>
     `,
     standalone: true,
-    imports: [AccordionModule, AvatarModule, BadgeModule]
+    imports: [SvgIcon, AccordionModule, AvatarModule, BadgeModule]
 })
 export class AccordionTemplateDemo {
+    minusIcon = minusIcon;
+    plus = plus;
 }
 ```
 
@@ -352,8 +356,8 @@ Accordion groups a collection of contents in tabs.
 |------|------|---------|-------------|
 | value | string \| number \| string[] \| number[] | undefined | Value of the active tab. |
 | multiple | boolean | false | When enabled, multiple tabs can be activated at the same time. |
-| expandIcon | string | - | Icon of a collapsed tab. |
-| collapseIcon | string | - | Icon of an expanded tab. |
+| expandIcon | IconValue | - | Icon of a collapsed tab: a CSS class such as  `pi pi-plus` , or an icon of  `@exhaustive-ui/icons`  such as  `plus` , drawn inline as an svg. |
+| collapseIcon | IconValue | - | Icon of an expanded tab: a CSS class such as  `pi pi-minus` , or an icon of  `@exhaustive-ui/icons`  such as  `minus` , drawn inline as an svg. |
 | selectOnFocus | boolean | false | When enabled, the focused tab is activated. |
 | motionOptions | MotionOptions | - | The motion options. |
 | dt | Object | undefined | Defines scoped design tokens of the component. |

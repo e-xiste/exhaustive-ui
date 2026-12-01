@@ -9,22 +9,25 @@ Default Demo Content.
 ```typescript
 import { Component } from '@angular/core';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
+import { palette } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-4">
             <span
                 >Ripple option at the
-                <span class="mx-1 h-8 w-8 rounded-border inline-flex items-center justify-center bg-primary text-primary-contrast"><i class="pi pi-palette"></i></span>
+                <span class="mx-1 h-8 w-8 rounded-border inline-flex items-center justify-center bg-primary text-primary-contrast"><svg pIcon [icon]="palette"></svg></span>
                 configurator needs to be turned on for the demo.</span
             >
             <div pRipple class="ripple-box">Default</div>
         </div>
     `,
     standalone: true,
-    imports: [RippleModule]
+    imports: [SvgIcon, RippleModule]
 })
 export class RippleDefaultDemo {
+    palette = palette;
 }
 ```
 
@@ -35,13 +38,15 @@ Styling Demo Content.
 ```typescript
 import { Component } from '@angular/core';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
+import { palette } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex flex-col gap-4 items-center">
             <span
                 >Ripple option at the
-                <span class="mx-1 h-8 w-8 rounded-border inline-flex items-center justify-center bg-primary text-primary-contrast"><i class="pi pi-palette"></i></span>
+                <span class="mx-1 h-8 w-8 rounded-border inline-flex items-center justify-center bg-primary text-primary-contrast"><svg pIcon [icon]="palette"></svg></span>
                 configurator needs to be turned on for the demo.</span
             >
             <div class="flex justify-center gap-2">
@@ -52,9 +57,10 @@ import { RippleModule } from '@exhaustive-ui/core/ripple';
         </div>
     `,
     standalone: true,
-    imports: [RippleModule]
+    imports: [SvgIcon, RippleModule]
 })
 export class RippleCustomDemo {
+    palette = palette;
 }
 ```
 

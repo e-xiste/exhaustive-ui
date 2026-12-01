@@ -12,6 +12,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CarouselModule } from '@exhaustive-ui/core/carousel';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { heart, shoppingCart } from '@exhaustive-ui/icons/round';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -31,8 +32,8 @@ import { ProductService } from '@/service/productservice';
                         <div class="flex justify-between items-center">
                             <div class="mt-0 font-semibold text-xl">{{ '$' + product.price }}</div>
                             <span>
-                                <p-button icon="pi pi-heart" ariaLabel="Add to favorites" severity="secondary" [outlined]="true" />
-                                <p-button icon="pi pi-shopping-cart" ariaLabel="Add to cart" styleClass="ml-2" />
+                                <p-button [icon]="heart" ariaLabel="Add to favorites" severity="secondary" [outlined]="true" />
+                                <p-button [icon]="shoppingCart" ariaLabel="Add to cart" styleClass="ml-2" />
                             </span>
                         </div>
                     </div>
@@ -45,6 +46,9 @@ import { ProductService } from '@/service/productservice';
     providers: [ProductService]
 })
 export class CarouselBasicDemo implements OnInit {
+    heart = heart;
+    shoppingCart = shoppingCart;
+
     private productService = inject(ProductService);
 
     products = signal<Product[]>([]);
@@ -103,6 +107,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CarouselModule } from '@exhaustive-ui/core/carousel';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { heart, shoppingCart } from '@exhaustive-ui/icons/round';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -122,8 +127,8 @@ import { ProductService } from '@/service/productservice';
                         <div class="flex justify-between items-center">
                             <div class="mt-0 font-semibold text-xl">{{ '$' + product.price }}</div>
                             <span>
-                                <p-button icon="pi pi-heart" ariaLabel="Add to favorites" severity="secondary" [outlined]="true" />
-                                <p-button icon="pi pi-shopping-cart" ariaLabel="Add to cart" styleClass="ml-2" />
+                                <p-button [icon]="heart" ariaLabel="Add to favorites" severity="secondary" [outlined]="true" />
+                                <p-button [icon]="shoppingCart" ariaLabel="Add to cart" styleClass="ml-2" />
                             </span>
                         </div>
                     </div>
@@ -136,6 +141,9 @@ import { ProductService } from '@/service/productservice';
     providers: [ProductService]
 })
 export class CarouselCircularDemo implements OnInit {
+    heart = heart;
+    shoppingCart = shoppingCart;
+
     private productService = inject(ProductService);
 
     products = signal<Product[]>([]);
@@ -194,6 +202,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CarouselModule } from '@exhaustive-ui/core/carousel';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { heart, shoppingCart } from '@exhaustive-ui/icons/round';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -213,8 +222,8 @@ import { ProductService } from '@/service/productservice';
                         <div class="flex justify-between items-center">
                             <div class="mt-0 font-semibold text-xl">{{ '$' + product.price }}</div>
                             <span>
-                                <p-button icon="pi pi-heart" ariaLabel="Add to favorites" severity="secondary" [outlined]="true" />
-                                <p-button icon="pi pi-shopping-cart" ariaLabel="Add to cart" styleClass="ml-2" />
+                                <p-button [icon]="heart" ariaLabel="Add to favorites" severity="secondary" [outlined]="true" />
+                                <p-button [icon]="shoppingCart" ariaLabel="Add to cart" styleClass="ml-2" />
                             </span>
                         </div>
                     </div>
@@ -227,6 +236,9 @@ import { ProductService } from '@/service/productservice';
     providers: [ProductService]
 })
 export class CarouselResponsiveDemo implements OnInit {
+    heart = heart;
+    shoppingCart = shoppingCart;
+
     private productService = inject(ProductService);
 
     products = signal<Product[]>([]);
@@ -285,6 +297,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CarouselModule } from '@exhaustive-ui/core/carousel';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { heart, shoppingCart } from '@exhaustive-ui/icons/round';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -304,8 +317,8 @@ import { ProductService } from '@/service/productservice';
                         <div class="flex justify-between items-center">
                             <div class="mt-0 font-semibold text-xl">{{ '$' + product.price }}</div>
                             <span>
-                                <p-button icon="pi pi-heart" ariaLabel="Add to favorites" severity="secondary" [outlined]="true" />
-                                <p-button icon="pi pi-shopping-cart" ariaLabel="Add to cart" styleClass="ml-2" />
+                                <p-button [icon]="heart" ariaLabel="Add to favorites" severity="secondary" [outlined]="true" />
+                                <p-button [icon]="shoppingCart" ariaLabel="Add to cart" styleClass="ml-2" />
                             </span>
                         </div>
                     </div>
@@ -318,6 +331,9 @@ import { ProductService } from '@/service/productservice';
     providers: [ProductService]
 })
 export class CarouselVerticalDemo implements OnInit {
+    heart = heart;
+    shoppingCart = shoppingCart;
+
     private productService = inject(ProductService);
 
     products = signal<Product[]>([]);

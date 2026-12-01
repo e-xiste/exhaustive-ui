@@ -196,6 +196,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { TreeNode } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TreeTableModule } from '@exhaustive-ui/core/treetable';
+import { pencil, refresh, search } from '@exhaustive-ui/icons/round';
 import { NodeService } from '@/service/nodeservice';
 
 interface Column {
@@ -228,8 +229,8 @@ interface Column {
                                     </div>
                                 } @else if (last) {
                                     <div class="flex flex-wrap gap-2">
-                                        <p-button icon="pi pi-search" rounded="true" severity="secondary" />
-                                        <p-button icon="pi pi-pencil" rounded="true" severity="secondary" />
+                                        <p-button [icon]="search" rounded="true" severity="secondary" />
+                                        <p-button [icon]="pencil" rounded="true" severity="secondary" />
                                     </div>
                                 } @else {
                                     <span>{{ rowData[col.field] }}</span>
@@ -240,7 +241,7 @@ interface Column {
                 </ng-template>
                 <ng-template #summary>
                     <div style="text-align:left">
-                        <p-button icon="pi pi-refresh" label="Reload" severity="warn" />
+                        <p-button [icon]="refresh" label="Reload" severity="warn" />
                     </div>
                 </ng-template>
             </p-tree-table>
@@ -252,6 +253,10 @@ interface Column {
 })
 export class TreetableTemplateDemo implements OnInit {
     private nodeService = inject(NodeService);
+
+    search = search;
+    pencil = pencil;
+    refresh = refresh;
 
     files!: TreeNode[];
 
@@ -586,6 +591,7 @@ import { RouterModule } from '@angular/router';
 import { TreeNode } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TreeTableModule } from '@exhaustive-ui/core/treetable';
+import { download, refresh } from '@exhaustive-ui/icons/round';
 
 interface Column {
     field: string;
@@ -622,10 +628,10 @@ interface Column {
                     </tr>
                 </ng-template>
                 <ng-template #paginatorleft>
-                    <p-button icon="pi pi-refresh" text />
+                    <p-button [icon]="refresh" text />
                 </ng-template>
                 <ng-template #paginatorright>
-                    <p-button icon="pi pi-download" text />
+                    <p-button [icon]="download" text />
                 </ng-template>
             </p-tree-table>
         </div>
@@ -634,6 +640,9 @@ interface Column {
     imports: [CommonModule, TreeTableModule, ButtonModule, RouterModule]
 })
 export class TreetablePaginatortemplateDemo implements OnInit {
+    refresh = refresh;
+    download = download;
+
     files!: TreeNode[];
 
     cols!: Column[];
@@ -832,6 +841,7 @@ import { InputIconModule } from '@exhaustive-ui/core/inputicon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { SelectButtonModule } from '@exhaustive-ui/core/selectbutton';
 import { TreeTableModule } from '@exhaustive-ui/core/treetable';
+import { search as searchIcon } from '@exhaustive-ui/icons/round';
 import { NodeService } from '@/service/nodeservice';
 
 interface Column {
@@ -849,7 +859,7 @@ interface Column {
                 <ng-template #caption>
                     <div class="flex justify-end items-center">
                         <p-icon-field>
-                            <p-input-icon class="pi pi-search" />
+                            <p-input-icon [icon]="searchIcon" />
                             <input type="text" pInputText placeholder="Global Search" (input)="tt.filterGlobal($event.target.value, 'contains')" />
                         </p-icon-field>
                     </div>
@@ -900,6 +910,8 @@ interface Column {
 })
 export class TreetableFilterDemo implements OnInit {
     private nodeService = inject(NodeService);
+
+    searchIcon = searchIcon;
 
     filterMode = 'lenient';
 
@@ -1883,12 +1895,13 @@ import { TreeNode } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DialogModule } from '@exhaustive-ui/core/dialog';
 import { TreeTableModule } from '@exhaustive-ui/core/treetable';
+import { check, externalLink } from '@exhaustive-ui/icons/round';
 import { NodeService } from '@/service/nodeservice';
 
 @Component({
     template: `
         <div class="card flex justify-center">
-            <p-button label="Show" icon="pi pi-external-link" (onClick)="dialogVisible = true" />
+            <p-button label="Show" [icon]="externalLink" (onClick)="dialogVisible = true" />
             <p-dialog [(visible)]="dialogVisible" header="Flex Scroll" [style]="{ width: '75vw' }" maximizable modal [contentStyle]="{ height: '300px' }">
                 <ng-template #content>
                     <p-tree-table [value]="files" [scrollable]="true" scrollHeight="flex" [tableStyle]="{ 'min-width': '50rem' }">
@@ -1914,7 +1927,7 @@ import { NodeService } from '@/service/nodeservice';
                     </p-tree-table>
                 </ng-template>
                 <ng-template #footer>
-                    <p-button label="Ok" icon="pi pi-check" (onClick)="dialogVisible = false" />
+                    <p-button label="Ok" [icon]="check" (onClick)="dialogVisible = false" />
                 </ng-template>
             </p-dialog>
         </div>
@@ -1925,6 +1938,9 @@ import { NodeService } from '@/service/nodeservice';
 })
 export class TreetableFlexiblescrollDemo implements OnInit {
     private nodeService = inject(NodeService);
+
+    externalLink = externalLink;
+    check = check;
 
     files!: TreeNode[];
 
@@ -2560,6 +2576,7 @@ import { MenuItem, MessageService, TreeNode } from '@exhaustive-ui/core/api';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { TreeTableModule } from '@exhaustive-ui/core/treetable';
+import { search, sort } from '@exhaustive-ui/icons/round';
 import { NodeService } from '@/service/nodeservice';
 
 interface Column {
@@ -2627,8 +2644,8 @@ export class TreetableContextmenuDemo implements OnInit {
         ];
 
         this.items = [
-            { label: 'View', icon: 'pi pi-search', command: (event) => this.viewFile(this.selectedNode) },
-            { label: 'Toggle', icon: 'pi pi-sort', command: (event) => this.toggleFile(this.selectedNode) }
+            { label: 'View', icon: search, command: (event) => this.viewFile(this.selectedNode) },
+            { label: 'Toggle', icon: sort, command: (event) => this.toggleFile(this.selectedNode) }
         ];
     }
 
@@ -2691,7 +2708,7 @@ TreeTable is used to display hierarchical data in tabular format.
 | compareSelectionBy | string | 'deepEquals' | Algorithm to define if a row is selected, valid values are "equals" that compares by reference and "deepEquals" that compares all fields. |
 | rowHover | boolean | - | Adds hover effect to rows without the need for selectionMode. |
 | loading | boolean | - | Displays a loader to indicate data load is in progress. |
-| loadingIcon | string | - | The icon to show while indicating data load is in progress. |
+| loadingIcon | IconValue | - | The icon to show while indicating data load is in progress: a CSS class, or an icon of  `@exhaustive-ui/icons` , which spins. |
 | showLoader | boolean | true | Whether to show the loading mask when loading property is true. |
 | scrollable | boolean | - | When specified, enables horizontal and/or vertical scrolling. |
 | scrollHeight | string | - | Height of the scroll viewport in fixed pixels or the "flex" keyword for a dynamic size. |

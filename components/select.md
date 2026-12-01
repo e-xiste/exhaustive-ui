@@ -201,6 +201,8 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { SelectModule } from '@exhaustive-ui/core/select';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { map, plus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -219,23 +221,26 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                     </div>
                 </ng-template>
                 <ng-template #dropdownicon>
-                    <i class="pi pi-map"></i>
+                    <svg pIcon [icon]="map"></svg>
                 </ng-template>
                 <ng-template #header>
                     <div class="font-medium p-3">Available Countries</div>
                 </ng-template>
                 <ng-template #footer>
                     <div class="p-3">
-                        <p-button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+                        <p-button label="Add New" fluid severity="secondary" text size="small" [icon]="plus" />
                     </div>
                 </ng-template>
             </p-select>
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, SelectModule, ButtonModule]
+    imports: [SvgIcon, CommonModule, FormsModule, SelectModule, ButtonModule]
 })
 export class SelectTemplateDemo implements OnInit {
+    map = map;
+    plus = plus;
+
     countries: any[] | undefined;
 
     selectedCountry: string | undefined;
@@ -325,6 +330,8 @@ import { InputGroupModule } from '@exhaustive-ui/core/inputgroup';
 import { InputGroupAddonModule } from '@exhaustive-ui/core/inputgroupaddon';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { search, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface Country {
     name: string;
@@ -338,10 +345,10 @@ interface Country {
                 <ng-template #filter let-options="options">
                     <div class="flex gap-1">
                         <p-input-group (click)="$event.stopPropagation()">
-                            <p-input-group-addon><i class="pi pi-search"></i></p-input-group-addon>
+                            <p-input-group-addon><svg pIcon [icon]="search"></svg></p-input-group-addon>
                             <input type="text" pInputText placeholder="Filter" aria-label="Filter" [(ngModel)]="filterValue" (keyup)="customFilterFunction($event, options)" />
                         </p-input-group>
-                        <p-button icon="pi pi-times" (click)="resetFunction(options)" severity="secondary" ariaLabel="Reset the filter" />
+                        <p-button [icon]="times" (click)="resetFunction(options)" severity="secondary" ariaLabel="Reset the filter" />
                     </div>
                 </ng-template>
                 <ng-template #selectedItem let-selectedOption>
@@ -360,9 +367,12 @@ interface Country {
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, SelectModule, InputGroupModule, InputGroupAddonModule, ButtonModule, InputTextModule]
+    imports: [SvgIcon, CommonModule, FormsModule, SelectModule, InputGroupModule, InputGroupAddonModule, ButtonModule, InputTextModule]
 })
 export class SelectCustomfilterDemo implements OnInit {
+    search = search;
+    times = times;
+
     countries: Country[] | undefined;
 
     selectedCountry: Country | undefined;
@@ -1136,7 +1146,7 @@ Select is used to choose an item from a collection of options.
 | editable | boolean | - | When present, custom value instead of predefined options can be entered using the editable input field. |
 | tabindex | number | 0 | Index of the element in tabbing order. |
 | placeholder | string | - | Default text to display when no option is selected. |
-| loadingIcon | string | - | Icon to display in loading state. |
+| loadingIcon | IconValue | - | Icon to display in loading state: a CSS class such as  `pi pi-spinner` , or an icon of  `@exhaustive-ui/icons`  such as  `spinner` , drawn inline as an svg. It spins. |
 | filterPlaceholder | string | - | Placeholder text to show when filter input is empty. |
 | filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
 | inputId | string | - | Identifier of the accessible input element. |
@@ -1146,7 +1156,7 @@ Select is used to choose an item from a collection of options.
 | autofocus | boolean | - | When present, it specifies that the component should automatically get focus on load. |
 | resetFilterOnHide | boolean | false | Clears the filter value when hiding the select. |
 | checkmark | boolean | false | Whether the selected option will be shown with a check mark. |
-| dropdownIcon | string | - | Icon class of the select icon. |
+| dropdownIcon | IconValue | - | Icon of the select dropdown: a CSS class such as  `pi pi-chevron-down` , or an icon of  `@exhaustive-ui/icons`  such as  `chevronDown` , drawn inline as an svg. |
 | loading | boolean | false | Whether the select is in loading state. |
 | optionLabel | string | - | Name of the label field of an option. |
 | optionValue | string | - | Name of the value field of an option. |

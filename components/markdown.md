@@ -148,12 +148,13 @@ An AI answer arrives token by token: append each token to value and set streamin
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { highlightJs, MarkdownModule } from '@exhaustive-ui/core/markdown';
+import { replay, stop as stopIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col gap-4">
             <div class="flex flex-wrap items-center gap-3">
-                <p-button [label]="streaming() ? 'Stop' : 'Replay the answer'" [icon]="streaming() ? 'pi pi-stop' : 'pi pi-replay'" size="small" (onClick)="streaming() ? stop() : start()" />
+                <p-button [label]="streaming() ? 'Stop' : 'Replay the answer'" [icon]="streaming() ? stopIcon : replay" size="small" (onClick)="streaming() ? stop() : start()" />
                 <span class="text-sm text-muted-color">{{ streaming() ? 'Generating…' : 'Answer complete' }}</span>
             </div>
             <div class="p-4 rounded-border border border-surface">
@@ -165,6 +166,8 @@ import { highlightJs, MarkdownModule } from '@exhaustive-ui/core/markdown';
     imports: [MarkdownModule, ButtonModule]
 })
 export class MarkdownStreamingDemo {
+    stopIcon = stopIcon;
+    replay = replay;
     readonly answer = [
         'Here is how to **debounce** a search box with Angular signals.',
         '',
@@ -334,6 +337,8 @@ The code template replaces the code blocks of the languages listed in codeTempla
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { MarkdownModule } from '@exhaustive-ui/core/markdown';
+import { copy as copyIcon, externalLink } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -343,14 +348,14 @@ import { MarkdownModule } from '@exhaustive-ui/core/markdown';
                     <div class="flex items-center gap-3 p-3 rounded-border bg-surface-950 text-surface-0 font-mono text-sm">
                         <span aria-hidden="true" class="text-surface-400">$</span>
                         <span class="flex-1 overflow-x-auto whitespace-pre">{{ code }}</span>
-                        <p-button icon="pi pi-copy" [text]="true" severity="contrast" size="small" ariaLabel="Copy command" (onClick)="copy()" />
+                        <p-button [icon]="copyIcon" [text]="true" severity="contrast" size="small" ariaLabel="Copy command" (onClick)="copy()" />
                     </div>
                 </ng-template>
                 <ng-template #link let-href let-text="text" let-external="external">
                     <a [href]="href" class="text-primary underline" [attr.target]="external ? '_blank' : null" [attr.rel]="external ? 'noopener noreferrer' : null"
                         >{{ text }}
                         @if (external) {
-                            <i class="pi pi-external-link text-xs" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span>
+                            <svg pIcon [icon]="externalLink" class="text-xs" aria-hidden="true"></svg><span class="sr-only"> (opens in a new tab)</span>
                         }
                     </a>
                 </ng-template>
@@ -366,9 +371,12 @@ import { MarkdownModule } from '@exhaustive-ui/core/markdown';
         </div>
     `,
     standalone: true,
-    imports: [MarkdownModule, ButtonModule]
+    imports: [SvgIcon, MarkdownModule, ButtonModule]
 })
 export class MarkdownTemplateDemo {
+    copyIcon = copyIcon;
+    externalLink = externalLink;
+
     text = [
         'Install the package:',
         '',

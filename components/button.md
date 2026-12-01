@@ -30,20 +30,23 @@ Button can also be used as directive using pButton along with pButtonLabel and p
 ```typescript
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { check } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex justify-center">
             <button pButton>
-                <i class="pi pi-check" pButtonIcon></i>
+                <svg pIcon [icon]="check" pButtonIcon></svg>
                 <span pButtonLabel>Save</span>
             </button>
         </div>
     `,
     standalone: true,
-    imports: [ButtonModule]
+    imports: [SvgIcon, ButtonModule]
 })
 export class ButtonDirectiveDemo {
+    check = check;
 }
 ```
 
@@ -82,18 +85,19 @@ Icon of a button is specified with icon property and position is configured usin
 ```typescript
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { check, home, refresh, search, user } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-4">
             <div class="flex flex-wrap gap-4 justify-center">
-                <p-button icon="pi pi-home" ariaLabel="Home" />
-                <p-button label="Profile" icon="pi pi-user" />
-                <p-button label="Save" icon="pi pi-check" iconPos="right" />
+                <p-button [icon]="home" ariaLabel="Home" />
+                <p-button label="Profile" [icon]="user" />
+                <p-button label="Save" [icon]="check" iconPos="right" />
             </div>
             <div class="flex flex-wrap gap-4 justify-center">
-                <p-button label="Search" icon="pi pi-search" iconPos="top" />
-                <p-button label="Update" icon="pi pi-refresh" iconPos="bottom" />
+                <p-button label="Search" [icon]="search" iconPos="top" />
+                <p-button label="Update" [icon]="refresh" iconPos="bottom" />
             </div>
         </div>
     `,
@@ -101,6 +105,11 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
     imports: [ButtonModule]
 })
 export class ButtonIconsDemo {
+    home = home;
+    user = user;
+    check = check;
+    search = search;
+    refresh = refresh;
 }
 ```
 
@@ -111,17 +120,20 @@ Busy state is controlled with the loading property.
 ```typescript
 import { Component, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { check } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center gap-4">
-            <p-button label="Search" icon="pi pi-check" [loading]="loading()" (onClick)="load()" />
+            <p-button label="Search" [icon]="check" [loading]="loading()" (onClick)="load()" />
         </div>
     `,
     standalone: true,
     imports: [ButtonModule]
 })
 export class ButtonLoadingDemo {
+    check = check;
+
     loading = signal(false);
 
     load() {
@@ -330,54 +342,55 @@ Buttons can have icons without labels.
 ```typescript
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { bell, bookmark, check, heart, search, times, user } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card">
             <div class="flex justify-center flex-wrap gap-4 mb-6">
-                <p-button icon="pi pi-check" ariaLabel="Confirm" />
-                <p-button icon="pi pi-bookmark" ariaLabel="Bookmark" severity="secondary" />
-                <p-button icon="pi pi-search" ariaLabel="Search" severity="success" />
-                <p-button icon="pi pi-user" ariaLabel="Profile" severity="info" />
-                <p-button icon="pi pi-bell" ariaLabel="Notifications" severity="warn" />
-                <p-button icon="pi pi-heart" ariaLabel="Add to favorites" severity="help" />
-                <p-button icon="pi pi-times" ariaLabel="Cancel" severity="danger" />
+                <p-button [icon]="check" ariaLabel="Confirm" />
+                <p-button [icon]="bookmark" ariaLabel="Bookmark" severity="secondary" />
+                <p-button [icon]="search" ariaLabel="Search" severity="success" />
+                <p-button [icon]="user" ariaLabel="Profile" severity="info" />
+                <p-button [icon]="bell" ariaLabel="Notifications" severity="warn" />
+                <p-button [icon]="heart" ariaLabel="Add to favorites" severity="help" />
+                <p-button [icon]="times" ariaLabel="Cancel" severity="danger" />
             </div>
             <div class="flex justify-center flex-wrap gap-4 mb-6">
-                <p-button icon="pi pi-check" ariaLabel="Confirm" [rounded]="true" />
-                <p-button icon="pi pi-bookmark" ariaLabel="Bookmark" [rounded]="true" severity="secondary" />
-                <p-button icon="pi pi-search" ariaLabel="Search" [rounded]="true" severity="success" />
-                <p-button icon="pi pi-user" ariaLabel="Profile" [rounded]="true" severity="info" />
-                <p-button icon="pi pi-bell" ariaLabel="Notifications" [rounded]="true" severity="warn" />
-                <p-button icon="pi pi-heart" ariaLabel="Add to favorites" [rounded]="true" severity="help" />
-                <p-button icon="pi pi-times" ariaLabel="Cancel" [rounded]="true" severity="danger" />
+                <p-button [icon]="check" ariaLabel="Confirm" [rounded]="true" />
+                <p-button [icon]="bookmark" ariaLabel="Bookmark" [rounded]="true" severity="secondary" />
+                <p-button [icon]="search" ariaLabel="Search" [rounded]="true" severity="success" />
+                <p-button [icon]="user" ariaLabel="Profile" [rounded]="true" severity="info" />
+                <p-button [icon]="bell" ariaLabel="Notifications" [rounded]="true" severity="warn" />
+                <p-button [icon]="heart" ariaLabel="Add to favorites" [rounded]="true" severity="help" />
+                <p-button [icon]="times" ariaLabel="Cancel" [rounded]="true" severity="danger" />
             </div>
             <div class="flex justify-center flex-wrap gap-4 mb-6">
-                <p-button icon="pi pi-check" ariaLabel="Confirm" [rounded]="true" [outlined]="true" />
-                <p-button icon="pi pi-bookmark" ariaLabel="Bookmark" [rounded]="true" severity="secondary" [outlined]="true" />
-                <p-button icon="pi pi-search" ariaLabel="Search" [rounded]="true" severity="success" [outlined]="true" />
-                <p-button icon="pi pi-user" ariaLabel="Profile" [rounded]="true" severity="info" [outlined]="true" />
-                <p-button icon="pi pi-bell" ariaLabel="Notifications" [rounded]="true" severity="warn" [outlined]="true" />
-                <p-button icon="pi pi-heart" ariaLabel="Add to favorites" [rounded]="true" severity="help" [outlined]="true" />
-                <p-button icon="pi pi-times" ariaLabel="Cancel" [rounded]="true" severity="danger" [outlined]="true" />
+                <p-button [icon]="check" ariaLabel="Confirm" [rounded]="true" [outlined]="true" />
+                <p-button [icon]="bookmark" ariaLabel="Bookmark" [rounded]="true" severity="secondary" [outlined]="true" />
+                <p-button [icon]="search" ariaLabel="Search" [rounded]="true" severity="success" [outlined]="true" />
+                <p-button [icon]="user" ariaLabel="Profile" [rounded]="true" severity="info" [outlined]="true" />
+                <p-button [icon]="bell" ariaLabel="Notifications" [rounded]="true" severity="warn" [outlined]="true" />
+                <p-button [icon]="heart" ariaLabel="Add to favorites" [rounded]="true" severity="help" [outlined]="true" />
+                <p-button [icon]="times" ariaLabel="Cancel" [rounded]="true" severity="danger" [outlined]="true" />
             </div>
             <div class="flex justify-center flex-wrap gap-4 mb-6">
-                <p-button icon="pi pi-check" ariaLabel="Confirm" [rounded]="true" [text]="true" [raised]="true" />
-                <p-button icon="pi pi-bookmark" ariaLabel="Bookmark" [rounded]="true" [text]="true" [raised]="true" severity="secondary" />
-                <p-button icon="pi pi-search" ariaLabel="Search" [rounded]="true" [text]="true" [raised]="true" severity="success" />
-                <p-button icon="pi pi-user" ariaLabel="Profile" [rounded]="true" [text]="true" [raised]="true" severity="info" />
-                <p-button icon="pi pi-bell" ariaLabel="Notifications" [rounded]="true" [text]="true" [raised]="true" severity="warn" />
-                <p-button icon="pi pi-heart" ariaLabel="Add to favorites" [rounded]="true" [text]="true" [raised]="true" severity="help" />
-                <p-button icon="pi pi-times" ariaLabel="Cancel" [rounded]="true" [text]="true" [raised]="true" severity="danger" />
+                <p-button [icon]="check" ariaLabel="Confirm" [rounded]="true" [text]="true" [raised]="true" />
+                <p-button [icon]="bookmark" ariaLabel="Bookmark" [rounded]="true" [text]="true" [raised]="true" severity="secondary" />
+                <p-button [icon]="search" ariaLabel="Search" [rounded]="true" [text]="true" [raised]="true" severity="success" />
+                <p-button [icon]="user" ariaLabel="Profile" [rounded]="true" [text]="true" [raised]="true" severity="info" />
+                <p-button [icon]="bell" ariaLabel="Notifications" [rounded]="true" [text]="true" [raised]="true" severity="warn" />
+                <p-button [icon]="heart" ariaLabel="Add to favorites" [rounded]="true" [text]="true" [raised]="true" severity="help" />
+                <p-button [icon]="times" ariaLabel="Cancel" [rounded]="true" [text]="true" [raised]="true" severity="danger" />
             </div>
             <div class="flex justify-center flex-wrap gap-4 mb-6">
-                <p-button icon="pi pi-check" ariaLabel="Confirm" [rounded]="true" [text]="true" />
-                <p-button icon="pi pi-bookmark" ariaLabel="Bookmark" [rounded]="true" [text]="true" severity="secondary" />
-                <p-button icon="pi pi-search" ariaLabel="Search" [rounded]="true" [text]="true" severity="success" />
-                <p-button icon="pi pi-user" ariaLabel="Profile" [rounded]="true" [text]="true" severity="info" />
-                <p-button icon="pi pi-bell" ariaLabel="Notifications" [rounded]="true" [text]="true" severity="warn" />
-                <p-button icon="pi pi-heart" ariaLabel="Add to favorites" [rounded]="true" [text]="true" severity="help" />
-                <p-button icon="pi pi-times" ariaLabel="Cancel" [rounded]="true" [text]="true" severity="danger" />
+                <p-button [icon]="check" ariaLabel="Confirm" [rounded]="true" [text]="true" />
+                <p-button [icon]="bookmark" ariaLabel="Bookmark" [rounded]="true" [text]="true" severity="secondary" />
+                <p-button [icon]="search" ariaLabel="Search" [rounded]="true" [text]="true" severity="success" />
+                <p-button [icon]="user" ariaLabel="Profile" [rounded]="true" [text]="true" severity="info" />
+                <p-button [icon]="bell" ariaLabel="Notifications" [rounded]="true" [text]="true" severity="warn" />
+                <p-button [icon]="heart" ariaLabel="Add to favorites" [rounded]="true" [text]="true" severity="help" />
+                <p-button [icon]="times" ariaLabel="Cancel" [rounded]="true" [text]="true" severity="danger" />
             </div>
         </div>
     `,
@@ -385,6 +398,13 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
     imports: [ButtonModule]
 })
 export class ButtonIconsonlyDemo {
+    check = check;
+    bookmark = bookmark;
+    search = search;
+    user = user;
+    bell = bell;
+    heart = heart;
+    times = times;
 }
 ```
 
@@ -395,18 +415,20 @@ Buttons have built-in badge support with badge and badgeSeverity properties.
 ```typescript
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { users } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center flex-wrap gap-4">
             <p-button label="Emails" badge="2" styleClass="m-0" />
-            <p-button label="Messages" icon="pi pi-users" badge="2" badgeSeverity="contrast" styleClass="m-0" [outlined]="true" />
+            <p-button label="Messages" [icon]="users" badge="2" badgeSeverity="contrast" styleClass="m-0" [outlined]="true" />
         </div>
     `,
     standalone: true,
     imports: [ButtonModule]
 })
 export class ButtonBadgeDemo {
+    users = users;
 }
 ```
 
@@ -418,14 +440,15 @@ Multiple buttons are grouped when wrapped inside an element with ButtonGroup com
 import { Component } from '@angular/core';
 import { ButtonGroupModule } from '@exhaustive-ui/core/buttongroup';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { check, times, trash } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center">
             <p-button-group>
-                <p-button label="Save" icon="pi pi-check" />
-                <p-button label="Delete" icon="pi pi-trash" />
-                <p-button label="Cancel" icon="pi pi-times" />
+                <p-button label="Save" [icon]="check" />
+                <p-button label="Delete" [icon]="trash" />
+                <p-button label="Cancel" [icon]="times" />
             </p-button-group>
         </div>
     `,
@@ -433,6 +456,9 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
     imports: [ButtonGroupModule, ButtonModule]
 })
 export class ButtonButtongroupDemo {
+    check = check;
+    trash = trash;
+    times = times;
 }
 ```
 
@@ -443,19 +469,21 @@ Button provides small and large sizes as alternatives to the standard.
 ```typescript
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { check } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center flex-wrap gap-4 items-center">
-            <p-button label="Small" icon="pi pi-check" size="small" />
-            <p-button label="Normal" icon="pi pi-check" />
-            <p-button label="Large" icon="pi pi-check" size="large" />
+            <p-button label="Small" [icon]="check" size="small" />
+            <p-button label="Normal" [icon]="check" />
+            <p-button label="Large" [icon]="check" size="large" />
         </div>
     `,
     standalone: true,
     imports: [ButtonModule]
 })
 export class ButtonSizesDemo {
+    check = check;
 }
 ```
 
@@ -535,16 +563,16 @@ Button is an extension to standard button element with icons and theming.
 | variant | "text" \| "outlined" | - | Specifies the variant of the component. |
 | style | { [klass: string]: any } | - | Inline style of the element. |
 | styleClass | string | - | Class of the element. |
-| badgeSeverity | "primary" \| "success" \| "info" \| "warn" \| "danger" \| "secondary" \| "contrast" \| "help" | 'secondary' | Severity type of the badge. |
+| badgeSeverity | "primary" \| "info" \| "success" \| "warn" \| "danger" \| "secondary" \| "contrast" \| "help" | 'secondary' | Severity type of the badge. |
 | ariaLabel | string | - | Used to define a string that autocomplete attribute the current element. |
 | ariaExpanded | boolean | - | Value of the aria-expanded attribute of the button, for a button that shows or hides an element. |
 | ariaControls | string | - | Id of the element the button controls, set as its aria-controls attribute. |
 | autofocus | boolean | - | When present, it specifies that the component should automatically get focus on load. |
 | iconPos | ButtonIconPosition | 'left' | Position of the icon. |
-| icon | string | - | Name of the icon. |
+| icon | IconValue | - | Icon of the button: a CSS class such as  `pi pi-check` , or an icon of  `@exhaustive-ui/icons`  such as  `check` , drawn inline as an svg. |
 | label | string | - | Text of the button. |
 | loading | boolean | false | Whether the button is in loading state. |
-| loadingIcon | string | - | Icon to display in loading state. |
+| loadingIcon | IconValue | - | Icon to display in loading state: a CSS class, or an icon of  `@exhaustive-ui/icons` , which spins. |
 | severity | ButtonSeverity | - | Defines the style of the button. |
 | buttonProps | ButtonProps | - | Used to pass all properties of the ButtonProps to the Button component. |
 | fluid | boolean | undefined | Spans 100% width of the container when enabled. |

@@ -41,6 +41,8 @@ triggers lists the characters that start a mention, @ only by default. event.tri
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MentionModule, MentionSearchEvent } from '@exhaustive-ui/core/mention';
+import { hashtag, user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -48,9 +50,9 @@ import { MentionModule, MentionSearchEvent } from '@exhaustive-ui/core/mention';
             <p-mention [(ngModel)]="text" [triggers]="['@', '#']" [suggestions]="suggestions" (onSearch)="search($event)" [rows]="4" placeholder="Mention a user with @ or add a tag with #" ariaLabel="Post" fluid>
                 <ng-template #item let-option let-trigger="trigger">
                     @if (trigger === '#') {
-                        <i class="pi pi-hashtag" aria-hidden="true"></i>
+                        <svg pIcon [icon]="hashtag" aria-hidden="true"></svg>
                     } @else {
-                        <i class="pi pi-user" aria-hidden="true"></i>
+                        <svg pIcon [icon]="user" aria-hidden="true"></svg>
                     }
                     <span>{{ option }}</span>
                 </ng-template>
@@ -58,9 +60,12 @@ import { MentionModule, MentionSearchEvent } from '@exhaustive-ui/core/mention';
         </div>
     `,
     standalone: true,
-    imports: [FormsModule, MentionModule]
+    imports: [SvgIcon, FormsModule, MentionModule]
 })
 export class MentionTriggersDemo {
+    hashtag = hashtag;
+    user = user;
+
     text = '';
 
     users = ['amyelsner', 'annafali', 'asiyajavayant', 'bernardodominic', 'elwinsharvill', 'ionibowcher', 'onyamalimba', 'xuxuefeng'];
@@ -144,6 +149,8 @@ The search handler can answer later, after a request. delay waits for a pause in
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MentionModule, MentionSearchEvent } from '@exhaustive-ui/core/mention';
+import { book } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface Repository {
     name: string;
@@ -168,7 +175,7 @@ interface Repository {
                 fluid
             >
                 <ng-template #item let-repository>
-                    <i class="pi pi-book" aria-hidden="true"></i>
+                    <svg pIcon [icon]="book" aria-hidden="true"></svg>
                     <span class="flex-1">{{ repository.name }}</span>
                     <span class="text-sm text-muted-color">{{ repository.stars }} stars</span>
                 </ng-template>
@@ -176,9 +183,11 @@ interface Repository {
         </div>
     `,
     standalone: true,
-    imports: [FormsModule, MentionModule]
+    imports: [SvgIcon, FormsModule, MentionModule]
 })
 export class MentionAsyncDemo {
+    book = book;
+
     text = '';
 
     suggestions = signal<Repository[]>([]);

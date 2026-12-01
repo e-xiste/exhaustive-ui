@@ -60,14 +60,15 @@ import { Component, inject, model, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GalleriaModule } from '@exhaustive-ui/core/galleria';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { minus, plus } from '@exhaustive-ui/icons/round';
 import { PhotoService } from '@/service/photoservice';
 
 @Component({
     template: `
         <div class="card">
             <div class="mb-4">
-                <p-button type="button" icon="pi pi-minus" ariaLabel="Previous image" (click)="prev()" />
-                <p-button type="button" icon="pi pi-plus" ariaLabel="Next image" (click)="next()" severity="secondary" styleClass="ml-2" />
+                <p-button type="button" [icon]="minus" ariaLabel="Previous image" (click)="prev()" />
+                <p-button type="button" [icon]="plus" ariaLabel="Next image" (click)="next()" severity="secondary" styleClass="ml-2" />
             </div>
             <p-galleria [value]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5" [(activeIndex)]="activeIndex">
                 <ng-template #item let-item>
@@ -84,6 +85,9 @@ import { PhotoService } from '@/service/photoservice';
     providers: [PhotoService]
 })
 export class GalleriaControlledDemo implements OnInit {
+    minus = minus;
+    plus = plus;
+
     private photoService = inject(PhotoService);
 
     images = model([]);
@@ -365,6 +369,8 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit, PLATFORM_ID, signal, ViewChild } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { Galleria, GalleriaModule } from '@exhaustive-ui/core/galleria';
+import { pause, play, thLarge, windowMaximize, windowMinimize } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { PhotoService } from '@/service/photoservice';
 
 @Component({
@@ -401,7 +407,7 @@ import { PhotoService } from '@/service/photoservice';
                             aria-label="Toggle thumbnails"
                             class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3"
                         >
-                            <i class="pi pi-th-large" pButtonIcon></i>
+                            <svg pIcon [icon]="thLarge" pButtonIcon></svg>
                         </button>
                         <button
                             type="button"
@@ -410,7 +416,7 @@ import { PhotoService } from '@/service/photoservice';
                             [attr.aria-label]="isAutoPlay ? 'Pause slideshow' : 'Play slideshow'"
                             class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3"
                         >
-                            <i [class]="slideButtonIcon()" pButtonIcon></i>
+                            <svg pIcon pButtonIcon [icon]="slideButtonIcon()"></svg>
                         </button>
                         <span *ngIf="images()" class="flex items-center gap-4 ml-3">
                             <span class="text-sm">{{ activeIndex + 1 }}/{{ images().length }}</span>
@@ -424,7 +430,7 @@ import { PhotoService } from '@/service/photoservice';
                             [attr.aria-label]="fullscreen ? 'Exit full screen' : 'Enter full screen'"
                             class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3 ml-auto"
                         >
-                            <i [class]="fullScreenIcon()" pButtonIcon></i>
+                            <svg pIcon pButtonIcon [icon]="fullScreenIcon()"></svg>
                         </button>
                     </div>
                 </ng-template>
@@ -432,10 +438,12 @@ import { PhotoService } from '@/service/photoservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, GalleriaModule, ButtonModule],
+    imports: [SvgIcon, CommonModule, GalleriaModule, ButtonModule],
     providers: [PhotoService]
 })
 export class GalleriaAdvancedDemo implements OnInit, OnDestroy {
+    thLarge = thLarge;
+
     private platformId = inject(PLATFORM_ID);
     private photoService = inject(PhotoService);
 
@@ -558,11 +566,11 @@ export class GalleriaAdvancedDemo implements OnInit, OnDestroy {
     }
 
     slideButtonIcon() {
-        return this.isAutoPlay ? 'pi pi-pause' : 'pi pi-play';
+        return this.isAutoPlay ? pause : play;
     }
 
     fullScreenIcon() {
-        return `pi ${this.fullscreen ? 'pi-window-minimize' : 'pi-window-maximize'}`;
+        return this.fullscreen ? windowMinimize : windowMaximize;
     }
 }
 ```

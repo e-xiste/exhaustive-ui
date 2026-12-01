@@ -194,21 +194,25 @@ The pCopyToClipboard directive copies on a click on any element: a Button, a lin
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CopyButtonModule } from '@exhaustive-ui/core/copybutton';
+import { check, link as linkIcon } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-6">
             <button pButton type="button" pCopyToClipboard="https://exhaustive-ui.com/copybutton" #copy="pCopyToClipboard" [outlined]="true">
-                <i pButtonIcon [class]="copy.state() === 'copied' ? 'pi pi-check' : 'pi pi-link'" aria-hidden="true"></i>
+                <svg pIcon pButtonIcon [icon]="copy.state() === 'copied' ? check : linkIcon"></svg>
                 <span pButtonLabel>{{ copy.state() === 'copied' ? 'Link copied' : 'Copy the link' }}</span>
             </button>
             <code pCopyToClipboard aria-label="Copy pnpm add &#64;exhaustive-ui/core" class="copy-chip px-3 py-2 rounded-border bg-surface-100 dark:bg-surface-800 cursor-pointer">pnpm add &#64;exhaustive-ui/core</code>
         </div>
     `,
     standalone: true,
-    imports: [CopyButtonModule, ButtonModule]
+    imports: [SvgIcon, CopyButtonModule, ButtonModule]
 })
 export class CopybuttonDirectiveDemo {
+    check = check;
+    linkIcon = linkIcon;
 }
 ```
 
@@ -220,6 +224,8 @@ feedbackDuration is how long, in milliseconds, the check icon and the "Copied" t
 import { Component } from '@angular/core';
 import { CopyButtonModule } from '@exhaustive-ui/core/copybutton';
 import type { CopyButtonCopyEvent, CopyButtonErrorEvent } from '@exhaustive-ui/core/copybutton';
+import { clone, thumbsUp } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -229,7 +235,7 @@ import type { CopyButtonCopyEvent, CopyButtonErrorEvent } from '@exhaustive-ui/c
                 <p-copy-button [value]="failing" severity="danger" variant="outlined" [labels]="{ copy: 'Copy (always fails)' }" (copyError)="log('copyError', $event)" />
                 <p-copy-button value="Custom icon" variant="text">
                     <ng-template #icon let-state let-iconClass="class">
-                        <i [class]="iconClass + ' pi ' + (state === 'copied' ? 'pi-thumbs-up' : 'pi-clone')" aria-hidden="true"></i>
+                        <svg pIcon [icon]="state === 'copied' ? thumbsUp : clone" [class]="iconClass"></svg>
                     </ng-template>
                 </p-copy-button>
             </div>
@@ -241,9 +247,11 @@ import type { CopyButtonCopyEvent, CopyButtonErrorEvent } from '@exhaustive-ui/c
         </div>
     `,
     standalone: true,
-    imports: [CopyButtonModule]
+    imports: [SvgIcon, CopyButtonModule]
 })
 export class CopybuttonFeedbackDemo {
+    thumbsUp = thumbsUp;
+    clone = clone;
     events: { id: number; text: string }[] = [];
 
     private id = 0;

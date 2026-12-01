@@ -9,6 +9,7 @@ Timeline receives the events with the value property as a collection of arbitrar
 ```typescript
 import { Component } from '@angular/core';
 import { TimelineModule } from '@exhaustive-ui/core/timeline';
+import { check, cog, shoppingCart } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -28,10 +29,10 @@ export class TimelineBasicDemo {
 
     constructor() {
         this.events = [
-            { status: 'Ordered', date: '15/10/2020 10:30', icon: 'pi pi-shopping-cart', color: '#9C27B0', image: 'game-controller.jpg' },
-            { status: 'Processing', date: '15/10/2020 14:00', icon: 'pi pi-cog', color: '#673AB7' },
-            { status: 'Shipped', date: '15/10/2020 16:15', icon: 'pi pi-shopping-cart', color: '#FF9800' },
-            { status: 'Delivered', date: '16/10/2020 10:00', icon: 'pi pi-check', color: '#607D8B' }
+            { status: 'Ordered', date: '15/10/2020 10:30', icon: shoppingCart, color: '#9C27B0', image: 'game-controller.jpg' },
+            { status: 'Processing', date: '15/10/2020 14:00', icon: cog, color: '#673AB7' },
+            { status: 'Shipped', date: '15/10/2020 16:15', icon: shoppingCart, color: '#FF9800' },
+            { status: 'Delivered', date: '16/10/2020 10:00', icon: check, color: '#607D8B' }
         ];
     }
 }
@@ -44,11 +45,12 @@ Content location relative the line is defined with the align property.
 ```typescript
 import { Component } from '@angular/core';
 import { TimelineModule } from '@exhaustive-ui/core/timeline';
+import { type IconData, check, cog, shoppingCart } from '@exhaustive-ui/icons/round';
 
 interface EventItem {
     status?: string;
     date?: string;
-    icon?: string;
+    icon?: IconData;
     color?: string;
     image?: string;
 }
@@ -81,10 +83,10 @@ export class TimelineAlignmentDemo {
 
     constructor() {
         this.events = [
-            { status: 'Ordered', date: '15/10/2020 10:30', icon: 'pi pi-shopping-cart', color: '#9C27B0', image: 'game-controller.jpg' },
-            { status: 'Processing', date: '15/10/2020 14:00', icon: 'pi pi-cog', color: '#673AB7' },
-            { status: 'Shipped', date: '15/10/2020 16:15', icon: 'pi pi-shopping-cart', color: '#FF9800' },
-            { status: 'Delivered', date: '16/10/2020 10:00', icon: 'pi pi-check', color: '#607D8B' }
+            { status: 'Ordered', date: '15/10/2020 10:30', icon: shoppingCart, color: '#9C27B0', image: 'game-controller.jpg' },
+            { status: 'Processing', date: '15/10/2020 14:00', icon: cog, color: '#673AB7' },
+            { status: 'Shipped', date: '15/10/2020 16:15', icon: shoppingCart, color: '#FF9800' },
+            { status: 'Delivered', date: '16/10/2020 10:00', icon: check, color: '#607D8B' }
         ];
     }
 }
@@ -97,11 +99,12 @@ Additional content at the other side of the line can be provided with the opposi
 ```typescript
 import { Component } from '@angular/core';
 import { TimelineModule } from '@exhaustive-ui/core/timeline';
+import { type IconData, check, cog, shoppingCart } from '@exhaustive-ui/icons/round';
 
 interface EventItem {
     status?: string;
     date?: string;
-    icon?: string;
+    icon?: IconData;
     color?: string;
     image?: string;
 }
@@ -127,10 +130,10 @@ export class TimelineOppositeDemo {
 
     constructor() {
         this.events = [
-            { status: 'Ordered', date: '15/10/2020 10:30', icon: 'pi pi-shopping-cart', color: '#9C27B0', image: 'game-controller.jpg' },
-            { status: 'Processing', date: '15/10/2020 14:00', icon: 'pi pi-cog', color: '#673AB7' },
-            { status: 'Shipped', date: '15/10/2020 16:15', icon: 'pi pi-shopping-cart', color: '#FF9800' },
-            { status: 'Delivered', date: '16/10/2020 10:00', icon: 'pi pi-check', color: '#607D8B' }
+            { status: 'Ordered', date: '15/10/2020 10:30', icon: shoppingCart, color: '#9C27B0', image: 'game-controller.jpg' },
+            { status: 'Processing', date: '15/10/2020 14:00', icon: cog, color: '#673AB7' },
+            { status: 'Shipped', date: '15/10/2020 16:15', icon: shoppingCart, color: '#FF9800' },
+            { status: 'Delivered', date: '16/10/2020 10:00', icon: check, color: '#607D8B' }
         ];
     }
 }
@@ -146,11 +149,13 @@ import { CommonModule } from '@angular/common';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CardModule } from '@exhaustive-ui/core/card';
 import { TimelineModule } from '@exhaustive-ui/core/timeline';
+import { type IconData, check, cog, shoppingCart } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface EventItem {
     status?: string;
     date?: string;
-    icon?: string;
+    icon?: IconData;
     color?: string;
     image?: string;
 }
@@ -161,7 +166,7 @@ interface EventItem {
             <p-timeline [value]="events" align="alternate" class="customized-timeline">
                 <ng-template #marker let-event>
                     <span class="flex w-8 h-8 items-center justify-center text-white rounded-full z-10 shadow-xs" [style]="{ 'background-color': event.color }">
-                        <i [class]="event.icon"></i>
+                        <svg pIcon [icon]="event.icon"></svg>
                     </span>
                 </ng-template>
                 <ng-template #content let-event>
@@ -178,17 +183,17 @@ interface EventItem {
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, TimelineModule, CardModule, ButtonModule]
+    imports: [SvgIcon, CommonModule, TimelineModule, CardModule, ButtonModule]
 })
 export class TimelineTemplateDemo {
     events: EventItem[];
 
     constructor() {
         this.events = [
-            { status: 'Ordered', date: '15/10/2020 10:30', icon: 'pi pi-shopping-cart', color: '#9C27B0', image: 'game-controller.jpg' },
-            { status: 'Processing', date: '15/10/2020 14:00', icon: 'pi pi-cog', color: '#673AB7' },
-            { status: 'Shipped', date: '15/10/2020 16:15', icon: 'pi pi-shopping-cart', color: '#FF9800' },
-            { status: 'Delivered', date: '16/10/2020 10:00', icon: 'pi pi-check', color: '#607D8B' }
+            { status: 'Ordered', date: '15/10/2020 10:30', icon: shoppingCart, color: '#9C27B0', image: 'game-controller.jpg' },
+            { status: 'Processing', date: '15/10/2020 14:00', icon: cog, color: '#673AB7' },
+            { status: 'Shipped', date: '15/10/2020 16:15', icon: shoppingCart, color: '#FF9800' },
+            { status: 'Delivered', date: '16/10/2020 10:00', icon: check, color: '#607D8B' }
         ];
     }
 }

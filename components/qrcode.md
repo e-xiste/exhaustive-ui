@@ -84,11 +84,13 @@ export class QrcodeColorsDemo {
 
 ## Icon
 
-icon displays an image, such as a logo, in the center of the code. The modules behind it are removed rather than covered, and the error correction level is always H with an icon: the hidden part is rebuilt from the redundancy of the code. iconSize sets its width in pixels, 22% of the size by default and 30% at most, so that the code stays readable. An icon template replaces the image with any content, for example an icon font. It is displayed over the code, but not included in the exported images.
+icon displays an image, such as a logo, in the center of the code. The modules behind it are removed rather than covered, and the error correction level is always H with an icon: the hidden part is rebuilt from the redundancy of the code. iconSize sets its width in pixels, 22% of the size by default and 30% at most, so that the code stays readable. An icon template replaces the image with any content, for example an svg icon. It is displayed over the code, but not included in the exported images.
 
 ```typescript
 import { Component } from '@angular/core';
 import { QRCodeModule } from '@exhaustive-ui/core/qrcode';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { heartSolid } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -96,15 +98,16 @@ import { QRCodeModule } from '@exhaustive-ui/core/qrcode';
             <p-qr-code value="https://exhaustive-ui.com" icon="/logo-icon.svg" />
             <p-qr-code value="https://exhaustive-ui.com" [iconSize]="36">
                 <ng-template #icon>
-                    <i class="pi pi-github" style="font-size: 2rem; color: #000000"></i>
+                    <svg pIcon [icon]="heartSolid" style="font-size: 2rem; color: #000000"></svg>
                 </ng-template>
             </p-qr-code>
         </div>
     `,
     standalone: true,
-    imports: [QRCodeModule]
+    imports: [QRCodeModule, SvgIcon]
 })
 export class QrcodeIconDemo {
+    heartSolid = heartSolid;
 }
 ```
 
@@ -192,14 +195,15 @@ download(filename, type, size) saves the code as a PNG or SVG file and toDataURL
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { QRCodeModule } from '@exhaustive-ui/core/qrcode';
+import { download as downloadIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-4">
             <p-qr-code #qrcode value="https://exhaustive-ui.com" icon="/logo-icon.svg" moduleStyle="rounded" finderStyle="rounded" />
             <div class="flex flex-wrap justify-center gap-2">
-                <p-button label="PNG" icon="pi pi-download" (onClick)="qrcode.download('exhaustive-ui', 'png', 512)" />
-                <p-button label="SVG" icon="pi pi-download" severity="secondary" (onClick)="qrcode.download('exhaustive-ui', 'svg')" />
+                <p-button label="PNG" [icon]="downloadIcon" (onClick)="qrcode.download('exhaustive-ui', 'png', 512)" />
+                <p-button label="SVG" [icon]="downloadIcon" severity="secondary" (onClick)="qrcode.download('exhaustive-ui', 'svg')" />
             </div>
         </div>
     `,
@@ -207,6 +211,7 @@ import { QRCodeModule } from '@exhaustive-ui/core/qrcode';
     imports: [QRCodeModule, ButtonModule]
 })
 export class QrcodeDownloadDemo {
+    downloadIcon = downloadIcon;
 }
 ```
 

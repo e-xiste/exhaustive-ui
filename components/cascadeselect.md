@@ -114,6 +114,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CascadeSelectModule } from '@exhaustive-ui/core/cascadeselect';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { compass, map, mapMarker, plus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -122,29 +124,34 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                 <ng-template #option let-option>
                     <div class="flex items-center">
                         <img *ngIf="option.states" src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'mr-2 flag flag-' + option.code.toLowerCase()" style="width: 18px" />
-                        <i class="pi pi-compass mr-2" *ngIf="option.cities"></i>
-                        <i class="pi pi-map-marker mr-2" *ngIf="option.cname"></i>
+                        <svg pIcon [icon]="compass" class="mr-2" *ngIf="option.cities"></svg>
+                        <svg pIcon [icon]="mapMarker" class="mr-2" *ngIf="option.cname"></svg>
                         <span>{{ option.cname || option.name }}</span>
                     </div>
                 </ng-template>
                 <ng-template #triggericon>
-                    <i class="pi pi-map"></i>
+                    <svg pIcon [icon]="map"></svg>
                 </ng-template>
                 <ng-template #header>
                     <div class="font-medium px-3 py-2">Available Countries</div>
                 </ng-template>
                 <ng-template #footer>
                     <div class="px-3 py-1">
-                        <p-button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+                        <p-button label="Add New" fluid severity="secondary" text size="small" [icon]="plus" />
                     </div>
                 </ng-template>
             </p-cascade-select>
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, CascadeSelectModule, ButtonModule]
+    imports: [SvgIcon, CommonModule, FormsModule, CascadeSelectModule, ButtonModule]
 })
 export class CascadeselectTemplateDemo {
+    compass = compass;
+    mapMarker = mapMarker;
+    map = map;
+    plus = plus;
+
     countries: any[] | undefined;
 
     selectedCity: any;

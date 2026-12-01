@@ -297,6 +297,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { InputOtpModule } from '@exhaustive-ui/core/inputotp';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { minus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -308,7 +310,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                     <ng-template #input let-token let-events="events" let-index="index">
                         <input type="text" [maxLength]="1" (input)="events.input($event)" (keydown)="events.keydown($event)" [attr.value]="token" class="custom-otp-input" [attr.aria-label]="'Digit ' + index" />
                         <div *ngIf="index === 3" class="px-4">
-                            <i class="pi pi-minus"></i>
+                            <svg pIcon [icon]="minus"></svg>
                         </div>
                     </ng-template>
                 </p-input-otp>
@@ -320,9 +322,11 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, InputOtpModule, ButtonModule]
+    imports: [SvgIcon, CommonModule, FormsModule, InputOtpModule, ButtonModule]
 })
 export class InputotpSampleDemo {
+    minus = minus;
+
     value: any;
 }
 ```

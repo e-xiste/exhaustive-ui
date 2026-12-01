@@ -12,6 +12,7 @@ import { RouterModule } from '@angular/router';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SpeedDialModule } from '@exhaustive-ui/core/speeddial';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { externalLink, pencil, refresh, trash, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -37,29 +38,29 @@ export class SpeeddialLinearDemo implements OnInit {
     ngOnInit() {
         this.items = [
             {
-                icon: 'pi pi-pencil',
+                icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
-                icon: 'pi pi-trash',
+                icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }
             },
             {
-                icon: 'pi pi-upload',
+                icon: upload,
                 routerLink: ['/fileupload']
             },
             {
-                icon: 'pi pi-external-link',
+                icon: externalLink,
                 target: '_blank',
                 url: 'https://angular.dev'
             }
@@ -78,6 +79,7 @@ import { RouterModule } from '@angular/router';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SpeedDialModule } from '@exhaustive-ui/core/speeddial';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { externalLink, pencil, refresh, trash, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -100,29 +102,29 @@ export class SpeeddialCircleDemo implements OnInit {
     ngOnInit() {
         this.items = [
             {
-                icon: 'pi pi-pencil',
+                icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
-                icon: 'pi pi-trash',
+                icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }
             },
             {
-                icon: 'pi pi-upload',
+                icon: upload,
                 routerLink: ['/fileupload']
             },
             {
-                icon: 'pi pi-external-link',
+                icon: externalLink,
                 target: '_blank',
                 url: 'https://angular.dev'
             }
@@ -141,6 +143,7 @@ import { RouterModule } from '@angular/router';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SpeedDialModule } from '@exhaustive-ui/core/speeddial';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { externalLink, pencil, refresh, trash, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -166,29 +169,29 @@ export class SpeeddialSemicircleDemo implements OnInit {
     ngOnInit() {
         this.items = [
             {
-                icon: 'pi pi-pencil',
+                icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
-                icon: 'pi pi-trash',
+                icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }
             },
             {
-                icon: 'pi pi-upload',
+                icon: upload,
                 routerLink: ['/fileupload']
             },
             {
-                icon: 'pi pi-external-link',
+                icon: externalLink,
                 target: '_blank',
                 url: 'https://angular.dev'
             }
@@ -207,6 +210,7 @@ import { RouterModule } from '@angular/router';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SpeedDialModule } from '@exhaustive-ui/core/speeddial';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { externalLink, pencil, refresh, trash, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -232,29 +236,29 @@ export class SpeeddialQuartercircleDemo implements OnInit {
     ngOnInit() {
         this.items = [
             {
-                icon: 'pi pi-pencil',
+                icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
-                icon: 'pi pi-trash',
+                icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }
             },
             {
-                icon: 'pi pi-upload',
+                icon: upload,
                 routerLink: ['/fileupload']
             },
             {
-                icon: 'pi pi-external-link',
+                icon: externalLink,
                 target: '_blank',
                 url: 'https://angular.dev'
             }
@@ -274,6 +278,7 @@ import { RouterModule } from '@angular/router';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SpeedDialModule } from '@exhaustive-ui/core/speeddial';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { externalLink, pencil, refresh, trash, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -299,35 +304,35 @@ export class SpeeddialTooltipDemo implements OnInit {
         this.items = [
             {
                 label: 'Add',
-                icon: 'pi pi-pencil',
+                icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
                 label: 'Update',
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-trash',
+                icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }
             },
             {
                 label: 'Upload',
-                icon: 'pi pi-upload',
+                icon: upload,
                 command: () => {
                     this.router.navigate(['/fileupload']);
                 }
             },
             {
                 label: 'Angular.dev',
-                icon: 'pi pi-external-link',
+                icon: externalLink,
                 target: '_blank',
                 url: 'https://angular.dev'
             }
@@ -346,6 +351,7 @@ import { RouterModule } from '@angular/router';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SpeedDialModule } from '@exhaustive-ui/core/speeddial';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { externalLink, pencil, refresh, trash, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -368,29 +374,29 @@ export class SpeeddialMaskDemo implements OnInit {
     ngOnInit() {
         this.items = [
             {
-                icon: 'pi pi-pencil',
+                icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
-                icon: 'pi pi-trash',
+                icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }
             },
             {
-                icon: 'pi pi-upload',
+                icon: upload,
                 routerLink: ['/fileupload']
             },
             {
-                icon: 'pi pi-external-link',
+                icon: externalLink,
                 target: '_blank',
                 url: 'https://angular.dev'
             }
@@ -411,6 +417,8 @@ import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { SpeedDialModule } from '@exhaustive-ui/core/speeddial';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { externalLink, pencil, refresh, trash, upload } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -453,7 +461,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                     </ng-template>
                     <ng-template #item let-item let-toggleCallback="toggleCallback">
                         <div class="flex flex-col items-center justify-between gap-2 p-2 border rounded-sm border-surface-200 dark:border-surface-700 w-20 cursor-pointer" (click)="toggleCallback($event, item)">
-                            <span [class]="item.icon"></span>
+                            <svg pIcon [icon]="item.icon"></svg>
                             <span>
                                 {{ item.label }}
                             </span>
@@ -464,7 +472,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, SpeedDialModule, ToastModule, ButtonModule],
+    imports: [SvgIcon, CommonModule, SpeedDialModule, ToastModule, ButtonModule],
     providers: [MessageService]
 })
 export class SpeeddialTemplateDemo implements OnInit {
@@ -477,35 +485,35 @@ export class SpeeddialTemplateDemo implements OnInit {
         this.items = [
             {
                 label: 'Add',
-                icon: 'pi pi-pencil',
+                icon: pencil,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Add', detail: 'Data Added' });
                 }
             },
             {
                 label: 'Update',
-                icon: 'pi pi-refresh',
+                icon: refresh,
                 command: () => {
                     this.messageService.add({ severity: 'success', summary: 'Update', detail: 'Data Updated' });
                 }
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-trash',
+                icon: trash,
                 command: () => {
                     this.messageService.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted' });
                 }
             },
             {
                 label: 'Upload',
-                icon: 'pi pi-upload',
+                icon: upload,
                 command: () => {
                     this.router.navigate(['/fileupload']);
                 }
             },
             {
                 label: 'Website',
-                icon: 'pi pi-external-link',
+                icon: externalLink,
                 command: () => {
                     window.open('https://angular.io/', '_blank');
                 }
@@ -547,8 +555,8 @@ When pressed, a floating action button can display multiple primary actions that
 | buttonClassName | string | - | Style class of the button element. |
 | maskStyle | { [klass: string]: any } | - | Inline style of the mask element. |
 | maskClassName | string | - | Style class of the mask element. |
-| showIcon | string | - | Show icon of the button element. |
-| hideIcon | string | - | Hide icon of the button element. |
+| showIcon | IconValue | - | Show icon of the button element: a CSS class such as  `pi pi-plus` , or an icon of  `@exhaustive-ui/icons`  such as  `plus` , drawn inline as an svg. |
+| hideIcon | IconValue | - | Hide icon of the button element: a CSS class such as  `pi pi-plus` , or an icon of  `@exhaustive-ui/icons`  such as  `plus` , drawn inline as an svg. |
 | rotateAnimation | boolean | true | Defined to rotate showIcon when hideIcon is not present. |
 | ariaLabel | string | - | Defines a string value that labels an interactive element. |
 | ariaLabelledBy | string | - | Identifier of the underlying input element. |

@@ -10,6 +10,7 @@ TieredMenu requires a collection of menuitems as its model .
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { TieredMenuModule } from '@exhaustive-ui/core/tieredmenu';
+import { comments, copy, file, fileEdit, folderOpen, image, phone, plus, print, search, shareAlt, times, video } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -27,68 +28,68 @@ export class TieredmenuBasicDemo implements OnInit {
         this.items = [
             {
                 label: 'File',
-                icon: 'pi pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus',
+                        icon: plus,
                         items: [
                             {
                                 label: 'Document',
-                                icon: 'pi pi-file'
+                                icon: file
                             },
                             {
                                 label: 'Image',
-                                icon: 'pi pi-image'
+                                icon: image
                             },
                             {
                                 label: 'Video',
-                                icon: 'pi pi-video'
+                                icon: video
                             }
                         ]
                     },
                     {
                         label: 'Open',
-                        icon: 'pi pi-folder-open'
+                        icon: folderOpen
                     },
                     {
                         label: 'Print',
-                        icon: 'pi pi-print'
+                        icon: print
                     }
                 ]
             },
             {
                 label: 'Edit',
-                icon: 'pi pi-file-edit',
+                icon: fileEdit,
                 items: [
                     {
                         label: 'Copy',
-                        icon: 'pi pi-copy'
+                        icon: copy
                     },
                     {
                         label: 'Delete',
-                        icon: 'pi pi-times'
+                        icon: times
                     }
                 ]
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search'
+                icon: search
             },
             {
                 separator: true
             },
             {
                 label: 'Share',
-                icon: 'pi pi-share-alt',
+                icon: shareAlt,
                 items: [
                     {
                         label: 'Slack',
-                        icon: 'pi pi-slack'
+                        icon: comments
                     },
                     {
                         label: 'Whatsapp',
-                        icon: 'pi pi-whatsapp'
+                        icon: phone
                     }
                 ]
             }
@@ -106,6 +107,7 @@ import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { TieredMenuModule } from '@exhaustive-ui/core/tieredmenu';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { comments, copy, file, fileEdit, folderOpen, image, phone, plus, print, search, shareAlt, times, video } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -124,68 +126,68 @@ export class TieredmenuPopupDemo implements OnInit {
         this.items = [
             {
                 label: 'File',
-                icon: 'pi pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus',
+                        icon: plus,
                         items: [
                             {
                                 label: 'Document',
-                                icon: 'pi pi-file'
+                                icon: file
                             },
                             {
                                 label: 'Image',
-                                icon: 'pi pi-image'
+                                icon: image
                             },
                             {
                                 label: 'Video',
-                                icon: 'pi pi-video'
+                                icon: video
                             }
                         ]
                     },
                     {
                         label: 'Open',
-                        icon: 'pi pi-folder-open'
+                        icon: folderOpen
                     },
                     {
                         label: 'Print',
-                        icon: 'pi pi-print'
+                        icon: print
                     }
                 ]
             },
             {
                 label: 'Edit',
-                icon: 'pi pi-file-edit',
+                icon: fileEdit,
                 items: [
                     {
                         label: 'Copy',
-                        icon: 'pi pi-copy'
+                        icon: copy
                     },
                     {
                         label: 'Delete',
-                        icon: 'pi pi-times'
+                        icon: times
                     }
                 ]
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search'
+                icon: search
             },
             {
                 separator: true
             },
             {
                 label: 'Share',
-                icon: 'pi pi-share-alt',
+                icon: shareAlt,
                 items: [
                     {
                         label: 'Slack',
-                        icon: 'pi pi-slack'
+                        icon: comments
                     },
                     {
                         label: 'Whatsapp',
-                        icon: 'pi pi-whatsapp'
+                        icon: phone
                     }
                 ]
             }
@@ -205,6 +207,8 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { TieredMenuModule } from '@exhaustive-ui/core/tieredmenu';
+import { angleRight, comments, copy, file, fileEdit, folderOpen, image, phone, plus, print, search, shareAlt, times, video } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -212,80 +216,82 @@ import { TieredMenuModule } from '@exhaustive-ui/core/tieredmenu';
             <p-tiered-menu [model]="items">
                 <ng-template #item let-item let-hasSubmenu="hasSubmenu">
                     <a pRipple class="flex items-center px-4 py-3 cursor-pointer">
-                        <span [class]="item.icon"></span>
+                        <svg pIcon [icon]="item.icon"></svg>
                         <span class="ms-2">{{ item.label }}</span>
                         <p-badge *ngIf="item.badge" class="ml-auto" [value]="item.badge" />
                         <span *ngIf="item.shortcut" class="ml-auto border border-surface rounded-sm bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                        <i *ngIf="hasSubmenu" class="pi pi-angle-right ms-auto rotate-90 lg:rotate-0"></i>
+                        <svg pIcon [icon]="angleRight" *ngIf="hasSubmenu" class="ms-auto rotate-90 lg:rotate-0"></svg>
                     </a>
                 </ng-template>
             </p-tiered-menu>
         </div>
     `,
     standalone: true,
-    imports: [TieredMenuModule, BadgeModule, CommonModule, RippleModule]
+    imports: [SvgIcon, TieredMenuModule, BadgeModule, CommonModule, RippleModule]
 })
 export class TieredmenuTemplateDemo implements OnInit {
+    angleRight = angleRight;
+
     items: MenuItem[] | undefined;
 
     ngOnInit() {
         this.items = [
             {
                 label: 'File',
-                icon: 'pi pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus',
+                        icon: plus,
                         items: [
                             {
                                 label: 'Docs',
-                                icon: 'pi pi-file',
+                                icon: file,
                                 shortcut: '⌘+N'
                             },
                             {
                                 label: 'Image',
-                                icon: 'pi pi-image',
+                                icon: image,
                                 shortcut: '⌘+I'
                             },
                             {
                                 label: 'Video',
-                                icon: 'pi pi-video',
+                                icon: video,
                                 shortcut: '⌘+L'
                             }
                         ]
                     },
                     {
                         label: 'Open',
-                        icon: 'pi pi-folder-open',
+                        icon: folderOpen,
                         shortcut: '⌘+O'
                     },
                     {
                         label: 'Print',
-                        icon: 'pi pi-print',
+                        icon: print,
                         shortcut: '⌘+P'
                     }
                 ]
             },
             {
                 label: 'Edit',
-                icon: 'pi pi-file-edit',
+                icon: fileEdit,
                 items: [
                     {
                         label: 'Copy',
-                        icon: 'pi pi-copy',
+                        icon: copy,
                         shortcut: '⌘+C'
                     },
                     {
                         label: 'Delete',
-                        icon: 'pi pi-times',
+                        icon: times,
                         shortcut: '⌘+D'
                     }
                 ]
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search',
+                icon: search,
                 shortcut: '⌘+S'
             },
             {
@@ -293,16 +299,16 @@ export class TieredmenuTemplateDemo implements OnInit {
             },
             {
                 label: 'Share',
-                icon: 'pi pi-share-alt',
+                icon: shareAlt,
                 items: [
                     {
                         label: 'Slack',
-                        icon: 'pi pi-slack',
+                        icon: comments,
                         badge: '2'
                     },
                     {
                         label: 'Whatsapp',
-                        icon: 'pi pi-whatsapp',
+                        icon: phone,
                         badge: '3'
                     }
                 ]
@@ -321,6 +327,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { TieredMenuModule } from '@exhaustive-ui/core/tieredmenu';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { cloud as cloudIcon, cloudDownload, cloudUpload, file, plus, print, search } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -342,18 +349,18 @@ export class TieredmenuCommandDemo implements OnInit {
         this.items = [
             {
                 label: 'File',
-                icon: 'pi pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus',
+                        icon: plus,
                         command: () => {
                             this.messageService.add({ severity: 'success', summary: 'Success', detail: 'File created', life: 3000 });
                         }
                     },
                     {
                         label: 'Print',
-                        icon: 'pi pi-print',
+                        icon: print,
                         command: () => {
                             this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No printer connected', life: 3000 });
                         }
@@ -362,7 +369,7 @@ export class TieredmenuCommandDemo implements OnInit {
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search',
+                icon: search,
                 command: () => {
                     this.messageService.add({ severity: 'warn', summary: 'Search Results', detail: 'No results found', life: 3000 });
                 }
@@ -372,11 +379,11 @@ export class TieredmenuCommandDemo implements OnInit {
             },
             {
                 label: 'Sync',
-                icon: 'pi pi-cloud',
+                icon: cloudIcon,
                 items: [
                     {
                         label: 'Import',
-                        icon: 'pi pi-cloud-download',
+                        icon: cloudDownload,
                         command: () => {
                             this.messageService.add({
                                 severity: 'info',
@@ -388,7 +395,7 @@ export class TieredmenuCommandDemo implements OnInit {
                     },
                     {
                         label: 'Export',
-                        icon: 'pi pi-cloud-upload',
+                        icon: cloudUpload,
                         command: () => {
                             this.messageService.add({ severity: 'info', summary: 'Shared', detail: 'Exported to cloud', life: 3000 });
                         }
@@ -409,6 +416,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { TieredMenuModule } from '@exhaustive-ui/core/tieredmenu';
+import { home, link, palette } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -428,7 +436,7 @@ export class TieredmenuRouterDemo implements OnInit {
         this.items = [
             {
                 label: 'Router',
-                icon: 'pi pi-palette',
+                icon: palette,
                 items: [
                     {
                         label: 'Theming',
@@ -438,14 +446,14 @@ export class TieredmenuRouterDemo implements OnInit {
             },
             {
                 label: 'Programmatic',
-                icon: 'pi pi-link',
+                icon: link,
                 command: () => {
                     this.router.navigate(['/installation']);
                 }
             },
             {
                 label: 'External',
-                icon: 'pi pi-home',
+                icon: home,
                 items: [
                     {
                         label: 'Angular',

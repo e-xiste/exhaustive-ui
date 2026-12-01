@@ -279,6 +279,7 @@ The string , number , boolean and null templates replace the rendering of a type
 import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { JsonViewerModule, JsonViewerNodeSelectEvent } from '@exhaustive-ui/core/jsonviewer';
+import { checkCircle, timesCircle } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -294,7 +295,7 @@ import { JsonViewerModule, JsonViewerNodeSelectEvent } from '@exhaustive-ui/core
                     }
                 </ng-template>
                 <ng-template #boolean let-value>
-                    <span class="inline-flex items-center gap-1"><i [class]="value ? 'pi pi-check-circle' : 'pi pi-times-circle'" aria-hidden="true"></i>{{ value ? 'yes' : 'no' }}</span>
+                    <span class="inline-flex items-center gap-1"><i [class]="value ? checkCircle : timesCircle" aria-hidden="true"></i>{{ value ? 'yes' : 'no' }}</span>
                 </ng-template>
             </p-json-viewer>
         </div>
@@ -303,6 +304,8 @@ import { JsonViewerModule, JsonViewerNodeSelectEvent } from '@exhaustive-ui/core
     imports: [JsonViewerModule, DatePipe]
 })
 export class JsonviewerTemplateDemo {
+    checkCircle = checkCircle;
+    timesCircle = timesCircle;
     repository = {
         name: 'exhaustive-ui',
         homepage: 'https://exhaustive-ui.com',

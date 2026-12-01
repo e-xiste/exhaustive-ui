@@ -9,19 +9,22 @@ ScrollTop listens window scroll by default.
 ```typescript
 import { Component } from '@angular/core';
 import { ScrollTopModule } from '@exhaustive-ui/core/scrolltop';
+import { angleDown } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center">
             <p>Scroll down the page to display the ScrollTo component.</p>
-            <i class="pi pi-angle-down animate-fadeout animate-duration-1000 animate-infinite" style="fontsize: 2rem; margin-bottom: 30rem"></i>
+            <svg pIcon [icon]="angleDown" class="animate-fadeout animate-duration-1000 animate-infinite" style="fontsize: 2rem; margin-bottom: 30rem"></svg>
             <p-scroll-top buttonAriaLabel="Scroll to top" />
         </div>
     `,
     standalone: true,
-    imports: [ScrollTopModule]
+    imports: [SvgIcon, ScrollTopModule]
 })
 export class ScrolltopBasicDemo {
+    angleDown = angleDown;
 }
 ```
 
@@ -32,6 +35,7 @@ Setting the target property to parent binds ScrollTop to its parent element that
 ```typescript
 import { Component } from '@angular/core';
 import { ScrollTopModule } from '@exhaustive-ui/core/scrolltop';
+import { arrowUp } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -44,7 +48,7 @@ import { ScrollTopModule } from '@exhaustive-ui/core/scrolltop';
                     Cursus sit amet dictum sit amet. Tristique senectus et netus et malesuada fames ac turpis egestas. Et tortor consequat id porta nibh venenatis cras sed. Diam maecenas ultricies mi eget mauris. Eget egestas purus viverra accumsan
                     in nisl nisi. Suscipit adipiscing bibendum est ultricies integer. Mattis aliquam faucibus purus in massa tempor nec.
                 </p>
-                <p-scroll-top target="parent" [threshold]="100" buttonAriaLabel="Scroll to top" icon="pi pi-arrow-up" [buttonProps]="{ severity: 'contrast', raised: true, rounded: true }" />
+                <p-scroll-top target="parent" [threshold]="100" buttonAriaLabel="Scroll to top" [icon]="arrowUp" [buttonProps]="{ severity: 'contrast', raised: true, rounded: true }" />
             </div>
         </div>
     `,
@@ -52,6 +56,7 @@ import { ScrollTopModule } from '@exhaustive-ui/core/scrolltop';
     imports: [ScrollTopModule]
 })
 export class ScrolltopElementDemo {
+    arrowUp = arrowUp;
 }
 ```
 
@@ -75,7 +80,7 @@ ScrollTop gets displayed after a certain scroll position and used to navigates t
 | style | { [klass: string]: any } | - | Inline style of the element. |
 | target | "window" \| "parent" | 'window' | Target of the ScrollTop. |
 | threshold | number | 400 | Defines the threshold value of the vertical scroll position of the target to toggle the visibility. |
-| icon | string | - | Name of the icon or JSX.Element for icon. |
+| icon | IconValue | - | Icon of the button: a CSS class such as  `pi pi-arrow-up` , or an icon of  `@exhaustive-ui/icons`  such as  `arrowUp` , drawn inline as an svg. |
 | behavior | "auto" \| "smooth" | 'smooth' | Defines the scrolling behavior, "smooth" adds an animation and "auto" scrolls with a jump. |
 | motionOptions | MotionOptions | - | The motion options. |
 | buttonAriaLabel | string | - | Establishes a string value that labels the scroll-top button. |

@@ -15,19 +15,20 @@ import { SplitButtonModule } from '@exhaustive-ui/core/splitbutton';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { IconFieldModule } from '@exhaustive-ui/core/iconfield';
 import { InputIconModule } from '@exhaustive-ui/core/inputicon';
+import { plus, print, refresh, search, times, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card">
             <p-toolbar>
                 <ng-template #start>
-                    <p-button icon="pi pi-plus" ariaLabel="New" class="mr-2" text severity="secondary" />
-                    <p-button icon="pi pi-print" ariaLabel="Print" class="mr-2" text severity="secondary" />
-                    <p-button icon="pi pi-upload" ariaLabel="Upload" text severity="secondary" />
+                    <p-button [icon]="plus" ariaLabel="New" class="mr-2" text severity="secondary" />
+                    <p-button [icon]="print" ariaLabel="Print" class="mr-2" text severity="secondary" />
+                    <p-button [icon]="upload" ariaLabel="Upload" text severity="secondary" />
                 </ng-template>
                 <ng-template #center>
                     <p-icon-field iconPosition="left">
-                        <p-input-icon class="pi pi-search" />
+                        <p-input-icon [icon]="search" />
                         <input type="text" pInputText placeholder="Search" />
                     </p-icon-field>
                 </ng-template>
@@ -41,17 +42,22 @@ import { InputIconModule } from '@exhaustive-ui/core/inputicon';
     imports: [ToolbarModule, ButtonModule, SplitButtonModule, InputTextModule, IconFieldModule, InputIconModule]
 })
 export class ToolbarBasicDemo implements OnInit {
+    plus = plus;
+    print = print;
+    upload = upload;
+    search = search;
+
     items: MenuItem[] | undefined;
 
     ngOnInit() {
         this.items = [
             {
                 label: 'Update',
-                icon: 'pi pi-refresh'
+                icon: refresh
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-times'
+                icon: times
             }
         ];
     }

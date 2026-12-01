@@ -14,6 +14,9 @@ Use custom icons with ExhaustiveUI components.
 
 Inline SVGs are embedded inside the dom.
 
+An icon drawn on a 24×24 grid can also be given to any `icon` input or option as an object with a name and the path data, `{ n: 'chevron-down', d: 'M6 9l6 6 6-6', s: 'r' }`, the shape of the
+[Exhaustive Icons](https://exhaustive-ui.com/exhaustive-icons) constants: the component draws it as an inline svg.
+
 ## Image
 
 Any type of image can be used as an icon.

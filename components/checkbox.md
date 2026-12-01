@@ -514,7 +514,7 @@ Checkbox is an extension to standard checkbox element with theming.
 | inputClass | string | - | Style class of the input element. |
 | indeterminate | boolean | false | When present, it specifies input state as indeterminate. |
 | formControl | FormControl<any> | - | Form control value. |
-| checkboxIcon | string | - | Icon class of the checkbox icon. |
+| checkboxIcon | IconValue | - | Icon of the checkbox when checked: a CSS class such as  `pi pi-check` , or an icon of  `@exhaustive-ui/icons`  such as  `check` , drawn inline as an svg. |
 | readonly | boolean | - | When present, it specifies that the component cannot be edited. |
 | autofocus | boolean | - | When present, it specifies that the component should automatically get focus on load. |
 | trueValue | any | true | Value in checked state. |

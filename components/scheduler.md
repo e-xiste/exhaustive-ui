@@ -183,6 +183,7 @@ The event template replaces the content of an event and receives the event, the 
 import { Component } from '@angular/core';
 import { SchedulerEvent, SchedulerModule } from '@exhaustive-ui/core/scheduler';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { chevronLeft, chevronRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -190,8 +191,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
             <p-scheduler [events]="events" view="week" [dayStartHour]="8" [dayEndHour]="19" [narrowView]="null">
                 <ng-template #header let-title let-view="view" let-prev="prev" let-next="next" let-today="today" let-changeView="changeView">
                     <div class="flex flex-wrap items-center gap-2 p-3">
-                        <p-button icon="pi pi-chevron-left" severity="secondary" text rounded ariaLabel="Previous week" (onClick)="prev()" />
-                        <p-button icon="pi pi-chevron-right" severity="secondary" text rounded ariaLabel="Next week" (onClick)="next()" />
+                        <p-button [icon]="chevronLeft" severity="secondary" text rounded ariaLabel="Previous week" (onClick)="prev()" />
+                        <p-button [icon]="chevronRight" severity="secondary" text rounded ariaLabel="Next week" (onClick)="next()" />
                         <span class="font-semibold text-lg flex-1">{{ title }}</span>
                         <p-button label="Today" size="small" outlined (onClick)="today()" />
                         <p-button [label]="view === 'week' ? 'Day' : 'Week'" size="small" severity="secondary" (onClick)="changeView(view === 'week' ? 'day' : 'week')" />
@@ -215,6 +216,9 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
     imports: [SchedulerModule, ButtonModule]
 })
 export class SchedulerTemplateDemo {
+    chevronLeft = chevronLeft;
+    chevronRight = chevronRight;
+
     events: SchedulerEvent[] = [];
 
     constructor() {

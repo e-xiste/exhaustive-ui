@@ -32,6 +32,7 @@ import { MessageService } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DialogService, DynamicDialogRef } from '@exhaustive-ui/core/dynamicdialog';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { search } from '@exhaustive-ui/icons/round';
 import { Footer } from './demo/footer';
 import { ProductListDemo } from './demo/productlistdemo';
 
@@ -39,7 +40,7 @@ import { ProductListDemo } from './demo/productlistdemo';
     template: `
         <div class="card flex justify-center">
             <p-toast />
-            <p-button (click)="show()" icon="pi pi-search" label="Select a Product" />
+            <p-button (click)="show()" [icon]="search" label="Select a Product" />
         </div>
     `,
     standalone: true,
@@ -49,6 +50,8 @@ import { ProductListDemo } from './demo/productlistdemo';
 export class DynamicdialogExampleDemo implements OnDestroy {
     public dialogService = inject(DialogService);
     public messageService = inject(MessageService);
+
+    search = search;
 
     ref: DynamicDialogRef | undefined;
 

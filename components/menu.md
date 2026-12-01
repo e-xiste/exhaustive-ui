@@ -10,6 +10,7 @@ Menu requires a collection of menuitems as its model .
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { MenuModule } from '@exhaustive-ui/core/menu';
+import { plus, search } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -25,8 +26,8 @@ export class MenuBasicDemo implements OnInit {
 
     ngOnInit() {
         this.items = [
-            { label: 'New', icon: 'pi pi-plus' },
-            { label: 'Search', icon: 'pi pi-search' }
+            { label: 'New', icon: plus },
+            { label: 'Search', icon: search }
         ];
     }
 }
@@ -40,6 +41,7 @@ Menu supports one level of nesting by defining children with items property.
 import { Component, OnInit } from '@angular/core';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { MenuModule } from '@exhaustive-ui/core/menu';
+import { cog, plus, search, signOut } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -61,11 +63,11 @@ export class MenuGroupDemo implements OnInit {
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus'
+                        icon: plus
                     },
                     {
                         label: 'Search',
-                        icon: 'pi pi-search'
+                        icon: search
                     }
                 ]
             },
@@ -74,11 +76,11 @@ export class MenuGroupDemo implements OnInit {
                 items: [
                     {
                         label: 'Settings',
-                        icon: 'pi pi-cog'
+                        icon: cog
                     },
                     {
                         label: 'Logout',
-                        icon: 'pi pi-sign-out'
+                        icon: signOut
                     }
                 ]
             }
@@ -96,12 +98,13 @@ import { Component, OnInit } from '@angular/core';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { MenuModule } from '@exhaustive-ui/core/menu';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { ellipsisV, refresh, upload } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center">
             <p-menu #menu [model]="items" [popup]="true" />
-            <p-button (click)="menu.toggle($event)" icon="pi pi-ellipsis-v" ariaLabel="Show options" />
+            <p-button (click)="menu.toggle($event)" [icon]="ellipsisV" ariaLabel="Show options" />
         </div>
     `,
     standalone: true,
@@ -109,6 +112,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
     providers: [MessageService]
 })
 export class MenuPopupDemo implements OnInit {
+    ellipsisV = ellipsisV;
+
     items: MenuItem[] | undefined;
 
     ngOnInit() {
@@ -118,11 +123,11 @@ export class MenuPopupDemo implements OnInit {
                 items: [
                     {
                         label: 'Refresh',
-                        icon: 'pi pi-refresh'
+                        icon: refresh
                     },
                     {
                         label: 'Export',
-                        icon: 'pi pi-upload'
+                        icon: upload
                     }
                 ]
             }
@@ -143,6 +148,8 @@ import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { MenuModule } from '@exhaustive-ui/core/menu';
 import { Ripple } from '@exhaustive-ui/core/ripple';
+import { cog, inbox, plus, search, signOut } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -187,7 +194,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
                 </ng-template>
                 <ng-template #item let-item>
                     <a pRipple class="flex items-center px-3 py-2 cursor-pointer" [class]="item.linkClass">
-                        <span [class]="item.icon"></span>
+                        <svg pIcon [icon]="item.icon"></svg>
                         <span class="ms-2">{{ item.label }}</span>
                         <p-badge *ngIf="item.badge" class="ms-auto" [value]="item.badge" />
                         <span *ngIf="item.shortcut" class="ms-auto border border-surface rounded-sm bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
@@ -206,7 +213,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, MenuModule, BadgeModule, AvatarModule, Ripple]
+    imports: [SvgIcon, CommonModule, MenuModule, BadgeModule, AvatarModule, Ripple]
 })
 export class MenuTemplateDemo implements OnInit {
     items: MenuItem[] | undefined;
@@ -221,12 +228,12 @@ export class MenuTemplateDemo implements OnInit {
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus',
+                        icon: plus,
                         shortcut: '⌘+N'
                     },
                     {
                         label: 'Search',
-                        icon: 'pi pi-search',
+                        icon: search,
                         shortcut: '⌘+S'
                     }
                 ]
@@ -236,17 +243,17 @@ export class MenuTemplateDemo implements OnInit {
                 items: [
                     {
                         label: 'Settings',
-                        icon: 'pi pi-cog',
+                        icon: cog,
                         shortcut: '⌘+O'
                     },
                     {
                         label: 'Messages',
-                        icon: 'pi pi-inbox',
+                        icon: inbox,
                         badge: '2'
                     },
                     {
                         label: 'Logout',
-                        icon: 'pi pi-sign-out',
+                        icon: signOut,
                         shortcut: '⌘+Q',
                         linkClass: 'text-red-700! dark:text-red-400!'
                     }
@@ -269,6 +276,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { MenuModule } from '@exhaustive-ui/core/menu';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { plus, search } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -290,14 +298,14 @@ export class MenuCommandDemo implements OnInit {
         this.items = [
             {
                 label: 'New',
-                icon: 'pi pi-plus',
+                icon: plus,
                 command: () => {
                     this.update();
                 }
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search',
+                icon: search,
                 command: () => {
                     this.delete();
                 }
@@ -324,6 +332,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { MenuModule } from '@exhaustive-ui/core/menu';
+import { home, link, palette } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -346,19 +355,19 @@ export class MenuRouterDemo implements OnInit {
                 items: [
                     {
                         label: 'Router Link',
-                        icon: 'pi pi-palette',
+                        icon: palette,
                         routerLink: '/theming'
                     },
                     {
                         label: 'Programmatic',
-                        icon: 'pi pi-link',
+                        icon: link,
                         command: () => {
                             this.router.navigate(['/installation']);
                         }
                     },
                     {
                         label: 'External',
-                        icon: 'pi pi-home',
+                        icon: home,
                         url: 'https://angular.io//'
                     }
                 ]

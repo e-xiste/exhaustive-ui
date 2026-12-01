@@ -10,6 +10,7 @@ Stepper consists of a combination of StepList , Step , StepPanels and StepPanel 
 import { Component } from '@angular/core';
 import { StepperModule } from '@exhaustive-ui/core/stepper';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { arrowLeft, arrowRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -27,7 +28,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-sm bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content I</div>
                             </div>
                             <div class="flex pt-6 justify-end">
-                                <p-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(2)" />
+                                <p-button label="Next" [icon]="arrowRight" iconPos="right" (onClick)="activateCallback(2)" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -37,8 +38,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-sm bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content II</div>
                             </div>
                             <div class="flex pt-6 justify-between">
-                                <p-button label="Back" severity="secondary" icon="pi pi-arrow-left" (onClick)="activateCallback(1)" />
-                                <p-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(3)" />
+                                <p-button label="Back" severity="secondary" [icon]="arrowLeft" (onClick)="activateCallback(1)" />
+                                <p-button label="Next" [icon]="arrowRight" iconPos="right" (onClick)="activateCallback(3)" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -48,7 +49,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-sm bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content III</div>
                             </div>
                             <div class="flex pt-6 justify-start">
-                                <p-button label="Back" icon="pi pi-arrow-left" iconPos="right" (onClick)="activateCallback(2)" />
+                                <p-button label="Back" [icon]="arrowLeft" iconPos="right" (onClick)="activateCallback(2)" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -60,6 +61,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
     imports: [StepperModule, ButtonModule]
 })
 export class StepperBasicDemo {
+    arrowRight = arrowRight;
+    arrowLeft = arrowLeft;
 }
 ```
 
@@ -134,6 +137,7 @@ When linear property is set to true, current step must be completed in order to 
 import { Component } from '@angular/core';
 import { StepperModule } from '@exhaustive-ui/core/stepper';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { arrowLeft, arrowRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -151,7 +155,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-sm bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content I</div>
                             </div>
                             <div class="flex pt-6 justify-end">
-                                <p-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(2)" />
+                                <p-button label="Next" [icon]="arrowRight" iconPos="right" (onClick)="activateCallback(2)" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -161,8 +165,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-sm bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content II</div>
                             </div>
                             <div class="flex pt-6 justify-between">
-                                <p-button label="Back" severity="secondary" icon="pi pi-arrow-left" (onClick)="activateCallback(1)" />
-                                <p-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(3)" />
+                                <p-button label="Back" severity="secondary" [icon]="arrowLeft" (onClick)="activateCallback(1)" />
+                                <p-button label="Next" [icon]="arrowRight" iconPos="right" (onClick)="activateCallback(3)" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -172,7 +176,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-sm bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content III</div>
                             </div>
                             <div class="flex pt-6 justify-start">
-                                <p-button label="Back" icon="pi pi-arrow-left" iconPos="right" (onClick)="activateCallback(2)" />
+                                <p-button label="Back" [icon]="arrowLeft" iconPos="right" (onClick)="activateCallback(2)" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -184,6 +188,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
     imports: [StepperModule, ButtonModule]
 })
 export class StepperLinearDemo {
+    arrowRight = arrowRight;
+    arrowLeft = arrowLeft;
 }
 ```
 
@@ -204,6 +210,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { PasswordModule } from '@exhaustive-ui/core/password';
 import { ToggleButtonModule } from '@exhaustive-ui/core/togglebutton';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { arrowLeft, arrowRight, idCard, star, user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -220,7 +228,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                         'border-surface': value > activeStep
                                     }"
                                 >
-                                    <i class="pi pi-user"></i>
+                                    <svg pIcon [icon]="user"></svg>
                                 </span>
                             </button>
                         </ng-template>
@@ -235,7 +243,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                         'border-surface': value > activeStep
                                     }"
                                 >
-                                    <i class="pi pi-star"></i>
+                                    <svg pIcon [icon]="star"></svg>
                                 </span>
                             </button>
                         </ng-template>
@@ -250,7 +258,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                         'border-surface': value > activeStep
                                     }"
                                 >
-                                    <i class="pi pi-id-card"></i>
+                                    <svg pIcon [icon]="idCard"></svg>
                                 </span>
                             </button>
                         </ng-template>
@@ -272,7 +280,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                 </div>
                             </div>
                             <div class="flex pt-6 justify-end">
-                                <p-button (onClick)="activateCallback(2)" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+                                <p-button (onClick)="activateCallback(2)" label="Next" [icon]="arrowRight" iconPos="right" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -294,8 +302,8 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                 </div>
                             </div>
                             <div class="flex pt-6 justify-between">
-                                <p-button (onClick)="activateCallback(1)" label="Back" severity="secondary" icon="pi pi-arrow-left" />
-                                <p-button (onClick)="activateCallback(3)" label="Next" icon="pi pi-arrow-right" iconPos="right" />
+                                <p-button (onClick)="activateCallback(1)" label="Back" severity="secondary" [icon]="arrowLeft" />
+                                <p-button (onClick)="activateCallback(3)" label="Next" [icon]="arrowRight" iconPos="right" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -308,7 +316,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                                 </div>
                             </div>
                             <div class="flex pt-6 justify-start">
-                                <p-button (onClick)="activateCallback(2)" label="Back" severity="secondary" icon="pi pi-arrow-left" />
+                                <p-button (onClick)="activateCallback(2)" label="Back" severity="secondary" [icon]="arrowLeft" />
                             </div>
                         </ng-template>
                     </p-step-panel>
@@ -317,9 +325,15 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, StepperModule, ButtonModule, PasswordModule, ToggleButtonModule, InputTextModule]
+    imports: [SvgIcon, CommonModule, FormsModule, StepperModule, ButtonModule, PasswordModule, ToggleButtonModule, InputTextModule]
 })
 export class StepperTemplateDemo {
+    user = user;
+    star = star;
+    idCard = idCard;
+    arrowRight = arrowRight;
+    arrowLeft = arrowLeft;
+
     activeStep: number = 1;
 
     name: string | undefined = null;

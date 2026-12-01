@@ -168,6 +168,7 @@ import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DividerModule } from '@exhaustive-ui/core/divider';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { user, userPlus } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -183,7 +184,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                         <input pInputText id="password" type="password" />
                     </div>
                     <div class="flex">
-                        <p-button label="Login" icon="pi pi-user" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto" />
+                        <p-button label="Login" [icon]="user" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto" />
                     </div>
                 </div>
                 <div class="w-full md:w-2/12">
@@ -191,7 +192,7 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
                     <p-divider layout="horizontal" class="flex! md:hidden!" align="center"><b>OR</b></p-divider>
                 </div>
                 <div class="w-full md:w-5/12 flex items-center justify-center py-5">
-                    <p-button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto" />
+                    <p-button label="Sign Up" [icon]="userPlus" severity="success" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto" />
                 </div>
             </div>
         </div>
@@ -200,6 +201,8 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
     imports: [ButtonModule, DividerModule, InputTextModule]
 })
 export class DividerLoginDemo {
+    user = user;
+    userPlus = userPlus;
 }
 ```
 

@@ -57,11 +57,12 @@ The icon of a message is specified with the icon property.
 import { Component, OnInit } from '@angular/core';
 import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { MessageModule } from '@exhaustive-ui/core/message';
+import { send } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center items-center gap-4">
-            <p-message severity="info" icon="pi pi-send" class="h-full">Info Message</p-message>
+            <p-message severity="info" [icon]="send" class="h-full">Info Message</p-message>
             <p-message severity="success">
                 <ng-template #icon>
                     <p-avatar image="https://exhaustive-ui.com/demo/avatar/amyelsner.png" ariaLabel="Amy Elsner" shape="circle" />
@@ -74,6 +75,8 @@ import { MessageModule } from '@exhaustive-ui/core/message';
     imports: [MessageModule, AvatarModule]
 })
 export class MessageIconDemo implements OnInit {
+    send = send;
+
     ngOnInit() {}
 }
 ```
@@ -137,19 +140,23 @@ Message provides small and large sizes as alternatives to the base.
 ```typescript
 import { Component } from '@angular/core';
 import { MessageModule } from '@exhaustive-ui/core/message';
+import { check, send, user } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-4">
-            <p-message size="small" icon="pi pi-send">Small Message</p-message>
-            <p-message icon="pi pi-user">Normal Message</p-message>
-            <p-message size="large" icon="pi pi-check">Large Message</p-message>
+            <p-message size="small" [icon]="send">Small Message</p-message>
+            <p-message [icon]="user">Normal Message</p-message>
+            <p-message size="large" [icon]="check">Large Message</p-message>
         </div>
     `,
     standalone: true,
     imports: [MessageModule]
 })
 export class MessageSizesDemo {
+    send = send;
+    user = user;
+    check = check;
 }
 ```
 
@@ -164,12 +171,13 @@ import { FormsModule } from '@angular/forms';
 import { InputMaskModule } from '@exhaustive-ui/core/inputmask';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { MessageModule } from '@exhaustive-ui/core/message';
+import { timesCircle } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center">
             <div class="flex flex-col gap-4">
-                <p-message severity="error" icon="pi pi-times-circle" class="mb-2">Validation Failed</p-message>
+                <p-message severity="error" [icon]="timesCircle" class="mb-2">Validation Failed</p-message>
                 <div class="flex flex-col gap-1">
                     <input pInputText placeholder="Username" [(ngModel)]="username" aria-label="username" [invalid]="!username" />
                     @if (!username) {
@@ -189,6 +197,8 @@ import { MessageModule } from '@exhaustive-ui/core/message';
     imports: [FormsModule, MessageModule, InputTextModule, InputMaskModule, CommonModule]
 })
 export class MessageFormDemo {
+    timesCircle = timesCircle;
+
     username: string | undefined;
 
     phone: string | undefined;
@@ -315,8 +325,8 @@ Message groups a collection of contents in tabs.
 | text | string | - | Text content. **(Deprecated)** |
 | escape | boolean | true | Whether displaying messages would be escaped or not. **(Deprecated)** |
 | closable | boolean | false | Whether the message can be closed manually using the close icon. |
-| icon | string | undefined | Icon to display in the message. |
-| closeIcon | string | undefined | Icon to display in the message close button. |
+| icon | IconValue | undefined | Icon to display in the message: a CSS class such as  `pi pi-info-circle` , or an icon of  `@exhaustive-ui/icons`  such as  `infoCircle` , drawn inline as an svg. |
+| closeIcon | IconValue | undefined | Icon to display in the message close button: a CSS class such as  `pi pi-times` , or an icon of  `@exhaustive-ui/icons`  such as  `times` , drawn inline as an svg. |
 | size | "small" \| "large" | - | Defines the size of the component. |
 | variant | "text" \| "outlined" \| "simple" | - | Specifies the input variant of the component. |
 | motionOptions | MotionOptions | - | The motion options. |

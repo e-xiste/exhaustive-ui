@@ -10,6 +10,7 @@ Drawer is used as a container and visibility is controlled with a binding to vis
 import { Component } from '@angular/core';
 import { DrawerModule } from '@exhaustive-ui/core/drawer';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { arrowRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -20,13 +21,15 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                     consequat.
                 </p>
             </p-drawer>
-            <p-button (click)="visible = true" icon="pi pi-arrow-right" ariaLabel="Open drawer" />
+            <p-button (click)="visible = true" [icon]="arrowRight" ariaLabel="Open drawer" />
         </div>
     `,
     standalone: true,
     imports: [DrawerModule, ButtonModule]
 })
 export class DrawerBasicDemo {
+    arrowRight = arrowRight;
+
     visible: boolean = false;
 }
 ```
@@ -40,6 +43,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DrawerModule } from '@exhaustive-ui/core/drawer';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { arrowDown, arrowLeft, arrowRight, arrowUp } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -69,10 +73,10 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                 </p>
             </p-drawer>
             <div class="flex gap-2 justify-center">
-                <p-button type="button" (click)="visible1 = true" icon="pi pi-arrow-right" ariaLabel="Open left drawer" />
-                <p-button type="button" (click)="visible2 = true" icon="pi pi-arrow-left" ariaLabel="Open right drawer" />
-                <p-button type="button" (click)="visible3 = true" icon="pi pi-arrow-down" ariaLabel="Open top drawer" />
-                <p-button type="button" (click)="visible4 = true" icon="pi pi-arrow-up" ariaLabel="Open bottom drawer" />
+                <p-button type="button" (click)="visible1 = true" [icon]="arrowRight" ariaLabel="Open left drawer" />
+                <p-button type="button" (click)="visible2 = true" [icon]="arrowLeft" ariaLabel="Open right drawer" />
+                <p-button type="button" (click)="visible3 = true" [icon]="arrowDown" ariaLabel="Open top drawer" />
+                <p-button type="button" (click)="visible4 = true" [icon]="arrowUp" ariaLabel="Open bottom drawer" />
             </div>
         </div>
     `,
@@ -80,6 +84,11 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
     imports: [DrawerModule, ButtonModule, FormsModule]
 })
 export class DrawerPositionDemo {
+    arrowRight = arrowRight;
+    arrowLeft = arrowLeft;
+    arrowDown = arrowDown;
+    arrowUp = arrowUp;
+
     visible1: boolean = false;
 
     visible2: boolean = false;
@@ -99,6 +108,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DrawerModule } from '@exhaustive-ui/core/drawer';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { arrowRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -109,13 +119,15 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                     consequat.
                 </p>
             </p-drawer>
-            <p-button (click)="visible = true" icon="pi pi-arrow-right" ariaLabel="Open drawer" />
+            <p-button (click)="visible = true" [icon]="arrowRight" ariaLabel="Open drawer" />
         </div>
     `,
     standalone: true,
     imports: [DrawerModule, ButtonModule, FormsModule]
 })
 export class DrawerSizeDemo {
+    arrowRight = arrowRight;
+
     visible: boolean = false;
 }
 ```
@@ -129,6 +141,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DrawerModule } from '@exhaustive-ui/core/drawer';
+import { windowMaximize } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -139,13 +152,15 @@ import { DrawerModule } from '@exhaustive-ui/core/drawer';
                     consequat.
                 </p>
             </p-drawer>
-            <p-button (click)="visible = true" icon="pi pi-window-maximize" ariaLabel="Open full screen drawer" />
+            <p-button (click)="visible = true" [icon]="windowMaximize" ariaLabel="Open full screen drawer" />
         </div>
     `,
     standalone: true,
     imports: [DrawerModule, ButtonModule, FormsModule]
 })
 export class DrawerFullscreenDemo {
+    windowMaximize = windowMaximize;
+
     visible: boolean = false;
 }
 ```
@@ -159,6 +174,8 @@ import { Component } from '@angular/core';
 import { DrawerModule } from '@exhaustive-ui/core/drawer';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AvatarModule } from '@exhaustive-ui/core/avatar';
+import { plus, signOut, user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -177,25 +194,29 @@ import { AvatarModule } from '@exhaustive-ui/core/avatar';
                 <ng-template #footer>
                     <div class="flex items-center gap-2">
                         <button pButton class="w-full" outlined>
-                            <i class="pi pi-user" pButtonIcon></i>
+                            <svg pIcon [icon]="user" pButtonIcon></svg>
                             <span pButtonLabel>Account</span>
                         </button>
                         <button pButton class="w-full" severity="danger" text>
-                            <i class="pi pi-sign-out" pButtonIcon></i>
+                            <svg pIcon [icon]="signOut" pButtonIcon></svg>
                             <span pButtonLabel>Logout</span>
                         </button>
                     </div>
                 </ng-template>
             </p-drawer>
             <button pButton (click)="visible = true" aria-label="Open drawer">
-                <i class="pi pi-plus" pButtonIcon></i>
+                <svg pIcon [icon]="plus" pButtonIcon></svg>
             </button>
         </div>
     `,
     standalone: true,
-    imports: [DrawerModule, ButtonModule, AvatarModule]
+    imports: [SvgIcon, DrawerModule, ButtonModule, AvatarModule]
 })
 export class DrawerTemplateDemo {
+    user = user;
+    signOut = signOut;
+    plus = plus;
+
     visible: boolean = false;
 }
 ```
@@ -213,6 +234,8 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
+import { bars, bookmark, calendar, chartBar, chartLine, chevronDown, cog, comments, folder, home, search, table, times, users } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -254,7 +277,7 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                 <span class="font-semibold text-2xl text-primary">Your Logo</span>
                             </span>
                             <span>
-                                <p-button type="button" (click)="closeCallback($event)" icon="pi pi-times" ariaLabel="Close" rounded="true" outlined="true" styleClass="h-8 w-8"></p-button>
+                                <p-button type="button" (click)="closeCallback($event)" [icon]="times" ariaLabel="Close" rounded="true" outlined="true" styleClass="h-8 w-8"></p-button>
                             </span>
                         </div>
                         <div class="overflow-y-auto">
@@ -270,18 +293,18 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                         class="p-4 flex items-center justify-between text-surface-600 dark:text-surface-200 cursor-pointer p-ripple"
                                     >
                                         <span class="font-medium">FAVORITES</span>
-                                        <i class="pi pi-chevron-down"></i>
+                                        <svg pIcon [icon]="chevronDown"></svg>
                                     </div>
                                     <ul class="list-none p-0 m-0 overflow-hidden">
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-home mr-2"></i>
+                                                <svg pIcon [icon]="home" class="mr-2"></svg>
                                                 <span class="font-medium">Dashboard</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-bookmark mr-2"></i>
+                                                <svg pIcon [icon]="bookmark" class="mr-2"></svg>
                                                 <span class="font-medium">Bookmarks</span>
                                             </a>
                                         </li>
@@ -295,9 +318,9 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                                 leaveActiveClass="animate-slideup"
                                                 class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
                                             >
-                                                <i class="pi pi-chart-line mr-2"></i>
+                                                <svg pIcon [icon]="chartLine" class="mr-2"></svg>
                                                 <span class="font-medium">Reports</span>
-                                                <i class="pi pi-chevron-down ml-auto"></i>
+                                                <svg pIcon [icon]="chevronDown" class="ml-auto"></svg>
                                             </a>
                                             <ul class="list-none py-0 pl-4 pr-0 m-0 hidden overflow-y-hidden transition-all duration-400 ease-in-out">
                                                 <li>
@@ -310,9 +333,9 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                                         leaveActiveClass="animate-slideup"
                                                         class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
                                                     >
-                                                        <i class="pi pi-chart-line mr-2"></i>
+                                                        <svg pIcon [icon]="chartLine" class="mr-2"></svg>
                                                         <span class="font-medium">Revenue</span>
-                                                        <i class="pi pi-chevron-down ml-auto"></i>
+                                                        <svg pIcon [icon]="chevronDown" class="ml-auto"></svg>
                                                     </a>
                                                     <ul class="list-none py-0 pl-4 pr-0 m-0 hidden overflow-y-hidden transition-all duration-400 ease-in-out">
                                                         <li>
@@ -320,7 +343,7 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                                                 pRipple
                                                                 class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
                                                             >
-                                                                <i class="pi pi-table mr-2"></i>
+                                                                <svg pIcon [icon]="table" class="mr-2"></svg>
                                                                 <span class="font-medium">View</span>
                                                             </a>
                                                         </li>
@@ -329,7 +352,7 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                                                 pRipple
                                                                 class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
                                                             >
-                                                                <i class="pi pi-search mr-2"></i>
+                                                                <svg pIcon [icon]="search" class="mr-2"></svg>
                                                                 <span class="font-medium">Search</span>
                                                             </a>
                                                         </li>
@@ -337,7 +360,7 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                                 </li>
                                                 <li>
                                                     <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                        <i class="pi pi-chart-line mr-2"></i>
+                                                        <svg pIcon [icon]="chartLine" class="mr-2"></svg>
                                                         <span class="font-medium">Expenses</span>
                                                     </a>
                                                 </li>
@@ -345,26 +368,26 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-users mr-2"></i>
+                                                <svg pIcon [icon]="users" class="mr-2"></svg>
                                                 <span class="font-medium">Team</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-comments mr-2"></i>
+                                                <svg pIcon [icon]="comments" class="mr-2"></svg>
                                                 <span class="font-medium">Messages</span>
                                                 <span class="inline-flex items-center justify-center ml-auto bg-primary text-primary-contrast rounded-full" style="min-width: 1.5rem; height: 1.5rem">3</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-calendar mr-2"></i>
+                                                <svg pIcon [icon]="calendar" class="mr-2"></svg>
                                                 <span class="font-medium">Calendar</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-cog mr-2"></i>
+                                                <svg pIcon [icon]="cog" class="mr-2"></svg>
                                                 <span class="font-medium">Settings</span>
                                             </a>
                                         </li>
@@ -383,24 +406,24 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                                         class="p-4 flex items-center justify-between text-surface-600 dark:text-surface-200 cursor-pointer p-ripple"
                                     >
                                         <span class="font-medium">APPLICATION</span>
-                                        <i class="pi pi-chevron-down"></i>
+                                        <svg pIcon [icon]="chevronDown"></svg>
                                     </div>
                                     <ul class="list-none p-0 m-0 overflow-hidden">
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-folder mr-2"></i>
+                                                <svg pIcon [icon]="folder" class="mr-2"></svg>
                                                 <span class="font-medium">Projects</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-chart-bar mr-2"></i>
+                                                <svg pIcon [icon]="chartBar" class="mr-2"></svg>
                                                 <span class="font-medium">Performance</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                                <i class="pi pi-cog mr-2"></i>
+                                                <svg pIcon [icon]="cog" class="mr-2"></svg>
                                                 <span class="font-medium">Settings</span>
                                             </a>
                                         </li>
@@ -418,13 +441,28 @@ import { StyleClassModule } from '@exhaustive-ui/core/styleclass';
                     </div>
                 </ng-template>
             </p-drawer>
-            <p-button (click)="visible = true" icon="pi pi-bars" ariaLabel="Open menu" />
+            <p-button (click)="visible = true" [icon]="bars" ariaLabel="Open menu" />
         </div>
     `,
     standalone: true,
-    imports: [DrawerModule, ButtonModule, FormsModule, AvatarModule, RippleModule, StyleClassModule]
+    imports: [SvgIcon, DrawerModule, ButtonModule, FormsModule, AvatarModule, RippleModule, StyleClassModule]
 })
 export class DrawerHeadlessDemo {
+    times = times;
+    chevronDown = chevronDown;
+    home = home;
+    bookmark = bookmark;
+    chartLine = chartLine;
+    table = table;
+    search = search;
+    users = users;
+    comments = comments;
+    calendar = calendar;
+    cog = cog;
+    folder = folder;
+    chartBar = chartBar;
+    bars = bars;
+
     @ViewChild('drawerRef') drawerRef!: Drawer;
 
     closeCallback(e): void {

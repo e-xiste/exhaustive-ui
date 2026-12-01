@@ -139,6 +139,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AutoCompleteModule } from '@exhaustive-ui/core/autocomplete';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { plus } from '@exhaustive-ui/icons/round';
 import { CountryService } from '@/service/countryservice';
 
 interface AutoCompleteCompleteEvent {
@@ -161,7 +162,7 @@ interface AutoCompleteCompleteEvent {
                 </ng-template>
                 <ng-template #footer>
                     <div class="px-3 py-3">
-                        <p-button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+                        <p-button label="Add New" fluid severity="secondary" text size="small" [icon]="plus" />
                     </div>
                 </ng-template>
             </p-auto-complete>
@@ -173,6 +174,8 @@ interface AutoCompleteCompleteEvent {
 })
 export class AutocompleteTemplateDemo {
     private countryService = inject(CountryService);
+
+    plus = plus;
 
     countries: any[] | undefined;
 

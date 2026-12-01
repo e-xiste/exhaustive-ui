@@ -84,23 +84,31 @@ A font icon next to the value can be displayed with the icon property.
 ```typescript
 import { Component } from '@angular/core';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { check, cog, exclamationTriangle, infoCircle, search, times, user } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-wrap justify-center gap-2">
-            <p-tag icon="pi pi-user" value="Primary" />
-            <p-tag icon="pi pi-search" severity="secondary" value="Secondary" />
-            <p-tag icon="pi pi-check" severity="success" value="Success" />
-            <p-tag icon="pi pi-info-circle" severity="info" value="Info" />
-            <p-tag icon="pi pi-exclamation-triangle" severity="warn" value="Warn" />
-            <p-tag icon="pi pi-times" severity="danger" value="Danger" />
-            <p-tag icon="pi pi-cog" severity="contrast" value="Contrast" />
+            <p-tag [icon]="user" value="Primary" />
+            <p-tag [icon]="search" severity="secondary" value="Secondary" />
+            <p-tag [icon]="check" severity="success" value="Success" />
+            <p-tag [icon]="infoCircle" severity="info" value="Info" />
+            <p-tag [icon]="exclamationTriangle" severity="warn" value="Warn" />
+            <p-tag [icon]="times" severity="danger" value="Danger" />
+            <p-tag [icon]="cog" severity="contrast" value="Contrast" />
         </div>
     `,
     standalone: true,
     imports: [TagModule]
 })
 export class TagIconDemo {
+    user = user;
+    search = search;
+    check = check;
+    infoCircle = infoCircle;
+    exclamationTriangle = exclamationTriangle;
+    times = times;
+    cog = cog;
 }
 ```
 
@@ -148,7 +156,7 @@ Tag component is used to categorize content.
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | severity | BadgeSeverity | - | Severity type of the tag. |
 | value | string | - | Value to display inside the tag. |
-| icon | string | - | Icon of the tag to display next to the value. |
+| icon | IconValue | - | Icon of the tag to display next to the value: a CSS class such as  `pi pi-check` , or an icon of  `@exhaustive-ui/icons`  such as  `check` , drawn inline as an svg. |
 | rounded | boolean | - | Whether the corners of the tag are rounded. |
 
 ### Templates

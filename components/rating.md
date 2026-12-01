@@ -309,9 +309,9 @@ Rating is an extension to standard radio button element with theming.
 | name | string | undefined | When present, it specifies that the name of the input. |
 | readonly | boolean | - | When present, changing the value is not possible. |
 | stars | number | 5 | Number of stars. |
-| iconOnClass | string | - | Style class of the on icon. |
+| iconOnClass | IconValue | - | Icon of a selected star: a CSS class such as  `pi pi-heart-fill` , or an icon of  `@exhaustive-ui/icons`  such as  `heart-solid` , drawn inline as an svg. |
 | iconOnStyle | { [klass: string]: any } | - | Inline style of the on icon. |
-| iconOffClass | string | - | Style class of the off icon. |
+| iconOffClass | IconValue | - | Icon of an unselected star: a CSS class such as  `pi pi-heart` , or an icon of  `@exhaustive-ui/icons`  such as  `heart` , drawn inline as an svg. |
 | iconOffStyle | { [klass: string]: any } | - | Inline style of the off icon. |
 | autofocus | boolean | - | When present, it specifies that the component should automatically get focus on load. |
 

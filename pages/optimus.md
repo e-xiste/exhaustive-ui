@@ -40,7 +40,7 @@ In every `package.json` of the workspace, each package is replaced by its counte
 
 - `@openng/optimus-ui` becomes `@exhaustive-ui/core`
 - `@openng/optimus-ui-themes`, `-tailwindcss`, `-locale`, `-styled`, `-styles`, `-utils` and `-motion` become `@exhaustive-ui/themes`, `tailwindcss`, `locale`, `styled`, `styles`, `utils` and `motion`
-- `@openng/icons` stays: ExhaustiveUI uses the same icon set.
+- `@openng/icons` stays: ExhaustiveUI uses the same icon set. To move to the SVG icons of `@exhaustive-ui/icons` afterwards, see Migrating from the icon font .
 
 ### TypeScript
 

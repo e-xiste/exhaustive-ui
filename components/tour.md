@@ -11,17 +11,18 @@ import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
+import { cog, play, plus } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col gap-6">
             <div class="flex flex-wrap items-center gap-2 p-3 border border-surface rounded-border">
-                <p-button id="tour-basic-new" label="New" icon="pi pi-plus" size="small" />
+                <p-button id="tour-basic-new" label="New" [icon]="plus" size="small" />
                 <input id="tour-basic-search" pInputText placeholder="Search" aria-label="Search" class="flex-1 min-w-40" />
-                <p-button id="tour-basic-settings" icon="pi pi-cog" severity="secondary" size="small" ariaLabel="Settings" />
+                <p-button id="tour-basic-settings" [icon]="cog" severity="secondary" size="small" ariaLabel="Settings" />
             </div>
             <div class="flex justify-center">
-                <p-button label="Start the tour" icon="pi pi-play" (onClick)="visible = true" />
+                <p-button label="Start the tour" [icon]="play" (onClick)="visible = true" />
             </div>
             <p-tour [steps]="steps" [(visible)]="visible" />
         </div>
@@ -30,6 +31,10 @@ import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
     imports: [TourModule, ButtonModule, InputTextModule]
 })
 export class TourBasicDemo {
+    plus = plus;
+    cog = cog;
+    play = play;
+
     visible = false;
 
     steps: TourStep[] = [
@@ -48,12 +53,13 @@ The card is displayed below the target by default. The placement of the tour, or
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
+import { play } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-6">
             <div id="tour-placement-target" class="flex items-center justify-center w-40 h-24 rounded-border bg-primary text-primary-contrast font-semibold">Target</div>
-            <p-button label="Show the placements" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button label="Show the placements" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible" />
         </div>
     `,
@@ -61,6 +67,8 @@ import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
     imports: [TourModule, ButtonModule]
 })
 export class TourPlacementDemo {
+    play = play;
+
     visible = false;
 
     steps: TourStep[] = [
@@ -81,12 +89,13 @@ A step without target is displayed in the middle of the screen, for a welcome or
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
+import { play, user } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-6">
-            <p-button id="tour-centered-profile" label="Your profile" icon="pi pi-user" severity="secondary" />
-            <p-button label="Start the tour" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button id="tour-centered-profile" label="Your profile" [icon]="user" severity="secondary" />
+            <p-button label="Start the tour" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible" />
         </div>
     `,
@@ -94,6 +103,9 @@ import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
     imports: [TourModule, ButtonModule]
 })
 export class TourCenteredDemo {
+    user = user;
+    play = play;
+
     visible = false;
 
     steps: TourStep[] = [
@@ -113,20 +125,22 @@ The step template replaces the whole card. It receives the step, its index , the
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
+import { arrowLeft, calendar as calendarIcon, inbox as inboxIcon, play } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-6">
             <div class="flex gap-2">
-                <p-button id="tour-template-inbox" label="Inbox" icon="pi pi-inbox" severity="secondary" />
-                <p-button id="tour-template-calendar" label="Calendar" icon="pi pi-calendar" severity="secondary" />
+                <p-button id="tour-template-inbox" label="Inbox" [icon]="inboxIcon" severity="secondary" />
+                <p-button id="tour-template-calendar" label="Calendar" [icon]="calendarIcon" severity="secondary" />
             </div>
-            <p-button label="Start the tour" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button label="Start the tour" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible">
                 <ng-template #step let-step let-index="index" let-total="total" let-first="first" let-last="last" let-next="next" let-prev="prev" let-close="close" let-titleId="titleId" let-contentId="contentId">
                     <div class="flex items-center gap-3">
                         <span class="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-primary-contrast">
-                            <i [class]="step.data.icon" aria-hidden="true"></i>
+                            <svg pIcon [icon]="step.data.icon" aria-hidden="true"></svg>
                         </span>
                         <div class="flex flex-col">
                             <span class="text-sm text-muted-color">Step {{ index + 1 }} of {{ total }}</span>
@@ -138,7 +152,7 @@ import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
                         <p-button label="Skip" severity="secondary" [text]="true" size="small" (onClick)="close()" />
                         <div class="flex gap-2">
                             @if (!first) {
-                                <p-button icon="pi pi-arrow-left" severity="secondary" [outlined]="true" size="small" ariaLabel="Back" (onClick)="prev()" />
+                                <p-button [icon]="arrowLeft" severity="secondary" [outlined]="true" size="small" ariaLabel="Back" (onClick)="prev()" />
                             }
                             <p-button [label]="last ? 'Start working' : 'Continue'" size="small" (onClick)="next()" />
                         </div>
@@ -148,14 +162,19 @@ import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
         </div>
     `,
     standalone: true,
-    imports: [TourModule, ButtonModule]
+    imports: [SvgIcon, TourModule, ButtonModule]
 })
 export class TourTemplateDemo {
+    inboxIcon = inboxIcon;
+    calendarIcon = calendarIcon;
+    play = play;
+    arrowLeft = arrowLeft;
+
     visible = false;
 
     steps: TourStep[] = [
-        { target: '#tour-template-inbox', title: 'Your inbox', content: 'Messages from your team and your clients land here.', data: { icon: 'pi pi-inbox' } },
-        { target: '#tour-template-calendar', title: 'Your calendar', content: 'Meetings and deadlines, synchronized with your agenda.', data: { icon: 'pi pi-calendar' } }
+        { target: '#tour-template-inbox', title: 'Your inbox', content: 'Messages from your team and your clients land here.', data: { icon: inboxIcon } },
+        { target: '#tour-template-calendar', title: 'Your calendar', content: 'Meetings and deadlines, synchronized with your agenda.', data: { icon: calendarIcon } }
     ];
 }
 ```
@@ -219,12 +238,13 @@ import { FormsModule } from '@angular/forms';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
+import { play } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-6">
             <input id="tour-nomask-name" pInputText [(ngModel)]="name" placeholder="Project name" aria-label="Project name" />
-            <p-button label="Show the hint" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button label="Show the hint" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible" [mask]="false" />
         </div>
     `,
@@ -232,6 +252,8 @@ import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
     imports: [TourModule, ButtonModule, InputTextModule, FormsModule]
 })
 export class TourWithoutmaskDemo {
+    play = play;
+
     visible = false;
 
     name = '';
@@ -248,15 +270,16 @@ spotlightPadding and spotlightRadius size the cut-out around the target, in pixe
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
+import { heart, play } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-6">
             <div class="flex gap-6 items-center">
-                <p-button id="tour-spotlight-round" icon="pi pi-heart" [rounded]="true" ariaLabel="Favorite" />
+                <p-button id="tour-spotlight-round" [icon]="heart" [rounded]="true" ariaLabel="Favorite" />
                 <p-button id="tour-spotlight-locked" label="Delete account" severity="danger" (onClick)="deleted = deleted + 1" />
             </div>
-            <p-button label="Start the tour" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button label="Start the tour" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible" [dismissableMask]="true" />
         </div>
     `,
@@ -264,6 +287,9 @@ import { TourModule, TourStep } from '@exhaustive-ui/core/tour';
     imports: [TourModule, ButtonModule]
 })
 export class TourSpotlightDemo {
+    heart = heart;
+    play = play;
+
     visible = false;
 
     deleted = 0;
@@ -283,12 +309,13 @@ Every text of the component, screen reader announcements included, can be replac
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TourLabels, TourModule, TourStep } from '@exhaustive-ui/core/tour';
+import { play, shareAlt } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-6">
-            <p-button id="tour-labels-share" label="Partager" icon="pi pi-share-alt" severity="secondary" />
-            <p-button label="Lancer la visite" icon="pi pi-play" (onClick)="visible = true" />
+            <p-button id="tour-labels-share" label="Partager" [icon]="shareAlt" severity="secondary" />
+            <p-button label="Lancer la visite" [icon]="play" (onClick)="visible = true" />
             <p-tour [steps]="steps" [(visible)]="visible" [labels]="labels" />
         </div>
     `,
@@ -296,6 +323,9 @@ import { TourLabels, TourModule, TourStep } from '@exhaustive-ui/core/tour';
     imports: [TourModule, ButtonModule]
 })
 export class TourLabelsDemo {
+    shareAlt = shareAlt;
+    play = play;
+
     visible = false;
 
     labels: Partial<TourLabels> = {

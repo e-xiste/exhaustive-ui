@@ -10,6 +10,7 @@ PanelMenu requires a collection of menuitems as its model .
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { PanelMenu } from '@exhaustive-ui/core/panelmenu';
+import { checkCircle, cloud, cloudDownload, cloudUpload, desktop, file, filePdf, image, mobile, refresh, stop, tablet, users } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -27,39 +28,39 @@ export class PanelmenuBasicDemo implements OnInit {
         this.items = [
             {
                 label: 'Files',
-                icon: 'pi pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'Documents',
-                        icon: 'pi pi-file',
+                        icon: file,
                         items: [
                             {
                                 label: 'Invoices',
-                                icon: 'pi pi-file-pdf',
+                                icon: filePdf,
                                 items: [
                                     {
                                         label: 'Pending',
-                                        icon: 'pi pi-stop'
+                                        icon: stop
                                     },
                                     {
                                         label: 'Paid',
-                                        icon: 'pi pi-check-circle'
+                                        icon: checkCircle
                                     }
                                 ]
                             },
                             {
                                 label: 'Clients',
-                                icon: 'pi pi-users'
+                                icon: users
                             }
                         ]
                     },
                     {
                         label: 'Images',
-                        icon: 'pi pi-image',
+                        icon: image,
                         items: [
                             {
                                 label: 'Logos',
-                                icon: 'pi pi-image'
+                                icon: image
                             }
                         ]
                     }
@@ -67,37 +68,37 @@ export class PanelmenuBasicDemo implements OnInit {
             },
             {
                 label: 'Cloud',
-                icon: 'pi pi-cloud',
+                icon: cloud,
                 items: [
                     {
                         label: 'Upload',
-                        icon: 'pi pi-cloud-upload'
+                        icon: cloudUpload
                     },
                     {
                         label: 'Download',
-                        icon: 'pi pi-cloud-download'
+                        icon: cloudDownload
                     },
                     {
                         label: 'Sync',
-                        icon: 'pi pi-refresh'
+                        icon: refresh
                     }
                 ]
             },
             {
                 label: 'Devices',
-                icon: 'pi pi-desktop',
+                icon: desktop,
                 items: [
                     {
                         label: 'Phone',
-                        icon: 'pi pi-mobile'
+                        icon: mobile
                     },
                     {
                         label: 'Desktop',
-                        icon: 'pi pi-desktop'
+                        icon: desktop
                     },
                     {
                         label: 'Tablet',
-                        icon: 'pi pi-tablet'
+                        icon: tablet
                     }
                 ]
             }
@@ -114,6 +115,7 @@ Only one single root menuitem can be active by default, enable multiple property
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { PanelMenu } from '@exhaustive-ui/core/panelmenu';
+import { checkCircle, cloud, cloudDownload, cloudUpload, desktop, file, filePdf, image, mobile, refresh, stop, tablet, users } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -131,39 +133,39 @@ export class PanelmenuMultipleDemo implements OnInit {
         this.items = [
             {
                 label: 'Files',
-                icon: 'pi pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'Documents',
-                        icon: 'pi pi-file',
+                        icon: file,
                         items: [
                             {
                                 label: 'Invoices',
-                                icon: 'pi pi-file-pdf',
+                                icon: filePdf,
                                 items: [
                                     {
                                         label: 'Pending',
-                                        icon: 'pi pi-stop'
+                                        icon: stop
                                     },
                                     {
                                         label: 'Paid',
-                                        icon: 'pi pi-check-circle'
+                                        icon: checkCircle
                                     }
                                 ]
                             },
                             {
                                 label: 'Clients',
-                                icon: 'pi pi-users'
+                                icon: users
                             }
                         ]
                     },
                     {
                         label: 'Images',
-                        icon: 'pi pi-image',
+                        icon: image,
                         items: [
                             {
                                 label: 'Logos',
-                                icon: 'pi pi-image'
+                                icon: image
                             }
                         ]
                     }
@@ -171,37 +173,37 @@ export class PanelmenuMultipleDemo implements OnInit {
             },
             {
                 label: 'Cloud',
-                icon: 'pi pi-cloud',
+                icon: cloud,
                 items: [
                     {
                         label: 'Upload',
-                        icon: 'pi pi-cloud-upload'
+                        icon: cloudUpload
                     },
                     {
                         label: 'Download',
-                        icon: 'pi pi-cloud-download'
+                        icon: cloudDownload
                     },
                     {
                         label: 'Sync',
-                        icon: 'pi pi-refresh'
+                        icon: refresh
                     }
                 ]
             },
             {
                 label: 'Devices',
-                icon: 'pi pi-desktop',
+                icon: desktop,
                 items: [
                     {
                         label: 'Phone',
-                        icon: 'pi pi-mobile'
+                        icon: mobile
                     },
                     {
                         label: 'Desktop',
-                        icon: 'pi pi-desktop'
+                        icon: desktop
                     },
                     {
                         label: 'Tablet',
-                        icon: 'pi pi-tablet'
+                        icon: tablet
                     }
                 ]
             }
@@ -219,6 +221,7 @@ import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { PanelMenu } from '@exhaustive-ui/core/panelmenu';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { calendar, server, users } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -238,7 +241,7 @@ export class PanelmenuControlledDemo implements OnInit {
             {
                 key: '0',
                 label: 'Users',
-                icon: 'pi pi-users',
+                icon: users,
                 items: [
                     {
                         key: '0_1',
@@ -263,7 +266,7 @@ export class PanelmenuControlledDemo implements OnInit {
             {
                 key: '1',
                 label: 'Tasks',
-                icon: 'pi pi-server',
+                icon: server,
                 items: [
                     {
                         key: '1_0',
@@ -282,7 +285,7 @@ export class PanelmenuControlledDemo implements OnInit {
             {
                 key: '2',
                 label: 'Calendar',
-                icon: 'pi pi-calendar',
+                icon: calendar,
                 items: [
                     {
                         key: '2_0',
@@ -333,6 +336,8 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { PanelMenu } from '@exhaustive-ui/core/panelmenu';
 import { Ripple } from '@exhaustive-ui/core/ripple';
+import { chartBar, chartLine, cog, envelope, fileEdit, inbox, list, send, shield, trash, user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -340,7 +345,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
             <p-panel-menu [model]="items" class="w-full md:w-80">
                 <ng-template #item let-item>
                     <a pRipple class="flex items-center px-4 py-2 cursor-pointer group">
-                        <i [class]="item.icon + ' text-primary group-hover:text-inherit'"></i>
+                        <svg pIcon [icon]="item.icon" class="text-primary group-hover:text-inherit"></svg>
                         <span class="ms-2">{{ item.label }}</span>
                         <p-badge *ngIf="item.badge" class="ms-auto" [value]="item.badge" />
                         <span *ngIf="item.shortcut" class="ms-auto border border-surface rounded-sm bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
@@ -350,7 +355,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, PanelMenu, BadgeModule, Ripple]
+    imports: [SvgIcon, CommonModule, PanelMenu, BadgeModule, Ripple]
 })
 export class PanelmenuTemplateDemo implements OnInit {
     items: MenuItem[];
@@ -359,61 +364,61 @@ export class PanelmenuTemplateDemo implements OnInit {
         this.items = [
             {
                 label: 'Mail',
-                icon: 'pi pi-envelope',
+                icon: envelope,
                 badge: '5',
                 items: [
                     {
                         label: 'Compose',
-                        icon: 'pi pi-file-edit',
+                        icon: fileEdit,
                         shortcut: '⌘+N'
                     },
                     {
                         label: 'Inbox',
-                        icon: 'pi pi-inbox',
+                        icon: inbox,
                         badge: '5'
                     },
                     {
                         label: 'Sent',
-                        icon: 'pi pi-send',
+                        icon: send,
                         shortcut: '⌘+S'
                     },
                     {
                         label: 'Trash',
-                        icon: 'pi pi-trash',
+                        icon: trash,
                         shortcut: '⌘+T'
                     }
                 ]
             },
             {
                 label: 'Reports',
-                icon: 'pi pi-chart-bar',
+                icon: chartBar,
                 shortcut: '⌘+R',
                 items: [
                     {
                         label: 'Sales',
-                        icon: 'pi pi-chart-line',
+                        icon: chartLine,
                         badge: '3'
                     },
                     {
                         label: 'Products',
-                        icon: 'pi pi-list',
+                        icon: list,
                         badge: '6'
                     }
                 ]
             },
             {
                 label: 'Profile',
-                icon: 'pi pi-user',
+                icon: user,
                 shortcut: '⌘+W',
                 items: [
                     {
                         label: 'Settings',
-                        icon: 'pi pi-cog',
+                        icon: cog,
                         shortcut: '⌘+O'
                     },
                     {
                         label: 'Privacy',
-                        icon: 'pi pi-shield',
+                        icon: shield,
                         shortcut: '⌘+P'
                     }
                 ]
@@ -451,6 +456,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { PanelMenu } from '@exhaustive-ui/core/panelmenu';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { cloud as cloudIcon, cloudDownload, cloudUpload, file, plus, print, search, signOut } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -472,18 +478,18 @@ export class PanelmenuCommandDemo implements OnInit {
         this.items = [
             {
                 label: 'Files',
-                icon: 'pi pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus',
+                        icon: plus,
                         command: () => {
                             this.messageService.add({ severity: 'success', summary: 'Success', detail: 'File created', life: 3000 });
                         }
                     },
                     {
                         label: 'Search',
-                        icon: 'pi pi-search',
+                        icon: search,
                         command: () => {
                             this.messageService.add({
                                 severity: 'warn',
@@ -495,7 +501,7 @@ export class PanelmenuCommandDemo implements OnInit {
                     },
                     {
                         label: 'Print',
-                        icon: 'pi pi-print',
+                        icon: print,
                         command: () => {
                             this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No printer connected', life: 3000 });
                         }
@@ -504,11 +510,11 @@ export class PanelmenuCommandDemo implements OnInit {
             },
             {
                 label: 'Sync',
-                icon: 'pi pi-cloud',
+                icon: cloudIcon,
                 items: [
                     {
                         label: 'Import',
-                        icon: 'pi pi-cloud-download',
+                        icon: cloudDownload,
                         command: () => {
                             this.messageService.add({
                                 severity: 'info',
@@ -520,7 +526,7 @@ export class PanelmenuCommandDemo implements OnInit {
                     },
                     {
                         label: 'Export',
-                        icon: 'pi pi-cloud-upload',
+                        icon: cloudUpload,
                         command: () => {
                             this.messageService.add({ severity: 'info', summary: 'Shared', detail: 'Exported to cloud', life: 3000 });
                         }
@@ -529,7 +535,7 @@ export class PanelmenuCommandDemo implements OnInit {
             },
             {
                 label: 'Sign Out',
-                icon: 'pi pi-sign-out',
+                icon: signOut,
                 command: () => {
                     this.messageService.add({ severity: 'info', summary: 'Signed out', detail: 'User logged out', life: 3000 });
                 }
@@ -548,6 +554,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { PanelMenu } from '@exhaustive-ui/core/panelmenu';
+import { bookmark, eraser, heart, home, link, palette, star } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -568,39 +575,39 @@ export class PanelmenuRouterDemo implements OnInit {
         this.items = [
             {
                 label: 'Router',
-                icon: 'pi pi-palette',
+                icon: palette,
                 items: [
                     {
                         label: 'Installation',
-                        icon: 'pi pi-eraser',
+                        icon: eraser,
                         routerLink: '/installation'
                     },
                     {
                         label: 'Configuration',
-                        icon: 'pi pi-heart',
+                        icon: heart,
                         routerLink: '/configuration'
                     }
                 ]
             },
             {
                 label: 'Programmatic',
-                icon: 'pi pi-link',
+                icon: link,
                 command: () => {
                     this.router.navigate(['/installation']);
                 }
             },
             {
                 label: 'External',
-                icon: 'pi pi-home',
+                icon: home,
                 items: [
                     {
                         label: 'Angular',
-                        icon: 'pi pi-star',
+                        icon: star,
                         url: 'https://angular.io/'
                     },
                     {
                         label: 'Vite.js',
-                        icon: 'pi pi-bookmark',
+                        icon: bookmark,
                         url: 'https://vitejs.dev/'
                     }
                 ]

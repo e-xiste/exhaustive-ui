@@ -58,6 +58,7 @@ Icons can be displayed next to the labels instead of the default marker.
 ```typescript
 import { Component } from '@angular/core';
 import { MeterGroupModule } from '@exhaustive-ui/core/metergroup';
+import { cog, image, inbox, table } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -70,10 +71,10 @@ import { MeterGroupModule } from '@exhaustive-ui/core/metergroup';
 })
 export class MetergroupIconDemo {
     value = [
-        { label: 'Apps', color: '#34d399', value: 16, icon: 'pi pi-table' },
-        { label: 'Messages', color: '#fbbf24', value: 8, icon: 'pi pi-inbox' },
-        { label: 'Media', color: '#60a5fa', value: 24, icon: 'pi pi-image' },
-        { label: 'System', color: '#c084fc', value: 10, icon: 'pi pi-cog' }
+        { label: 'Apps', color: '#34d399', value: 16, icon: table },
+        { label: 'Messages', color: '#fbbf24', value: 8, icon: inbox },
+        { label: 'Media', color: '#60a5fa', value: 24, icon: image },
+        { label: 'System', color: '#c084fc', value: 10, icon: cog }
     ];
 }
 ```
@@ -169,6 +170,8 @@ import { CommonModule } from '@angular/common';
 import { MeterGroupModule } from '@exhaustive-ui/core/metergroup';
 import { CardModule } from '@exhaustive-ui/core/card';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { cog, image, inbox, table } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -184,7 +187,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
                                         <span class="font-bold text-lg">{{ meterItem.value }}%</span>
                                     </div>
                                     <span class="w-8 h-8 rounded-full inline-flex justify-center items-center text-center" [style]="{ 'background-color': meterItem.color1, color: '#ffffff' }">
-                                        <i [class]="meterItem.icon"></i>
+                                        <svg pIcon [icon]="meterItem.icon"></svg>
                                     </span>
                                 </div>
                             </p-card>
@@ -211,14 +214,14 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, MeterGroupModule, CardModule, ButtonModule]
+    imports: [SvgIcon, CommonModule, MeterGroupModule, CardModule, ButtonModule]
 })
 export class MetergroupTemplateDemo {
     value = [
-        { label: 'Apps', color1: '#34d399', color2: '#fbbf24', value: 25, icon: 'pi pi-table' },
-        { label: 'Messages', color1: '#fbbf24', color2: '#60a5fa', value: 15, icon: 'pi pi-inbox' },
-        { label: 'Media', color1: '#60a5fa', color2: '#c084fc', value: 20, icon: 'pi pi-image' },
-        { label: 'System', color1: '#c084fc', color2: '#c084fc', value: 10, icon: 'pi pi-cog' }
+        { label: 'Apps', color1: '#34d399', color2: '#fbbf24', value: 25, icon: table },
+        { label: 'Messages', color1: '#fbbf24', color2: '#60a5fa', value: 15, icon: inbox },
+        { label: 'Media', color1: '#60a5fa', color2: '#c084fc', value: 20, icon: image },
+        { label: 'System', color1: '#c084fc', color2: '#c084fc', value: 10, icon: cog }
     ];
 }
 ```

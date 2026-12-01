@@ -14,6 +14,8 @@ import { InputGroupAddonModule } from '@exhaustive-ui/core/inputgroupaddon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { InputNumberModule } from '@exhaustive-ui/core/inputnumber';
 import { SelectModule } from '@exhaustive-ui/core/select';
+import { map, user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface City {
     name: string;
@@ -25,7 +27,7 @@ interface City {
         <div class="card grid grid-cols-1 md:grid-cols-2 gap-4">
             <p-input-group>
                 <p-input-group-addon>
-                    <i class="pi pi-user"></i>
+                    <svg pIcon [icon]="user"></svg>
                 </p-input-group-addon>
                 <input pInputText [(ngModel)]="text1" placeholder="Username" />
             </p-input-group>
@@ -40,16 +42,19 @@ interface City {
             </p-input-group>
             <p-input-group>
                 <p-input-group-addon>
-                    <i class="pi pi-map"></i>
+                    <svg pIcon [icon]="map"></svg>
                 </p-input-group-addon>
                 <p-select [(ngModel)]="selectedCity" [options]="cities" optionLabel="name" placeholder="City" />
             </p-input-group>
         </div>
     `,
     standalone: true,
-    imports: [FormsModule, InputGroupModule, InputGroupAddonModule, InputTextModule, InputNumberModule, SelectModule]
+    imports: [SvgIcon, FormsModule, InputGroupModule, InputGroupAddonModule, InputTextModule, InputNumberModule, SelectModule]
 })
 export class InputgroupBasicDemo {
+    user = user;
+    map = map;
+
     text1: string | undefined;
 
     text2: string | undefined;
@@ -77,16 +82,18 @@ import { Component } from '@angular/core';
 import { InputGroupModule } from '@exhaustive-ui/core/inputgroup';
 import { InputGroupAddonModule } from '@exhaustive-ui/core/inputgroupaddon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { clock, starSolid } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex justify-center">
             <p-input-group class="w-full md:w-120!">
                 <p-input-group-addon>
-                    <i class="pi pi-clock"></i>
+                    <svg pIcon [icon]="clock"></svg>
                 </p-input-group-addon>
                 <p-input-group-addon>
-                    <i class="pi pi-star-fill"></i>
+                    <svg pIcon [icon]="starSolid"></svg>
                 </p-input-group-addon>
                 <input type="text" pInputText placeholder="Price" />
                 <p-input-group-addon>$</p-input-group-addon>
@@ -95,9 +102,11 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
         </div>
     `,
     standalone: true,
-    imports: [InputGroupModule, InputGroupAddonModule, InputTextModule]
+    imports: [SvgIcon, InputGroupModule, InputGroupAddonModule, InputTextModule]
 })
 export class InputgroupMultipleDemo {
+    clock = clock;
+    starSolid = starSolid;
 }
 ```
 
@@ -113,6 +122,7 @@ import { InputGroupAddonModule } from '@exhaustive-ui/core/inputgroupaddon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { MenuModule } from '@exhaustive-ui/core/menu';
+import { check, search, times } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -124,17 +134,17 @@ import { MenuModule } from '@exhaustive-ui/core/menu';
             <p-input-group>
                 <input pInputText placeholder="Keyword" />
                 <p-input-group-addon>
-                    <p-button icon="pi pi-search" ariaLabel="Search options" severity="secondary" variant="text" (click)="menu.toggle($event)" />
+                    <p-button [icon]="search" ariaLabel="Search options" severity="secondary" variant="text" (click)="menu.toggle($event)" />
                 </p-input-group-addon>
             </p-input-group>
             <p-menu #menu [model]="items" popup styleClass="min-w-fit!" />
             <p-input-group>
                 <p-input-group-addon>
-                    <p-button icon="pi pi-check" ariaLabel="Vote yes" severity="secondary" />
+                    <p-button [icon]="check" ariaLabel="Vote yes" severity="secondary" />
                 </p-input-group-addon>
                 <input pInputText placeholder="Vote" />
                 <p-input-group-addon>
-                    <p-button icon="pi pi-times" ariaLabel="Vote no" severity="secondary" />
+                    <p-button [icon]="times" ariaLabel="Vote no" severity="secondary" />
                 </p-input-group-addon>
             </p-input-group>
         </div>
@@ -143,6 +153,10 @@ import { MenuModule } from '@exhaustive-ui/core/menu';
     imports: [InputGroupModule, InputGroupAddonModule, InputTextModule, ButtonModule, MenuModule]
 })
 export class InputgroupButtonDemo {
+    search = search;
+    check = check;
+    times = times;
+
     items: MenuItem[] | undefined;
 
     ngOnInit() {
@@ -208,13 +222,15 @@ import { InputGroupModule } from '@exhaustive-ui/core/inputgroup';
 import { InputGroupAddonModule } from '@exhaustive-ui/core/inputgroupaddon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { FloatLabelModule } from '@exhaustive-ui/core/floatlabel';
+import { user } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex flex-col md:items-end md:flex-row gap-4">
             <p-input-group>
                 <p-input-group-addon>
-                    <i class="pi pi-user"></i>
+                    <svg pIcon [icon]="user"></svg>
                 </p-input-group-addon>
                 <p-float-label>
                     <input pInputText id="over_label" [(ngModel)]="value1" />
@@ -239,9 +255,11 @@ import { FloatLabelModule } from '@exhaustive-ui/core/floatlabel';
         </div>
     `,
     standalone: true,
-    imports: [FormsModule, RouterModule, InputGroupModule, InputGroupAddonModule, InputTextModule, FloatLabelModule]
+    imports: [SvgIcon, FormsModule, RouterModule, InputGroupModule, InputGroupAddonModule, InputTextModule, FloatLabelModule]
 })
 export class InputgroupFloatlabelDemo {
+    user = user;
+
     value1: string | undefined;
 
     value2: string | undefined;
@@ -262,13 +280,15 @@ import { InputGroupModule } from '@exhaustive-ui/core/inputgroup';
 import { InputGroupAddonModule } from '@exhaustive-ui/core/inputgroupaddon';
 import { InputNumberModule } from '@exhaustive-ui/core/inputnumber';
 import { IftaLabelModule } from '@exhaustive-ui/core/iftalabel';
+import { shoppingCart } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex justify-center">
             <p-input-group class="md:w-80!">
                 <p-input-group-addon>
-                    <i class="pi pi-shopping-cart"></i>
+                    <svg pIcon [icon]="shoppingCart"></svg>
                 </p-input-group-addon>
                 <p-ifta-label>
                     <p-input-number [(ngModel)]="value" inputId="price" mode="currency" currency="USD" locale="en-US" />
@@ -278,9 +298,11 @@ import { IftaLabelModule } from '@exhaustive-ui/core/iftalabel';
         </div>
     `,
     standalone: true,
-    imports: [FormsModule, RouterModule, InputGroupModule, InputGroupAddonModule, InputNumberModule, IftaLabelModule]
+    imports: [SvgIcon, FormsModule, RouterModule, InputGroupModule, InputGroupAddonModule, InputNumberModule, IftaLabelModule]
 })
 export class InputgroupIftalabelDemo {
+    shoppingCart = shoppingCart;
+
     value: number = 10;
 }
 ```

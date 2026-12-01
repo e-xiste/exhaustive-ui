@@ -10,6 +10,7 @@ Breadcrumb provides contextual information about page hierarchy.
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { BreadcrumbModule } from '@exhaustive-ui/core/breadcrumb';
+import { home as homeIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -28,7 +29,7 @@ export class BreadcrumbBasicDemo implements OnInit {
     ngOnInit() {
         this.items = [{ label: 'Electronics' }, { label: 'Computer' }, { label: 'Accessories' }, { label: 'Keyboard' }, { label: 'Wireless' }];
 
-        this.home = { icon: 'pi pi-home' };
+        this.home = { icon: homeIcon };
     }
 }
 ```
@@ -42,6 +43,8 @@ import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { BreadcrumbModule } from '@exhaustive-ui/core/breadcrumb';
+import { book, calculator, home as homeIcon, shoppingBag, sitemap, wallet } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -49,7 +52,7 @@ import { BreadcrumbModule } from '@exhaustive-ui/core/breadcrumb';
             <p-breadcrumb [model]="items" [home]="home">
                 <ng-template #item let-item>
                     <a class="cursor-pointer" [routerLink]="item.url">
-                        <i [class]="item.icon"></i>
+                        <svg pIcon [icon]="item.icon"></svg>
                     </a>
                 </ng-template>
                 <ng-template #separator> / </ng-template>
@@ -57,7 +60,7 @@ import { BreadcrumbModule } from '@exhaustive-ui/core/breadcrumb';
         </div>
     `,
     standalone: true,
-    imports: [BreadcrumbModule, RouterModule]
+    imports: [SvgIcon, BreadcrumbModule, RouterModule]
 })
 export class BreadcrumbTemplateDemo implements OnInit {
     items: MenuItem[] | undefined;
@@ -65,9 +68,9 @@ export class BreadcrumbTemplateDemo implements OnInit {
     home: MenuItem | undefined;
 
     ngOnInit() {
-        this.items = [{ icon: 'pi pi-sitemap' }, { icon: 'pi pi-book' }, { icon: 'pi pi-wallet' }, { icon: 'pi pi-shopping-bag' }, { icon: 'pi pi-calculator' }];
+        this.items = [{ icon: sitemap }, { icon: book }, { icon: wallet }, { icon: shoppingBag }, { icon: calculator }];
 
-        this.home = { icon: 'pi pi-home' };
+        this.home = { icon: homeIcon };
     }
 }
 ```
@@ -80,6 +83,7 @@ Menu items support navigation via routerLink, programmatic routing using command
 import { Component } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { BreadcrumbModule } from '@exhaustive-ui/core/breadcrumb';
+import { home as homeIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -93,7 +97,7 @@ import { BreadcrumbModule } from '@exhaustive-ui/core/breadcrumb';
 export class BreadcrumbRouterDemo {
     items: MenuItem[] = [{ label: 'Components' }, { label: 'Form' }, { label: 'InputText', routerLink: '/inputtext' }];
 
-    home: MenuItem = { icon: 'pi pi-home', routerLink: '/' };
+    home: MenuItem = { icon: homeIcon, routerLink: '/' };
 }
 ```
 

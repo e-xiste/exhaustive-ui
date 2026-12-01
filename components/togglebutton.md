@@ -33,17 +33,23 @@ Icons and Labels can be customized using onLabel , offLabel , onIcon and offIcon
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ToggleButtonModule } from '@exhaustive-ui/core/togglebutton';
+import { check, lock, lockOpen, times } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center">
-            <p-toggle-button [(ngModel)]="checked" onLabel="Locked" offLabel="Unlocked" onIcon="pi pi-check" offIcon="pi pi-times" onIcon="pi pi-lock" offIcon="pi pi-lock-open" class="w-36" ariaLabel="Do you confirm" />
+            <p-toggle-button [(ngModel)]="checked" onLabel="Locked" offLabel="Unlocked" [onIcon]="check" [offIcon]="times" [onIcon]="lock" [offIcon]="lockOpen" class="w-36" ariaLabel="Do you confirm" />
         </div>
     `,
     standalone: true,
     imports: [FormsModule, ToggleButtonModule]
 })
 export class TogglebuttonCustomizedDemo {
+    check = check;
+    times = times;
+    lock = lock;
+    lockOpen = lockOpen;
+
     checked: boolean = false;
 }
 ```
@@ -108,17 +114,21 @@ When disabled is present, the element cannot be edited and focused.
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ToggleButtonModule } from '@exhaustive-ui/core/togglebutton';
+import { check, times } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center">
-            <p-toggle-button disabled="true" onIcon="pi pi-check" offIcon="pi pi-times" [(ngModel)]="checked" onLabel="Yes" offLabel="No" class="w-full sm:w-40" ariaLabel="Confirmation" />
+            <p-toggle-button disabled="true" [onIcon]="check" [offIcon]="times" [(ngModel)]="checked" onLabel="Yes" offLabel="No" class="w-full sm:w-40" ariaLabel="Confirmation" />
         </div>
     `,
     standalone: true,
     imports: [FormsModule, ToggleButtonModule]
 })
 export class TogglebuttonDisabledDemo {
+    check = check;
+    times = times;
+
     checked: boolean = false;
 }
 ```
@@ -131,17 +141,21 @@ The invalid state is applied using the ⁠invalid property to indicate failed va
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ToggleButtonModule } from '@exhaustive-ui/core/togglebutton';
+import { check, times } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center">
-            <p-toggle-button [(ngModel)]="checked" onIcon="pi pi-check" offIcon="pi pi-times" [invalid]="!checked" class="w-full sm:w-40" aria-label="Confirmation" />
+            <p-toggle-button [(ngModel)]="checked" [onIcon]="check" [offIcon]="times" [invalid]="!checked" class="w-full sm:w-40" aria-label="Confirmation" />
         </div>
     `,
     standalone: true,
     imports: [FormsModule, ToggleButtonModule]
 })
 export class TogglebuttonInvalidDemo {
+    check = check;
+    times = times;
+
     checked: boolean = false;
 }
 ```
@@ -334,8 +348,8 @@ ToggleButton is used to select a boolean value using a button.
 | name | string | undefined | When present, it specifies that the name of the input. |
 | onLabel | string | 'Yes' | Label for the on state. |
 | offLabel | string | 'No' | Label for the off state. |
-| onIcon | string | - | Icon for the on state. |
-| offIcon | string | - | Icon for the off state. |
+| onIcon | IconValue | - | Icon for the on state: a CSS class such as  `pi pi-check` , or an icon of  `@exhaustive-ui/icons`  such as  `check` , drawn inline as an svg. |
+| offIcon | IconValue | - | Icon for the off state: a CSS class such as  `pi pi-times` , or an icon of  `@exhaustive-ui/icons`  such as  `x` , drawn inline as an svg. |
 | ariaLabel | string | - | Defines a string that labels the input for accessibility. |
 | ariaLabelledBy | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
 | tabindex | number | 0 | Index of the element in tabbing order. |

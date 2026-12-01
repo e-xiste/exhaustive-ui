@@ -10,6 +10,7 @@ Menubar requires nested menuitems as its model.
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { MenubarModule } from '@exhaustive-ui/core/menubar';
+import { bolt, envelope, home, palette, pencil, search, server, star } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -27,39 +28,39 @@ export class MenubarBasicDemo implements OnInit {
         this.items = [
             {
                 label: 'Home',
-                icon: 'pi pi-home'
+                icon: home
             },
             {
                 label: 'Features',
-                icon: 'pi pi-star'
+                icon: star
             },
             {
                 label: 'Projects',
-                icon: 'pi pi-search',
+                icon: search,
                 items: [
                     {
                         label: 'Components',
-                        icon: 'pi pi-bolt'
+                        icon: bolt
                     },
                     {
                         label: 'Blocks',
-                        icon: 'pi pi-server'
+                        icon: server
                     },
                     {
                         label: 'UI Kit',
-                        icon: 'pi pi-pencil'
+                        icon: pencil
                     },
                     {
                         label: 'Templates',
-                        icon: 'pi pi-palette',
+                        icon: palette,
                         items: [
                             {
                                 label: 'Apollo',
-                                icon: 'pi pi-palette'
+                                icon: palette
                             },
                             {
                                 label: 'Ultima',
-                                icon: 'pi pi-palette'
+                                icon: palette
                             }
                         ]
                     }
@@ -67,7 +68,7 @@ export class MenubarBasicDemo implements OnInit {
             },
             {
                 label: 'Contact',
-                icon: 'pi pi-envelope'
+                icon: envelope
             }
         ];
     }
@@ -87,6 +88,8 @@ import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { MenubarModule } from '@exhaustive-ui/core/menubar';
 import { Ripple } from '@exhaustive-ui/core/ripple';
+import { angleDown, angleRight, bolt, home, pencil, search, server } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -128,7 +131,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
                         <span>{{ item.label }}</span>
                         <p-badge *ngIf="item.badge" [ngClass]="{ 'ms-auto': !root }" [value]="item.badge" />
                         <span *ngIf="item.shortcut" class="ms-auto border border-surface rounded-sm bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                        <i *ngIf="item.items" [ngClass]="['ms-auto pi', root ? 'pi-angle-down' : 'pi-angle-right']"></i>
+                        <svg pIcon *ngIf="item.items" [icon]="root ? angleDown : angleRight" class="ms-auto"></svg>
                     </a>
                 </ng-template>
                 <ng-template #end>
@@ -141,30 +144,32 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, MenubarModule, BadgeModule, AvatarModule, InputTextModule, Ripple]
+    imports: [SvgIcon, CommonModule, MenubarModule, BadgeModule, AvatarModule, InputTextModule, Ripple]
 })
 export class MenubarTemplateDemo implements OnInit {
+    angleDown = angleDown;
+    angleRight = angleRight;
     items: MenuItem[] | undefined;
 
     ngOnInit() {
         this.items = [
             {
                 label: 'Home',
-                icon: 'pi pi-home'
+                icon: home
             },
             {
                 label: 'Projects',
-                icon: 'pi pi-search',
+                icon: search,
                 badge: '3',
                 items: [
                     {
                         label: 'Core',
-                        icon: 'pi pi-bolt',
+                        icon: bolt,
                         shortcut: '⌘+S'
                     },
                     {
                         label: 'Blocks',
-                        icon: 'pi pi-server',
+                        icon: server,
                         shortcut: '⌘+B'
                     },
                     {
@@ -172,7 +177,7 @@ export class MenubarTemplateDemo implements OnInit {
                     },
                     {
                         label: 'UI Kit',
-                        icon: 'pi pi-pencil',
+                        icon: pencil,
                         shortcut: '⌘+U'
                     }
                 ]
@@ -191,6 +196,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { MenubarModule } from '@exhaustive-ui/core/menubar';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { cloud as cloudIcon, cloudDownload, cloudUpload, file, plus, print, search } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -212,18 +218,18 @@ export class MenubarCommandDemo implements OnInit {
         this.items = [
             {
                 label: 'File',
-                icon: 'pi pi-file',
+                icon: file,
                 items: [
                     {
                         label: 'New',
-                        icon: 'pi pi-plus',
+                        icon: plus,
                         command: () => {
                             this.messageService.add({ severity: 'success', summary: 'Success', detail: 'File created', life: 3000 });
                         }
                     },
                     {
                         label: 'Print',
-                        icon: 'pi pi-print',
+                        icon: print,
                         command: () => {
                             this.messageService.add({ severity: 'error', summary: 'Error', detail: 'No printer connected', life: 3000 });
                         }
@@ -232,7 +238,7 @@ export class MenubarCommandDemo implements OnInit {
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search',
+                icon: search,
                 command: () => {
                     this.messageService.add({ severity: 'warn', summary: 'Search Results', detail: 'No results found', life: 3000 });
                 }
@@ -242,11 +248,11 @@ export class MenubarCommandDemo implements OnInit {
             },
             {
                 label: 'Sync',
-                icon: 'pi pi-cloud',
+                icon: cloudIcon,
                 items: [
                     {
                         label: 'Import',
-                        icon: 'pi pi-cloud-download',
+                        icon: cloudDownload,
                         command: () => {
                             this.messageService.add({
                                 severity: 'info',
@@ -258,7 +264,7 @@ export class MenubarCommandDemo implements OnInit {
                     },
                     {
                         label: 'Export',
-                        icon: 'pi pi-cloud-upload',
+                        icon: cloudUpload,
                         command: () => {
                             this.messageService.add({ severity: 'info', summary: 'Shared', detail: 'Exported to cloud', life: 3000 });
                         }
@@ -279,6 +285,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { MenubarModule } from '@exhaustive-ui/core/menubar';
+import { home, link, palette } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -298,7 +305,7 @@ export class MenubarRouterDemo implements OnInit {
         this.items = [
             {
                 label: 'Router',
-                icon: 'pi pi-palette',
+                icon: palette,
                 items: [
                     {
                         label: 'Installation',
@@ -312,14 +319,14 @@ export class MenubarRouterDemo implements OnInit {
             },
             {
                 label: 'Programmatic',
-                icon: 'pi pi-link',
+                icon: link,
                 command: () => {
                     this.router.navigate(['/installation']);
                 }
             },
             {
                 label: 'External',
-                icon: 'pi pi-home',
+                icon: home,
                 items: [
                     {
                         label: 'Angular',

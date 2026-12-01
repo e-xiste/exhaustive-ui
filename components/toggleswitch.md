@@ -57,21 +57,25 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ToggleSwitchModule } from '@exhaustive-ui/core/toggleswitch';
+import { check, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
         <div class="card flex justify-center gap-4">
             <p-toggle-switch [(ngModel)]="checked" ariaLabel="Notifications">
                 <ng-template #handle let-checked="checked">
-                    <i [ngClass]="['text-xs!', 'pi', checked ? 'pi-check' : 'pi-times']"></i>
+                    <svg pIcon [icon]="checked ? check : times" class="text-xs!"></svg>
                 </ng-template>
             </p-toggle-switch>
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, ToggleSwitchModule]
+    imports: [SvgIcon, CommonModule, FormsModule, ToggleSwitchModule]
 })
 export class ToggleswitchTemplateDemo {
+    check = check;
+    times = times;
     checked: boolean = false;
 }
 ```

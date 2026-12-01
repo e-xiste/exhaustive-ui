@@ -10,6 +10,7 @@ ContextMenu can be attached to a particular element whose local template variabl
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
+import { copy, fileEdit } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -26,8 +27,8 @@ export class ContextmenuBasicDemo implements OnInit {
 
     ngOnInit() {
         this.items = [
-            { label: 'Copy', icon: 'pi pi-copy' },
-            { label: 'Rename', icon: 'pi pi-file-edit' }
+            { label: 'Copy', icon: copy },
+            { label: 'Rename', icon: fileEdit }
         ];
     }
 }
@@ -41,6 +42,7 @@ Setting global property to true attaches the context menu to the document.
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
+import { caretRight, language, pause, print, volumeUp } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -59,19 +61,19 @@ export class ContextmenuDocumentDemo implements OnInit {
         this.items = [
             {
                 label: 'Translate',
-                icon: 'pi pi-language'
+                icon: language
             },
             {
                 label: 'Speech',
-                icon: 'pi pi-volume-up',
+                icon: volumeUp,
                 items: [
                     {
                         label: 'Start',
-                        icon: 'pi pi-caret-right'
+                        icon: caretRight
                     },
                     {
                         label: 'Stop',
-                        icon: 'pi pi-pause'
+                        icon: pause
                     }
                 ]
             },
@@ -80,7 +82,7 @@ export class ContextmenuDocumentDemo implements OnInit {
             },
             {
                 label: 'Print',
-                icon: 'pi pi-print'
+                icon: print
             }
         ];
     }
@@ -98,6 +100,8 @@ import { MenuItem } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { ContextMenu, ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
 import { Ripple } from '@exhaustive-ui/core/ripple';
+import { angleRight, camera, phone, shareAlt, shoppingCart, star, tag } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -114,7 +118,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
                         <div class="flex-1 flex flex-col gap-1">
                             <span class="font-bold">{{ product.name }}</span>
                             <div class="flex items-center gap-2">
-                                <i class="pi pi-tag text-sm"></i>
+                                <svg pIcon [icon]="tag" class="text-sm"></svg>
                                 <span>{{ product.category }}</span>
                             </div>
                         </div>
@@ -125,20 +129,23 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
             <p-context-menu #cm [model]="items" (onHide)="onHide()">
                 <ng-template #item let-item>
                     <a pRipple class="flex items-center px-4 py-3 cursor-pointer">
-                        <span [class]="item.icon"></span>
+                        <svg pIcon [icon]="item.icon"></svg>
                         <span class="ms-2">{{ item.label }}</span>
                         <p-badge *ngIf="item.badge" class="ms-auto" [value]="item.badge" />
                         <span *ngIf="item.shortcut" class="ms-auto border border-surface rounded-sm bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                        <i *ngIf="item.items" class="pi pi-angle-right ms-auto rotate-90 lg:rotate-0"></i>
+                        <svg pIcon [icon]="angleRight" *ngIf="item.items" class="ms-auto rotate-90 lg:rotate-0"></svg>
                     </a>
                 </ng-template>
             </p-context-menu>
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, ContextMenuModule, BadgeModule, Ripple]
+    imports: [SvgIcon, CommonModule, ContextMenuModule, BadgeModule, Ripple]
 })
 export class ContextmenuTemplateDemo implements OnInit {
+    tag = tag;
+    angleRight = angleRight;
+
     items: MenuItem[] | undefined;
 
     @ViewChild('cm') cm: ContextMenu;
@@ -212,12 +219,12 @@ export class ContextmenuTemplateDemo implements OnInit {
         this.items = [
             {
                 label: 'Favorite',
-                icon: 'pi pi-star',
+                icon: star,
                 shortcut: '⌘+D'
             },
             {
                 label: 'Add',
-                icon: 'pi pi-shopping-cart',
+                icon: shoppingCart,
                 shortcut: '⌘+A'
             },
             {
@@ -225,16 +232,16 @@ export class ContextmenuTemplateDemo implements OnInit {
             },
             {
                 label: 'Share',
-                icon: 'pi pi-share-alt',
+                icon: shareAlt,
                 items: [
                     {
                         label: 'Whatsapp',
-                        icon: 'pi pi-whatsapp',
+                        icon: phone,
                         badge: '2'
                     },
                     {
                         label: 'Instagram',
-                        icon: 'pi pi-instagram',
+                        icon: camera,
                         badge: '3'
                     }
                 ]
@@ -263,6 +270,7 @@ import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { ContextMenu, ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { Tag } from '@exhaustive-ui/core/tag';
+import { userPlus, users as usersIcon } from '@exhaustive-ui/icons/round';
 
 interface Users {
     id: number;
@@ -319,7 +327,7 @@ export class ContextmenuCommandDemo implements OnInit {
         this.items = [
             {
                 label: 'Roles',
-                icon: 'pi pi-users',
+                icon: usersIcon,
                 items: [
                     {
                         label: 'Admin',
@@ -343,7 +351,7 @@ export class ContextmenuCommandDemo implements OnInit {
             },
             {
                 label: 'Invite',
-                icon: 'pi pi-user-plus',
+                icon: userPlus,
                 command: () => {
                     this.messageService.add({
                         severity: 'success',
@@ -382,6 +390,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
+import { home, link, palette } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -427,19 +436,19 @@ export class ContextmenuRouterDemo implements OnInit {
         this.items = [
             {
                 label: 'Router Link',
-                icon: 'pi pi-palette',
+                icon: palette,
                 routerLink: '/theming'
             },
             {
                 label: 'Programmatic',
-                icon: 'pi pi-link',
+                icon: link,
                 command: () => {
                     this.router.navigate(['/installation']);
                 }
             },
             {
                 label: 'External',
-                icon: 'pi pi-home',
+                icon: home,
                 url: 'https://angular.io//'
             }
         ];

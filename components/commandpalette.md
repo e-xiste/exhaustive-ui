@@ -10,11 +10,12 @@ CommandPalette opens a search input above a list of commands in a modal dialog. 
 import { Component, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
+import { bars, file, folderOpen, save, search as searchIcon, shareAlt, signOut } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-4">
-            <p-button label="Search commands" icon="pi pi-search" severity="secondary" (onClick)="visible.set(true)" />
+            <p-button label="Search commands" [icon]="searchIcon" severity="secondary" (onClick)="visible.set(true)" />
             <p class="m-0 text-muted-color">Last command: {{ last() }}</p>
             <p-command-palette [items]="items" [(visible)]="visible" />
         </div>
@@ -23,17 +24,19 @@ import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/co
     imports: [CommandPaletteModule, ButtonModule]
 })
 export class CommandpaletteBasicDemo {
+    searchIcon = searchIcon;
+
     visible = signal(false);
 
     last = signal('none');
 
     items: CommandPaletteItem[] = [
-        { label: 'New File', icon: 'pi pi-file', command: () => this.last.set('New File') },
-        { label: 'Open Folder', icon: 'pi pi-folder-open', command: () => this.last.set('Open Folder') },
-        { label: 'Save All', icon: 'pi pi-save', command: () => this.last.set('Save All') },
-        { label: 'Toggle Sidebar', icon: 'pi pi-bars', command: () => this.last.set('Toggle Sidebar') },
-        { label: 'Share', icon: 'pi pi-share-alt', keywords: ['link', 'invite'], command: () => this.last.set('Share') },
-        { label: 'Sign Out', icon: 'pi pi-sign-out', command: () => this.last.set('Sign Out') }
+        { label: 'New File', icon: file, command: () => this.last.set('New File') },
+        { label: 'Open Folder', icon: folderOpen, command: () => this.last.set('Open Folder') },
+        { label: 'Save All', icon: save, command: () => this.last.set('Save All') },
+        { label: 'Toggle Sidebar', icon: bars, command: () => this.last.set('Toggle Sidebar') },
+        { label: 'Share', icon: shareAlt, keywords: ['link', 'invite'], command: () => this.last.set('Share') },
+        { label: 'Sign Out', icon: signOut, command: () => this.last.set('Sign Out') }
     ];
 }
 ```
@@ -46,11 +49,12 @@ An item with items is a group: its label is a heading above its commands. A comm
 import { Component, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
+import { calculator, calendar, cog, creditCard, envelope, externalLink, thLarge, user } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center">
-            <p-button label="Open" icon="pi pi-th-large" severity="secondary" (onClick)="visible.set(true)" />
+            <p-button label="Open" [icon]="thLarge" severity="secondary" (onClick)="visible.set(true)" />
             <p-command-palette [items]="items" [(visible)]="visible" [shortcut]="false" />
         </div>
     `,
@@ -58,28 +62,30 @@ import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/co
     imports: [CommandPaletteModule, ButtonModule]
 })
 export class CommandpaletteGroupsDemo {
+    thLarge = thLarge;
+
     visible = signal(false);
 
     items: CommandPaletteItem[] = [
         {
             label: 'Suggestions',
             items: [
-                { label: 'Calendar', icon: 'pi pi-calendar', description: 'Your meetings of the week', shortcut: 'mod+shift+c' },
-                { label: 'Search Emails', icon: 'pi pi-envelope', keywords: ['mail', 'inbox'], shortcut: 'mod+e' },
-                { label: 'Calculator', icon: 'pi pi-calculator', disabled: true }
+                { label: 'Calendar', icon: calendar, description: 'Your meetings of the week', shortcut: 'mod+shift+c' },
+                { label: 'Search Emails', icon: envelope, keywords: ['mail', 'inbox'], shortcut: 'mod+e' },
+                { label: 'Calculator', icon: calculator, disabled: true }
             ]
         },
         {
             label: 'Settings',
             items: [
-                { label: 'Profile', icon: 'pi pi-user', shortcut: 'mod+p' },
-                { label: 'Billing', icon: 'pi pi-credit-card', keywords: ['invoice', 'payment'], shortcut: 'mod+b' },
-                { label: 'Preferences', icon: 'pi pi-cog', shortcut: 'mod+,' }
+                { label: 'Profile', icon: user, shortcut: 'mod+p' },
+                { label: 'Billing', icon: creditCard, keywords: ['invoice', 'payment'], shortcut: 'mod+b' },
+                { label: 'Preferences', icon: cog, shortcut: 'mod+,' }
             ]
         },
         {
             label: 'Links',
-            items: [{ label: 'ExhaustiveUI on GitHub', icon: 'pi pi-github', url: 'https://github.com/e-xiste/exhaustive-ui', target: '_blank' }]
+            items: [{ label: 'ExhaustiveUI on GitHub', icon: externalLink, url: 'https://github.com/e-xiste/exhaustive-ui', target: '_blank' }]
         }
     ];
 }
@@ -93,11 +99,12 @@ An item with children opens a page of other commands instead of running. The sea
 import { Component, signal } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
+import { language as languageIcon, palette, refresh, sitemap } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-4">
-            <p-button label="Open" icon="pi pi-sitemap" severity="secondary" (onClick)="visible.set(true)" />
+            <p-button label="Open" [icon]="sitemap" severity="secondary" (onClick)="visible.set(true)" />
             <p class="m-0 text-muted-color">Theme: {{ theme() }}, language: {{ language() }}</p>
             <p-command-palette [items]="items" [(visible)]="visible" [shortcut]="false" />
         </div>
@@ -106,6 +113,8 @@ import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/co
     imports: [CommandPaletteModule, ButtonModule]
 })
 export class CommandpalettePagesDemo {
+    sitemap = sitemap;
+
     visible = signal(false);
 
     theme = signal('System');
@@ -115,13 +124,13 @@ export class CommandpalettePagesDemo {
     items: CommandPaletteItem[] = [
         {
             label: 'Change Theme…',
-            icon: 'pi pi-palette',
+            icon: palette,
             placeholder: 'Choose a theme',
             children: ['Light', 'Dark', 'System'].map((theme) => ({ label: theme, command: () => this.theme.set(theme) }))
         },
         {
             label: 'Change Language…',
-            icon: 'pi pi-language',
+            icon: languageIcon,
             placeholder: 'Choose a language',
             children: [
                 {
@@ -134,7 +143,7 @@ export class CommandpalettePagesDemo {
                 }
             ]
         },
-        { label: 'Reset Preferences', icon: 'pi pi-refresh', command: () => (this.theme.set('System'), this.language.set('English')) }
+        { label: 'Reset Preferences', icon: refresh, command: () => (this.theme.set('System'), this.language.set('English')) }
     ];
 }
 ```
@@ -146,6 +155,7 @@ The built-in filter matches the characters of the query in order, ignoring case 
 ```typescript
 import { Component } from '@angular/core';
 import { CommandPaletteFilter, CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
+import { download, filePlus, home, shoppingCart, users } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -158,11 +168,11 @@ import { CommandPaletteFilter, CommandPaletteItem, CommandPaletteModule } from '
 })
 export class CommandpaletteFilterDemo {
     items: CommandPaletteItem[] = [
-        { label: 'Go to Dashboard', icon: 'pi pi-home', keywords: ['home', 'overview'] },
-        { label: 'Go to Orders', icon: 'pi pi-shopping-cart', keywords: ['sales', 'purchases'] },
-        { label: 'Go to Customers', icon: 'pi pi-users', keywords: ['clients', 'accounts'] },
-        { label: 'Create Invoice', icon: 'pi pi-file-plus', keywords: ['bill', 'sales'] },
-        { label: 'Export Report', icon: 'pi pi-download', keywords: ['csv', 'excel'] }
+        { label: 'Go to Dashboard', icon: home, keywords: ['home', 'overview'] },
+        { label: 'Go to Orders', icon: shoppingCart, keywords: ['sales', 'purchases'] },
+        { label: 'Go to Customers', icon: users, keywords: ['clients', 'accounts'] },
+        { label: 'Create Invoice', icon: filePlus, keywords: ['bill', 'sales'] },
+        { label: 'Export Report', icon: download, keywords: ['csv', 'excel'] }
     ];
 
     filter: CommandPaletteFilter = (item, query) => {
@@ -186,6 +196,7 @@ For a server-side search, set shouldFilter to false and answer onSearch by setti
 ```typescript
 import { Component, signal } from '@angular/core';
 import { CommandPaletteItem, CommandPaletteModule, CommandPaletteSearchEvent } from '@exhaustive-ui/core/commandpalette';
+import { globe } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -220,7 +231,7 @@ export class CommandpaletteAsyncDemo {
                     this.countries
                         .filter((country) => country.toLowerCase().includes(query))
                         .slice(0, 8)
-                        .map((country) => ({ label: country, icon: 'pi pi-globe' }))
+                        .map((country) => ({ label: country, icon: globe }))
                 );
                 this.loading.set(false);
             }
@@ -236,6 +247,7 @@ With inline , the palette is rendered in place, without the dialog, in a sidebar
 ```typescript
 import { Component, signal } from '@angular/core';
 import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
+import { code, desktop, megaphone, mobile, palette as paletteIcon, server } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -254,17 +266,17 @@ export class CommandpaletteInlineDemo {
         {
             label: 'Projects',
             items: [
-                { id: 'website', label: 'Website redesign', icon: 'pi pi-desktop', command: () => this.last.set('Website redesign') },
-                { id: 'mobile', label: 'Mobile app', icon: 'pi pi-mobile', command: () => this.last.set('Mobile app') },
-                { id: 'api', label: 'Public API', icon: 'pi pi-server', command: () => this.last.set('Public API') }
+                { id: 'website', label: 'Website redesign', icon: desktop, command: () => this.last.set('Website redesign') },
+                { id: 'mobile', label: 'Mobile app', icon: mobile, command: () => this.last.set('Mobile app') },
+                { id: 'api', label: 'Public API', icon: server, command: () => this.last.set('Public API') }
             ]
         },
         {
             label: 'Teams',
             items: [
-                { id: 'design', label: 'Design', icon: 'pi pi-palette', command: () => this.last.set('Design') },
-                { id: 'engineering', label: 'Engineering', icon: 'pi pi-code', command: () => this.last.set('Engineering') },
-                { id: 'marketing', label: 'Marketing', icon: 'pi pi-megaphone', command: () => this.last.set('Marketing') }
+                { id: 'design', label: 'Design', icon: paletteIcon, command: () => this.last.set('Design') },
+                { id: 'engineering', label: 'Engineering', icon: code, command: () => this.last.set('Engineering') },
+                { id: 'marketing', label: 'Marketing', icon: megaphone, command: () => this.last.set('Marketing') }
             ]
         }
     ];
@@ -280,6 +292,8 @@ import { Component } from '@angular/core';
 import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { userPlus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -313,7 +327,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
                     }
                 </ng-template>
                 <ng-template #empty let-query="query">
-                    <span class="flex flex-col items-center gap-2"><i class="pi pi-user-plus text-xl" aria-hidden="true"></i>Nobody named “{{ query }}” yet.</span>
+                    <span class="flex flex-col items-center gap-2"><svg pIcon [icon]="userPlus" class="text-xl" aria-hidden="true"></svg>Nobody named “{{ query }}” yet.</span>
                 </ng-template>
                 <ng-template #footer let-count="count">
                     <span class="flex-1">{{ count }} people</span>
@@ -323,9 +337,11 @@ import { TagModule } from '@exhaustive-ui/core/tag';
         </div>
     `,
     standalone: true,
-    imports: [CommandPaletteModule, AvatarModule, TagModule]
+    imports: [SvgIcon, CommandPaletteModule, AvatarModule, TagModule]
 })
 export class CommandpaletteTemplateDemo {
+    userPlus = userPlus;
+
     items: CommandPaletteItem[] = [
         {
             label: 'Design',

@@ -90,6 +90,8 @@ import { Component, OnInit, inject } from '@angular/core';
 import { DragDropModule } from '@exhaustive-ui/core/dragdrop';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { tag as tagIcon } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -104,7 +106,7 @@ import { ProductService } from '@/service/productservice';
                         </div>
                         <div class="product-list-detail">
                             <h5 class="mb-2">{{ product.name }}</h5>
-                            <i class="pi pi-tag product-category-icon"></i>
+                            <svg pIcon [icon]="tagIcon" class="product-category-icon"></svg>
                             <span class="product-category">{{ product.category }}</span>
                         </div>
                         <div class="product-list-action">
@@ -137,11 +139,13 @@ import { ProductService } from '@/service/productservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, DragDropModule, TableModule, TagModule],
+    imports: [SvgIcon, CommonModule, DragDropModule, TableModule, TagModule],
     providers: [ProductService]
 })
 export class DragdropDatatableDemo implements OnInit {
     private productService = inject(ProductService);
+
+    tagIcon = tagIcon;
 
     availableProducts: Product[] | undefined;
 

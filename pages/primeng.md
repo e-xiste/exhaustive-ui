@@ -91,7 +91,8 @@ export const appConfig: ApplicationConfig = {
 ### Stylesheets and angular.json
 
 `@import`, `@use`, `@plugin` and `url()` references in stylesheets, and the `styles` and `scripts` entries of `angular.json` and `project.json`, follow the new package names.
-`primeicons/primeicons.css` becomes `@openng/icons/openng-icons.css`; the `pi pi-*` classes in templates do not change.
+`primeicons/primeicons.css` becomes `@openng/icons/openng-icons.css`; the `pi pi-*` classes in templates do not change. To move them to the SVG icons of `@exhaustive-ui/icons` afterwards, see
+Migrating from the icon font .
 
 ### CSS cascade layer
 

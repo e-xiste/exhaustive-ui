@@ -164,6 +164,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MultiSelectModule } from '@exhaustive-ui/core/multiselect';
 import { ButtonModule } from '@exhaustive-ui/core/button';
+import { map, mapMarker, plus, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface Country {
     name: string;
@@ -181,27 +183,32 @@ interface Country {
                     </div>
                 </ng-template>
                 <ng-template #dropdownicon>
-                    <i class="pi pi-map"></i>
+                    <svg pIcon [icon]="map"></svg>
                 </ng-template>
                 <ng-template #filtericon>
-                    <i class="pi pi-map-marker"></i>
+                    <svg pIcon [icon]="mapMarker"></svg>
                 </ng-template>
                 <ng-template #header>
                     <div class="font-medium px-3 py-2">Available Countries</div>
                 </ng-template>
                 <ng-template #footer>
                     <div class="p-3 flex justify-between">
-                        <p-button label="Add New" severity="secondary" text size="small" icon="pi pi-plus" />
-                        <p-button label="Remove All" severity="danger" text size="small" icon="pi pi-times" />
+                        <p-button label="Add New" severity="secondary" text size="small" [icon]="plus" />
+                        <p-button label="Remove All" severity="danger" text size="small" [icon]="times" />
                     </div>
                 </ng-template>
             </p-multi-select>
         </div>
     `,
     standalone: true,
-    imports: [FormsModule, MultiSelectModule, ButtonModule]
+    imports: [SvgIcon, FormsModule, MultiSelectModule, ButtonModule]
 })
 export class MultiselectTemplateDemo implements OnInit {
+    map = map;
+    mapMarker = mapMarker;
+    plus = plus;
+    times = times;
+
     countries!: Country[];
 
     selectedCountries!: Country[];
@@ -312,6 +319,8 @@ import { Component, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MultiSelect, MultiSelectModule } from '@exhaustive-ui/core/multiselect';
+import { check, minus } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -332,16 +341,19 @@ import { MultiSelect, MultiSelectModule } from '@exhaustive-ui/core/multiselect'
                 ariaLabel="Items"
             >
                 <ng-template #headercheckboxicon let-allSelected="checked" let-partialSelected="partialSelected">
-                    <i class="pi pi-check" *ngIf="allSelected"></i>
-                    <i class="pi pi-minus" *ngIf="partialSelected" [ngStyle]="{ color: 'var(--text-color)' }"></i>
+                    <svg pIcon [icon]="check" *ngIf="allSelected"></svg>
+                    <svg pIcon [icon]="minus" *ngIf="partialSelected" [ngStyle]="{ color: 'var(--text-color)' }"></svg>
                 </ng-template>
             </p-multi-select>
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, MultiSelectModule]
+    imports: [SvgIcon, CommonModule, FormsModule, MultiSelectModule]
 })
 export class MultiselectVirtualscrollDemo {
+    check = check;
+    minus = minus;
+
     @ViewChild('ms') ms: MultiSelect;
 
     items = Array.from({ length: 100000 }, (_, i) => ({ label: `Item #${i}`, value: i }));
@@ -965,8 +977,8 @@ MultiSelect is used to select multiple items from a collection.
 | emptyFilterMessage | string | '' | Text to display when filtering does not return any results. |
 | emptyMessage | string | '' | Text to display when there is no data. Defaults to global value in i18n translation configuration. |
 | resetFilterOnHide | boolean | false | Clears the filter value when hiding the dropdown. |
-| dropdownIcon | string | - | Icon class of the dropdown icon. |
-| chipIcon | string | - | Icon class of the chip icon. |
+| dropdownIcon | IconValue | - | Icon of the dropdown: a CSS class such as  `pi pi-chevron-down` , or an icon of  `@exhaustive-ui/icons`  such as  `chevronDown` , drawn inline as an svg. |
+| chipIcon | IconValue | - | Icon of the chip remove button: a CSS class such as  `pi pi-times` , or an icon of  `@exhaustive-ui/icons`  such as  `times` , drawn inline as an svg. |
 | optionLabel | string | - | Name of the label field of an option. |
 | optionValue | string | - | Name of the value field of an option. |
 | optionDisabled | string | - | Name of the disabled field of an option. |
@@ -979,7 +991,7 @@ MultiSelect is used to select multiple items from a collection.
 | virtualScroll | boolean | - | Whether the data should be loaded on demand during scroll. |
 | loading | boolean | false | Whether the multiselect is in loading state. |
 | virtualScrollItemSize | number | - | Height of an item in the list for VirtualScrolling. |
-| loadingIcon | string | - | Icon to display in loading state. |
+| loadingIcon | IconValue | - | Icon to display in loading state: a CSS class such as  `pi pi-spinner` , or an icon of  `@exhaustive-ui/icons`  such as  `spinner` , drawn inline as an svg. It spins. |
 | virtualScrollOptions | ScrollerOptions | - | Whether to use the scroller feature. The properties of scroller component can be used like an object in it. |
 | overlayOptions | OverlayOptions | - | Whether to use overlay API feature. The properties of overlay API can be used like an object in it. |
 | ariaFilterLabel | string | - | Defines a string that labels the filter input. |

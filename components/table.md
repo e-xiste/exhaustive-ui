@@ -131,6 +131,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { RatingModule } from '@exhaustive-ui/core/rating';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { refresh } from '@exhaustive-ui/icons/round';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -146,7 +147,7 @@ interface Column {
                 <ng-template #caption>
                     <div class="flex items-center justify-between">
                         <span class="text-xl font-bold">Products</span>
-                        <p-button icon="pi pi-refresh" rounded raised />
+                        <p-button [icon]="refresh" rounded raised />
                     </div>
                 </ng-template>
                 <ng-template #header>
@@ -187,6 +188,8 @@ interface Column {
 })
 export class TableTemplateDemo implements OnInit {
     private productService = inject(ProductService);
+
+    refresh = refresh;
 
     products!: Product[];
 
@@ -541,6 +544,7 @@ Paginator can also be controlled via model using a binding to the first property
 import { Component, inject, OnInit } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TableModule } from '@exhaustive-ui/core/table';
+import { chevronLeft, chevronRight, refresh } from '@exhaustive-ui/icons/round';
 import { Customer } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 
@@ -548,9 +552,9 @@ import { CustomerService } from '@/service/customerservice';
     template: `
         <div class="card">
             <div class="mb-4 flex gap-1">
-                <p-button type="button" icon="pi pi-chevron-left" (click)="prev()" [disabled]="isFirstPage()" text />
-                <p-button type="button" icon="pi pi-refresh" (click)="reset()" text />
-                <p-button type="button" icon="pi pi-chevron-right" (click)="next()" [disabled]="isLastPage()" text />
+                <p-button type="button" [icon]="chevronLeft" (click)="prev()" [disabled]="isFirstPage()" text />
+                <p-button type="button" [icon]="refresh" (click)="reset()" text />
+                <p-button type="button" [icon]="chevronRight" (click)="next()" [disabled]="isLastPage()" text />
             </div>
             <p-table
                 [value]="customers"
@@ -588,6 +592,10 @@ import { CustomerService } from '@/service/customerservice';
 })
 export class TablePaginatorprogrammaticDemo implements OnInit {
     private customerService = inject(CustomerService);
+
+    chevronLeft = chevronLeft;
+    refresh = refresh;
+    chevronRight = chevronRight;
 
     customers!: Customer[];
 
@@ -968,6 +976,8 @@ import { InputIconModule } from '@exhaustive-ui/core/inputicon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { MultiSelectModule } from '@exhaustive-ui/core/multiselect';
 import { SelectModule } from '@exhaustive-ui/core/select';
+import { checkCircle, search as searchIcon, timesCircle } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Customer, Representative } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 
@@ -989,7 +999,7 @@ import { CustomerService } from '@/service/customerservice';
                     <div class="flex">
                         <p-icon-field iconPosition="left" class="ml-auto">
                             <p-input-icon>
-                                <i class="pi pi-search"></i>
+                                <svg pIcon [icon]="searchIcon"></svg>
                             </p-input-icon>
                             <input pInputText type="text" (input)="dt2.filterGlobal($event.target.value, 'contains')" placeholder="Search keyword" />
                         </p-icon-field>
@@ -1061,13 +1071,7 @@ import { CustomerService } from '@/service/customerservice';
                             <p-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
                         </td>
                         <td>
-                            <i
-                                class="pi"
-                                [ngClass]="{
-                                    'text-green-500 pi-check-circle': customer.verified,
-                                    'text-red-500 pi-times-circle': !customer.verified
-                                }"
-                            ></i>
+                            <svg pIcon [icon]="customer.verified ? checkCircle : timesCircle" [class]="customer.verified ? 'text-green-500' : 'text-red-500'"></svg>
                         </td>
                     </tr>
                 </ng-template>
@@ -1080,11 +1084,15 @@ import { CustomerService } from '@/service/customerservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, TableModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule],
+    imports: [SvgIcon, CommonModule, FormsModule, TableModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule],
     providers: [CustomerService]
 })
 export class TableFilterbasicDemo implements OnInit {
     private customerService = inject(CustomerService);
+
+    checkCircle = checkCircle;
+    timesCircle = timesCircle;
+    searchIcon = searchIcon;
 
     customers!: Customer[];
 
@@ -1171,6 +1179,8 @@ import { SelectModule } from '@exhaustive-ui/core/select';
 import { SliderModule } from '@exhaustive-ui/core/slider';
 import { Table, TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { checkCircle, filterSlash, search, timesCircle } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Customer, Representative } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 
@@ -1180,10 +1190,10 @@ import { CustomerService } from '@/service/customerservice';
             <p-table #dt1 [value]="customers()" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]" [loading]="loading()" [paginator]="true" [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']" showGridlines>
                 <ng-template #caption>
                     <div class="flex">
-                        <p-button label="Clear" [outlined]="true" icon="pi pi-filter-slash" (click)="clear(dt1)" />
+                        <p-button label="Clear" [outlined]="true" [icon]="filterSlash" (click)="clear(dt1)" />
                         <p-icon-field iconPosition="left" class="ml-auto">
                             <p-input-icon>
-                                <i class="pi pi-search"></i>
+                                <svg pIcon [icon]="search"></svg>
                             </p-input-icon>
                             <input pInputText type="text" (input)="dt1.filterGlobal($event.target.value, 'contains')" placeholder="Search keyword" />
                         </p-icon-field>
@@ -1298,13 +1308,7 @@ import { CustomerService } from '@/service/customerservice';
                             <p-progress-bar [value]="customer.activity" [showValue]="false" />
                         </td>
                         <td class="text-center">
-                            <i
-                                class="pi"
-                                [ngClass]="{
-                                    'text-green-500 pi-check-circle': customer.verified,
-                                    'text-red-500 pi-times-circle': !customer.verified
-                                }"
-                            ></i>
+                            <svg pIcon [icon]="customer.verified ? checkCircle : timesCircle" [class]="customer.verified ? 'text-green-500' : 'text-red-500'"></svg>
                         </td>
                     </tr>
                 </ng-template>
@@ -1317,10 +1321,15 @@ import { CustomerService } from '@/service/customerservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, TableModule, ButtonModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, SliderModule, ProgressBarModule],
+    imports: [SvgIcon, CommonModule, FormsModule, TableModule, ButtonModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, SliderModule, ProgressBarModule],
     providers: [CustomerService]
 })
 export class TableFilterAdvancedDemo implements OnInit {
+    checkCircle = checkCircle;
+    timesCircle = timesCircle;
+    filterSlash = filterSlash;
+    search = search;
+
     customerService = inject(CustomerService);
 
     customers = signal<Customer[]>([]);
@@ -1639,6 +1648,7 @@ import { MessageService } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { search } from '@exhaustive-ui/icons/round';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -1663,7 +1673,7 @@ import { ProductService } from '@/service/productservice';
                         <td>{{ product.category }}</td>
                         <td>{{ product.quantity }}</td>
                         <td>
-                            <p-button icon="pi pi-search" (click)="selectProduct(product)" severity="secondary" rounded />
+                            <p-button [icon]="search" (click)="selectProduct(product)" severity="secondary" rounded />
                         </td>
                     </tr>
                 </ng-template>
@@ -1677,6 +1687,8 @@ import { ProductService } from '@/service/productservice';
 export class TableColumnselectionDemo implements OnInit {
     private productService = inject(ProductService);
     private messageService = inject(MessageService);
+
+    search = search;
 
     products!: Product[];
 
@@ -1771,6 +1783,7 @@ import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { TableModule, TableRowCollapseEvent, TableRowExpandEvent } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { chevronDown, chevronRight, minus, plus, search } from '@exhaustive-ui/icons/round';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -1781,8 +1794,8 @@ import { ProductService } from '@/service/productservice';
             <p-table [value]="products" dataKey="id" [tableStyle]="{ 'min-width': '60rem' }" [expandedRowKeys]="expandedRows" (onRowExpand)="onRowExpand($event)" (onRowCollapse)="onRowCollapse($event)">
                 <ng-template #caption>
                     <div class="flex flex-wrap justify-end gap-2">
-                        <p-button label="Expand All" icon="pi pi-plus" text (onClick)="expandAll()" />
-                        <p-button label="Collapse All" icon="pi pi-minus" text (onClick)="collapseAll()" />
+                        <p-button label="Expand All" [icon]="plus" text (onClick)="expandAll()" />
+                        <p-button label="Collapse All" [icon]="minus" text (onClick)="collapseAll()" />
                     </div>
                 </ng-template>
                 <ng-template #header>
@@ -1799,7 +1812,7 @@ import { ProductService } from '@/service/productservice';
                 <ng-template #body let-product let-expanded="expanded">
                     <tr>
                         <td>
-                            <p-button type="button" pRipple [pRowToggler]="product" [text]="true" severity="secondary" [rounded]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+                            <p-button type="button" pRipple [pRowToggler]="product" [text]="true" severity="secondary" [rounded]="true" [icon]="expanded ? chevronDown : chevronRight" />
                         </td>
                         <td>{{ product.name }}</td>
                         <td>
@@ -1866,7 +1879,7 @@ import { ProductService } from '@/service/productservice';
                                                 <p-tag [value]="order.status" [severity]="getStatusSeverity(order.status)" />
                                             </td>
                                             <td>
-                                                <p-button type="button" icon="pi pi-search" />
+                                                <p-button type="button" [icon]="search" />
                                             </td>
                                         </tr>
                                     </ng-template>
@@ -1890,6 +1903,12 @@ import { ProductService } from '@/service/productservice';
 export class TableRowexpansionDemo implements OnInit {
     private productService = inject(ProductService);
     private messageService = inject(MessageService);
+
+    chevronDown = chevronDown;
+    chevronRight = chevronRight;
+    plus = plus;
+    minus = minus;
+    search = search;
 
     products!: Product[];
 
@@ -2051,6 +2070,8 @@ import { SelectModule } from '@exhaustive-ui/core/select';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { check, pencil, times } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -2113,13 +2134,13 @@ import { ProductService } from '@/service/productservice';
                         <td>
                             <div class="flex items-center justify-center gap-2">
                                 <button *ngIf="!editing" pButton pRipple type="button" pInitEditableRow (click)="onRowEditInit(product)" text rounded severity="secondary">
-                                    <i class="pi pi-pencil" pButtonIcon></i>
+                                    <svg pIcon [icon]="pencil" pButtonIcon></svg>
                                 </button>
                                 <button *ngIf="editing" pButton pRipple type="button" pSaveEditableRow (click)="onRowEditSave(product)" text rounded severity="secondary">
-                                    <i class="pi pi-check" pButtonIcon></i>
+                                    <svg pIcon [icon]="check" pButtonIcon></svg>
                                 </button>
                                 <button *ngIf="editing" pButton pRipple type="button" pCancelEditableRow (click)="onRowEditCancel(product, ri)" text rounded severity="secondary">
-                                    <i class="pi pi-times" pButtonIcon></i>
+                                    <svg pIcon [icon]="times" pButtonIcon></svg>
                                 </button>
                             </div>
                         </td>
@@ -2129,12 +2150,16 @@ import { ProductService } from '@/service/productservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, TableModule, ToastModule, InputTextModule, SelectModule, TagModule, ButtonModule, RippleModule],
+    imports: [SvgIcon, CommonModule, FormsModule, TableModule, ToastModule, InputTextModule, SelectModule, TagModule, ButtonModule, RippleModule],
     providers: [MessageService, ProductService]
 })
 export class TableRoweditDemo implements OnInit {
     private productService = inject(ProductService);
     private messageService = inject(MessageService);
+
+    pencil = pencil;
+    check = check;
+    times = times;
 
     products!: Product[];
 
@@ -2245,6 +2270,8 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DialogModule } from '@exhaustive-ui/core/dialog';
 import { TableModule } from '@exhaustive-ui/core/table';
+import { check, externalLink } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Customer } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 
@@ -2253,7 +2280,7 @@ import { CustomerService } from '@/service/customerservice';
         <div class="card">
             <div class="flex justify-center">
                 <button type="button" (click)="showDialog()" pButton>
-                    <i class="pi pi-external-link" pButtonIcon></i>
+                    <svg pIcon [icon]="externalLink" pButtonIcon></svg>
                     <span pButtonLabel>Show</span>
                 </button>
             </div>
@@ -2277,17 +2304,20 @@ import { CustomerService } from '@/service/customerservice';
                     </ng-template>
                 </p-table>
                 <ng-template #footer>
-                    <p-button label="Ok" icon="pi pi-check" (onClick)="dialogVisible = false" />
+                    <p-button label="Ok" [icon]="check" (onClick)="dialogVisible = false" />
                 </ng-template>
             </p-dialog>
         </div>
     `,
     standalone: true,
-    imports: [TableModule, ButtonModule, DialogModule],
+    imports: [SvgIcon, TableModule, ButtonModule, DialogModule],
     providers: [CustomerService]
 })
 export class TableFlexiblescrollDemo implements OnInit {
     private customerService = inject(CustomerService);
+
+    externalLink = externalLink;
+    check = check;
 
     customers!: Customer[];
 
@@ -2391,6 +2421,8 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { TableModule } from '@exhaustive-ui/core/table';
+import { lock, lockOpen } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Customer } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 
@@ -2415,7 +2447,7 @@ import { CustomerService } from '@/service/customerservice';
                         <td>{{ customer.representative.name }}</td>
                         <td>
                             <button pButton pRipple type="button" (click)="toggleLock(customer, true, index)" size="small" text>
-                                <i class="pi pi-lock-open" pButtonIcon></i>
+                                <svg pIcon [icon]="lockOpen" pButtonIcon></svg>
                             </button>
                         </td>
                     </tr>
@@ -2428,7 +2460,7 @@ import { CustomerService } from '@/service/customerservice';
                         <td>{{ customer.representative.name }}</td>
                         <td>
                             <button pButton pRipple type="button" [disabled]="lockedCustomers.length >= 2" (click)="toggleLock(customer, false, index)" size="small" text>
-                                <i class="pi pi-lock" pButtonIcon></i>
+                                <svg pIcon [icon]="lock" pButtonIcon></svg>
                             </button>
                         </td>
                     </tr>
@@ -2437,11 +2469,14 @@ import { CustomerService } from '@/service/customerservice';
         </div>
     `,
     standalone: true,
-    imports: [TableModule, ButtonModule, RippleModule],
+    imports: [SvgIcon, TableModule, ButtonModule, RippleModule],
     providers: [CustomerService]
 })
 export class TableFrozenrowsDemo implements OnInit {
     private customerService = inject(CustomerService);
+
+    lockOpen = lockOpen;
+    lock = lock;
 
     unlockedCustomers!: Customer[];
 
@@ -2498,13 +2533,14 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { ToggleButtonModule } from '@exhaustive-ui/core/togglebutton';
+import { lock, lockOpen } from '@exhaustive-ui/icons/round';
 import { Customer } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 
 @Component({
     template: `
         <div class="card">
-            <p-toggle-button [(ngModel)]="balanceFrozen" [onIcon]="'pi pi-lock'" offIcon="pi pi-lock-open" [onLabel]="'Balance'" offLabel="Balance" />
+            <p-toggle-button [(ngModel)]="balanceFrozen" [onIcon]="lock" [offIcon]="lockOpen" [onLabel]="'Balance'" offLabel="Balance" />
             <p-table [value]="customers" [scrollable]="true" scrollHeight="400px" class="mt-4">
                 <ng-template #header>
                     <tr>
@@ -2543,6 +2579,9 @@ import { CustomerService } from '@/service/customerservice';
 })
 export class TableFrozencolumnsDemo implements OnInit {
     private customerService = inject(CustomerService);
+
+    lock = lock;
+    lockOpen = lockOpen;
 
     balanceFrozen: boolean = false;
 
@@ -2993,6 +3032,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { chevronDown, chevronRight } from '@exhaustive-ui/icons/round';
 import { Customer } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 
@@ -3013,7 +3053,7 @@ import { CustomerService } from '@/service/customerservice';
                     <tr>
                         <td colspan="5">
                             <button type="button" pButton pRipple [pRowToggler]="customer" text rounded plain class="mr-2">
-                                <i [class]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" pButtonIcon></i>
+                                <i [class]="expanded ? chevronDown : chevronRight" pButtonIcon></i>
                             </button>
                             <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle; display: inline-block" />
                             <span class="font-bold ml-2">{{ customer.representative.name }}</span>
@@ -3058,6 +3098,8 @@ import { CustomerService } from '@/service/customerservice';
 export class TableExpandablerowgroupDemo implements OnInit {
     private customerService = inject(CustomerService);
 
+    chevronDown = chevronDown;
+    chevronRight = chevronRight;
     customers!: Customer[];
 
     ngOnInit() {
@@ -3365,6 +3407,8 @@ Order of the columns and rows can be changed using drag and drop. Column reorder
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { TableModule } from '@exhaustive-ui/core/table';
+import { bars } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -3388,7 +3432,7 @@ interface Column {
                 <ng-template #body let-rowData let-columns="columns" let-index="rowIndex">
                     <tr [pReorderableRow]="index">
                         <td>
-                            <span class="pi pi-bars" pReorderableRowHandle></span>
+                            <svg pIcon [icon]="bars" pReorderableRowHandle></svg>
                         </td>
                         <td *ngFor="let col of columns">
                             {{ rowData[col.field] }}
@@ -3399,11 +3443,13 @@ interface Column {
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, TableModule],
+    imports: [SvgIcon, CommonModule, TableModule],
     providers: [ProductService]
 })
 export class TableReorderDemo implements OnInit {
     private productService = inject(ProductService);
+
+    bars = bars;
 
     products!: Product[];
 
@@ -3506,6 +3552,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TableModule } from '@exhaustive-ui/core/table';
+import { externalLink } from '@exhaustive-ui/icons/round';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -3526,7 +3573,7 @@ interface ExportColumn {
             <p-table #dt [columns]="cols" [value]="products" [exportHeader]="'customExportHeader'" [tableStyle]="{ 'min-width': '50rem' }">
                 <ng-template #caption>
                     <div class="text-end pb-4">
-                        <p-button icon="pi pi-external-link" label="Export" (click)="dt.exportCSV()" />
+                        <p-button [icon]="externalLink" label="Export" (click)="dt.exportCSV()" />
                     </div>
                 </ng-template>
                 <ng-template #header let-columns>
@@ -3552,6 +3599,8 @@ interface ExportColumn {
 })
 export class TableExportDemo implements OnInit {
     private productService = inject(ProductService);
+
+    externalLink = externalLink;
 
     products!: Product[];
 
@@ -3587,6 +3636,7 @@ import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { ToastModule } from '@exhaustive-ui/core/toast';
+import { search, times } from '@exhaustive-ui/icons/round';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -3635,8 +3685,8 @@ export class TableContextmenuDemo implements OnInit {
         });
 
         this.items = [
-            { label: 'View', icon: 'pi pi-fw pi-search', command: () => this.viewProduct(this.selectedProduct) },
-            { label: 'Delete', icon: 'pi pi-fw pi-times', command: () => this.deleteProduct(this.selectedProduct) }
+            { label: 'View', icon: search, command: () => this.viewProduct(this.selectedProduct) },
+            { label: 'Delete', icon: times, command: () => this.deleteProduct(this.selectedProduct) }
         ];
     }
 
@@ -3663,6 +3713,8 @@ import { InputIconModule } from '@exhaustive-ui/core/inputicon';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { search } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Customer } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 
@@ -3685,7 +3737,7 @@ import { CustomerService } from '@/service/customerservice';
                 <ng-template #caption>
                     <p-icon-field iconPosition="left">
                         <p-input-icon>
-                            <i class="pi pi-search"></i>
+                            <svg pIcon [icon]="search"></svg>
                         </p-input-icon>
                         <input pInputText type="text" [value]="dt1._filters()['global']?.value" (input)="dt1.filterGlobal($event.target.value, 'contains')" placeholder="Global Search" />
                     </p-icon-field>
@@ -3767,11 +3819,13 @@ import { CustomerService } from '@/service/customerservice';
         </div>
     `,
     standalone: true,
-    imports: [TableModule, InputTextModule, TagModule, IconFieldModule, InputIconModule],
+    imports: [SvgIcon, TableModule, InputTextModule, TagModule, IconFieldModule, InputIconModule],
     providers: [CustomerService]
 })
 export class TableStatefulDemo implements OnInit {
     private customerService = inject(CustomerService);
+
+    search = search;
 
     customers!: Customer[];
 
@@ -3822,6 +3876,8 @@ import { SelectModule } from '@exhaustive-ui/core/select';
 import { SliderModule } from '@exhaustive-ui/core/slider';
 import { Table, TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { cog, filterSlash, search } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { Customer, Representative } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 
@@ -3845,10 +3901,10 @@ import { CustomerService } from '@/service/customerservice';
             >
                 <ng-template #caption>
                     <div class="flex justify-between">
-                        <p-button [outlined]="true" icon="pi pi-filter-slash" label="Clear" (click)="clear(dt)" />
+                        <p-button [outlined]="true" [icon]="filterSlash" label="Clear" (click)="clear(dt)" />
                         <p-icon-field iconPosition="left">
                             <p-input-icon>
-                                <i class="pi pi-search"></i>
+                                <svg pIcon [icon]="search"></svg>
                             </p-input-icon>
                             <input pInputText type="text" [(ngModel)]="searchValue" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Keyboard Search" />
                         </p-icon-field>
@@ -3971,7 +4027,7 @@ import { CustomerService } from '@/service/customerservice';
                             <p-progress-bar [value]="customer.activity" [showValue]="false" />
                         </td>
                         <td style="text-align: center">
-                            <p-button rounded icon="pi pi-cog" />
+                            <p-button rounded [icon]="cog" />
                         </td>
                     </tr>
                 </ng-template>
@@ -3984,11 +4040,15 @@ import { CustomerService } from '@/service/customerservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, TableModule, ButtonModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, TagModule, SliderModule, ProgressBarModule],
+    imports: [SvgIcon, CommonModule, FormsModule, TableModule, ButtonModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, TagModule, SliderModule, ProgressBarModule],
     providers: [CustomerService]
 })
 export class TableCustomersDemo implements OnInit {
     private customerService = inject(CustomerService);
+
+    filterSlash = filterSlash;
+    search = search;
+    cog = cog;
 
     customers!: Customer[];
 
@@ -4086,6 +4146,7 @@ import { TagModule } from '@exhaustive-ui/core/tag';
 import { TextareaModule } from '@exhaustive-ui/core/textarea';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ToolbarModule } from '@exhaustive-ui/core/toolbar';
+import { check, exclamationTriangle, pencil, plus, search, times, trash, upload } from '@exhaustive-ui/icons/round';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 
@@ -4106,12 +4167,12 @@ interface ExportColumn {
             <p-toast />
             <p-toolbar class="mb-6">
                 <ng-template #start>
-                    <p-button label="New" icon="pi pi-plus" class="mr-2" (onClick)="openNew()" />
-                    <p-button severity="danger" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length" />
+                    <p-button label="New" [icon]="plus" class="mr-2" (onClick)="openNew()" />
+                    <p-button severity="danger" label="Delete" [icon]="trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length" />
                 </ng-template>
                 <ng-template #end>
                     <p-file-upload mode="basic" accept="image/*" [maxFileSize]="1000000" chooseLabel="Import" auto customUpload class="mr-2 inline-block" [chooseButtonProps]="{ severity: 'secondary' }" />
-                    <p-button label="Export" icon="pi pi-upload" severity="secondary" (onClick)="exportCSV($event)" />
+                    <p-button label="Export" [icon]="upload" severity="secondary" (onClick)="exportCSV($event)" />
                 </ng-template>
             </p-toolbar>
             <p-table
@@ -4132,7 +4193,7 @@ interface ExportColumn {
                     <div class="flex items-center justify-between">
                         <h5 class="m-0">Manage Products</h5>
                         <p-icon-field>
-                            <p-input-icon class="pi pi-search" />
+                            <p-input-icon [icon]="search" />
                             <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Search..." />
                         </p-icon-field>
                     </div>
@@ -4196,8 +4257,8 @@ interface ExportColumn {
                             <p-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
                         </td>
                         <td>
-                            <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" />
-                            <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" />
+                            <p-button [icon]="pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" />
+                            <p-button [icon]="trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" />
                         </td>
                     </tr>
                 </ng-template>
@@ -4253,8 +4314,8 @@ interface ExportColumn {
                     </div>
                 </ng-template>
                 <ng-template #footer>
-                    <p-button label="Cancel" icon="pi pi-times" text (click)="hideDialog()" />
-                    <p-button label="Save" icon="pi pi-check" (click)="saveProduct()" />
+                    <p-button label="Cancel" [icon]="times" text (click)="hideDialog()" />
+                    <p-button label="Save" [icon]="check" (click)="saveProduct()" />
                 </ng-template>
             </p-dialog>
             <p-confirm-dialog [style]="{ width: '450px' }" />
@@ -4268,6 +4329,14 @@ export class TableProductsDemo implements OnInit {
     private productService = inject(ProductService);
     private messageService = inject(MessageService);
     private confirmationService = inject(ConfirmationService);
+
+    plus = plus;
+    trash = trash;
+    upload = upload;
+    search = search;
+    pencil = pencil;
+    times = times;
+    check = check;
 
     productDialog: boolean = false;
 
@@ -4328,7 +4397,7 @@ export class TableProductsDemo implements OnInit {
         this.confirmationService.confirm({
             message: 'Are you sure you want to delete the selected products?',
             header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
+            icon: exclamationTriangle,
             rejectButtonProps: {
                 label: 'No',
                 severity: 'secondary',
@@ -4360,7 +4429,7 @@ export class TableProductsDemo implements OnInit {
         this.confirmationService.confirm({
             message: 'Are you sure you want to delete ' + product.name + '?',
             header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
+            icon: exclamationTriangle,
             rejectButtonProps: {
                 label: 'No',
                 severity: 'secondary',
@@ -4516,7 +4585,7 @@ Table displays data in tabular format.
 | columnResizeMode | string | 'fit' | Defines whether the overall table width should change on column resize, valid values are "fit" and "expand". |
 | reorderableColumns | boolean | - | When enabled, columns can be reordered using drag and drop. |
 | loading | boolean | - | Displays a loader to indicate data load is in progress. |
-| loadingIcon | string | - | The icon to show while indicating data load is in progress. |
+| loadingIcon | IconValue | - | The icon to show while indicating data load is in progress: a CSS class, or an icon of  `@exhaustive-ui/icons` , which spins. |
 | showLoader | boolean | true | Whether to show the loading mask when loading property is true. |
 | rowHover | boolean | - | Adds hover effect to rows without the need for selectionMode. Note that tr elements that can be hovered need to have "p-selectable-row" class for rowHover to work. |
 | customSort | boolean | - | Whether to use the default sorting or a custom one using sortFunction. |

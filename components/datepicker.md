@@ -85,6 +85,8 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePickerModule } from '@exhaustive-ui/core/datepicker';
 import { FluidModule } from '@exhaustive-ui/core/fluid';
+import { clock } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -101,16 +103,18 @@ import { FluidModule } from '@exhaustive-ui/core/fluid';
                 <label for="templatedisplay" class="font-bold block mb-2"> Custom Icon </label>
                 <p-date-picker [(ngModel)]="date3" [iconDisplay]="'input'" [showIcon]="true" [timeOnly]="true" inputId="templatedisplay">
                     <ng-template #inputicon let-clickCallBack="clickCallBack">
-                        <i class="pi pi-clock" (click)="clickCallBack($event)"></i>
+                        <svg pIcon [icon]="clock" (click)="clickCallBack($event)"></svg>
                     </ng-template>
                 </p-date-picker>
             </div>
         </p-fluid>
     `,
     standalone: true,
-    imports: [FormsModule, DatePickerModule, FluidModule]
+    imports: [SvgIcon, FormsModule, DatePickerModule, FluidModule]
 })
 export class DatepickerIconDemo {
+    clock = clock;
+
     date1: Date | undefined;
 
     date2: Date | undefined;
@@ -217,6 +221,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DatePickerModule } from '@exhaustive-ui/core/datepicker';
+import { times } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -231,7 +236,7 @@ import { DatePickerModule } from '@exhaustive-ui/core/datepicker';
                         </div>
                         <div class="flex gap-2">
                             <p-button size="small" label="Today" (click)="todayCallback($event)" variant="outlined" />
-                            <p-button size="small" icon="pi pi-times" severity="danger" variant="text" (click)="clearCallback($event)" />
+                            <p-button size="small" [icon]="times" severity="danger" variant="text" (click)="clearCallback($event)" />
                         </div>
                     </div>
                 </ng-template>
@@ -242,6 +247,8 @@ import { DatePickerModule } from '@exhaustive-ui/core/datepicker';
     imports: [FormsModule, DatePickerModule, ButtonModule]
 })
 export class DatepickerButtonbarDemo {
+    times = times;
+
     date: Date | undefined;
 
     dates: Date[] | undefined;
@@ -878,7 +885,7 @@ DatePicker is a form component to work with dates.
 | showOtherMonths | boolean | true | Whether to display dates in other months (non-selectable) at the start or end of the current month. To make these days selectable use the selectOtherMonths option. |
 | selectOtherMonths | boolean | - | Whether days in other months shown before or after the current month are selectable. This only applies if the showOtherMonths option is set to true. |
 | showIcon | boolean | - | When enabled, displays a button with icon next to input. |
-| icon | string | - | Icon of the datepicker button. |
+| icon | IconValue | - | Icon of the datepicker button: a CSS class such as  `pi pi-calendar` , or an icon of  `@exhaustive-ui/icons`  such as  `calendar` , drawn inline as an svg. |
 | readonlyInput | boolean | - | When specified, prevents entering the date manually with keyboard. |
 | shortYearCutoff | any | '+10' | The cutoff year for determining the century for a date. |
 | hourFormat | string | '24' | Specifies 12 or 24 hour format. |

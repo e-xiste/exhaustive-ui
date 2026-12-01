@@ -28,25 +28,30 @@ export class ChipBasicDemo {
 
 ## Icon
 
-A font icon next to the label can be displayed with the icon property.
+An icon next to the label can be displayed with the icon property.
 
 ```typescript
 import { Component } from '@angular/core';
 import { ChipModule } from '@exhaustive-ui/core/chip';
+import { calendar, cog, envelope, home } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex items-center gap-2 flex-wrap">
-            <p-chip label="Apple" icon="pi pi-apple" />
-            <p-chip label="Facebook" icon="pi pi-facebook" />
-            <p-chip label="Google" icon="pi pi-google" />
-            <p-chip label="Microsoft" icon="pi pi-microsoft" [removable]="true" />
+            <p-chip label="Home" [icon]="home" />
+            <p-chip label="Settings" [icon]="cog" />
+            <p-chip label="Messages" [icon]="envelope" />
+            <p-chip label="Calendar" [icon]="calendar" [removable]="true" />
         </div>
     `,
     standalone: true,
     imports: [ChipModule]
 })
 export class ChipIconDemo {
+    home = home;
+    cog = cog;
+    envelope = envelope;
+    calendar = calendar;
 }
 ```
 
@@ -115,13 +120,13 @@ Chip represents people using icons, labels and images.
 | pt | ChipPassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | label | string | - | Defines the text to display. |
-| icon | string | - | Defines the icon to display. |
+| icon | IconValue | - | Icon to display: a CSS class such as  `pi pi-user` , or an icon of  `@exhaustive-ui/icons`  such as  `user` , drawn inline as an svg. |
 | image | string | - | Defines the image to display. |
 | alt | string | - | Alt attribute of the image. |
 | disabled | boolean | false | When present, it specifies that the element should be disabled. |
 | removable | boolean | false | Whether to display a remove icon. |
 | removeIconFocusable | boolean | true | Whether the remove icon is a focusable button. Set it to false when the parent removes the chip from the keyboard, such as a chip inside a listbox option: the icon stays clickable but is hidden from the tab order and from screen readers. |
-| removeIcon | string | - | Icon of the remove element. |
+| removeIcon | IconValue | - | Icon of the remove element: a CSS class such as  `pi pi-times` , or an icon of  `@exhaustive-ui/icons`  such as  `x` , drawn inline as an svg. |
 | chipProps | ChipProps | - | Used to pass all properties of the chipProps to the Chip component. |
 
 ### Emits

@@ -44,14 +44,15 @@ import { Component, OnInit, signal, inject } from '@angular/core';
 import { TreeNode } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TreeModule } from '@exhaustive-ui/core/tree';
+import { minus, plus } from '@exhaustive-ui/icons/round';
 import { NodeService } from '@/service/nodeservice';
 
 @Component({
     template: `
         <div class="card">
             <div class="flex flex-wrap gap-2 mb-6">
-                <p-button icon="pi pi-plus" label="Expand all" (click)="expandAll()" />
-                <p-button icon="pi pi-minus" label="Collapse all" (click)="collapseAll()" />
+                <p-button [icon]="plus" label="Expand all" (click)="expandAll()" />
+                <p-button [icon]="minus" label="Collapse all" (click)="collapseAll()" />
             </div>
             <p-tree [value]="files()" class="w-full md:w-120" />
         </div>
@@ -62,6 +63,9 @@ import { NodeService } from '@/service/nodeservice';
 })
 export class TreeControlledDemo implements OnInit {
     private nodeService = inject(NodeService);
+
+    plus = plus;
+    minus = minus;
 
     files = signal<TreeNode[]>(undefined);
 
@@ -533,6 +537,7 @@ import { MenuItem, MessageService, TreeNode } from '@exhaustive-ui/core/api';
 import { ContextMenuModule } from '@exhaustive-ui/core/contextmenu';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { TreeModule } from '@exhaustive-ui/core/tree';
+import { search, sort } from '@exhaustive-ui/icons/round';
 import { NodeService } from '@/service/nodeservice';
 
 @Component({
@@ -563,8 +568,8 @@ export class TreeContextmenuDemo implements OnInit {
         this.nodeService.getFiles().then((files) => this.files.set(files));
 
         this.items = [
-            { label: 'View', icon: 'pi pi-search', command: () => this.viewFile(this.contextMenuNode()) },
-            { label: 'Toggle', icon: 'pi pi-sort', command: () => this.toggleFile(this.contextMenuNode()) }
+            { label: 'View', icon: search, command: () => this.viewFile(this.contextMenuNode()) },
+            { label: 'Toggle', icon: sort, command: () => this.toggleFile(this.contextMenuNode()) }
         ];
     }
 
@@ -625,7 +630,7 @@ Tree is used to display hierarchical data.
 | propagateSelectionUp | boolean | true | Whether checkbox selections propagate to ancestor nodes. |
 | propagateSelectionDown | boolean | true | Whether checkbox selections propagate to descendant nodes. |
 | loading | boolean | - | Displays a loader to indicate data load is in progress. |
-| loadingIcon | string | - | The icon to show while indicating data load is in progress. |
+| loadingIcon | IconValue | - | The icon to show while indicating data load is in progress: a CSS class, or an icon of  `@exhaustive-ui/icons` , which spins. |
 | emptyMessage | string | '' | Text to display when there is no data. |
 | ariaLabel | string | - | Used to define a string that labels the tree. |
 | togglerAriaLabel | string | - | Defines a string that labels the toggler icon for accessibility. |

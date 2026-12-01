@@ -9,6 +9,8 @@ Add pInfiniteScroll to a list that scrolls and load the next page on scrolled . 
 ```typescript
 import { Component, signal } from '@angular/core';
 import { InfiniteScroll, InfiniteScrollEvent } from '@exhaustive-ui/core/infinitescroll';
+import { spinner } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 interface Article {
     id: number;
@@ -32,7 +34,7 @@ interface Article {
                     </article>
                 }
                 @if (loading()) {
-                    <div class="flex items-center justify-center gap-2 p-4 text-muted-color"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Loading...</div>
+                    <div class="flex items-center justify-center gap-2 p-4 text-muted-color"><svg pIcon [icon]="spinner" spin aria-hidden="true"></svg> Loading...</div>
                 }
                 @if (!hasMore()) {
                     <div class="p-4 text-center text-muted-color">You have seen all the articles.</div>
@@ -41,9 +43,11 @@ interface Article {
         </div>
     `,
     standalone: true,
-    imports: [InfiniteScroll]
+    imports: [SvgIcon, InfiniteScroll]
 })
 export class InfinitescrollBasicDemo {
+    spinner = spinner;
+
     articles = signal<Article[]>([]);
 
     loading = signal(false);

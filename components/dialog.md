@@ -104,23 +104,24 @@ import { Component } from '@angular/core';
 import { DialogModule } from '@exhaustive-ui/core/dialog';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { arrowDown, arrowDownLeft, arrowDownRight, arrowLeft, arrowRight, arrowUp, arrowUpLeft, arrowUpRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card">
             <div class="flex flex-wrap justify-center gap-2 mb-2">
-                <p-button (click)="showDialog('left')" icon="pi pi-arrow-right" label="Left" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="showDialog('right')" icon="pi pi-arrow-left" label="Right" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('left')" [icon]="arrowRight" label="Left" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('right')" [icon]="arrowLeft" label="Right" severity="secondary" styleClass="min-w-40" />
             </div>
             <div class="flex flex-wrap justify-center gap-2 mb-2">
-                <p-button (click)="showDialog('topleft')" icon="pi pi-arrow-down-right" label="TopLeft" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="showDialog('top')" icon="pi pi-arrow-down" label="Top" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="showDialog('topright')" icon="pi pi-arrow-down-left" label="TopRight" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('topleft')" [icon]="arrowDownRight" label="TopLeft" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('top')" [icon]="arrowDown" label="Top" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('topright')" [icon]="arrowDownLeft" label="TopRight" severity="secondary" styleClass="min-w-40" />
             </div>
             <div class="flex flex-wrap justify-center gap-2">
-                <p-button (click)="showDialog('bottomleft')" icon="pi pi-arrow-up-right" label="BottomLeft" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="showDialog('bottom')" icon="pi pi-arrow-up" label="Bottom" severity="secondary" styleClass="min-w-40" />
-                <p-button (click)="showDialog('bottomright')" icon="pi pi-arrow-up-left" label="BottomRight" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('bottomleft')" [icon]="arrowUpRight" label="BottomLeft" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('bottom')" [icon]="arrowUp" label="Bottom" severity="secondary" styleClass="min-w-40" />
+                <p-button (click)="showDialog('bottomright')" [icon]="arrowUpLeft" label="BottomRight" severity="secondary" styleClass="min-w-40" />
             </div>
             <p-dialog header="Edit Profile" [modal]="true" [(visible)]="visible" [position]="position" [style]="{ width: '25rem' }">
                 <span class="text-surface-500 dark:text-surface-400 block mb-8">Update your information.</span>
@@ -143,6 +144,15 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
     imports: [DialogModule, ButtonModule, InputTextModule]
 })
 export class DialogPositionDemo {
+    arrowRight = arrowRight;
+    arrowLeft = arrowLeft;
+    arrowDownRight = arrowDownRight;
+    arrowDown = arrowDown;
+    arrowDownLeft = arrowDownLeft;
+    arrowUpRight = arrowUpRight;
+    arrowUp = arrowUp;
+    arrowUpLeft = arrowUpLeft;
+
     visible: boolean = false;
 
     position: 'left' | 'right' | 'top' | 'bottom' | 'center' | 'topleft' | 'topright' | 'bottomleft' | 'bottomright' = 'center';
@@ -386,11 +396,12 @@ import { Component } from '@angular/core';
 import { DialogModule } from '@exhaustive-ui/core/dialog';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { user as userIcon } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
         <div class="card flex justify-center">
-            <p-button (click)="showDialog()" icon="pi pi-user" label="Login" />
+            <p-button (click)="showDialog()" [icon]="userIcon" label="Login" />
             <p-dialog maskStyleClass="backdrop-blur-xs" [(visible)]="visible" styleClass="border-0! bg-transparent!">
                 <ng-template #headless>
                     <div class="flex flex-col px-8 py-8 gap-6 rounded-2xl" style="border-radius: 12px; background-image: radial-gradient(circle at left top, var(--p-primary-400), var(--p-primary-700))">
@@ -444,6 +455,8 @@ import { InputTextModule } from '@exhaustive-ui/core/inputtext';
     imports: [DialogModule, ButtonModule, InputTextModule]
 })
 export class DialogHeadlessDemo {
+    userIcon = userIcon;
+
     visible: boolean = false;
 
     showDialog() {
@@ -497,11 +510,11 @@ Dialog is a container to display content in an overlay window.
 | focusTrap | boolean | true | When enabled, can only focus on elements inside the dialog. |
 | maskMotionOptions | MotionOptions | - | The motion options for the mask. |
 | motionOptions | MotionOptions | - | The motion options. |
-| closeIcon | string | - | Name of the close icon. |
+| closeIcon | IconValue | - | Icon of the close button: a CSS class such as  `pi pi-times` , or an icon of  `@exhaustive-ui/icons`  such as  `times` , drawn inline as an svg. |
 | closeAriaLabel | string | - | Defines a string that labels the close button for accessibility. |
 | closeTabindex | string | '0' | Index of the close button in tabbing order. |
-| minimizeIcon | string | - | Name of the minimize icon. |
-| maximizeIcon | string | - | Name of the maximize icon. |
+| minimizeIcon | IconValue | - | Icon of the minimize button: a CSS class such as  `pi pi-window-minimize` , or an icon of  `@exhaustive-ui/icons`  such as  `windowMinimize` , drawn inline as an svg. |
+| maximizeIcon | IconValue | - | Icon of the maximize button: a CSS class such as  `pi pi-window-maximize` , or an icon of  `@exhaustive-ui/icons`  such as  `windowMaximize` , drawn inline as an svg. |
 | closeButtonProps | ButtonProps | {
         severity: 'secondary',
         variant: 'text',

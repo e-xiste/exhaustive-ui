@@ -52,6 +52,8 @@ Without a drag handle, a tile drags from anywhere but its buttons, links and for
 import { Component } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
+import { bars } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -60,7 +62,7 @@ import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dash
                 <ng-template [pDashboardGridItem]="layout" let-tile>
                     <div class="flex items-center gap-2 mb-2">
                         <span class="drag-handle flex items-center justify-center w-6 h-6 rounded-border text-muted-color hover:bg-emphasis" aria-hidden="true">
-                            <i class="pi pi-bars"></i>
+                            <svg pIcon [icon]="bars"></svg>
                         </span>
                         <span class="font-semibold">{{ tile.label }}</span>
                     </div>
@@ -72,9 +74,11 @@ import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dash
         </div>
     `,
     standalone: true,
-    imports: [DashboardGridModule, ButtonModule]
+    imports: [SvgIcon, DashboardGridModule, ButtonModule]
 })
 export class DashboardgridDraghandleDemo {
+    bars = bars;
+
     opened = '';
 
     layout: DashboardGridItem<{ text: string }>[] = [
@@ -141,6 +145,8 @@ A static tile never moves: it can not be dragged or resized, a dragged tile can 
 ```typescript
 import { Component } from '@angular/core';
 import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
+import { lock } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -149,7 +155,7 @@ import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dash
                 <ng-template [pDashboardGridItem]="layout" let-tile>
                     <div class="flex items-center gap-2">
                         @if (tile.static) {
-                            <i class="pi pi-lock text-muted-color" aria-hidden="true"></i>
+                            <svg pIcon [icon]="lock" class="text-muted-color" aria-hidden="true"></svg>
                         }
                         <span class="font-semibold">{{ tile.label }}</span>
                     </div>
@@ -159,9 +165,11 @@ import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dash
         </div>
     `,
     standalone: true,
-    imports: [DashboardGridModule]
+    imports: [SvgIcon, DashboardGridModule]
 })
 export class DashboardgridStaticDemo {
+    lock = lock;
+
     layout: DashboardGridItem[] = [
         { id: 'header', label: 'Quarterly overview', x: 0, y: 0, w: 12, h: 1, static: true },
         { id: 'sales', label: 'Sales', x: 0, y: 1, w: 4, h: 2 },
@@ -241,6 +249,7 @@ import { ChartModule } from '@exhaustive-ui/core/chart';
 import { DashboardGrid, DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
 import { KnobModule } from '@exhaustive-ui/core/knob';
 import { MeterGroupModule } from '@exhaustive-ui/core/metergroup';
+import { bullseye, chartBar, chartLine, database, times } from '@exhaustive-ui/icons/round';
 
 type Widget = { type: 'line' | 'bar' | 'goal' | 'storage' };
 
@@ -248,16 +257,16 @@ type Widget = { type: 'line' | 'bar' | 'goal' | 'storage' };
     template: `
         <div class="card">
             <div class="flex flex-wrap gap-2 mb-4">
-                <p-button label="Add a line chart" icon="pi pi-chart-line" severity="secondary" size="small" (onClick)="add('line')" />
-                <p-button label="Add a bar chart" icon="pi pi-chart-bar" severity="secondary" size="small" (onClick)="add('bar')" />
-                <p-button label="Add a goal" icon="pi pi-bullseye" severity="secondary" size="small" (onClick)="add('goal')" />
-                <p-button label="Add storage" icon="pi pi-database" severity="secondary" size="small" (onClick)="add('storage')" />
+                <p-button label="Add a line chart" [icon]="chartLine" severity="secondary" size="small" (onClick)="add('line')" />
+                <p-button label="Add a bar chart" [icon]="chartBar" severity="secondary" size="small" (onClick)="add('bar')" />
+                <p-button label="Add a goal" [icon]="bullseye" severity="secondary" size="small" (onClick)="add('goal')" />
+                <p-button label="Add storage" [icon]="database" severity="secondary" size="small" (onClick)="add('storage')" />
             </div>
             <p-dashboard-grid #grid [(layout)]="layout" editable dragHandle=".widget-title" [rowHeight]="72" ariaLabel="Analytics dashboard">
                 <ng-template [pDashboardGridItem]="layout" let-tile>
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <span class="widget-title font-semibold grow truncate">{{ tile.label }}</span>
-                        <p-button icon="pi pi-times" text rounded size="small" severity="secondary" [ariaLabel]="'Remove ' + tile.label" (onClick)="grid.removeItem(tile.id)" />
+                        <p-button [icon]="times" text rounded size="small" severity="secondary" [ariaLabel]="'Remove ' + tile.label" (onClick)="grid.removeItem(tile.id)" />
                     </div>
                     @switch (tile.data?.type) {
                         @case ('line') {
@@ -289,6 +298,12 @@ type Widget = { type: 'line' | 'bar' | 'goal' | 'storage' };
     imports: [DashboardGridModule, ButtonModule, ChartModule, KnobModule, MeterGroupModule, FormsModule]
 })
 export class DashboardgridAddremoveDemo {
+    chartLine = chartLine;
+    chartBar = chartBar;
+    bullseye = bullseye;
+    database = database;
+    times = times;
+
     dashboard = viewChild.required<DashboardGrid>('grid');
 
     platformId = inject(PLATFORM_ID);
@@ -365,6 +380,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Component, inject, PLATFORM_ID } from '@angular/core';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DashboardGridItem, DashboardGridItemPosition, DashboardGridLayoutChangeEvent, DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
+import { refresh } from '@exhaustive-ui/icons/round';
 
 const STORAGE_KEY = 'exhaustive-ui-dashboardgrid-demo';
 
@@ -379,7 +395,7 @@ const defaultLayout = (): DashboardGridItem[] => [
     template: `
         <div class="card">
             <div class="flex flex-wrap items-center gap-3 mb-4">
-                <p-button label="Reset the layout" icon="pi pi-refresh" severity="secondary" size="small" (onClick)="reset()" />
+                <p-button label="Reset the layout" [icon]="refresh" severity="secondary" size="small" (onClick)="reset()" />
                 <span class="text-sm text-muted-color" aria-live="polite">{{ status }}</span>
             </div>
             <p-dashboard-grid [(layout)]="layout" editable [rowHeight]="56" (onLayoutChange)="save($event)" ariaLabel="Saved dashboard">
@@ -394,6 +410,8 @@ const defaultLayout = (): DashboardGridItem[] => [
     imports: [DashboardGridModule, ButtonModule]
 })
 export class DashboardgridPersistDemo {
+    refresh = refresh;
+
     platformId = inject(PLATFORM_ID);
 
     layout = this.load();

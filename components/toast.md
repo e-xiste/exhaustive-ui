@@ -405,6 +405,8 @@ import { MessageService } from '@exhaustive-ui/core/api';
 import { ToastModule } from '@exhaustive-ui/core/toast';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { ProgressBar } from '@exhaustive-ui/core/progressbar';
+import { cloudUpload } from '@exhaustive-ui/icons/round';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     template: `
@@ -413,7 +415,7 @@ import { ProgressBar } from '@exhaustive-ui/core/progressbar';
                 <ng-template let-message #headless let-closeFn="closeFn">
                     <section class="flex flex-col p-4 gap-4 w-full bg-primary/70 rounded-xl">
                         <div class="flex items-center gap-5">
-                            <i class="pi pi-cloud-upload text-white dark:text-black text-2xl"></i>
+                            <svg pIcon [icon]="cloudUpload" class="text-white dark:text-black text-2xl"></svg>
                             <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
                         </div>
                         <div class="flex flex-col gap-2">
@@ -431,10 +433,12 @@ import { ProgressBar } from '@exhaustive-ui/core/progressbar';
         </div>
     `,
     standalone: true,
-    imports: [ToastModule, ButtonModule, ProgressBar],
+    imports: [SvgIcon, ToastModule, ButtonModule, ProgressBar],
     providers: [MessageService]
 })
 export class ToastHeadlessDemo {
+    cloudUpload = cloudUpload;
+
     private messageService = inject(MessageService);
 
     visible: boolean = false;
