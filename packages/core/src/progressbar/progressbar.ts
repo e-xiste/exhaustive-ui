@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, NgModule, numberAttribute, TemplateRef, ViewEncapsulation, contentChild, contentChildren } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, NgModule, numberAttribute, TemplateRef, ViewEncapsulation, contentChild, contentChildren, HostAttributeToken } from '@angular/core';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
@@ -37,8 +37,8 @@ import { ProgressBarStyle } from './style/progressbarstyle';
         '[attr.aria-valuenow]': 'value()',
         '[attr.aria-valuemax]': '100',
         '[attr.aria-valuetext]': 'value() != null ? value() + unit() : null',
-        '[attr.aria-label]': 'ariaLabel()',
-        '[attr.aria-labelledby]': 'ariaLabelledBy()',
+        '[attr.aria-label]': 'ariaLabel() ?? hostAriaLabel',
+        '[attr.aria-labelledby]': 'ariaLabelledBy() ?? hostAriaLabelledBy',
         '[class]': "cx('root')",
         '[attr.data-p]': 'dataP()'
     },
@@ -48,6 +48,14 @@ export class ProgressBar extends BaseComponent<ProgressBarPassThrough> {
     componentName = 'ProgressBar';
 
     bindDirectiveInstance = inject(Bind, { self: true });
+
+    /**
+     * Static aria-label and aria-labelledby attributes written on the host, kept when the matching input is not set:
+     * the host bindings of the inputs would otherwise remove them.
+     */
+    protected readonly hostAriaLabel = inject(new HostAttributeToken('aria-label'), { optional: true }) ?? undefined;
+
+    protected readonly hostAriaLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true }) ?? undefined;
 
     /**
      * Current value of the progress.
