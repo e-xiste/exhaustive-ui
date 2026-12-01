@@ -17,6 +17,7 @@ export default plugin(
         utils.timingFunction(api);
         utils.preset(api);
         utils.enterleave(api);
+        utils.iconWeight(api);
     },
     {
         theme

@@ -1,0 +1,98 @@
+import { AppDoc } from '@/components/doc/app.doc';
+import { AccessibilityDoc } from '@/doc/exhaustive-icons/accessibility-doc';
+import { CssDoc } from '@/doc/exhaustive-icons/css-doc';
+import { GalleryDoc } from '@/doc/exhaustive-icons/gallery-doc';
+import { InstallationDoc } from '@/doc/exhaustive-icons/installation-doc';
+import { NamesDoc } from '@/doc/exhaustive-icons/names-doc';
+import { PerformanceDoc } from '@/doc/exhaustive-icons/performance-doc';
+import { SolidDoc } from '@/doc/exhaustive-icons/solid-doc';
+import { SpinDoc } from '@/doc/exhaustive-icons/spin-doc';
+import { StylesDoc } from '@/doc/exhaustive-icons/styles-doc';
+import { TailwindDoc } from '@/doc/exhaustive-icons/tailwind-doc';
+import { UsageDoc } from '@/doc/exhaustive-icons/usage-doc';
+import { WeightDoc } from '@/doc/exhaustive-icons/weight-doc';
+import { WhyDoc } from '@/doc/exhaustive-icons/why-doc';
+import { Component } from '@angular/core';
+
+@Component({
+    standalone: true,
+    imports: [AppDoc],
+    template: `
+        <app-doc
+            docTitle="Exhaustive Icons, SVG icons for Angular - ExhaustiveUI"
+            header="Exhaustive Icons"
+            description="SVG icons in Round and Sharp styles, drawn inline by p-icon: no font, no extra request, no layout shift, and only the icons an app imports in its bundle."
+            [docs]="docs"
+            docType="page"
+        ></app-doc>
+    `
+})
+export class ExhaustiveIconsDemo {
+    docs = [
+        {
+            id: 'why',
+            label: 'Why',
+            component: WhyDoc
+        },
+        {
+            id: 'installation',
+            label: 'Installation',
+            component: InstallationDoc
+        },
+        {
+            id: 'usage',
+            label: 'Usage',
+            component: UsageDoc
+        },
+        {
+            id: 'solid',
+            label: 'Solid',
+            component: SolidDoc
+        },
+        {
+            id: 'weight',
+            label: 'Weight',
+            component: WeightDoc
+        },
+        {
+            id: 'tailwind',
+            label: 'Tailwind',
+            component: TailwindDoc
+        },
+        {
+            id: 'css',
+            label: 'CSS Variables',
+            component: CssDoc
+        },
+        {
+            id: 'names',
+            label: 'Names',
+            component: NamesDoc
+        },
+        {
+            id: 'spin',
+            label: 'Spin',
+            component: SpinDoc
+        },
+        {
+            id: 'styles',
+            label: 'Round and Sharp',
+            component: StylesDoc
+        },
+        {
+            id: 'accessibility',
+            label: 'Accessibility',
+            component: AccessibilityDoc
+        },
+        {
+            id: 'gallery',
+            label: 'Gallery',
+            component: GalleryDoc
+        },
+        {
+            id: 'performance',
+            label: 'Performance',
+            component: PerformanceDoc
+        }
+    ];
+}

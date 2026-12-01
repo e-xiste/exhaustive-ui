@@ -72,7 +72,7 @@ const SYNONYMS: Record<string, string[]> = {
     hashtag: ['mention', 'tag'],
     forms: ['form'],
     highlight: ['markdown', 'syntax'],
-    icon: ['icons'],
+    icon: ['icons', 'exhaustive-icons'],
     icons: ['icon'],
     inputswitch: ['toggleswitch'],
     inspector: ['jsonviewer'],

@@ -1,0 +1,79 @@
+{
+    "$comment": "Migration map from the @openng/icons font names (pi pi-<name>) to @exhaustive-ui/icons, for the future ng-update schematic. Every other font name exists here under the same name. renamed: font name -> icon name, solid true for the <name>Solid constant. removed: brand logos, not provided (use the brand assets of each company).",
+    "renamed": {
+        "bookmark-fill": {
+            "icon": "bookmark",
+            "solid": true
+        },
+        "circle-fill": {
+            "icon": "circle",
+            "solid": true
+        },
+        "filter-fill": {
+            "icon": "filter",
+            "solid": true
+        },
+        "flag-fill": {
+            "icon": "flag",
+            "solid": true
+        },
+        "heart-fill": {
+            "icon": "heart",
+            "solid": true
+        },
+        "sort-down-fill": {
+            "icon": "sort-down",
+            "solid": true
+        },
+        "sort-up-fill": {
+            "icon": "sort-up",
+            "solid": true
+        },
+        "star-fill": {
+            "icon": "star",
+            "solid": true
+        },
+        "star-half-fill": {
+            "icon": "star-half",
+            "solid": true
+        },
+        "thumbs-down-fill": {
+            "icon": "thumbs-down",
+            "solid": true
+        },
+        "thumbs-up-fill": {
+            "icon": "thumbs-up",
+            "solid": true
+        },
+        "file-o": {
+            "icon": "file",
+            "solid": false
+        }
+    },
+    "removed": [
+        "amazon",
+        "android",
+        "apple",
+        "bitcoin",
+        "discord",
+        "ethereum",
+        "facebook",
+        "github",
+        "google",
+        "instagram",
+        "linkedin",
+        "microsoft",
+        "paypal",
+        "pinterest",
+        "prime",
+        "reddit",
+        "slack",
+        "telegram",
+        "tiktok",
+        "twitch",
+        "twitter",
+        "vimeo",
+        "whatsapp",
+        "youtube"
+    ]
+}

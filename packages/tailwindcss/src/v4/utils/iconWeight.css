@@ -1,0 +1,46 @@
+/* Stroke weight of the p-icon stroke icons, inherited from the font weight: thin to light -> light, normal and medium -> regular, semibold to black -> bold */
+
+@utility font-thin {
+    --p-icon-stroke-round: 1.25;
+    --p-icon-stroke-sharp: 1.25;
+}
+
+@utility font-extralight {
+    --p-icon-stroke-round: 1.25;
+    --p-icon-stroke-sharp: 1.25;
+}
+
+@utility font-light {
+    --p-icon-stroke-round: 1.25;
+    --p-icon-stroke-sharp: 1.25;
+}
+
+@utility font-normal {
+    --p-icon-stroke-round: 1.75;
+    --p-icon-stroke-sharp: 1.5;
+}
+
+@utility font-medium {
+    --p-icon-stroke-round: 1.75;
+    --p-icon-stroke-sharp: 1.5;
+}
+
+@utility font-semibold {
+    --p-icon-stroke-round: 2.25;
+    --p-icon-stroke-sharp: 2;
+}
+
+@utility font-bold {
+    --p-icon-stroke-round: 2.25;
+    --p-icon-stroke-sharp: 2;
+}
+
+@utility font-extrabold {
+    --p-icon-stroke-round: 2.25;
+    --p-icon-stroke-sharp: 2;
+}
+
+@utility font-black {
+    --p-icon-stroke-round: 2.25;
+    --p-icon-stroke-sharp: 2;
+}

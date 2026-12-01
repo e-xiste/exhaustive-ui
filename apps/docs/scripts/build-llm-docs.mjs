@@ -113,6 +113,12 @@ const GUIDE_PAGES = [
         description: 'Use custom icons with ExhaustiveUI components.'
     },
     {
+        route: 'exhaustive-icons',
+        docPath: 'exhaustive-icons',
+        title: 'Exhaustive Icons',
+        description: 'SVG icons in Round and Sharp styles drawn inline by the p-icon component of @exhaustive-ui/core/icon: no font, no extra request, only the imported icons bundled, weight following the text.'
+    },
+    {
         route: 'passthrough',
         docPath: 'guides/passthrough',
         title: 'Pass Through',
@@ -567,6 +573,7 @@ function getAllComponents() {
         'configuration',
         'contribution',
         'customicons',
+        'exhaustive-icons',
         'faq',
         'philosophy',
         'comparison',

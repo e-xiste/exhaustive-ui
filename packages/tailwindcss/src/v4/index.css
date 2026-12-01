@@ -4,6 +4,7 @@
 @import "./utils/direction.css";
 @import "./utils/duration.css";
 @import "./utils/fillMode.css";
+@import "./utils/iconWeight.css";
 @import "./utils/iterationCount.css";
 @import "./utils/playState.css";
 @import "./utils/timingFunction.css";

@@ -111,7 +111,7 @@ export const getExampleInput = {
 };
 
 export const getSetupInput = {
-    environment: z.string().optional().describe('What to set up: "angular-cli" (default), "configuration", "styled", "unstyled", "tailwind", "icons", "custom-icons", "passthrough".')
+    environment: z.string().optional().describe('What to set up: "angular-cli" (default), "configuration", "styled", "unstyled", "tailwind", "icons", "exhaustive-icons", "custom-icons", "passthrough".')
 };
 
 const usageRequest = z.object({
@@ -510,6 +510,7 @@ const SETUP_ENVIRONMENTS: { environment: string; guide: string; aliases: string[
     { environment: 'unstyled', guide: 'theming/unstyled', aliases: ['headless', 'no-theme'] },
     { environment: 'tailwind', guide: 'tailwind', aliases: ['tailwindcss', 'tailwind-css', 'tw'] },
     { environment: 'icons', guide: 'icons', aliases: ['icon', 'openng-icons', 'primeicons'] },
+    { environment: 'exhaustive-icons', guide: 'exhaustive-icons', aliases: ['exhaustive-ui-icons', 'svg-icon', 'p-icon', 'icon-component'] },
     { environment: 'custom-icons', guide: 'customicons', aliases: ['customicons', 'custom-icon', 'font-awesome', 'material-icons', 'svg-icons'] },
     { environment: 'passthrough', guide: 'passthrough', aliases: ['pass-through', 'pt'] }
 ];
