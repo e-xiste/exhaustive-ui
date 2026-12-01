@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DebugElement, input, provideZonelessChangeDetection } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DebugElement, input, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ProgressBar, ProgressBarModule } from './progressbar';
@@ -1100,5 +1100,48 @@ describe('ProgressBar accessible name', () => {
         fixture.componentRef.setInput('ariaLabelledBy', 'storage-title');
         fixture.detectChanges();
         expect(host.getAttribute('aria-labelledby')).toBe('storage-title');
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [ProgressBar],
+    template: `
+        <p-progressbar id="static-label" aria-label="Task progress" [value]="40" />
+        <span id="upload-title">Upload</span>
+        <p-progressbar id="static-labelledby" aria-labelledby="upload-title" mode="indeterminate" />
+        <p-progressbar id="input-wins" aria-label="Static" [ariaLabel]="label()" [value]="10" />
+    `
+})
+class TestStaticAriaProgressBarComponent {
+    label = signal<string | undefined>('From input');
+}
+
+describe('ProgressBar static aria attributes', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TestStaticAriaProgressBarComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('keeps aria-label and aria-labelledby written as plain host attributes', () => {
+        const fixture = TestBed.createComponent(TestStaticAriaProgressBarComponent);
+        fixture.detectChanges();
+        const root = fixture.nativeElement as HTMLElement;
+        expect(root.querySelector('#static-label')!.getAttribute('aria-label')).toBe('Task progress');
+        expect(root.querySelector('#static-labelledby')!.getAttribute('aria-labelledby')).toBe('upload-title');
+    });
+
+    it('prefers the ariaLabel input over the static attribute and falls back to it when the input is cleared', () => {
+        const fixture = TestBed.createComponent(TestStaticAriaProgressBarComponent);
+        fixture.detectChanges();
+        const el = (fixture.nativeElement as HTMLElement).querySelector('#input-wins')!;
+        expect(el.getAttribute('aria-label')).toBe('From input');
+
+        fixture.componentInstance.label.set(undefined);
+        fixture.detectChanges();
+        expect(el.getAttribute('aria-label')).toBe('Static');
     });
 });

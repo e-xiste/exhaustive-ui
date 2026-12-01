@@ -16,7 +16,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
             <p>Custom content can be placed inside the items using the <i>item</i> template. The divider between the items has its own <i>separator</i> template.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-breadcrumb [model]="items" [home]="home">
+            <p-breadcrumb [model]="items" [home]="home" ariaLabel="Templated breadcrumb">
                 <ng-template #item let-item>
                     <a class="cursor-pointer" [routerLink]="item.url">
                         <svg pIcon [icon]="item.icon"></svg>

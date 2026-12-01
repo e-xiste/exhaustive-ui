@@ -1349,6 +1349,20 @@ describe('DatePicker', () => {
             expect(validDate >= testComponent.minDate && validDate <= testComponent.maxDate).toBe(true);
         });
 
+        it('should mark the days out of the min/max range as aria-disabled', async () => {
+            fixture.componentRef.setInput('inline', true);
+            fixture.componentRef.setInput('defaultDate', new Date(2023, 5, 15));
+            fixture.componentRef.setInput('minDate', new Date(2023, 5, 10));
+            fixture.componentRef.setInput('maxDate', new Date(2023, 5, 20));
+            fixture.changeDetectorRef.markForCheck();
+            await fixture.whenStable();
+
+            const day = (d: number) => fixture.nativeElement.querySelector(`span[data-date="2023-6-${d}"]`) as HTMLElement;
+            expect(day(5).getAttribute('aria-disabled')).toBe('true');
+            expect(day(25).getAttribute('aria-disabled')).toBe('true');
+            expect(day(15).hasAttribute('aria-disabled')).toBe(false);
+        });
+
         it('should handle button bar today functionality', async () => {
             testComponent.showButtonBar = true;
             testComponent.inline = true;

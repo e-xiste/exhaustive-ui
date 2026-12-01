@@ -35,6 +35,7 @@ export const TOGGLEBUTTON_VALUE_ACCESSOR: any = {
         '[attr.tabindex]': '$disabled() ? -1 : (tabindex() ?? 0)',
         '[attr.data-pc-name]': "'togglebutton'",
         '[attr.data-p-checked]': 'active()',
+        '[attr.aria-disabled]': '$disabled() ? true : null',
         '[attr.data-p-disabled]': '$disabled()',
         '[attr.data-p]': 'dataP()',
         '(blur)': 'onBlur()'

@@ -18,6 +18,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
         </app-docsectiontext>
         <div class="card">
             <p-galleria
+                ariaLabel="Advanced photo gallery"
                 #galleria
                 [value]="images"
                 [(activeIndex)]="activeIndex"

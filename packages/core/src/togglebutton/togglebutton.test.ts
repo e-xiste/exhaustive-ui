@@ -773,6 +773,22 @@ describe('ToggleButton', () => {
             expect(toggleButtonElement.nativeElement.getAttribute('tabindex')).toBe('-1');
         });
 
+        it('should expose aria-disabled only while disabled', async () => {
+            expect(toggleButtonElement.nativeElement.hasAttribute('aria-disabled')).toBe(false);
+
+            component.disabled = true;
+            fixture.changeDetectorRef.markForCheck();
+            await fixture.whenStable();
+            fixture.detectChanges();
+            expect(toggleButtonElement.nativeElement.getAttribute('aria-disabled')).toBe('true');
+
+            component.disabled = false;
+            fixture.changeDetectorRef.markForCheck();
+            await fixture.whenStable();
+            fixture.detectChanges();
+            expect(toggleButtonElement.nativeElement.hasAttribute('aria-disabled')).toBe(false);
+        });
+
         it('should be removed from the tab order when disabled even with an explicit tabindex', async () => {
             component.tabindex = 5;
             component.disabled = true;

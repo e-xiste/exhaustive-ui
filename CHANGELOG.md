@@ -24,12 +24,17 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 - **stepper:** a `p-step-list` whose steps all render a `content` template is no longer a `tablist`, which held no tab, and its panels are no longer tab panels.
 - **tabs:** a tab references its panel with `aria-controls` only when a `p-tabpanel` with the same value exists, so a tab menu without panels no longer points to missing elements.
 - **metergroup:** a static `aria-label` or `aria-labelledby` attribute written on `p-metergroup` is kept when the `ariaLabel` / `ariaLabelledBy` inputs are not set, instead of being removed by the host binding, so the meter keeps its accessible name.
+- **progressbar:** an `aria-label` or `aria-labelledby` written as a plain attribute on `<p-progressbar>` is kept instead of being removed by the bindings of the `ariaLabel` and `ariaLabelledBy` inputs, which still take precedence when they are set.
+- **datepicker:** a day that cannot be selected, such as a day of an adjacent month or one outside `minDate` and `maxDate`, and a disabled month of the month view are marked `aria-disabled`, so they are announced as unavailable.
+- **togglebutton:** a disabled ToggleButton, also used by every option of SelectButton, is marked `aria-disabled`, so it is announced as unavailable.
+- **galleria:** new `ariaLabel` and `ariaLabelledBy` inputs name the `region` of the gallery, so that several galleries on a page can be told apart.
 
 ### Documentation
 
 - **a11y:** the scrolling API and accessibility tables can be reached and scrolled with the keyboard, and the SplitButton template demo shows the text its accessible name announces.
 - **table:** the Table demos name their icon-only buttons, progress bars, filter dropdowns, action column headers and reorder handles, give decorative flags and avatars an empty `alt`, and use a heading level that fits the page outline.
 - **a11y:** the TreeTable demos name their icon-only buttons, the action column header and the column toggle; the ToggleButton customized and disabled demos are named by their visible label instead of an `ariaLabel` that did not contain it; the FileUpload template demo names its progress bar with `ariaLabel`; the MeterGroup template demo puts its buttons after the meter; the Editor, FileUpload and ImageCompare accessibility sections and the locale API table document the new translation keys, and the Stepper and Tabs accessibility sections the roles of templated steps and the panel references of a tab menu.
+- **a11y:** the demos of Accordion, Breadcrumb, Carousel, Fieldset, Galleria and Panel give their landmarks distinct names, the SpeedDial demos name their action buttons, the pass through guide and Playground name their frames, the Roadmap and Tailwind pages use heading levels that fit the page outline, and the low contrast samples of the accessibility guide are images with a text alternative.
 
 ## 22.13.0 (2026-12-01)
 

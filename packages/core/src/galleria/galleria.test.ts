@@ -2162,3 +2162,41 @@ describe('Galleria autoplay rendering (optimus-ui#865)', () => {
         fixture.destroy();
     });
 });
+
+@Component({
+    standalone: true,
+    imports: [GalleriaModule],
+    template: `
+        <p-galleria id="labelled" [value]="images" ariaLabel="Product photos" [showThumbnails]="false" />
+        <span id="gallery-title">Holiday</span>
+        <p-galleria id="labelledby" [value]="images" ariaLabelledBy="gallery-title" [showThumbnails]="false" />
+        <p-galleria id="unlabelled" [value]="images" [showThumbnails]="false" />
+        <p-galleria id="pt-labelled" [value]="images" [showThumbnails]="false" [pt]="{ root: { 'aria-label': 'From pt' } }" />
+    `
+})
+class TestGalleriaAriaLabelComponent {
+    images = mockImages;
+}
+
+describe('Galleria region name', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TestGalleriaAriaLabelComponent],
+            providers: [provideZonelessChangeDetection(), provideNoopAnimations()]
+        }).compileComponents();
+    });
+
+    it('names the region from ariaLabel and ariaLabelledBy, and leaves it unnamed otherwise', async () => {
+        const fixture = TestBed.createComponent(TestGalleriaAriaLabelComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const region = (id: string) => fixture.nativeElement.querySelector(`#${id} [role="region"]`) as HTMLElement;
+
+        expect(region('labelled').getAttribute('aria-label')).toBe('Product photos');
+        expect(region('labelledby').getAttribute('aria-labelledby')).toBe('gallery-title');
+        expect(region('unlabelled').hasAttribute('aria-label')).toBe(false);
+        expect(region('unlabelled').hasAttribute('aria-labelledby')).toBe(false);
+        expect(region('pt-labelled').getAttribute('aria-label')).toBe('From pt');
+    });
+});

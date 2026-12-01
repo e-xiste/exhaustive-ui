@@ -18,6 +18,7 @@ import { externalLink } from '@exhaustive-ui/icons/round';
         <div class="card flex justify-center">
             <p-button [icon]="externalLink" label="Show" (click)="displayBasic = true" />
             <p-galleria
+                ariaLabel="Fullscreen photo gallery, no thumbnails"
                 [value]="images"
                 [(visible)]="displayBasic"
                 [responsiveOptions]="responsiveOptions"

@@ -14,7 +14,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Navigators are displayed on hover only if <i>showItemNavigatorsOnHover</i> is enabled.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-galleria [value]="images" [showIndicators]="false" [showItemNavigatorsOnHover]="true" [showItemNavigators]="true" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }">
+            <p-galleria
+                ariaLabel="Photo gallery with navigators on hover"
+                [value]="images"
+                [showIndicators]="false"
+                [showItemNavigatorsOnHover]="true"
+                [showItemNavigators]="true"
+                [responsiveOptions]="responsiveOptions"
+                [containerStyle]="{ 'max-width': '640px' }"
+            >
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%; display: block;" />
                 </ng-template>

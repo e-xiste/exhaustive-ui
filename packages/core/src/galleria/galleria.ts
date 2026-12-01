@@ -236,6 +236,16 @@ export class Galleria extends BaseComponent<GalleriaPassThrough> {
      */
     containerStyle = input<{ [klass: string]: any } | null | undefined>();
     /**
+     * Defines a string that labels the gallery region, so that several galleries on a page can be told apart.
+     * @group Props
+     */
+    ariaLabel = input<string | undefined>();
+    /**
+     * Establishes relationships between the gallery region and label(s) where its value should be one or more element IDs.
+     * @group Props
+     */
+    ariaLabelledBy = input<string | undefined>();
+    /**
      * The motion options.
      * @group Props
      */
@@ -555,6 +565,8 @@ export class Galleria extends BaseComponent<GalleriaPassThrough> {
     host: {
         '[attr.id]': 'id',
         '[attr.role]': '"region"',
+        '[attr.aria-label]': 'galleria.ariaLabel()',
+        '[attr.aria-labelledby]': 'galleria.ariaLabelledBy()',
         '[style]': '!galleria.fullScreen() ? galleria.containerStyle() : {}',
         '[class]': "cn(cx('root'))"
     },

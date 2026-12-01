@@ -30,7 +30,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <p-checkbox [(ngModel)]="showIndicatorsOnItem" [binary]="true" inputId="inside_cbox" />
                 <label for="inside_cbox" class="ml-2"> Inside </label>
             </div>
-            <p-galleria [value]="images" [indicatorsPosition]="position" [showIndicators]="true" [showThumbnails]="false" [showIndicatorsOnItem]="showIndicatorsOnItem" [containerStyle]="{ 'max-width': '640px', 'margin-top': '2em' }">
+            <p-galleria
+                ariaLabel="Photo gallery with positioned indicators"
+                [value]="images"
+                [indicatorsPosition]="position"
+                [showIndicators]="true"
+                [showThumbnails]="false"
+                [showIndicatorsOnItem]="showIndicatorsOnItem"
+                [containerStyle]="{ 'max-width': '640px', 'margin-top': '2em' }"
+            >
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" [alt]="item.alt" style="width: 100%; display: block;" />
                 </ng-template>

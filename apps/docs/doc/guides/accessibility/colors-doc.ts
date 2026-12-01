@@ -17,27 +17,40 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                 <div class="h-32 w-32 flex justify-center items-center mr-8 font-bold bg-blue-600" style="border-radius: 10px;">
                     <span class="text-white">GOOD</span>
                 </div>
-                <div class="h-32 w-32 flex justify-center items-center mr-8 font-bold bg-blue-400" style="border-radius: 10px;">
-                    <span class="text-white">BAD</span>
-                </div>
+                <div
+                    role="img"
+                    aria-label="Bad sample: white text on a light blue background, contrast below 4.5:1"
+                    data-label="BAD"
+                    class="h-32 w-32 flex justify-center items-center mr-8 font-bold bg-blue-400 text-white before:content-[attr(data-label)]"
+                    style="border-radius: 10px;"
+                ></div>
             </div>
 
             <h3>Vibration</h3>
             <p>Color vibration is leads to an illusion of motion due to choosing colors that have low visibility against each other. Color combinations need to be picked with caution to avoid vibration.</p>
 
             <div class="flex">
-                <div class="h-32 w-32 flex justify-center items-center mr-8 font-bold bg-pink-500" style="border-radius: 10px;">
-                    <span class="text-blue-500">VIBRATE</span>
-                </div>
+                <div
+                    role="img"
+                    aria-label="Vibrating sample: blue text on a pink background"
+                    data-label="VIBRATE"
+                    class="h-32 w-32 flex justify-center items-center mr-8 font-bold bg-pink-500 text-blue-500 before:content-[attr(data-label)]"
+                    style="border-radius: 10px;"
+                ></div>
             </div>
 
             <h3>Dark Mode</h3>
             <p>Highly saturated colors should be avoided when used within a dark design scheme as they cause eye strain. Instead desaturated colors should be preferred.</p>
 
             <div class="flex">
-                <div class="h-32 w-32 flex flex-col justify-center items-center mr-8 font-bold bg-gray-900" style="border-radius: 10px;">
-                    <span class="text-indigo-500">Indigo 500</span>
-                    <svg pIcon [icon]="timesCircle" class="text-indigo-500 mt-4 text-xl"></svg>
+                <div
+                    role="img"
+                    aria-label="Bad sample: saturated Indigo 500 text on a dark background"
+                    data-label="Indigo 500"
+                    class="h-32 w-32 flex flex-col justify-center items-center mr-8 font-bold bg-gray-900 text-indigo-500 before:content-[attr(data-label)]"
+                    style="border-radius: 10px;"
+                >
+                    <svg pIcon [icon]="timesCircle" class="text-indigo-500 mt-4 text-xl" aria-hidden="true"></svg>
                 </div>
                 <div class="h-32 w-32 flex flex-col justify-center items-center mr-8 font-bold bg-gray-900" style="border-radius: 10px;">
                     <span class="text-indigo-200">Indigo 200</span>
