@@ -30,7 +30,7 @@ interface Column {
                     <ng-template #caption>
                         <div class="flex items-center justify-between">
                             <span class="text-xl font-bold">Products</span>
-                            <p-button [icon]="refresh" rounded raised />
+                            <p-button [icon]="refresh" rounded raised ariaLabel="Refresh" />
                         </div>
                     </ng-template>
                     <ng-template #header>

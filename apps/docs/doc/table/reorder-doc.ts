@@ -25,7 +25,7 @@ interface Column {
             </p>
             <p>
                 Similarly, rows become draggable by adding the <i>pReorderableRow</i> directive with the row index to the row element. For the drag handle an element needs the <i>pReorderableRowHandle</i> directive and <i>onRowReorder</i> is emitted
-                after reorder completes.
+                after reorder completes. The handle takes the focus to move its row with the keyboard, so give it a name, such as the <i>label</i> of an icon.
             </p>
         </app-docsectiontext>
         <p-deferred-demo (load)="loadDemoData()">
@@ -33,7 +33,7 @@ interface Column {
                 <p-table [value]="products" [columns]="cols" [reorderableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header let-columns>
                         <tr>
-                            <th style="width:3rem"></th>
+                            <th style="width:3rem"><span class="sr-only">Reorder</span></th>
                             <th *ngFor="let col of columns" pReorderableColumn>
                                 {{ col.header }}
                             </th>
@@ -42,7 +42,7 @@ interface Column {
                     <ng-template #body let-rowData let-columns="columns" let-index="rowIndex">
                         <tr [pReorderableRow]="index">
                             <td>
-                                <svg pIcon [icon]="bars" pReorderableRowHandle></svg>
+                                <svg pIcon [icon]="bars" pReorderableRowHandle [label]="'Move ' + rowData.name"></svg>
                             </td>
                             <td *ngFor="let col of columns">
                                 {{ rowData[col.field] }}

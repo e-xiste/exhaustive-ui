@@ -37,7 +37,7 @@ import { chevronDown, chevronRight, minus, plus, search } from '@exhaustive-ui/i
                     </ng-template>
                     <ng-template #header>
                         <tr>
-                            <th style="width: 5rem"></th>
+                            <th style="width: 5rem"><span class="sr-only">Expand</span></th>
                             <th>Name</th>
                             <th>Image</th>
                             <th>Price</th>
@@ -103,7 +103,7 @@ import { chevronDown, chevronRight, minus, plus, search } from '@exhaustive-ui/i
                                                         <p-sort-icon field="status" />
                                                     </div>
                                                 </th>
-                                                <th style="width: 4rem"></th>
+                                                <th style="width: 4rem"><span class="sr-only">Details</span></th>
                                             </tr>
                                         </ng-template>
                                         <ng-template #body let-order>
@@ -116,7 +116,7 @@ import { chevronDown, chevronRight, minus, plus, search } from '@exhaustive-ui/i
                                                     <p-tag [value]="order.status" [severity]="getStatusSeverity(order.status)" />
                                                 </td>
                                                 <td>
-                                                    <p-button type="button" [icon]="search" />
+                                                    <p-button type="button" [icon]="search" [ariaLabel]="'View order ' + order.id" />
                                                 </td>
                                             </tr>
                                         </ng-template>

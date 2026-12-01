@@ -62,7 +62,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                                             <p-multi-select [ngModel]="value" [options]="representatives()" placeholder="Any" (onChange)="filter($event.value)" optionLabel="name" style="min-width: 14rem" [panelStyle]="{ minWidth: '16rem' }">
                                                 <ng-template let-option #item>
                                                     <div class="flex items-center gap-2">
-                                                        <img [alt]="option.label" src="https://exhaustive-ui.com/demo/avatar/{{ option.image }}" style="width: 32px" />
+                                                        <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ option.image }}" style="width: 32px" />
                                                         <span>{{ option.name }}</span>
                                                     </div>
                                                 </ng-template>
@@ -126,13 +126,13 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                             </td>
                             <td>
                                 <div class="flex items-center gap-2">
-                                    <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
+                                    <img src="https://exhaustive-ui.com/demo/flag/flag_placeholder.png" alt="" [class]="'flag flag-' + customer.country.code" style="width: 20px" />
                                     <span>{{ customer.country.name }}</span>
                                 </div>
                             </td>
                             <td>
                                 <div class="flex items-center gap-2">
-                                    <img [alt]="customer.representative.name" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" />
+                                    <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" />
                                     <span>{{ customer.representative.name }}</span>
                                 </div>
                             </td>
@@ -146,7 +146,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                                 <p-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
                             </td>
                             <td>
-                                <p-progress-bar [value]="customer.activity" [showValue]="false" />
+                                <p-progress-bar [value]="customer.activity" [showValue]="false" [ariaLabel]="'Activity of ' + customer.name" />
                             </td>
                             <td class="text-center">
                                 <svg pIcon [icon]="customer.verified ? checkCircle : timesCircle" [class]="customer.verified ? 'text-green-500' : 'text-red-500'"></svg>

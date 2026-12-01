@@ -9,6 +9,7 @@ import { TableFilterEvent } from '@exhaustive-ui/core/types/table';
 import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import Aura from '@exhaustive-ui/themes/aura';
 import { Select } from '@exhaustive-ui/core/select';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { CellEditor, ColumnFilter, ColumnFilterFormElement, EditableColumn, Table, TableModule, TableRadioButton, TableService } from './table';
 
 describe('Table', () => {
@@ -4806,5 +4807,193 @@ describe('optimus-ui issues (part 1)', () => {
                     .map((cell) => Math.round(cell.getBoundingClientRect().left - left))
             ).toEqual([0, 100, 200]);
         });
+    });
+});
+
+describe('Table column filter menu dropdown names', () => {
+    it('names the operator and constraint dropdowns from the locale', async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [TableFilterButtonAriaHostComponent], providers: [provideZonelessChangeDetection()] }).compileComponents();
+        const fixture = TestBed.createComponent(TableFilterButtonAriaHostComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const columnFilter: ColumnFilter = fixture.debugElement.query(By.directive(ColumnFilter)).componentInstance;
+        columnFilter.toggleMenu(new MouseEvent('click'));
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const overlay = columnFilter.overlay() as HTMLElement;
+        const operator = overlay.querySelector('.p-datatable-filter-operator [role="combobox"]') as HTMLElement;
+        const constraint = overlay.querySelector('.p-datatable-filter-rule [role="combobox"]') as HTMLElement;
+
+        expect(operator.getAttribute('aria-label')).toBe('Filter Operator');
+        expect(constraint.getAttribute('aria-label')).toBe('Filter Constraint');
+        columnFilter.hide();
+    });
+});
+
+@Component({
+    imports: [TableModule, SvgIcon],
+    template: `
+        <p-table [value]="rows">
+            <ng-template #body let-row let-index="rowIndex">
+                <tr [pReorderableRow]="index" [pReorderableRowDisabled]="disabled()">
+                    <td><svg pIcon [icon]="bars" pReorderableRowHandle></svg></td>
+                    <td>{{ row.name }}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    `
+})
+class TableSvgIconRowHandleHostComponent {
+    rows = [{ name: 'A' }];
+    bars = { n: 'bars', d: 'M4 6h16M4 12h16M4 18h16', s: 'r' as const };
+    disabled = signal(false);
+}
+
+describe('Table row reorder handle drawn with svg[pIcon]', () => {
+    it('is not hidden from assistive technologies while it takes the focus', async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [TableSvgIconRowHandleHostComponent], providers: [provideZonelessChangeDetection()] }).compileComponents();
+        const fixture = TestBed.createComponent(TableSvgIconRowHandleHostComponent);
+        await fixture.whenStable();
+        const handle = fixture.nativeElement.querySelector('[preorderablerowhandle]') as SVGElement;
+
+        expect(handle.getAttribute('tabindex')).toBe('0');
+        expect(handle.hasAttribute('aria-hidden')).toBe(false);
+
+        fixture.componentInstance.disabled.set(true);
+        await fixture.whenStable();
+
+        expect(handle.hasAttribute('tabindex')).toBe(false);
+        expect(handle.getAttribute('aria-hidden')).toBe('true');
+    });
+});
+
+@Component({
+    imports: [TableModule],
+    template: `
+        <p-table [value]="rows" dataKey="id" editMode="row" [(selection)]="selection">
+            <ng-template #body let-row let-expanded="expanded" let-editing="editing">
+                <tr [pEditableRow]="row">
+                    <td><p-table-checkbox [value]="row" /></td>
+                    <td><p-table-radio-button [value]="row" /></td>
+                    <td>
+                        <button type="button" class="toggler" [pRowToggler]="row"><svg></svg></button>
+                        <button type="button" class="named-toggler" [pRowToggler]="row" aria-label="Details"></button>
+                        <button type="button" class="text-toggler" [pRowToggler]="row">More</button>
+                    </td>
+                    <td>
+                        @if (!editing) {
+                            <button type="button" class="init" pInitEditableRow><svg></svg></button>
+                        } @else {
+                            <button type="button" class="save" pSaveEditableRow><svg></svg></button>
+                            <button type="button" class="cancel" pCancelEditableRow><svg></svg></button>
+                        }
+                    </td>
+                    <td>{{ row.name }}</td>
+                </tr>
+            </ng-template>
+            <ng-template #expandedrow let-row>
+                <tr>
+                    <td colspan="5">{{ row.name }}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    `
+})
+class TableRowControlNamesHostComponent {
+    rows = [{ id: 1, name: 'A' }];
+    selection: any;
+}
+
+describe('Table row control names', () => {
+    let fixture: ComponentFixture<TableRowControlNamesHostComponent>;
+    const query = (selector: string) => fixture.nativeElement.querySelector(selector) as HTMLElement;
+
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [TableRowControlNamesHostComponent], providers: [provideZonelessChangeDetection()] }).compileComponents();
+        fixture = TestBed.createComponent(TableRowControlNamesHostComponent);
+        await fixture.whenStable();
+    });
+
+    it('names the selection checkbox and radio button before any selection', () => {
+        expect(query('p-table-checkbox input').getAttribute('aria-label')).toBe('Row Unselected');
+        expect(query('p-table-radio-button input').getAttribute('aria-label')).toBe('Row Unselected');
+    });
+
+    it('names an icon-only row toggler from the locale and exposes its state', async () => {
+        const toggler = query('.toggler');
+        expect(toggler.getAttribute('aria-label')).toBe('Row Collapsed');
+        expect(toggler.getAttribute('aria-expanded')).toBe('false');
+
+        toggler.click();
+        await fixture.whenStable();
+        const expanded = query('.toggler');
+        expect(expanded.getAttribute('aria-expanded')).toBe('true');
+        expect(expanded.getAttribute('aria-label')).toBe('Row Expanded');
+    });
+
+    it('keeps the name given by the template or the visible text of a row toggler', () => {
+        expect(query('.named-toggler').getAttribute('aria-label')).toBe('Details');
+        expect(query('.text-toggler').hasAttribute('aria-label')).toBe(false);
+        expect(query('.text-toggler').getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('names the row editor buttons from the locale', async () => {
+        expect(query('.init').getAttribute('aria-label')).toBe('Row Edit');
+
+        query('.init').click();
+        await fixture.whenStable();
+
+        expect(query('.save').getAttribute('aria-label')).toBe('Save Edit');
+        expect(query('.cancel').getAttribute('aria-label')).toBe('Cancel Edit');
+    });
+});
+
+@Component({
+    imports: [TableModule],
+    template: `
+        <div [style.width.px]="200">
+            <p-table [value]="rows" [tableStyle]="{ 'min-width': minWidth() }">
+                <ng-template #body let-row>
+                    <tr>
+                        <td>{{ row.name }}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    `
+})
+class TableOverflowingContainerHostComponent {
+    rows = [{ name: 'A' }];
+    minWidth = signal('100px');
+}
+
+describe('Table container wider content', () => {
+    it('puts the container in the tab sequence while its content overflows', async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [TableOverflowingContainerHostComponent], providers: [provideZonelessChangeDetection()] }).compileComponents();
+        const fixture = TestBed.createComponent(TableOverflowingContainerHostComponent);
+        document.body.appendChild(fixture.nativeElement);
+        await fixture.whenStable();
+        const container = fixture.nativeElement.querySelector('.p-datatable-table-container') as HTMLElement;
+        const settle = async () => {
+            await new Promise((resolve) => setTimeout(resolve, 50));
+            await fixture.whenStable();
+        };
+
+        await settle();
+        expect(container.hasAttribute('tabindex')).toBe(false);
+
+        fixture.componentInstance.minWidth.set('600px');
+        await settle();
+        expect(container.getAttribute('tabindex')).toBe('0');
+
+        fixture.componentInstance.minWidth.set('100px');
+        await settle();
+        expect(container.hasAttribute('tabindex')).toBe(false);
+        fixture.nativeElement.remove();
     });
 });

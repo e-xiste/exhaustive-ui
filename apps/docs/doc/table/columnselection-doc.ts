@@ -28,7 +28,7 @@ import { search } from '@exhaustive-ui/icons/round';
                             <th>Name</th>
                             <th>Category</th>
                             <th>Quantity</th>
-                            <th style="width: 5rem"></th>
+                            <th style="width: 5rem"><span class="sr-only">View</span></th>
                         </tr>
                     </ng-template>
                     <ng-template #body let-product>
@@ -38,7 +38,7 @@ import { search } from '@exhaustive-ui/icons/round';
                             <td>{{ product.category }}</td>
                             <td>{{ product.quantity }}</td>
                             <td>
-                                <p-button [icon]="search" (click)="selectProduct(product)" severity="secondary" rounded />
+                                <p-button [icon]="search" (click)="selectProduct(product)" severity="secondary" rounded [ariaLabel]="'View ' + product.name" />
                             </td>
                         </tr>
                     </ng-template>

@@ -2,6 +2,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
     afterEveryRender,
     afterNextRender,
+    afterRenderEffect,
     booleanAttribute,
     ChangeDetectionStrategy,
     Component,
@@ -222,7 +223,7 @@ export class TableService {
             </p-paginator>
         }
 
-        <div #wrapper [class]="cx('tableContainer')" [ngStyle]="sx('tableContainer')" [attr.tabindex]="scrollable() && !virtualScroll() ? 0 : undefined" [pBind]="ptm('tableContainer')" [attr.data-p]="dataP()">
+        <div #wrapper [class]="cx('tableContainer')" [ngStyle]="sx('tableContainer')" [attr.tabindex]="(scrollable() && !virtualScroll()) || containerOverflows() ? 0 : undefined" [pBind]="ptm('tableContainer')" [attr.data-p]="dataP()">
             @if (virtualScroll()) {
                 <p-scroller
                     #scroller
@@ -3474,14 +3475,25 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         const wrapper = this.wrapperViewChild()?.nativeElement;
 
         if (ResizeObserverType && wrapper && !this.containerResizeObserver) {
-            this.containerResizeObserver = new ResizeObserverType(() => {
+            this.containerResizeObserver = new ResizeObserverType((entries) => {
                 if (this.virtualScroll()) {
-                    this.scroller()?.onWindowResize();
+                    if (entries.some((entry) => entry.target === wrapper)) this.scroller()?.onWindowResize();
+                } else {
+                    this.containerOverflows.set(wrapper.scrollWidth > wrapper.clientWidth || wrapper.scrollHeight > wrapper.clientHeight);
                 }
             });
             this.containerResizeObserver.observe(wrapper);
+            // the table outgrowing the container does not resize the container
+            const table = wrapper.querySelector('table');
+            if (table) this.containerResizeObserver.observe(table);
         }
     }
+
+    /**
+     * Whether the table container scrolls its content, such as a table wider than the container without scrollable.
+     * Like a scrollable table, it is then in the tab sequence so that the keyboard can scroll it.
+     */
+    readonly containerOverflows = signal(false);
 
     onDestroy() {
         this.unbindDocumentEditListener();
@@ -4706,6 +4718,27 @@ export class ContextMenuRow extends BaseComponent {
     }
 }
 
+// aria-label values set from the locale, to tell them from a name given by the template
+const localeLabels = new WeakMap<Element, string>();
+
+/**
+ * Names an icon-only row control (row toggler, row editor buttons) from the locale, as the accessibility docs describe.
+ * The control is the host when it is a button, else the button it renders (p-button). A name of the template, an aria-labelledby or a visible text is kept.
+ */
+function labelRowControl(host: HTMLElement, label: string | undefined, expanded?: boolean) {
+    const control = host.matches('button, [role]') ? host : (host.querySelector('button') ?? host);
+    if (expanded !== undefined) control.setAttribute('aria-expanded', String(expanded));
+    const current = control.getAttribute('aria-label');
+    if (control.hasAttribute('aria-labelledby') || (current !== null && current !== localeLabels.get(control)) || control.textContent?.trim()) return;
+    if (label) {
+        control.setAttribute('aria-label', label);
+        localeLabels.set(control, label);
+    } else if (current !== null) {
+        control.removeAttribute('aria-label');
+        localeLabels.delete(control);
+    }
+}
+
 /**
  * Expands or collapses its row when clicked. Bind the row data: `[pRowToggler]="rowData"`; the table needs a dataKey and an `#expandedrow` template.
  */
@@ -4719,6 +4752,15 @@ export class RowToggler extends BaseComponent {
     readonly data = input<any>(undefined, { alias: 'pRowToggler' });
 
     readonly pRowTogglerDisabled = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });
+
+    constructor() {
+        super();
+        afterEveryRender(() => {
+            const expanded = this.dataTable.isRowExpanded(this.data());
+            const aria = this.dataTable.config.translation.aria;
+            labelRowControl(this.el.nativeElement, expanded ? aria?.expandRow : aria?.collapseRow, expanded);
+        });
+    }
 
     @HostListener('click', ['$event'])
     onClick(event: Event) {
@@ -5403,6 +5445,11 @@ export class InitEditableRow extends BaseComponent {
     dataTable = inject(Table);
     editableRow = inject(EditableRow);
 
+    constructor() {
+        super();
+        afterEveryRender(() => labelRowControl(this.el.nativeElement, this.dataTable.config.translation.aria?.editRow));
+    }
+
     @HostListener('click', ['$event'])
     onClick(event: Event) {
         this.dataTable.initRowEdit(this.editableRow.data());
@@ -5423,6 +5470,11 @@ export class InitEditableRow extends BaseComponent {
 export class SaveEditableRow extends BaseComponent {
     dataTable = inject(Table);
     editableRow = inject(EditableRow);
+
+    constructor() {
+        super();
+        afterEveryRender(() => labelRowControl(this.el.nativeElement, this.dataTable.config.translation.aria?.saveEdit));
+    }
 
     @HostListener('click', ['$event'])
     onClick(event: Event) {
@@ -5446,6 +5498,11 @@ export class CancelEditableRow extends BaseComponent {
     dataTable = inject(Table);
     editableRow = inject(EditableRow);
     _componentStyle = inject(TableStyle);
+    constructor() {
+        super();
+        afterEveryRender(() => labelRowControl(this.el.nativeElement, this.dataTable.config.translation.aria?.cancelEdit));
+    }
+
     @HostListener('click', ['$event'])
     onClick(event: Event) {
         this.dataTable.cancelRowEdit(this.editableRow.data());
@@ -5565,6 +5622,8 @@ export class TableRadioButton extends BaseComponent {
 
     onInit() {
         this.checked.set(this.dataTable.isSelected(this.value()));
+        // named from the first render, not only after the first selection change
+        this._ariaLabel.set(this._ariaLabel() || (this.dataTable.config.translation.aria ? (this.checked() ? this.dataTable.config.translation.aria.selectRow : this.dataTable.config.translation.aria.unselectRow) : undefined));
     }
 
     onClick(event: RadioButtonClickEvent) {
@@ -5648,6 +5707,8 @@ export class TableCheckbox extends BaseComponent {
 
     onInit() {
         this.checked.set(this.dataTable.isSelected(this.value()));
+        // named from the first render, not only after the first selection change
+        this._ariaLabel.set(this._ariaLabel() || (this.dataTable.config.translation.aria ? (this.checked() ? this.dataTable.config.translation.aria.selectRow : this.dataTable.config.translation.aria.unselectRow) : undefined));
     }
 
     onClick({ originalEvent }: CheckboxChangeEvent) {
@@ -5802,9 +5863,25 @@ export class ReorderableRowHandle extends BaseComponent {
 
     _componentStyle = inject(TableStyle);
 
+    private readonly svgIcon = inject(SvgIcon, { self: true, optional: true });
+
     constructor() {
         super();
         this.bindHostAttrs(this.bindDirectiveInstance, () => this.ptm('reorderableRowHandle'));
+        // an enabled handle takes the focus: it cannot stay aria-hidden, as an unlabelled icon such as svg[pIcon] marks itself
+        let unhidden = false;
+        afterRenderEffect(() => {
+            const enabled = this.row?.isEnabled();
+            this.svgIcon?.label();
+            const handle: HTMLElement = this.el.nativeElement;
+            if (enabled && handle.getAttribute('aria-hidden') === 'true') {
+                handle.removeAttribute('aria-hidden');
+                unhidden = true;
+            } else if (!enabled && unhidden) {
+                handle.setAttribute('aria-hidden', 'true');
+                unhidden = false;
+            }
+        });
     }
 
     @HostListener('keydown', ['$event'])
@@ -6142,6 +6219,7 @@ export class ReorderableRow extends BaseComponent {
                                 <p-select
                                     [options]="operatorOptions()"
                                     [pt]="ptm('pcFilterOperatorDropdown')"
+                                    [ariaLabel]="filterOperatorAriaLabel"
                                     [ngModel]="_operator()"
                                     [ngModelOptions]="{ standalone: true }"
                                     (ngModelChange)="onOperatorChange($event)"
@@ -6157,6 +6235,7 @@ export class ReorderableRow extends BaseComponent {
                                         <p-select
                                             [options]="matchModes()"
                                             [ngModel]="fieldConstraint.matchMode"
+                                            [ariaLabel]="filterConstraintAriaLabel"
                                             [ngModelOptions]="{ standalone: true }"
                                             (ngModelChange)="onMenuMatchModeChange($event, fieldConstraint)"
                                             [class]="cx('pcFilterConstraintDropdown')"

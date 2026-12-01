@@ -37,6 +37,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             Any button element inside the Table used for cases like filter, row expansion, edit are tabbable and can be used with
             <i>space</i> and <i>enter</i> keys.
         </p>
+        <p>When the content of the table scrolls, with <i>scrollable</i> or because the table is wider than its container, the table container is in the tab sequence so that the arrow keys scroll it.</p>
         <h3>Sortable Headers Keyboard Support</h3>
         <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">

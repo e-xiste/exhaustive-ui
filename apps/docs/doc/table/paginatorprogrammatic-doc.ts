@@ -19,9 +19,9 @@ import { chevronLeft, chevronRight, refresh } from '@exhaustive-ui/icons/round';
         <p-deferred-demo (load)="loadDemoData()">
             <div class="card">
                 <div class="mb-4 flex gap-1">
-                    <p-button type="button" [icon]="chevronLeft" (click)="prev()" [disabled]="isFirstPage()" text />
-                    <p-button type="button" [icon]="refresh" (click)="reset()" text />
-                    <p-button type="button" [icon]="chevronRight" (click)="next()" [disabled]="isLastPage()" text />
+                    <p-button type="button" [icon]="chevronLeft" (click)="prev()" [disabled]="isFirstPage()" text ariaLabel="Previous page" />
+                    <p-button type="button" [icon]="refresh" (click)="reset()" text ariaLabel="Reset" />
+                    <p-button type="button" [icon]="chevronRight" (click)="next()" [disabled]="isLastPage()" text ariaLabel="Next page" />
                 </div>
                 <p-table
                     [value]="customers"

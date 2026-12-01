@@ -46,7 +46,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                             <th style="width:22%">Name</th>
                             <th style="width:22%">Inventory Status</th>
                             <th style="width:22%">Price</th>
-                            <th style="width:12%"></th>
+                            <th style="width:12%"><span class="sr-only">Edit</span></th>
                         </tr>
                     </ng-template>
                     <ng-template #body let-product let-editing="editing" let-ri="rowIndex">
