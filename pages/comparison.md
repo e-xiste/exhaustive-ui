@@ -4,13 +4,13 @@ ExhaustiveUI next to PrimeNG, Optimus UI and Angular Material: license, Angular 
 
 ## Overview
 
-Last checked on 2026-11-30. ExhaustiveUI is our project, so read this page with that in mind: the facts link to their source, and the section on when another library suits you better is meant seriously. If something is wrong or out of
+Last checked on 2026-12-01. ExhaustiveUI is our project, so read this page with that in mind: the facts link to their source, and the section on when another library suits you better is meant seriously. If something is wrong or out of
 date,
 [open an issue](https://github.com/e-xiste/exhaustive-ui/issues).
 
 | | ExhaustiveUI | PrimeNG | Optimus UI | Angular Material |
 | --- | --- | --- | --- | --- |
-| Version | 22.10.0 | 22.1.6 | 2.1.0 | 22.3.0 |
+| Version | 22.11.0 | 22.1.6 | 2.2.0 | 22.3.0 |
 | License | MIT | MIT up to v21, then commercial with a free tier under conditions | MIT | MIT |
 | Angular | 22 | 22, from 22.1 | 22, from 22.2.1 | 22 and 23 |
 | Maintained by | e-xiste and the community | PrimeTek, a company | OpenNG and the community | The Angular team at Google |

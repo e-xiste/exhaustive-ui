@@ -1,6 +1,6 @@
-# ExhaustiveUI 22.10.0: guide for AI coding agents
+# ExhaustiveUI 22.11.0: guide for AI coding agents
 
-This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.10.0), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
+This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.11.0), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
 
 ## Rules
 
@@ -65,6 +65,7 @@ Icons: the `pi pi-*` classes, from `@openng/icons/openng-icons.css` (not `primei
 - [Carousel](https://exhaustive-ui.com/llms/cards/carousel.md): Carousel is a content slider featuring various customization options.
 - [CascadeSelect](https://exhaustive-ui.com/llms/cards/cascadeselect.md): CascadeSelect displays a nested structure of options.
 - [Chart](https://exhaustive-ui.com/llms/cards/chart.md): Chart components are based on Charts.js 3.3.2+, an open source HTML5 based charting library.
+- [Chat](https://exhaustive-ui.com/llms/cards/chat.md): Chat is an accessible conversation UI for AI assistants: answers streamed as Markdown with a stop button, a composer with attachments and suggestions, copy, regenerate, feedback and edit actions, older messages loaded on scroll, and screen reader announcements of each complete answer.
 - [Checkbox](https://exhaustive-ui.com/llms/cards/checkbox.md): Checkbox is an extension to standard checkbox element with theming.
 - [Chip](https://exhaustive-ui.com/llms/cards/chip.md): Chip represents entities using icons, labels and images.
 - [ClassNames](https://exhaustive-ui.com/llms/cards/classnames.md): ClassNames provides extended class binding functionality that is not possible with the native Angular directives.
@@ -73,6 +74,7 @@ Icons: the `pi pi-*` classes, from `@openng/icons/openng-icons.css` (not `primei
 - [ConfirmDialog](https://exhaustive-ui.com/llms/cards/confirmdialog.md): ConfirmDialog is backed by a service utilizing Observables to display confirmation windows easily that can be shared by multiple actions on the same component.
 - [ConfirmPopup](https://exhaustive-ui.com/llms/cards/confirmpopup.md): ConfirmPopup displays a confirmation overlay displayed relatively to its target.
 - [ContextMenu](https://exhaustive-ui.com/llms/cards/contextmenu.md): ContextMenu displays an overlay menu on right click of its target.
+- [CopyButton](https://exhaustive-ui.com/llms/cards/copybutton.md): CopyButton copies a value, the result of an async function or the text of an input or a code block to the clipboard, with an optional HTML version for a rich copy.
 - [Dashboard Grid](https://exhaustive-ui.com/llms/cards/dashboardgrid.md): DashboardGrid lays out tiles on a grid.
 - [DataView](https://exhaustive-ui.com/llms/cards/dataview.md): DataView displays data in grid grid-cols-12 gap-4 or list layout with pagination and sorting features.
 - [DatePicker](https://exhaustive-ui.com/llms/cards/datepicker.md): DatePicker is an input component to select a date.
@@ -103,6 +105,7 @@ Icons: the `pi pi-*` classes, from `@openng/icons/openng-icons.css` (not `primei
 - [InputNumber](https://exhaustive-ui.com/llms/cards/inputnumber.md): InputNumber is an input component to provide numerical input.
 - [Otp Input](https://exhaustive-ui.com/llms/cards/inputotp.md): Input Otp is used to enter one time passwords.
 - [InputText](https://exhaustive-ui.com/llms/cards/inputtext.md): InputText is an extension to standard input element with theming and keyfiltering.
+- [JSON Viewer](https://exhaustive-ui.com/llms/cards/jsonviewer.md): JsonViewer shows any JSON value as a read-only, collapsible tree: typed colours, object and array sizes, search with highlighted matches, copy of values and paths, JSON text parsing with a clear error, and large arrays split into pages.
 - [Kanban](https://exhaustive-ui.com/llms/cards/kanban.md): Kanban is a task board.
 - [KeyFilter](https://exhaustive-ui.com/llms/cards/keyfilter.md): KeyFilter is a directive to restrict individual key strokes.
 - [Knob](https://exhaustive-ui.com/llms/cards/knob.md): Knob is a form component to define number inputs with a dial.
@@ -122,6 +125,7 @@ Icons: the `pi pi-*` classes, from `@openng/icons/openng-icons.css` (not `primei
 - [Panel](https://exhaustive-ui.com/llms/cards/panel.md): Panel is a container component with an optional content toggle feature.
 - [PanelMenu](https://exhaustive-ui.com/llms/cards/panelmenu.md): PanelMenu is a hybrid of Accordion and Tree components.
 - [Password](https://exhaustive-ui.com/llms/cards/password.md): Password displays strength indicator for password fields.
+- [PhoneInput](https://exhaustive-ui.com/llms/cards/phoneinput.md): PhoneInput enters an international phone number: a searchable list of countries with their flag and dial code, and a number input formatted as you type.
 - [PickList](https://exhaustive-ui.com/llms/cards/picklist.md): PickList is used to reorder items between different lists.
 - [Popover](https://exhaustive-ui.com/llms/cards/popover.md): Popover is a container component that can overlay other components on page.
 - [ProgressBar](https://exhaustive-ui.com/llms/cards/progressbar.md): ProgressBar is a process status indicator.
@@ -137,6 +141,7 @@ Icons: the `pi pi-*` classes, from `@openng/icons/openng-icons.css` (not `primei
 - [Scroll Top](https://exhaustive-ui.com/llms/cards/scrolltop.md): ScrollTop gets displayed after a certain scroll position and used to navigates to the top of the page quickly.
 - [Select](https://exhaustive-ui.com/llms/cards/select.md): Select is used to choose an item from a collection of options.
 - [SelectButton](https://exhaustive-ui.com/llms/cards/selectbutton.md): SelectButton is used to choose single or multiple items from a list using buttons.
+- [SignaturePad](https://exhaustive-ui.com/llms/cards/signaturepad.md): SignaturePad captures a handwritten signature with a mouse, a pen or a finger, with smooth lines that follow the speed and the pressure, undo and redo, and a typed alternative.
 - [Skeleton](https://exhaustive-ui.com/llms/cards/skeleton.md): Skeleton is a placeholder to display instead of the actual content.
 - [Slider](https://exhaustive-ui.com/llms/cards/slider.md): Slider is a component to provide input with a drag handle.
 - [Speed Dial](https://exhaustive-ui.com/llms/cards/speeddial.md): SpeedDial is a floating button with a popup menu.
