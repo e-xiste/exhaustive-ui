@@ -4,6 +4,7 @@ import direction from './direction.js';
 import duration from './duration.js';
 import enterleave from './enterleave.js';
 import fillMode from './fillMode.js';
+import iconWeight from './iconWeight.js';
 import iterationCount from './iterationCount.js';
 import playState from './playState.js';
 import preset from './preset.js';
@@ -16,6 +17,7 @@ export default {
     duration,
     enterleave,
     fillMode,
+    iconWeight,
     iterationCount,
     playState,
     preset,
