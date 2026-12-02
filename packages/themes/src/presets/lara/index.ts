@@ -35,6 +35,7 @@ import fileinput from '@exhaustive-ui/themes/lara/fileinput';
 import fileupload from '@exhaustive-ui/themes/lara/fileupload';
 import floatlabel from '@exhaustive-ui/themes/lara/floatlabel';
 import galleria from '@exhaustive-ui/themes/lara/galleria';
+import gauge from '@exhaustive-ui/themes/lara/gauge';
 import iconfield from '@exhaustive-ui/themes/lara/iconfield';
 import iftalabel from '@exhaustive-ui/themes/lara/iftalabel';
 import image from '@exhaustive-ui/themes/lara/image';
@@ -144,6 +145,7 @@ export default {
         iftalabel,
         floatlabel,
         galleria,
+        gauge,
         iconfield,
         image,
         imagecompare,

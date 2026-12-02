@@ -106,6 +106,9 @@ export * as FloatLabelStyle from '@exhaustive-ui/styles/floatlabel';
 // Galleria
 export * as GalleriaStyle from '@exhaustive-ui/styles/galleria';
 
+// Gauge
+export * as GaugeStyle from '@exhaustive-ui/styles/gauge';
+
 // IconField
 export * as IconFieldStyle from '@exhaustive-ui/styles/iconfield';
 

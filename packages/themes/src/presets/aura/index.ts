@@ -36,6 +36,7 @@ import fileinput from '@exhaustive-ui/themes/aura/fileinput';
 import fileupload from '@exhaustive-ui/themes/aura/fileupload';
 import floatlabel from '@exhaustive-ui/themes/aura/floatlabel';
 import galleria from '@exhaustive-ui/themes/aura/galleria';
+import gauge from '@exhaustive-ui/themes/aura/gauge';
 import iconfield from '@exhaustive-ui/themes/aura/iconfield';
 import iftalabel from '@exhaustive-ui/themes/aura/iftalabel';
 import image from '@exhaustive-ui/themes/aura/image';
@@ -144,6 +145,7 @@ export default {
         fileupload,
         floatlabel,
         galleria,
+        gauge,
         iconfield,
         iftalabel,
         image,

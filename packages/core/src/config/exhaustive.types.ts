@@ -31,6 +31,7 @@ import type { FileUploadPassThrough } from '@exhaustive-ui/core/types/fileupload
 import type { FloatLabelPassThrough } from '@exhaustive-ui/core/types/floatlabel';
 import type { FluidPassThrough } from '@exhaustive-ui/core/types/fluid';
 import type { GalleriaPassThrough } from '@exhaustive-ui/core/types/galleria';
+import type { GaugePassThrough } from '@exhaustive-ui/core/types/gauge';
 import type { IconFieldPassThrough } from '@exhaustive-ui/core/types/iconfield';
 import type { IftaLabelPassThrough } from '@exhaustive-ui/core/types/iftalabel';
 import type { ImagePassThrough } from '@exhaustive-ui/core/types/image';
@@ -149,6 +150,7 @@ export interface GlobalPassThrough {
     menubar?: MenubarPassThrough;
     fluid?: FluidPassThrough;
     galleria?: GalleriaPassThrough;
+    gauge?: GaugePassThrough;
     iconField?: IconFieldPassThrough;
     iftaLabel?: IftaLabelPassThrough;
     inputIcon?: InputIconPassThrough;

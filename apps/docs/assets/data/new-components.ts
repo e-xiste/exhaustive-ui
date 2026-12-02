@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'gauge',
+        name: 'Gauge',
+        route: '/gauge',
+        since: '22.14',
+        summary: 'A read-only SVG meter as an arc, a dial with a needle or a linear bar, with colored ranges, a scale and smooth transitions, rendered on the server.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

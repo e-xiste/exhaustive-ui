@@ -132,6 +132,7 @@ export const routes: Routes = [
             { path: 'inplace', loadChildren: () => import('@/pages/inplace/routes') },
             { path: 'inputchips', loadChildren: () => import('@/pages/inputchips/routes') },
             { path: 'fluid', loadChildren: () => import('@/pages/fluid/routes') },
+            { path: 'gauge', loadChildren: () => import('@/pages/gauge/routes') },
             {
                 path: 'metergroup',
                 loadChildren: () => import('@/pages/metergroup/routes')

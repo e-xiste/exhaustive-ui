@@ -43,6 +43,7 @@ export interface Tokens {
     fileupload: TokenMetaData;
     floatlabel: TokenMetaData;
     galleria: TokenMetaData;
+    gauge: TokenMetaData;
     iconfield: TokenMetaData;
     iftalabel: TokenMetaData;
     image: TokenMetaData;
@@ -7768,6 +7769,185 @@ export default {
                 token: 'galleria.close.button.icon.size',
                 variable: '--p-galleria-close-button-icon-size',
                 description: 'Size of close button icon'
+            }
+        ]
+    },
+    gauge: {
+        description: 'Gauge Design Tokens',
+        tokens: [
+            {
+                name: 'gauge.root.size',
+                token: 'gauge.size',
+                variable: '--p-gauge-size',
+                description: 'Width of an arc or radial gauge, of root'
+            },
+            {
+                name: 'gauge.root.verticalSize',
+                token: 'gauge.vertical.size',
+                variable: '--p-gauge-vertical-size',
+                description: 'Height of a vertical linear gauge, of root'
+            },
+            {
+                name: 'gauge.root.gap',
+                token: 'gauge.gap',
+                variable: '--p-gauge-gap',
+                description: 'Gap between the gauge and its caption, of root'
+            },
+            {
+                name: 'gauge.root.color',
+                token: 'gauge.color',
+                variable: '--p-gauge-color',
+                description: 'Color of root'
+            },
+            {
+                name: 'gauge.root.transitionDuration',
+                token: 'gauge.transition.duration',
+                variable: '--p-gauge-transition-duration',
+                description: 'Transition duration of the value, the needle and the pointer, of root'
+            },
+            {
+                name: 'gauge.label.color',
+                token: 'gauge.label.color',
+                variable: '--p-gauge-label-color',
+                description: 'Color of label'
+            },
+            {
+                name: 'gauge.label.fontSize',
+                token: 'gauge.label.font.size',
+                variable: '--p-gauge-label-font-size',
+                description: 'Font size of label'
+            },
+            {
+                name: 'gauge.label.fontWeight',
+                token: 'gauge.label.font.weight',
+                variable: '--p-gauge-label-font-weight',
+                description: 'Font weight of label'
+            },
+            {
+                name: 'gauge.track.background',
+                token: 'gauge.track.background',
+                variable: '--p-gauge-track-background',
+                description: 'Background of track'
+            },
+            {
+                name: 'gauge.value.background',
+                token: 'gauge.value.background',
+                variable: '--p-gauge-value-background',
+                description: 'Background of value'
+            },
+            {
+                name: 'gauge.valueText.color',
+                token: 'gauge.value.text.color',
+                variable: '--p-gauge-value-text-color',
+                description: 'Color of value text'
+            },
+            {
+                name: 'gauge.valueText.fontWeight',
+                token: 'gauge.value.text.font.weight',
+                variable: '--p-gauge-value-text-font-weight',
+                description: 'Font weight of value text'
+            },
+            {
+                name: 'gauge.valueText.arcFontSize',
+                token: 'gauge.value.text.arc.font.size',
+                variable: '--p-gauge-value-text-arc-font-size',
+                description: 'Font size of the value text of an arc gauge, of value text'
+            },
+            {
+                name: 'gauge.valueText.radialFontSize',
+                token: 'gauge.value.text.radial.font.size',
+                variable: '--p-gauge-value-text-radial-font-size',
+                description: 'Font size of the value text of a radial gauge, of value text'
+            },
+            {
+                name: 'gauge.valueText.linearFontSize',
+                token: 'gauge.value.text.linear.font.size',
+                variable: '--p-gauge-value-text-linear-font-size',
+                description: 'Font size of the value text of a linear gauge, of value text'
+            },
+            {
+                name: 'gauge.range.successBackground',
+                token: 'gauge.range.success.background',
+                variable: '--p-gauge-range-success-background',
+                description: 'Success background of range'
+            },
+            {
+                name: 'gauge.range.infoBackground',
+                token: 'gauge.range.info.background',
+                variable: '--p-gauge-range-info-background',
+                description: 'Info background of range'
+            },
+            {
+                name: 'gauge.range.warnBackground',
+                token: 'gauge.range.warn.background',
+                variable: '--p-gauge-range-warn-background',
+                description: 'Warn background of range'
+            },
+            {
+                name: 'gauge.range.dangerBackground',
+                token: 'gauge.range.danger.background',
+                variable: '--p-gauge-range-danger-background',
+                description: 'Danger background of range'
+            },
+            {
+                name: 'gauge.range.secondaryBackground',
+                token: 'gauge.range.secondary.background',
+                variable: '--p-gauge-range-secondary-background',
+                description: 'Secondary background of range'
+            },
+            {
+                name: 'gauge.rangeLabel.color',
+                token: 'gauge.range.label.color',
+                variable: '--p-gauge-range-label-color',
+                description: 'Color of range label'
+            },
+            {
+                name: 'gauge.rangeLabel.fontWeight',
+                token: 'gauge.range.label.font.weight',
+                variable: '--p-gauge-range-label-font-weight',
+                description: 'Font weight of range label'
+            },
+            {
+                name: 'gauge.rangeLabel.fontSize',
+                token: 'gauge.range.label.font.size',
+                variable: '--p-gauge-range-label-font-size',
+                description: 'Font size of range label'
+            },
+            {
+                name: 'gauge.rangeLabel.smallFontSize',
+                token: 'gauge.range.label.small.font.size',
+                variable: '--p-gauge-range-label-small-font-size',
+                description: 'Font size of the range label of radial and linear gauges, of range label'
+            },
+            {
+                name: 'gauge.tick.color',
+                token: 'gauge.tick.color',
+                variable: '--p-gauge-tick-color',
+                description: 'Color of tick'
+            },
+            {
+                name: 'gauge.tickLabel.color',
+                token: 'gauge.tick.label.color',
+                variable: '--p-gauge-tick-label-color',
+                description: 'Color of tick label'
+            },
+            {
+                name: 'gauge.tickLabel.fontSize',
+                token: 'gauge.tick.label.font.size',
+                variable: '--p-gauge-tick-label-font-size',
+                description: 'Font size of tick label'
+            },
+            {
+                name: 'gauge.needle.background',
+                token: 'gauge.needle.background',
+                variable: '--p-gauge-needle-background',
+                description: 'Background of needle'
+            },
+            {
+                name: 'gauge.pointer.background',
+                token: 'gauge.pointer.background',
+                variable: '--p-gauge-pointer-background',
+                description: 'Background of pointer'
             }
         ]
     },

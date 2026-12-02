@@ -35,6 +35,7 @@ import fileinput from '@exhaustive-ui/themes/nora/fileinput';
 import fileupload from '@exhaustive-ui/themes/nora/fileupload';
 import floatlabel from '@exhaustive-ui/themes/nora/floatlabel';
 import galleria from '@exhaustive-ui/themes/nora/galleria';
+import gauge from '@exhaustive-ui/themes/nora/gauge';
 import iconfield from '@exhaustive-ui/themes/nora/iconfield';
 import iftalabel from '@exhaustive-ui/themes/nora/iftalabel';
 import image from '@exhaustive-ui/themes/nora/image';
@@ -144,6 +145,7 @@ export default {
         iftalabel,
         floatlabel,
         galleria,
+        gauge,
         iconfield,
         image,
         imagecompare,

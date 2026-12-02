@@ -38,6 +38,7 @@ import type { FileInputDesignTokens } from './fileinput';
 import type { FileUploadDesignTokens } from './fileupload';
 import type { FloatLabelDesignTokens } from './floatlabel';
 import type { GalleriaDesignTokens } from './galleria';
+import type { GaugeDesignTokens } from './gauge';
 import type { IconFieldDesignTokens } from './iconfield';
 import type { IftaLabelDesignTokens } from './iftalabel';
 import type { ImageDesignTokens } from './image';
@@ -182,6 +183,7 @@ export interface ComponentsDesignTokens {
     fileupload?: FileUploadDesignTokens;
     floatlabel?: FloatLabelDesignTokens;
     galleria?: GalleriaDesignTokens;
+    gauge?: GaugeDesignTokens;
     iconfield?: IconFieldDesignTokens;
     iftalabel?: IftaLabelDesignTokens;
     image?: ImageDesignTokens;

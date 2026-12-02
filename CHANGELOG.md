@@ -6,6 +6,14 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ## Unreleased
 
+### Features
+
+- **gauge:** new `Gauge` component (`p-gauge`), a read-only meter drawn in SVG with no dependency. `type` draws a thick `arc`, a half circle by default, a `radial` dial with ticks, labels and a needle, or a `linear` bar, horizontal or vertical with `orientation`, with a pointer. `value`, `min` and `max`, `ranges` of colored bands with a `label` (their `color`, a theme `severity`, or the success, warn and danger colors in order), and `scale` with a `step`, explicit `ticks`, `minorTicks`, `labels` and a `labelFormatter`. `startAngle` and `endAngle` shape the arc and the dial, `reverse` the direction, `thickness` and `size` the drawing: arc and radial gauges scale with their viewBox, linear gauges are redrawn at their measured size so that their text keeps its size and their ticks never overlap; a horizontal gauge starts on the right in a right-to-left page. `valueFormatter`, a `center` template for arc and radial gauges, `color` and `colorByRange` for the value, and `animate` for smooth transitions of the arc, needle and pointer, disabled when the user prefers reduced motion. The gauge has the `meter` role with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and an `aria-valuetext` that includes the label of the current range, which is also displayed so that the color is never the only information; `role="img"` is a fallback, `label` a visible caption that names it, and `labels` translates its texts. The server renders the final SVG. Theming through the new `gauge` design tokens in the four presets.
+
+### Documentation
+
+- **gauge:** documentation page with 11 sections, the API reference and the pass-through options.
+
 ### Bug Fixes
 
 - **scheduler:** in a week or day view with a fixed height, the row of day names and numbers and the all-day row no longer shrink and cut the day numbers, and taller events wrap their title and time instead of cutting them.
