@@ -75,6 +75,10 @@ export interface Translation {
     emptySelectionMessage?: string;
     emptySearchMessage?: string;
     aria?: Aria;
+    /**
+     * Messages of the validation errors shown by FormField, by error key (required, email, minlength...), with {param} placeholders.
+     */
+    formErrors?: { [key: string]: string };
 }
 /**
  * Represents a set of translated HTML attributes used in a component or application.
@@ -164,4 +168,9 @@ export interface Aria {
     removeStyles?: string;
     uploadProgress?: string;
     comparisonSlider?: string;
+    fieldRequired?: string;
+    fieldOptional?: string;
+    characterLimit?: string;
+    charactersRemaining?: string;
+    charactersOver?: string;
 }

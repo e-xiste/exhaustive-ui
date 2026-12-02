@@ -101,6 +101,8 @@ const SELECTOR_TO_MODULE = {
     'p-file-input': 'FileInputModule',
     'p-file-upload': 'FileUploadModule',
     'p-float-label': 'FloatLabelModule',
+    'p-form-field': 'FormFieldModule',
+    'p-formfield': 'FormFieldModule',
     'p-galleria': 'GalleriaModule',
     'p-icon-field': 'IconFieldModule',
     'p-ifta-label': 'IftaLabelModule',

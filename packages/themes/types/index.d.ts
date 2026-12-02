@@ -37,6 +37,7 @@ import type { FieldsetDesignTokens } from './fieldset';
 import type { FileInputDesignTokens } from './fileinput';
 import type { FileUploadDesignTokens } from './fileupload';
 import type { FloatLabelDesignTokens } from './floatlabel';
+import type { FormFieldDesignTokens } from './formfield';
 import type { GalleriaDesignTokens } from './galleria';
 import type { IconFieldDesignTokens } from './iconfield';
 import type { IftaLabelDesignTokens } from './iftalabel';
@@ -181,6 +182,7 @@ export interface ComponentsDesignTokens {
     fileinput?: FileInputDesignTokens;
     fileupload?: FileUploadDesignTokens;
     floatlabel?: FloatLabelDesignTokens;
+    formfield?: FormFieldDesignTokens;
     galleria?: GalleriaDesignTokens;
     iconfield?: IconFieldDesignTokens;
     iftalabel?: IftaLabelDesignTokens;

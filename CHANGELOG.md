@@ -6,6 +6,14 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ## Unreleased
 
+### Features
+
+- **formfield:** new `FormField` component (`p-form-field`, also `p-formfield`) that gives any control a label, a hint and error messages, wired for assistive technologies without an id to write. It finds the focusable element of the projected control, gives it an id, names it with the label (`for` on a native field, `aria-labelledby` on a composite one such as the combobox of a Select, focused by a click on the label), lists the hint, the errors and the character limit in its `aria-describedby` and sets `aria-invalid` and `aria-required`, keeping the attributes the control already has; several checkboxes or radio buttons become a labelled `group` or `radiogroup`. Errors are read from Reactive forms, template-driven forms and Signal Forms, shown according to `showErrors` (`touched`, `dirty`, `submitted` or `always`), one or all (`showAllErrors`), in a polite live region; their messages come from `errorMessages`, the message of the validator, `provideFormFieldMessages`, the new `formErrors` translation or English defaults, with `{param}` placeholders such as `{requiredLength}` (Signal Forms `minLength` errors use the same messages). Required fields get an asterisk hidden from screen readers or the other fields an "(optional)" text (`requiredIndicator`); `layout` vertical or horizontal (`labelWidth`), `size`, disabled styling, a character `counter` that announces the characters remaining after a pause, `label`, `hint`, `error` and `counter` templates, the `pFormFieldHint` and `pFormFieldError` directives for custom markup and `pFormFieldControl` (or the `FORM_FIELD_CONTROL` token) to choose the control. No change to the inputs. Texts through `labels` or the new `fieldRequired`, `fieldOptional`, `characterLimit`, `charactersRemaining` and `charactersOver` keys of the `aria` translation. SSR and zoneless safe. Theming through the new `formfield` design tokens in the four presets.
+
+### Documentation
+
+- **formfield:** documentation page with 15 sections, the API reference and the pass-through options.
+
 ### Bug Fixes
 
 - **scheduler:** in a week or day view with a fixed height, the row of day names and numbers and the all-day row no longer shrink and cut the day numbers, and taller events wrap their title and time instead of cutting them.
