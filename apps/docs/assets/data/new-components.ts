@@ -65,6 +65,13 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'A query builder for nested AND / OR conditions, with typed operators and editors, a JSON value and in-memory filtering of any array.'
     },
     {
+        id: 'gauge',
+        name: 'Gauge',
+        route: '/gauge',
+        since: '22.14',
+        summary: 'A read-only SVG meter as an arc, a dial with a needle or a linear bar, with colored ranges, a scale and smooth transitions, rendered on the server.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

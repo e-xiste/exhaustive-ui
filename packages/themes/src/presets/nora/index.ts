@@ -38,6 +38,7 @@ import filterbuilder from '@exhaustive-ui/themes/nora/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/nora/floatlabel';
 import formfield from '@exhaustive-ui/themes/nora/formfield';
 import galleria from '@exhaustive-ui/themes/nora/galleria';
+import gauge from '@exhaustive-ui/themes/nora/gauge';
 import iconfield from '@exhaustive-ui/themes/nora/iconfield';
 import iftalabel from '@exhaustive-ui/themes/nora/iftalabel';
 import image from '@exhaustive-ui/themes/nora/image';
@@ -155,6 +156,7 @@ export default {
         floatlabel,
         formfield,
         galleria,
+        gauge,
         iconfield,
         image,
         imagecompare,

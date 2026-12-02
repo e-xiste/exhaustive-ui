@@ -115,6 +115,9 @@ export * as FormFieldStyle from '@exhaustive-ui/styles/formfield';
 // Galleria
 export * as GalleriaStyle from '@exhaustive-ui/styles/galleria';
 
+// Gauge
+export * as GaugeStyle from '@exhaustive-ui/styles/gauge';
+
 // IconField
 export * as IconFieldStyle from '@exhaustive-ui/styles/iconfield';
 

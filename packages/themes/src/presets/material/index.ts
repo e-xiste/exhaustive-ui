@@ -38,6 +38,7 @@ import filterbuilder from '@exhaustive-ui/themes/material/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/material/floatlabel';
 import formfield from '@exhaustive-ui/themes/material/formfield';
 import galleria from '@exhaustive-ui/themes/material/galleria';
+import gauge from '@exhaustive-ui/themes/material/gauge';
 import iconfield from '@exhaustive-ui/themes/material/iconfield';
 import iftalabel from '@exhaustive-ui/themes/material/iftalabel';
 import image from '@exhaustive-ui/themes/material/image';
@@ -155,6 +156,7 @@ export default {
         floatlabel,
         formfield,
         galleria,
+        gauge,
         iconfield,
         image,
         imagecompare,

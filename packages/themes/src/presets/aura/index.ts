@@ -39,6 +39,7 @@ import filterbuilder from '@exhaustive-ui/themes/aura/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/aura/floatlabel';
 import formfield from '@exhaustive-ui/themes/aura/formfield';
 import galleria from '@exhaustive-ui/themes/aura/galleria';
+import gauge from '@exhaustive-ui/themes/aura/gauge';
 import iconfield from '@exhaustive-ui/themes/aura/iconfield';
 import iftalabel from '@exhaustive-ui/themes/aura/iftalabel';
 import image from '@exhaustive-ui/themes/aura/image';
@@ -155,6 +156,7 @@ export default {
         floatlabel,
         formfield,
         galleria,
+        gauge,
         iconfield,
         iftalabel,
         image,

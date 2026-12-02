@@ -41,6 +41,7 @@ import type { FilterBuilderDesignTokens } from './filterbuilder';
 import type { FloatLabelDesignTokens } from './floatlabel';
 import type { FormFieldDesignTokens } from './formfield';
 import type { GalleriaDesignTokens } from './galleria';
+import type { GaugeDesignTokens } from './gauge';
 import type { IconFieldDesignTokens } from './iconfield';
 import type { IftaLabelDesignTokens } from './iftalabel';
 import type { ImageDesignTokens } from './image';
@@ -193,6 +194,7 @@ export interface ComponentsDesignTokens {
     floatlabel?: FloatLabelDesignTokens;
     formfield?: FormFieldDesignTokens;
     galleria?: GalleriaDesignTokens;
+    gauge?: GaugeDesignTokens;
     iconfield?: IconFieldDesignTokens;
     iftalabel?: IftaLabelDesignTokens;
     image?: ImageDesignTokens;

@@ -607,6 +607,10 @@
                             "routerLink": "/focustrap"
                         },
                         {
+                            "name": "Gauge",
+                            "routerLink": "/gauge"
+                        },
+                        {
                             "name": "InfiniteScroll",
                             "routerLink": "/infinitescroll"
                         },

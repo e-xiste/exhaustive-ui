@@ -38,6 +38,7 @@ import filterbuilder from '@exhaustive-ui/themes/lara/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/lara/floatlabel';
 import formfield from '@exhaustive-ui/themes/lara/formfield';
 import galleria from '@exhaustive-ui/themes/lara/galleria';
+import gauge from '@exhaustive-ui/themes/lara/gauge';
 import iconfield from '@exhaustive-ui/themes/lara/iconfield';
 import iftalabel from '@exhaustive-ui/themes/lara/iftalabel';
 import image from '@exhaustive-ui/themes/lara/image';
@@ -155,6 +156,7 @@ export default {
         floatlabel,
         formfield,
         galleria,
+        gauge,
         iconfield,
         image,
         imagecompare,

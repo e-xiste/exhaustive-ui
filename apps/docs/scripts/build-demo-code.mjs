@@ -107,6 +107,7 @@ const SELECTOR_TO_MODULE = {
     'p-form-field': 'FormFieldModule',
     'p-formfield': 'FormFieldModule',
     'p-galleria': 'GalleriaModule',
+    'p-gauge': 'GaugeModule',
     'p-icon-field': 'IconFieldModule',
     'p-ifta-label': 'IftaLabelModule',
     'p-image': 'ImageModule',
