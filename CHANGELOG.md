@@ -6,6 +6,10 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ## Unreleased
 
+### Features
+
+- **daterangepicker:** new `DateRangePicker` component (`p-date-range-picker`, also `p-daterangepicker`), a form control for a range of dates built on DatePicker, with no dependency. Two months side by side (`numberOfMonths`, one month on small screens) and a listbox of presets next to them, below on small screens: `today`, `yesterday`, `last7Days`, `last30Days`, `last90Days`, `thisWeek`, `lastWeek`, `monthToDate`, `thisMonth`, `lastMonth`, `yearToDate`, `thisYear` and `lastYear`, computed when the panel opens with the first day of the week of the locale or `firstDayOfWeek`, and custom presets with a `label` and a `range` given as a pair of dates or a function. The preset that matches the range is highlighted, the `Custom range` item otherwise (`showCustomPreset`). The range can be typed in the input with the date format of the locale, such as `02/12/2026 – 09/12/2026` (`dateFormat`, `rangeSeparator`). `minDate` and `maxDate` cut or disable the presets, `disabledDates` and `disabledDays`, an optional time picker (`showTime`, `hourFormat`), `inline`, `showClear`, `onRangeSelect`, `onPresetSelect` and `onClear`, `preset`, `header`, `footer` and `dropdownicon` templates. The value is a `[start, end]` pair of dates, or null, with template-driven forms, reactive forms and Signal Forms, `invalid`, `disabled`, `size`, `fluid` and `variant`. A combobox input that opens a dialog, keyboard support from the input to the presets and the calendars, a focus trap, announcements of the selected range and replaceable texts through `labels`. Theming through the new `daterangepicker` design tokens in the four presets.
+
 ### Bug Fixes
 
 - **scheduler:** in a week or day view with a fixed height, the row of day names and numbers and the all-day row no longer shrink and cut the day numbers, and taller events wrap their title and time instead of cutting them.

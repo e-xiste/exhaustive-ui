@@ -28,6 +28,7 @@ import type { DashboardGridDesignTokens } from './dashboardgrid';
 import type { DataTableDesignTokens } from './datatable';
 import type { DataViewDesignTokens } from './dataview';
 import type { DatePickerDesignTokens } from './datepicker';
+import type { DateRangePickerDesignTokens } from './daterangepicker';
 import type { DialogDesignTokens } from './dialog';
 import type { DividerDesignTokens } from './divider';
 import type { DockDesignTokens } from './dock';
@@ -172,6 +173,7 @@ export interface ComponentsDesignTokens {
     datatable?: DataTableDesignTokens;
     dataview?: DataViewDesignTokens;
     datepicker?: DatePickerDesignTokens;
+    daterangepicker?: DateRangePickerDesignTokens;
     dialog?: DialogDesignTokens;
     divider?: DividerDesignTokens;
     dock?: DockDesignTokens;

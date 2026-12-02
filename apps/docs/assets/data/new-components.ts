@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'daterangepicker',
+        name: 'DateRangePicker',
+        route: '/daterangepicker',
+        since: '22.14',
+        summary: 'Pick a date range from two months side by side or from presets like Last 7 days, or type it, with the active preset highlighted.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

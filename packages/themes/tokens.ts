@@ -33,6 +33,7 @@ export interface Tokens {
     datatable: TokenMetaData;
     dataview: TokenMetaData;
     datepicker: TokenMetaData;
+    daterangepicker: TokenMetaData;
     dialog: TokenMetaData;
     divider: TokenMetaData;
     dock: TokenMetaData;
@@ -6014,6 +6015,293 @@ export default {
                 token: 'datepicker.today.color',
                 variable: '--p-datepicker-today-color',
                 description: 'Color of today'
+            }
+        ]
+    },
+    daterangepicker: {
+        description: 'DateRangePicker Design Tokens',
+        tokens: [
+            {
+                name: 'daterangepicker.root.transitionDuration',
+                token: 'daterangepicker.transition.duration',
+                variable: '--p-daterangepicker-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'daterangepicker.dropdown.width',
+                token: 'daterangepicker.dropdown.width',
+                variable: '--p-daterangepicker-dropdown-width',
+                description: 'Width of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.sm.width',
+                token: 'daterangepicker.dropdown.sm.width',
+                variable: '--p-daterangepicker-dropdown-sm-width',
+                description: 'Sm width of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.lg.width',
+                token: 'daterangepicker.dropdown.lg.width',
+                variable: '--p-daterangepicker-dropdown-lg-width',
+                description: 'Lg width of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.borderColor',
+                token: 'daterangepicker.dropdown.border.color',
+                variable: '--p-daterangepicker-dropdown-border-color',
+                description: 'Border color of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.hoverBorderColor',
+                token: 'daterangepicker.dropdown.hover.border.color',
+                variable: '--p-daterangepicker-dropdown-hover-border-color',
+                description: 'Hover border color of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.activeBorderColor',
+                token: 'daterangepicker.dropdown.active.border.color',
+                variable: '--p-daterangepicker-dropdown-active-border-color',
+                description: 'Active border color of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.borderRadius',
+                token: 'daterangepicker.dropdown.border.radius',
+                variable: '--p-daterangepicker-dropdown-border-radius',
+                description: 'Border radius of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.focusRing.width',
+                token: 'daterangepicker.dropdown.focus.ring.width',
+                variable: '--p-daterangepicker-dropdown-focus-ring-width',
+                description: 'Focus ring width of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.focusRing.style',
+                token: 'daterangepicker.dropdown.focus.ring.style',
+                variable: '--p-daterangepicker-dropdown-focus-ring-style',
+                description: 'Focus ring style of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.focusRing.color',
+                token: 'daterangepicker.dropdown.focus.ring.color',
+                variable: '--p-daterangepicker-dropdown-focus-ring-color',
+                description: 'Focus ring color of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.focusRing.offset',
+                token: 'daterangepicker.dropdown.focus.ring.offset',
+                variable: '--p-daterangepicker-dropdown-focus-ring-offset',
+                description: 'Focus ring offset of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.focusRing.shadow',
+                token: 'daterangepicker.dropdown.focus.ring.shadow',
+                variable: '--p-daterangepicker-dropdown-focus-ring-shadow',
+                description: 'Focus ring shadow of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.background',
+                token: 'daterangepicker.dropdown.background',
+                variable: '--p-daterangepicker-dropdown-background',
+                description: 'Background of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.hoverBackground',
+                token: 'daterangepicker.dropdown.hover.background',
+                variable: '--p-daterangepicker-dropdown-hover-background',
+                description: 'Hover background of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.activeBackground',
+                token: 'daterangepicker.dropdown.active.background',
+                variable: '--p-daterangepicker-dropdown-active-background',
+                description: 'Active background of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.color',
+                token: 'daterangepicker.dropdown.color',
+                variable: '--p-daterangepicker-dropdown-color',
+                description: 'Color of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.hoverColor',
+                token: 'daterangepicker.dropdown.hover.color',
+                variable: '--p-daterangepicker-dropdown-hover-color',
+                description: 'Hover color of dropdown'
+            },
+            {
+                name: 'daterangepicker.dropdown.activeColor',
+                token: 'daterangepicker.dropdown.active.color',
+                variable: '--p-daterangepicker-dropdown-active-color',
+                description: 'Active color of dropdown'
+            },
+            {
+                name: 'daterangepicker.clearButton.color',
+                token: 'daterangepicker.clear.button.color',
+                variable: '--p-daterangepicker-clear-button-color',
+                description: 'Color of clear button'
+            },
+            {
+                name: 'daterangepicker.clearButton.hoverColor',
+                token: 'daterangepicker.clear.button.hover.color',
+                variable: '--p-daterangepicker-clear-button-hover-color',
+                description: 'Hover color of clear button'
+            },
+            {
+                name: 'daterangepicker.clearButton.borderRadius',
+                token: 'daterangepicker.clear.button.border.radius',
+                variable: '--p-daterangepicker-clear-button-border-radius',
+                description: 'Border radius of clear button'
+            },
+            {
+                name: 'daterangepicker.panel.background',
+                token: 'daterangepicker.panel.background',
+                variable: '--p-daterangepicker-panel-background',
+                description: 'Background of panel'
+            },
+            {
+                name: 'daterangepicker.panel.borderColor',
+                token: 'daterangepicker.panel.border.color',
+                variable: '--p-daterangepicker-panel-border-color',
+                description: 'Border color of panel'
+            },
+            {
+                name: 'daterangepicker.panel.color',
+                token: 'daterangepicker.panel.color',
+                variable: '--p-daterangepicker-panel-color',
+                description: 'Color of panel'
+            },
+            {
+                name: 'daterangepicker.panel.borderRadius',
+                token: 'daterangepicker.panel.border.radius',
+                variable: '--p-daterangepicker-panel-border-radius',
+                description: 'Border radius of panel'
+            },
+            {
+                name: 'daterangepicker.panel.shadow',
+                token: 'daterangepicker.panel.shadow',
+                variable: '--p-daterangepicker-panel-shadow',
+                description: 'Shadow of panel'
+            },
+            {
+                name: 'daterangepicker.panel.padding',
+                token: 'daterangepicker.panel.padding',
+                variable: '--p-daterangepicker-panel-padding',
+                description: 'Padding of panel'
+            },
+            {
+                name: 'daterangepicker.panel.gap',
+                token: 'daterangepicker.panel.gap',
+                variable: '--p-daterangepicker-panel-gap',
+                description: 'Gap between the presets and the calendars'
+            },
+            {
+                name: 'daterangepicker.presets.minWidth',
+                token: 'daterangepicker.presets.min.width',
+                variable: '--p-daterangepicker-presets-min-width',
+                description: 'Min width of presets'
+            },
+            {
+                name: 'daterangepicker.presets.padding',
+                token: 'daterangepicker.presets.padding',
+                variable: '--p-daterangepicker-presets-padding',
+                description: 'Padding of presets'
+            },
+            {
+                name: 'daterangepicker.presets.gap',
+                token: 'daterangepicker.presets.gap',
+                variable: '--p-daterangepicker-presets-gap',
+                description: 'Gap of presets'
+            },
+            {
+                name: 'daterangepicker.presets.borderColor',
+                token: 'daterangepicker.presets.border.color',
+                variable: '--p-daterangepicker-presets-border-color',
+                description: 'Border color between the presets and the calendars'
+            },
+            {
+                name: 'daterangepicker.preset.padding',
+                token: 'daterangepicker.preset.padding',
+                variable: '--p-daterangepicker-preset-padding',
+                description: 'Padding of preset'
+            },
+            {
+                name: 'daterangepicker.preset.borderRadius',
+                token: 'daterangepicker.preset.border.radius',
+                variable: '--p-daterangepicker-preset-border-radius',
+                description: 'Border radius of preset'
+            },
+            {
+                name: 'daterangepicker.preset.color',
+                token: 'daterangepicker.preset.color',
+                variable: '--p-daterangepicker-preset-color',
+                description: 'Color of preset'
+            },
+            {
+                name: 'daterangepicker.preset.focusBackground',
+                token: 'daterangepicker.preset.focus.background',
+                variable: '--p-daterangepicker-preset-focus-background',
+                description: 'Focus background of preset'
+            },
+            {
+                name: 'daterangepicker.preset.focusColor',
+                token: 'daterangepicker.preset.focus.color',
+                variable: '--p-daterangepicker-preset-focus-color',
+                description: 'Focus color of preset'
+            },
+            {
+                name: 'daterangepicker.preset.selectedBackground',
+                token: 'daterangepicker.preset.selected.background',
+                variable: '--p-daterangepicker-preset-selected-background',
+                description: 'Selected background of preset'
+            },
+            {
+                name: 'daterangepicker.preset.selectedColor',
+                token: 'daterangepicker.preset.selected.color',
+                variable: '--p-daterangepicker-preset-selected-color',
+                description: 'Selected color of preset'
+            },
+            {
+                name: 'daterangepicker.preset.selectedFocusBackground',
+                token: 'daterangepicker.preset.selected.focus.background',
+                variable: '--p-daterangepicker-preset-selected-focus-background',
+                description: 'Selected focus background of preset'
+            },
+            {
+                name: 'daterangepicker.preset.selectedFocusColor',
+                token: 'daterangepicker.preset.selected.focus.color',
+                variable: '--p-daterangepicker-preset-selected-focus-color',
+                description: 'Selected focus color of preset'
+            },
+            {
+                name: 'daterangepicker.preset.focusRing.width',
+                token: 'daterangepicker.preset.focus.ring.width',
+                variable: '--p-daterangepicker-preset-focus-ring-width',
+                description: 'Focus ring width of preset'
+            },
+            {
+                name: 'daterangepicker.preset.focusRing.style',
+                token: 'daterangepicker.preset.focus.ring.style',
+                variable: '--p-daterangepicker-preset-focus-ring-style',
+                description: 'Focus ring style of preset'
+            },
+            {
+                name: 'daterangepicker.preset.focusRing.color',
+                token: 'daterangepicker.preset.focus.ring.color',
+                variable: '--p-daterangepicker-preset-focus-ring-color',
+                description: 'Focus ring color of preset'
+            },
+            {
+                name: 'daterangepicker.preset.focusRing.offset',
+                token: 'daterangepicker.preset.focus.ring.offset',
+                variable: '--p-daterangepicker-preset-focus-ring-offset',
+                description: 'Focus ring offset of preset'
+            },
+            {
+                name: 'daterangepicker.preset.focusRing.shadow',
+                token: 'daterangepicker.preset.focus.ring.shadow',
+                variable: '--p-daterangepicker-preset-focus-ring-shadow',
+                description: 'Focus ring shadow of preset'
             }
         ]
     },

@@ -76,6 +76,9 @@ export * as DataViewStyle from '@exhaustive-ui/styles/dataview';
 // DatePicker
 export * as DatePickerStyle from '@exhaustive-ui/styles/datepicker';
 
+// DateRangePicker
+export * as DateRangePickerStyle from '@exhaustive-ui/styles/daterangepicker';
+
 // Dialog
 export * as DialogStyle from '@exhaustive-ui/styles/dialog';
 

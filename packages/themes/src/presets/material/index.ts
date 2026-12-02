@@ -25,6 +25,7 @@ import dashboardgrid from '@exhaustive-ui/themes/material/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/material/datatable';
 import dataview from '@exhaustive-ui/themes/material/dataview';
 import datepicker from '@exhaustive-ui/themes/material/datepicker';
+import daterangepicker from '@exhaustive-ui/themes/material/daterangepicker';
 import dialog from '@exhaustive-ui/themes/material/dialog';
 import divider from '@exhaustive-ui/themes/material/divider';
 import dock from '@exhaustive-ui/themes/material/dock';
@@ -118,6 +119,7 @@ export default {
         breadcrumb,
         button,
         datepicker,
+        daterangepicker,
         card,
         carousel,
         cascadeselect,

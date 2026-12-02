@@ -45,6 +45,7 @@ export const routes: Routes = [
                 path: 'datepicker',
                 loadChildren: () => import('@/pages/datepicker/routes')
             },
+            { path: 'daterangepicker', loadChildren: () => import('@/pages/daterangepicker/routes') },
             { path: 'card', loadChildren: () => import('@/pages/card/routes') },
             {
                 path: 'cascadeselect',
