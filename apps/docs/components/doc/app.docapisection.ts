@@ -13,7 +13,7 @@ import { AppDocSectionNav } from './app.docsection-nav';
     imports: [AppDocSection, AppDocSectionNav],
     template: ` <div class="doc-main">
             <div class="doc-intro">
-                <h1>{{ header }} {{ !header.toLowerCase().includes('api') ? 'API' : null }}</h1>
+                <h2>{{ header }} {{ !header.toLowerCase().includes('api') ? 'API' : null }}</h2>
                 <p>API defines helper props, events and others for the ExhaustiveUI {{ header }} module.</p>
             </div>
             <app-docsection [apiDocs]="_docs()"></app-docsection>

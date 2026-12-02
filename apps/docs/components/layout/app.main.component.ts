@@ -5,6 +5,7 @@ import { RouterOutlet } from '@angular/router';
 
 import { Exhaustive } from '@exhaustive-ui/core/config';
 import { DomHandler } from '@exhaustive-ui/core/dom';
+import { DocsNavigation } from './docs-navigation';
 import { AppFooterComponent } from './footer/app.footer.component';
 import { AppMenuComponent } from './menu/app.menu.component';
 import { AppTopBarComponent } from './topbar/app.topbar.component';
@@ -35,13 +36,16 @@ export class AppMainComponent {
 
     config: Exhaustive = inject(Exhaustive);
 
+    navigation = inject(DocsNavigation);
+
     isNewsActive = computed(() => false);
 
     isMenuActive = computed(() => this.configService.appState().menuActive);
 
     containerClass = computed(() => {
         return {
-            'layout-news-active': this.isNewsActive()
+            'layout-news-active': this.isNewsActive(),
+            'layout-full-width': !this.navigation.sidebar()
         };
     });
 

@@ -13,7 +13,7 @@ import { AppDocThemingTable } from './app.docthemingtable';
     template: `
         <div class="doc-main">
             <div class="doc-intro">
-                <h1>{{ header() }} Theming</h1>
+                <h2>{{ header() }} Theming</h2>
             </div>
 
             <!-- CSS Classes Table -->

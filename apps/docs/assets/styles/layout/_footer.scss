@@ -1,28 +1,25 @@
 .layout-footer {
-    padding: 2rem 4rem;
-    margin-top: 4rem;
     display: flex;
-    align-items: center;
-    justify-content: center;
     flex-wrap: wrap;
-    font-weight: 500;
-    color: var(--text-color);
-    border-top: 1px solid var(--border-color);
+    align-items: center;
+    gap: 12px 28px;
+    padding: 32px 48px;
+    border-top: 1px solid var(--site-line);
+    font-size: 14px;
+    color: var(--site-muted);
+
+    nav {
+        display: contents;
+    }
 
     a,
     .layout-consent-link {
-        color: var(--primary-text-color);
-        font-weight: 700;
-        transition: outline-color .2s, border-color .2s;
-        outline-color: transparent;
-        border-radius: 6px;
-
-        @include focus-visible();
+        color: var(--site-muted);
+        border-radius: 4px;
 
         &:hover {
-            text-decoration: underline;
+            color: var(--site-text);
         }
-
     }
 }
 

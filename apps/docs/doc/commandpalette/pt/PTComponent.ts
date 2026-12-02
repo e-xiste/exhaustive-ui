@@ -10,7 +10,7 @@ import { PTViewer } from './PTViewer';
     imports: [AppDocSection],
     template: `
         <div class="doc-main">
-            <div class="doc-intro"><h1>CommandPalette Pass Through</h1></div>
+            <div class="doc-intro"><h2>CommandPalette Pass Through</h2></div>
             <app-docsection [docs]="docs" />
         </div>
     `

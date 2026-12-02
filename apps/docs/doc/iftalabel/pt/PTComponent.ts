@@ -12,7 +12,7 @@ import { PTViewer } from './PTViewer';
     template: `
         <div class="doc-main">
             <div class="doc-intro">
-                <h1>IftaLabel Pass Through</h1>
+                <h2>IftaLabel Pass Through</h2>
             </div>
             <app-docsection [docs]="docs" />
         </div>

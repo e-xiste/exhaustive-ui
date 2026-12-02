@@ -11,7 +11,8 @@ import { fromEvent } from 'rxjs';
     standalone: true,
     imports: [CommonModule],
     template: `
-        <div class="doc-section-nav-container">
+        <nav class="doc-section-nav-container" aria-label="On this page">
+            <span class="doc-section-nav-title" aria-hidden="true">On this page</span>
             <ul #nav class="doc-section-nav">
                 @for (doc of docs(); track doc.label) {
                     @if (!doc.isInterface) {
@@ -36,7 +37,7 @@ import { fromEvent } from 'rxjs';
                     }
                 }
             </ul>
-        </div>
+        </nav>
     `
 })
 export class AppDocSectionNav implements OnInit {

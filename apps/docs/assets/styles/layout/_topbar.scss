@@ -1,127 +1,147 @@
 .layout-topbar {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    width: calc(100% - var(--p-scrollbar-width, 0px));
     z-index: 1100;
-    transition: background-color .3s;
-    border-bottom: 1px solid var(--border-color);
-    background-color: var(--ground-background);
-
-    &.layout-topbar-sticky {
-        background-color: var(--topbar-sticky-background);
-        backdrop-filter: blur(8px);
-    }
+    border-bottom: 1px solid var(--site-line);
+    background-color: color-mix(in srgb, var(--site-bg), transparent 15%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .layout-topbar-inner {
-    height: 4rem;
-    padding: 0 4rem;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-
-    .layout-topbar-logo-container {
-        width: 250px;
-        margin-inline-end: 4rem;
-    }
-
-    .layout-topbar-logo,
-    .layout-topbar-icon {
-        transition: outline-color .2s;
-        outline-color: transparent;
-        @include focus-visible();
-
-        svg {
-            width: 120px;
-        }
-    }
+    gap: 32px;
+    height: 64px;
+    padding: 0 32px;
 
     .layout-topbar-logo {
         display: inline-flex;
         align-items: center;
-        gap: .625rem;
-        border-radius: 4px;
-
-        svg {
-            width: auto;
-        }
+        gap: 10px;
+        flex: none;
+        border-radius: 8px;
+        color: var(--site-text);
     }
 
     .layout-topbar-wordmark {
         font-family: var(--font-display);
-        font-variation-settings: "opsz" 24;
-        font-size: 1.375rem;
-        font-weight: 700;
+        font-size: 18px;
+        font-weight: 600;
         letter-spacing: -0.02em;
-        color: var(--high-contrast-text-color);
-
-        span {
-            font-weight: 400;
-        }
+        color: var(--site-text);
     }
 
     .layout-topbar-nav {
         display: flex;
         align-items: center;
-        gap: 1.75rem;
-        flex: 1 1 auto;
+        gap: 4px;
 
         a {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            height: 4rem;
-            font-size: 1rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
             font-weight: 500;
-            color: var(--text-secondary-color);
-            transition: color .15s;
-            outline-color: transparent;
-            @include focus-visible();
+            color: var(--site-muted);
+            transition:
+                color 0.15s,
+                background-color 0.15s;
 
             &:hover {
-                color: var(--high-contrast-text-color);
+                color: var(--site-text);
+                background-color: var(--site-soft);
             }
 
             &.active {
-                color: var(--high-contrast-text-color);
-
-                &::after {
-                    content: '';
-                    position: absolute;
-                    inset-inline: 0;
-                    bottom: -1px;
-                    height: 2px;
-                    background-color: var(--p-primary-color);
-                }
+                color: var(--site-accent);
             }
+        }
+    }
+
+    .topbar-items {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-inline-start: auto;
+        min-width: 0;
+    }
+
+    .topbar-search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 240px;
+        height: 38px;
+        padding: 0 8px 0 12px;
+        border: 1px solid var(--site-line);
+        border-radius: 10px;
+        background: var(--site-card);
+        color: var(--site-faint);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        transition: border-color 0.15s;
+
+        &:hover {
+            border-color: var(--site-line-strong);
+        }
+
+        svg {
+            flex: none;
+            width: 16px;
+            height: 16px;
+        }
+
+        .topbar-search-keys {
+            display: flex;
+            gap: 3px;
+            margin-inline-start: auto;
         }
     }
 
     .topbar-version {
         display: inline-flex;
         align-items: center;
-        height: 2rem;
-        padding: 0 .5rem;
+        padding: 3px 7px;
         font-family: var(--font-code);
-        font-size: .8125rem;
-        color: var(--text-secondary-color);
-        border: 1px solid var(--border-color);
-        border-radius: 4px;
-        outline-color: transparent;
-        @include focus-visible();
+        font-size: 12px;
+        color: var(--site-muted);
+        border: 1px solid var(--site-line);
+        border-radius: 6px;
+        white-space: nowrap;
 
         &:hover {
-            color: var(--high-contrast-text-color);
-            border-color: var(--hover-border-color);
+            color: var(--site-text);
+            border-color: var(--site-line-strong);
         }
     }
 
-    .layout-topbar-icon {
-        display: none;
+    .topbar-item {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        margin: 0;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: none;
+        color: var(--site-muted);
+        cursor: pointer;
+        transition:
+            color 0.15s,
+            background-color 0.15s;
+
+        &:hover {
+            color: var(--site-text);
+            background-color: var(--site-soft);
+        }
 
         svg {
-            width: 25px;
+            width: 18px;
+            height: 18px;
         }
     }
 
@@ -129,121 +149,70 @@
         display: none;
     }
 
-    .topbar-items {
+    .config-panel {
+        position: absolute;
+        top: calc(100% + 6px);
+        inset-inline-end: 0;
+        z-index: 1;
+        width: 18rem;
+        padding: 0.75rem;
+        background-color: var(--site-card);
+        border-radius: 12px;
+        border: 1px solid var(--site-line);
+        transform-origin: top;
+        box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.25);
+    }
+}
+
+// The theme configurator, in the top bar and in the mobile menu.
+.config-panel {
+    .config-panel-content {
         display: flex;
-        list-style-type: none;
-        margin: 0;
-        padding: 0;
-        gap: 0.5rem;
-        align-items: center;
+        flex-direction: column;
+        gap: 1rem;
+    }
 
-        li {
-            position: relative;
-        }
+    .config-panel-label {
+        font-size: 13px;
+        color: var(--site-muted);
+        font-weight: 600;
+        line-height: 1;
+    }
 
-        .topbar-item {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            border: 0 none;
-            width: 2rem;
-            height: 2rem;
-            transition: outline-color .2s, background-color .2s;
-            border-radius: 4px;
-            margin: 0;
-            padding: 0;
-            outline-color: transparent;
-            background-color: transparent;
-            cursor: pointer;
-
-            @include focus-visible();
-
-            &:hover {
-                background-color: var(--hover-background);
-            }
-
-            i, span, svg {
-                color: var(--text-color);
-            }
-        }
-
-        .ask-ai-button {
-            width: 6rem;
+    .config-panel-colors {
+        > div {
+            justify-content: flex-start;
+            padding-top: 0.5rem;
+            display: flex;
             gap: 0.5rem;
-        }
+            flex-wrap: wrap;
 
-        .config-item {
-            i,
-            svg {
-                color: var(--p-primary-color);
-            }
-        }
+            button {
+                border: 1px solid var(--site-line);
+                width: 1.25rem;
+                height: 1.25rem;
+                border-radius: 50%;
+                padding: 0;
+                cursor: pointer;
+                outline-color: transparent;
+                outline-width: 2px;
+                outline-style: solid;
+                outline-offset: 1px;
 
-        .config-panel {
-            position: absolute;
-            top: calc(100% + 2px);
-            inset-inline-end: 0;
-            width: 18rem;
-            padding: .75rem;
-            background-color: var(--overlay-background);
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            transform-origin: top;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+                &.active-color {
+                    outline-color: var(--site-accent);
+                }
 
-            .config-panel-content {
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .config-panel-label {
-                font-size: .875rem;
-                color: var(--text-secondary-color);
-                font-weight: 600;
-                line-height: 1;
-            }
-
-            .config-panel-colors {
-                > div {
-                    justify-content: flex-start;
-                    padding-top: .5rem;
-                    display: flex;
-                    gap: .5rem;
-                    flex-wrap: wrap;
-
-                    button {
-                        border: none;
-                        width: 1.25rem;
-                        height: 1.25rem;
-                        border-radius: 50%;
-                        padding: 0;
-                        cursor: pointer;
-                        outline-color: transparent;
-                        outline-width: 2px;
-                        outline-style: solid;
-                        outline-offset: 1px;
-
-                        &.active-color {
-                            outline-color: var(--primary-color);
-                        }
-                    }
+                &:focus-visible {
+                    outline-color: var(--site-accent);
                 }
             }
-
-            .config-panel-settings {
-                display: flex;
-                flex-direction: column;
-                gap: 0.5rem;
-            }
         }
+    }
 
-        .version-group {
-            font-weight: bold;
-            background-color: var(--p-surface-50);
-            text-align: center;
-            white-space: nowrap;
-        }
+    .config-panel-settings {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
     }
 }

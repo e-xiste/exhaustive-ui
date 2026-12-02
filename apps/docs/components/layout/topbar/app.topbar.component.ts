@@ -2,119 +2,123 @@ import DocsPackage from '@/package.json';
 import { BrandMark } from '@/components/brand/brand-mark.component';
 import { githubBrand } from '@/components/brand/brand-icons';
 import { AppConfiguratorComponent } from '@/components/layout/configurator/app.configurator.component';
+import { DocsNavigation, SPACE_LINKS } from '@/components/layout/docs-navigation';
+import { AppSearchComponent } from '@/components/layout/search/app.search.component';
 import { AppConfigService } from '@/service/appconfigservice';
-import { GITHUB_DISCUSSIONS_URL, GITHUB_REPO_URL } from '@/utils/constants';
-import { CommonModule, DOCUMENT } from '@angular/common';
-import { afterNextRender, booleanAttribute, Component, computed, ElementRef, Inject, Input, OnDestroy, Renderer2 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { GITHUB_REPO_URL } from '@/utils/constants';
+import { afterNextRender, booleanAttribute, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { DomHandler } from '@exhaustive-ui/core/dom';
-import { StyleClass } from '@exhaustive-ui/core/styleclass';
-import { bars, comments, moon, palette, sun } from '@exhaustive-ui/icons/round';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { StyleClass } from '@exhaustive-ui/core/styleclass';
+import { bars, moon, palette, search, sun } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'app-topbar',
     standalone: true,
-    imports: [SvgIcon, CommonModule, FormsModule, StyleClass, RouterModule, AppConfiguratorComponent, BrandMark],
+    imports: [SvgIcon, StyleClass, RouterModule, AppConfiguratorComponent, BrandMark, AppSearchComponent],
     template: `<header class="layout-topbar">
-        <div class="layout-topbar-inner">
-            <div class="layout-topbar-logo-container">
-                <a [routerLink]="['/']" class="layout-topbar-logo" aria-label="ExhaustiveUI home">
-                    <app-brand-mark [size]="28" />
-                    <span class="layout-topbar-wordmark">Exhaustive<span>UI</span></span>
+            <div class="layout-topbar-inner">
+                <a routerLink="/" class="layout-topbar-logo" aria-label="ExhaustiveUI home">
+                    <app-brand-mark [size]="30" />
+                    <span class="layout-topbar-wordmark" aria-hidden="true">ExhaustiveUI</span>
                 </a>
-            </div>
 
-            <nav class="layout-topbar-nav" aria-label="Main">
-                <a [routerLink]="['/installation']" routerLinkActive="active">Docs</a>
-                <a [routerLink]="['/']" fragment="components">Components</a>
-                <a [routerLink]="['/theming']" routerLinkActive="active">Theming</a>
-                <a [routerLink]="['/exhaustive-icons']" routerLinkActive="active">Icons</a>
-                <a [routerLink]="['/comparison']" routerLinkActive="active">Comparison</a>
-            </nav>
+                <nav class="layout-topbar-nav" aria-label="Main">
+                    @for (link of spaceLinks; track link.space) {
+                        <a [routerLink]="link.route" [class.active]="space() === link.space" [attr.aria-current]="space() === link.space ? (path() === link.route ? 'page' : 'true') : null">{{ link.label }}</a>
+                    }
+                </nav>
 
-            <ul class="topbar-items">
-                <li class="topbar-desktop-item">
-                    <a [href]="githubRepoUrl" target="_blank" rel="noopener noreferrer" class="topbar-item" aria-label="GitHub repository">
-                        <svg pIcon [icon]="githubBrand" class="text-surface-700 dark:text-surface-100"></svg>
+                <div class="topbar-items">
+                    <button type="button" class="topbar-search" (click)="searchVisible.set(true)" aria-haspopup="dialog" [attr.aria-keyshortcuts]="'Control+K Meta+K'">
+                        <svg pIcon [icon]="search"></svg>
+                        <span class="topbar-search-label">Search</span>
+                        <span class="topbar-search-keys" aria-hidden="true"
+                            ><kbd>{{ modKey() }}</kbd
+                            ><kbd>K</kbd></span
+                        >
+                    </button>
+                    <a [href]="releaseUrl" target="_blank" rel="noopener noreferrer" class="topbar-version topbar-desktop-item">v{{ version }}<span class="sr-only"> release notes</span></a>
+                    <a [href]="githubRepoUrl" target="_blank" rel="noopener noreferrer" class="topbar-item topbar-desktop-item" aria-label="Source code on GitHub">
+                        <svg pIcon [icon]="githubBrand"></svg>
                     </a>
-                </li>
-                <li class="topbar-desktop-item">
-                    <a [href]="githubDiscussionsUrl" target="_blank" rel="noopener noreferrer" class="topbar-item" aria-label="GitHub discussions">
-                        <svg pIcon [icon]="comments" class="text-surface-700 dark:text-surface-100"></svg>
-                    </a>
-                </li>
-                <li class="topbar-desktop-item">
+                    @if (showConfigurator()) {
+                        <div class="relative topbar-desktop-item">
+                            <button
+                                type="button"
+                                class="topbar-item"
+                                aria-label="Theme configurator"
+                                enterActiveClass="px-overlay-enter-active"
+                                enterFromClass="hidden"
+                                leaveActiveClass="px-overlay-leave-active"
+                                leaveToClass="hidden"
+                                pStyleClass="@next"
+                                [hideOnOutsideClick]="true"
+                            >
+                                <svg pIcon [icon]="palette"></svg>
+                            </button>
+                            <app-configurator />
+                        </div>
+                    }
                     <button type="button" class="topbar-item" (click)="toggleDarkMode()" [attr.aria-label]="isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'">
                         <svg pIcon [icon]="isDarkMode() ? moon : sun"></svg>
                     </button>
-                </li>
-                <li *ngIf="showConfigurator" class="relative topbar-desktop-item">
-                    <button
-                        type="button"
-                        class="topbar-item config-item"
-                        aria-label="Theme configurator"
-                        enterActiveClass="px-overlay-enter-active"
-                        enterFromClass="hidden"
-                        leaveActiveClass="px-overlay-leave-active"
-                        leaveToClass="hidden"
-                        pStyleClass="@next"
-                        [hideOnOutsideClick]="true"
-                    >
-                        <svg pIcon [icon]="palette"></svg>
-                    </button>
-                    <app-configurator />
-                </li>
-                <li class="topbar-desktop-item">
-                    <a [href]="releaseUrl" target="_blank" rel="noopener noreferrer" class="topbar-version">v{{ version }}<span class="sr-only"> release notes</span></a>
-                </li>
-                <li *ngIf="showMenuButton" class="menu-button">
-                    <button type="button" class="topbar-item menu-button" (click)="toggleMenu()" aria-label="Menu">
-                        <svg pIcon [icon]="bars"></svg>
-                    </button>
-                </li>
-            </ul>
-        </div>
-    </header>`
+                    @if (showMenuButton()) {
+                        <button type="button" class="topbar-item menu-button" (click)="toggleMenu()" aria-label="Menu" [attr.aria-expanded]="isMenuActive()">
+                            <svg pIcon [icon]="bars"></svg>
+                        </button>
+                    }
+                </div>
+            </div>
+        </header>
+        @defer (on idle) {
+            <app-search [(visible)]="searchVisible" />
+        }`
 })
-export class AppTopBarComponent implements OnDestroy {
-    githubBrand = githubBrand;
-    moon = moon;
-    sun = sun;
-    comments = comments;
-    palette = palette;
-    bars = bars;
+export class AppTopBarComponent {
+    readonly githubBrand = githubBrand;
+    readonly moon = moon;
+    readonly sun = sun;
+    readonly palette = palette;
+    readonly bars = bars;
+    readonly search = search;
 
     readonly githubRepoUrl = GITHUB_REPO_URL;
-    readonly githubDiscussionsUrl = GITHUB_DISCUSSIONS_URL;
-    @Input({ transform: booleanAttribute }) showConfigurator = true;
 
-    @Input({ transform: booleanAttribute }) showMenuButton = true;
+    readonly spaceLinks = SPACE_LINKS;
+
+    readonly showConfigurator = input(true, { transform: booleanAttribute });
+
+    readonly showMenuButton = input(true, { transform: booleanAttribute });
 
     readonly version = DocsPackage.version;
     readonly releaseUrl = `${GITHUB_REPO_URL}/releases/tag/v${DocsPackage.version}`;
 
-    scrollListener: VoidFunction | null;
+    readonly searchVisible = signal(false);
 
-    private window: Window;
+    /** The modifier key of the search shortcut, ⌘ on Apple devices: known in the browser only. */
+    readonly modKey = signal('Ctrl');
 
-    constructor(
-        @Inject(DOCUMENT) private document: Document,
-        private el: ElementRef,
-        private renderer: Renderer2,
-        private configService: AppConfigService
-    ) {
-        this.window = this.document.defaultView as Window;
+    private readonly configService = inject(AppConfigService);
 
+    private readonly navigation = inject(DocsNavigation);
+
+    readonly space = this.navigation.space;
+
+    readonly path = this.navigation.path;
+
+    readonly isDarkMode = computed(() => this.configService.appState().darkTheme);
+
+    readonly isMenuActive = computed(() => this.configService.appState().menuActive);
+
+    constructor() {
         afterNextRender(() => {
-            this.bindScrollListener();
+            if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
+                this.modKey.set('⌘');
+            }
         });
     }
-
-    isDarkMode = computed(() => this.configService.appState().darkTheme);
-
-    isMenuActive = computed(() => this.configService.appState().menuActive);
 
     toggleMenu() {
         if (this.isMenuActive()) {
@@ -128,28 +132,5 @@ export class AppTopBarComponent implements OnDestroy {
 
     toggleDarkMode() {
         this.configService.appState.update((state) => ({ ...state, darkTheme: !state.darkTheme }));
-    }
-
-    bindScrollListener() {
-        if (!this.scrollListener) {
-            this.scrollListener = this.renderer.listen(this.window, 'scroll', () => {
-                if (this.window.scrollY > 0) {
-                    this.el.nativeElement.children[0].classList.add('layout-topbar-sticky');
-                } else {
-                    this.el.nativeElement.children[0].classList.remove('layout-topbar-sticky');
-                }
-            });
-        }
-    }
-
-    unbindScrollListener() {
-        if (this.scrollListener) {
-            this.scrollListener();
-            this.scrollListener = null;
-        }
-    }
-
-    ngOnDestroy() {
-        this.unbindScrollListener();
     }
 }

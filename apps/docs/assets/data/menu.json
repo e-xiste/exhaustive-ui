@@ -2,7 +2,6 @@
     "data": [
         {
             "name": "Getting Started",
-            "icon": "home",
             "children": [
                 {
                     "name": "Philosophy",
@@ -19,16 +18,28 @@
                 {
                     "name": "Configuration",
                     "routerLink": "/configuration"
+                }
+            ]
+        },
+        {
+            "name": "Build with AI",
+            "children": [
+                {
+                    "name": "Overview",
+                    "routerLink": "/ai"
                 },
                 {
-                    "name": "Playground",
-                    "routerLink": "/playground"
+                    "name": "MCP server",
+                    "routerLink": "/mcp"
+                },
+                {
+                    "name": "llms.txt and Markdown",
+                    "routerLink": "/llms"
                 }
             ]
         },
         {
             "name": "Theming",
-            "icon": "palette",
             "children": [
                 {
                     "name": "Styled Mode",
@@ -40,24 +51,79 @@
                 },
                 {
                     "name": "Tailwind CSS",
-                    "icon": "heart",
                     "routerLink": "/tailwind"
+                },
+                {
+                    "name": "Pass Through",
+                    "routerLink": "/passthrough"
                 }
             ]
         },
         {
-            "name": "AI Tools",
-            "icon": "sparkles",
+            "name": "Guides",
             "children": [
                 {
-                    "name": "LLMs.txt",
-                    "routerLink": "/llms"
+                    "name": "Accessibility",
+                    "routerLink": "/guides/accessibility"
+                },
+                {
+                    "name": "Animations",
+                    "routerLink": "/guides/animations"
+                },
+                {
+                    "name": "Naming Conventions",
+                    "routerLink": "/guides/naming"
+                },
+                {
+                    "name": "PrimeFlex",
+                    "routerLink": "/guides/primeflex"
+                },
+                {
+                    "name": "RTL",
+                    "routerLink": "/guides/rtl"
+                }
+            ]
+        },
+        {
+            "name": "Migration",
+            "children": [
+                {
+                    "name": "From PrimeNG",
+                    "routerLink": "/migration/primeng"
+                },
+                {
+                    "name": "PrimeNG Case Study",
+                    "routerLink": "/migration/sakai"
+                },
+                {
+                    "name": "From Optimus UI",
+                    "routerLink": "/migration/optimus"
+                },
+                {
+                    "name": "Update ExhaustiveUI",
+                    "routerLink": "/migration/update"
+                },
+                {
+                    "name": "Migrating to v22",
+                    "routerLink": "/migration/v22"
+                }
+            ]
+        },
+        {
+            "name": "Support",
+            "children": [
+                {
+                    "name": "FAQ",
+                    "routerLink": "/faq"
+                },
+                {
+                    "name": "GitHub Discussions",
+                    "href": "https://github.com/e-xiste/exhaustive-ui/discussions"
                 }
             ]
         },
         {
             "name": "Components",
-            "icon": "compass",
             "children": [
                 {
                     "name": "Form",
@@ -578,114 +644,6 @@
                             "routerLink": "/overlay"
                         }
                     ]
-                }
-            ]
-        },
-        {
-            "name": "Pass Through",
-            "icon": "directions",
-            "routerLink": "/passthrough"
-        },
-        {
-            "name": "Guides",
-            "icon": "book",
-            "children": [
-                {
-                    "name": "Accessibility",
-                    "routerLink": "/guides/accessibility"
-                },
-                {
-                    "name": "Animations",
-                    "routerLink": "/guides/animations"
-                },
-                {
-                    "name": "Naming Conventions",
-                    "routerLink": "/guides/naming"
-                },
-                {
-                    "name": "PrimeFlex",
-                    "routerLink": "/guides/primeflex"
-                },
-                {
-                    "name": "RTL",
-                    "routerLink": "/guides/rtl"
-                }
-            ]
-        },
-        {
-            "name": "Icons",
-            "icon": "eye",
-            "children": [
-                {
-                    "name": "Exhaustive Icons",
-                    "routerLink": "/exhaustive-icons"
-                },
-                {
-                    "name": "Custom Icons",
-                    "routerLink": "/customicons"
-                }
-            ]
-        },
-        {
-            "name": "Migration",
-            "icon": "arrow-up",
-            "children": [
-                {
-                    "name": "From PrimeNG",
-                    "routerLink": "/migration/primeng"
-                },
-                {
-                    "name": "PrimeNG Case Study",
-                    "routerLink": "/migration/sakai"
-                },
-                {
-                    "name": "From Optimus UI",
-                    "routerLink": "/migration/optimus"
-                },
-                {
-                    "name": "Update ExhaustiveUI",
-                    "routerLink": "/migration/update"
-                },
-                {
-                    "name": "Migrating to v22",
-                    "routerLink": "/migration/v22"
-                }
-            ]
-        },
-        {
-            "name": "Support",
-            "icon": "question",
-            "children": [
-                {
-                    "name": "FAQ",
-                    "routerLink": "/faq"
-                },
-                {
-                    "name": "GitHub Discussions",
-                    "href": "https://github.com/e-xiste/exhaustive-ui/discussions"
-                }
-            ]
-        },
-        {
-            "name": "Discover",
-            "icon": "search",
-            "children": [
-                {
-                    "name": "Roadmap",
-                    "routerLink": "/roadmap"
-                },
-                {
-                    "name": "Source Code",
-                    "href": "https://github.com/e-xiste/exhaustive-ui"
-                },
-                {
-                    "name": "Changelog",
-                    "href": "https://github.com/e-xiste/exhaustive-ui/releases"
-                },
-                {
-                    "name": "Contribution",
-                    "routerLink": "/contribution",
-                    "icon": "users"
                 }
             ]
         }

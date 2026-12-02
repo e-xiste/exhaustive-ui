@@ -11,7 +11,7 @@ import { Component } from '@angular/core';
     imports: [CommonModule, AppDocSection],
     template: `<div class="doc-main">
         <div class="doc-intro">
-            <h1>ConfirmPopup Pass Through</h1>
+            <h2>ConfirmPopup Pass Through</h2>
         </div>
         <app-docsection [docs]="docs" />
     </div>`

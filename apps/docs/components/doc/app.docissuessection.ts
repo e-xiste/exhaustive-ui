@@ -9,7 +9,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
     standalone: true,
     template: ` <div class="doc-main">
         <div class="doc-intro">
-            <h1 class="m-0">Known Issues</h1>
+            <h2 class="m-0">Known issues</h2>
             <p>
                 There are currently <strong>{{ count }}</strong> open issues related to the <strong>{{ componentName }}</strong> component.
             </p>

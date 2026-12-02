@@ -12,7 +12,7 @@ import { PTViewer } from './PTViewer';
     template: `
         <div class="doc-main">
             <div class="doc-intro">
-                <h1>Rating Pass Through</h1>
+                <h2>Rating Pass Through</h2>
             </div>
             <app-docsection [docs]="docs" />
         </div>

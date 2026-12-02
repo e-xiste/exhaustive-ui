@@ -1,201 +1,84 @@
-import { GITHUB_REPO_HEAD } from '@/utils/constants';
-import { githubBrand } from '@/components/brand/brand-icons';
-import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Component, inject, input, OnInit, PLATFORM_ID } from '@angular/core';
-import { Router } from '@angular/router';
-import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
-import { SplitButtonModule } from '@exhaustive-ui/core/splitbutton';
-import { ToastModule } from '@exhaustive-ui/core/toast';
-import { comment, comments, copy as copyIcon, link as linkIcon } from '@exhaustive-ui/icons/round';
+import { DocsNavigation } from '@/components/layout/docs-navigation';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, input, OnDestroy, PLATFORM_ID, signal } from '@angular/core';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { check, copy, file } from '@exhaustive-ui/icons/round';
 
+/**
+ * The Markdown version of the page, which the site serves at the address of the page followed by .md: a button that copies
+ * it, for an AI assistant, and a link to it.
+ */
 @Component({
     selector: 'app-doccopymarkdown',
     standalone: true,
-    imports: [CommonModule, SplitButtonModule, ToastModule],
-    providers: [MessageService],
+    imports: [SvgIcon],
+    changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
-        <p-toast position="top-right" />
-        <p-split-button label="Copy Markdown" [icon]="copyIcon" severity="secondary" outlined [model]="menuItems" (onClick)="copyMarkdown()" appendTo="body" [menuStyleClass]="'min-w-56'" />
-    `
+        <button type="button" class="doc-intro-button" (click)="copyMarkdown()" [disabled]="state() === 'loading'">
+            <svg pIcon [icon]="state() === 'copied' ? check : copy"></svg>
+            <span>{{ state() === 'copied' ? 'Copied' : state() === 'failed' ? 'Copy failed, try again' : 'Copy page as Markdown' }}</span>
+        </button>
+        <a class="doc-intro-button" [href]="markdownUrl()" target="_blank" rel="noopener"><svg pIcon [icon]="file"></svg><span>View as .md</span></a>
+        <span class="sr-only" aria-live="polite">{{ state() === 'copied' ? 'Page copied as Markdown' : state() === 'failed' ? 'The page could not be copied' : '' }}</span>
+    `,
+    host: { class: 'doc-intro-actions' }
 })
-export class AppDocCopyMarkdown implements OnInit {
-    copyIcon = copyIcon;
+export class AppDocCopyMarkdown implements OnDestroy {
+    readonly copy = copy;
+    readonly check = check;
+    readonly file = file;
 
+    /** The name of the component documented on the page, used when the page is not served as Markdown, during development. */
     componentName = input<string>('');
+
     docType = input<'component' | 'page'>('component');
 
-    private router = inject(Router);
-    private messageService = inject(MessageService);
-    private document = inject(DOCUMENT);
-    private platformId = inject(PLATFORM_ID);
+    readonly state = signal<'idle' | 'loading' | 'copied' | 'failed'>('idle');
 
-    markdownContent = '';
+    private readonly navigation = inject(DocsNavigation);
 
-    menuItems: MenuItem[] = [];
+    private readonly platformId = inject(PLATFORM_ID);
 
-    get baseUrl(): string {
-        if (isPlatformBrowser(this.platformId)) {
-            return this.document.location.origin;
-        }
-        return 'https://exhaustive-ui.com';
-    }
+    private resetTimer: ReturnType<typeof setTimeout> | undefined;
 
-    get currentComponentName(): string {
-        if (this.componentName()) {
-            return this.componentName();
-        }
-        const segments = this.router.url.split('/').filter(Boolean);
-        const lastSegment = segments[segments.length - 1]?.split('#')[0];
-        return lastSegment || '';
-    }
+    /** The Markdown version of the page: /table.md for /table, /theming/styled.md for /theming/styled. */
+    readonly markdownUrl = computed(() => `${this.navigation.path()}.md`);
 
-    get routePath(): string {
-        // Get the full route path without hash
-        const url = this.router.url.split('#')[0];
-        // Remove leading slash
-        return url.startsWith('/') ? url.slice(1) : url;
-    }
-
-    get markdownLink(): string {
-        if (this.docType() === 'page') {
-            return `${this.baseUrl}/llms/pages/${this.currentComponentName.toLowerCase()}.md`;
-        }
-        return `${this.baseUrl}/llms/components/${this.currentComponentName.toLowerCase()}.md`;
-    }
-
-    get githubLink(): string {
-        if (this.docType() === 'page') {
-            // For pages, use the full route path for nested pages like theming/styled
-            const docPath = this.routePath || this.currentComponentName;
-            return `${GITHUB_REPO_HEAD}/apps/docs/doc/${docPath}/`;
-        }
-        if (this.currentComponentName) {
-            return `${GITHUB_REPO_HEAD}/apps/docs/doc/${this.currentComponentName}/`;
-        }
-        return `${GITHUB_REPO_HEAD}/apps/docs/`;
-    }
-
-    get chatGPTLink(): string {
-        const message = `Read ${this.markdownLink}, I want to ask questions about it.`;
-        return `https://chatgpt.com/?hints=search&q=${encodeURIComponent(message)}`;
-    }
-
-    get claudeLink(): string {
-        const message = `Read ${this.markdownLink}, I want to ask questions about it.`;
-        return `https://claude.ai/new?q=${encodeURIComponent(message)}`;
-    }
-
-    ngOnInit() {
-        this.menuItems = [
-            {
-                label: 'Copy Markdown Link',
-                icon: linkIcon,
-                command: () => this.copyMarkdownLink()
-            },
-            {
-                label: 'Open in GitHub',
-                icon: githubBrand,
-                command: () => this.openGithub()
-            },
-            {
-                label: 'Open in ChatGPT',
-                icon: comments,
-                command: () => this.openChatGPT()
-            },
-            {
-                label: 'Open in Claude',
-                icon: comment,
-                command: () => this.openClaude()
-            }
-        ];
-
-        if (isPlatformBrowser(this.platformId)) {
-            setTimeout(() => this.loadMarkdownContent(), 500);
-        }
-    }
-
-    async loadMarkdownContent() {
-        if (!isPlatformBrowser(this.platformId)) return;
-
-        try {
-            const response = await fetch(this.markdownLink);
-            if (response.ok) {
-                this.markdownContent = await response.text();
-            }
-        } catch (error) {
-            console.error('Failed to load markdown content:', error);
-        }
-    }
+    /** The file of public/llms the .md address is published from, served by the development server too. */
+    private readonly sourceUrl = computed(() => {
+        const name = this.navigation.path().split('/').pop();
+        return this.docType() === 'page' ? `/llms/pages/${name}.md` : `/llms/components/${(this.componentName() || name).toLowerCase()}.md`;
+    });
 
     async copyMarkdown() {
         if (!isPlatformBrowser(this.platformId)) return;
 
-        if (!this.markdownContent) {
-            this.messageService.add({
-                severity: 'warn',
-                summary: 'Loading',
-                detail: 'Markdown content is still loading. Please try again.',
-                life: 2000
-            });
-            return;
-        }
-
+        this.state.set('loading');
         try {
-            await navigator.clipboard.writeText(this.markdownContent);
-            this.messageService.add({
-                severity: 'success',
-                summary: 'Copied',
-                detail: 'Markdown content copied to clipboard',
-                life: 2000
-            });
-        } catch (error) {
-            console.error('Failed to copy markdown:', error);
-            this.messageService.add({
-                severity: 'error',
-                summary: 'Error',
-                detail: 'Failed to copy markdown content',
-                life: 3000
-            });
+            const markdown = (await this.fetchMarkdown(this.markdownUrl())) ?? (await this.fetchMarkdown(this.sourceUrl()));
+            if (markdown === null) throw new Error('No Markdown version of the page');
+            await navigator.clipboard.writeText(markdown);
+            this.state.set('copied');
+        } catch {
+            this.state.set('failed');
         }
+
+        clearTimeout(this.resetTimer);
+        this.resetTimer = setTimeout(() => this.state.set('idle'), 2000);
     }
 
-    async copyMarkdownLink() {
-        if (!isPlatformBrowser(this.platformId)) return;
-
+    /** The text of a Markdown file, or null when the address answers with something else, such as the HTML of the app. */
+    private async fetchMarkdown(url: string): Promise<string | null> {
         try {
-            await navigator.clipboard.writeText(this.markdownLink);
-            this.messageService.add({
-                severity: 'success',
-                summary: 'Link Copied',
-                detail: 'Markdown link copied to clipboard',
-                life: 2000
-            });
-        } catch (error) {
-            console.error('Failed to copy link:', error);
-            this.messageService.add({
-                severity: 'error',
-                summary: 'Error',
-                detail: 'Failed to copy link',
-                life: 3000
-            });
+            const response = await fetch(url);
+            const type = response.headers.get('content-type') ?? '';
+            return response.ok && !type.includes('text/html') ? await response.text() : null;
+        } catch {
+            return null;
         }
     }
 
-    openGithub() {
-        if (isPlatformBrowser(this.platformId)) {
-            window.open(this.githubLink, '_blank', 'noopener,noreferrer');
-        }
-    }
-
-    openChatGPT() {
-        if (isPlatformBrowser(this.platformId)) {
-            window.open(this.chatGPTLink, '_blank', 'noopener,noreferrer');
-        }
-    }
-
-    openClaude() {
-        if (isPlatformBrowser(this.platformId)) {
-            window.open(this.claudeLink, '_blank', 'noopener,noreferrer');
-        }
+    ngOnDestroy() {
+        clearTimeout(this.resetTimer);
     }
 }

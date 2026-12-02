@@ -4,46 +4,75 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, OnChanges,
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap, from, catchError, of, map } from 'rxjs';
 import { Meta, Title } from '@angular/platform-browser';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { DocsNavigation } from '@/components/layout/docs-navigation';
+import { AppDocCopyMarkdown } from './app.doccopymarkdown';
 import { AppDocService } from './app.doc.service';
 import { SeoService } from '@/service/seoservice';
 import { AppDocApiSection } from './app.docapisection';
 import { AppDocFeaturesSection } from './app.docfeaturessection';
 import { AppDocPtSection } from './app.docptsection';
 import { AppDocThemingSection } from './app.docthemingsection';
-import { Tag } from '@exhaustive-ui/core/tag';
 import { AppDocIssuesSection } from './app.docissuessection';
 
 @Component({
     selector: 'app-doc',
     standalone: true,
-    imports: [CommonModule, AppDocFeaturesSection, AppDocApiSection, AppDocThemingSection, AppDocPtSection, Tag, AppDocIssuesSection],
+    imports: [CommonModule, RouterLink, AppDocFeaturesSection, AppDocApiSection, AppDocThemingSection, AppDocPtSection, AppDocIssuesSection, AppDocCopyMarkdown],
     providers: [AppDocService],
     template: ` <div class="doc-component">
+        <header class="doc-intro">
+            <nav class="doc-intro-breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                    @if (isComponentDoc()) {
+                        <li><a routerLink="/components">Components</a></li>
+                    } @else {
+                        <li>{{ navigation.link()?.section ?? 'Docs' }}</li>
+                    }
+                    <li aria-current="page">{{ pageName() }}</li>
+                </ol>
+            </nav>
+            <h1>{{ pageName() }}</h1>
+            @if (description()) {
+                <p>{{ description() }}</p>
+            }
+            <app-doccopymarkdown [componentName]="isComponentDoc() ? _componentName() : ''" [docType]="docType()" />
+        </header>
+        @if (isComponentDoc()) {
+            <aside class="doc-agent-banner" aria-label="For your agent">
+                <strong>For your agent</strong>
+                <span
+                    >The MCP server returns this page with <code>get_component("{{ routeName() }}")</code> and checks templates with <code>validate_usage</code>.</span
+                >
+                <a routerLink="/mcp">Set it up</a>
+            </aside>
+        }
         <ul class="doc-tabmenu">
             @if (isComponentDoc()) {
                 <li [ngClass]="{ 'doc-tabmenu-active': docService.activeTab() === 0 }">
-                    <button type="button" (click)="activateTab(0)">Features</button>
+                    <button type="button" (click)="activateTab(0)" [attr.aria-current]="docService.activeTab() === 0 ? 'true' : null">Features</button>
                 </li>
             }
             @if (apiDocs()) {
                 <li [ngClass]="{ 'doc-tabmenu-active': docService.activeTab() === 1 }">
-                    <button type="button" (click)="activateTab(1)">API</button>
+                    <button type="button" (click)="activateTab(1)" [attr.aria-current]="docService.activeTab() === 1 ? 'true' : null">API</button>
                 </li>
             }
             @if (themeDocs()) {
                 <li [ngClass]="{ 'doc-tabmenu-active': docService.activeTab() === 2 }">
-                    <button type="button" (click)="activateTab(2)">Theming</button>
+                    <button type="button" (click)="activateTab(2)" [attr.aria-current]="docService.activeTab() === 2 ? 'true' : null">Theming</button>
                 </li>
             }
             @if (ptDocs()) {
                 <li [ngClass]="{ 'doc-tabmenu-active': docService.activeTab() === 3 }">
-                    <button type="button" (click)="activateTab(3)">Pass-through</button>
+                    <button type="button" (click)="activateTab(3)" [attr.aria-current]="docService.activeTab() === 3 ? 'true' : null">Pass-through</button>
                 </li>
             }
             @if (isComponentDoc() && githubIssuesCount() > 0) {
                 <li [ngClass]="{ 'doc-tabmenu-active': docService.activeTab() === 4 }">
-                    <button type="button" (click)="activateTab(4)" style="display: flex; gap: 0.5rem; align-items: center;">Known issues <p-tag [value]="githubIssuesCount()?.toString()" severity="danger" /></button>
+                    <button type="button" (click)="activateTab(4)" [attr.aria-current]="docService.activeTab() === 4 ? 'true' : null">
+                        Known issues <span class="doc-tabmenu-count">{{ githubIssuesCount() }}</span>
+                    </button>
                 </li>
             }
         </ul>
@@ -80,6 +109,16 @@ import { AppDocIssuesSection } from './app.docissuessection';
                 }
             }
         </div>
+        @if (docType() === 'page' && navigation.pager(); as pager) {
+            <nav class="doc-pager" aria-label="Previous and next pages">
+                @if (pager.previous) {
+                    <a [routerLink]="pager.previous.routerLink" rel="prev"><small>Previous</small>{{ pager.previous.name }}</a>
+                }
+                @if (pager.next) {
+                    <a [routerLink]="pager.next.routerLink" rel="next" class="doc-pager-next"><small>Next</small>{{ pager.next.name }}</a>
+                }
+            </nav>
+        }
     </div>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
     encapsulation: ViewEncapsulation.None
@@ -110,6 +149,14 @@ export class AppDoc implements OnInit, OnChanges {
     ptDocs = input<any>();
 
     docService = inject(AppDocService);
+
+    navigation = inject(DocsNavigation);
+
+    /** The title of the page. */
+    pageName = computed(() => this.header() || this._componentName());
+
+    /** The name the MCP server knows the component by: the route of its page. */
+    routeName = computed(() => this.navigation.path().split('/').pop());
 
     activeTab = signal<number>(0);
 

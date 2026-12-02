@@ -12,7 +12,7 @@ import { PTViewer } from './PTViewer';
     template: `
         <div class="doc-main">
             <div class="doc-intro">
-                <h1>InputOtp Pass Through</h1>
+                <h2>InputOtp Pass Through</h2>
             </div>
             <app-docsection [docs]="docs" />
         </div>

@@ -1,5 +1,5 @@
 import { AppConfigService } from '@/service/appconfigservice';
-import { brandSemantic, STEEL, ULTRAMARINE } from '@/themes/app-theme';
+import { ANGULAR_GRAY, noirSemantic } from '@/themes/app-theme';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, computed, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -58,7 +58,7 @@ export interface PrimaryColor {
                             type="button"
                             [title]="surface.name"
                             (click)="updateColors($event, 'surface', surface)"
-                            [ngClass]="{ 'active-color': (selectedSurfaceColor() ?? 'steel') === surface.name }"
+                            [ngClass]="{ 'active-color': (selectedSurfaceColor() ?? 'angular-gray') === surface.name }"
                             [style]="{
                                 'background-color': surface.name === 'noir' ? 'var(--text-color)' : surface?.palette['500']
                             }"
@@ -141,8 +141,8 @@ export class AppConfiguratorComponent implements OnInit {
 
     surfaces = [
         {
-            name: 'steel',
-            palette: STEEL
+            name: 'angular-gray',
+            palette: ANGULAR_GRAY
         },
         {
             name: 'slate',
@@ -293,10 +293,7 @@ export class AppConfiguratorComponent implements OnInit {
     primaryColors = computed<PrimaryColor[]>(() => {
         const presetPalette = presets[this.configService.appState().preset].primitive;
         const colors: string[] = ['emerald', 'green', 'lime', 'orange', 'amber', 'yellow', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
-        const palettes: PrimaryColor[] = [
-            { name: 'ultramarine', palette: ULTRAMARINE },
-            { name: 'noir', palette: {} }
-        ];
+        const palettes: PrimaryColor[] = [{ name: 'noir', palette: {} }];
 
         colors.forEach((color) => {
             palettes.push({
@@ -311,58 +308,8 @@ export class AppConfiguratorComponent implements OnInit {
     getPresetExt() {
         const color = this.primaryColors().find((c) => c.name === this.selectedPrimaryColor());
 
-        if (color.name === 'ultramarine') {
-            return { semantic: brandSemantic };
-        }
-
         if (color.name === 'noir') {
-            return {
-                semantic: {
-                    primary: {
-                        50: '{surface.50}',
-                        100: '{surface.100}',
-                        200: '{surface.200}',
-                        300: '{surface.300}',
-                        400: '{surface.400}',
-                        500: '{surface.500}',
-                        600: '{surface.600}',
-                        700: '{surface.700}',
-                        800: '{surface.800}',
-                        900: '{surface.900}',
-                        950: '{surface.950}'
-                    },
-                    colorScheme: {
-                        light: {
-                            primary: {
-                                color: '{primary.950}',
-                                contrastColor: '#ffffff',
-                                hoverColor: '{primary.800}',
-                                activeColor: '{primary.700}'
-                            },
-                            highlight: {
-                                background: '{primary.950}',
-                                focusBackground: '{primary.700}',
-                                color: '#ffffff',
-                                focusColor: '#ffffff'
-                            }
-                        },
-                        dark: {
-                            primary: {
-                                color: '{primary.50}',
-                                contrastColor: '{primary.950}',
-                                hoverColor: '{primary.200}',
-                                activeColor: '{primary.300}'
-                            },
-                            highlight: {
-                                background: '{primary.50}',
-                                focusBackground: '{primary.300}',
-                                color: '{primary.950}',
-                                focusColor: '{primary.950}'
-                            }
-                        }
-                    }
-                }
-            };
+            return { semantic: noirSemantic };
         } else {
             if (this.configService.appState().preset === 'Nora') {
                 return {
@@ -497,7 +444,7 @@ export class AppConfiguratorComponent implements OnInit {
     onPresetChange(event: any) {
         this.configService.appState.update((state) => ({ ...state, preset: event }));
         const preset = presets[event];
-        const surfacePalette = this.surfaces.find((s) => s.name === (this.selectedSurfaceColor() ?? 'steel'))?.palette;
+        const surfacePalette = this.surfaces.find((s) => s.name === (this.selectedSurfaceColor() ?? 'angular-gray'))?.palette;
         if (this.configService.appState().preset === 'Material') {
             document.body.classList.add('material');
             this.config.ripple.set(true);

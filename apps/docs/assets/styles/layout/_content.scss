@@ -1,11 +1,17 @@
 .layout-content {
-    padding: 6rem 4rem 0 4rem;
     display: flex;
+    align-items: stretch;
 
     .layout-content-slot {
         flex: 1 1 auto;
-        width: 1%;
-        padding-top: .5rem;
+        min-width: 0;
+        padding: 40px 48px 96px;
+
+        > :not(router-outlet) {
+            display: block;
+            max-width: 1120px;
+            margin-inline: auto;
+        }
     }
 }
 
@@ -13,6 +19,6 @@
     background: var(--card-background);
     border: var(--card-border);
     padding: 2rem;
-    border-radius: 4px;
+    border-radius: 16px;
     margin-bottom: 1rem;
 }

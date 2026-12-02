@@ -11,7 +11,7 @@ import { PTViewer } from './PTViewer';
     imports: [CommonModule, AppDocSection],
     template: `<div class="doc-main">
         <div class="doc-intro">
-            <h1>Chart Pass Through</h1>
+            <h2>Chart Pass Through</h2>
         </div>
         <app-docsection [docs]="docs" />
     </div>`
