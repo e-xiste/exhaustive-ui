@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'progresscircle',
+        name: 'ProgressCircle',
+        route: '/progresscircle',
+        since: '22.14',
+        summary: 'Task progress as a ring that fills up, with the value, an icon or "3/5" in its center, segments for steps, severities and an indeterminate mode.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

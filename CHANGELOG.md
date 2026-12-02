@@ -6,9 +6,17 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ## Unreleased
 
+### Features
+
+- **progresscircle:** new `ProgressCircle` component (`p-progress-circle`, also `p-progresscircle`), a determinate circular progress indicator drawn as a pure SVG, rendered on the server, with no dependency. `value` between `min` and `max` (clamped), the rounded percentage or the value followed by `unit` in the center (`showValue`), and a `content` template that receives the value, `percent`, `min`, `max` and `completedSegments`, for an icon or "3/5". `size` `small` or `large` or any size through the `--p-progresscircle-size` CSS variable, `strokeWidth`, `severity` (secondary, success, info, warn, danger, contrast), `color` and `trackColor`, `rounded` line caps, `segments` with a `segmentGap` for steps, and an `indeterminate` mode. The ring follows the value with a transition, disabled when reduced motion is preferred. It has the `progressbar` role with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext` (replaceable with `ariaValueText`), named by `ariaLabel` or `ariaLabelledBy`; the indeterminate mode has no value. Theming through the new `progresscircle` design tokens in the four presets.
+
 ### Bug Fixes
 
 - **scheduler:** in a week or day view with a fixed height, the row of day names and numbers and the all-day row no longer shrink and cut the day numbers, and taller events wrap their title and time instead of cutting them.
+
+### Documentation
+
+- **progresscircle:** documentation page with 9 sections, including an upload, the API reference and the pass-through options.
 
 ## 22.13.3 (2026-12-02)
 

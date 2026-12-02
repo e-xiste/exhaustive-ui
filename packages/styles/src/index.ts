@@ -211,6 +211,9 @@ export * as PopoverStyle from '@exhaustive-ui/styles/popover';
 // ProgressBar
 export * as ProgressBarStyle from '@exhaustive-ui/styles/progressbar';
 
+// ProgressCircle
+export * as ProgressCircleStyle from '@exhaustive-ui/styles/progresscircle';
+
 // ProgressSpinner
 export * as ProgressSpinnerStyle from '@exhaustive-ui/styles/progressspinner';
 

@@ -109,6 +109,7 @@ export class RoadmapDemo {
                     'JsonViewer, a new read-only JSON tree with search, copy of values and paths, JSON text parsing and paging of large arrays',
                     'SignaturePad, a dependency-free signature pad with smooth pressure-sensitive strokes, undo and redo, a typed alternative and PNG, SVG or points values',
                     'Chat, a new accessible conversation UI for AI assistants, with streamed Markdown answers, a stop button, attachments, message actions and history loaded on scroll',
+                    'ProgressCircle, a new circular progress indicator with the value or any content in its center, segments for steps, severities, sizes and an indeterminate mode',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

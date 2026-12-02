@@ -79,6 +79,7 @@ export interface Tokens {
     picklist: TokenMetaData;
     popover: TokenMetaData;
     progressbar: TokenMetaData;
+    progresscircle: TokenMetaData;
     progressspinner: TokenMetaData;
     qrcode: TokenMetaData;
     radiobutton: TokenMetaData;
@@ -13462,6 +13463,101 @@ export default {
                 token: 'progressbar.label.font.weight',
                 variable: '--p-progressbar-label-font-weight',
                 description: 'Font weight of label'
+            }
+        ]
+    },
+    progresscircle: {
+        description: 'ProgressCircle Design Tokens',
+        tokens: [
+            {
+                name: 'progresscircle.root.size',
+                token: 'progresscircle.size',
+                variable: '--p-progresscircle-size',
+                description: 'Size of root'
+            },
+            {
+                name: 'progresscircle.root.transitionDuration',
+                token: 'progresscircle.transition.duration',
+                variable: '--p-progresscircle-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'progresscircle.sm.size',
+                token: 'progresscircle.sm.size',
+                variable: '--p-progresscircle-sm-size',
+                description: 'Size of small size'
+            },
+            {
+                name: 'progresscircle.lg.size',
+                token: 'progresscircle.lg.size',
+                variable: '--p-progresscircle-lg-size',
+                description: 'Size of large size'
+            },
+            {
+                name: 'progresscircle.track.color',
+                token: 'progresscircle.track.color',
+                variable: '--p-progresscircle-track-color',
+                description: 'Color of track'
+            },
+            {
+                name: 'progresscircle.indicator.color',
+                token: 'progresscircle.indicator.color',
+                variable: '--p-progresscircle-indicator-color',
+                description: 'Color of indicator'
+            },
+            {
+                name: 'progresscircle.label.color',
+                token: 'progresscircle.label.color',
+                variable: '--p-progresscircle-label-color',
+                description: 'Color of label'
+            },
+            {
+                name: 'progresscircle.label.fontSize',
+                token: 'progresscircle.label.font.size',
+                variable: '--p-progresscircle-label-font-size',
+                description: 'Font size of label'
+            },
+            {
+                name: 'progresscircle.label.fontWeight',
+                token: 'progresscircle.label.font.weight',
+                variable: '--p-progresscircle-label-font-weight',
+                description: 'Font weight of label'
+            },
+            {
+                name: 'progresscircle.secondary.color',
+                token: 'progresscircle.secondary.color',
+                variable: '--p-progresscircle-secondary-color',
+                description: 'Color of secondary'
+            },
+            {
+                name: 'progresscircle.success.color',
+                token: 'progresscircle.success.color',
+                variable: '--p-progresscircle-success-color',
+                description: 'Color of success'
+            },
+            {
+                name: 'progresscircle.info.color',
+                token: 'progresscircle.info.color',
+                variable: '--p-progresscircle-info-color',
+                description: 'Color of info'
+            },
+            {
+                name: 'progresscircle.warn.color',
+                token: 'progresscircle.warn.color',
+                variable: '--p-progresscircle-warn-color',
+                description: 'Color of warn'
+            },
+            {
+                name: 'progresscircle.danger.color',
+                token: 'progresscircle.danger.color',
+                variable: '--p-progresscircle-danger-color',
+                description: 'Color of danger'
+            },
+            {
+                name: 'progresscircle.contrast.color',
+                token: 'progresscircle.contrast.color',
+                variable: '--p-progresscircle-contrast-color',
+                description: 'Color of contrast'
             }
         ]
     },
