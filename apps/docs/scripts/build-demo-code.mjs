@@ -138,6 +138,8 @@ const SELECTOR_TO_MODULE = {
     'p-panel': 'PanelModule',
     'p-panel-menu': 'PanelMenuModule',
     'p-password': 'PasswordModule',
+    'p-pdf-viewer': 'PdfViewerModule',
+    'p-pdfviewer': 'PdfViewerModule',
     'p-phone-input': 'PhoneInputModule',
     'p-phoneinput': 'PhoneInputModule',
     'p-pick-list': 'PickListModule',

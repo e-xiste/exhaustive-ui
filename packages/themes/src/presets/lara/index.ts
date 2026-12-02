@@ -63,6 +63,7 @@ import orderlist from '@exhaustive-ui/themes/lara/orderlist';
 import organizationchart from '@exhaustive-ui/themes/lara/organizationchart';
 import overlaybadge from '@exhaustive-ui/themes/lara/overlaybadge';
 import paginator from '@exhaustive-ui/themes/lara/paginator';
+import pdfviewer from '@exhaustive-ui/themes/lara/pdfviewer';
 import panel from '@exhaustive-ui/themes/lara/panel';
 import panelmenu from '@exhaustive-ui/themes/lara/panelmenu';
 import password from '@exhaustive-ui/themes/lara/password';
@@ -172,6 +173,7 @@ export default {
         overlaybadge,
         popover,
         paginator,
+        pdfviewer,
         password,
         panel,
         panelmenu,

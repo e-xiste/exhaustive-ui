@@ -66,6 +66,7 @@ import type { OrderListDesignTokens } from './orderlist';
 import type { OrganizationChartDesignTokens } from './organizationchart';
 import type { OverlayBadgeDesignTokens } from './overlaybadge';
 import type { PaginatorDesignTokens } from './paginator';
+import type { PdfViewerDesignTokens } from './pdfviewer';
 import type { PanelDesignTokens } from './panel';
 import type { PanelMenuDesignTokens } from './panelmenu';
 import type { PasswordDesignTokens } from './password';
@@ -210,6 +211,7 @@ export interface ComponentsDesignTokens {
     organizationchart?: OrganizationChartDesignTokens;
     overlaybadge?: OverlayBadgeDesignTokens;
     paginator?: PaginatorDesignTokens;
+    pdfviewer?: PdfViewerDesignTokens;
     panel?: PanelDesignTokens;
     panelmenu?: PanelMenuDesignTokens;
     password?: PasswordDesignTokens;

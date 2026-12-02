@@ -105,6 +105,8 @@ const SYNONYMS: Record<string, string[]> = {
     qr: ['qrcode'],
     qrcode: ['qr', 'barcode'],
     photo: ['imagecropper', 'image'],
+    pdf: ['pdfviewer'],
+    pdfjs: ['pdfviewer', 'pdf'],
     phone: ['phoneinput', 'telephone', 'tel'],
     telephone: ['phone'],
     country: ['phoneinput', 'select'],

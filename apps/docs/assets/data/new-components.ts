@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'pdfviewer',
+        name: 'PdfViewer',
+        route: '/pdfviewer',
+        since: '22.14',
+        summary: 'PDF documents in the page with pdf.js: pages drawn on demand, searchable text for screen readers, zoom, rotation and protected files.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

@@ -207,6 +207,7 @@ export const routes: Routes = [
                 path: 'password',
                 loadChildren: () => import('@/pages/password/routes')
             },
+            { path: 'pdfviewer', loadChildren: () => import('@/pages/pdfviewer/routes') },
             { path: 'phoneinput', loadChildren: () => import('@/pages/phoneinput/routes') },
             {
                 path: 'picklist',

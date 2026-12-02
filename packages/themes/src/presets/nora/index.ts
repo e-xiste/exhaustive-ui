@@ -63,6 +63,7 @@ import orderlist from '@exhaustive-ui/themes/nora/orderlist';
 import organizationchart from '@exhaustive-ui/themes/nora/organizationchart';
 import overlaybadge from '@exhaustive-ui/themes/nora/overlaybadge';
 import paginator from '@exhaustive-ui/themes/nora/paginator';
+import pdfviewer from '@exhaustive-ui/themes/nora/pdfviewer';
 import panel from '@exhaustive-ui/themes/nora/panel';
 import panelmenu from '@exhaustive-ui/themes/nora/panelmenu';
 import password from '@exhaustive-ui/themes/nora/password';
@@ -172,6 +173,7 @@ export default {
         overlaybadge,
         popover,
         paginator,
+        pdfviewer,
         password,
         panel,
         panelmenu,

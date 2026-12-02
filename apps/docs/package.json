@@ -53,6 +53,7 @@
     },
     "dependencies": {
         "@exhaustive-ui/tailwindcss": "workspace:*",
-        "highlight.js": "11.12.0"
+        "highlight.js": "11.12.0",
+        "pdfjs-dist": "6.5.438"
     }
 }

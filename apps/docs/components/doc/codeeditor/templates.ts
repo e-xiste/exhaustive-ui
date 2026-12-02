@@ -31,6 +31,7 @@ const dependencies = {
     '@tiptap/pm': '^3.20.0',
     '@tiptap/starter-kit': '^3.20.0',
     'libphonenumber-js': '^1.11.0',
+    'pdfjs-dist': '^6.0.0',
     rxjs: '~7.8.0',
     '@exhaustive-ui/tailwindcss': `${version}`,
     tslib: '^2.3.0',

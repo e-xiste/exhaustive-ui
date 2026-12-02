@@ -524,6 +524,10 @@
                         {
                             "name": "ImageCropper",
                             "routerLink": "/imagecropper"
+                        },
+                        {
+                            "name": "PdfViewer",
+                            "routerLink": "/pdfviewer"
                         }
                     ]
                 },
