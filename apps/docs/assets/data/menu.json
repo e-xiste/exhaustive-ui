@@ -642,6 +642,10 @@
                         {
                             "name": "Overlay API",
                             "routerLink": "/overlay"
+                        },
+                        {
+                            "name": "Excel Export",
+                            "routerLink": "/xlsx"
                         }
                     ]
                 }

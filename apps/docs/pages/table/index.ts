@@ -14,6 +14,7 @@ import { CustomersDoc } from '@/doc/table/customers-doc';
 import { DynamicDoc } from '@/doc/table/dynamic-doc';
 import { ExpandableRowGroupDoc } from '@/doc/table/expandablerowgroup-doc';
 import { ExportDoc } from '@/doc/table/export-doc';
+import { ExportExcelDoc } from '@/doc/table/exportexcel-doc';
 import { FilterAdvancedDoc } from '@/doc/table/filter-advanced-doc';
 import { FilterBasicDoc } from '@/doc/table/filterbasic-doc';
 import { FlexibleScrollDoc } from '@/doc/table/flexiblescroll-doc';
@@ -338,6 +339,11 @@ export class TableDemo {
             id: 'export',
             label: 'Export',
             component: ExportDoc
+        },
+        {
+            id: 'export-excel',
+            label: 'Export to Excel',
+            component: ExportExcelDoc
         },
         {
             id: 'context-menu',

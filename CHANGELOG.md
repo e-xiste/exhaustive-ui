@@ -6,6 +6,16 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ## Unreleased
 
+### Features
+
+- **xlsx:** new `@exhaustive-ui/core/xlsx` entry point that writes real Excel workbooks (.xlsx) with no dependency: `createXlsx(workbook)` returns a `Blob`, deflated with the browser's `CompressionStream` and stored where it does not exist, `createXlsxSync` an uncompressed one and `downloadXlsx(workbook, filename)` saves it. Several sheets with cleaned, unique names; columns with a `header`, a `key` (dot paths allowed), a `type` (string, number, currency, percent, date, datetime or boolean, inferred from the values by default), a `numFmt` and a `width` computed from the content by default; real Excel dates; a bold, frozen header row with filter buttons; cell objects for a bold total or a cell format; right-to-left sheets. Text that starts like a formula (`=`, `+`, `-`, `@`) is written as marked text and never as a formula, and the text is escaped for XML.
+- **table:** `exportExcel(options)` exports the data to an .xlsx workbook named after `exportFilename`, like `exportCSV`: the columns with a field except `exportable: false` ones, the `exportHeader` of a column, `exportFunction`, the filtered and sorted rows with the frozen rows first, `selectionOnly` and `allValues`. Numbers, booleans and dates keep their type; `options.columns` sets the type, number format or width of a column by field, and `sheetName`, `filename`, `frozenHeader` and `autoFilter` the rest. The workbook code is loaded on the first export only.
+
+### Documentation
+
+- **xlsx:** documentation page (Utilities > Excel Export) with 8 sections: basic usage, types and formats, multiple sheets, Blob, Table, security and the API.
+- **table:** an Export to Excel section, with the whole table or the selected rows.
+
 ### Bug Fixes
 
 - **scheduler:** in a week or day view with a fixed height, the row of day names and numbers and the all-day row no longer shrink and cut the day numbers, and taller events wrap their title and time instead of cutting them.
