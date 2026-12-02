@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'diagram',
+        name: 'Diagram',
+        route: '/diagram',
+        since: '22.14',
+        summary: 'A node-based flow editor for workflows and automations: custom nodes, drag to connect, pan, zoom and a minimap, all usable with the keyboard.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

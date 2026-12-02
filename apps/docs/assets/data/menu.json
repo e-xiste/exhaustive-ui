@@ -291,6 +291,10 @@
                             "routerLink": "/dataview"
                         },
                         {
+                            "name": "Diagram",
+                            "routerLink": "/diagram"
+                        },
+                        {
                             "name": "JsonViewer",
                             "routerLink": "/jsonviewer"
                         },

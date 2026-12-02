@@ -25,6 +25,7 @@ import dashboardgrid from '@exhaustive-ui/themes/lara/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/lara/datatable';
 import dataview from '@exhaustive-ui/themes/lara/dataview';
 import datepicker from '@exhaustive-ui/themes/lara/datepicker';
+import diagram from '@exhaustive-ui/themes/lara/diagram';
 import dialog from '@exhaustive-ui/themes/lara/dialog';
 import divider from '@exhaustive-ui/themes/lara/divider';
 import dock from '@exhaustive-ui/themes/lara/dock';
@@ -118,6 +119,7 @@ export default {
         breadcrumb,
         button,
         datepicker,
+        diagram,
         card,
         carousel,
         cascadeselect,

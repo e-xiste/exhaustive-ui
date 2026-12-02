@@ -33,6 +33,7 @@ export interface Tokens {
     datatable: TokenMetaData;
     dataview: TokenMetaData;
     datepicker: TokenMetaData;
+    diagram: TokenMetaData;
     dialog: TokenMetaData;
     divider: TokenMetaData;
     dock: TokenMetaData;
@@ -6014,6 +6015,485 @@ export default {
                 token: 'datepicker.today.color',
                 variable: '--p-datepicker-today-color',
                 description: 'Color of today'
+            }
+        ]
+    },
+    diagram: {
+        description: 'Diagram Design Tokens',
+        tokens: [
+            {
+                name: 'diagram.root.background',
+                token: 'diagram.background',
+                variable: '--p-diagram-background',
+                description: 'Background of the canvas'
+            },
+            {
+                name: 'diagram.root.borderColor',
+                token: 'diagram.border.color',
+                variable: '--p-diagram-border-color',
+                description: 'Border color of the diagram'
+            },
+            {
+                name: 'diagram.root.borderRadius',
+                token: 'diagram.border.radius',
+                variable: '--p-diagram-border-radius',
+                description: 'Border radius of the diagram'
+            },
+            {
+                name: 'diagram.root.color',
+                token: 'diagram.color',
+                variable: '--p-diagram-color',
+                description: 'Text color of the diagram'
+            },
+            {
+                name: 'diagram.root.transitionDuration',
+                token: 'diagram.transition.duration',
+                variable: '--p-diagram-transition-duration',
+                description: 'Transition duration'
+            },
+            {
+                name: 'diagram.root.focusRing.width',
+                token: 'diagram.focus.ring.width',
+                variable: '--p-diagram-focus-ring-width',
+                description: 'Focus ring width of the canvas'
+            },
+            {
+                name: 'diagram.root.focusRing.color',
+                token: 'diagram.focus.ring.color',
+                variable: '--p-diagram-focus-ring-color',
+                description: 'Focus ring color of the canvas'
+            },
+            {
+                name: 'diagram.pattern.color',
+                token: 'diagram.pattern.color',
+                variable: '--p-diagram-pattern-color',
+                description: 'Color of the dots or lines of the background'
+            },
+            {
+                name: 'diagram.node.background',
+                token: 'diagram.node.background',
+                variable: '--p-diagram-node-background',
+                description: 'Background of a default node'
+            },
+            {
+                name: 'diagram.node.borderColor',
+                token: 'diagram.node.border.color',
+                variable: '--p-diagram-node-border-color',
+                description: 'Border color of a default node'
+            },
+            {
+                name: 'diagram.node.hoverBorderColor',
+                token: 'diagram.node.hover.border.color',
+                variable: '--p-diagram-node-hover-border-color',
+                description: 'Border color of a default node on hover'
+            },
+            {
+                name: 'diagram.node.selectedBorderColor',
+                token: 'diagram.node.selected.border.color',
+                variable: '--p-diagram-node-selected-border-color',
+                description: 'Border color of a selected node'
+            },
+            {
+                name: 'diagram.node.borderRadius',
+                token: 'diagram.node.border.radius',
+                variable: '--p-diagram-node-border-radius',
+                description: 'Border radius of a node'
+            },
+            {
+                name: 'diagram.node.color',
+                token: 'diagram.node.color',
+                variable: '--p-diagram-node-color',
+                description: 'Text color of a node'
+            },
+            {
+                name: 'diagram.node.padding',
+                token: 'diagram.node.padding',
+                variable: '--p-diagram-node-padding',
+                description: 'Padding of a default node'
+            },
+            {
+                name: 'diagram.node.minWidth',
+                token: 'diagram.node.min.width',
+                variable: '--p-diagram-node-min-width',
+                description: 'Minimum width of a default node'
+            },
+            {
+                name: 'diagram.node.fontSize',
+                token: 'diagram.node.font.size',
+                variable: '--p-diagram-node-font-size',
+                description: 'Font size of a default node'
+            },
+            {
+                name: 'diagram.node.shadow',
+                token: 'diagram.node.shadow',
+                variable: '--p-diagram-node-shadow',
+                description: 'Shadow of a default node'
+            },
+            {
+                name: 'diagram.node.selectedShadow',
+                token: 'diagram.node.selected.shadow',
+                variable: '--p-diagram-node-selected-shadow',
+                description: 'Shadow of a selected default node'
+            },
+            {
+                name: 'diagram.node.focusRing.width',
+                token: 'diagram.node.focus.ring.width',
+                variable: '--p-diagram-node-focus-ring-width',
+                description: 'Focus ring width of a node, a handle and a control'
+            },
+            {
+                name: 'diagram.node.focusRing.style',
+                token: 'diagram.node.focus.ring.style',
+                variable: '--p-diagram-node-focus-ring-style',
+                description: 'Focus ring style of a node, a handle and a control'
+            },
+            {
+                name: 'diagram.node.focusRing.color',
+                token: 'diagram.node.focus.ring.color',
+                variable: '--p-diagram-node-focus-ring-color',
+                description: 'Focus ring color of a node, a handle and a control'
+            },
+            {
+                name: 'diagram.node.focusRing.offset',
+                token: 'diagram.node.focus.ring.offset',
+                variable: '--p-diagram-node-focus-ring-offset',
+                description: 'Focus ring offset of a node, a handle and a control'
+            },
+            {
+                name: 'diagram.node.focusRing.shadow',
+                token: 'diagram.node.focus.ring.shadow',
+                variable: '--p-diagram-node-focus-ring-shadow',
+                description: 'Focus ring shadow of a node, a handle and a control'
+            },
+            {
+                name: 'diagram.handle.size',
+                token: 'diagram.handle.size',
+                variable: '--p-diagram-handle-size',
+                description: 'Size of a connection handle'
+            },
+            {
+                name: 'diagram.handle.background',
+                token: 'diagram.handle.background',
+                variable: '--p-diagram-handle-background',
+                description: 'Background of a handle'
+            },
+            {
+                name: 'diagram.handle.borderColor',
+                token: 'diagram.handle.border.color',
+                variable: '--p-diagram-handle-border-color',
+                description: 'Border color of a handle'
+            },
+            {
+                name: 'diagram.handle.borderWidth',
+                token: 'diagram.handle.border.width',
+                variable: '--p-diagram-handle-border-width',
+                description: 'Border width of a handle'
+            },
+            {
+                name: 'diagram.handle.hoverBackground',
+                token: 'diagram.handle.hover.background',
+                variable: '--p-diagram-handle-hover-background',
+                description: 'Background of a connectable handle on hover'
+            },
+            {
+                name: 'diagram.handle.validBackground',
+                token: 'diagram.handle.valid.background',
+                variable: '--p-diagram-handle-valid-background',
+                description: 'Background of a target handle that accepts the connection being dragged'
+            },
+            {
+                name: 'diagram.handle.invalidBackground',
+                token: 'diagram.handle.invalid.background',
+                variable: '--p-diagram-handle-invalid-background',
+                description: 'Background of a target handle that refuses the connection being dragged'
+            },
+            {
+                name: 'diagram.edge.color',
+                token: 'diagram.edge.color',
+                variable: '--p-diagram-edge-color',
+                description: 'Color of an edge'
+            },
+            {
+                name: 'diagram.edge.width',
+                token: 'diagram.edge.width',
+                variable: '--p-diagram-edge-width',
+                description: 'Stroke width of an edge'
+            },
+            {
+                name: 'diagram.edge.hoverColor',
+                token: 'diagram.edge.hover.color',
+                variable: '--p-diagram-edge-hover-color',
+                description: 'Color of an edge on hover'
+            },
+            {
+                name: 'diagram.edge.selectedColor',
+                token: 'diagram.edge.selected.color',
+                variable: '--p-diagram-edge-selected-color',
+                description: 'Color of a selected edge'
+            },
+            {
+                name: 'diagram.edge.focusColor',
+                token: 'diagram.edge.focus.color',
+                variable: '--p-diagram-edge-focus-color',
+                description: 'Color of the focus halo of an edge'
+            },
+            {
+                name: 'diagram.edgeLabel.background',
+                token: 'diagram.edge.label.background',
+                variable: '--p-diagram-edge-label-background',
+                description: 'Background of an edge label'
+            },
+            {
+                name: 'diagram.edgeLabel.borderColor',
+                token: 'diagram.edge.label.border.color',
+                variable: '--p-diagram-edge-label-border-color',
+                description: 'Border color of an edge label'
+            },
+            {
+                name: 'diagram.edgeLabel.color',
+                token: 'diagram.edge.label.color',
+                variable: '--p-diagram-edge-label-color',
+                description: 'Text color of an edge label'
+            },
+            {
+                name: 'diagram.edgeLabel.borderRadius',
+                token: 'diagram.edge.label.border.radius',
+                variable: '--p-diagram-edge-label-border-radius',
+                description: 'Border radius of an edge label'
+            },
+            {
+                name: 'diagram.edgeLabel.padding',
+                token: 'diagram.edge.label.padding',
+                variable: '--p-diagram-edge-label-padding',
+                description: 'Padding of an edge label'
+            },
+            {
+                name: 'diagram.edgeLabel.fontSize',
+                token: 'diagram.edge.label.font.size',
+                variable: '--p-diagram-edge-label-font-size',
+                description: 'Font size of an edge label'
+            },
+            {
+                name: 'diagram.connectionLine.color',
+                token: 'diagram.connection.line.color',
+                variable: '--p-diagram-connection-line-color',
+                description: 'Color of the line drawn while connecting'
+            },
+            {
+                name: 'diagram.selectionBox.background',
+                token: 'diagram.selection.box.background',
+                variable: '--p-diagram-selection-box-background',
+                description: 'Background of the box selection'
+            },
+            {
+                name: 'diagram.selectionBox.borderColor',
+                token: 'diagram.selection.box.border.color',
+                variable: '--p-diagram-selection-box-border-color',
+                description: 'Border color of the box selection'
+            },
+            {
+                name: 'diagram.controls.offset',
+                token: 'diagram.controls.offset',
+                variable: '--p-diagram-controls-offset',
+                description: 'Distance of the controls, the minimap and the list of nodes from the edges of the diagram'
+            },
+            {
+                name: 'diagram.controls.gap',
+                token: 'diagram.controls.gap',
+                variable: '--p-diagram-controls-gap',
+                description: 'Gap between the buttons of the controls'
+            },
+            {
+                name: 'diagram.controls.padding',
+                token: 'diagram.controls.padding',
+                variable: '--p-diagram-controls-padding',
+                description: 'Padding of the controls'
+            },
+            {
+                name: 'diagram.controls.background',
+                token: 'diagram.controls.background',
+                variable: '--p-diagram-controls-background',
+                description: 'Background of the controls and the list of nodes'
+            },
+            {
+                name: 'diagram.controls.borderColor',
+                token: 'diagram.controls.border.color',
+                variable: '--p-diagram-controls-border-color',
+                description: 'Border color of the controls and the list of nodes'
+            },
+            {
+                name: 'diagram.controls.borderRadius',
+                token: 'diagram.controls.border.radius',
+                variable: '--p-diagram-controls-border-radius',
+                description: 'Border radius of the controls and the list of nodes'
+            },
+            {
+                name: 'diagram.controls.shadow',
+                token: 'diagram.controls.shadow',
+                variable: '--p-diagram-controls-shadow',
+                description: 'Shadow of the controls, the minimap and the list of nodes'
+            },
+            {
+                name: 'diagram.controls.buttonSize',
+                token: 'diagram.controls.button.size',
+                variable: '--p-diagram-controls-button-size',
+                description: 'Size of a control button'
+            },
+            {
+                name: 'diagram.controls.buttonBorderRadius',
+                token: 'diagram.controls.button.border.radius',
+                variable: '--p-diagram-controls-button-border-radius',
+                description: 'Border radius of a control button'
+            },
+            {
+                name: 'diagram.controls.buttonColor',
+                token: 'diagram.controls.button.color',
+                variable: '--p-diagram-controls-button-color',
+                description: 'Color of a control button'
+            },
+            {
+                name: 'diagram.controls.buttonHoverBackground',
+                token: 'diagram.controls.button.hover.background',
+                variable: '--p-diagram-controls-button-hover-background',
+                description: 'Background of a control button on hover or pressed'
+            },
+            {
+                name: 'diagram.controls.buttonHoverColor',
+                token: 'diagram.controls.button.hover.color',
+                variable: '--p-diagram-controls-button-hover-color',
+                description: 'Color of a control button on hover or pressed'
+            },
+            {
+                name: 'diagram.minimap.width',
+                token: 'diagram.minimap.width',
+                variable: '--p-diagram-minimap-width',
+                description: 'Width of the minimap'
+            },
+            {
+                name: 'diagram.minimap.height',
+                token: 'diagram.minimap.height',
+                variable: '--p-diagram-minimap-height',
+                description: 'Height of the minimap'
+            },
+            {
+                name: 'diagram.minimap.background',
+                token: 'diagram.minimap.background',
+                variable: '--p-diagram-minimap-background',
+                description: 'Background of the minimap'
+            },
+            {
+                name: 'diagram.minimap.borderColor',
+                token: 'diagram.minimap.border.color',
+                variable: '--p-diagram-minimap-border-color',
+                description: 'Border color of the minimap'
+            },
+            {
+                name: 'diagram.minimap.borderRadius',
+                token: 'diagram.minimap.border.radius',
+                variable: '--p-diagram-minimap-border-radius',
+                description: 'Border radius of the minimap'
+            },
+            {
+                name: 'diagram.minimap.nodeColor',
+                token: 'diagram.minimap.node.color',
+                variable: '--p-diagram-minimap-node-color',
+                description: 'Color of a node in the minimap'
+            },
+            {
+                name: 'diagram.minimap.selectedNodeColor',
+                token: 'diagram.minimap.selected.node.color',
+                variable: '--p-diagram-minimap-selected-node-color',
+                description: 'Color of a selected node in the minimap'
+            },
+            {
+                name: 'diagram.minimap.maskColor',
+                token: 'diagram.minimap.mask.color',
+                variable: '--p-diagram-minimap-mask-color',
+                description: 'Color of the minimap outside the view'
+            },
+            {
+                name: 'diagram.connectMenu.background',
+                token: 'diagram.connect.menu.background',
+                variable: '--p-diagram-connect-menu-background',
+                description: 'Background of the connect menu'
+            },
+            {
+                name: 'diagram.connectMenu.borderColor',
+                token: 'diagram.connect.menu.border.color',
+                variable: '--p-diagram-connect-menu-border-color',
+                description: 'Border color of the connect menu'
+            },
+            {
+                name: 'diagram.connectMenu.color',
+                token: 'diagram.connect.menu.color',
+                variable: '--p-diagram-connect-menu-color',
+                description: 'Text color of the connect menu'
+            },
+            {
+                name: 'diagram.connectMenu.borderRadius',
+                token: 'diagram.connect.menu.border.radius',
+                variable: '--p-diagram-connect-menu-border-radius',
+                description: 'Border radius of the connect menu'
+            },
+            {
+                name: 'diagram.connectMenu.shadow',
+                token: 'diagram.connect.menu.shadow',
+                variable: '--p-diagram-connect-menu-shadow',
+                description: 'Shadow of the connect menu'
+            },
+            {
+                name: 'diagram.connectMenu.padding',
+                token: 'diagram.connect.menu.padding',
+                variable: '--p-diagram-connect-menu-padding',
+                description: 'Padding of the connect menu'
+            },
+            {
+                name: 'diagram.connectMenu.optionPadding',
+                token: 'diagram.connect.menu.option.padding',
+                variable: '--p-diagram-connect-menu-option-padding',
+                description: 'Padding of a target of the connect menu'
+            },
+            {
+                name: 'diagram.connectMenu.optionBorderRadius',
+                token: 'diagram.connect.menu.option.border.radius',
+                variable: '--p-diagram-connect-menu-option-border-radius',
+                description: 'Border radius of a target of the connect menu'
+            },
+            {
+                name: 'diagram.connectMenu.optionHoverBackground',
+                token: 'diagram.connect.menu.option.hover.background',
+                variable: '--p-diagram-connect-menu-option-hover-background',
+                description: 'Background of a target on hover'
+            },
+            {
+                name: 'diagram.connectMenu.optionFocusBackground',
+                token: 'diagram.connect.menu.option.focus.background',
+                variable: '--p-diagram-connect-menu-option-focus-background',
+                description: 'Background of the active target'
+            },
+            {
+                name: 'diagram.connectMenu.optionFocusColor',
+                token: 'diagram.connect.menu.option.focus.color',
+                variable: '--p-diagram-connect-menu-option-focus-color',
+                description: 'Text color of the active target'
+            },
+            {
+                name: 'diagram.outline.padding',
+                token: 'diagram.outline.padding',
+                variable: '--p-diagram-outline-padding',
+                description: 'Padding of the visible list of nodes'
+            },
+            {
+                name: 'diagram.outline.fontSize',
+                token: 'diagram.outline.font.size',
+                variable: '--p-diagram-outline-font-size',
+                description: 'Font size of the visible list of nodes'
+            },
+            {
+                name: 'diagram.outline.mutedColor',
+                token: 'diagram.outline.muted.color',
+                variable: '--p-diagram-outline-muted-color',
+                description: 'Color of the connections in the list of nodes'
             }
         ]
     },

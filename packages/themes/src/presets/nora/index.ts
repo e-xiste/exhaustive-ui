@@ -25,6 +25,7 @@ import dashboardgrid from '@exhaustive-ui/themes/nora/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/nora/datatable';
 import dataview from '@exhaustive-ui/themes/nora/dataview';
 import datepicker from '@exhaustive-ui/themes/nora/datepicker';
+import diagram from '@exhaustive-ui/themes/nora/diagram';
 import dialog from '@exhaustive-ui/themes/nora/dialog';
 import divider from '@exhaustive-ui/themes/nora/divider';
 import dock from '@exhaustive-ui/themes/nora/dock';
@@ -118,6 +119,7 @@ export default {
         breadcrumb,
         button,
         datepicker,
+        diagram,
         card,
         carousel,
         cascadeselect,

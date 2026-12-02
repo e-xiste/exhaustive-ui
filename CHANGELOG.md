@@ -6,6 +6,14 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ## Unreleased
 
+### Features
+
+- **diagram:** new `Diagram` component (`p-diagram`), a node-based flow editor for workflows and automations with no dependency. Nodes (`id`, `position`, `data`, `type`, `width`, `height`, `draggable`, `connectable`, `selectable`, `deletable`) and edges (`source`, `sourceHandle`, `target`, `targetHandle`, `label`, `type` `bezier`, `step` or `straight`, `animated`, `markerEnd`) are bound with `[(nodes)]` and `[(edges)]`, the nodes are drawn in an HTML layer by a template per type (`pDiagramNode="typeName"`) and the edges in an SVG layer, where only the edges of moved nodes get a new path. Connection handles are placed in the templates with `pDiagramHandle` (`type` source or target, `position`, `handleId`). The canvas pans by dragging the background or with Space and a drag, zooms with Ctrl or ⌘ and the wheel, a pinch, the controls or `zoomOnScroll`, between `minZoom` and `maxZoom`, with `[(viewport)]`, `fitView`, `fitViewOnInit`, `setCenter` and `screenToFlowPosition`, an optional minimap and a `dots` or `lines` background. Nodes are dragged, alone or selected together, with `snapToGrid`; Shift and click or a Shift and drag box select, Delete or Backspace delete, and connections are dragged from handle to handle or onto a node, checked by `isValidConnection`, with `autoConnect`. `onNodesChange`, `onEdgesChange`, `onConnect`, `onNodeClick`, `onEdgeClick`, `onSelectionChange` and `onViewportChange`; `layout()` and the exported `layoutDiagram` place the nodes in layers, `toObject()` saves the diagram. Every action works with the keyboard: arrow keys move the focused node (Shift for larger steps), Space selects, Delete removes, Enter on a source handle opens a list of the valid targets to connect; a polite live region announces each change, a list of the nodes and their connections is always available as a text alternative, every text is replaceable through `labels`, and animated edges stand still when reduced motion is preferred. Nodes render on the server. Theming through the new `diagram` design tokens in the four presets.
+
+### Documentation
+
+- **diagram:** documentation page with 10 sections, among them custom nodes, handles and validation, save and restore and an order workflow, the API reference and the pass-through options.
+
 ### Bug Fixes
 
 - **scheduler:** in a week or day view with a fixed height, the row of day names and numbers and the all-day row no longer shrink and cut the day numbers, and taller events wrap their title and time instead of cutting them.
