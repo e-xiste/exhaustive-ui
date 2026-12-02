@@ -1,4 +1,4 @@
-# LLMs.txt
+# llms.txt and Markdown
 
 LLM-optimized documentation endpoints for ExhaustiveUI components.
 
