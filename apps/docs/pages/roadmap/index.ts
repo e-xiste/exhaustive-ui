@@ -112,6 +112,7 @@ export class RoadmapDemo {
                     'Chat, a new accessible conversation UI for AI assistants, with streamed Markdown answers, a stop button, attachments, message actions and history loaded on scroll',
                     'Sparkline, a word-sized SVG chart for tables and KPI cards: line, area, bar, win-loss and bullet, with markers, a reference line, a tooltip and a text summary for screen readers',
                     'SpeechToTextButton, a new voice dictation button that writes into inputs, textareas and the Chat composer with the speech recognition of the browser or your own engine',
+                    'Excel export: a dependency-free xlsx utility with typed cells, dates, number formats and several sheets, and exportExcel() on Table',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

@@ -69,6 +69,7 @@ import {
     ColumnFilterPassThrough,
     ColumnFilterTemplateContext,
     ExportCSVOptions,
+    ExportExcelOptions,
     TableBodyTemplateContext,
     TableCheckboxIconTemplateContext,
     TableColResizeEvent,
@@ -96,6 +97,7 @@ import {
     TableSelectAllChangeEvent,
     TableSortIconTemplateContext
 } from '@exhaustive-ui/core/types/table';
+import type { XlsxWorkbook } from '@exhaustive-ui/core/xlsx';
 import { ObjectUtils, UniqueComponentId, ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { Subject, Subscription } from 'rxjs';
 import { TableStyle } from './style/tablestyle';
@@ -2542,23 +2544,10 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
      * @group Method
      */
     public exportCSV(options?: ExportCSVOptions) {
-        let data;
+        const data = this.getExportData(options);
         let csv = '';
-        let columns = this._columns();
 
-        if (options && options.selectionOnly) {
-            data = this.selection() || [];
-        } else if (options && options.allValues) {
-            data = this._value() || [];
-        } else {
-            data = this.filteredValue() || this._value();
-
-            if (this.frozenValue()) {
-                data = data ? [...this.frozenValue()!, ...data] : this.frozenValue();
-            }
-        }
-
-        const exportableColumns: any[] = (<any[]>columns).filter((column) => column.exportable !== false && column.field);
+        const exportableColumns = this.getExportableColumns();
 
         //headers
         csv += exportableColumns.map((column) => '"' + this.getExportHeader(column) + '"').join(this.csvSeparator());
@@ -2605,6 +2594,71 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             this.document.defaultView?.open(encodeURI(csv));
         }
         this.renderer.removeChild(this.document.body, link);
+    }
+
+    /** Rows of an export: the selection, all the values, or the filtered and sorted values with the frozen rows first. */
+    private getExportData(options?: ExportCSVOptions | ExportExcelOptions): any[] {
+        let data;
+
+        if (options && options.selectionOnly) {
+            data = this.selection() || [];
+        } else if (options && options.allValues) {
+            data = this._value() || [];
+        } else {
+            data = this.filteredValue() || this._value();
+
+            if (this.frozenValue()) {
+                data = data ? [...this.frozenValue()!, ...data] : this.frozenValue();
+            }
+        }
+
+        return data || [];
+    }
+
+    /** Columns of an export: the ones with a field, except those with `exportable: false`. */
+    private getExportableColumns(): any[] {
+        return ((this._columns() as any[]) || []).filter((column) => column && column.exportable !== false && column.field);
+    }
+
+    /**
+     * Exports the data to an Excel workbook (.xlsx) named after `exportFilename`. The columns are the `columns` with a field,
+     * except those with `exportable: false`, and the header of a column is its `exportHeader` property, its header or its field.
+     * Numbers, booleans and dates keep their type, `options.columns` sets the type, number format or width of a column by field.
+     * The workbook code is loaded on the first export. Does nothing outside the browser.
+     * @param {ExportExcelOptions} options - Export options.
+     * @returns A promise resolved once the file is saved.
+     * @group Method
+     */
+    public async exportExcel(options?: ExportExcelOptions): Promise<void> {
+        if (!isPlatformBrowser(this.platformId)) return;
+
+        const data = this.getExportData(options);
+        const exportFunction = this.exportFunction();
+        const columns = this.getExportableColumns();
+        const workbook: XlsxWorkbook = {
+            sheets: [
+                {
+                    name: options?.sheetName,
+                    columns: columns.map((column) => ({ ...options?.columns?.[column.field], header: String(this.getExportHeader(column) ?? '') })),
+                    rows: data.map((record: any) =>
+                        columns.map((column) => {
+                            let cellData = ObjectUtils.resolveFieldData(record, column.field);
+
+                            if (cellData != null && exportFunction) {
+                                cellData = exportFunction({ data: cellData, field: column.field });
+                            }
+
+                            return cellData;
+                        })
+                    ),
+                    frozenHeader: options?.frozenHeader,
+                    autoFilter: options?.autoFilter
+                }
+            ]
+        };
+
+        const { downloadXlsx } = await import('@exhaustive-ui/core/xlsx');
+        await downloadXlsx(workbook, options?.filename ?? this.exportFilename());
     }
 
     onLazyItemLoad(event: LazyLoadMeta) {

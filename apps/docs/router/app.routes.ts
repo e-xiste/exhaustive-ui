@@ -304,6 +304,7 @@ export const routes: Routes = [
                 path: 'treetable',
                 loadChildren: () => import('@/pages/treetable/routes')
             },
+            { path: 'xlsx', loadChildren: () => import('@/pages/xlsx/routes') },
             {
                 path: 'virtualscroller',
                 loadChildren: () => import('@/pages/scroller/routes')

@@ -9,6 +9,7 @@ import type { SelectPassThrough } from '@exhaustive-ui/core/types/select';
 import type { InputNumberPassThrough } from '@exhaustive-ui/core/types/inputnumber';
 import type { DatePickerPassThrough } from '@exhaustive-ui/core/types/datepicker';
 import type { MotionOptions } from '@exhaustive-ui/motion';
+import type { XlsxColumn } from '@exhaustive-ui/core/xlsx';
 
 /**
  * Custom pass-through(pt) options for ColumnFilter.
@@ -536,6 +537,41 @@ export interface ExportCSVOptions {
      * Boolean value determining whether to export all values.
      */
     allValues?: boolean;
+}
+/**
+ * Excel export options of the table.
+ * @group Interface
+ */
+export interface ExportExcelOptions {
+    /**
+     * Boolean value determining whether to export the selected rows only.
+     */
+    selectionOnly?: boolean;
+    /**
+     * Boolean value determining whether to export all values, ignoring the filters.
+     */
+    allValues?: boolean;
+    /**
+     * Name of the file, the `exportFilename` of the table by default. `.xlsx` is added when missing.
+     */
+    filename?: string;
+    /**
+     * Name of the sheet, `Sheet1` by default.
+     */
+    sheetName?: string;
+    /**
+     * Type, number format or width of the columns, by field, such as `{ price: { type: 'currency' }, date: { type: 'date', numFmt: 'dd/mm/yyyy' } }`.
+     * Without a type, numbers, booleans and dates keep their type and the rest is text.
+     */
+    columns?: Record<string, Omit<XlsxColumn, 'header' | 'key'>>;
+    /**
+     * Whether the header row stays visible when scrolling, true by default.
+     */
+    frozenHeader?: boolean;
+    /**
+     * Whether the header row gets filter buttons, true by default.
+     */
+    autoFilter?: boolean;
 }
 /**
  * Context of the templates that receive the columns: header, headergrouped, footer, footergrouped and colgroup.

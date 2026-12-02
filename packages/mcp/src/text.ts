@@ -62,6 +62,8 @@ const SYNONYMS: Record<string, string[]> = {
     dropdown: ['select'],
     dropzone: ['fileinput', 'upload'],
     error: ['danger', 'severity', 'invalid'],
+    excel: ['xlsx', 'export', 'spreadsheet'],
+    export: ['xlsx', 'csv', 'download'],
     file: ['fileinput', 'fileupload', 'upload'],
     files: ['file'],
     filter: ['filtering', 'filters', 'filtered', 'search'],
@@ -168,7 +170,9 @@ const SYNONYMS: Record<string, string[]> = {
     walkthrough: ['tour', 'onboarding'],
     widget: ['dashboardgrid', 'tile'],
     widgets: ['widget'],
-    wysiwyg: ['richtexteditor', 'editor']
+    wysiwyg: ['richtexteditor', 'editor'],
+    spreadsheet: ['xlsx', 'excel'],
+    xlsx: ['excel', 'export', 'spreadsheet']
 };
 
 /** Crude English stemmer, good enough to match "sorting" against "sortable". */
