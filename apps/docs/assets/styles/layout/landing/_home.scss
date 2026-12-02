@@ -13,7 +13,8 @@ $homeBreakpointSM: 560px;
         scroll-behavior: auto;
     }
 
-    :focus-visible {
+    /* the live components keep their own focus styles */
+    :focus-visible:not(.home-showcase-demo *) {
         outline: 2px solid var(--site-accent);
         outline-offset: 2px;
     }
