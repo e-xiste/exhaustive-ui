@@ -217,6 +217,7 @@ export const routes: Routes = [
                 path: 'progressbar',
                 loadChildren: () => import('@/pages/progressbar/routes')
             },
+            { path: 'progresscircle', loadChildren: () => import('@/pages/progresscircle/routes') },
             {
                 path: 'progressspinner',
                 loadChildren: () => import('@/pages/progressspinner/routes')

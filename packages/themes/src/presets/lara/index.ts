@@ -71,6 +71,7 @@ import phoneinput from '@exhaustive-ui/themes/lara/phoneinput';
 import picklist from '@exhaustive-ui/themes/lara/picklist';
 import popover from '@exhaustive-ui/themes/lara/popover';
 import progressbar from '@exhaustive-ui/themes/lara/progressbar';
+import progresscircle from '@exhaustive-ui/themes/lara/progresscircle';
 import progressspinner from '@exhaustive-ui/themes/lara/progressspinner';
 import qrcode from '@exhaustive-ui/themes/lara/qrcode';
 import radiobutton from '@exhaustive-ui/themes/lara/radiobutton';
@@ -183,6 +184,7 @@ export default {
         phoneinput,
         picklist,
         progressbar,
+        progresscircle,
         progressspinner,
         qrcode,
         radiobutton,

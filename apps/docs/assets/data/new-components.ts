@@ -37,6 +37,13 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'Retail and logistics barcodes as crisp SVG: Code 128, EAN, UPC, Code 39, ITF-14 and Codabar, with check digits, validation and PNG or SVG export.'
     },
     {
+        id: 'progresscircle',
+        name: 'ProgressCircle',
+        route: '/progresscircle',
+        since: '22.14',
+        summary: 'Task progress as a ring that fills up, with the value, an icon or "3/5" in its center, segments for steps, severities and an indeterminate mode.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

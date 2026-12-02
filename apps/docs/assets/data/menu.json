@@ -615,6 +615,10 @@
                             "routerLink": "/progressbar"
                         },
                         {
+                            "name": "ProgressCircle",
+                            "routerLink": "/progresscircle"
+                        },
+                        {
                             "name": "ProgressSpinner",
                             "routerLink": "/progressspinner"
                         },

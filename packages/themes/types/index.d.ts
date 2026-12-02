@@ -74,6 +74,7 @@ import type { PhoneInputDesignTokens } from './phoneinput';
 import type { PickListDesignTokens } from './picklist';
 import type { PopoverDesignTokens } from './popover';
 import type { ProgressBarDesignTokens } from './progressbar';
+import type { ProgressCircleDesignTokens } from './progresscircle';
 import type { ProgressSpinnerDesignTokens } from './progressspinner';
 import type { QRCodeDesignTokens } from './qrcode';
 import type { RadioButtonDesignTokens } from './radiobutton';
@@ -222,6 +223,7 @@ export interface ComponentsDesignTokens {
     picklist?: PickListDesignTokens;
     popover?: PopoverDesignTokens;
     progressbar?: ProgressBarDesignTokens;
+    progresscircle?: ProgressCircleDesignTokens;
     progressspinner?: ProgressSpinnerDesignTokens;
     qrcode?: QRCodeDesignTokens;
     radiobutton?: RadioButtonDesignTokens;

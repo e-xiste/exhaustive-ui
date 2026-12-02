@@ -72,6 +72,7 @@ import phoneinput from '@exhaustive-ui/themes/aura/phoneinput';
 import picklist from '@exhaustive-ui/themes/aura/picklist';
 import popover from '@exhaustive-ui/themes/aura/popover';
 import progressbar from '@exhaustive-ui/themes/aura/progressbar';
+import progresscircle from '@exhaustive-ui/themes/aura/progresscircle';
 import progressspinner from '@exhaustive-ui/themes/aura/progressspinner';
 import qrcode from '@exhaustive-ui/themes/aura/qrcode';
 import radiobutton from '@exhaustive-ui/themes/aura/radiobutton';
@@ -184,6 +185,7 @@ export default {
         picklist,
         popover,
         progressbar,
+        progresscircle,
         progressspinner,
         qrcode,
         radiobutton,

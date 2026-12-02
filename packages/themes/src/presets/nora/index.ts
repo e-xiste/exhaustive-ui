@@ -71,6 +71,7 @@ import phoneinput from '@exhaustive-ui/themes/nora/phoneinput';
 import picklist from '@exhaustive-ui/themes/nora/picklist';
 import popover from '@exhaustive-ui/themes/nora/popover';
 import progressbar from '@exhaustive-ui/themes/nora/progressbar';
+import progresscircle from '@exhaustive-ui/themes/nora/progresscircle';
 import progressspinner from '@exhaustive-ui/themes/nora/progressspinner';
 import qrcode from '@exhaustive-ui/themes/nora/qrcode';
 import radiobutton from '@exhaustive-ui/themes/nora/radiobutton';
@@ -183,6 +184,7 @@ export default {
         phoneinput,
         picklist,
         progressbar,
+        progresscircle,
         progressspinner,
         qrcode,
         radiobutton,

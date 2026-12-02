@@ -71,6 +71,7 @@ import phoneinput from '@exhaustive-ui/themes/material/phoneinput';
 import picklist from '@exhaustive-ui/themes/material/picklist';
 import popover from '@exhaustive-ui/themes/material/popover';
 import progressbar from '@exhaustive-ui/themes/material/progressbar';
+import progresscircle from '@exhaustive-ui/themes/material/progresscircle';
 import progressspinner from '@exhaustive-ui/themes/material/progressspinner';
 import qrcode from '@exhaustive-ui/themes/material/qrcode';
 import radiobutton from '@exhaustive-ui/themes/material/radiobutton';
@@ -183,6 +184,7 @@ export default {
         phoneinput,
         picklist,
         progressbar,
+        progresscircle,
         progressspinner,
         qrcode,
         radiobutton,

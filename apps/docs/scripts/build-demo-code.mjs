@@ -144,6 +144,8 @@ const SELECTOR_TO_MODULE = {
     'p-pick-list': 'PickListModule',
     'p-popover': 'PopoverModule',
     'p-progress-bar': 'ProgressBarModule',
+    'p-progress-circle': 'ProgressCircleModule',
+    'p-progresscircle': 'ProgressCircleModule',
     'p-progress-spinner': 'ProgressSpinnerModule',
     'p-qr-code': 'QRCodeModule',
     'p-qrcode': 'QRCodeModule',

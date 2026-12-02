@@ -114,6 +114,7 @@ export class RoadmapDemo {
                     'SpeechToTextButton, a new voice dictation button that writes into inputs, textareas and the Chat composer with the speech recognition of the browser or your own engine',
                     'Excel export: a dependency-free xlsx utility with typed cells, dates, number formats and several sheets, and exportExcel() on Table',
                     'Barcode, a dependency-free linear barcode component for Code 128, EAN, UPC, Code 39, ITF-14 and Codabar, with check digits, validation errors and PNG or SVG downloads',
+                    'ProgressCircle, a new circular progress indicator with the value or any content in its center, segments for steps, severities, sizes and an indeterminate mode',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',
