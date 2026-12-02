@@ -30,6 +30,13 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'Design company and official rubber stamps with curved texts that always fit, a live SVG preview, a worn ink look and PNG or SVG downloads.'
     },
     {
+        id: 'barcode',
+        name: 'Barcode',
+        route: '/barcode',
+        since: '22.14',
+        summary: 'Retail and logistics barcodes as crisp SVG: Code 128, EAN, UPC, Code 39, ITF-14 and Codabar, with check digits, validation and PNG or SVG export.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

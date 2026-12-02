@@ -39,6 +39,7 @@ export const routes: Routes = [
             { path: 'avatar', loadChildren: () => import('@/pages/avatar/routes') },
             { path: 'blockui', loadChildren: () => import('@/pages/blockui/routes') },
             { path: 'badge', loadChildren: () => import('@/pages/badge/routes') },
+            { path: 'barcode', loadChildren: () => import('@/pages/barcode/routes') },
             { path: 'breadcrumb', loadChildren: () => import('@/pages/breadcrumb/routes') },
             { path: 'button', loadChildren: () => import('@/pages/button/routes') },
             {

@@ -559,6 +559,10 @@
                             "routerLink": "/badge"
                         },
                         {
+                            "name": "Barcode",
+                            "routerLink": "/barcode"
+                        },
+                        {
                             "name": "Bind",
                             "routerLink": "/bind"
                         },

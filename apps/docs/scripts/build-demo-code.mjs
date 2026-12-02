@@ -69,6 +69,7 @@ const SELECTOR_TO_MODULE = {
     'p-avatar': 'AvatarModule',
     'p-avatar-group': 'AvatarGroupModule',
     'p-badge': 'BadgeModule',
+    'p-barcode': 'BarcodeModule',
     'p-block-ui': 'BlockUIModule',
     'p-breadcrumb': 'BreadcrumbModule',
     'p-button': 'ButtonModule',

@@ -5,6 +5,7 @@ import type { AutoCompletePassThrough } from '@exhaustive-ui/core/types/autocomp
 import type { AvatarPassThrough } from '@exhaustive-ui/core/types/avatar';
 import type { AvatarGroupPassThrough } from '@exhaustive-ui/core/types/avatargroup';
 import type { BadgePassThrough } from '@exhaustive-ui/core/types/badge';
+import type { BarcodePassThrough } from '@exhaustive-ui/core/types/barcode';
 import type { BlockUIPassThrough } from '@exhaustive-ui/core/types/blockui';
 import type { BreadcrumbPassThrough } from '@exhaustive-ui/core/types/breadcrumb';
 import type { ButtonPassThrough } from '@exhaustive-ui/core/types/button';
@@ -221,6 +222,7 @@ export interface GlobalPassThrough {
     panelMenu?: PanelMenuPassThrough;
     button?: ButtonPassThrough;
     badge?: BadgePassThrough;
+    barcode?: BarcodePassThrough;
     fieldset?: FieldsetPassThrough;
     global?: {
         css?: string;

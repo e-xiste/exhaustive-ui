@@ -9,6 +9,7 @@ import type { AccordionDesignTokens } from './accordion';
 import type { AutoCompleteDesignTokens } from './autocomplete';
 import type { AvatarDesignTokens } from './avatar';
 import type { BadgeDesignTokens } from './badge';
+import type { BarcodeDesignTokens } from './barcode';
 import type { BlockUIDesignTokens } from './blockui';
 import type { BreadcrumbDesignTokens } from './breadcrumb';
 import type { ButtonDesignTokens } from './button';
@@ -156,6 +157,7 @@ export interface ComponentsDesignTokens {
     autocomplete?: AutoCompleteDesignTokens;
     avatar?: AvatarDesignTokens;
     badge?: BadgeDesignTokens;
+    barcode?: BarcodeDesignTokens;
     blockui?: BlockUIDesignTokens;
     breadcrumb?: BreadcrumbDesignTokens;
     button?: ButtonDesignTokens;

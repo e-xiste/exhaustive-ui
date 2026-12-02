@@ -10,6 +10,9 @@ export * as AvatarStyle from '@exhaustive-ui/styles/avatar';
 // Badge
 export * as BadgeStyle from '@exhaustive-ui/styles/badge';
 
+// Barcode
+export * as BarcodeStyle from '@exhaustive-ui/styles/barcode';
+
 // Base
 export * as BaseStyle from '@exhaustive-ui/styles/base';
 
