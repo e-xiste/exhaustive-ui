@@ -248,6 +248,7 @@ export const routes: Routes = [
                 loadChildren: () => import('@/pages/skeleton/routes')
             },
             { path: 'slider', loadChildren: () => import('@/pages/slider/routes') },
+            { path: 'sparkline', loadChildren: () => import('@/pages/sparkline/routes') },
             {
                 path: 'speeddial',
                 loadChildren: () => import('@/pages/speeddial/routes')

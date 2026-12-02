@@ -84,6 +84,7 @@ import selectbutton from '@exhaustive-ui/themes/aura/selectbutton';
 import signaturepad from '@exhaustive-ui/themes/aura/signaturepad';
 import skeleton from '@exhaustive-ui/themes/aura/skeleton';
 import slider from '@exhaustive-ui/themes/aura/slider';
+import sparkline from '@exhaustive-ui/themes/aura/sparkline';
 import speeddial from '@exhaustive-ui/themes/aura/speeddial';
 import splitbutton from '@exhaustive-ui/themes/aura/splitbutton';
 import splitter from '@exhaustive-ui/themes/aura/splitter';
@@ -192,6 +193,7 @@ export default {
         signaturepad,
         skeleton,
         slider,
+        sparkline,
         speeddial,
         splitbutton,
         splitter,

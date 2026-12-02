@@ -83,6 +83,7 @@ import selectbutton from '@exhaustive-ui/themes/lara/selectbutton';
 import signaturepad from '@exhaustive-ui/themes/lara/signaturepad';
 import skeleton from '@exhaustive-ui/themes/lara/skeleton';
 import slider from '@exhaustive-ui/themes/lara/slider';
+import sparkline from '@exhaustive-ui/themes/lara/sparkline';
 import speeddial from '@exhaustive-ui/themes/lara/speeddial';
 import splitbutton from '@exhaustive-ui/themes/lara/splitbutton';
 import splitter from '@exhaustive-ui/themes/lara/splitter';
@@ -191,6 +192,7 @@ export default {
         signaturepad,
         skeleton,
         slider,
+        sparkline,
         speeddial,
         splitter,
         splitbutton,

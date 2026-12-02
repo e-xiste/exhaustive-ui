@@ -486,6 +486,10 @@
                         {
                             "name": "Chart.js",
                             "routerLink": "/chart"
+                        },
+                        {
+                            "name": "Sparkline",
+                            "routerLink": "/sparkline"
                         }
                     ]
                 },

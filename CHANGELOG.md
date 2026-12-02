@@ -6,6 +6,11 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ## Unreleased
 
+### Features
+
+- **sparkline:** new `Sparkline` component (`p-sparkline`), a word-sized chart in pure SVG for table cells, cards and KPIs, with no dependency and rendered on the server. `type` draws a `line`, an `area`, `bar`s with negative values below the zero line in `negativeColor`, a `winloss` chart or a `bullet` chart, the last value against a target on qualitative `ranges`. `data` takes numbers or `{ value, label }` objects, null leaves a gap; `min` and `max` fix the scale, `width` and `height` take a CSS length or pixels (`6em` by `1.5em` by default, so it follows the text) and the chart stretches to any width with strokes and dots that keep their size. `curve="smooth"` draws a monotone curve, `showMarkers` marks the `last` point, the `minmax` values or `all` of them, `referenceLine` draws a line at a value or at the `average`, `median`, `min` or `max`. Colors come from design tokens, `color`, `negativeColor` and `strokeWidth` override them. `tooltip` shows the nearest value on hover, touch and focus, with a `tooltip` template and `valueFormatter`; `focusable` adds it to the tab order with arrow keys, Home and End to move between the points, announced by a live region, and `onPointChange` emits the active point. The accessible name is a summary of the data, "12 values from 3 to 18, last 15, up 25% from first", after `ariaLabel`, replaceable with `summaryFormatter` and translatable with `labels` and `locale`. Each chart is a few paths computed once per data change, with no observer, so 1,000 points or a 100-row table stay cheap.
+- **sparkline:** documentation page with 9 sections, including the types, a Table column, a KPI card, markers and reference lines, the tooltip and the keyboard, the API reference and the pass-through options.
+
 ### Bug Fixes
 
 - **scheduler:** in a week or day view with a fixed height, the row of day names and numbers and the all-day row no longer shrink and cut the day numbers, and taller events wrap their title and time instead of cutting them.

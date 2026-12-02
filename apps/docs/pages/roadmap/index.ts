@@ -109,6 +109,7 @@ export class RoadmapDemo {
                     'JsonViewer, a new read-only JSON tree with search, copy of values and paths, JSON text parsing and paging of large arrays',
                     'SignaturePad, a dependency-free signature pad with smooth pressure-sensitive strokes, undo and redo, a typed alternative and PNG, SVG or points values',
                     'Chat, a new accessible conversation UI for AI assistants, with streamed Markdown answers, a stop button, attachments, message actions and history loaded on scroll',
+                    'Sparkline, a word-sized SVG chart for tables and KPI cards: line, area, bar, win-loss and bullet, with markers, a reference line, a tooltip and a text summary for screen readers',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

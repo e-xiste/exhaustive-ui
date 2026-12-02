@@ -86,6 +86,7 @@ import type { SelectButtonDesignTokens } from './selectbutton';
 import type { SignaturePadDesignTokens } from './signaturepad';
 import type { SkeletonDesignTokens } from './skeleton';
 import type { SliderDesignTokens } from './slider';
+import type { SparklineDesignTokens } from './sparkline';
 import type { SpeedDialDesignTokens } from './speeddial';
 import type { SplitButtonDesignTokens } from './splitbutton';
 import type { SplitterDesignTokens } from './splitter';
@@ -230,6 +231,7 @@ export interface ComponentsDesignTokens {
     signaturepad?: SignaturePadDesignTokens;
     skeleton?: SkeletonDesignTokens;
     slider?: SliderDesignTokens;
+    sparkline?: SparklineDesignTokens;
     speeddial?: SpeedDialDesignTokens;
     splitbutton?: SplitButtonDesignTokens;
     splitter?: SplitterDesignTokens;
