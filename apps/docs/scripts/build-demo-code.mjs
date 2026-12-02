@@ -121,6 +121,7 @@ const SELECTOR_TO_MODULE = {
     'p-json-viewer': 'JsonViewerModule',
     'p-jsonviewer': 'JsonViewerModule',
     'p-kanban': 'KanbanModule',
+    'p-map': 'MapModule',
     'p-markdown': 'MarkdownModule',
     'p-knob': 'KnobModule',
     'p-listbox': 'ListboxModule',

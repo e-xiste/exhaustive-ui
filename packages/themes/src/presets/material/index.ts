@@ -51,6 +51,7 @@ import jsonviewer from '@exhaustive-ui/themes/material/jsonviewer';
 import kanban from '@exhaustive-ui/themes/material/kanban';
 import knob from '@exhaustive-ui/themes/material/knob';
 import listbox from '@exhaustive-ui/themes/material/listbox';
+import map from '@exhaustive-ui/themes/material/map';
 import markdown from '@exhaustive-ui/themes/material/markdown';
 import megamenu from '@exhaustive-ui/themes/material/megamenu';
 import mention from '@exhaustive-ui/themes/material/mention';
@@ -159,6 +160,7 @@ export default {
         kanban,
         knob,
         listbox,
+        map,
         markdown,
         megamenu,
         mention,

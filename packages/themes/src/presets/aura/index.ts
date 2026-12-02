@@ -52,6 +52,7 @@ import jsonviewer from '@exhaustive-ui/themes/aura/jsonviewer';
 import kanban from '@exhaustive-ui/themes/aura/kanban';
 import knob from '@exhaustive-ui/themes/aura/knob';
 import listbox from '@exhaustive-ui/themes/aura/listbox';
+import map from '@exhaustive-ui/themes/aura/map';
 import markdown from '@exhaustive-ui/themes/aura/markdown';
 import megamenu from '@exhaustive-ui/themes/aura/megamenu';
 import mention from '@exhaustive-ui/themes/aura/mention';
@@ -160,6 +161,7 @@ export default {
         kanban,
         knob,
         listbox,
+        map,
         markdown,
         megamenu,
         mention,

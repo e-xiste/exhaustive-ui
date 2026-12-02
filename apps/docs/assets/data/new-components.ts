@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'map',
+        name: 'Map',
+        route: '/map',
+        since: '22.14',
+        summary: 'Interactive OpenStreetMap maps with markers, Angular popups and a list of the places, on Leaflet loaded only where a map is shown, with no API key.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

@@ -48,6 +48,7 @@ import type { InputTextPassThrough } from '@exhaustive-ui/core/types/inputtext';
 import type { JsonViewerPassThrough } from '@exhaustive-ui/core/types/jsonviewer';
 import type { KanbanPassThrough } from '@exhaustive-ui/core/types/kanban';
 import type { KnobPassThrough } from '@exhaustive-ui/core/types/knob';
+import type { MapPassThrough } from '@exhaustive-ui/core/types/map';
 import type { MarkdownPassThrough } from '@exhaustive-ui/core/types/markdown';
 import type { MegaMenuPassThrough } from '@exhaustive-ui/core/types/megamenu';
 import type { MentionPassThrough } from '@exhaustive-ui/core/types/mention';
@@ -137,6 +138,7 @@ export interface GlobalPassThrough {
     dialog?: DialogPassThrough;
     divider?: DividerPassThrough;
     dock?: DockPassThrough;
+    map?: MapPassThrough;
     markdown?: MarkdownPassThrough;
     megaMenu?: MegaMenuPassThrough;
     drawer?: DrawerPassThrough;

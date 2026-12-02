@@ -166,6 +166,7 @@ export const routes: Routes = [
             },
             { path: 'jsonviewer', loadChildren: () => import('@/pages/jsonviewer/routes') },
             { path: 'kanban', loadChildren: () => import('@/pages/kanban/routes') },
+            { path: 'map', loadChildren: () => import('@/pages/map/routes') },
             { path: 'markdown', loadChildren: () => import('@/pages/markdown/routes') },
             { path: 'knob', loadChildren: () => import('@/pages/knob/routes') },
             {

@@ -30,6 +30,7 @@ const dependencies = {
     '@tiptap/extension-text-align': '^3.20.0',
     '@tiptap/pm': '^3.20.0',
     '@tiptap/starter-kit': '^3.20.0',
+    leaflet: '^1.9.4',
     'libphonenumber-js': '^1.11.0',
     rxjs: '~7.8.0',
     '@exhaustive-ui/tailwindcss': `${version}`,
