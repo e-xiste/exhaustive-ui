@@ -8,8 +8,9 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ### Documentation
 
-- **site:** a design of its own for the documentation site, which looked the same as the PrimeNG and Optimus UI sites. Ultramarine is the default primary color and a cool steel grey the surface, with Bricolage Grotesque for headings, Geist for text and Geist Mono for code; the logo takes the primary color. The top bar has text navigation and shows the version as a link to its release notes, the tabs of component pages read Features, API, Theming and Pass-through, and corners are tighter.
-- **landing:** the home page opens on the full index of the components, filterable and with the additions since the fork marked, instead of a sample crypto dashboard. A workbench built with DashboardGrid puts the new components to work on one release week: Kanban, Scheduler, Chat, PhoneInput, InputChips, Mention, JsonViewer, SignaturePad, QRCode and a CommandPalette. A table lists all the additions with the version each arrived in, and the features and footer are rewritten.
+- **site:** a new design for the documentation site, inspired by angular.dev: black as the primary color with purple-tinted grays and a red-pink-violet accent gradient, Inter Tight, Inter and JetBrains Mono. A top bar leads to four spaces, Docs, Components, Icons and Playground, each with its own menu; the search opens with Ctrl K or ⌘K and is built with CommandPalette. Page headers can copy the page as Markdown, component pages tell coding agents how to get the page from the MCP server, guides end with previous and next links, and the 404 page is new.
+- **landing:** a new home page: the new components shown live in tabs with their code, twelve featured components, a section on building with coding agents, the features as cards, the icons and the migration commands.
+- **pages:** a catalogue of all components at /components, and two new pages, Build with AI (/ai) and MCP server (/mcp). The LLMs.txt page is now called llms.txt and Markdown.
 
 ## 22.13.2 (2026-12-02)
 

@@ -1,6 +1,5 @@
 .landing {
     scroll-behavior: smooth;
-    padding-top: 4rem;
     background-color: var(--ground-background);
 
     .landing-announcement {
@@ -95,9 +94,6 @@
         margin-top: 5rem;
     }
 
-    &.layout-news-active {
-        padding-top: 6rem;
-    }
 }
 
 

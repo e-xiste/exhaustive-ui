@@ -20,7 +20,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         </app-docsectiontext>
         <div class="card flex flex-col md:flex-row gap-6">
             <nav class="md:w-56 shrink-0" aria-labelledby="md-toc-title">
-                <span id="md-toc-title" class="font-semibold block mb-2">On this page</span>
+                <span id="md-toc-title" class="font-semibold block mb-2">Contents</span>
                 <ul class="list-none p-0 m-0 flex flex-col gap-1">
                     @for (heading of headings(); track heading.id) {
                         <li [style.padding-inline-start.rem]="(heading.level - 2) * 1">

@@ -4,7 +4,7 @@ import Aura from '@exhaustive-ui/themes/aura';
 /** A gray with a hint of purple, the neutrals of the site, used for the surfaces in both color schemes. */
 export const ANGULAR_GRAY = {
     0: '#ffffff',
-    50: '#f7f6f8',
+    50: '#f9f8fa',
     100: '#efeef1',
     200: '#e4e3e6',
     300: '#ccc9cf',

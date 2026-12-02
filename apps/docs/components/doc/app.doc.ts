@@ -22,7 +22,7 @@ import { AppDocIssuesSection } from './app.docissuessection';
     providers: [AppDocService],
     template: ` <div class="doc-component">
         <header class="doc-intro">
-            <nav class="doc-intro-breadcrumb" aria-label="Breadcrumb">
+            <nav class="doc-intro-breadcrumb" aria-label="Docs location">
                 <ol>
                     @if (isComponentDoc()) {
                         <li><a routerLink="/components">Components</a></li>

@@ -73,7 +73,7 @@ const COMPONENT_ROUTES = new Set(['/components', ...COMPONENT_LINKS.map((link) =
 const ICON_ROUTES = new Set(['/exhaustive-icons', '/customicons']);
 
 /** Pages shown full width, without a menu next to them. */
-const FULL_WIDTH_ROUTES = new Set(['/exhaustive-icons', '/customicons', '/playground', '/roadmap', '/contribution', '/notfound']);
+const FULL_WIDTH_ROUTES = new Set(['/components', '/exhaustive-icons', '/customicons', '/playground', '/roadmap', '/contribution', '/notfound']);
 
 /** The path of a url, without query, fragment or trailing slash. */
 export function routePath(url: string): string {
@@ -92,8 +92,8 @@ export function spaceOf(url: string): DocsSpace {
 
 export function sidebarOf(url: string): DocsSidebar {
     const path = routePath(url);
-    if (COMPONENT_ROUTES.has(path)) return 'components';
     if (FULL_WIDTH_ROUTES.has(path)) return null;
+    if (COMPONENT_ROUTES.has(path)) return 'components';
     return 'docs';
 }
 
