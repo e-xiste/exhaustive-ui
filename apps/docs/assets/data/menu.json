@@ -308,7 +308,9 @@
                         },
                         {
                             "name": "FilterBuilder",
-                            "routerLink": "/filterbuilder",
+                            "routerLink": "/filterbuilder"
+                        },
+                        {
                             "name": "Diagram",
                             "routerLink": "/diagram"
                         },
@@ -553,7 +555,9 @@
                         },
                         {
                             "name": "Map",
-                            "routerLink": "/map",
+                            "routerLink": "/map"
+                        },
+                        {
                             "name": "PdfViewer",
                             "routerLink": "/pdfviewer"
                         }
