@@ -6127,6 +6127,120 @@ export default {
                 token: 'datepicker.today.color',
                 variable: '--p-datepicker-today-color',
                 description: 'Color of today'
+            },
+            {
+                name: 'datepicker.presets.minWidth',
+                token: 'datepicker.presets.min.width',
+                variable: '--p-datepicker-presets-min-width',
+                description: 'Min width of presets'
+            },
+            {
+                name: 'datepicker.presets.padding',
+                token: 'datepicker.presets.padding',
+                variable: '--p-datepicker-presets-padding',
+                description: 'Padding of presets'
+            },
+            {
+                name: 'datepicker.presets.gap',
+                token: 'datepicker.presets.gap',
+                variable: '--p-datepicker-presets-gap',
+                description: 'Gap between the presets and the calendars'
+            },
+            {
+                name: 'datepicker.presets.listGap',
+                token: 'datepicker.presets.list.gap',
+                variable: '--p-datepicker-presets-list-gap',
+                description: 'Gap between the presets of the list'
+            },
+            {
+                name: 'datepicker.presets.borderColor',
+                token: 'datepicker.presets.border.color',
+                variable: '--p-datepicker-presets-border-color',
+                description: 'Border color between the presets and the calendars'
+            },
+            {
+                name: 'datepicker.preset.padding',
+                token: 'datepicker.preset.padding',
+                variable: '--p-datepicker-preset-padding',
+                description: 'Padding of preset'
+            },
+            {
+                name: 'datepicker.preset.borderRadius',
+                token: 'datepicker.preset.border.radius',
+                variable: '--p-datepicker-preset-border-radius',
+                description: 'Border radius of preset'
+            },
+            {
+                name: 'datepicker.preset.color',
+                token: 'datepicker.preset.color',
+                variable: '--p-datepicker-preset-color',
+                description: 'Color of preset'
+            },
+            {
+                name: 'datepicker.preset.focusBackground',
+                token: 'datepicker.preset.focus.background',
+                variable: '--p-datepicker-preset-focus-background',
+                description: 'Focus background of preset'
+            },
+            {
+                name: 'datepicker.preset.focusColor',
+                token: 'datepicker.preset.focus.color',
+                variable: '--p-datepicker-preset-focus-color',
+                description: 'Focus color of preset'
+            },
+            {
+                name: 'datepicker.preset.selectedBackground',
+                token: 'datepicker.preset.selected.background',
+                variable: '--p-datepicker-preset-selected-background',
+                description: 'Selected background of preset'
+            },
+            {
+                name: 'datepicker.preset.selectedColor',
+                token: 'datepicker.preset.selected.color',
+                variable: '--p-datepicker-preset-selected-color',
+                description: 'Selected color of preset'
+            },
+            {
+                name: 'datepicker.preset.selectedFocusBackground',
+                token: 'datepicker.preset.selected.focus.background',
+                variable: '--p-datepicker-preset-selected-focus-background',
+                description: 'Selected focus background of preset'
+            },
+            {
+                name: 'datepicker.preset.selectedFocusColor',
+                token: 'datepicker.preset.selected.focus.color',
+                variable: '--p-datepicker-preset-selected-focus-color',
+                description: 'Selected focus color of preset'
+            },
+            {
+                name: 'datepicker.preset.focusRing.width',
+                token: 'datepicker.preset.focus.ring.width',
+                variable: '--p-datepicker-preset-focus-ring-width',
+                description: 'Focus ring width of preset'
+            },
+            {
+                name: 'datepicker.preset.focusRing.style',
+                token: 'datepicker.preset.focus.ring.style',
+                variable: '--p-datepicker-preset-focus-ring-style',
+                description: 'Focus ring style of preset'
+            },
+            {
+                name: 'datepicker.preset.focusRing.color',
+                token: 'datepicker.preset.focus.ring.color',
+                variable: '--p-datepicker-preset-focus-ring-color',
+                description: 'Focus ring color of preset'
+            },
+            {
+                name: 'datepicker.preset.focusRing.offset',
+                token: 'datepicker.preset.focus.ring.offset',
+                variable: '--p-datepicker-preset-focus-ring-offset',
+                description: 'Focus ring offset of preset'
+            },
+            {
+                name: 'datepicker.preset.focusRing.shadow',
+                token: 'datepicker.preset.focus.ring.shadow',
+                variable: '--p-datepicker-preset-focus-ring-shadow',
+                description: 'Focus ring shadow of preset'
             }
         ]
     },

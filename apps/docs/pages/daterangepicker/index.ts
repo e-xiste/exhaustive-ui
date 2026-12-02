@@ -2,6 +2,7 @@ import { AccessibilityDoc } from '@/doc/daterangepicker/accessibility-doc';
 import { BasicDoc } from '@/doc/daterangepicker/basic-doc';
 import { ClearDoc } from '@/doc/daterangepicker/clear-doc';
 import { CustomPresetsDoc } from '@/doc/daterangepicker/custompresets-doc';
+import { DeprecatedDoc } from '@/doc/daterangepicker/deprecated-doc';
 import { DisabledDoc } from '@/doc/daterangepicker/disabled-doc';
 import { FilledDoc } from '@/doc/daterangepicker/filled-doc';
 import { ImportDoc } from '@/doc/daterangepicker/import-doc';
@@ -25,7 +26,7 @@ import { AppDoc } from '@/components/doc/app.doc';
     template: `<app-doc
         docTitle="Angular DateRangePicker Component - ExhaustiveUI"
         header="DateRangePicker"
-        description="DateRangePicker selects a range of dates: two months side by side, presets such as Today, Last 7 days or Last month next to them, and an input where the range can be typed. The presets follow the first day of the week of the locale, the active one is highlighted, custom presets can be added, and the value is a [start, end] pair of dates for template-driven, reactive and Signal Forms."
+        description="Deprecated, use DatePicker with presets. DateRangePicker selects a range of dates: two months side by side, presets such as Today, Last 7 days or Last month next to them, and an input where the range can be typed. The presets follow the first day of the week of the locale, the active one is highlighted, custom presets can be added, and the value is a [start, end] pair of dates for template-driven, reactive and Signal Forms."
         [docs]="docs"
         [apiDocs]="['DateRangePicker']"
         [ptDocs]="ptComponent"
@@ -37,6 +38,7 @@ import { AppDoc } from '@/components/doc/app.doc';
 export class DateRangePickerDemo {
     ptComponent = PTComponent;
     docs = [
+        { id: 'deprecated', label: 'Deprecated', component: DeprecatedDoc },
         { id: 'import', label: 'Import', component: ImportDoc },
         { id: 'basic', label: 'Basic', component: BasicDoc },
         { id: 'presets', label: 'Presets', component: PresetsDoc },

@@ -24,10 +24,11 @@ import {
     contentChildren,
     output
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MotionEvent, MotionOptions } from '@exhaustive-ui/motion';
 import { absolutePosition, addClass, addStyle, appendChild, find, findSingle, getFocusableElements, getIndex, getOuterWidth, hasClass, isDate, isNotEmpty, isTouchDevice, relativePosition, setAttribute, uuid } from '@exhaustive-ui/utils';
-import { OverlayService, PrimeTemplate, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { DatePresetsTranslation, OverlayService, PrimeTemplate, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
@@ -49,14 +50,21 @@ import {
     DatePickerInputIconTemplateContext,
     DatePickerMonthChangeEvent,
     DatePickerPassThrough,
+    DatePickerPresetOption,
+    DatePickerPresetSelectEvent,
+    DatePickerPresetTemplateContext,
     DatePickerResponsiveOptions,
     DatePickerTypeView,
     DatePickerYearChangeEvent,
+    DateRange,
+    DateRangePreset,
+    DateRangePresetKey,
     Month,
     NavigationState
 } from '@exhaustive-ui/core/types/datepicker';
 import { ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { Subscription } from 'rxjs';
+import { DATE_PRESETS_DEFAULT_TRANSLATION, dateRangeEquals, datePresetOptions, dateRangeSplit } from './datepicker.presets';
 import { DatePickerStyle } from './style/datepickerstyle';
 
 export const DATEPICKER_VALUE_ACCESSOR: any = {
@@ -186,453 +194,499 @@ const DATEPICKER_INSTANCE = new InjectionToken<DatePicker>('DATEPICKER_INSTANCE'
                 >
                     <ng-content select="p-header"></ng-content>
                     <ng-container *ngTemplateOutlet="headerTemplate() || _headerTemplate()"></ng-container>
-                    @if (!timeOnly()) {
-                        <div [class]="cx('calendarContainer')" [pBind]="ptm('calendarContainer')">
-                            @for (month of months(); track $index; let i = $index) {
-                                <div [class]="cx('calendar')" [pBind]="ptm('calendar')">
-                                    <div [class]="cx('header')" [pBind]="ptm('header')">
-                                        <p-button
-                                            rounded
-                                            variant="text"
-                                            severity="secondary"
-                                            (keydown)="onContainerButtonKeydown($event)"
-                                            [styleClass]="cx('pcPrevButton')"
-                                            (onClick)="onPrevButtonClick($event)"
-                                            [ngStyle]="{ visibility: i === 0 ? 'visible' : 'hidden' }"
-                                            type="button"
-                                            [ariaLabel]="prevIconAriaLabel"
-                                            [pt]="ptm('pcPrevButton')"
-                                            [attr.data-pc-group-section]="'navigator'"
+                    @if ($presetsActive()) {
+                        <div [class]="cx('content')" [pBind]="ptm('content')">
+                            <div [class]="cx('presets')" [pBind]="ptm('presets')">
+                                <ul
+                                    #presetList
+                                    role="listbox"
+                                    [class]="cx('presetList')"
+                                    [attr.id]="panelId + '_presets'"
+                                    [attr.aria-label]="presetLabel('presetsLabel')"
+                                    [attr.aria-activedescendant]="presetListFocused() && focusedPresetIndex() > -1 ? presetId(focusedPresetIndex()) : null"
+                                    [attr.aria-disabled]="$disabled() || undefined"
+                                    [attr.tabindex]="$disabled() ? -1 : 0"
+                                    (focus)="onPresetListFocus()"
+                                    (blur)="onPresetListBlur()"
+                                    (keydown)="onPresetListKeydown($event)"
+                                    [pBind]="ptm('presetList')"
+                                >
+                                    @for (preset of presetOptions(); track preset.key; let i = $index) {
+                                        <li
+                                            role="option"
+                                            [attr.id]="presetId(i)"
+                                            [class]="cx('preset', { preset, active: preset.key === activePresetKey(), focused: presetListFocused() && i === focusedPresetIndex() })"
+                                            [attr.aria-selected]="preset.key === activePresetKey()"
+                                            [attr.aria-disabled]="preset.disabled || $disabled() || undefined"
+                                            [attr.data-p-active]="preset.key === activePresetKey()"
+                                            [attr.data-p-focused]="presetListFocused() && i === focusedPresetIndex()"
+                                            [attr.data-p-disabled]="preset.disabled"
+                                            [attr.data-key]="preset.key"
+                                            (click)="onPresetClick($event, preset, i)"
+                                            (mousedown)="$event.preventDefault()"
+                                            [pBind]="ptm('preset')"
                                         >
-                                            <ng-template #icon>
-                                                @if (!previousIconTemplate() && !_previousIconTemplate()) {
-                                                    <svg data-p-icon="chevron-left" />
-                                                }
-                                                @if (previousIconTemplate() || _previousIconTemplate()) {
-                                                    <span>
-                                                        <ng-template *ngTemplateOutlet="previousIconTemplate() || _previousIconTemplate()"></ng-template>
-                                                    </span>
-                                                }
-                                            </ng-template>
-                                        </p-button>
-                                        <div [class]="cx('title')" [pBind]="ptm('title')">
-                                            @if (currentView() === 'date') {
-                                                <button
-                                                    type="button"
-                                                    (click)="switchToMonthView($event)"
-                                                    (keydown)="onContainerButtonKeydown($event)"
-                                                    [class]="cx('selectMonth')"
-                                                    [attr.disabled]="switchViewButtonDisabled() ? '' : undefined"
-                                                    [attr.aria-label]="getMonthName(month.month) + ', ' + getTranslation('chooseMonth')"
-                                                    pRipple
-                                                    [pBind]="ptm('selectMonth')"
-                                                    [attr.data-pc-group-section]="'navigator'"
-                                                >
-                                                    {{ getMonthName(month.month) }}
-                                                </button>
+                                            @if (presetTemplate()) {
+                                                <ng-container *ngTemplateOutlet="presetTemplate()!; context: { $implicit: preset, active: preset.key === activePresetKey(), focused: presetListFocused() && i === focusedPresetIndex() }"></ng-container>
+                                            } @else {
+                                                {{ preset.label }}
                                             }
-                                            @if (currentView() !== 'year') {
-                                                <button
-                                                    type="button"
-                                                    (click)="switchToYearView($event)"
-                                                    (keydown)="onContainerButtonKeydown($event)"
-                                                    [class]="cx('selectYear')"
-                                                    [attr.disabled]="switchViewButtonDisabled() ? '' : undefined"
-                                                    [attr.aria-label]="getYear(month) + ', ' + getTranslation('chooseYear')"
-                                                    pRipple
-                                                    [pBind]="ptm('selectYear')"
-                                                    [attr.data-pc-group-section]="'navigator'"
-                                                >
-                                                    {{ getYear(month) }}
-                                                </button>
-                                            }
-                                            @if (currentView() === 'year') {
-                                                <span [class]="cx('decade')" [pBind]="ptm('decade')">
-                                                    @if (!decadeTemplate() && !_decadeTemplate()) {
-                                                        {{ yearPickerValues()[0] }} - {{ yearPickerValues()[yearPickerValues().length - 1] }}
-                                                    }
-                                                    <ng-container *ngTemplateOutlet="decadeTemplate() || _decadeTemplate(); context: { $implicit: yearPickerValues }"></ng-container>
-                                                </span>
-                                            }
-                                        </div>
-                                        <p-button
-                                            rounded
-                                            variant="text"
-                                            severity="secondary"
-                                            (keydown)="onContainerButtonKeydown($event)"
-                                            [styleClass]="cx('pcNextButton')"
-                                            (onClick)="onNextButtonClick($event)"
-                                            [ngStyle]="{ visibility: i === months().length - 1 ? 'visible' : 'hidden' }"
-                                            [ariaLabel]="nextIconAriaLabel"
-                                            [pt]="ptm('pcNextButton')"
-                                            [attr.data-pc-group-section]="'navigator'"
-                                        >
-                                            <ng-template #icon>
-                                                @if (!nextIconTemplate() && !_nextIconTemplate()) {
-                                                    <svg data-p-icon="chevron-right" />
-                                                }
-                                                @if (nextIconTemplate() || _nextIconTemplate()) {
-                                                    <ng-template *ngTemplateOutlet="nextIconTemplate() || _nextIconTemplate()"></ng-template>
-                                                }
-                                            </ng-template>
-                                        </p-button>
-                                    </div>
-                                    @if (currentView() === 'date') {
-                                        <table [class]="cx('dayView')" role="grid" [pBind]="ptm('table')">
-                                            <thead [pBind]="ptm('tableHeader')">
-                                                <tr [pBind]="ptm('tableHeaderRow')">
-                                                    @if (showWeek()) {
-                                                        <th [class]="cx('weekHeader')" [pBind]="ptm('weekHeader')">
-                                                            <span [pBind]="ptm('weekHeaderLabel')">{{ getTranslation('weekHeader') }}</span>
-                                                        </th>
-                                                    }
-                                                    @for (weekDay of weekDays(); track $index; let begin = $first, end = $last) {
-                                                        <th [class]="cx('weekDayCell')" scope="col" [pBind]="ptm('weekDayCell')">
-                                                            <span [class]="cx('weekDay')" [pBind]="ptm('weekDay')">{{ weekDay }}</span>
-                                                        </th>
-                                                    }
-                                                </tr>
-                                            </thead>
-                                            <tbody [pBind]="ptm('tableBody')">
-                                                @for (week of month.dates; track $index; let j = $index) {
-                                                    <tr [pBind]="ptm('tableBodyRow')">
-                                                        @if (showWeek()) {
-                                                            <td [class]="cx('weekNumber')" [pBind]="ptm('weekNumber')">
-                                                                <span [class]="cx('weekLabelContainer')" [pBind]="ptm('weekLabelContainer')">
-                                                                    {{ month.weekNumbers[j] }}
-                                                                </span>
-                                                            </td>
-                                                        }
-                                                        @for (date of week; track $index) {
-                                                            <td [attr.aria-label]="formatDate(formatDateMetaToDate(date), 'DD, d MM yy')" [attr.aria-selected]="!!isSelected(date)" [class]="cx('dayCell', { date })" [pBind]="ptm('dayCell')">
-                                                                @if (date.otherMonth ? showOtherMonths() : true) {
-                                                                    <span
-                                                                        [ngClass]="dayClass(date)"
-                                                                        (click)="onDateSelect($event, date)"
-                                                                        draggable="false"
-                                                                        [attr.aria-disabled]="$disabled() || !date.selectable ? true : null"
-                                                                        [attr.data-date]="formatDateKey(formatDateMetaToDate(date))"
-                                                                        (keydown)="onDateCellKeydown($event, date, i)"
-                                                                        pRipple
-                                                                        [pBind]="ptm('day')"
-                                                                    >
-                                                                        @if (!dateTemplate() && !_dateTemplate() && (date.selectable || (!disabledDateTemplate() && !_disabledDateTemplate()))) {
-                                                                            {{ date.day }}
-                                                                        }
-                                                                        @if (date.selectable || (!disabledDateTemplate() && !_disabledDateTemplate())) {
-                                                                            <ng-container *ngTemplateOutlet="dateTemplate() || _dateTemplate(); context: { $implicit: date }"></ng-container>
-                                                                        }
-                                                                        @if (!date.selectable) {
-                                                                            <ng-container *ngTemplateOutlet="disabledDateTemplate() || _disabledDateTemplate(); context: { $implicit: date }"></ng-container>
-                                                                        }
-                                                                    </span>
-                                                                    @if (isSelected(date)) {
-                                                                        <div class="p-hidden-accessible" aria-live="polite">
-                                                                            {{ date.day }}
-                                                                        </div>
-                                                                    }
-                                                                }
-                                                            </td>
-                                                        }
-                                                    </tr>
-                                                }
-                                            </tbody>
-                                        </table>
+                                        </li>
                                     }
-                                </div>
-                            }
+                                </ul>
+                            </div>
+                            <div [class]="cx('main')" [pBind]="ptm('main')">
+                                <ng-container *ngTemplateOutlet="calendarBody"></ng-container>
+                            </div>
                         </div>
-                        @if (currentView() === 'month') {
-                            <div [class]="cx('monthView')" [pBind]="ptm('monthView')">
-                                @for (m of monthPickerValues(); track $index; let i = $index) {
-                                    <span
-                                        (click)="onMonthSelect($event, i)"
-                                        (keydown)="onMonthCellKeydown($event, i)"
-                                        [class]="cx('month', { month: m, index: i })"
-                                        [attr.aria-disabled]="isMonthDisabled(i) ? true : null"
-                                        pRipple
-                                        [pBind]="ptm('month')"
-                                    >
-                                        {{ m }}
-                                        @if (isMonthSelected(i)) {
-                                            <div class="p-hidden-accessible" aria-live="polite">
-                                                {{ m }}
-                                            </div>
-                                        }
-                                    </span>
-                                }
-                            </div>
-                        }
-                        @if (currentView() === 'year') {
-                            <div [class]="cx('yearView')" [pBind]="ptm('yearView')">
-                                @for (y of yearPickerValues(); track $index) {
-                                    <span (click)="onYearSelect($event, y)" (keydown)="onYearCellKeydown($event, y)" [class]="cx('year', { year: y })" pRipple [pBind]="ptm('year')">
-                                        {{ y }}
-                                        @if (isYearSelected(y)) {
-                                            <div class="p-hidden-accessible" aria-live="polite">
-                                                {{ y }}
-                                            </div>
-                                        }
-                                    </span>
-                                }
-                            </div>
-                        }
-                    }
-                    @if ((showTime() || timeOnly()) && currentView() === 'date') {
-                        <div [class]="cx('timePicker')" [pBind]="ptm('timePicker')">
-                            <div class="p-hidden-accessible" aria-live="polite" aria-atomic="true">{{ timeAnnouncement() }}</div>
-                            <div [class]="cx('hourPicker')" [pBind]="ptm('hourPicker')">
-                                <p-button
-                                    rounded
-                                    variant="text"
-                                    severity="secondary"
-                                    [styleClass]="cx('pcIncrementButton')"
-                                    (keydown)="onContainerButtonKeydown($event)"
-                                    (keydown.enter)="incrementHour($event)"
-                                    (keydown.space)="incrementHour($event)"
-                                    (mousedown)="onTimePickerElementMouseDown($event, 0, 1)"
-                                    (mouseup)="onTimePickerElementMouseUp($event)"
-                                    (keyup.enter)="onTimePickerElementMouseUp($event)"
-                                    (keyup.space)="onTimePickerElementMouseUp($event)"
-                                    (mouseleave)="onTimePickerElementMouseLeave()"
-                                    [ariaLabel]="getTranslation('nextHour')"
-                                    [pt]="ptm('pcIncrementButton')"
-                                    [attr.data-pc-group-section]="'timepickerbutton'"
-                                >
-                                    <ng-template #icon>
-                                        @if (!incrementIconTemplate() && !_incrementIconTemplate()) {
-                                            <svg data-p-icon="chevron-up" [pBind]="ptm('pcIncrementButton')['icon']" />
-                                        }
-                                        <ng-template *ngTemplateOutlet="incrementIconTemplate() || _incrementIconTemplate()"></ng-template>
-                                    </ng-template>
-                                </p-button>
-                                <span [pBind]="ptm('hour')">{{ currentHour() < 10 ? '0' : '' }}{{ currentHour() }}</span>
-                                <p-button
-                                    rounded
-                                    variant="text"
-                                    severity="secondary"
-                                    [styleClass]="cx('pcDecrementButton')"
-                                    (keydown)="onContainerButtonKeydown($event)"
-                                    (keydown.enter)="decrementHour($event)"
-                                    (keydown.space)="decrementHour($event)"
-                                    (mousedown)="onTimePickerElementMouseDown($event, 0, -1)"
-                                    (mouseup)="onTimePickerElementMouseUp($event)"
-                                    (keyup.enter)="onTimePickerElementMouseUp($event)"
-                                    (keyup.space)="onTimePickerElementMouseUp($event)"
-                                    (mouseleave)="onTimePickerElementMouseLeave()"
-                                    [ariaLabel]="getTranslation('prevHour')"
-                                    [pt]="ptm('pcDecrementButton')"
-                                    [attr.data-pc-group-section]="'timepickerbutton'"
-                                >
-                                    <ng-template #icon>
-                                        @if (!decrementIconTemplate() && !_decrementIconTemplate()) {
-                                            <svg data-p-icon="chevron-down" [pBind]="ptm('pcDecrementButton')['icon']" />
-                                        }
-                                        <ng-template *ngTemplateOutlet="decrementIconTemplate() || _decrementIconTemplate()"></ng-template>
-                                    </ng-template>
-                                </p-button>
-                            </div>
-                            <div class="p-datepicker-separator" [pBind]="ptm('separatorContainer')">
-                                <span [pBind]="ptm('separator')">{{ timeSeparator() }}</span>
-                            </div>
-                            <div [class]="cx('minutePicker')" [pBind]="ptm('minutePicker')">
-                                <p-button
-                                    rounded
-                                    variant="text"
-                                    severity="secondary"
-                                    [styleClass]="cx('pcIncrementButton')"
-                                    (keydown)="onContainerButtonKeydown($event)"
-                                    (keydown.enter)="incrementMinute($event)"
-                                    (keydown.space)="incrementMinute($event)"
-                                    (mousedown)="onTimePickerElementMouseDown($event, 1, 1)"
-                                    (mouseup)="onTimePickerElementMouseUp($event)"
-                                    (keyup.enter)="onTimePickerElementMouseUp($event)"
-                                    (keyup.space)="onTimePickerElementMouseUp($event)"
-                                    (mouseleave)="onTimePickerElementMouseLeave()"
-                                    [ariaLabel]="getTranslation('nextMinute')"
-                                    [pt]="ptm('pcIncrementButton')"
-                                    [attr.data-pc-group-section]="'timepickerbutton'"
-                                >
-                                    <ng-template #icon>
-                                        @if (!incrementIconTemplate() && !_incrementIconTemplate()) {
-                                            <svg data-p-icon="chevron-up" [pBind]="ptm('pcIncrementButton')['icon']" />
-                                        }
-                                        <ng-template *ngTemplateOutlet="incrementIconTemplate() || _incrementIconTemplate()"></ng-template>
-                                    </ng-template>
-                                </p-button>
-                                <span [pBind]="ptm('minute')">{{ currentMinute() < 10 ? '0' : '' }}{{ currentMinute() }}</span>
-                                <p-button
-                                    rounded
-                                    variant="text"
-                                    severity="secondary"
-                                    [styleClass]="cx('pcDecrementButton')"
-                                    (keydown)="onContainerButtonKeydown($event)"
-                                    (keydown.enter)="decrementMinute($event)"
-                                    (keydown.space)="decrementMinute($event)"
-                                    (mousedown)="onTimePickerElementMouseDown($event, 1, -1)"
-                                    (mouseup)="onTimePickerElementMouseUp($event)"
-                                    (keyup.enter)="onTimePickerElementMouseUp($event)"
-                                    (keyup.space)="onTimePickerElementMouseUp($event)"
-                                    (mouseleave)="onTimePickerElementMouseLeave()"
-                                    [ariaLabel]="getTranslation('prevMinute')"
-                                    [pt]="ptm('pcDecrementButton')"
-                                    [attr.data-pc-group-section]="'timepickerbutton'"
-                                >
-                                    <ng-template #icon>
-                                        @if (!decrementIconTemplate() && !_decrementIconTemplate()) {
-                                            <svg data-p-icon="chevron-down" [pBind]="ptm('pcDecrementButton')['icon']" />
-                                        }
-                                        <ng-template *ngTemplateOutlet="decrementIconTemplate() || _decrementIconTemplate()"></ng-template>
-                                    </ng-template>
-                                </p-button>
-                            </div>
-                            @if (showSeconds()) {
-                                <div [class]="cx('separator')" [pBind]="ptm('separatorContainer')">
-                                    <span [pBind]="ptm('separator')">{{ timeSeparator() }}</span>
-                                </div>
-                            }
-                            @if (showSeconds()) {
-                                <div [class]="cx('secondPicker')" [pBind]="ptm('secondPicker')">
-                                    <p-button
-                                        rounded
-                                        variant="text"
-                                        severity="secondary"
-                                        [styleClass]="cx('pcIncrementButton')"
-                                        (keydown)="onContainerButtonKeydown($event)"
-                                        (keydown.enter)="incrementSecond($event)"
-                                        (keydown.space)="incrementSecond($event)"
-                                        (mousedown)="onTimePickerElementMouseDown($event, 2, 1)"
-                                        (mouseup)="onTimePickerElementMouseUp($event)"
-                                        (keyup.enter)="onTimePickerElementMouseUp($event)"
-                                        (keyup.space)="onTimePickerElementMouseUp($event)"
-                                        (mouseleave)="onTimePickerElementMouseLeave()"
-                                        [ariaLabel]="getTranslation('nextSecond')"
-                                        [pt]="ptm('pcIncrementButton')"
-                                        [attr.data-pc-group-section]="'timepickerbutton'"
-                                    >
-                                        <ng-template #icon>
-                                            @if (!incrementIconTemplate() && !_incrementIconTemplate()) {
-                                                <svg data-p-icon="chevron-up" [pBind]="ptm('pcIncrementButton')['icon']" />
-                                            }
-                                            <ng-template *ngTemplateOutlet="incrementIconTemplate() || _incrementIconTemplate()"></ng-template>
-                                        </ng-template>
-                                    </p-button>
-                                    <span [pBind]="ptm('second')">{{ currentSecond() < 10 ? '0' : '' }}{{ currentSecond() }}</span>
-                                    <p-button
-                                        rounded
-                                        variant="text"
-                                        severity="secondary"
-                                        [styleClass]="cx('pcDecrementButton')"
-                                        (keydown)="onContainerButtonKeydown($event)"
-                                        (keydown.enter)="decrementSecond($event)"
-                                        (keydown.space)="decrementSecond($event)"
-                                        (mousedown)="onTimePickerElementMouseDown($event, 2, -1)"
-                                        (mouseup)="onTimePickerElementMouseUp($event)"
-                                        (keyup.enter)="onTimePickerElementMouseUp($event)"
-                                        (keyup.space)="onTimePickerElementMouseUp($event)"
-                                        (mouseleave)="onTimePickerElementMouseLeave()"
-                                        [ariaLabel]="getTranslation('prevSecond')"
-                                        [pt]="ptm('pcDecrementButton')"
-                                        [attr.data-pc-group-section]="'timepickerbutton'"
-                                    >
-                                        <ng-template #icon>
-                                            @if (!decrementIconTemplate() && !_decrementIconTemplate()) {
-                                                <svg data-p-icon="chevron-down" [pBind]="ptm('pcDecrementButton')['icon']" />
-                                            }
-                                            <ng-template *ngTemplateOutlet="decrementIconTemplate() || _decrementIconTemplate()"></ng-template>
-                                        </ng-template>
-                                    </p-button>
-                                </div>
-                            }
-                            @if (hourFormat() == '12') {
-                                <div [class]="cx('separator')" [pBind]="ptm('separatorContainer')">
-                                    <span [pBind]="ptm('separator')">{{ timeSeparator() }}</span>
-                                </div>
-                            }
-                            @if (hourFormat() == '12') {
-                                <div [class]="cx('ampmPicker')" [pBind]="ptm('ampmPicker')">
-                                    <p-button
-                                        text
-                                        rounded
-                                        severity="secondary"
-                                        [styleClass]="cx('pcIncrementButton')"
-                                        (keydown)="onContainerButtonKeydown($event)"
-                                        (onClick)="toggleAMPM($event)"
-                                        (keydown.enter)="toggleAMPM($event)"
-                                        [ariaLabel]="getTranslation('am')"
-                                        [pt]="ptm('pcIncrementButton')"
-                                        [attr.data-pc-group-section]="'timepickerbutton'"
-                                    >
-                                        <ng-template #icon>
-                                            @if (!incrementIconTemplate() && !_incrementIconTemplate()) {
-                                                <svg data-p-icon="chevron-up" [pBind]="ptm('pcIncrementButton')['icon']" />
-                                            }
-                                            <ng-template *ngTemplateOutlet="incrementIconTemplate() || _incrementIconTemplate()"></ng-template>
-                                        </ng-template>
-                                    </p-button>
-                                    <span [pBind]="ptm('ampm')">{{ getTranslation(pm() ? 'pm' : 'am') }}</span>
-                                    <p-button
-                                        text
-                                        rounded
-                                        severity="secondary"
-                                        [styleClass]="cx('pcDecrementButton')"
-                                        (keydown)="onContainerButtonKeydown($event)"
-                                        (click)="toggleAMPM($event)"
-                                        (keydown.enter)="toggleAMPM($event)"
-                                        [ariaLabel]="getTranslation('pm')"
-                                        [pt]="ptm('pcDecrementButton')"
-                                        [attr.data-pc-group-section]="'timepickerbutton'"
-                                    >
-                                        <ng-template #icon>
-                                            @if (!decrementIconTemplate() && !_decrementIconTemplate()) {
-                                                <svg data-p-icon="chevron-down" [pBind]="ptm('pcDecrementButton')['icon']" />
-                                            }
-                                            <ng-template *ngTemplateOutlet="decrementIconTemplate() || _decrementIconTemplate()"></ng-template>
-                                        </ng-template>
-                                    </p-button>
-                                </div>
-                            }
-                        </div>
-                    }
-                    @if (showButtonBar()) {
-                        <div [class]="cx('buttonbar')" [pBind]="ptm('buttonbar')">
-                            @if (buttonBarTemplate() || _buttonBarTemplate()) {
-                                <ng-container *ngTemplateOutlet="buttonBarTemplate() || _buttonBarTemplate(); context: { todayCallback: onTodayButtonClick.bind(this), clearCallback: onClearButtonClick.bind(this) }"></ng-container>
-                            } @else {
-                                <p-button
-                                    size="small"
-                                    [styleClass]="cx('pcTodayButton')"
-                                    [label]="getTranslation('today')"
-                                    (keydown)="onContainerButtonKeydown($event)"
-                                    (onClick)="onTodayButtonClick($event)"
-                                    [ngClass]="todayButtonStyleClass()"
-                                    severity="secondary"
-                                    variant="text"
-                                    size="small"
-                                    [pt]="ptm('pcTodayButton')"
-                                    [attr.data-pc-group-section]="'button'"
-                                />
-                                <p-button
-                                    size="small"
-                                    [styleClass]="cx('pcClearButton')"
-                                    [label]="getTranslation('clear')"
-                                    (keydown)="onContainerButtonKeydown($event)"
-                                    (onClick)="onClearButtonClick($event)"
-                                    [ngClass]="clearButtonStyleClass()"
-                                    severity="secondary"
-                                    variant="text"
-                                    size="small"
-                                    [pt]="ptm('pcClearButton')"
-                                    [attr.data-pc-group-section]="'button'"
-                                />
-                            }
-                        </div>
+                    } @else {
+                        <ng-container *ngTemplateOutlet="calendarBody"></ng-container>
                     }
                     <ng-content select="p-footer"></ng-content>
                     <ng-container *ngTemplateOutlet="footerTemplate() || _footerTemplate()"></ng-container>
                 </div>
             </p-motion>
         }
+        @if ($presetsActive()) {
+            <span class="p-hidden-accessible" aria-live="polite" aria-atomic="true">{{ presetAnnouncement() }}</span>
+        }
+        <ng-template #calendarBody>
+            @if (!timeOnly()) {
+                <div [class]="cx('calendarContainer')" [pBind]="ptm('calendarContainer')">
+                    @for (month of months(); track $index; let i = $index) {
+                        <div [class]="cx('calendar')" [pBind]="ptm('calendar')">
+                            <div [class]="cx('header')" [pBind]="ptm('header')">
+                                <p-button
+                                    rounded
+                                    variant="text"
+                                    severity="secondary"
+                                    (keydown)="onContainerButtonKeydown($event)"
+                                    [styleClass]="cx('pcPrevButton')"
+                                    (onClick)="onPrevButtonClick($event)"
+                                    [ngStyle]="{ visibility: i === 0 ? 'visible' : 'hidden' }"
+                                    type="button"
+                                    [ariaLabel]="prevIconAriaLabel"
+                                    [pt]="ptm('pcPrevButton')"
+                                    [attr.data-pc-group-section]="'navigator'"
+                                >
+                                    <ng-template #icon>
+                                        @if (!previousIconTemplate() && !_previousIconTemplate()) {
+                                            <svg data-p-icon="chevron-left" />
+                                        }
+                                        @if (previousIconTemplate() || _previousIconTemplate()) {
+                                            <span>
+                                                <ng-template *ngTemplateOutlet="previousIconTemplate() || _previousIconTemplate()"></ng-template>
+                                            </span>
+                                        }
+                                    </ng-template>
+                                </p-button>
+                                <div [class]="cx('title')" [pBind]="ptm('title')">
+                                    @if (currentView() === 'date') {
+                                        <button
+                                            type="button"
+                                            (click)="switchToMonthView($event)"
+                                            (keydown)="onContainerButtonKeydown($event)"
+                                            [class]="cx('selectMonth')"
+                                            [attr.disabled]="switchViewButtonDisabled() ? '' : undefined"
+                                            [attr.aria-label]="getMonthName(month.month) + ', ' + getTranslation('chooseMonth')"
+                                            pRipple
+                                            [pBind]="ptm('selectMonth')"
+                                            [attr.data-pc-group-section]="'navigator'"
+                                        >
+                                            {{ getMonthName(month.month) }}
+                                        </button>
+                                    }
+                                    @if (currentView() !== 'year') {
+                                        <button
+                                            type="button"
+                                            (click)="switchToYearView($event)"
+                                            (keydown)="onContainerButtonKeydown($event)"
+                                            [class]="cx('selectYear')"
+                                            [attr.disabled]="switchViewButtonDisabled() ? '' : undefined"
+                                            [attr.aria-label]="getYear(month) + ', ' + getTranslation('chooseYear')"
+                                            pRipple
+                                            [pBind]="ptm('selectYear')"
+                                            [attr.data-pc-group-section]="'navigator'"
+                                        >
+                                            {{ getYear(month) }}
+                                        </button>
+                                    }
+                                    @if (currentView() === 'year') {
+                                        <span [class]="cx('decade')" [pBind]="ptm('decade')">
+                                            @if (!decadeTemplate() && !_decadeTemplate()) {
+                                                {{ yearPickerValues()[0] }} - {{ yearPickerValues()[yearPickerValues().length - 1] }}
+                                            }
+                                            <ng-container *ngTemplateOutlet="decadeTemplate() || _decadeTemplate(); context: { $implicit: yearPickerValues }"></ng-container>
+                                        </span>
+                                    }
+                                </div>
+                                <p-button
+                                    rounded
+                                    variant="text"
+                                    severity="secondary"
+                                    (keydown)="onContainerButtonKeydown($event)"
+                                    [styleClass]="cx('pcNextButton')"
+                                    (onClick)="onNextButtonClick($event)"
+                                    [ngStyle]="{ visibility: i === months().length - 1 ? 'visible' : 'hidden' }"
+                                    [ariaLabel]="nextIconAriaLabel"
+                                    [pt]="ptm('pcNextButton')"
+                                    [attr.data-pc-group-section]="'navigator'"
+                                >
+                                    <ng-template #icon>
+                                        @if (!nextIconTemplate() && !_nextIconTemplate()) {
+                                            <svg data-p-icon="chevron-right" />
+                                        }
+                                        @if (nextIconTemplate() || _nextIconTemplate()) {
+                                            <ng-template *ngTemplateOutlet="nextIconTemplate() || _nextIconTemplate()"></ng-template>
+                                        }
+                                    </ng-template>
+                                </p-button>
+                            </div>
+                            @if (currentView() === 'date') {
+                                <table [class]="cx('dayView')" role="grid" [pBind]="ptm('table')">
+                                    <thead [pBind]="ptm('tableHeader')">
+                                        <tr [pBind]="ptm('tableHeaderRow')">
+                                            @if (showWeek()) {
+                                                <th [class]="cx('weekHeader')" [pBind]="ptm('weekHeader')">
+                                                    <span [pBind]="ptm('weekHeaderLabel')">{{ getTranslation('weekHeader') }}</span>
+                                                </th>
+                                            }
+                                            @for (weekDay of weekDays(); track $index; let begin = $first, end = $last) {
+                                                <th [class]="cx('weekDayCell')" scope="col" [pBind]="ptm('weekDayCell')">
+                                                    <span [class]="cx('weekDay')" [pBind]="ptm('weekDay')">{{ weekDay }}</span>
+                                                </th>
+                                            }
+                                        </tr>
+                                    </thead>
+                                    <tbody [pBind]="ptm('tableBody')">
+                                        @for (week of month.dates; track $index; let j = $index) {
+                                            <tr [pBind]="ptm('tableBodyRow')">
+                                                @if (showWeek()) {
+                                                    <td [class]="cx('weekNumber')" [pBind]="ptm('weekNumber')">
+                                                        <span [class]="cx('weekLabelContainer')" [pBind]="ptm('weekLabelContainer')">
+                                                            {{ month.weekNumbers[j] }}
+                                                        </span>
+                                                    </td>
+                                                }
+                                                @for (date of week; track $index) {
+                                                    <td [attr.aria-label]="formatDate(formatDateMetaToDate(date), 'DD, d MM yy')" [attr.aria-selected]="!!isSelected(date)" [class]="cx('dayCell', { date })" [pBind]="ptm('dayCell')">
+                                                        @if (date.otherMonth ? showOtherMonths() : true) {
+                                                            <span
+                                                                [ngClass]="dayClass(date)"
+                                                                (click)="onDateSelect($event, date)"
+                                                                draggable="false"
+                                                                [attr.aria-disabled]="$disabled() || !date.selectable ? true : null"
+                                                                [attr.data-date]="formatDateKey(formatDateMetaToDate(date))"
+                                                                (keydown)="onDateCellKeydown($event, date, i)"
+                                                                pRipple
+                                                                [pBind]="ptm('day')"
+                                                            >
+                                                                @if (!dateTemplate() && !_dateTemplate() && (date.selectable || (!disabledDateTemplate() && !_disabledDateTemplate()))) {
+                                                                    {{ date.day }}
+                                                                }
+                                                                @if (date.selectable || (!disabledDateTemplate() && !_disabledDateTemplate())) {
+                                                                    <ng-container *ngTemplateOutlet="dateTemplate() || _dateTemplate(); context: { $implicit: date }"></ng-container>
+                                                                }
+                                                                @if (!date.selectable) {
+                                                                    <ng-container *ngTemplateOutlet="disabledDateTemplate() || _disabledDateTemplate(); context: { $implicit: date }"></ng-container>
+                                                                }
+                                                            </span>
+                                                            @if (isSelected(date)) {
+                                                                <div class="p-hidden-accessible" aria-live="polite">
+                                                                    {{ date.day }}
+                                                                </div>
+                                                            }
+                                                        }
+                                                    </td>
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            }
+                        </div>
+                    }
+                </div>
+                @if (currentView() === 'month') {
+                    <div [class]="cx('monthView')" [pBind]="ptm('monthView')">
+                        @for (m of monthPickerValues(); track $index; let i = $index) {
+                            <span (click)="onMonthSelect($event, i)" (keydown)="onMonthCellKeydown($event, i)" [class]="cx('month', { month: m, index: i })" [attr.aria-disabled]="isMonthDisabled(i) ? true : null" pRipple [pBind]="ptm('month')">
+                                {{ m }}
+                                @if (isMonthSelected(i)) {
+                                    <div class="p-hidden-accessible" aria-live="polite">
+                                        {{ m }}
+                                    </div>
+                                }
+                            </span>
+                        }
+                    </div>
+                }
+                @if (currentView() === 'year') {
+                    <div [class]="cx('yearView')" [pBind]="ptm('yearView')">
+                        @for (y of yearPickerValues(); track $index) {
+                            <span (click)="onYearSelect($event, y)" (keydown)="onYearCellKeydown($event, y)" [class]="cx('year', { year: y })" pRipple [pBind]="ptm('year')">
+                                {{ y }}
+                                @if (isYearSelected(y)) {
+                                    <div class="p-hidden-accessible" aria-live="polite">
+                                        {{ y }}
+                                    </div>
+                                }
+                            </span>
+                        }
+                    </div>
+                }
+            }
+            @if ((showTime() || timeOnly()) && currentView() === 'date') {
+                <div [class]="cx('timePicker')" [pBind]="ptm('timePicker')">
+                    <div class="p-hidden-accessible" aria-live="polite" aria-atomic="true">{{ timeAnnouncement() }}</div>
+                    <div [class]="cx('hourPicker')" [pBind]="ptm('hourPicker')">
+                        <p-button
+                            rounded
+                            variant="text"
+                            severity="secondary"
+                            [styleClass]="cx('pcIncrementButton')"
+                            (keydown)="onContainerButtonKeydown($event)"
+                            (keydown.enter)="incrementHour($event)"
+                            (keydown.space)="incrementHour($event)"
+                            (mousedown)="onTimePickerElementMouseDown($event, 0, 1)"
+                            (mouseup)="onTimePickerElementMouseUp($event)"
+                            (keyup.enter)="onTimePickerElementMouseUp($event)"
+                            (keyup.space)="onTimePickerElementMouseUp($event)"
+                            (mouseleave)="onTimePickerElementMouseLeave()"
+                            [ariaLabel]="getTranslation('nextHour')"
+                            [pt]="ptm('pcIncrementButton')"
+                            [attr.data-pc-group-section]="'timepickerbutton'"
+                        >
+                            <ng-template #icon>
+                                @if (!incrementIconTemplate() && !_incrementIconTemplate()) {
+                                    <svg data-p-icon="chevron-up" [pBind]="ptm('pcIncrementButton')['icon']" />
+                                }
+                                <ng-template *ngTemplateOutlet="incrementIconTemplate() || _incrementIconTemplate()"></ng-template>
+                            </ng-template>
+                        </p-button>
+                        <span [pBind]="ptm('hour')">{{ currentHour() < 10 ? '0' : '' }}{{ currentHour() }}</span>
+                        <p-button
+                            rounded
+                            variant="text"
+                            severity="secondary"
+                            [styleClass]="cx('pcDecrementButton')"
+                            (keydown)="onContainerButtonKeydown($event)"
+                            (keydown.enter)="decrementHour($event)"
+                            (keydown.space)="decrementHour($event)"
+                            (mousedown)="onTimePickerElementMouseDown($event, 0, -1)"
+                            (mouseup)="onTimePickerElementMouseUp($event)"
+                            (keyup.enter)="onTimePickerElementMouseUp($event)"
+                            (keyup.space)="onTimePickerElementMouseUp($event)"
+                            (mouseleave)="onTimePickerElementMouseLeave()"
+                            [ariaLabel]="getTranslation('prevHour')"
+                            [pt]="ptm('pcDecrementButton')"
+                            [attr.data-pc-group-section]="'timepickerbutton'"
+                        >
+                            <ng-template #icon>
+                                @if (!decrementIconTemplate() && !_decrementIconTemplate()) {
+                                    <svg data-p-icon="chevron-down" [pBind]="ptm('pcDecrementButton')['icon']" />
+                                }
+                                <ng-template *ngTemplateOutlet="decrementIconTemplate() || _decrementIconTemplate()"></ng-template>
+                            </ng-template>
+                        </p-button>
+                    </div>
+                    <div class="p-datepicker-separator" [pBind]="ptm('separatorContainer')">
+                        <span [pBind]="ptm('separator')">{{ timeSeparator() }}</span>
+                    </div>
+                    <div [class]="cx('minutePicker')" [pBind]="ptm('minutePicker')">
+                        <p-button
+                            rounded
+                            variant="text"
+                            severity="secondary"
+                            [styleClass]="cx('pcIncrementButton')"
+                            (keydown)="onContainerButtonKeydown($event)"
+                            (keydown.enter)="incrementMinute($event)"
+                            (keydown.space)="incrementMinute($event)"
+                            (mousedown)="onTimePickerElementMouseDown($event, 1, 1)"
+                            (mouseup)="onTimePickerElementMouseUp($event)"
+                            (keyup.enter)="onTimePickerElementMouseUp($event)"
+                            (keyup.space)="onTimePickerElementMouseUp($event)"
+                            (mouseleave)="onTimePickerElementMouseLeave()"
+                            [ariaLabel]="getTranslation('nextMinute')"
+                            [pt]="ptm('pcIncrementButton')"
+                            [attr.data-pc-group-section]="'timepickerbutton'"
+                        >
+                            <ng-template #icon>
+                                @if (!incrementIconTemplate() && !_incrementIconTemplate()) {
+                                    <svg data-p-icon="chevron-up" [pBind]="ptm('pcIncrementButton')['icon']" />
+                                }
+                                <ng-template *ngTemplateOutlet="incrementIconTemplate() || _incrementIconTemplate()"></ng-template>
+                            </ng-template>
+                        </p-button>
+                        <span [pBind]="ptm('minute')">{{ currentMinute() < 10 ? '0' : '' }}{{ currentMinute() }}</span>
+                        <p-button
+                            rounded
+                            variant="text"
+                            severity="secondary"
+                            [styleClass]="cx('pcDecrementButton')"
+                            (keydown)="onContainerButtonKeydown($event)"
+                            (keydown.enter)="decrementMinute($event)"
+                            (keydown.space)="decrementMinute($event)"
+                            (mousedown)="onTimePickerElementMouseDown($event, 1, -1)"
+                            (mouseup)="onTimePickerElementMouseUp($event)"
+                            (keyup.enter)="onTimePickerElementMouseUp($event)"
+                            (keyup.space)="onTimePickerElementMouseUp($event)"
+                            (mouseleave)="onTimePickerElementMouseLeave()"
+                            [ariaLabel]="getTranslation('prevMinute')"
+                            [pt]="ptm('pcDecrementButton')"
+                            [attr.data-pc-group-section]="'timepickerbutton'"
+                        >
+                            <ng-template #icon>
+                                @if (!decrementIconTemplate() && !_decrementIconTemplate()) {
+                                    <svg data-p-icon="chevron-down" [pBind]="ptm('pcDecrementButton')['icon']" />
+                                }
+                                <ng-template *ngTemplateOutlet="decrementIconTemplate() || _decrementIconTemplate()"></ng-template>
+                            </ng-template>
+                        </p-button>
+                    </div>
+                    @if (showSeconds()) {
+                        <div [class]="cx('separator')" [pBind]="ptm('separatorContainer')">
+                            <span [pBind]="ptm('separator')">{{ timeSeparator() }}</span>
+                        </div>
+                    }
+                    @if (showSeconds()) {
+                        <div [class]="cx('secondPicker')" [pBind]="ptm('secondPicker')">
+                            <p-button
+                                rounded
+                                variant="text"
+                                severity="secondary"
+                                [styleClass]="cx('pcIncrementButton')"
+                                (keydown)="onContainerButtonKeydown($event)"
+                                (keydown.enter)="incrementSecond($event)"
+                                (keydown.space)="incrementSecond($event)"
+                                (mousedown)="onTimePickerElementMouseDown($event, 2, 1)"
+                                (mouseup)="onTimePickerElementMouseUp($event)"
+                                (keyup.enter)="onTimePickerElementMouseUp($event)"
+                                (keyup.space)="onTimePickerElementMouseUp($event)"
+                                (mouseleave)="onTimePickerElementMouseLeave()"
+                                [ariaLabel]="getTranslation('nextSecond')"
+                                [pt]="ptm('pcIncrementButton')"
+                                [attr.data-pc-group-section]="'timepickerbutton'"
+                            >
+                                <ng-template #icon>
+                                    @if (!incrementIconTemplate() && !_incrementIconTemplate()) {
+                                        <svg data-p-icon="chevron-up" [pBind]="ptm('pcIncrementButton')['icon']" />
+                                    }
+                                    <ng-template *ngTemplateOutlet="incrementIconTemplate() || _incrementIconTemplate()"></ng-template>
+                                </ng-template>
+                            </p-button>
+                            <span [pBind]="ptm('second')">{{ currentSecond() < 10 ? '0' : '' }}{{ currentSecond() }}</span>
+                            <p-button
+                                rounded
+                                variant="text"
+                                severity="secondary"
+                                [styleClass]="cx('pcDecrementButton')"
+                                (keydown)="onContainerButtonKeydown($event)"
+                                (keydown.enter)="decrementSecond($event)"
+                                (keydown.space)="decrementSecond($event)"
+                                (mousedown)="onTimePickerElementMouseDown($event, 2, -1)"
+                                (mouseup)="onTimePickerElementMouseUp($event)"
+                                (keyup.enter)="onTimePickerElementMouseUp($event)"
+                                (keyup.space)="onTimePickerElementMouseUp($event)"
+                                (mouseleave)="onTimePickerElementMouseLeave()"
+                                [ariaLabel]="getTranslation('prevSecond')"
+                                [pt]="ptm('pcDecrementButton')"
+                                [attr.data-pc-group-section]="'timepickerbutton'"
+                            >
+                                <ng-template #icon>
+                                    @if (!decrementIconTemplate() && !_decrementIconTemplate()) {
+                                        <svg data-p-icon="chevron-down" [pBind]="ptm('pcDecrementButton')['icon']" />
+                                    }
+                                    <ng-template *ngTemplateOutlet="decrementIconTemplate() || _decrementIconTemplate()"></ng-template>
+                                </ng-template>
+                            </p-button>
+                        </div>
+                    }
+                    @if (hourFormat() == '12') {
+                        <div [class]="cx('separator')" [pBind]="ptm('separatorContainer')">
+                            <span [pBind]="ptm('separator')">{{ timeSeparator() }}</span>
+                        </div>
+                    }
+                    @if (hourFormat() == '12') {
+                        <div [class]="cx('ampmPicker')" [pBind]="ptm('ampmPicker')">
+                            <p-button
+                                text
+                                rounded
+                                severity="secondary"
+                                [styleClass]="cx('pcIncrementButton')"
+                                (keydown)="onContainerButtonKeydown($event)"
+                                (onClick)="toggleAMPM($event)"
+                                (keydown.enter)="toggleAMPM($event)"
+                                [ariaLabel]="getTranslation('am')"
+                                [pt]="ptm('pcIncrementButton')"
+                                [attr.data-pc-group-section]="'timepickerbutton'"
+                            >
+                                <ng-template #icon>
+                                    @if (!incrementIconTemplate() && !_incrementIconTemplate()) {
+                                        <svg data-p-icon="chevron-up" [pBind]="ptm('pcIncrementButton')['icon']" />
+                                    }
+                                    <ng-template *ngTemplateOutlet="incrementIconTemplate() || _incrementIconTemplate()"></ng-template>
+                                </ng-template>
+                            </p-button>
+                            <span [pBind]="ptm('ampm')">{{ getTranslation(pm() ? 'pm' : 'am') }}</span>
+                            <p-button
+                                text
+                                rounded
+                                severity="secondary"
+                                [styleClass]="cx('pcDecrementButton')"
+                                (keydown)="onContainerButtonKeydown($event)"
+                                (click)="toggleAMPM($event)"
+                                (keydown.enter)="toggleAMPM($event)"
+                                [ariaLabel]="getTranslation('pm')"
+                                [pt]="ptm('pcDecrementButton')"
+                                [attr.data-pc-group-section]="'timepickerbutton'"
+                            >
+                                <ng-template #icon>
+                                    @if (!decrementIconTemplate() && !_decrementIconTemplate()) {
+                                        <svg data-p-icon="chevron-down" [pBind]="ptm('pcDecrementButton')['icon']" />
+                                    }
+                                    <ng-template *ngTemplateOutlet="decrementIconTemplate() || _decrementIconTemplate()"></ng-template>
+                                </ng-template>
+                            </p-button>
+                        </div>
+                    }
+                </div>
+            }
+            @if (showButtonBar()) {
+                <div [class]="cx('buttonbar')" [pBind]="ptm('buttonbar')">
+                    @if (buttonBarTemplate() || _buttonBarTemplate()) {
+                        <ng-container *ngTemplateOutlet="buttonBarTemplate() || _buttonBarTemplate(); context: { todayCallback: onTodayButtonClick.bind(this), clearCallback: onClearButtonClick.bind(this) }"></ng-container>
+                    } @else {
+                        <p-button
+                            size="small"
+                            [styleClass]="cx('pcTodayButton')"
+                            [label]="getTranslation('today')"
+                            (keydown)="onContainerButtonKeydown($event)"
+                            (onClick)="onTodayButtonClick($event)"
+                            [ngClass]="todayButtonStyleClass()"
+                            severity="secondary"
+                            variant="text"
+                            size="small"
+                            [pt]="ptm('pcTodayButton')"
+                            [attr.data-pc-group-section]="'button'"
+                        />
+                        <p-button
+                            size="small"
+                            [styleClass]="cx('pcClearButton')"
+                            [label]="getTranslation('clear')"
+                            (keydown)="onContainerButtonKeydown($event)"
+                            (onClick)="onClearButtonClick($event)"
+                            [ngClass]="clearButtonStyleClass()"
+                            severity="secondary"
+                            variant="text"
+                            size="small"
+                            [pt]="ptm('pcClearButton')"
+                            [attr.data-pc-group-section]="'button'"
+                        />
+                    }
+                </div>
+            }
+        </ng-template>
     `,
     providers: [DATEPICKER_VALUE_ACCESSOR, DatePickerStyle, { provide: DATEPICKER_INSTANCE, useExisting: DatePicker }, { provide: PARENT_INSTANCE, useExisting: DatePicker }],
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -943,6 +997,11 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
      */
     motionOptions = input<MotionOptions | undefined>(undefined);
 
+    /**
+     * Presets listed next to the calendar when selectionMode is `range`: keys of built-in presets such as `today`, `last7Days` or `lastMonth`, and custom presets with a label and a range. Ignored in the single and multiple selection modes and with timeOnly. Below the calendar on screens narrower than 768px.
+     * @group Props
+     */
+    presets = input<(DateRangePresetKey | DateRangePreset)[] | null | undefined>();
     computedMotionOptions = computed<MotionOptions>(() => {
         return {
             ...this.ptm('motion'),
@@ -1019,6 +1078,13 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
      * @group Emits
      */
     readonly onShow = output<HTMLElement>();
+
+    /**
+     * Callback to invoke when a preset of the list is picked, after the value is set.
+     * @param {DatePickerPresetSelectEvent} event - Custom preset select event.
+     * @group Emits
+     */
+    readonly onPresetSelect = output<DatePickerPresetSelectEvent>();
 
     readonly inputfieldViewChild = viewChild<Nullable<ElementRef>>('inputfield');
 
@@ -1169,10 +1235,19 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
      */
     readonly buttonBarTemplate = contentChild<Nullable<TemplateRef<DatePickerButtonBarTemplateContext>>>('buttonbar', { descendants: false });
 
+    /**
+     * Custom content of a preset.
+     * @param {DatePickerPresetTemplateContext} context - preset context.
+     * @group Templates
+     */
+    readonly presetTemplate = contentChild<Nullable<TemplateRef<DatePickerPresetTemplateContext>>>('preset', { descendants: false });
+
+    readonly presetListViewChild = viewChild<ElementRef<HTMLUListElement>>('presetList');
+
     readonly _dateTemplate = computed<TemplateRef<DatePickerDateTemplateContext> | undefined>(
         () =>
             this.templates()
-                .filter((item) => !['decade', 'disabledDate', 'header', 'inputicon', 'buttonbar', 'previousicon', 'nexticon', 'triggericon', 'clearicon', 'decrementicon', 'incrementicon', 'footer'].includes(item.getType()))
+                .filter((item) => !['decade', 'disabledDate', 'header', 'inputicon', 'buttonbar', 'previousicon', 'nexticon', 'triggericon', 'clearicon', 'decrementicon', 'incrementicon', 'footer', 'preset'].includes(item.getType()))
                 .at(-1)?.template
     );
 
@@ -1281,6 +1356,195 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     _focusKey = signal<Nullable<string>>(null);
 
     private window: Window = this.document.defaultView as Window;
+
+    /******************** Presets ********************/
+
+    private readonly presetTranslationChange = toSignal(this.config.translationObserver, { initialValue: null });
+
+    /** The current day of the relative presets, read again each time the panel opens. */
+    readonly presetToday = signal(new Date());
+
+    readonly presetListFocused = signal(false);
+
+    readonly focusedPresetIndex = signal(-1);
+
+    readonly presetAnnouncement = signal('');
+
+    /** Whether the presets are rendered: range selection with at least one preset, and a calendar. */
+    readonly $presetsActive = computed(() => this.isRangeSelection() && !this.timeOnly() && this.presetOptions().length > 0);
+
+    /**
+     * The presets of the list, with their ranges computed for the current day and the first day of the week of the calendar.
+     * @group Props
+     */
+    readonly presetOptions = computed<DatePickerPresetOption[]>(() => {
+        const presets = this.presets();
+        if (!presets?.length || !this.isRangeSelection()) return [];
+        this.presetTranslationChange();
+        const firstDayOfWeek = Number(this.firstDayOfWeek() || this.config.getTranslation(TranslationKeys.FIRST_DAY_OF_WEEK) || 0);
+        return datePresetOptions(presets, {
+            labels: this.presetLabels(),
+            today: this.presetToday(),
+            firstDayOfWeek: Number.isInteger(firstDayOfWeek) ? firstDayOfWeek : 0,
+            minDate: this.minDate(),
+            maxDate: this.maxDate()
+        });
+    });
+
+    /**
+     * Key of the preset that matches the selected range, null when none matches.
+     * @group Props
+     */
+    readonly activePresetKey = computed<string | null>(() => {
+        const value = this.value();
+        if (!Array.isArray(value) || !value[0] || !value[1]) return null;
+        return this.presetOptions().find((option) => !option.disabled && dateRangeEquals(option.range, value))?.key ?? null;
+    });
+
+    private presetLabels(): Required<DatePresetsTranslation> {
+        const translated = this.config.getTranslation('datePresets') as DatePresetsTranslation | undefined;
+        const labels = { ...DATE_PRESETS_DEFAULT_TRANSLATION };
+        for (const [key, value] of Object.entries(translated ?? {})) {
+            if (typeof value === 'string' && value) labels[key as keyof DatePresetsTranslation] = value;
+        }
+        return labels;
+    }
+
+    presetLabel(key: keyof DatePresetsTranslation): string {
+        this.presetTranslationChange();
+        return this.presetLabels()[key];
+    }
+
+    presetId(index: number) {
+        return `${this.panelId}_preset_${index}`;
+    }
+
+    /**
+     * Selects a preset of the list by its key.
+     * @param key - key of the preset.
+     * @param event - browser event.
+     * @group Method
+     */
+    selectPreset(key: string, event?: Event) {
+        const index = this.presetOptions().findIndex((option) => option.key === key);
+        if (index > -1) this.pickPreset(this.presetOptions()[index], index, event);
+    }
+
+    onPresetListFocus() {
+        this.presetListFocused.set(true);
+        if (this.focusedPresetIndex() < 0) this.focusedPresetIndex.set(this.initialPresetIndex());
+    }
+
+    onPresetListBlur() {
+        this.presetListFocused.set(false);
+    }
+
+    onPresetListKeydown(event: KeyboardEvent) {
+        if (event.key === 'Tab') {
+            if (!this.inline()) this.trapFocus(event);
+            return;
+        }
+        if (event.key === 'Escape') {
+            if (!this.inline()) {
+                this.inputfieldViewChild()?.nativeElement.focus();
+                this.overlayVisible.set(false);
+                event.preventDefault();
+            }
+            return;
+        }
+        if (this.$disabled()) return;
+        const options = this.presetOptions();
+        const current = this.focusedPresetIndex();
+        const move = (from: number, step: number) => {
+            for (let index = from + step; index >= 0 && index < options.length; index += step) {
+                if (!options[index].disabled) return index;
+            }
+            return -1;
+        };
+        let next = -1;
+        switch (event.key) {
+            case 'ArrowDown':
+                next = move(current, 1);
+                break;
+            case 'ArrowUp':
+                next = move(current, -1);
+                break;
+            case 'Home':
+                next = move(-1, 1);
+                break;
+            case 'End':
+                next = move(options.length, -1);
+                break;
+            case 'Enter':
+            case ' ':
+                if (current > -1) this.pickPreset(options[current], current, event);
+                event.preventDefault();
+                return;
+            default:
+                return;
+        }
+        if (next > -1) {
+            this.focusedPresetIndex.set(next);
+            this.document.getElementById(this.presetId(next))?.scrollIntoView?.({ block: 'nearest' });
+        }
+        event.preventDefault();
+    }
+
+    onPresetClick(event: MouseEvent, preset: DatePickerPresetOption, index: number) {
+        this.presetListViewChild()?.nativeElement.focus();
+        this.pickPreset(preset, index, event);
+    }
+
+    private initialPresetIndex(): number {
+        const options = this.presetOptions();
+        const active = untracked(() => this.activePresetKey());
+        const index = options.findIndex((option) => option.key === active);
+        return index > -1 ? index : options.findIndex((option) => !option.disabled);
+    }
+
+    private pickPreset(preset: DatePickerPresetOption, index: number, event?: Event) {
+        if (preset.disabled || !preset.range || this.$disabled()) return;
+        this.focusedPresetIndex.set(index);
+        const range: DateRange = [new Date(preset.range[0]), new Date(preset.range[1])];
+        if (this.showTime()) range[1].setHours(23, 59, 0, 0);
+        this.updateModel(range);
+        this.updateInputfield();
+        this.showRange(range);
+        const speak = (date: Date) => this.formatDate(date, 'DD, d MM yy');
+        const message = this.presetLabel('presetSelectedMessage').split('{0}').join(speak(range[0])).split('{1}').join(speak(range[1])).split('{2}').join(preset.label);
+        // A repeated message is changed slightly so that screen readers read it again.
+        this.presetAnnouncement.set(message === this.presetAnnouncement() ? message + ' ' : message);
+        this.onSelect.emit(range[1]);
+        this.onPresetSelect.emit({ originalEvent: event, preset, value: range });
+        if (!this.inline() && this.hideOnDateTimeSelect()) {
+            this.hideOverlay();
+            if (this.mask()) this.disableModality();
+        }
+    }
+
+    /** Shows the months of a range: the last day on the last month, unless the first day would leave the view. */
+    private showRange(range: DateRange) {
+        const months = Math.max(1, this.numberOfMonths());
+        const first = Math.max(range[0].getFullYear() * 12 + range[0].getMonth(), range[1].getFullYear() * 12 + range[1].getMonth() - (months - 1));
+        this.currentView.set('date');
+        this.currentMonth.set(first % 12);
+        this.currentYear.set(Math.floor(first / 12));
+        this.createMonths(this.currentMonth(), this.currentYear());
+        if (this.showTime()) {
+            this.setCurrentHourPM(range[1].getHours());
+            this.currentMinute.set(range[1].getMinutes());
+            this.currentSecond.set(0);
+        }
+        if (this.inline()) {
+            afterNextRender(
+                () => {
+                    this.preventFocus.set(true);
+                    this.initFocusableCell();
+                },
+                { injector: this.injector }
+            );
+        }
+    }
 
     get iconButtonAriaLabel() {
         return this.iconAriaLabel() ? this.iconAriaLabel() : this.getTranslation('chooseDate');
@@ -3186,7 +3450,8 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
                 value.push(this.parseDateTime(token.trim()));
             }
         } else if (this.isRangeSelection()) {
-            let tokens = text.split(' ' + this.rangeSeparator() + ' ');
+            // the separator surrounded by spaces, or an en dash, an em dash, a hyphen between spaces or `to`
+            let tokens = dateRangeSplit(text, ' ' + this.rangeSeparator() + ' ');
             value = [];
             for (let i = 0; i < tokens.length; i++) {
                 value[i] = this.parseDateTime(tokens[i].trim());
@@ -3256,6 +3521,8 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
 
     showOverlay() {
         if (!this.overlayVisible()) {
+            this.presetToday.set(new Date());
+            this.focusedPresetIndex.set(-1);
             this.updateUI();
 
             if (!this.touchUI()) {

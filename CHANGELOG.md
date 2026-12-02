@@ -4,6 +4,16 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **datepicker:** range presets. In the `range` selection mode, the new `presets` input lists ranges next to the calendar, below it on screens narrower than 768px, in the popup and inline: the built-in `today`, `yesterday`, `last7Days`, `last30Days`, `last90Days`, `thisWeek`, `lastWeek`, `monthToDate`, `thisMonth`, `lastMonth`, `yearToDate`, `thisYear` and `lastYear`, computed when the panel opens with the first day of the week of the locale or `firstDayOfWeek`, and custom presets with a `label` and a `range` given as a pair of dates or a function, cut to `minDate` and `maxDate`. Picking one sets the value, shows its months, emits `onPresetSelect` and `onSelect`, and closes the popup like a range completed in the calendar. A listbox with the arrow keys, Home, End, Enter and Space, the preset that matches the value marked as selected, an announcement of the picked range, a `preset` template, the `content`, `presets`, `presetList`, `preset` and `main` pass-through keys and the new `presets` and `preset` design tokens in the four presets. Labels through the new `datePresets` key of the translation, shared with DateRangePicker. The presets are ignored in the single and multiple modes. A range can also be typed with an en dash, an em dash or `to` between the dates.
+
+### Deprecations
+
+- **daterangepicker:** `DateRangePicker` is deprecated, use DatePicker with `selectionMode="range"` and `presets`; it will be removed in 23. It keeps working and now shares the preset code of DatePicker (`DATE_RANGE_PRESET_KEYS`, `dateRangePresetRange` and the other helpers are also exported by `@exhaustive-ui/core/datepicker`), and its labels fall back to the `datePresets` translation.
+
 ## 22.14.0 (2026-12-02)
 
 ### Features

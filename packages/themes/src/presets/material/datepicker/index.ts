@@ -132,6 +132,33 @@ export const timePicker: DatePickerTokenSections.TimePicker = {
     buttonGap: '0.25rem'
 };
 
+export const presets: DatePickerTokenSections.Presets = {
+    minWidth: '9rem',
+    padding: '0',
+    gap: '0.75rem',
+    listGap: '{list.gap}',
+    borderColor: '{content.border.color}'
+};
+
+export const preset: DatePickerTokenSections.Preset = {
+    padding: '{list.option.padding}',
+    borderRadius: '{list.option.border.radius}',
+    color: '{list.option.color}',
+    focusBackground: '{list.option.focus.background}',
+    focusColor: '{list.option.focus.color}',
+    selectedBackground: '{list.option.selected.background}',
+    selectedColor: '{list.option.selected.color}',
+    selectedFocusBackground: '{list.option.selected.focus.background}',
+    selectedFocusColor: '{list.option.selected.focus.color}',
+    focusRing: {
+        width: '{focus.ring.width}',
+        style: '{focus.ring.style}',
+        color: '{focus.ring.color}',
+        offset: '{focus.ring.offset}',
+        shadow: '{focus.ring.shadow}'
+    }
+};
+
 export const colorScheme: DatePickerTokenSections.ColorScheme = {
     light: {
         dropdown: {
@@ -221,6 +248,8 @@ export default {
     year,
     buttonbar,
     timePicker,
+    presets,
+    preset,
     colorScheme,
     css
 } satisfies DatePickerDesignTokens;

@@ -27,7 +27,6 @@ import { OverlayOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/co
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
-import { DatePicker } from '@exhaustive-ui/core/datepicker';
 import { CalendarIcon, TimesIcon } from '@exhaustive-ui/core/icons';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { Overlay } from '@exhaustive-ui/core/overlay';
@@ -42,19 +41,8 @@ import type {
     DateRangePreset,
     DateRangePresetKey
 } from '@exhaustive-ui/core/types/daterangepicker';
-import {
-    DATE_RANGE_DEFAULT_PRESETS,
-    DATE_RANGE_PRESET_KEYS,
-    dateRangeEquals,
-    dateRangeFormatDate,
-    dateRangeFormatTime,
-    DateRangePickerNames,
-    dateRangeParseDate,
-    dateRangeParseTime,
-    dateRangePresetRange,
-    dateRangeSplit,
-    dateRangeStartOfDay
-} from './daterangepicker.utils';
+import { DatePicker, dateRangeFrom, datePresetOptions } from '@exhaustive-ui/core/datepicker';
+import { DATE_RANGE_DEFAULT_PRESETS, dateRangeEquals, dateRangeFormatDate, dateRangeFormatTime, DateRangePickerNames, dateRangeParseDate, dateRangeParseTime, dateRangeSplit, dateRangeStartOfDay } from './daterangepicker.utils';
 import { DateRangePickerStyle } from './style/daterangepickerstyle';
 
 export const DATERANGEPICKER_VALUE_ACCESSOR: any = {
@@ -102,23 +90,9 @@ const toTabindex = (value: unknown): number | undefined => {
     return isNaN(number) ? undefined : number;
 };
 
-const toDate = (value: unknown): Date | null => {
-    if (value === null || value === undefined || value === '') return null;
-    const date = value instanceof Date ? value : new Date(value as string | number);
-    return isNaN(date.getTime()) ? null : date;
-};
-
-/** A range written by a form or computed by a preset: two valid dates, the start not after the end. */
-const toRange = (value: unknown): DateRange | null => {
-    if (!Array.isArray(value) || value.length < 2) return null;
-    const start = toDate(value[0]);
-    const end = toDate(value[1]);
-    if (!start || !end) return null;
-    return start.getTime() <= end.getTime() ? [start, end] : [end, start];
-};
-
 /**
  * DateRangePicker selects a range of dates: two months side by side, a list of presets such as Today, Last 7 days or Last month next to them, and an input where the range can be typed. The value is a `[start, end]` pair of dates.
+ * @deprecated since 22.15.0, use DatePicker with selectionMode="range" and presets; removed in 23.
  * @group Components
  */
 @Component({
@@ -598,7 +572,12 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
 
     private readonly translation = toSignal(this.config.translationObserver, { initialValue: null });
 
-    readonly mergedLabels = computed<DateRangePickerLabels>(() => ({ ...DATERANGEPICKER_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /** The English defaults, then the `datePresets` translation shared with DatePicker, then the labels input. */
+    readonly mergedLabels = computed<DateRangePickerLabels>(() => {
+        this.translation();
+        const translated = Object.fromEntries(Object.entries(this.config.getTranslation('datePresets') ?? {}).filter(([, value]) => typeof value === 'string' && value)) as Partial<DateRangePickerLabels>;
+        return { ...DATERANGEPICKER_DEFAULT_LABELS, ...translated, ...(this.labels() ?? {}) };
+    });
 
     readonly names = computed<DateRangePickerNames>(() => {
         this.translation();
@@ -631,31 +610,7 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
         const presets = this.presets() ?? DATE_RANGE_DEFAULT_PRESETS;
         if (!presets.length) return [];
         const labels = this.mergedLabels();
-        const today = this.today();
-        const firstDayOfWeek = this.$firstDayOfWeek();
-        const options: DateRangePickerPresetOption[] = [];
-        const keys = new Set<string>();
-        for (const preset of presets) {
-            let key: string;
-            let label: string;
-            let range: DateRange | null;
-            let disabled = false;
-            if (typeof preset === 'string') {
-                if (!DATE_RANGE_PRESET_KEYS.includes(preset)) continue;
-                key = preset;
-                label = labels[preset];
-                range = dateRangePresetRange(preset, today, firstDayOfWeek);
-            } else {
-                key = preset.key || preset.label;
-                label = preset.label;
-                range = toRange(typeof preset.range === 'function' ? preset.range() : preset.range);
-                disabled = !!preset.disabled;
-            }
-            if (keys.has(key) || key === CUSTOM_KEY) continue;
-            keys.add(key);
-            range = range ? this.clamp(range) : null;
-            options.push({ key, label, range, disabled: disabled || !range, custom: false });
-        }
+        const options: DateRangePickerPresetOption[] = datePresetOptions(presets, { labels, today: this.today(), firstDayOfWeek: this.$firstDayOfWeek(), minDate: this.minDate(), maxDate: this.maxDate() });
         if (options.length && this.showCustomPreset()) {
             options.push({ key: CUSTOM_KEY, label: labels.custom, range: null, disabled: false, custom: true });
         }
@@ -970,7 +925,7 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
     /******************** Forms ********************/
 
     writeControlValue(value: any, setModelValue: (value: any) => void): void {
-        const range = toRange(value);
+        const range = dateRangeFrom(value);
         this.range.set(range);
         this.typedText.set(null);
         this.draft.set(range);
@@ -1094,14 +1049,6 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
         }
     }
 
-    private clamp(range: DateRange): DateRange | null {
-        const min = this.minDate() ? dateRangeStartOfDay(this.minDate()!) : null;
-        const max = this.maxDate() ? dateRangeStartOfDay(this.maxDate()!) : null;
-        const start = min && range[0].getTime() < min.getTime() ? min : range[0];
-        const end = max && dateRangeStartOfDay(range[1]).getTime() > max.getTime() ? max : range[1];
-        return dateRangeStartOfDay(start).getTime() <= dateRangeStartOfDay(end).getTime() ? [start, end] : null;
-    }
-
     private isSelectable(date: Date): boolean {
         const day = dateRangeStartOfDay(date).getTime();
         const min = this.minDate();
@@ -1143,6 +1090,9 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
     }
 }
 
+/**
+ * @deprecated since 22.15.0, use DatePicker with selectionMode="range" and presets; removed in 23.
+ */
 @NgModule({
     imports: [DateRangePicker, SharedModule],
     exports: [DateRangePicker, SharedModule]

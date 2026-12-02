@@ -557,6 +557,128 @@ export declare namespace DatePickerTokenSections {
         color?: string;
     }
 
+    interface Presets {
+        /**
+         * Min width of presets
+         *
+         * @designToken datepicker.presets.min.width
+         */
+        minWidth?: string;
+        /**
+         * Padding of presets
+         *
+         * @designToken datepicker.presets.padding
+         */
+        padding?: string;
+        /**
+         * Gap between the presets and the calendars
+         *
+         * @designToken datepicker.presets.gap
+         */
+        gap?: string;
+        /**
+         * Gap between the presets of the list
+         *
+         * @designToken datepicker.presets.list.gap
+         */
+        listGap?: string;
+        /**
+         * Border color between the presets and the calendars
+         *
+         * @designToken datepicker.presets.border.color
+         */
+        borderColor?: string;
+    }
+
+    interface Preset {
+        /**
+         * Padding of preset
+         *
+         * @designToken datepicker.preset.padding
+         */
+        padding?: string;
+        /**
+         * Border radius of preset
+         *
+         * @designToken datepicker.preset.border.radius
+         */
+        borderRadius?: string;
+        /**
+         * Color of preset
+         *
+         * @designToken datepicker.preset.color
+         */
+        color?: string;
+        /**
+         * Focus background of preset
+         *
+         * @designToken datepicker.preset.focus.background
+         */
+        focusBackground?: string;
+        /**
+         * Focus color of preset
+         *
+         * @designToken datepicker.preset.focus.color
+         */
+        focusColor?: string;
+        /**
+         * Selected background of preset
+         *
+         * @designToken datepicker.preset.selected.background
+         */
+        selectedBackground?: string;
+        /**
+         * Selected color of preset
+         *
+         * @designToken datepicker.preset.selected.color
+         */
+        selectedColor?: string;
+        /**
+         * Selected focus background of preset
+         *
+         * @designToken datepicker.preset.selected.focus.background
+         */
+        selectedFocusBackground?: string;
+        /**
+         * Selected focus color of preset
+         *
+         * @designToken datepicker.preset.selected.focus.color
+         */
+        selectedFocusColor?: string;
+        focusRing?: {
+            /**
+             * Focus ring width of preset
+             *
+             * @designToken datepicker.preset.focus.ring.width
+             */
+            width?: string;
+            /**
+             * Focus ring style of preset
+             *
+             * @designToken datepicker.preset.focus.ring.style
+             */
+            style?: string;
+            /**
+             * Focus ring color of preset
+             *
+             * @designToken datepicker.preset.focus.ring.color
+             */
+            color?: string;
+            /**
+             * Focus ring offset of preset
+             *
+             * @designToken datepicker.preset.focus.ring.offset
+             */
+            offset?: string;
+            /**
+             * Focus ring shadow of preset
+             *
+             * @designToken datepicker.preset.focus.ring.shadow
+             */
+            shadow?: string;
+        };
+    }
+
     /* Static Sections */
     type ColorScheme = CS<DatePickerDesignTokens>;
     type CSS = ExtendedCSS;
@@ -653,4 +775,12 @@ export interface DatePickerDesignTokens extends DesignTokens<DatePickerDesignTok
      * Used to pass tokens of the today section
      */
     today?: DatePickerTokenSections.Today;
+    /**
+     * Used to pass tokens of the presets section
+     */
+    presets?: DatePickerTokenSections.Presets;
+    /**
+     * Used to pass tokens of the preset section
+     */
+    preset?: DatePickerTokenSections.Preset;
 }

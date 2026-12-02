@@ -41,6 +41,26 @@ export interface DatePickerPassThroughOptions<I = unknown> {
      */
     panel?: PassThroughOption<HTMLDivElement, I>;
     /**
+     * Used to pass attributes to the container of the presets and of the calendars, rendered when there are presets.
+     */
+    content?: PassThroughOption<HTMLDivElement, I>;
+    /**
+     * Used to pass attributes to the container of the presets.
+     */
+    presets?: PassThroughOption<HTMLDivElement, I>;
+    /**
+     * Used to pass attributes to the list of the presets.
+     */
+    presetList?: PassThroughOption<HTMLUListElement, I>;
+    /**
+     * Used to pass attributes to a preset of the list.
+     */
+    preset?: PassThroughOption<HTMLLIElement, I>;
+    /**
+     * Used to pass attributes to the container of the calendars, the time picker and the button bar, rendered next to the presets.
+     */
+    main?: PassThroughOption<HTMLDivElement, I>;
+    /**
      * Used to pass attributes to the calendar container's DOM element.
      */
     calendarContainer?: PassThroughOption<HTMLDivElement, I>;
@@ -399,6 +419,11 @@ export interface DatePickerTemplates {
      * @param {Object} context - button bar template params.
      */
     buttonbar(context: DatePickerButtonBarTemplateContext): TemplateRef<DatePickerButtonBarTemplateContext>;
+    /**
+     * Custom content of a preset.
+     * @param {Object} context - preset context.
+     */
+    preset(context: DatePickerPresetTemplateContext): TemplateRef<DatePickerPresetTemplateContext>;
 }
 /**
  * Locale settings options.
@@ -522,4 +547,111 @@ export interface DatePickerMonthChangeEvent {
      * New year.
      */
     year?: number;
+}
+
+/**
+ * A date range: the first and the last day, both included.
+ * @group Types
+ */
+export type DateRange = [Date, Date];
+
+/**
+ * Keys of the built-in presets. The weeks start on the first day of the week of the locale, or on `firstDayOfWeek`.
+ * - `today`, `yesterday`
+ * - `last7Days`, `last30Days`, `last90Days`: the last days, today included.
+ * - `thisWeek`, `lastWeek`: the whole week.
+ * - `thisMonth`, `lastMonth`: the whole month.
+ * - `thisYear`, `lastYear`: the whole year.
+ * - `monthToDate`, `yearToDate`: from the first day of the month or of the year to today.
+ * @group Types
+ */
+export type DateRangePresetKey = 'today' | 'yesterday' | 'last7Days' | 'last30Days' | 'last90Days' | 'thisWeek' | 'lastWeek' | 'thisMonth' | 'lastMonth' | 'thisYear' | 'lastYear' | 'monthToDate' | 'yearToDate';
+
+/**
+ * A custom preset.
+ * @group Interface
+ */
+export interface DateRangePreset {
+    /**
+     * Unique key of the preset; the label is used when it is not set.
+     */
+    key?: string;
+    /**
+     * Text of the preset in the list.
+     */
+    label: string;
+    /**
+     * The range of the preset, or a function that computes it when the list opens and when it is picked.
+     */
+    range: DateRange | (() => DateRange);
+    /**
+     * Whether the preset cannot be picked.
+     */
+    disabled?: boolean;
+}
+
+/**
+ * A preset as listed by DatePicker, with its computed range.
+ * @group Interface
+ */
+export interface DatePickerPresetOption {
+    /**
+     * Unique key of the preset: the built-in key, or the key of a custom preset or its label.
+     */
+    key: string;
+    /**
+     * Text of the preset.
+     */
+    label: string;
+    /**
+     * Range of the preset, clamped to the minimum and maximum dates; null when it is out of them.
+     */
+    range: DateRange | null;
+    /**
+     * Whether the preset cannot be picked: disabled by its definition, or outside the minimum and maximum dates.
+     */
+    disabled: boolean;
+    /**
+     * Whether the item is the custom range item of DateRangePicker; always false in DatePicker.
+     */
+    custom: boolean;
+}
+
+/**
+ * Custom preset select event.
+ * @see {@link DatePicker.onPresetSelect}
+ * @group Events
+ */
+export interface DatePickerPresetSelectEvent {
+    /**
+     * Browser event.
+     */
+    originalEvent?: Event;
+    /**
+     * The picked preset.
+     */
+    preset: DatePickerPresetOption;
+    /**
+     * The range set by the preset.
+     */
+    value: DateRange;
+}
+
+/**
+ * Custom preset template context.
+ * @group Interface
+ */
+export interface DatePickerPresetTemplateContext {
+    /**
+     * The preset.
+     */
+    $implicit: DatePickerPresetOption;
+    /**
+     * Whether the preset matches the selected range.
+     */
+    active: boolean;
+    /**
+     * Whether the preset has the keyboard focus of the list.
+     */
+    focused: boolean;
 }

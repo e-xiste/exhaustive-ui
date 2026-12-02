@@ -21,6 +21,8 @@ declare const yearView: DatePickerTokenSections.YearView;
 declare const year: DatePickerTokenSections.Year;
 declare const buttonbar: DatePickerTokenSections.Buttonbar;
 declare const timePicker: DatePickerTokenSections.TimePicker;
+declare const presets: DatePickerTokenSections.Presets;
+declare const preset: DatePickerTokenSections.Preset;
 declare const colorScheme: DatePickerTokenSections.ColorScheme;
 declare const css: DatePickerTokenSections.CSS;
 declare const _default: {
@@ -42,8 +44,10 @@ declare const _default: {
     year: DatePickerTokenSections.Year;
     buttonbar: DatePickerTokenSections.Buttonbar;
     timePicker: DatePickerTokenSections.TimePicker;
+    presets: DatePickerTokenSections.Presets;
+    preset: DatePickerTokenSections.Preset;
     colorScheme: DatePickerTokenSections.ColorScheme;
     css: (options: StyleOptions) => string;
 };
 
-export { buttonbar, colorScheme, css, date, dayView, _default as default, dropdown, group, header, inputIcon, month, monthView, panel, root, selectMonth, selectYear, timePicker, title, weekDay, year, yearView };
+export { buttonbar, colorScheme, css, date, dayView, _default as default, dropdown, group, header, inputIcon, month, monthView, panel, preset, presets, root, selectMonth, selectYear, timePicker, title, weekDay, year, yearView };

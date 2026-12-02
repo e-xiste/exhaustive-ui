@@ -79,13 +79,6 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'A node-based flow editor for workflows and automations: custom nodes, drag to connect, pan, zoom and a minimap, all usable with the keyboard.'
     },
     {
-        id: 'daterangepicker',
-        name: 'DateRangePicker',
-        route: '/daterangepicker',
-        since: '22.14',
-        summary: 'Pick a date range from two months side by side or from presets like Last 7 days, or type it, with the active preset highlighted.'
-    },
-    {
         id: 'pdfviewer',
         name: 'PdfViewer',
         route: '/pdfviewer',

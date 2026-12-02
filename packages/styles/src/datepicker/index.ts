@@ -470,4 +470,93 @@ export const style = /*css*/ `
         border-start-end-radius: dt('datepicker.dropdown.border.radius');
         border-end-end-radius: dt('datepicker.dropdown.border.radius');
     }
+
+    .p-datepicker-content {
+        display: flex;
+        align-items: stretch;
+        gap: dt('datepicker.presets.gap');
+    }
+
+    .p-datepicker-presets {
+        flex: 0 0 auto;
+        min-width: dt('datepicker.presets.min.width');
+        padding-inline-end: dt('datepicker.presets.gap');
+        border-inline-end: 1px solid dt('datepicker.presets.border.color');
+    }
+
+    .p-datepicker-preset-list {
+        list-style-type: none;
+        margin: 0;
+        padding: dt('datepicker.presets.padding');
+        display: flex;
+        flex-direction: column;
+        gap: dt('datepicker.presets.list.gap');
+        outline: 0 none;
+    }
+
+    .p-datepicker-preset {
+        cursor: pointer;
+        white-space: nowrap;
+        padding: dt('datepicker.preset.padding');
+        border-radius: dt('datepicker.preset.border.radius');
+        color: dt('datepicker.preset.color');
+        background: transparent;
+        transition:
+            background dt('datepicker.transition.duration'),
+            color dt('datepicker.transition.duration'),
+            outline-color dt('datepicker.transition.duration');
+        outline-color: transparent;
+    }
+
+    .p-datepicker-preset:not(.p-datepicker-preset-active):not(.p-disabled):hover,
+    .p-datepicker-preset-focused {
+        background: dt('datepicker.preset.focus.background');
+        color: dt('datepicker.preset.focus.color');
+    }
+
+    .p-datepicker-preset-active {
+        background: dt('datepicker.preset.selected.background');
+        color: dt('datepicker.preset.selected.color');
+    }
+
+    .p-datepicker-preset-active.p-datepicker-preset-focused {
+        background: dt('datepicker.preset.selected.focus.background');
+        color: dt('datepicker.preset.selected.focus.color');
+    }
+
+    .p-datepicker-preset-list:focus-visible .p-datepicker-preset-focused {
+        box-shadow: dt('datepicker.preset.focus.ring.shadow');
+        outline: dt('datepicker.preset.focus.ring.width') dt('datepicker.preset.focus.ring.style') dt('datepicker.preset.focus.ring.color');
+        outline-offset: calc(-1 * dt('datepicker.preset.focus.ring.width'));
+    }
+
+    .p-datepicker-preset.p-disabled {
+        cursor: default;
+        opacity: dt('disabled.opacity');
+    }
+
+    .p-datepicker-main {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    @media (max-width: 767px) {
+        .p-datepicker-content {
+            flex-direction: column;
+        }
+
+        .p-datepicker-presets {
+            order: 1;
+            min-width: 0;
+            padding-inline-end: 0;
+            padding-block-start: dt('datepicker.presets.gap');
+            border-inline-end: 0 none;
+            border-block-start: 1px solid dt('datepicker.presets.border.color');
+        }
+
+        .p-datepicker-preset-list {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+    }
 `;

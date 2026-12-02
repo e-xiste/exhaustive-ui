@@ -44,6 +44,18 @@ const classes = {
             'p-datepicker-timeonly': instance.timeOnly()
         }
     ],
+    content: 'p-datepicker-content',
+    presets: 'p-datepicker-presets',
+    presetList: 'p-datepicker-preset-list',
+    preset: ({ preset, active, focused }) => [
+        'p-datepicker-preset',
+        {
+            'p-datepicker-preset-active': active,
+            'p-datepicker-preset-focused': focused,
+            'p-disabled': preset.disabled
+        }
+    ],
+    main: 'p-datepicker-main',
     calendarContainer: 'p-datepicker-calendar-container',
     calendar: 'p-datepicker-calendar',
     header: 'p-datepicker-header',
@@ -164,6 +176,26 @@ export enum DatePickerClasses {
      * Class name of the panel element
      */
     panel = 'p-datepicker-panel',
+    /**
+     * Class name of the container of the presets and of the calendars
+     */
+    content = 'p-datepicker-content',
+    /**
+     * Class name of the container of the presets
+     */
+    presets = 'p-datepicker-presets',
+    /**
+     * Class name of the list of the presets
+     */
+    presetList = 'p-datepicker-preset-list',
+    /**
+     * Class name of a preset
+     */
+    preset = 'p-datepicker-preset',
+    /**
+     * Class name of the container of the calendars next to the presets
+     */
+    main = 'p-datepicker-main',
     /**
      * Class name of the calendar container element
      */
