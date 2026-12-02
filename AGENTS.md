@@ -1,6 +1,6 @@
-# ExhaustiveUI 22.14.0: guide for AI coding agents
+# ExhaustiveUI 22.15.0: guide for AI coding agents
 
-This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.14.0), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
+This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.15.0), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
 
 ## Rules
 
@@ -79,7 +79,7 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [Dashboard Grid](https://exhaustive-ui.com/llms/cards/dashboardgrid.md): DashboardGrid lays out tiles on a grid.
 - [DataView](https://exhaustive-ui.com/llms/cards/dataview.md): DataView displays data in grid grid-cols-12 gap-4 or list layout with pagination and sorting features.
 - [DatePicker](https://exhaustive-ui.com/llms/cards/datepicker.md): DatePicker is an input component to select a date.
-- [DateRangePicker](https://exhaustive-ui.com/llms/cards/daterangepicker.md): DateRangePicker selects a range of dates: two months side by side, presets such as Today, Last 7 days or Last month next to them, and an input where the range can be typed.
+- [DateRangePicker](https://exhaustive-ui.com/llms/cards/daterangepicker.md): Deprecated, use DatePicker with presets.
 - [Diagram](https://exhaustive-ui.com/llms/cards/diagram.md): Diagram is a node-based flow editor for workflows, automations and pipelines: nodes drawn by your templates, connected by edges on a canvas that pans and zooms.
 - [Dialog](https://exhaustive-ui.com/llms/cards/dialog.md): Dialog is a container to display content in an overlay window.
 - [Divider](https://exhaustive-ui.com/llms/cards/divider.md): Divider is used to separate contents.

@@ -212,6 +212,72 @@ export class DatepickerRangeDemo {
 }
 ```
 
+## Range Presets
+
+In the range selection mode, the presets input lists ranges next to the calendar, below it on small screens. The built-in presets are today , yesterday , last7Days , last30Days , last90Days , thisWeek , lastWeek , monthToDate , thisMonth , lastMonth , yearToDate , thisYear and lastYear , listed in the order of the array. They are computed from the current day each time the panel opens, and the weeks start on the firstDayOfWeek of the locale or of the input of the same name, here Monday. Picking a preset sets the value, shows its months, emits onPresetSelect and onSelect with the last day, and closes the popup as a range completed in the calendar does. The preset that matches the value is highlighted. The presets are ignored in the single and multiple modes. Their labels come from the datePresets key of the locale .
+
+```typescript
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DatePickerModule, type DateRangePresetKey } from '@exhaustive-ui/core/datepicker';
+
+@Component({
+    template: `
+        <div class="card flex flex-wrap justify-center gap-4">
+            <p-date-picker [(ngModel)]="range" selectionMode="range" [presets]="presets" [firstDayOfWeek]="1" [showIcon]="true" ariaLabel="Period" />
+        </div>
+    `,
+    standalone: true,
+    imports: [FormsModule, DatePickerModule]
+})
+export class DatepickerPresetsDemo {
+    range: Date[] | undefined;
+
+    presets: DateRangePresetKey[] = ['today', 'yesterday', 'thisWeek', 'lastWeek', 'last30Days', 'monthToDate', 'lastMonth', 'yearToDate', 'lastYear'];
+}
+```
+
+## Custom Presets
+
+A custom preset has a label and a range : a pair of dates, or a function that computes them when the panel opens. Custom presets mix with the keys of the built-in ones, a key identifies them and disabled turns them off. The ranges are cut to minDate and maxDate , and a preset left out of them is disabled. The presets are displayed in the inline mode too, and a preset template customizes them.
+
+```typescript
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DatePickerModule, type DateRangePreset, type DateRangePresetKey } from '@exhaustive-ui/core/datepicker';
+
+@Component({
+    template: `
+        <div class="card flex justify-center">
+            <p-date-picker class="max-w-full" [(ngModel)]="range" selectionMode="range" [presets]="presets" [inline]="true" ariaLabel="Reporting period" />
+        </div>
+    `,
+    standalone: true,
+    imports: [FormsModule, DatePickerModule]
+})
+export class DatepickerCustompresetsDemo {
+    range: Date[] | undefined;
+
+    presets: (DateRangePresetKey | DateRangePreset)[] = [
+        'today',
+        { label: 'Next 7 days', range: () => [new Date(), this.addDays(new Date(), 6)] },
+        { key: 'thisQuarter', label: 'This quarter', range: () => this.quarter(0) },
+        { key: 'lastQuarter', label: 'Last quarter', range: () => this.quarter(-1) },
+        'thisYear'
+    ];
+
+    addDays(date: Date, days: number): Date {
+        return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+    }
+
+    quarter(offset: number): [Date, Date] {
+        const today = new Date();
+        const first = Math.floor(today.getMonth() / 3) * 3 + offset * 3;
+        return [new Date(today.getFullYear(), first, 1), new Date(today.getFullYear(), first + 3, 0)];
+    }
+}
+```
+
 ## Button Bar
 
 When showButtonBar is present, today and clear buttons are displayed at the footer. The content can be fully customized with the buttonbar template as well.
@@ -840,7 +906,7 @@ export class DatepickerSignalformsDemo {
 
 ## Accessibility
 
-Screen Reader Value to describe the component can either be provided via label tag combined with inputId prop or using aria-labelledby , aria-label props. The input element has combobox role in addition to aria-autocomplete as "none", aria-haspopup as "dialog" and aria-expanded attributes. The relation between the input and the popup is created with aria-controls attribute that refers to the id of the popup. The optional DatePicker button requires includes aria-haspopup , aria-expanded for states along with aria-controls to define the relation between the popup and the button. The value to read is retrieved from the chooseDate key of the aria property from the locale API. This label is also used for the aria-label of the popup as well. When there is a value selected, it is formatted and appended to the label to be able to notify users about the current value. Popup has a dialog role along with aria-modal and aria-label . The navigation buttons at the header has an aria-label retrieved from the prevYear , nextYear , prevMonth , nextMonth , prevDecade and nextDecade keys of the locale aria API. Similarly month picker button uses the chooseMonth and year picker button uses the chooseYear keys. Main date table uses grid role that contains th elements with col as the scope along with abbr tag resolving to the full name of the month. Each date cell has an aria-label referring to the full date value. Buttons at the footer utilize their readable labels as aria-label as well. Selected date also receives the aria-selected attribute. Timepicker spinner buttons get their labels for aria-label from the aria locale API using the prevHour , nextHour , prevMinute , nextMinute , prevSecond , nextSecond , am and pm keys. DatePicker also includes a hidden section that is only available to screen readers with aria-live as "polite". This element is updated when the selected date changes to instruct the user about the current date selected.
+Screen Reader Value to describe the component can either be provided via label tag combined with inputId prop or using aria-labelledby , aria-label props. The input element has combobox role in addition to aria-autocomplete as "none", aria-haspopup as "dialog" and aria-expanded attributes. The relation between the input and the popup is created with aria-controls attribute that refers to the id of the popup. The optional DatePicker button requires includes aria-haspopup , aria-expanded for states along with aria-controls to define the relation between the popup and the button. The value to read is retrieved from the chooseDate key of the aria property from the locale API. This label is also used for the aria-label of the popup as well. When there is a value selected, it is formatted and appended to the label to be able to notify users about the current value. Popup has a dialog role along with aria-modal and aria-label . The navigation buttons at the header has an aria-label retrieved from the prevYear , nextYear , prevMonth , nextMonth , prevDecade and nextDecade keys of the locale aria API. Similarly month picker button uses the chooseMonth and year picker button uses the chooseYear keys. Main date table uses grid role that contains th elements with col as the scope along with abbr tag resolving to the full name of the month. Each date cell has an aria-label referring to the full date value. Buttons at the footer utilize their readable labels as aria-label as well. Selected date also receives the aria-selected attribute. Timepicker spinner buttons get their labels for aria-label from the aria locale API using the prevHour , nextHour , prevMinute , nextMinute , prevSecond , nextSecond , am and pm keys. DatePicker also includes a hidden section that is only available to screen readers with aria-live as "polite". This element is updated when the selected date changes to instruct the user about the current date selected. The presets of the range mode are a listbox named by the presetsLabel key of the datePresets locale. The list is a single tab stop placed before the calendar; its options have the option role, aria-selected is true on the preset that matches the value, aria-disabled marks the presets that cannot be picked, and aria-activedescendant follows the preset focused with the keyboard. Picking a preset is announced through a polite live region with the presetSelectedMessage key, such as "Last 7 days: Thursday, 26 November 2026 to Wednesday, 2 December 2026".
 
 ## Date Picker
 
@@ -927,6 +993,9 @@ DatePicker is a form component to work with dates.
 | defaultDate | Date | - | Set the date to highlight on first opening if the field is blank. |
 | appendTo | any | 'self' | Target element to attach the overlay, valid values are "body" or a local ng-template variable of another element (note: use binding with brackets for template variables, e.g. [appendTo]="mydiv" for a div element having #mydiv as variable name). |
 | motionOptions | MotionOptions | - | The motion options. |
+| presets | (DateRangePresetKey \| DateRangePreset)[] | - | Presets listed next to the calendar when selectionMode is  `range` : keys of built-in presets such as  `today` ,  `last7Days`  or  `lastMonth` , and custom presets with a label and a range. Ignored in the single and multiple selection modes and with timeOnly. Below the calendar on screens narrower than 768px. |
+| presetOptions | Signal<DatePickerPresetOption[]> | - | The presets of the list, with their ranges computed for the current day and the first day of the week of the calendar. |
+| activePresetKey | Signal<string> | - | Key of the preset that matches the selected range, null when none matches. |
 
 ### Emits
 
@@ -944,6 +1013,7 @@ DatePicker is a form component to work with dates.
 | onYearChange | event: DatePickerYearChangeEvent | Callback to invoke when a year is changed using the navigators. |
 | onClickOutside | value: any | Callback to invoke when clicked outside of the date panel. |
 | onShow | value: HTMLElement | Callback to invoke when datepicker panel is shown. |
+| onPresetSelect | event: DatePickerPresetSelectEvent | Callback to invoke when a preset of the list is picked, after the value is set. |
 
 ### Templates
 
@@ -962,6 +1032,13 @@ DatePicker is a form component to work with dates.
 | incrementicon | TemplateRef<void> | Custom template for increment icon. |
 | inputicon | TemplateRef<DatePickerInputIconTemplateContext> | Custom template for input icon. |
 | buttonbar | TemplateRef<DatePickerButtonBarTemplateContext> | Custom template for button bar. |
+| preset | TemplateRef<DatePickerPresetTemplateContext> | Custom content of a preset. |
+
+### Methods
+
+| Name | Parameters | Return Type | Description |
+|------|------------|-------------|-------------|
+| selectPreset | key: string, event: Event | void | Selects a preset of the list by its key. |
 
 ## Pass Through Options
 
@@ -974,6 +1051,11 @@ DatePicker is a form component to work with dates.
 | inputIconContainer | PassThroughOption<HTMLSpanElement, I> | Used to pass attributes to the input icon container's DOM element. |
 | inputIcon | PassThroughOption<SVGElement, I> | Used to pass attributes to the input icon's DOM element. |
 | panel | PassThroughOption<HTMLDivElement, I> | Used to pass attributes to the panel's DOM element. |
+| content | PassThroughOption<HTMLDivElement, I> | Used to pass attributes to the container of the presets and of the calendars, rendered when there are presets. |
+| presets | PassThroughOption<HTMLDivElement, I> | Used to pass attributes to the container of the presets. |
+| presetList | PassThroughOption<HTMLUListElement, I> | Used to pass attributes to the list of the presets. |
+| preset | PassThroughOption<HTMLLIElement, I> | Used to pass attributes to a preset of the list. |
+| main | PassThroughOption<HTMLDivElement, I> | Used to pass attributes to the container of the calendars, the time picker and the button bar, rendered next to the presets. |
 | calendarContainer | PassThroughOption<HTMLDivElement, I> | Used to pass attributes to the calendar container's DOM element. |
 | calendar | PassThroughOption<HTMLDivElement, I> | Used to pass attributes to the calendar's DOM element. |
 | header | PassThroughOption<HTMLDivElement, I> | Used to pass attributes to the header's DOM element. |
@@ -1035,6 +1117,11 @@ DatePicker is a form component to work with dates.
 | p-datepicker-input-icon-container | Class name of the input icon container element |
 | p-datepicker-input-icon | Class name of the input icon element |
 | p-datepicker-panel | Class name of the panel element |
+| p-datepicker-content | Class name of the container of the presets and of the calendars |
+| p-datepicker-presets | Class name of the container of the presets |
+| p-datepicker-preset-list | Class name of the list of the presets |
+| p-datepicker-preset | Class name of a preset |
+| p-datepicker-main | Class name of the container of the calendars next to the presets |
 | p-datepicker-calendar-container | Class name of the calendar container element |
 | p-datepicker-calendar | Class name of the calendar element |
 | p-datepicker-header | Class name of the header element |
@@ -1151,4 +1238,23 @@ DatePicker is a form component to work with dates.
 | datepicker.time.picker.button.gap | --p-datepicker-time-picker-button-gap | Button gap of time picker |
 | datepicker.today.background | --p-datepicker-today-background | Background of today |
 | datepicker.today.color | --p-datepicker-today-color | Color of today |
+| datepicker.presets.min.width | --p-datepicker-presets-min-width | Min width of presets |
+| datepicker.presets.padding | --p-datepicker-presets-padding | Padding of presets |
+| datepicker.presets.gap | --p-datepicker-presets-gap | Gap between the presets and the calendars |
+| datepicker.presets.list.gap | --p-datepicker-presets-list-gap | Gap between the presets of the list |
+| datepicker.presets.border.color | --p-datepicker-presets-border-color | Border color between the presets and the calendars |
+| datepicker.preset.padding | --p-datepicker-preset-padding | Padding of preset |
+| datepicker.preset.border.radius | --p-datepicker-preset-border-radius | Border radius of preset |
+| datepicker.preset.color | --p-datepicker-preset-color | Color of preset |
+| datepicker.preset.focus.background | --p-datepicker-preset-focus-background | Focus background of preset |
+| datepicker.preset.focus.color | --p-datepicker-preset-focus-color | Focus color of preset |
+| datepicker.preset.selected.background | --p-datepicker-preset-selected-background | Selected background of preset |
+| datepicker.preset.selected.color | --p-datepicker-preset-selected-color | Selected color of preset |
+| datepicker.preset.selected.focus.background | --p-datepicker-preset-selected-focus-background | Selected focus background of preset |
+| datepicker.preset.selected.focus.color | --p-datepicker-preset-selected-focus-color | Selected focus color of preset |
+| datepicker.preset.focus.ring.width | --p-datepicker-preset-focus-ring-width | Focus ring width of preset |
+| datepicker.preset.focus.ring.style | --p-datepicker-preset-focus-ring-style | Focus ring style of preset |
+| datepicker.preset.focus.ring.color | --p-datepicker-preset-focus-ring-color | Focus ring color of preset |
+| datepicker.preset.focus.ring.offset | --p-datepicker-preset-focus-ring-offset | Focus ring offset of preset |
+| datepicker.preset.focus.ring.shadow | --p-datepicker-preset-focus-ring-shadow | Focus ring shadow of preset |
 

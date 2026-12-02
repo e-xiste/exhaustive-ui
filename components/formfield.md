@@ -1,6 +1,6 @@
 # Angular FormField Component
 
-FormField gives any control a label, a hint and error messages, wired for screen readers without an id to write. It reads the errors of Reactive forms, template-driven forms and Signal Forms, turns their keys into localized messages, marks required fields and counts characters, in a vertical or horizontal layout.
+FormField gives any control a label, a hint and error messages, wired for screen readers without an id to write. It reads the errors of Reactive forms, template-driven forms and Signal Forms, turns their keys into localized messages, marks required fields and counts characters, with the label above, beside or inside the field.
 
 ## Basic
 
@@ -380,6 +380,81 @@ export class FormfieldHorizontalDemo {
 }
 ```
 
+## Label Variants
+
+variant sets where the label goes. With top , the default, it is above the control. With over , in and on , it sits in the empty field and moves up when the control is focused, filled or has a placeholder, with the look of FloatLabel: over the field, inside it or on its border. With ifta , it stays inside the field, above the value, with the look of IftaLabel. The hint, the errors and the counter stay under the control, and the label keeps its id and its for , so screen readers read the field the same way. provideFormFieldVariant('over') sets the variant of every field below an injector. The label goes inside text fields and the controls that look like one: InputText, Textarea, Password, InputMask, InputNumber, DatePicker, Select, MultiSelect, AutoComplete, CascadeSelect, TreeSelect, InputChips and Mention. It stays above the controls that have no room for it inside, whatever the variant: Checkbox, RadioButton, ToggleSwitch, Listbox, Slider, Knob, ColorPicker, InputOtp, PhoneInput, an InputGroup, an editor, and groups of checkboxes or radio buttons. The in-field variants ignore layout .
+
+```typescript
+import { Component } from '@angular/core';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { DatePickerModule } from '@exhaustive-ui/core/datepicker';
+import { FormFieldModule, FormFieldVariant } from '@exhaustive-ui/core/formfield';
+import { InputNumberModule } from '@exhaustive-ui/core/inputnumber';
+import { InputTextModule } from '@exhaustive-ui/core/inputtext';
+import { SelectModule } from '@exhaustive-ui/core/select';
+import { SelectButtonModule } from '@exhaustive-ui/core/selectbutton';
+import { TextareaModule } from '@exhaustive-ui/core/textarea';
+
+@Component({
+    template: `
+        <div class="card flex flex-col items-center gap-6">
+            <p-select-button [options]="variants" [(ngModel)]="variant" [ngModelOptions]="{ standalone: true }" optionLabel="label" optionValue="value" [allowEmpty]="false" ariaLabelledBy="label-variant-title" />
+            <span id="label-variant-title" class="sr-only">Label variant</span>
+            <form [formGroup]="bookingForm" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 w-full md:w-[40rem]">
+                <p-form-field label="Full name" hint="As on your passport." [variant]="variant">
+                    <input pInputText formControlName="name" autocomplete="name" class="w-full" />
+                </p-form-field>
+                <p-form-field label="Email" showErrors="always" [variant]="variant">
+                    <input pInputText formControlName="email" type="email" autocomplete="email" class="w-full" />
+                </p-form-field>
+                <p-form-field label="Room" [variant]="variant">
+                    <p-select formControlName="room" [options]="rooms" [showClear]="true" class="w-full" />
+                </p-form-field>
+                <p-form-field label="Arrival" [variant]="variant">
+                    <p-date-picker formControlName="arrival" [showIcon]="true" fluid />
+                </p-form-field>
+                <p-form-field label="Guests" [variant]="variant">
+                    <p-input-number formControlName="guests" [min]="1" [max]="6" fluid />
+                </p-form-field>
+                <p-form-field label="Country" [variant]="variant">
+                    <p-select formControlName="country" [options]="countries" placeholder="Select a country" class="w-full" />
+                </p-form-field>
+                <p-form-field label="Requests" [variant]="variant" class="md:col-span-2">
+                    <textarea pTextarea formControlName="requests" rows="3" class="w-full"></textarea>
+                </p-form-field>
+            </form>
+        </div>
+    `,
+    standalone: true,
+    imports: [FormsModule, ReactiveFormsModule, FormFieldModule, InputTextModule, SelectModule, SelectButtonModule, DatePickerModule, InputNumberModule, TextareaModule]
+})
+export class FormfieldLabelvariantsDemo {
+    variant: FormFieldVariant = 'over';
+
+    variants: { label: string; value: FormFieldVariant }[] = [
+        { label: 'Top', value: 'top' },
+        { label: 'Over', value: 'over' },
+        { label: 'In', value: 'in' },
+        { label: 'On', value: 'on' },
+        { label: 'Ifta', value: 'ifta' }
+    ];
+
+    rooms = ['Single', 'Double', 'Suite'];
+
+    countries = ['Canada', 'France', 'Germany', 'Japan', 'United States'];
+
+    bookingForm = new FormGroup({
+        name: new FormControl('', Validators.required),
+        email: new FormControl('ada@', [Validators.required, Validators.email]),
+        room: new FormControl<string | null>('Double'),
+        arrival: new FormControl<Date | null>(null),
+        guests: new FormControl<number | null>(2),
+        country: new FormControl<string | null>(null),
+        requests: new FormControl('')
+    });
+}
+```
+
 ## With Other Inputs
 
 FormField works with every control of the library. A native field, such as the input of a DatePicker or an InputNumber, is labelled with for ; a composite one, such as the combobox of a Select, with aria-labelledby , and clicking the label focuses it. Several checkboxes or radio buttons become a group or a radiogroup named by the label, each option keeping its own label. When the control is not the first field of the content, mark it with pFormFieldControl .
@@ -533,7 +608,7 @@ export class FormfieldSizeDemo {
 
 ## Accessibility
 
-Screen Reader FormField writes the attributes that tie a control to its texts, on the focusable element of the control, and keeps the ones the control or your template already has. With no id to write: The control gets an id when it has none. A native field, such as an input, a textarea or the input of a DatePicker, InputNumber or MultiSelect, is named by the label element through for . A composite control, such as the combobox of a Select, gets aria-labelledby pointing to the label, unless it already has one; clicking the label focuses it. Several checkboxes or radio buttons are wrapped in an element with the group or radiogroup role, named by the label and described by the hint and the errors, while each option keeps its own label. A radiogroup gets aria-required and aria-invalid ; a group of checkboxes, which cannot have them, gets a hidden "required" text in its name. aria-describedby lists the hint, the pFormFieldHint elements, the errors while they are shown and the character limit, after the ids the control already had. aria-invalid is set while an error is shown, not before, so a field is not read as invalid before the user filled it in. aria-required is set on a required control; the asterisk is hidden from screen readers, so "required" is not read twice. The errors are in a polite live region that stays in the page, without the alert role: a new error is read once, after what the screen reader is saying, and again with the description of the control when it is focused. The icon of an error is hidden, and the text, not only the color, tells the error. The visible character counter is hidden; the limit is read with the control, and the characters remaining are announced once the user pauses typing. The texts are translated with the labels input or the fieldRequired , fieldOptional , characterLimit , charactersRemaining and charactersOver keys of the aria translation; the error messages with formErrors , provideFormFieldMessages or errorMessages . When the control is not the one FormField finds, the first field of the content, mark it with pFormFieldControl ; a control of your own can provide FORM_FIELD_CONTROL to give its focusable element.
+Screen Reader FormField writes the attributes that tie a control to its texts, on the focusable element of the control, and keeps the ones the control or your template already has. With no id to write: The control gets an id when it has none. A native field, such as an input, a textarea or the input of a DatePicker, InputNumber or MultiSelect, is named by the label element through for . A composite control, such as the combobox of a Select, gets aria-labelledby pointing to the label, unless it already has one; clicking the label focuses it. Several checkboxes or radio buttons are wrapped in an element with the group or radiogroup role, named by the label and described by the hint and the errors, while each option keeps its own label. A radiogroup gets aria-required and aria-invalid ; a group of checkboxes, which cannot have them, gets a hidden "required" text in its name. aria-describedby lists the hint, the pFormFieldHint elements, the errors while they are shown and the character limit, after the ids the control already had. aria-invalid is set while an error is shown, not before, so a field is not read as invalid before the user filled it in. aria-required is set on a required control; the asterisk is hidden from screen readers, so "required" is not read twice. The errors are in a polite live region that stays in the page, without the alert role: a new error is read once, after what the screen reader is saying, and again with the description of the control when it is focused. The icon of an error is hidden, and the text, not only the color, tells the error. With a label inside the field, the over , in , on and ifta variants, the label is the same element with the same id, still tied to the control with for or aria-labelledby , and it comes after the control in the page; it stays visible while the field is filled, so the visible name always matches the accessible name. It does not catch clicks, which reach the control under it. A floating label moves up as soon as the control has a placeholder, so they never overlap. The visible character counter is hidden; the limit is read with the control, and the characters remaining are announced once the user pauses typing. The texts are translated with the labels input or the fieldRequired , fieldOptional , characterLimit , charactersRemaining and charactersOver keys of the aria translation; the error messages with formErrors , provideFormFieldMessages or errorMessages . When the control is not the one FormField finds, the first field of the content, mark it with pFormFieldControl ; a control of your own can provide FORM_FIELD_CONTROL to give its focusable element.
 
 ## Pass Through Options
 
@@ -566,6 +641,10 @@ Screen Reader FormField writes the attributes that tie a control to its texts, o
 | p-formfield-horizontal | Class name of the root element in the horizontal layout |
 | p-formfield-invalid | Class name of the root element while an error is shown |
 | p-formfield-disabled | Class name of the root element when the control is disabled |
+| p-formfield-label-over | Class name of the root element when the label floats over the control (variant 'over') |
+| p-formfield-label-in | Class name of the root element when the label floats inside the control (variant 'in') |
+| p-formfield-label-on | Class name of the root element when the label floats on the border of the control (variant 'on') |
+| p-formfield-label-ifta | Class name of the root element when the label is inside the control, above the value (variant 'ifta') |
 | p-formfield-label-container | Class name of the element that holds the label |
 | p-formfield-label | Class name of the label element |
 | p-formfield-required | Class name of the required asterisk |

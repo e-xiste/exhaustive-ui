@@ -1,6 +1,10 @@
 # Angular DateRangePicker Component
 
-DateRangePicker selects a range of dates: two months side by side, presets such as Today, Last 7 days or Last month next to them, and an input where the range can be typed. The presets follow the first day of the week of the locale, the active one is highlighted, custom presets can be added, and the value is a [start, end] pair of dates for template-driven, reactive and Signal Forms.
+Deprecated, use DatePicker with presets. DateRangePicker selects a range of dates: two months side by side, presets such as Today, Last 7 days or Last month next to them, and an input where the range can be typed. The presets follow the first day of the week of the locale, the active one is highlighted, custom presets can be added, and the value is a [start, end] pair of dates for template-driven, reactive and Signal Forms.
+
+## Deprecated
+
+DateRangePicker is deprecated since 22.15.0 and will be removed in 23. Use DatePicker with selectionMode="range" and the presets input instead, as shown in the Presets section of DatePicker : it takes the same preset keys and custom presets, and the datePresets key of the locale translates both components. DateRangePicker keeps working until then.
 
 ## Basic
 
