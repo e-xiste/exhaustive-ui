@@ -219,6 +219,9 @@ export * as PanelMenuStyle from '@exhaustive-ui/styles/panelmenu';
 // Password
 export * as PasswordStyle from '@exhaustive-ui/styles/password';
 
+// PdfViewer
+export * as PdfViewerStyle from '@exhaustive-ui/styles/pdfviewer';
+
 // PhoneInput
 export * as PhoneInputStyle from '@exhaustive-ui/styles/phoneinput';
 

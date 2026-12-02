@@ -58,6 +58,7 @@ const COMPONENT_NAME_MAP = {
     menubar: 'Menubar',
     megamenu: 'MegaMenu',
     panelmenu: 'PanelMenu',
+    pdfviewer: 'PdfViewer',
     tabmenu: 'TabMenu',
     confirmdialog: 'ConfirmDialog',
     confirmpopup: 'ConfirmPopup',
@@ -349,7 +350,9 @@ function toHyphenatedName(name) {
         phoneinput: 'phone-input',
         signaturepad: 'signature-pad',
         speechtotextbutton: 'speech-to-text-button',
-        stampdesigner: 'stamp-designer'
+        stampdesigner: 'stamp-designer',
+        pdfviewer: 'pdf-viewer',
+        signaturepad: 'signature-pad'
     };
     return compounds[name.toLowerCase()] || name;
 }

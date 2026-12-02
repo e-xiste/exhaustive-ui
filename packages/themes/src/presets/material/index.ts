@@ -70,6 +70,7 @@ import orderlist from '@exhaustive-ui/themes/material/orderlist';
 import organizationchart from '@exhaustive-ui/themes/material/organizationchart';
 import overlaybadge from '@exhaustive-ui/themes/material/overlaybadge';
 import paginator from '@exhaustive-ui/themes/material/paginator';
+import pdfviewer from '@exhaustive-ui/themes/material/pdfviewer';
 import panel from '@exhaustive-ui/themes/material/panel';
 import panelmenu from '@exhaustive-ui/themes/material/panelmenu';
 import password from '@exhaustive-ui/themes/material/password';
@@ -190,6 +191,7 @@ export default {
         overlaybadge,
         popover,
         paginator,
+        pdfviewer,
         password,
         panel,
         panelmenu,

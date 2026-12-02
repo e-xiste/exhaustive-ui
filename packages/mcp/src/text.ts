@@ -134,6 +134,8 @@ const SYNONYMS: Record<string, string[]> = {
     location: ['map', 'geo'],
     openstreetmap: ['map', 'osm'],
     osm: ['map', 'openstreetmap'],
+    pdf: ['pdfviewer'],
+    pdfjs: ['pdfviewer', 'pdf'],
     phone: ['phoneinput', 'telephone', 'tel'],
     query: ['filterbuilder', 'filter'],
     conditions: ['filterbuilder', 'filter'],

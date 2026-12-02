@@ -86,6 +86,13 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'Pick a date range from two months side by side or from presets like Last 7 days, or type it, with the active preset highlighted.'
     },
     {
+        id: 'pdfviewer',
+        name: 'PdfViewer',
+        route: '/pdfviewer',
+        since: '22.14',
+        summary: 'PDF documents in the page with pdf.js: pages drawn on demand, searchable text for screen readers, zoom, rotation and protected files.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

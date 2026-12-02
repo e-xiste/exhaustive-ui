@@ -71,6 +71,7 @@ import orderlist from '@exhaustive-ui/themes/aura/orderlist';
 import organizationchart from '@exhaustive-ui/themes/aura/organizationchart';
 import overlaybadge from '@exhaustive-ui/themes/aura/overlaybadge';
 import paginator from '@exhaustive-ui/themes/aura/paginator';
+import pdfviewer from '@exhaustive-ui/themes/aura/pdfviewer';
 import panel from '@exhaustive-ui/themes/aura/panel';
 import panelmenu from '@exhaustive-ui/themes/aura/panelmenu';
 import password from '@exhaustive-ui/themes/aura/password';
@@ -190,6 +191,7 @@ export default {
         organizationchart,
         overlaybadge,
         paginator,
+        pdfviewer,
         panel,
         panelmenu,
         password,

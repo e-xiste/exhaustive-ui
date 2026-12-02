@@ -82,6 +82,7 @@ export interface Tokens {
     panel: TokenMetaData;
     panelmenu: TokenMetaData;
     password: TokenMetaData;
+    pdfviewer: TokenMetaData;
     phoneinput: TokenMetaData;
     picklist: TokenMetaData;
     popover: TokenMetaData;
@@ -15306,6 +15307,539 @@ export default {
                 token: 'password.strength.strong.background',
                 variable: '--p-password-strength-strong-background',
                 description: 'Strong background of strength'
+            }
+        ]
+    },
+    pdfviewer: {
+        description: 'PdfViewer Design Tokens',
+        tokens: [
+            {
+                name: 'pdfviewer.root.background',
+                token: 'pdfviewer.background',
+                variable: '--p-pdfviewer-background',
+                description: 'Background of the component'
+            },
+            {
+                name: 'pdfviewer.root.color',
+                token: 'pdfviewer.color',
+                variable: '--p-pdfviewer-color',
+                description: 'Text color'
+            },
+            {
+                name: 'pdfviewer.root.borderColor',
+                token: 'pdfviewer.border.color',
+                variable: '--p-pdfviewer-border-color',
+                description: 'Border color'
+            },
+            {
+                name: 'pdfviewer.root.borderRadius',
+                token: 'pdfviewer.border.radius',
+                variable: '--p-pdfviewer-border-radius',
+                description: 'Border radius'
+            },
+            {
+                name: 'pdfviewer.root.height',
+                token: 'pdfviewer.height',
+                variable: '--p-pdfviewer-height',
+                description: 'Height of the viewer'
+            },
+            {
+                name: 'pdfviewer.root.transitionDuration',
+                token: 'pdfviewer.transition.duration',
+                variable: '--p-pdfviewer-transition-duration',
+                description: 'Duration of the transitions'
+            },
+            {
+                name: 'pdfviewer.toolbar.background',
+                token: 'pdfviewer.toolbar.background',
+                variable: '--p-pdfviewer-toolbar-background',
+                description: 'Background of the toolbar'
+            },
+            {
+                name: 'pdfviewer.toolbar.borderColor',
+                token: 'pdfviewer.toolbar.border.color',
+                variable: '--p-pdfviewer-toolbar-border-color',
+                description: 'Border color below the toolbar'
+            },
+            {
+                name: 'pdfviewer.toolbar.padding',
+                token: 'pdfviewer.toolbar.padding',
+                variable: '--p-pdfviewer-toolbar-padding',
+                description: 'Padding of the toolbar'
+            },
+            {
+                name: 'pdfviewer.toolbar.gap',
+                token: 'pdfviewer.toolbar.gap',
+                variable: '--p-pdfviewer-toolbar-gap',
+                description: 'Space between the groups of controls'
+            },
+            {
+                name: 'pdfviewer.toolbar.groupGap',
+                token: 'pdfviewer.toolbar.group.gap',
+                variable: '--p-pdfviewer-toolbar-group-gap',
+                description: 'Space between the controls of a group'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.color',
+                token: 'pdfviewer.toolbar.button.color',
+                variable: '--p-pdfviewer-toolbar-button-color',
+                description: 'Color of the toolbar buttons'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.hoverColor',
+                token: 'pdfviewer.toolbar.button.hover.color',
+                variable: '--p-pdfviewer-toolbar-button-hover-color',
+                description: 'Color of the toolbar buttons on hover'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.hoverBackground',
+                token: 'pdfviewer.toolbar.button.hover.background',
+                variable: '--p-pdfviewer-toolbar-button-hover-background',
+                description: 'Background of the toolbar buttons on hover'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.pressedColor',
+                token: 'pdfviewer.toolbar.button.pressed.color',
+                variable: '--p-pdfviewer-toolbar-button-pressed-color',
+                description: 'Color of a pressed toolbar button'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.pressedBackground',
+                token: 'pdfviewer.toolbar.button.pressed.background',
+                variable: '--p-pdfviewer-toolbar-button-pressed-background',
+                description: 'Background of a pressed toolbar button'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.size',
+                token: 'pdfviewer.toolbar.button.size',
+                variable: '--p-pdfviewer-toolbar-button-size',
+                description: 'Width and height of the toolbar buttons'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.iconSize',
+                token: 'pdfviewer.toolbar.button.icon.size',
+                variable: '--p-pdfviewer-toolbar-button-icon-size',
+                description: 'Size of the icons of the toolbar buttons'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.borderRadius',
+                token: 'pdfviewer.toolbar.button.border.radius',
+                variable: '--p-pdfviewer-toolbar-button-border-radius',
+                description: 'Border radius of the toolbar buttons'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.disabledOpacity',
+                token: 'pdfviewer.toolbar.button.disabled.opacity',
+                variable: '--p-pdfviewer-toolbar-button-disabled-opacity',
+                description: 'Opacity of the disabled toolbar buttons'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.focusRing.width',
+                token: 'pdfviewer.toolbar.button.focus.ring.width',
+                variable: '--p-pdfviewer-toolbar-button-focus-ring-width',
+                description: 'Focus ring width of the toolbar buttons'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.focusRing.style',
+                token: 'pdfviewer.toolbar.button.focus.ring.style',
+                variable: '--p-pdfviewer-toolbar-button-focus-ring-style',
+                description: 'Focus ring style of the toolbar buttons'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.focusRing.color',
+                token: 'pdfviewer.toolbar.button.focus.ring.color',
+                variable: '--p-pdfviewer-toolbar-button-focus-ring-color',
+                description: 'Focus ring color of the toolbar buttons'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.focusRing.offset',
+                token: 'pdfviewer.toolbar.button.focus.ring.offset',
+                variable: '--p-pdfviewer-toolbar-button-focus-ring-offset',
+                description: 'Focus ring offset of the toolbar buttons'
+            },
+            {
+                name: 'pdfviewer.toolbarButton.focusRing.shadow',
+                token: 'pdfviewer.toolbar.button.focus.ring.shadow',
+                variable: '--p-pdfviewer-toolbar-button-focus-ring-shadow',
+                description: 'Focus ring shadow of the toolbar buttons'
+            },
+            {
+                name: 'pdfviewer.field.background',
+                token: 'pdfviewer.field.background',
+                variable: '--p-pdfviewer-field-background',
+                description: 'Background of the page input, the zoom select and the search input'
+            },
+            {
+                name: 'pdfviewer.field.color',
+                token: 'pdfviewer.field.color',
+                variable: '--p-pdfviewer-field-color',
+                description: 'Text color of the fields'
+            },
+            {
+                name: 'pdfviewer.field.borderColor',
+                token: 'pdfviewer.field.border.color',
+                variable: '--p-pdfviewer-field-border-color',
+                description: 'Border color of the fields'
+            },
+            {
+                name: 'pdfviewer.field.hoverBorderColor',
+                token: 'pdfviewer.field.hover.border.color',
+                variable: '--p-pdfviewer-field-hover-border-color',
+                description: 'Border color of the fields on hover'
+            },
+            {
+                name: 'pdfviewer.field.focusBorderColor',
+                token: 'pdfviewer.field.focus.border.color',
+                variable: '--p-pdfviewer-field-focus-border-color',
+                description: 'Border color of the focused fields'
+            },
+            {
+                name: 'pdfviewer.field.placeholderColor',
+                token: 'pdfviewer.field.placeholder.color',
+                variable: '--p-pdfviewer-field-placeholder-color',
+                description: 'Placeholder color of the fields'
+            },
+            {
+                name: 'pdfviewer.field.borderRadius',
+                token: 'pdfviewer.field.border.radius',
+                variable: '--p-pdfviewer-field-border-radius',
+                description: 'Border radius of the fields'
+            },
+            {
+                name: 'pdfviewer.field.padding',
+                token: 'pdfviewer.field.padding',
+                variable: '--p-pdfviewer-field-padding',
+                description: 'Padding of the fields'
+            },
+            {
+                name: 'pdfviewer.field.fontSize',
+                token: 'pdfviewer.field.font.size',
+                variable: '--p-pdfviewer-field-font-size',
+                description: 'Font size of the fields'
+            },
+            {
+                name: 'pdfviewer.field.focusRing.width',
+                token: 'pdfviewer.field.focus.ring.width',
+                variable: '--p-pdfviewer-field-focus-ring-width',
+                description: 'Focus ring width of the fields'
+            },
+            {
+                name: 'pdfviewer.field.focusRing.style',
+                token: 'pdfviewer.field.focus.ring.style',
+                variable: '--p-pdfviewer-field-focus-ring-style',
+                description: 'Focus ring style of the fields'
+            },
+            {
+                name: 'pdfviewer.field.focusRing.color',
+                token: 'pdfviewer.field.focus.ring.color',
+                variable: '--p-pdfviewer-field-focus-ring-color',
+                description: 'Focus ring color of the fields'
+            },
+            {
+                name: 'pdfviewer.field.focusRing.offset',
+                token: 'pdfviewer.field.focus.ring.offset',
+                variable: '--p-pdfviewer-field-focus-ring-offset',
+                description: 'Focus ring offset of the fields'
+            },
+            {
+                name: 'pdfviewer.field.focusRing.shadow',
+                token: 'pdfviewer.field.focus.ring.shadow',
+                variable: '--p-pdfviewer-field-focus-ring-shadow',
+                description: 'Focus ring shadow of the fields'
+            },
+            {
+                name: 'pdfviewer.pageCount.color',
+                token: 'pdfviewer.page.count.color',
+                variable: '--p-pdfviewer-page-count-color',
+                description: 'Color of the number of pages'
+            },
+            {
+                name: 'pdfviewer.pageCount.fontSize',
+                token: 'pdfviewer.page.count.font.size',
+                variable: '--p-pdfviewer-page-count-font-size',
+                description: 'Font size of the number of pages'
+            },
+            {
+                name: 'pdfviewer.search.background',
+                token: 'pdfviewer.search.background',
+                variable: '--p-pdfviewer-search-background',
+                description: 'Background of the search bar'
+            },
+            {
+                name: 'pdfviewer.search.borderColor',
+                token: 'pdfviewer.search.border.color',
+                variable: '--p-pdfviewer-search-border-color',
+                description: 'Border color below the search bar'
+            },
+            {
+                name: 'pdfviewer.search.padding',
+                token: 'pdfviewer.search.padding',
+                variable: '--p-pdfviewer-search-padding',
+                description: 'Padding of the search bar'
+            },
+            {
+                name: 'pdfviewer.search.gap',
+                token: 'pdfviewer.search.gap',
+                variable: '--p-pdfviewer-search-gap',
+                description: 'Space between the controls of the search bar'
+            },
+            {
+                name: 'pdfviewer.search.inputWidth',
+                token: 'pdfviewer.search.input.width',
+                variable: '--p-pdfviewer-search-input-width',
+                description: 'Width of the search input'
+            },
+            {
+                name: 'pdfviewer.matchCount.color',
+                token: 'pdfviewer.match.count.color',
+                variable: '--p-pdfviewer-match-count-color',
+                description: 'Color of the number of matches'
+            },
+            {
+                name: 'pdfviewer.matchCount.fontSize',
+                token: 'pdfviewer.match.count.font.size',
+                variable: '--p-pdfviewer-match-count-font-size',
+                description: 'Font size of the number of matches'
+            },
+            {
+                name: 'pdfviewer.progress.height',
+                token: 'pdfviewer.progress.height',
+                variable: '--p-pdfviewer-progress-height',
+                description: 'Height of the progress bar'
+            },
+            {
+                name: 'pdfviewer.progress.background',
+                token: 'pdfviewer.progress.background',
+                variable: '--p-pdfviewer-progress-background',
+                description: 'Background of the progress bar'
+            },
+            {
+                name: 'pdfviewer.progress.valueBackground',
+                token: 'pdfviewer.progress.value.background',
+                variable: '--p-pdfviewer-progress-value-background',
+                description: 'Background of the loaded part of the progress bar'
+            },
+            {
+                name: 'pdfviewer.document.background',
+                token: 'pdfviewer.document.background',
+                variable: '--p-pdfviewer-document-background',
+                description: 'Background behind the pages'
+            },
+            {
+                name: 'pdfviewer.document.padding',
+                token: 'pdfviewer.document.padding',
+                variable: '--p-pdfviewer-document-padding',
+                description: 'Padding around the pages'
+            },
+            {
+                name: 'pdfviewer.document.gap',
+                token: 'pdfviewer.document.gap',
+                variable: '--p-pdfviewer-document-gap',
+                description: 'Space between the pages'
+            },
+            {
+                name: 'pdfviewer.page.background',
+                token: 'pdfviewer.page.background',
+                variable: '--p-pdfviewer-page-background',
+                description: 'Background of the pages, white as the paper of the documents'
+            },
+            {
+                name: 'pdfviewer.page.shadow',
+                token: 'pdfviewer.page.shadow',
+                variable: '--p-pdfviewer-page-shadow',
+                description: 'Shadow of the pages'
+            },
+            {
+                name: 'pdfviewer.placeholder.background',
+                token: 'pdfviewer.placeholder.background',
+                variable: '--p-pdfviewer-placeholder-background',
+                description: 'Background of the placeholder of a page while it is drawn'
+            },
+            {
+                name: 'pdfviewer.placeholder.shineBackground',
+                token: 'pdfviewer.placeholder.shine.background',
+                variable: '--p-pdfviewer-placeholder-shine-background',
+                description: 'Background of the moving shine of the placeholder'
+            },
+            {
+                name: 'pdfviewer.highlight.background',
+                token: 'pdfviewer.highlight.background',
+                variable: '--p-pdfviewer-highlight-background',
+                description: 'Background of the matches of the search'
+            },
+            {
+                name: 'pdfviewer.highlight.currentBackground',
+                token: 'pdfviewer.highlight.current.background',
+                variable: '--p-pdfviewer-highlight-current-background',
+                description: 'Background of the current match'
+            },
+            {
+                name: 'pdfviewer.highlight.currentOutlineColor',
+                token: 'pdfviewer.highlight.current.outline.color',
+                variable: '--p-pdfviewer-highlight-current-outline-color',
+                description: 'Outline color of the current match'
+            },
+            {
+                name: 'pdfviewer.link.hoverBackground',
+                token: 'pdfviewer.link.hover.background',
+                variable: '--p-pdfviewer-link-hover-background',
+                description: 'Background of the links of the pages on hover'
+            },
+            {
+                name: 'pdfviewer.link.borderRadius',
+                token: 'pdfviewer.link.border.radius',
+                variable: '--p-pdfviewer-link-border-radius',
+                description: 'Border radius of the links of the pages'
+            },
+            {
+                name: 'pdfviewer.link.focusRing.width',
+                token: 'pdfviewer.link.focus.ring.width',
+                variable: '--p-pdfviewer-link-focus-ring-width',
+                description: 'Focus ring width of the links of the pages'
+            },
+            {
+                name: 'pdfviewer.link.focusRing.style',
+                token: 'pdfviewer.link.focus.ring.style',
+                variable: '--p-pdfviewer-link-focus-ring-style',
+                description: 'Focus ring style of the links of the pages'
+            },
+            {
+                name: 'pdfviewer.link.focusRing.color',
+                token: 'pdfviewer.link.focus.ring.color',
+                variable: '--p-pdfviewer-link-focus-ring-color',
+                description: 'Focus ring color of the links of the pages'
+            },
+            {
+                name: 'pdfviewer.link.focusRing.offset',
+                token: 'pdfviewer.link.focus.ring.offset',
+                variable: '--p-pdfviewer-link-focus-ring-offset',
+                description: 'Focus ring offset of the links of the pages'
+            },
+            {
+                name: 'pdfviewer.link.focusRing.shadow',
+                token: 'pdfviewer.link.focus.ring.shadow',
+                variable: '--p-pdfviewer-link-focus-ring-shadow',
+                description: 'Focus ring shadow of the links of the pages'
+            },
+            {
+                name: 'pdfviewer.message.padding',
+                token: 'pdfviewer.message.padding',
+                variable: '--p-pdfviewer-message-padding',
+                description: 'Padding of the error, empty and password messages'
+            },
+            {
+                name: 'pdfviewer.message.gap',
+                token: 'pdfviewer.message.gap',
+                variable: '--p-pdfviewer-message-gap',
+                description: 'Space between the parts of a message'
+            },
+            {
+                name: 'pdfviewer.message.maxWidth',
+                token: 'pdfviewer.message.max.width',
+                variable: '--p-pdfviewer-message-max-width',
+                description: 'Largest width of a message'
+            },
+            {
+                name: 'pdfviewer.message.color',
+                token: 'pdfviewer.message.color',
+                variable: '--p-pdfviewer-message-color',
+                description: 'Text color of the messages'
+            },
+            {
+                name: 'pdfviewer.message.mutedColor',
+                token: 'pdfviewer.message.muted.color',
+                variable: '--p-pdfviewer-message-muted-color',
+                description: 'Color of the secondary text of the messages'
+            },
+            {
+                name: 'pdfviewer.message.iconSize',
+                token: 'pdfviewer.message.icon.size',
+                variable: '--p-pdfviewer-message-icon-size',
+                description: 'Size of the icon of the messages'
+            },
+            {
+                name: 'pdfviewer.message.iconColor',
+                token: 'pdfviewer.message.icon.color',
+                variable: '--p-pdfviewer-message-icon-color',
+                description: 'Color of the icon of the messages'
+            },
+            {
+                name: 'pdfviewer.message.titleFontWeight',
+                token: 'pdfviewer.message.title.font.weight',
+                variable: '--p-pdfviewer-message-title-font-weight',
+                description: 'Font weight of the title of the messages'
+            },
+            {
+                name: 'pdfviewer.message.errorColor',
+                token: 'pdfviewer.message.error.color',
+                variable: '--p-pdfviewer-message-error-color',
+                description: 'Color of the error icon and of the wrong password text'
+            },
+            {
+                name: 'pdfviewer.passwordButton.background',
+                token: 'pdfviewer.password.button.background',
+                variable: '--p-pdfviewer-password-button-background',
+                description: 'Background of the button that opens a protected document'
+            },
+            {
+                name: 'pdfviewer.passwordButton.color',
+                token: 'pdfviewer.password.button.color',
+                variable: '--p-pdfviewer-password-button-color',
+                description: 'Text color of the button that opens a protected document'
+            },
+            {
+                name: 'pdfviewer.passwordButton.hoverBackground',
+                token: 'pdfviewer.password.button.hover.background',
+                variable: '--p-pdfviewer-password-button-hover-background',
+                description: 'Background of the button on hover'
+            },
+            {
+                name: 'pdfviewer.passwordButton.borderRadius',
+                token: 'pdfviewer.password.button.border.radius',
+                variable: '--p-pdfviewer-password-button-border-radius',
+                description: 'Border radius of the button'
+            },
+            {
+                name: 'pdfviewer.passwordButton.padding',
+                token: 'pdfviewer.password.button.padding',
+                variable: '--p-pdfviewer-password-button-padding',
+                description: 'Padding of the button'
+            },
+            {
+                name: 'pdfviewer.passwordButton.fontWeight',
+                token: 'pdfviewer.password.button.font.weight',
+                variable: '--p-pdfviewer-password-button-font-weight',
+                description: 'Font weight of the button'
+            },
+            {
+                name: 'pdfviewer.passwordButton.focusRing.width',
+                token: 'pdfviewer.password.button.focus.ring.width',
+                variable: '--p-pdfviewer-password-button-focus-ring-width',
+                description: 'Focus ring width of the button'
+            },
+            {
+                name: 'pdfviewer.passwordButton.focusRing.style',
+                token: 'pdfviewer.password.button.focus.ring.style',
+                variable: '--p-pdfviewer-password-button-focus-ring-style',
+                description: 'Focus ring style of the button'
+            },
+            {
+                name: 'pdfviewer.passwordButton.focusRing.color',
+                token: 'pdfviewer.password.button.focus.ring.color',
+                variable: '--p-pdfviewer-password-button-focus-ring-color',
+                description: 'Focus ring color of the button'
+            },
+            {
+                name: 'pdfviewer.passwordButton.focusRing.offset',
+                token: 'pdfviewer.password.button.focus.ring.offset',
+                variable: '--p-pdfviewer-password-button-focus-ring-offset',
+                description: 'Focus ring offset of the button'
+            },
+            {
+                name: 'pdfviewer.passwordButton.focusRing.shadow',
+                token: 'pdfviewer.password.button.focus.ring.shadow',
+                variable: '--p-pdfviewer-password-button-focus-ring-shadow',
+                description: 'Focus ring shadow of the button'
             }
         ]
     },

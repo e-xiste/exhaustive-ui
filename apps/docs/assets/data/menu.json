@@ -553,7 +553,9 @@
                         },
                         {
                             "name": "Map",
-                            "routerLink": "/map"
+                            "routerLink": "/map",
+                            "name": "PdfViewer",
+                            "routerLink": "/pdfviewer"
                         }
                     ]
                 },
