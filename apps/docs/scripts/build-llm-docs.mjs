@@ -25,6 +25,7 @@ let demosData = null;
 // Mapping for components where route name doesn't match API component name
 const COMPONENT_NAME_MAP = {
     datepicker: 'DatePicker',
+    daterangepicker: 'DateRangePicker',
     datatable: 'DataTable',
     dataview: 'DataView',
     treetable: 'TreeTable',
@@ -337,6 +338,7 @@ function toHyphenatedName(name) {
         scrolltop: 'scroll-top',
         virtualscroller: 'virtual-scroller',
         datepicker: 'date-picker',
+        daterangepicker: 'date-range-picker',
         dataview: 'data-view',
         toggleswitch: 'toggle-switch',
         organizationchart: 'organization-chart',

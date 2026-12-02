@@ -22,6 +22,7 @@ import type { ConfirmPopupPassThrough } from '@exhaustive-ui/core/types/confirmp
 import type { CopyButtonPassThrough } from '@exhaustive-ui/core/types/copybutton';
 import type { DashboardGridPassThrough } from '@exhaustive-ui/core/types/dashboardgrid';
 import type { DiagramPassThrough } from '@exhaustive-ui/core/types/diagram';
+import type { DateRangePickerPassThrough } from '@exhaustive-ui/core/types/daterangepicker';
 import type { DialogPassThrough } from '@exhaustive-ui/core/types/dialog';
 import type { DividerPassThrough } from '@exhaustive-ui/core/types/divider';
 import type { DockPassThrough } from '@exhaustive-ui/core/types/dock';
@@ -145,6 +146,7 @@ export interface GlobalPassThrough {
     copyButton?: CopyButtonPassThrough;
     dashboardGrid?: DashboardGridPassThrough;
     diagram?: DiagramPassThrough;
+    dateRangePicker?: DateRangePickerPassThrough;
     dialog?: DialogPassThrough;
     divider?: DividerPassThrough;
     dock?: DockPassThrough;

@@ -81,6 +81,8 @@ export * as DatePickerStyle from '@exhaustive-ui/styles/datepicker';
 
 // Diagram
 export * as DiagramStyle from '@exhaustive-ui/styles/diagram';
+// DateRangePicker
+export * as DateRangePickerStyle from '@exhaustive-ui/styles/daterangepicker';
 
 // Dialog
 export * as DialogStyle from '@exhaustive-ui/styles/dialog';

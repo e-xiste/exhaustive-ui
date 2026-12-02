@@ -28,6 +28,7 @@ import datatable from '@exhaustive-ui/themes/aura/datatable';
 import dataview from '@exhaustive-ui/themes/aura/dataview';
 import datepicker from '@exhaustive-ui/themes/aura/datepicker';
 import diagram from '@exhaustive-ui/themes/aura/diagram';
+import daterangepicker from '@exhaustive-ui/themes/aura/daterangepicker';
 import dialog from '@exhaustive-ui/themes/aura/dialog';
 import divider from '@exhaustive-ui/themes/aura/divider';
 import dock from '@exhaustive-ui/themes/aura/dock';
@@ -146,6 +147,7 @@ export default {
         dataview,
         datepicker,
         diagram,
+        daterangepicker,
         dialog,
         divider,
         dock,

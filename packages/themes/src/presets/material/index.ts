@@ -27,6 +27,7 @@ import datatable from '@exhaustive-ui/themes/material/datatable';
 import dataview from '@exhaustive-ui/themes/material/dataview';
 import datepicker from '@exhaustive-ui/themes/material/datepicker';
 import diagram from '@exhaustive-ui/themes/material/diagram';
+import daterangepicker from '@exhaustive-ui/themes/material/daterangepicker';
 import dialog from '@exhaustive-ui/themes/material/dialog';
 import divider from '@exhaustive-ui/themes/material/divider';
 import dock from '@exhaustive-ui/themes/material/dock';
@@ -130,6 +131,7 @@ export default {
         button,
         datepicker,
         diagram,
+        daterangepicker,
         card,
         carousel,
         cascadeselect,

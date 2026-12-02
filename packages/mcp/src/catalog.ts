@@ -7,6 +7,10 @@ import type { Catalog, CodeLanguage, ComponentEntry, ComponentsJson, DirectiveEn
 /** Names PrimeNG users (and older ExhaustiveUI versions) may still use for a component. */
 export const COMPONENT_ALIASES: Record<string, string> = {
     calendar: 'datepicker',
+    'date-range-picker': 'daterangepicker',
+    'date-range': 'daterangepicker',
+    daterange: 'daterangepicker',
+    'range-picker': 'daterangepicker',
     chips: 'inputchips',
     'input-chips': 'inputchips',
     tagsinput: 'inputchips',

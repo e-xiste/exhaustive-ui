@@ -149,6 +149,10 @@
                             "routerLink": "/datepicker"
                         },
                         {
+                            "name": "DateRangePicker",
+                            "routerLink": "/daterangepicker"
+                        },
+                        {
                             "name": "Editor",
                             "routerLink": "/editor"
                         },
