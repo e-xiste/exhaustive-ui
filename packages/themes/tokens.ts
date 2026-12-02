@@ -14,6 +14,7 @@ export interface Tokens {
     autocomplete: TokenMetaData;
     avatar: TokenMetaData;
     badge: TokenMetaData;
+    barcode: TokenMetaData;
     blockui: TokenMetaData;
     breadcrumb: TokenMetaData;
     button: TokenMetaData;
@@ -1029,6 +1030,107 @@ export default {
                 token: 'badge.contrast.color',
                 variable: '--p-badge-contrast-color',
                 description: 'Color of contrast'
+            }
+        ]
+    },
+    barcode: {
+        description: 'Barcode Design Tokens',
+        tokens: [
+            {
+                name: 'barcode.root.foreground',
+                token: 'barcode.foreground',
+                variable: '--p-barcode-foreground',
+                description: 'Color of the bars and the text of root'
+            },
+            {
+                name: 'barcode.root.background',
+                token: 'barcode.background',
+                variable: '--p-barcode-background',
+                description: 'Color of the background and the quiet zones of root'
+            },
+            {
+                name: 'barcode.root.borderRadius',
+                token: 'barcode.border.radius',
+                variable: '--p-barcode-border-radius',
+                description: 'Border radius of root'
+            },
+            {
+                name: 'barcode.text.fontFamily',
+                token: 'barcode.text.font.family',
+                variable: '--p-barcode-text-font-family',
+                description: 'Font family of text'
+            },
+            {
+                name: 'barcode.text.fontWeight',
+                token: 'barcode.text.font.weight',
+                variable: '--p-barcode-text-font-weight',
+                description: 'Font weight of text'
+            },
+            {
+                name: 'barcode.error.background',
+                token: 'barcode.error.background',
+                variable: '--p-barcode-error-background',
+                description: 'Background of error'
+            },
+            {
+                name: 'barcode.error.borderColor',
+                token: 'barcode.error.border.color',
+                variable: '--p-barcode-error-border-color',
+                description: 'Border color of error'
+            },
+            {
+                name: 'barcode.error.color',
+                token: 'barcode.error.color',
+                variable: '--p-barcode-error-color',
+                description: 'Color of error'
+            },
+            {
+                name: 'barcode.error.gap',
+                token: 'barcode.error.gap',
+                variable: '--p-barcode-error-gap',
+                description: 'Gap of error'
+            },
+            {
+                name: 'barcode.error.minWidth',
+                token: 'barcode.error.min.width',
+                variable: '--p-barcode-error-min-width',
+                description: 'Min width of error'
+            },
+            {
+                name: 'barcode.error.padding',
+                token: 'barcode.error.padding',
+                variable: '--p-barcode-error-padding',
+                description: 'Padding of error'
+            },
+            {
+                name: 'barcode.error.fontSize',
+                token: 'barcode.error.font.size',
+                variable: '--p-barcode-error-font-size',
+                description: 'Font size of error'
+            },
+            {
+                name: 'barcode.errorIcon.size',
+                token: 'barcode.error.icon.size',
+                variable: '--p-barcode-error-icon-size',
+                description: 'Size of error icon'
+            },
+            {
+                name: 'barcode.errorIcon.color',
+                token: 'barcode.error.icon.color',
+                variable: '--p-barcode-error-icon-color',
+                description: 'Color of error icon'
+            },
+            {
+                name: 'barcode.errorTitle.fontWeight',
+                token: 'barcode.error.title.font.weight',
+                variable: '--p-barcode-error-title-font-weight',
+                description: 'Font weight of error title'
+            },
+            {
+                name: 'barcode.errorTitle.color',
+                token: 'barcode.error.title.color',
+                variable: '--p-barcode-error-title-color',
+                description: 'Color of error title'
             }
         ]
     },

@@ -5,6 +5,7 @@ import accordion from '@exhaustive-ui/themes/aura/accordion';
 import autocomplete from '@exhaustive-ui/themes/aura/autocomplete';
 import avatar from '@exhaustive-ui/themes/aura/avatar';
 import badge from '@exhaustive-ui/themes/aura/badge';
+import barcode from '@exhaustive-ui/themes/aura/barcode';
 import base from '@exhaustive-ui/themes/aura/base';
 import blockui from '@exhaustive-ui/themes/aura/blockui';
 import breadcrumb from '@exhaustive-ui/themes/aura/breadcrumb';
@@ -115,6 +116,7 @@ export default {
         autocomplete,
         avatar,
         badge,
+        barcode,
         blockui,
         breadcrumb,
         button,

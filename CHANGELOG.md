@@ -6,6 +6,10 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ## Unreleased
 
+### Features
+
+- **barcode:** new `Barcode` component (`p-barcode`) that draws a linear barcode as an inline SVG rendered on the server, with encoders written for ExhaustiveUI and no dependency: `format` `code128` (any ASCII text, with the code sets A, B and C chosen for the shortest symbol), `ean13`, `ean8`, `upca`, `upce`, `code39`, `itf14` with bearer bars, `itf` and `codabar`. EAN, UPC and ITF-14 compute the check digit when it is missing and validate it when it is given; `checksum` adds the optional check character of Code 39 and ITF. `displayValue` prints the value under the bars, with the guard bars and digit groups of EAN and UPC, `fontSize`, `width` of a module and `height` of the bars in pixels, `margin` for the quiet zone with the default of each format, `color` and `background` that default to design tokens and stay black on white in dark mode. A value that cannot be encoded draws no bars: an error state, an `error` template and `onError` with a reason (`invalid-character`, `invalid-length`, `invalid-check-digit` or `invalid-format`) and a message that tells what is wrong. `toSVG()`, `toDataURL()` and `download()` export an SVG or a PNG. The barcode has the `img` role and a name with the format and the value, the errors are announced, and every text can be replaced through `labels`. Theming through the new `barcode` design tokens in the four presets.
+
 ### Bug Fixes
 
 - **scheduler:** in a week or day view with a fixed height, the row of day names and numbers and the all-day row no longer shrink and cut the day numbers, and taller events wrap their title and time instead of cutting them.

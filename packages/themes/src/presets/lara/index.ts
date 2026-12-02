@@ -5,6 +5,7 @@ import accordion from '@exhaustive-ui/themes/lara/accordion';
 import autocomplete from '@exhaustive-ui/themes/lara/autocomplete';
 import avatar from '@exhaustive-ui/themes/lara/avatar';
 import badge from '@exhaustive-ui/themes/lara/badge';
+import barcode from '@exhaustive-ui/themes/lara/barcode';
 import base from '@exhaustive-ui/themes/lara/base';
 import blockui from '@exhaustive-ui/themes/lara/blockui';
 import breadcrumb from '@exhaustive-ui/themes/lara/breadcrumb';
@@ -114,6 +115,7 @@ export default {
         autocomplete,
         avatar,
         badge,
+        barcode,
         blockui,
         breadcrumb,
         button,
