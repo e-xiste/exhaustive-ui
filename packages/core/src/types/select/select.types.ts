@@ -195,6 +195,10 @@ export interface SelectLazyLoadEvent {
      * Index of the last element in viewport.
      */
     last: number;
+    /**
+     * Current value of the filter, null when nothing is typed. In lazy mode the options are not filtered on the client: the loaded data has to match it.
+     */
+    filter: string | null;
 }
 
 /**

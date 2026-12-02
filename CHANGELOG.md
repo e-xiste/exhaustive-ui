@@ -4,6 +4,18 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **select:** in lazy mode the filter is sent to the server instead of filtering the loaded options on the client: `SelectLazyLoadEvent` has a new `filter` field (null when nothing is typed), and a change of the filter, typed or by `filterValue`, emits one `onLazyLoad` for the first page with the new filter. Every request asks for at least a whole page, even when the previous results were shorter, and a request equal to the last one, such as the scroller's repeat of it once the data arrives, is not emitted again.
+- **select:** new `lazySelectedOption` input: in lazy mode, the option of the model value as a full object, shown and passed to the `selecteditem` template while the page holding it is not loaded, such as a value restored from a saved record. It only describes the value: one whose value differs from the model is ignored, and it never changes the selection.
+
+### Bug Fixes
+
+- **select:** in lazy mode the label of the value is kept once the page holding its option is replaced by another page or filter, a value whose option is not known shows that one value is selected (the `selectionMessage` translation, as MultiSelect) instead of the placeholder, and the option of a previous value is no longer shown for a new value that is not loaded.
+- **select:** the options of a lazy list that are not loaded yet no longer throw with `optionGroupLabel` set.
+
 ## 22.14.0 (2026-12-02)
 
 ### Features
