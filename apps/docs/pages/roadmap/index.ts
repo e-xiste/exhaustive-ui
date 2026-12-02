@@ -119,6 +119,7 @@ export class RoadmapDemo {
                     'Map, a new interactive map of OpenStreetMap places on Leaflet, an optional peer dependency, with popups rendered by Angular, a list of the places and no API key',
                     'FilterBuilder, a new query builder for nested AND / OR conditions, with typed operators and editors, a serializable value and in-memory filtering',
                     'Gauge, a new read-only SVG meter drawn as an arc, a dial with a needle or a linear bar, with colored ranges, a scale and a center template',
+                    'Diagram, a dependency-free node-based flow editor for workflows, with custom nodes, connection handles, a pannable and zoomable canvas, a minimap and keyboard and screen reader editing',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

@@ -21,6 +21,7 @@ import type { ConfirmDialogPassThrough } from '@exhaustive-ui/core/types/confirm
 import type { ConfirmPopupPassThrough } from '@exhaustive-ui/core/types/confirmpopup';
 import type { CopyButtonPassThrough } from '@exhaustive-ui/core/types/copybutton';
 import type { DashboardGridPassThrough } from '@exhaustive-ui/core/types/dashboardgrid';
+import type { DiagramPassThrough } from '@exhaustive-ui/core/types/diagram';
 import type { DialogPassThrough } from '@exhaustive-ui/core/types/dialog';
 import type { DividerPassThrough } from '@exhaustive-ui/core/types/divider';
 import type { DockPassThrough } from '@exhaustive-ui/core/types/dock';
@@ -143,6 +144,7 @@ export interface GlobalPassThrough {
     confirmPopup?: ConfirmPopupPassThrough;
     copyButton?: CopyButtonPassThrough;
     dashboardGrid?: DashboardGridPassThrough;
+    diagram?: DiagramPassThrough;
     dialog?: DialogPassThrough;
     divider?: DividerPassThrough;
     dock?: DockPassThrough;

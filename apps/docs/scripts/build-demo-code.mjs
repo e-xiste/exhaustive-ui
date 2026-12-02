@@ -92,6 +92,7 @@ const SELECTOR_TO_MODULE = {
     'p-dashboardgrid': 'DashboardGridModule',
     'p-data-view': 'DataViewModule',
     'p-date-picker': 'DatePickerModule',
+    'p-diagram': 'DiagramModule',
     'p-dialog': 'DialogModule',
     'p-divider': 'DividerModule',
     'p-dock': 'DockModule',

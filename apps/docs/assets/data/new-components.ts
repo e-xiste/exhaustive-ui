@@ -72,6 +72,13 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'A read-only SVG meter as an arc, a dial with a needle or a linear bar, with colored ranges, a scale and smooth transitions, rendered on the server.'
     },
     {
+        id: 'diagram',
+        name: 'Diagram',
+        route: '/diagram',
+        since: '22.14',
+        summary: 'A node-based flow editor for workflows and automations: custom nodes, drag to connect, pan, zoom and a minimap, all usable with the keyboard.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',
