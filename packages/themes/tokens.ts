@@ -43,6 +43,7 @@ export interface Tokens {
     fileinput: TokenMetaData;
     fileupload: TokenMetaData;
     floatlabel: TokenMetaData;
+    formfield: TokenMetaData;
     galleria: TokenMetaData;
     iconfield: TokenMetaData;
     iftalabel: TokenMetaData;
@@ -7479,6 +7480,161 @@ export default {
                 token: 'floatlabel.on.active.padding',
                 variable: '--p-floatlabel-on-active-padding',
                 description: 'Active padding of on'
+            }
+        ]
+    },
+    formfield: {
+        description: 'FormField Design Tokens',
+        tokens: [
+            {
+                name: 'formfield.root.gap',
+                token: 'formfield.gap',
+                variable: '--p-formfield-gap',
+                description: 'Gap of root, between the label and the control'
+            },
+            {
+                name: 'formfield.horizontal.gap',
+                token: 'formfield.horizontal.gap',
+                variable: '--p-formfield-horizontal-gap',
+                description: 'Gap of horizontal, between the label and the control'
+            },
+            {
+                name: 'formfield.horizontal.labelWidth',
+                token: 'formfield.horizontal.label.width',
+                variable: '--p-formfield-horizontal-label-width',
+                description: 'Label width of horizontal'
+            },
+            {
+                name: 'formfield.horizontal.labelPaddingTop',
+                token: 'formfield.horizontal.label.padding.top',
+                variable: '--p-formfield-horizontal-label-padding-top',
+                description: 'Label padding top of horizontal, to align the label with the text of the control'
+            },
+            {
+                name: 'formfield.label.color',
+                token: 'formfield.label.color',
+                variable: '--p-formfield-label-color',
+                description: 'Color of label'
+            },
+            {
+                name: 'formfield.label.disabledColor',
+                token: 'formfield.label.disabled.color',
+                variable: '--p-formfield-label-disabled-color',
+                description: 'Disabled color of label and hint'
+            },
+            {
+                name: 'formfield.label.fontWeight',
+                token: 'formfield.label.font.weight',
+                variable: '--p-formfield-label-font-weight',
+                description: 'Font weight of label'
+            },
+            {
+                name: 'formfield.label.fontSize',
+                token: 'formfield.label.font.size',
+                variable: '--p-formfield-label-font-size',
+                description: 'Font size of label'
+            },
+            {
+                name: 'formfield.label.smFontSize',
+                token: 'formfield.label.sm.font.size',
+                variable: '--p-formfield-label-sm-font-size',
+                description: 'Font size of label in a small field'
+            },
+            {
+                name: 'formfield.label.lgFontSize',
+                token: 'formfield.label.lg.font.size',
+                variable: '--p-formfield-label-lg-font-size',
+                description: 'Font size of label in a large field'
+            },
+            {
+                name: 'formfield.required.color',
+                token: 'formfield.required.color',
+                variable: '--p-formfield-required-color',
+                description: 'Color of the required asterisk'
+            },
+            {
+                name: 'formfield.optional.color',
+                token: 'formfield.optional.color',
+                variable: '--p-formfield-optional-color',
+                description: 'Color of the optional text'
+            },
+            {
+                name: 'formfield.optional.fontWeight',
+                token: 'formfield.optional.font.weight',
+                variable: '--p-formfield-optional-font-weight',
+                description: 'Font weight of the optional text'
+            },
+            {
+                name: 'formfield.message.gap',
+                token: 'formfield.message.gap',
+                variable: '--p-formfield-message-gap',
+                description: 'Gap of message, between the control and the hint or the errors'
+            },
+            {
+                name: 'formfield.message.smFontSize',
+                token: 'formfield.message.sm.font.size',
+                variable: '--p-formfield-message-sm-font-size',
+                description: 'Font size of hint, errors and counter in a small field'
+            },
+            {
+                name: 'formfield.message.lgFontSize',
+                token: 'formfield.message.lg.font.size',
+                variable: '--p-formfield-message-lg-font-size',
+                description: 'Font size of hint, errors and counter in a large field'
+            },
+            {
+                name: 'formfield.hint.color',
+                token: 'formfield.hint.color',
+                variable: '--p-formfield-hint-color',
+                description: 'Color of hint'
+            },
+            {
+                name: 'formfield.hint.fontSize',
+                token: 'formfield.hint.font.size',
+                variable: '--p-formfield-hint-font-size',
+                description: 'Font size of hint'
+            },
+            {
+                name: 'formfield.error.color',
+                token: 'formfield.error.color',
+                variable: '--p-formfield-error-color',
+                description: 'Color of error'
+            },
+            {
+                name: 'formfield.error.fontSize',
+                token: 'formfield.error.font.size',
+                variable: '--p-formfield-error-font-size',
+                description: 'Font size of error'
+            },
+            {
+                name: 'formfield.error.iconSize',
+                token: 'formfield.error.icon.size',
+                variable: '--p-formfield-error-icon-size',
+                description: 'Icon size of error'
+            },
+            {
+                name: 'formfield.counter.color',
+                token: 'formfield.counter.color',
+                variable: '--p-formfield-counter-color',
+                description: 'Color of counter'
+            },
+            {
+                name: 'formfield.counter.fontSize',
+                token: 'formfield.counter.font.size',
+                variable: '--p-formfield-counter-font-size',
+                description: 'Font size of counter'
+            },
+            {
+                name: 'formfield.group.gap',
+                token: 'formfield.group.gap',
+                variable: '--p-formfield-group-gap',
+                description: 'Gap of group, between the checkboxes or radio buttons of a group'
+            },
+            {
+                name: 'formfield.invalid.borderColor',
+                token: 'formfield.invalid.border.color',
+                variable: '--p-formfield-invalid-border-color',
+                description: 'Border color of the controls while an error is shown'
             }
         ]
     },

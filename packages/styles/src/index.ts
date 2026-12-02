@@ -106,6 +106,9 @@ export * as FileUploadStyle from '@exhaustive-ui/styles/fileupload';
 // FloatLabel
 export * as FloatLabelStyle from '@exhaustive-ui/styles/floatlabel';
 
+// FormField
+export * as FormFieldStyle from '@exhaustive-ui/styles/formfield';
+
 // Galleria
 export * as GalleriaStyle from '@exhaustive-ui/styles/galleria';
 

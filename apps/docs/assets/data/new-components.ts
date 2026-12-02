@@ -44,6 +44,13 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'Task progress as a ring that fills up, with the value, an icon or "3/5" in its center, segments for steps, severities and an indeterminate mode.'
     },
     {
+        id: 'formfield',
+        name: 'FormField',
+        route: '/formfield',
+        since: '22.14',
+        summary: 'Label, hint and localized error messages for any control, from Reactive, template-driven or Signal Forms, wired for screen readers without an id to write.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

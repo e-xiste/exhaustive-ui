@@ -1,0 +1,163 @@
+import { InjectionToken, Provider } from '@angular/core';
+import type { FormFieldErrorItem, FormFieldErrorContext, FormFieldLabels, FormFieldMessage, FormFieldMessages } from '@exhaustive-ui/core/types/formfield';
+
+/**
+ * Default texts of FormField.
+ * @group Constants
+ */
+export const FORMFIELD_DEFAULT_LABELS: FormFieldLabels = {
+    required: 'required',
+    optional: 'optional',
+    characterLimit: 'Up to {max} characters',
+    charactersRemaining: '{remaining} characters remaining',
+    charactersOver: '{over} characters too many'
+};
+
+/**
+ * Default English messages of the validation errors of Angular forms, Reactive, template-driven and Signal Forms. `invalid` is used for unknown keys.
+ * @group Constants
+ */
+export const FORMFIELD_DEFAULT_MESSAGES: Readonly<Record<string, string>> = {
+    required: 'This field is required.',
+    requiredtrue: 'This field is required.',
+    email: 'Enter a valid email address.',
+    minlength: 'Enter at least {requiredLength} characters.',
+    maxlength: 'Enter no more than {requiredLength} characters.',
+    min: 'Enter a value of {min} or more.',
+    max: 'Enter a value of {max} or less.',
+    mindate: 'Enter a date on or after {minDate}.',
+    maxdate: 'Enter a date on or before {maxDate}.',
+    pattern: 'Enter a value in the expected format.',
+    parse: 'Enter a valid value.',
+    invalid: 'This value is not valid.'
+};
+
+/**
+ * Messages of the validation errors, by key, for every FormField below the injector that provides them.
+ * @group Constants
+ */
+export const FORM_FIELD_MESSAGES = new InjectionToken<FormFieldMessages>('FORM_FIELD_MESSAGES');
+
+/**
+ * Provides the messages of the validation errors to every FormField below, by key: `required`, `email`, `minlength` (also used for the `minLength` errors of Signal Forms)... A message is a text with `{param}` placeholders or a function; pass a factory to inject a translation service.
+ *
+ * ```ts
+ * providers: [provideFormFieldMessages({ required: 'Required.', minlength: 'At least {requiredLength} characters.' })]
+ * ```
+ * @group Functions
+ */
+export function provideFormFieldMessages(messages: FormFieldMessages | (() => FormFieldMessages)): Provider {
+    return typeof messages === 'function' ? { provide: FORM_FIELD_MESSAGES, useFactory: messages } : { provide: FORM_FIELD_MESSAGES, useValue: messages };
+}
+
+/**
+ * Replaces the `{name}` placeholders of a text. Dates are formatted for the locale of the browser.
+ */
+export function interpolate(text: string, params: Record<string, unknown>): string {
+    return text.replace(/\{(\w+)\}/g, (match, name: string) => {
+        if (!(name in params) || params[name] === undefined || params[name] === null) {
+            return match;
+        }
+        const value = params[name];
+        return value instanceof Date ? value.toLocaleDateString() : value instanceof RegExp ? value.source : String(value);
+    });
+}
+
+/**
+ * Finds the message of a key in a map, as it is then in lower case.
+ */
+export function lookupMessage(messages: Record<string, FormFieldMessage> | null | undefined, key: string): FormFieldMessage | undefined {
+    if (!messages) {
+        return undefined;
+    }
+    return messages[key] ?? messages[key.toLowerCase()];
+}
+
+/**
+ * Turns a message into a text.
+ */
+export function renderMessage(message: FormFieldMessage, context: FormFieldErrorContext): string {
+    const text = typeof message === 'function' ? message(context) : message;
+    return interpolate(text ?? '', { label: context.label, ...context.params });
+}
+
+/** Properties of a Signal Forms error that are not parameters. */
+const SIGNAL_ERROR_INTERNALS = new Set(['kind', 'message', 'fieldTree', 'formField']);
+
+/**
+ * An error read from a form, before its message is resolved: `message` is the text given by the validator, if any.
+ */
+export interface RawFormFieldError {
+    key: string;
+    params: Record<string, unknown>;
+    message?: string;
+}
+
+/**
+ * Reads the errors of an AbstractControl: `{ minlength: { requiredLength, actualLength } }`. A string value is the message itself.
+ */
+export function readControlErrors(errors: Record<string, unknown> | null | undefined): RawFormFieldError[] {
+    if (!errors) {
+        return [];
+    }
+    return Object.keys(errors).map((key) => {
+        const value = errors[key];
+        if (typeof value === 'string') {
+            return { key, params: {}, message: value };
+        }
+        const params = value && typeof value === 'object' ? { ...(value as Record<string, unknown>) } : {};
+        const message = typeof params['message'] === 'string' ? (params['message'] as string) : undefined;
+        return { key, params, message };
+    });
+}
+
+/**
+ * Reads the errors of a Signal Forms field, `{ kind: 'minLength', minLength: 3, message? }`, and adds the parameter names of Reactive forms so the same messages work for both.
+ */
+export function readSignalErrors(errors: readonly { kind: string; message?: string }[] | null | undefined): RawFormFieldError[] {
+    if (!errors) {
+        return [];
+    }
+    return errors.map((error) => {
+        const params: Record<string, unknown> = {};
+        for (const name of Object.keys(error)) {
+            if (!SIGNAL_ERROR_INTERNALS.has(name)) {
+                params[name] = (error as unknown as Record<string, unknown>)[name];
+            }
+        }
+        if (error.kind === 'minLength' && params['requiredLength'] === undefined) {
+            params['requiredLength'] = params['minLength'];
+        }
+        if (error.kind === 'maxLength' && params['requiredLength'] === undefined) {
+            params['requiredLength'] = params['maxLength'];
+        }
+        if (error.kind === 'pattern' && params['requiredPattern'] === undefined && params['pattern'] instanceof RegExp) {
+            params['requiredPattern'] = (params['pattern'] as RegExp).source;
+        }
+        return { key: error.kind, params, message: error.message || undefined };
+    });
+}
+
+/**
+ * Resolves the message of an error, by order of precedence: the `errorMessages` of the field, the text given by the validator, the provided messages, the translation, the English defaults.
+ */
+export function resolveError(raw: RawFormFieldError, sources: { field?: FormFieldMessages | null; provided?: FormFieldMessages | null; translation?: Record<string, string> | null }, label: string | undefined): FormFieldErrorItem {
+    const context: FormFieldErrorContext = { key: raw.key, params: raw.params, label };
+    const fieldMessage = lookupMessage(sources.field, raw.key);
+    let message: string;
+    if (fieldMessage !== undefined) {
+        message = renderMessage(fieldMessage, context);
+    } else if (raw.message) {
+        message = interpolate(raw.message, { label, ...raw.params });
+    } else {
+        const fallback =
+            lookupMessage(sources.provided, raw.key) ??
+            lookupMessage(sources.translation, raw.key) ??
+            lookupMessage(FORMFIELD_DEFAULT_MESSAGES, raw.key) ??
+            lookupMessage(sources.provided, 'invalid') ??
+            lookupMessage(sources.translation, 'invalid') ??
+            FORMFIELD_DEFAULT_MESSAGES['invalid'];
+        message = renderMessage(fallback, context);
+    }
+    return { key: raw.key, message, params: raw.params };
+}

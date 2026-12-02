@@ -35,6 +35,7 @@ import fieldset from '@exhaustive-ui/themes/lara/fieldset';
 import fileinput from '@exhaustive-ui/themes/lara/fileinput';
 import fileupload from '@exhaustive-ui/themes/lara/fileupload';
 import floatlabel from '@exhaustive-ui/themes/lara/floatlabel';
+import formfield from '@exhaustive-ui/themes/lara/formfield';
 import galleria from '@exhaustive-ui/themes/lara/galleria';
 import iconfield from '@exhaustive-ui/themes/lara/iconfield';
 import iftalabel from '@exhaustive-ui/themes/lara/iftalabel';
@@ -149,6 +150,7 @@ export default {
         fileupload,
         iftalabel,
         floatlabel,
+        formfield,
         galleria,
         iconfield,
         image,

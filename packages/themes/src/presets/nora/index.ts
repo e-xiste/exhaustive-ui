@@ -35,6 +35,7 @@ import fieldset from '@exhaustive-ui/themes/nora/fieldset';
 import fileinput from '@exhaustive-ui/themes/nora/fileinput';
 import fileupload from '@exhaustive-ui/themes/nora/fileupload';
 import floatlabel from '@exhaustive-ui/themes/nora/floatlabel';
+import formfield from '@exhaustive-ui/themes/nora/formfield';
 import galleria from '@exhaustive-ui/themes/nora/galleria';
 import iconfield from '@exhaustive-ui/themes/nora/iconfield';
 import iftalabel from '@exhaustive-ui/themes/nora/iftalabel';
@@ -149,6 +150,7 @@ export default {
         fileupload,
         iftalabel,
         floatlabel,
+        formfield,
         galleria,
         iconfield,
         image,
