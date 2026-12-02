@@ -5,6 +5,9 @@ import { Button } from '@exhaustive-ui/core/button';
 import { ChatMessage, ChatModule, ChatSendEvent } from '@exhaustive-ui/core/chat';
 import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
 import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
+import { DiagramEdge, DiagramModule, DiagramNode } from '@exhaustive-ui/core/diagram';
+import { FilterBuilderExpression, FilterBuilderField, FilterBuilderModule } from '@exhaustive-ui/core/filterbuilder';
+import { GaugeModule, GaugeRange } from '@exhaustive-ui/core/gauge';
 import { JsonViewerModule } from '@exhaustive-ui/core/jsonviewer';
 import { KanbanColumn, KanbanModule } from '@exhaustive-ui/core/kanban';
 import { QRCodeModule } from '@exhaustive-ui/core/qrcode';
@@ -13,7 +16,7 @@ import { calendar, chevronLeft, chevronRight, comments, objectsColumn, search, t
 import { HomeCodeCard } from './codecard.component';
 import { NEW_COMPONENTS, NewComponent } from './newcomponents.data';
 
-type ShowcaseId = 'kanban' | 'scheduler' | 'chat' | 'commandpalette' | 'dashboardgrid';
+type ShowcaseId = 'diagram' | 'gauge' | 'filterbuilder' | 'kanban' | 'scheduler' | 'chat' | 'commandpalette' | 'dashboardgrid';
 
 interface Snippet {
     fileName: string;
@@ -42,6 +45,85 @@ const component = (id: string): NewComponent => {
 
 /** The tabs of the showcase, with the snippets of their right column: written against the real inputs and outputs. */
 const TABS: ShowcaseTab[] = [
+    {
+        id: 'diagram',
+        component: component('diagram'),
+        description: 'Node-based editors and flowcharts: drag the nodes, connect their handles, pan and zoom. Any Angular template draws a node, and the whole graph is two models you can save as JSON.',
+        snippets: [
+            {
+                fileName: 'pipeline.component.html',
+                language: 'html',
+                code: `<p-diagram
+  [(nodes)]="nodes"
+  [(edges)]="edges"
+  fitViewOnInit
+  (onConnect)="check($event)"
+/>`
+            },
+            {
+                fileName: 'pipeline.component.ts',
+                language: 'ts',
+                code: `nodes: DiagramNode[] = [
+  { id: 'build', position: { x: 0, y: 60 }, data: { label: 'Build' } },
+  { id: 'publish', position: { x: 440, y: 60 }, data: { label: 'Publish' } }
+];
+edges: DiagramEdge[] = [{ id: 'b-p', source: 'build', target: 'publish' }];`
+            }
+        ]
+    },
+    {
+        id: 'gauge',
+        component: component('gauge'),
+        description: 'Arc, radial and linear gauges drawn in SVG, with colored ranges, a scale and an animated value. Screen readers get a meter with its value in words.',
+        snippets: [
+            {
+                fileName: 'health.component.html',
+                language: 'html',
+                code: `<p-gauge
+  [value]="coverage()"
+  [ranges]="ranges"
+  label="Test coverage"
+/>
+<p-gauge type="radial" [value]="budget()" />
+<p-gauge type="linear" [value]="issues()" />`
+            },
+            {
+                fileName: 'health.component.ts',
+                language: 'ts',
+                code: `ranges: GaugeRange[] = [
+  { from: 0, to: 60, severity: 'danger', label: 'Low' },
+  { from: 60, to: 80, severity: 'warn', label: 'Fair' },
+  { from: 80, to: 100, label: 'Good',
+    color: 'var(--p-primary-color)' }
+];`
+            }
+        ]
+    },
+    {
+        id: 'filterbuilder',
+        component: component('filterbuilder'),
+        description: 'Let people build nested AND / OR filters from your fields, with operators and editors that follow each type. The value is a plain tree, ready to store or to send to an API.',
+        snippets: [
+            {
+                fileName: 'issues.component.html',
+                language: 'html',
+                code: `<p-filter-builder
+  [(ngModel)]="filter"
+  [fields]="fields"
+  (onlyValid)="search($event)"
+/>`
+            },
+            {
+                fileName: 'issues.component.ts',
+                language: 'ts',
+                code: `fields: FilterBuilderField[] = [
+  { name: 'title', label: 'Title', type: 'text' },
+  { name: 'points', label: 'Points', type: 'number' },
+  { name: 'label', label: 'Label', type: 'select', options: labels }
+];`
+            }
+        ]
+    },
     {
         id: 'kanban',
         component: component('kanban'),
@@ -190,13 +272,13 @@ const FALLBACK_ANSWER = 'I only know about **Release 22.14**: ask me what is lef
 @Component({
     selector: 'showcase-section',
     standalone: true,
-    imports: [FormsModule, RouterModule, Button, ChatModule, CommandPaletteModule, DashboardGridModule, JsonViewerModule, KanbanModule, QRCodeModule, SchedulerModule, HomeCodeCard],
+    imports: [FormsModule, RouterModule, Button, ChatModule, CommandPaletteModule, DashboardGridModule, DiagramModule, FilterBuilderModule, GaugeModule, JsonViewerModule, KanbanModule, QRCodeModule, SchedulerModule, HomeCodeCard],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <section class="home-section home-showcase" aria-labelledby="showcase-title">
             <header class="home-section-header home-center">
                 <h2 id="showcase-title" class="home-h2">New in the library</h2>
-                <p>Eighteen recent components, with the same theming, accessibility and Signals API as the rest of the library.</p>
+                <p>{{ total }} recent components, with the same theming, accessibility and Signals API as the rest of the library.</p>
             </header>
 
             <div class="home-tabs" role="tablist" aria-label="New components">
@@ -230,6 +312,21 @@ const FALLBACK_ANSWER = 'I only know about **Release 22.14**: ask me what is lef
                             @defer (on viewport) {
                                 <div class="home-showcase-demo">
                                     @switch (tab.id) {
+                                        @case ('diagram') {
+                                            <p-diagram class="block h-full" [(nodes)]="nodes" [(edges)]="edges" fitViewOnInit ariaLabel="Release pipeline" />
+                                        }
+                                        @case ('gauge') {
+                                            <div class="flex h-full flex-col justify-center gap-8 px-2">
+                                                <div class="flex flex-wrap items-end justify-center gap-6">
+                                                    <p-gauge [value]="86" label="Test coverage" [ranges]="coverageRanges" [valueFormatter]="percent" size="160px" />
+                                                    <p-gauge type="radial" [value]="64" label="Bundle budget" [valueFormatter]="percent" size="140px" />
+                                                </div>
+                                                <p-gauge type="linear" [value]="12" [max]="40" label="Open issues" />
+                                            </div>
+                                        }
+                                        @case ('filterbuilder') {
+                                            <p-filter-builder [(ngModel)]="filter" [fields]="filterFields" ariaLabel="Issue filter" />
+                                        }
                                         @case ('kanban') {
                                             <p-kanban class="block h-full" [(columns)]="columns" dataKey="id" scrollHeight="100%" ariaLabel="Release board" [dt]="kanbanTokens">
                                                 <ng-template #card let-card>
@@ -315,7 +412,45 @@ export class ShowcaseSection {
 
     readonly tabs = TABS;
 
-    readonly active = signal<ShowcaseId>('kanban');
+    readonly total = NEW_COMPONENTS.length;
+
+    readonly active = signal<ShowcaseId>('diagram');
+
+    nodes: DiagramNode[] = [
+        { id: 'build', position: { x: 0, y: 90 }, data: { label: 'Build' } },
+        { id: 'tests', position: { x: 220, y: 0 }, data: { label: 'Tests' } },
+        { id: 'audit', position: { x: 220, y: 180 }, data: { label: 'Accessibility audit' } },
+        { id: 'publish', position: { x: 440, y: 90 }, data: { label: 'Publish' } }
+    ];
+
+    edges: DiagramEdge[] = [
+        { id: 'build-tests', source: 'build', target: 'tests' },
+        { id: 'build-audit', source: 'build', target: 'audit' },
+        { id: 'tests-publish', source: 'tests', target: 'publish' },
+        { id: 'audit-publish', source: 'audit', target: 'publish' }
+    ];
+
+    readonly coverageRanges: GaugeRange[] = [
+        { from: 0, to: 60, severity: 'danger', label: 'Low' },
+        { from: 60, to: 80, severity: 'warn', label: 'Fair' },
+        { from: 80, to: 100, color: 'var(--p-primary-color)', label: 'Good' }
+    ];
+
+    readonly percent = (value: number) => `${value} %`;
+
+    readonly filterFields: FilterBuilderField[] = [
+        { name: 'title', label: 'Title', type: 'text' },
+        { name: 'points', label: 'Points', type: 'number' },
+        { name: 'label', label: 'Label', type: 'select', options: ['a11y', 'docs', 'feature', 'i18n'] }
+    ];
+
+    filter: FilterBuilderExpression = {
+        logic: 'and',
+        filters: [
+            { field: 'label', operator: 'equals', value: 'feature' },
+            { field: 'points', operator: 'lt', value: 5 }
+        ]
+    };
 
     readonly chevronLeft = chevronLeft;
     readonly chevronRight = chevronRight;
