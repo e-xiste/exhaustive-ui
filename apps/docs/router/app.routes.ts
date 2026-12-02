@@ -109,6 +109,7 @@ export const routes: Routes = [
                 loadChildren: () => import('@/pages/fieldset/routes')
             },
             { path: 'fileinput', loadChildren: () => import('@/pages/fileinput/routes') },
+            { path: 'filterbuilder', loadChildren: () => import('@/pages/filterbuilder/routes') },
             {
                 path: 'fileupload',
                 loadChildren: () => import('@/pages/fileupload/routes')

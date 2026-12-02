@@ -33,6 +33,7 @@ import editor from '@exhaustive-ui/themes/nora/editor';
 import fieldset from '@exhaustive-ui/themes/nora/fieldset';
 import fileinput from '@exhaustive-ui/themes/nora/fileinput';
 import fileupload from '@exhaustive-ui/themes/nora/fileupload';
+import filterbuilder from '@exhaustive-ui/themes/nora/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/nora/floatlabel';
 import galleria from '@exhaustive-ui/themes/nora/galleria';
 import iconfield from '@exhaustive-ui/themes/nora/iconfield';
@@ -141,6 +142,7 @@ export default {
         fieldset,
         fileinput,
         fileupload,
+        filterbuilder,
         iftalabel,
         floatlabel,
         galleria,

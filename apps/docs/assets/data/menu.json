@@ -291,6 +291,10 @@
                             "routerLink": "/dataview"
                         },
                         {
+                            "name": "FilterBuilder",
+                            "routerLink": "/filterbuilder"
+                        },
+                        {
                             "name": "JsonViewer",
                             "routerLink": "/jsonviewer"
                         },

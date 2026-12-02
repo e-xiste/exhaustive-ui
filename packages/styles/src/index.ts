@@ -100,6 +100,9 @@ export * as FileInputStyle from '@exhaustive-ui/styles/fileinput';
 // FileUpload
 export * as FileUploadStyle from '@exhaustive-ui/styles/fileupload';
 
+// FilterBuilder
+export * as FilterBuilderStyle from '@exhaustive-ui/styles/filterbuilder';
+
 // FloatLabel
 export * as FloatLabelStyle from '@exhaustive-ui/styles/floatlabel';
 

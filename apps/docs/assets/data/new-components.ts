@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'filterbuilder',
+        name: 'FilterBuilder',
+        route: '/filterbuilder',
+        since: '22.14',
+        summary: 'A query builder for nested AND / OR conditions, with typed operators and editors, a JSON value and in-memory filtering of any array.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

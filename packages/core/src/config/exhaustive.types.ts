@@ -28,6 +28,7 @@ import type { EditorPassThrough } from '@exhaustive-ui/core/types/editor';
 import type { FieldsetPassThrough } from '@exhaustive-ui/core/types/fieldset';
 import type { FileInputPassThrough } from '@exhaustive-ui/core/types/fileinput';
 import type { FileUploadPassThrough } from '@exhaustive-ui/core/types/fileupload';
+import type { FilterBuilderPassThrough } from '@exhaustive-ui/core/types/filterbuilder';
 import type { FloatLabelPassThrough } from '@exhaustive-ui/core/types/floatlabel';
 import type { FluidPassThrough } from '@exhaustive-ui/core/types/fluid';
 import type { GalleriaPassThrough } from '@exhaustive-ui/core/types/galleria';
@@ -143,6 +144,7 @@ export interface GlobalPassThrough {
     editor?: EditorPassThrough;
     fileInput?: FileInputPassThrough;
     fileUpload?: FileUploadPassThrough;
+    filterBuilder?: FilterBuilderPassThrough;
     floatLabel?: FloatLabelPassThrough;
     mention?: MentionPassThrough;
     menu?: MenuPassThrough;

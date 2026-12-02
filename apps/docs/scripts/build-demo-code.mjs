@@ -100,6 +100,8 @@ const SELECTOR_TO_MODULE = {
     'p-fieldset': 'FieldsetModule',
     'p-file-input': 'FileInputModule',
     'p-file-upload': 'FileUploadModule',
+    'p-filter-builder': 'FilterBuilderModule',
+    'p-filterbuilder': 'FilterBuilderModule',
     'p-float-label': 'FloatLabelModule',
     'p-galleria': 'GalleriaModule',
     'p-icon-field': 'IconFieldModule',
