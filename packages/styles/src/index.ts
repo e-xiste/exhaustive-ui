@@ -160,6 +160,9 @@ export * as KnobStyle from '@exhaustive-ui/styles/knob';
 // Listbox
 export * as ListboxStyle from '@exhaustive-ui/styles/listbox';
 
+// Map
+export * as MapStyle from '@exhaustive-ui/styles/map';
+
 // Markdown
 export * as MarkdownStyle from '@exhaustive-ui/styles/markdown';
 

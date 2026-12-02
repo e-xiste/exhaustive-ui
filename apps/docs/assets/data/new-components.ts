@@ -51,6 +51,13 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'Label, hint and localized error messages for any control, from Reactive, template-driven or Signal Forms, wired for screen readers without an id to write.'
     },
     {
+        id: 'map',
+        name: 'Map',
+        route: '/map',
+        since: '22.14',
+        summary: 'Interactive OpenStreetMap maps with markers, Angular popups and a list of the places, on Leaflet loaded only where a map is shown, with no API key.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

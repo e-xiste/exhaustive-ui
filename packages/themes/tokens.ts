@@ -62,6 +62,7 @@ export interface Tokens {
     kanban: TokenMetaData;
     knob: TokenMetaData;
     listbox: TokenMetaData;
+    map: TokenMetaData;
     markdown: TokenMetaData;
     megamenu: TokenMetaData;
     mention: TokenMetaData;
@@ -10539,6 +10540,653 @@ export default {
                 token: 'listbox.empty.message.padding',
                 variable: '--p-listbox-empty-message-padding',
                 description: 'Padding of empty message'
+            }
+        ]
+    },
+    map: {
+        description: 'Map Design Tokens',
+        tokens: [
+            {
+                name: 'map.root.height',
+                token: 'map.height',
+                variable: '--p-map-height',
+                description: 'Height of the map when the height input is not set'
+            },
+            {
+                name: 'map.root.gap',
+                token: 'map.gap',
+                variable: '--p-map-gap',
+                description: 'Gap between the map, the list toggle and the list of places'
+            },
+            {
+                name: 'map.root.background',
+                token: 'map.background',
+                variable: '--p-map-background',
+                description: 'Background of the map behind the tiles'
+            },
+            {
+                name: 'map.root.borderColor',
+                token: 'map.border.color',
+                variable: '--p-map-border-color',
+                description: 'Border color of the map'
+            },
+            {
+                name: 'map.root.borderRadius',
+                token: 'map.border.radius',
+                variable: '--p-map-border-radius',
+                description: 'Border radius of the map'
+            },
+            {
+                name: 'map.root.fontSize',
+                token: 'map.font.size',
+                variable: '--p-map-font-size',
+                description: 'Font size of the texts inside the map'
+            },
+            {
+                name: 'map.root.transitionDuration',
+                token: 'map.transition.duration',
+                variable: '--p-map-transition-duration',
+                description: 'Transition duration of the component'
+            },
+            {
+                name: 'map.root.focusRing.width',
+                token: 'map.focus.ring.width',
+                variable: '--p-map-focus-ring-width',
+                description: 'Focus ring width of the map'
+            },
+            {
+                name: 'map.root.focusRing.style',
+                token: 'map.focus.ring.style',
+                variable: '--p-map-focus-ring-style',
+                description: 'Focus ring style of the map'
+            },
+            {
+                name: 'map.root.focusRing.color',
+                token: 'map.focus.ring.color',
+                variable: '--p-map-focus-ring-color',
+                description: 'Focus ring color of the map'
+            },
+            {
+                name: 'map.root.focusRing.offset',
+                token: 'map.focus.ring.offset',
+                variable: '--p-map-focus-ring-offset',
+                description: 'Focus ring offset of the map'
+            },
+            {
+                name: 'map.root.focusRing.shadow',
+                token: 'map.focus.ring.shadow',
+                variable: '--p-map-focus-ring-shadow',
+                description: 'Focus ring shadow of the map'
+            },
+            {
+                name: 'map.message.fontSize',
+                token: 'map.message.font.size',
+                variable: '--p-map-message-font-size',
+                description: 'Font size of the loading and error messages'
+            },
+            {
+                name: 'map.loading.background',
+                token: 'map.loading.background',
+                variable: '--p-map-loading-background',
+                description: 'Background of the placeholder shown while Leaflet loads'
+            },
+            {
+                name: 'map.loading.highlightBackground',
+                token: 'map.loading.highlight.background',
+                variable: '--p-map-loading-highlight-background',
+                description: 'Background of the moving highlight of the loading placeholder'
+            },
+            {
+                name: 'map.loading.color',
+                token: 'map.loading.color',
+                variable: '--p-map-loading-color',
+                description: 'Text color of the loading placeholder'
+            },
+            {
+                name: 'map.loading.iconSize',
+                token: 'map.loading.icon.size',
+                variable: '--p-map-loading-icon-size',
+                description: 'Size of the icon of the loading placeholder'
+            },
+            {
+                name: 'map.error.background',
+                token: 'map.error.background',
+                variable: '--p-map-error-background',
+                description: 'Background of the message shown when Leaflet could not be loaded'
+            },
+            {
+                name: 'map.error.color',
+                token: 'map.error.color',
+                variable: '--p-map-error-color',
+                description: 'Text color of the message shown when Leaflet could not be loaded'
+            },
+            {
+                name: 'map.scrollHint.background',
+                token: 'map.scroll.hint.background',
+                variable: '--p-map-scroll-hint-background',
+                description: 'Background of the hint shown when the page is scrolled over the map'
+            },
+            {
+                name: 'map.scrollHint.color',
+                token: 'map.scroll.hint.color',
+                variable: '--p-map-scroll-hint-color',
+                description: 'Text color of the scroll hint'
+            },
+            {
+                name: 'map.scrollHint.fontSize',
+                token: 'map.scroll.hint.font.size',
+                variable: '--p-map-scroll-hint-font-size',
+                description: 'Font size of the scroll hint'
+            },
+            {
+                name: 'map.scrollHint.fontWeight',
+                token: 'map.scroll.hint.font.weight',
+                variable: '--p-map-scroll-hint-font-weight',
+                description: 'Font weight of the scroll hint'
+            },
+            {
+                name: 'map.tile.filter',
+                token: 'map.tile.filter',
+                variable: '--p-map-tile-filter',
+                description: 'CSS filter of the tiles, for example to dim them in dark mode'
+            },
+            {
+                name: 'map.zoomBox.background',
+                token: 'map.zoom.box.background',
+                variable: '--p-map-zoom-box-background',
+                description: 'Background of the box drawn with Shift and drag to zoom'
+            },
+            {
+                name: 'map.zoomBox.borderColor',
+                token: 'map.zoom.box.border.color',
+                variable: '--p-map-zoom-box-border-color',
+                description: 'Border color of the zoom box'
+            },
+            {
+                name: 'map.marker.background',
+                token: 'map.marker.background',
+                variable: '--p-map-marker-background',
+                description: 'Fill color of the default marker'
+            },
+            {
+                name: 'map.marker.activeBackground',
+                token: 'map.marker.active.background',
+                variable: '--p-map-marker-active-background',
+                description: 'Fill color of the default marker whose popup is open'
+            },
+            {
+                name: 'map.marker.borderColor',
+                token: 'map.marker.border.color',
+                variable: '--p-map-marker-border-color',
+                description: 'Outline color of the default marker'
+            },
+            {
+                name: 'map.marker.dotColor',
+                token: 'map.marker.dot.color',
+                variable: '--p-map-marker-dot-color',
+                description: 'Color of the dot in the default marker'
+            },
+            {
+                name: 'map.marker.borderRadius',
+                token: 'map.marker.border.radius',
+                variable: '--p-map-marker-border-radius',
+                description: 'Border radius of the focus ring of a marker'
+            },
+            {
+                name: 'map.marker.focusRing.width',
+                token: 'map.marker.focus.ring.width',
+                variable: '--p-map-marker-focus-ring-width',
+                description: 'Focus ring width of a marker'
+            },
+            {
+                name: 'map.marker.focusRing.style',
+                token: 'map.marker.focus.ring.style',
+                variable: '--p-map-marker-focus-ring-style',
+                description: 'Focus ring style of a marker'
+            },
+            {
+                name: 'map.marker.focusRing.color',
+                token: 'map.marker.focus.ring.color',
+                variable: '--p-map-marker-focus-ring-color',
+                description: 'Focus ring color of a marker'
+            },
+            {
+                name: 'map.marker.focusRing.offset',
+                token: 'map.marker.focus.ring.offset',
+                variable: '--p-map-marker-focus-ring-offset',
+                description: 'Focus ring offset of a marker'
+            },
+            {
+                name: 'map.marker.focusRing.shadow',
+                token: 'map.marker.focus.ring.shadow',
+                variable: '--p-map-marker-focus-ring-shadow',
+                description: 'Focus ring shadow of a marker'
+            },
+            {
+                name: 'map.control.size',
+                token: 'map.control.size',
+                variable: '--p-map-control-size',
+                description: 'Size of the zoom buttons'
+            },
+            {
+                name: 'map.control.margin',
+                token: 'map.control.margin',
+                variable: '--p-map-control-margin',
+                description: 'Distance between the controls and the edges of the map'
+            },
+            {
+                name: 'map.control.background',
+                token: 'map.control.background',
+                variable: '--p-map-control-background',
+                description: 'Background of the zoom buttons'
+            },
+            {
+                name: 'map.control.hoverBackground',
+                token: 'map.control.hover.background',
+                variable: '--p-map-control-hover-background',
+                description: 'Background of a hovered zoom button'
+            },
+            {
+                name: 'map.control.color',
+                token: 'map.control.color',
+                variable: '--p-map-control-color',
+                description: 'Text color of the zoom buttons'
+            },
+            {
+                name: 'map.control.hoverColor',
+                token: 'map.control.hover.color',
+                variable: '--p-map-control-hover-color',
+                description: 'Text color of a hovered zoom button'
+            },
+            {
+                name: 'map.control.disabledColor',
+                token: 'map.control.disabled.color',
+                variable: '--p-map-control-disabled-color',
+                description: 'Text color of a disabled zoom button'
+            },
+            {
+                name: 'map.control.borderColor',
+                token: 'map.control.border.color',
+                variable: '--p-map-control-border-color',
+                description: 'Border color of the zoom buttons'
+            },
+            {
+                name: 'map.control.borderRadius',
+                token: 'map.control.border.radius',
+                variable: '--p-map-control-border-radius',
+                description: 'Border radius of the zoom buttons'
+            },
+            {
+                name: 'map.control.shadow',
+                token: 'map.control.shadow',
+                variable: '--p-map-control-shadow',
+                description: 'Shadow of the controls'
+            },
+            {
+                name: 'map.control.fontSize',
+                token: 'map.control.font.size',
+                variable: '--p-map-control-font-size',
+                description: 'Font size of the zoom buttons'
+            },
+            {
+                name: 'map.control.focusRing.width',
+                token: 'map.control.focus.ring.width',
+                variable: '--p-map-control-focus-ring-width',
+                description: 'Focus ring width of the controls'
+            },
+            {
+                name: 'map.control.focusRing.style',
+                token: 'map.control.focus.ring.style',
+                variable: '--p-map-control-focus-ring-style',
+                description: 'Focus ring style of the controls'
+            },
+            {
+                name: 'map.control.focusRing.color',
+                token: 'map.control.focus.ring.color',
+                variable: '--p-map-control-focus-ring-color',
+                description: 'Focus ring color of the controls'
+            },
+            {
+                name: 'map.control.focusRing.offset',
+                token: 'map.control.focus.ring.offset',
+                variable: '--p-map-control-focus-ring-offset',
+                description: 'Focus ring offset of the controls'
+            },
+            {
+                name: 'map.control.focusRing.shadow',
+                token: 'map.control.focus.ring.shadow',
+                variable: '--p-map-control-focus-ring-shadow',
+                description: 'Focus ring shadow of the controls'
+            },
+            {
+                name: 'map.attribution.background',
+                token: 'map.attribution.background',
+                variable: '--p-map-attribution-background',
+                description: 'Background of the attribution'
+            },
+            {
+                name: 'map.attribution.color',
+                token: 'map.attribution.color',
+                variable: '--p-map-attribution-color',
+                description: 'Text color of the attribution'
+            },
+            {
+                name: 'map.attribution.linkColor',
+                token: 'map.attribution.link.color',
+                variable: '--p-map-attribution-link-color',
+                description: 'Color of the links of the attribution'
+            },
+            {
+                name: 'map.attribution.fontSize',
+                token: 'map.attribution.font.size',
+                variable: '--p-map-attribution-font-size',
+                description: 'Font size of the attribution'
+            },
+            {
+                name: 'map.attribution.padding',
+                token: 'map.attribution.padding',
+                variable: '--p-map-attribution-padding',
+                description: 'Padding of the attribution'
+            },
+            {
+                name: 'map.attribution.borderRadius',
+                token: 'map.attribution.border.radius',
+                variable: '--p-map-attribution-border-radius',
+                description: 'Border radius of the inner corner of the attribution'
+            },
+            {
+                name: 'map.popup.background',
+                token: 'map.popup.background',
+                variable: '--p-map-popup-background',
+                description: 'Background of a popup'
+            },
+            {
+                name: 'map.popup.borderColor',
+                token: 'map.popup.border.color',
+                variable: '--p-map-popup-border-color',
+                description: 'Border color of a popup'
+            },
+            {
+                name: 'map.popup.color',
+                token: 'map.popup.color',
+                variable: '--p-map-popup-color',
+                description: 'Text color of a popup'
+            },
+            {
+                name: 'map.popup.borderRadius',
+                token: 'map.popup.border.radius',
+                variable: '--p-map-popup-border-radius',
+                description: 'Border radius of a popup'
+            },
+            {
+                name: 'map.popup.shadow',
+                token: 'map.popup.shadow',
+                variable: '--p-map-popup-shadow',
+                description: 'Shadow of a popup'
+            },
+            {
+                name: 'map.popup.padding',
+                token: 'map.popup.padding',
+                variable: '--p-map-popup-padding',
+                description: 'Padding of the content of a popup'
+            },
+            {
+                name: 'map.popup.gap',
+                token: 'map.popup.gap',
+                variable: '--p-map-popup-gap',
+                description: 'Gap between the title and the description of the default popup'
+            },
+            {
+                name: 'map.popup.fontSize',
+                token: 'map.popup.font.size',
+                variable: '--p-map-popup-font-size',
+                description: 'Font size of a popup'
+            },
+            {
+                name: 'map.popup.focusRing.width',
+                token: 'map.popup.focus.ring.width',
+                variable: '--p-map-popup-focus-ring-width',
+                description: 'Focus ring width of a popup'
+            },
+            {
+                name: 'map.popup.focusRing.style',
+                token: 'map.popup.focus.ring.style',
+                variable: '--p-map-popup-focus-ring-style',
+                description: 'Focus ring style of a popup'
+            },
+            {
+                name: 'map.popup.focusRing.color',
+                token: 'map.popup.focus.ring.color',
+                variable: '--p-map-popup-focus-ring-color',
+                description: 'Focus ring color of a popup'
+            },
+            {
+                name: 'map.popup.focusRing.offset',
+                token: 'map.popup.focus.ring.offset',
+                variable: '--p-map-popup-focus-ring-offset',
+                description: 'Focus ring offset of a popup'
+            },
+            {
+                name: 'map.popup.focusRing.shadow',
+                token: 'map.popup.focus.ring.shadow',
+                variable: '--p-map-popup-focus-ring-shadow',
+                description: 'Focus ring shadow of a popup'
+            },
+            {
+                name: 'map.popup.title.fontSize',
+                token: 'map.popup.title.font.size',
+                variable: '--p-map-popup-title-font-size',
+                description: 'Font size of the title of the default popup'
+            },
+            {
+                name: 'map.popup.title.fontWeight',
+                token: 'map.popup.title.font.weight',
+                variable: '--p-map-popup-title-font-weight',
+                description: 'Font weight of the title of the default popup'
+            },
+            {
+                name: 'map.popup.description.color',
+                token: 'map.popup.description.color',
+                variable: '--p-map-popup-description-color',
+                description: 'Text color of the description of the default popup'
+            },
+            {
+                name: 'map.popup.closeButton.size',
+                token: 'map.popup.close.button.size',
+                variable: '--p-map-popup-close-button-size',
+                description: 'Size of the close button of a popup'
+            },
+            {
+                name: 'map.popup.closeButton.color',
+                token: 'map.popup.close.button.color',
+                variable: '--p-map-popup-close-button-color',
+                description: 'Color of the close button of a popup'
+            },
+            {
+                name: 'map.popup.closeButton.hoverColor',
+                token: 'map.popup.close.button.hover.color',
+                variable: '--p-map-popup-close-button-hover-color',
+                description: 'Color of a hovered close button'
+            },
+            {
+                name: 'map.popup.closeButton.hoverBackground',
+                token: 'map.popup.close.button.hover.background',
+                variable: '--p-map-popup-close-button-hover-background',
+                description: 'Background of a hovered close button'
+            },
+            {
+                name: 'map.listToggle.gap',
+                token: 'map.list.toggle.gap',
+                variable: '--p-map-list-toggle-gap',
+                description: 'Gap between the icon and the text of the list toggle'
+            },
+            {
+                name: 'map.listToggle.padding',
+                token: 'map.list.toggle.padding',
+                variable: '--p-map-list-toggle-padding',
+                description: 'Padding of the list toggle'
+            },
+            {
+                name: 'map.listToggle.background',
+                token: 'map.list.toggle.background',
+                variable: '--p-map-list-toggle-background',
+                description: 'Background of the list toggle'
+            },
+            {
+                name: 'map.listToggle.hoverBackground',
+                token: 'map.list.toggle.hover.background',
+                variable: '--p-map-list-toggle-hover-background',
+                description: 'Background of the hovered list toggle'
+            },
+            {
+                name: 'map.listToggle.color',
+                token: 'map.list.toggle.color',
+                variable: '--p-map-list-toggle-color',
+                description: 'Text color of the list toggle'
+            },
+            {
+                name: 'map.listToggle.hoverColor',
+                token: 'map.list.toggle.hover.color',
+                variable: '--p-map-list-toggle-hover-color',
+                description: 'Text color of the hovered list toggle'
+            },
+            {
+                name: 'map.listToggle.borderColor',
+                token: 'map.list.toggle.border.color',
+                variable: '--p-map-list-toggle-border-color',
+                description: 'Border color of the list toggle'
+            },
+            {
+                name: 'map.listToggle.borderRadius',
+                token: 'map.list.toggle.border.radius',
+                variable: '--p-map-list-toggle-border-radius',
+                description: 'Border radius of the list toggle'
+            },
+            {
+                name: 'map.listToggle.fontSize',
+                token: 'map.list.toggle.font.size',
+                variable: '--p-map-list-toggle-font-size',
+                description: 'Font size of the list toggle'
+            },
+            {
+                name: 'map.listToggle.fontWeight',
+                token: 'map.list.toggle.font.weight',
+                variable: '--p-map-list-toggle-font-weight',
+                description: 'Font weight of the list toggle'
+            },
+            {
+                name: 'map.list.padding',
+                token: 'map.list.padding',
+                variable: '--p-map-list-padding',
+                description: 'Padding of the list of places'
+            },
+            {
+                name: 'map.list.gap',
+                token: 'map.list.gap',
+                variable: '--p-map-list-gap',
+                description: 'Gap between the places of the list'
+            },
+            {
+                name: 'map.list.background',
+                token: 'map.list.background',
+                variable: '--p-map-list-background',
+                description: 'Background of the list of places'
+            },
+            {
+                name: 'map.list.borderColor',
+                token: 'map.list.border.color',
+                variable: '--p-map-list-border-color',
+                description: 'Border color of the list of places'
+            },
+            {
+                name: 'map.list.borderRadius',
+                token: 'map.list.border.radius',
+                variable: '--p-map-list-border-radius',
+                description: 'Border radius of the list of places'
+            },
+            {
+                name: 'map.list.focusRing.width',
+                token: 'map.list.focus.ring.width',
+                variable: '--p-map-list-focus-ring-width',
+                description: 'Focus ring width of the list toggle and the places of the list'
+            },
+            {
+                name: 'map.list.focusRing.style',
+                token: 'map.list.focus.ring.style',
+                variable: '--p-map-list-focus-ring-style',
+                description: 'Focus ring style of the list toggle and the places of the list'
+            },
+            {
+                name: 'map.list.focusRing.color',
+                token: 'map.list.focus.ring.color',
+                variable: '--p-map-list-focus-ring-color',
+                description: 'Focus ring color of the list toggle and the places of the list'
+            },
+            {
+                name: 'map.list.focusRing.offset',
+                token: 'map.list.focus.ring.offset',
+                variable: '--p-map-list-focus-ring-offset',
+                description: 'Focus ring offset of the list toggle and the places of the list'
+            },
+            {
+                name: 'map.list.focusRing.shadow',
+                token: 'map.list.focus.ring.shadow',
+                variable: '--p-map-list-focus-ring-shadow',
+                description: 'Focus ring shadow of the list toggle and the places of the list'
+            },
+            {
+                name: 'map.listItem.padding',
+                token: 'map.list.item.padding',
+                variable: '--p-map-list-item-padding',
+                description: 'Padding of a place of the list'
+            },
+            {
+                name: 'map.listItem.borderRadius',
+                token: 'map.list.item.border.radius',
+                variable: '--p-map-list-item-border-radius',
+                description: 'Border radius of a place of the list'
+            },
+            {
+                name: 'map.listItem.color',
+                token: 'map.list.item.color',
+                variable: '--p-map-list-item-color',
+                description: 'Text color of a place of the list'
+            },
+            {
+                name: 'map.listItem.hoverBackground',
+                token: 'map.list.item.hover.background',
+                variable: '--p-map-list-item-hover-background',
+                description: 'Background of a hovered place of the list'
+            },
+            {
+                name: 'map.listItem.activeBackground',
+                token: 'map.list.item.active.background',
+                variable: '--p-map-list-item-active-background',
+                description: 'Background of the place whose popup is open'
+            },
+            {
+                name: 'map.listItem.activeColor',
+                token: 'map.list.item.active.color',
+                variable: '--p-map-list-item-active-color',
+                description: 'Text color of the place whose popup is open'
+            },
+            {
+                name: 'map.listItem.fontSize',
+                token: 'map.list.item.font.size',
+                variable: '--p-map-list-item-font-size',
+                description: 'Font size of a place of the list'
+            },
+            {
+                name: 'map.listItem.title.fontWeight',
+                token: 'map.list.item.title.font.weight',
+                variable: '--p-map-list-item-title-font-weight',
+                description: 'Font weight of the title of a place of the list'
+            },
+            {
+                name: 'map.listItem.description.color',
+                token: 'map.list.item.description.color',
+                variable: '--p-map-list-item-description-color',
+                description: 'Text color of the description of a place of the list'
             }
         ]
     },

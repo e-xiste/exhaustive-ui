@@ -56,6 +56,7 @@ import type { JsonViewerDesignTokens } from './jsonviewer';
 import type { KanbanDesignTokens } from './kanban';
 import type { KnobDesignTokens } from './knob';
 import type { ListboxDesignTokens } from './listbox';
+import type { MapDesignTokens } from './map';
 import type { MarkdownDesignTokens } from './markdown';
 import type { MegaMenuDesignTokens } from './megamenu';
 import type { MentionDesignTokens } from './mention';
@@ -206,6 +207,7 @@ export interface ComponentsDesignTokens {
     kanban?: KanbanDesignTokens;
     knob?: KnobDesignTokens;
     listbox?: ListboxDesignTokens;
+    map?: MapDesignTokens;
     markdown?: MarkdownDesignTokens;
     megamenu?: MegaMenuDesignTokens;
     mention?: MentionDesignTokens;

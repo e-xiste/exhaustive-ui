@@ -53,6 +53,7 @@ import jsonviewer from '@exhaustive-ui/themes/lara/jsonviewer';
 import kanban from '@exhaustive-ui/themes/lara/kanban';
 import knob from '@exhaustive-ui/themes/lara/knob';
 import listbox from '@exhaustive-ui/themes/lara/listbox';
+import map from '@exhaustive-ui/themes/lara/map';
 import markdown from '@exhaustive-ui/themes/lara/markdown';
 import megamenu from '@exhaustive-ui/themes/lara/megamenu';
 import mention from '@exhaustive-ui/themes/lara/mention';
@@ -167,6 +168,7 @@ export default {
         kanban,
         knob,
         listbox,
+        map,
         markdown,
         megamenu,
         mention,

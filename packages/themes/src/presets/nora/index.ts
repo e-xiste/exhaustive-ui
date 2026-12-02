@@ -53,6 +53,7 @@ import jsonviewer from '@exhaustive-ui/themes/nora/jsonviewer';
 import kanban from '@exhaustive-ui/themes/nora/kanban';
 import knob from '@exhaustive-ui/themes/nora/knob';
 import listbox from '@exhaustive-ui/themes/nora/listbox';
+import map from '@exhaustive-ui/themes/nora/map';
 import markdown from '@exhaustive-ui/themes/nora/markdown';
 import megamenu from '@exhaustive-ui/themes/nora/megamenu';
 import mention from '@exhaustive-ui/themes/nora/mention';
@@ -167,6 +168,7 @@ export default {
         kanban,
         knob,
         listbox,
+        map,
         markdown,
         megamenu,
         mention,

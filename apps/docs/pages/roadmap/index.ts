@@ -116,6 +116,7 @@ export class RoadmapDemo {
                     'Barcode, a dependency-free linear barcode component for Code 128, EAN, UPC, Code 39, ITF-14 and Codabar, with check digits, validation errors and PNG or SVG downloads',
                     'ProgressCircle, a new circular progress indicator with the value or any content in its center, segments for steps, severities, sizes and an indeterminate mode',
                     'FormField, a new wrapper that gives any control a label, a hint and localized error messages from Reactive, template-driven or Signal Forms, wired for screen readers without ids',
+                    'Map, a new interactive map of OpenStreetMap places on Leaflet, an optional peer dependency, with popups rendered by Angular, a list of the places and no API key',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

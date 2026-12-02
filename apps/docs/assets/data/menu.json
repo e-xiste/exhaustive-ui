@@ -540,6 +540,10 @@
                         {
                             "name": "ImageCropper",
                             "routerLink": "/imagecropper"
+                        },
+                        {
+                            "name": "Map",
+                            "routerLink": "/map"
                         }
                     ]
                 },

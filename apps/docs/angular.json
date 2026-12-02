@@ -48,6 +48,7 @@
                         ],
                         "allowedCommonJsDependencies": [
                             "chart.js",
+                            "leaflet",
                             "quill",
                             "quill-delta",
                             "core-js",
