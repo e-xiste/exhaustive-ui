@@ -242,6 +242,7 @@ export const routes: Routes = [
                 loadChildren: () => import('@/pages/selectbutton/routes')
             },
             { path: 'signaturepad', loadChildren: () => import('@/pages/signaturepad/routes') },
+            { path: 'stampdesigner', loadChildren: () => import('@/pages/stampdesigner/routes') },
             { path: 'drawer', loadChildren: () => import('@/pages/drawer/routes') },
             {
                 path: 'skeleton',

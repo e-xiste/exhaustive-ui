@@ -88,6 +88,7 @@ import speeddial from '@exhaustive-ui/themes/lara/speeddial';
 import speechtotextbutton from '@exhaustive-ui/themes/lara/speechtotextbutton';
 import splitbutton from '@exhaustive-ui/themes/lara/splitbutton';
 import splitter from '@exhaustive-ui/themes/lara/splitter';
+import stampdesigner from '@exhaustive-ui/themes/lara/stampdesigner';
 import stepper from '@exhaustive-ui/themes/lara/stepper';
 import steps from '@exhaustive-ui/themes/lara/steps';
 import tabmenu from '@exhaustive-ui/themes/lara/tabmenu';
@@ -197,6 +198,7 @@ export default {
         speeddial,
         speechtotextbutton,
         splitter,
+        stampdesigner,
         splitbutton,
         stepper,
         steps,

@@ -91,6 +91,7 @@ import type { SpeedDialDesignTokens } from './speeddial';
 import type { SpeechToTextButtonDesignTokens } from './speechtotextbutton';
 import type { SplitButtonDesignTokens } from './splitbutton';
 import type { SplitterDesignTokens } from './splitter';
+import type { StampDesignerDesignTokens } from './stampdesigner';
 import type { StepperDesignTokens } from './stepper';
 import type { StepsDesignTokens } from './steps';
 import type { TabmenuDesignTokens } from './tabmenu';
@@ -237,6 +238,7 @@ export interface ComponentsDesignTokens {
     speechtotextbutton?: SpeechToTextButtonDesignTokens;
     splitbutton?: SplitButtonDesignTokens;
     splitter?: SplitterDesignTokens;
+    stampdesigner?: StampDesignerDesignTokens;
     stepper?: StepperDesignTokens;
     steps?: StepsDesignTokens;
     tabmenu?: TabmenuDesignTokens;

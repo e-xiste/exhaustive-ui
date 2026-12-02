@@ -23,6 +23,13 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'Voice dictation into any input, textarea or Chat composer with the speech recognition of the browser, live interim text and a pluggable engine.'
     },
     {
+        id: 'stampdesigner',
+        name: 'StampDesigner',
+        route: '/stampdesigner',
+        since: '22.14',
+        summary: 'Design company and official rubber stamps with curved texts that always fit, a live SVG preview, a worn ink look and PNG or SVG downloads.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

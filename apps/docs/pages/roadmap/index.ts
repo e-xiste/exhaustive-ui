@@ -108,6 +108,7 @@ export class RoadmapDemo {
                     'PhoneInput, a form control for international phone numbers with a searchable country list, formatting as you type and built-in or libphonenumber-js validation',
                     'JsonViewer, a new read-only JSON tree with search, copy of values and paths, JSON text parsing and paging of large arrays',
                     'SignaturePad, a dependency-free signature pad with smooth pressure-sensitive strokes, undo and redo, a typed alternative and PNG, SVG or points values',
+                    'StampDesigner, a dependency-free editor of company and official rubber stamps with curved texts that always fit, a live SVG preview and PNG or SVG downloads',
                     'Chat, a new accessible conversation UI for AI assistants, with streamed Markdown answers, a stop button, attachments, message actions and history loaded on scroll',
                     'Sparkline, a word-sized SVG chart for tables and KPI cards: line, area, bar, win-loss and bullet, with markers, a reference line, a tooltip and a text summary for screen readers',
                     'SpeechToTextButton, a new voice dictation button that writes into inputs, textareas and the Chat composer with the speech recognition of the browser or your own engine',

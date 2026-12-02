@@ -271,6 +271,9 @@ export * as SplitButtonStyle from '@exhaustive-ui/styles/splitbutton';
 // Splitter
 export * as SplitterStyle from '@exhaustive-ui/styles/splitter';
 
+// StampDesigner
+export * as StampDesignerStyle from '@exhaustive-ui/styles/stampdesigner';
+
 // Stepper
 export * as StepperStyle from '@exhaustive-ui/styles/stepper';
 
