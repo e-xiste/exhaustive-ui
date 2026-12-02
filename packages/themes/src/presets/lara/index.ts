@@ -84,6 +84,7 @@ import signaturepad from '@exhaustive-ui/themes/lara/signaturepad';
 import skeleton from '@exhaustive-ui/themes/lara/skeleton';
 import slider from '@exhaustive-ui/themes/lara/slider';
 import speeddial from '@exhaustive-ui/themes/lara/speeddial';
+import speechtotextbutton from '@exhaustive-ui/themes/lara/speechtotextbutton';
 import splitbutton from '@exhaustive-ui/themes/lara/splitbutton';
 import splitter from '@exhaustive-ui/themes/lara/splitter';
 import stepper from '@exhaustive-ui/themes/lara/stepper';
@@ -192,6 +193,7 @@ export default {
         skeleton,
         slider,
         speeddial,
+        speechtotextbutton,
         splitter,
         splitbutton,
         stepper,

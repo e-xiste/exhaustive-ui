@@ -587,6 +587,7 @@ export class ButtonDirective extends BaseComponent {
             [attr.aria-label]="ariaLabel() || buttonProps()?.ariaLabel"
             [attr.aria-expanded]="ariaExpanded()"
             [attr.aria-controls]="ariaControls()"
+            [attr.aria-pressed]="ariaPressed()"
             [ngStyle]="style() || buttonProps()?.style"
             [disabled]="disabled() || loading() || buttonProps()?.disabled"
             [class]="cn(cx('root'), styleClass(), buttonProps()?.styleClass)"
@@ -769,6 +770,11 @@ export class Button extends BaseComponent<ButtonPassThrough> {
      * @group Props
      */
     readonly ariaControls = input<string | undefined>();
+    /**
+     * Value of the aria-pressed attribute of the button, for a toggle button.
+     * @group Props
+     */
+    readonly ariaPressed = input<boolean | undefined>();
 
     /**
      * When present, it specifies that the component should automatically get focus on load.

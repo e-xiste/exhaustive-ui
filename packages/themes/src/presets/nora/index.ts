@@ -84,6 +84,7 @@ import signaturepad from '@exhaustive-ui/themes/nora/signaturepad';
 import skeleton from '@exhaustive-ui/themes/nora/skeleton';
 import slider from '@exhaustive-ui/themes/nora/slider';
 import speeddial from '@exhaustive-ui/themes/nora/speeddial';
+import speechtotextbutton from '@exhaustive-ui/themes/nora/speechtotextbutton';
 import splitbutton from '@exhaustive-ui/themes/nora/splitbutton';
 import splitter from '@exhaustive-ui/themes/nora/splitter';
 import stepper from '@exhaustive-ui/themes/nora/stepper';
@@ -192,6 +193,7 @@ export default {
         skeleton,
         slider,
         speeddial,
+        speechtotextbutton,
         splitter,
         splitbutton,
         stepper,

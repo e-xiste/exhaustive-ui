@@ -274,6 +274,10 @@
                             "routerLink": "/copybutton"
                         },
                         {
+                            "name": "SpeechToTextButton",
+                            "routerLink": "/speechtotextbutton"
+                        },
+                        {
                             "name": "SpeedDial",
                             "routerLink": "/speeddial"
                         },

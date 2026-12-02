@@ -164,4 +164,9 @@ export interface Aria {
     removeStyles?: string;
     uploadProgress?: string;
     comparisonSlider?: string;
+    startDictation?: string;
+    stopDictation?: string;
+    dictationUnsupported?: string;
+    dictationStarted?: string;
+    dictationStopped?: string;
 }

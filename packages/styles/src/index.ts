@@ -259,6 +259,9 @@ export * as SliderStyle from '@exhaustive-ui/styles/slider';
 // SpeedDial
 export * as SpeedDialStyle from '@exhaustive-ui/styles/speeddial';
 
+// SpeechToTextButton
+export * as SpeechToTextButtonStyle from '@exhaustive-ui/styles/speechtotextbutton';
+
 // SplitButton
 export * as SplitButtonStyle from '@exhaustive-ui/styles/splitbutton';
 

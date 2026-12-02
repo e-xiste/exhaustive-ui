@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'speechtotextbutton',
+        name: 'SpeechToTextButton',
+        route: '/speechtotextbutton',
+        since: '22.14',
+        summary: 'Voice dictation into any input, textarea or Chat composer with the speech recognition of the browser, live interim text and a pluggable engine.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

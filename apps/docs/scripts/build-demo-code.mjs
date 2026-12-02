@@ -162,6 +162,8 @@ const SELECTOR_TO_MODULE = {
     'p-skeleton': 'SkeletonModule',
     'p-slider': 'SliderModule',
     'p-speed-dial': 'SpeedDialModule',
+    'p-speech-to-text-button': 'SpeechToTextButtonModule',
+    'p-speechtotextbutton': 'SpeechToTextButtonModule',
     'p-split-button': 'SplitButtonModule',
     'p-splitter': 'SplitterModule',
     'p-stepper': 'StepperModule',
@@ -391,6 +393,11 @@ function detectExhaustiveModules(template) {
     // Check for pInfiniteScroll directive
     if (/pInfiniteScroll/.test(template)) {
         modules.add('InfiniteScrollModule');
+    }
+
+    // Check for pSpeechToText directive
+    if (/pSpeechToText/.test(template)) {
+        modules.add('SpeechToTextButtonModule');
     }
 
     // Check for pCopyToClipboard directive

@@ -6,6 +6,15 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ## Unreleased
 
+### Features
+
+- **speechtotextbutton:** new `SpeechToTextButton` component (`p-speech-to-text-button`, also `p-speechtotextbutton`) and `SpeechToText` directive (`pSpeechToText`) for voice dictation, with no service, key or dependency. It uses the speech recognition of the browser, the Web Speech API (`SpeechRecognition` or `webkitSpeechRecognition`): in Chrome and Edge the browser sends the audio to the speech service of its vendor, Firefox does not support it. The dictation is written into an input or a textarea given to `for` (a reference, an `ElementRef`, a selector or a `pSpeechToText` field), at its caret, with the interim text replaced as the user speaks and an `input` event so that forms see it, and appended to `transcript`, a model to bind two-way, for example to the `draft` of a Chat inside its `composerActions` template. `lang` (defaults to the document then the browser language), `continuous`, `interimResults` and `maxAlternatives`; `onStart`, `onEnd`, `onResult` (`transcript`, `isFinal`, `alternatives`) and `onError` with readable messages for `not-allowed`, `no-speech`, `network`, `audio-capture` and more. A pluggable engine through the `provider` input or the `SPEECH_TO_TEXT_PROVIDER` token, for a server or an in-browser model. Toggle button with `aria-pressed`, Start and Stop dictation texts, Escape to stop, polite announcements, a pulsing ring that stays still with reduced motion, and a disabled state with the reason in its name and a tooltip where speech recognition is not supported or on the server (`isSupported` signal). Reuses the Button styles (`severity`, `listeningSeverity`, `variant`, `size`, `rounded`, `raised`, `iconOnly`, `tooltip`). Texts through `labels` or the new `startDictation`, `stopDictation`, `dictationUnsupported`, `dictationStarted` and `dictationStopped` keys of the `aria` translation. SSR and zoneless safe. Theming through the new `speechtotextbutton` design tokens in the four presets.
+- **button:** `ariaPressed` input, the `aria-pressed` attribute of a toggle button.
+
+### Documentation
+
+- **speechtotextbutton:** documentation page with 11 sections, the API reference and the pass-through options.
+
 ### Bug Fixes
 
 - **scheduler:** in a week or day view with a fixed height, the row of day names and numbers and the all-day row no longer shrink and cut the day numbers, and taller events wrap their title and time instead of cutting them.
