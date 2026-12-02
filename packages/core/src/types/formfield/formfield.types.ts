@@ -96,6 +96,12 @@ export type FormFieldShowErrors = 'touched' | 'dirty' | 'submitted' | 'always';
 export type FormFieldRequiredIndicator = 'asterisk' | 'optional' | 'none';
 
 /**
+ * Where the label of FormField goes: above the control (`top`), floating inside the field and moving up when the control is focused or filled (`over`, `in`, `on`, like FloatLabel), or inside the field, above the value (`ifta`, like IftaLabel).
+ * @group Types
+ */
+export type FormFieldVariant = 'top' | 'over' | 'in' | 'on' | 'ifta';
+
+/**
  * An error shown by FormField.
  * @group Interface
  */

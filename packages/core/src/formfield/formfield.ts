@@ -15,6 +15,7 @@ import {
     InjectionToken,
     input,
     NgModule,
+    Provider,
     signal,
     TemplateRef,
     untracked,
@@ -25,8 +26,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormGroupDirective, NgControl, NgForm, Validators } from '@angular/forms';
 import { FormField as SignalFormField } from '@angular/forms/signals';
 import { SharedModule } from '@exhaustive-ui/core/api';
+import { BaseStyle } from '@exhaustive-ui/core/base';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { FloatLabelStyle } from '@exhaustive-ui/core/floatlabel';
+import { IftaLabelStyle } from '@exhaustive-ui/core/iftalabel';
+import { Theme, ThemeService } from '@exhaustive-ui/styled';
 import type {
     FormFieldCounterTemplateContext,
     FormFieldErrorDirectiveContext,
@@ -38,7 +43,8 @@ import type {
     FormFieldMessages,
     FormFieldPassThrough,
     FormFieldRequiredIndicator,
-    FormFieldShowErrors
+    FormFieldShowErrors,
+    FormFieldVariant
 } from '@exhaustive-ui/core/types/formfield';
 import { uuid } from '@exhaustive-ui/utils';
 import { Subscription } from 'rxjs';
@@ -62,6 +68,20 @@ export interface FormFieldControlRef {
  */
 export const FORM_FIELD_CONTROL = new InjectionToken<FormFieldControlRef>('FORM_FIELD_CONTROL');
 
+/**
+ * Default variant of the label of every FormField below the injector that provides it, when the field has no `variant`.
+ * @group Constants
+ */
+export const FORM_FIELD_VARIANT = new InjectionToken<FormFieldVariant>('FORM_FIELD_VARIANT');
+
+/**
+ * Provides the default variant of the label of FormField, such as `providers: [provideFormFieldVariant('over')]`.
+ * @group Functions
+ */
+export function provideFormFieldVariant(variant: FormFieldVariant): Provider {
+    return { provide: FORM_FIELD_VARIANT, useValue: variant };
+}
+
 /** Native elements that a label element can label with its for attribute. */
 const LABELABLE = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
 
@@ -70,6 +90,12 @@ const TEXTUAL_SELECTOR = 'input:not([type=hidden]):not([type=checkbox]):not([typ
 
 /** Composite widgets and custom elements that have a role. */
 const ROLE_SELECTOR = '[role=combobox], [role=textbox], [role=searchbox], [role=spinbutton], [role=slider], [role=listbox], [role=switch], [role=radiogroup], [role=group], [role=tree], [role=grid], [contenteditable=""], [contenteditable=true]';
+
+/** Text inputs that a floating label can sit in. */
+const FLOATABLE_INPUT_SELECTOR = 'textarea, input:not([type]), input[type=text], input[type=email], input[type=password], input[type=search], input[type=tel], input[type=url], input[type=number]';
+
+/** Controls whose look does not leave room for a label inside: the label stays above them. */
+const NOT_FLOATABLE_SELECTOR = '.p-inputotp, .p-inputgroup, .p-phoneinput, .p-colorpicker, .p-knob, .p-slider, .p-listbox';
 
 const CHECKBOX_SELECTOR = 'input[type=checkbox], [role=checkbox]';
 
@@ -170,24 +196,27 @@ export class FormFieldError {
     standalone: true,
     imports: [NgTemplateOutlet, BindModule, SharedModule],
     template: `
-        @if (hasLabel()) {
+        <ng-template #labelElement>
+            <label [id]="labelId" [attr.for]="labelFor()" [class]="cx('label')" [pBind]="ptm('label')" (click)="onLabelClick($event)">
+                @if (labelTemplate()) {
+                    <ng-container *ngTemplateOutlet="labelTemplate()!; context: labelContext()" />
+                } @else {
+                    {{ label() }}
+                }
+                @if ($required() && requiredIndicator() === 'asterisk') {
+                    <span [class]="cx('required')" aria-hidden="true" [pBind]="ptm('required')">*</span>
+                }
+                @if ($required() && requiredIndicator() !== 'none' && groupRole() === 'group') {
+                    <span class="p-hidden-accessible">{{ mergedLabels().required }}</span>
+                }
+                @if (!$required() && requiredIndicator() === 'optional') {
+                    <span [class]="cx('optional')" [pBind]="ptm('optional')">({{ mergedLabels().optional }})</span>
+                }
+            </label>
+        </ng-template>
+        @if (hasLabel() && !inFieldLabel()) {
             <div [class]="cx('labelContainer')" [pBind]="ptm('labelContainer')">
-                <label [id]="labelId" [attr.for]="labelFor()" [class]="cx('label')" [pBind]="ptm('label')" (click)="onLabelClick($event)">
-                    @if (labelTemplate()) {
-                        <ng-container *ngTemplateOutlet="labelTemplate()!; context: labelContext()" />
-                    } @else {
-                        {{ label() }}
-                    }
-                    @if ($required() && requiredIndicator() === 'asterisk') {
-                        <span [class]="cx('required')" aria-hidden="true" [pBind]="ptm('required')">*</span>
-                    }
-                    @if ($required() && requiredIndicator() !== 'none' && groupRole() === 'group') {
-                        <span class="p-hidden-accessible">{{ mergedLabels().required }}</span>
-                    }
-                    @if (!$required() && requiredIndicator() === 'optional') {
-                        <span [class]="cx('optional')" [pBind]="ptm('optional')">({{ mergedLabels().optional }})</span>
-                    }
-                </label>
+                <ng-container *ngTemplateOutlet="labelElement" />
             </div>
         }
         <div [class]="cx('content')" [pBind]="ptm('content')">
@@ -203,6 +232,10 @@ export class FormFieldError {
                 (input)="onControlInput()"
             >
                 <ng-content />
+                @if (inFieldLabel()) {
+                    <!-- after the control, so that the label is painted over it, as in FloatLabel and IftaLabel -->
+                    <ng-container *ngTemplateOutlet="labelElement" />
+                }
             </div>
             <div [class]="cx('footer')" [pBind]="ptm('footer')">
                 <div [class]="cx('messages')">
@@ -262,7 +295,7 @@ export class FormFieldError {
             }
         </div>
     `,
-    providers: [FormFieldStyle, { provide: PARENT_INSTANCE, useExisting: UIFormField }],
+    providers: [FormFieldStyle, FloatLabelStyle, IftaLabelStyle, { provide: PARENT_INSTANCE, useExisting: UIFormField }],
     changeDetection: ChangeDetectionStrategy.OnPush,
     encapsulation: ViewEncapsulation.None,
     host: {
@@ -280,6 +313,12 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
     _componentStyle = inject(FormFieldStyle);
 
     private readonly providedMessages = inject(FORM_FIELD_MESSAGES, { optional: true });
+
+    private readonly providedVariant = inject(FORM_FIELD_VARIANT, { optional: true });
+
+    private readonly floatLabelStyle = inject(FloatLabelStyle);
+
+    private readonly iftaLabelStyle = inject(IftaLabelStyle);
 
     private readonly formDirective: FormGroupDirective | NgForm | null = inject(FormGroupDirective, { optional: true }) ?? inject(NgForm, { optional: true });
 
@@ -303,6 +342,19 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
                 untracked(() => this.domSubmitted.set(false));
             }
             touched = now;
+        });
+
+        // the in-field variants use the styles and the design tokens of FloatLabel and IftaLabel
+        effect((onCleanup) => {
+            const variant = this.$variant();
+            if (variant === 'top' || this.$unstyled()) {
+                return;
+            }
+            const style = variant === 'ifta' ? this.iftaLabelStyle : this.floatLabelStyle;
+            untracked(() => this.loadLabelStyle(style));
+            const reload = () => this.loadLabelStyle(style);
+            ThemeService.on('theme:change', reload);
+            onCleanup(() => ThemeService.off('theme:change', reload));
         });
     }
 
@@ -357,6 +409,12 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
      * @group Props
      */
     readonly layout = input<'vertical' | 'horizontal'>('vertical');
+    /**
+     * Where the label goes: above the control, floating inside the field and moving up when the control is focused or filled (`over`, `in`, `on`, as in FloatLabel), or inside the field above the value (`ifta`, as in IftaLabel). The label stays above a control that has no room for it inside, such as a checkbox, a group of radio buttons, a toggle switch or a listbox. The in-field variants ignore `layout`.
+     * @defaultValue 'top'
+     * @group Props
+     */
+    readonly variant = input<FormFieldVariant | undefined>();
     /**
      * Width of the label in the horizontal layout, any CSS length.
      * @group Props
@@ -457,6 +515,9 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
 
     readonly groupRole = signal<'group' | 'radiogroup' | null>(null);
 
+    /** Whether the control has room for a label inside; assumed until the control is found, so that a server-rendered page does not move. */
+    private readonly floatable = signal(true);
+
     private readonly controlKind = signal<ControlKind | null>(null);
 
     private readonly controlId = signal<string | null>(null);
@@ -507,6 +568,17 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
     });
 
     readonly hasLabel = computed(() => !!this.label() || !!this.labelTemplate());
+
+    /**
+     * Variant of the label in use: the variant asked for, or `top` when the field has no label or its control has no room for a label inside.
+     */
+    readonly $variant = computed<FormFieldVariant>(() => {
+        const variant = this.variant() ?? this.providedVariant ?? 'top';
+        return variant !== 'top' && this.hasLabel() && this.floatable() ? variant : 'top';
+    });
+
+    /** Whether the label is rendered inside the field, after the control. */
+    readonly inFieldLabel = computed(() => this.$variant() !== 'top');
 
     readonly hasHint = computed(() => !!this.hint() || !!this.hintTemplate());
 
@@ -635,7 +707,8 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
             invalid: this.$invalid(),
             disabled: this.$disabled(),
             required: this.$required(),
-            horizontal: this.layout() === 'horizontal',
+            horizontal: this.layout() === 'horizontal' && !this.inFieldLabel(),
+            [this.$variant()]: this.inFieldLabel(),
             [this.size() as string]: this.size()
         })
     );
@@ -743,6 +816,7 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
         }
         this.groupRole.set(groupRole);
         this.controlKind.set(kind);
+        this.floatable.set(this.isFloatable(wrapper, element, groupRole));
 
         // what the DOM says about the control
         const fields = groupRole ? Array.from(wrapper.querySelectorAll<HTMLInputElement>('input')) : element ? [element as HTMLInputElement] : [];
@@ -779,6 +853,37 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
             const widget = toggle.parentElement?.closest(WIDGET_CONTAINER_SELECTOR);
             return !widget || !wrapper.contains(widget);
         }).length;
+    }
+
+    /**
+     * Whether a label fits inside the control: a text field, or a control with the look of one (an element of a p-inputwrapper, such as Select, DatePicker or InputNumber).
+     */
+    private isFloatable(wrapper: HTMLElement, element: HTMLElement | null, groupRole: string | null): boolean {
+        if (!element || groupRole) {
+            return false;
+        }
+        const excluded = element.closest(NOT_FLOATABLE_SELECTOR);
+        if (excluded && wrapper.contains(excluded)) {
+            return false;
+        }
+        const inputWrapper = element.closest('.p-inputwrapper');
+        return element.matches(FLOATABLE_INPUT_SELECTOR) || (!!inputWrapper && wrapper.contains(inputWrapper));
+    }
+
+    /**
+     * Loads the styles and the design tokens of FloatLabel or IftaLabel, as these components do, when they are not loaded yet.
+     */
+    private loadLabelStyle(style: BaseStyle) {
+        if (this.config?.theme() === 'none' || !style.name) {
+            return;
+        }
+        const options = this.$styleOptions;
+        if (!Theme.isStyleNameLoaded(style.name)) {
+            const { css, style: themeStyle } = style.getComponentTheme?.(undefined) || {};
+            style.load(css, { name: `${style.name}-variables`, ...options });
+            style.loadStyle({ name: `${style.name}-style`, ...options }, themeStyle);
+            Theme.setLoadedStyleName(style.name);
+        }
     }
 
     private supportsRequired(element: HTMLElement): boolean {
