@@ -1,8 +1,10 @@
 import { TemplateRef } from '@angular/core';
 import { PassThrough, PassThroughOption } from '@exhaustive-ui/core/api';
-import type { DatePickerPassThrough } from '@exhaustive-ui/core/types/datepicker';
+import type { DatePickerPassThrough, DateRange } from '@exhaustive-ui/core/types/datepicker';
 import type { InputTextPassThrough } from '@exhaustive-ui/core/types/inputtext';
 import type { OverlayPassThrough } from '@exhaustive-ui/core/types/overlay';
+
+export type { DateRange, DateRangePreset, DateRangePresetKey } from '@exhaustive-ui/core/types/datepicker';
 
 /**
  * Custom passthrough(pt) options.
@@ -76,47 +78,6 @@ export interface DateRangePickerPassThroughOptions<I = unknown> {
  * @template I Type of instance.
  */
 export type DateRangePickerPassThrough<I = unknown> = PassThrough<I, DateRangePickerPassThroughOptions<I>>;
-
-/**
- * A date range: the first and the last day, both included.
- * @group Types
- */
-export type DateRange = [Date, Date];
-
-/**
- * Keys of the built-in presets. The weeks start on the first day of the week of the locale, or on `firstDayOfWeek`.
- * - `today`, `yesterday`
- * - `last7Days`, `last30Days`, `last90Days`: the last days, today included.
- * - `thisWeek`, `lastWeek`: the whole week.
- * - `thisMonth`, `lastMonth`: the whole month.
- * - `thisYear`, `lastYear`: the whole year.
- * - `monthToDate`, `yearToDate`: from the first day of the month or of the year to today.
- * @group Types
- */
-export type DateRangePresetKey = 'today' | 'yesterday' | 'last7Days' | 'last30Days' | 'last90Days' | 'thisWeek' | 'lastWeek' | 'thisMonth' | 'lastMonth' | 'thisYear' | 'lastYear' | 'monthToDate' | 'yearToDate';
-
-/**
- * A custom preset.
- * @group Interface
- */
-export interface DateRangePreset {
-    /**
-     * Unique key of the preset; the label is used when it is not set.
-     */
-    key?: string;
-    /**
-     * Text of the preset in the list.
-     */
-    label: string;
-    /**
-     * The range of the preset, or a function that computes it when the list opens and when it is picked.
-     */
-    range: DateRange | (() => DateRange);
-    /**
-     * Whether the preset cannot be picked.
-     */
-    disabled?: boolean;
-}
 
 /**
  * A preset as listed by the component, with its computed range.

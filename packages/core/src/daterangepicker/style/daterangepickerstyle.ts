@@ -64,6 +64,7 @@ export class DateRangePickerStyle extends BaseStyle {
  * [Live Demo](https://exhaustive-ui.com/daterangepicker/)
  *
  * @module daterangepickerstyle
+ * @deprecated since 22.15.0, use DatePicker with selectionMode="range" and presets; removed in 23.
  *
  */
 export enum DateRangePickerClasses {

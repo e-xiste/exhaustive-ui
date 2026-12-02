@@ -74,11 +74,37 @@ export interface Translation {
     selectionMessage?: string;
     emptySelectionMessage?: string;
     emptySearchMessage?: string;
+    /**
+     * Texts of the date range presets of DatePicker and DateRangePicker; missing keys fall back to English.
+     */
+    datePresets?: DatePresetsTranslation;
     aria?: Aria;
     /**
      * Messages of the validation errors shown by FormField, by error key (required, email, minlength...), with {param} placeholders.
      */
     formErrors?: { [key: string]: string };
+}
+/**
+ * Texts of the date range presets. `{0}` and `{1}` are replaced by the first and the last day, `{2}` by the label of the preset.
+ * @group Interface
+ */
+export interface DatePresetsTranslation {
+    presetsLabel?: string;
+    custom?: string;
+    today?: string;
+    yesterday?: string;
+    last7Days?: string;
+    last30Days?: string;
+    last90Days?: string;
+    thisWeek?: string;
+    lastWeek?: string;
+    thisMonth?: string;
+    lastMonth?: string;
+    thisYear?: string;
+    lastYear?: string;
+    monthToDate?: string;
+    yearToDate?: string;
+    presetSelectedMessage?: string;
 }
 /**
  * Represents a set of translated HTML attributes used in a component or application.

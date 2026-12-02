@@ -18,6 +18,8 @@ import { MonthDoc } from '@/doc/datepicker/month-doc';
 import { MultipleDoc } from '@/doc/datepicker/multiple-doc';
 import { MultipleMonthDoc } from '@/doc/datepicker/multiplemonths-doc';
 import { RangeDoc } from '@/doc/datepicker/range-doc';
+import { PresetsDoc } from '@/doc/datepicker/presets-doc';
+import { CustomPresetsDoc } from '@/doc/datepicker/custompresets-doc';
 import { ReactiveFormsDoc } from '@/doc/datepicker/reactiveforms-doc';
 import { SignalFormsDoc } from '@/doc/datepicker/signalforms-doc';
 import { SizesDoc } from '@/doc/datepicker/sizes-doc';
@@ -95,6 +97,14 @@ export class DatePickerDemo {
             id: 'range',
             label: 'Range',
             component: RangeDoc
+        },
+        {
+            id: 'presets',
+            label: 'Presets',
+            children: [
+                { id: 'rangepresets', label: 'Range Presets', component: PresetsDoc },
+                { id: 'custompresets', label: 'Custom Presets', component: CustomPresetsDoc }
+            ]
         },
         {
             id: 'buttonbar',

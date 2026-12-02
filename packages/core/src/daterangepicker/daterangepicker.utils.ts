@@ -1,4 +1,7 @@
-import type { DateRange, DateRangePresetKey } from '@exhaustive-ui/core/types/daterangepicker';
+import { dateRangeStartOfDay } from '@exhaustive-ui/core/datepicker';
+
+// The range and preset helpers moved to DatePicker, which shares them with DateRangePicker.
+export { DATE_RANGE_DEFAULT_PRESETS, DATE_RANGE_PRESET_KEYS, dateRangeEquals, dateRangePresetRange, dateRangeSameDay, dateRangeSplit, dateRangeStartOfDay } from '@exhaustive-ui/core/datepicker';
 
 /**
  * Day and month names used to format and parse dates, as given by the locale of the configuration.
@@ -9,86 +12,6 @@ export interface DateRangePickerNames {
     dayNamesShort: string[];
     monthNames: string[];
     monthNamesShort: string[];
-}
-
-/**
- * Keys of every built-in preset, in the order of the list.
- * @group Constants
- */
-export const DATE_RANGE_PRESET_KEYS: readonly DateRangePresetKey[] = ['today', 'yesterday', 'last7Days', 'last30Days', 'last90Days', 'thisWeek', 'lastWeek', 'monthToDate', 'thisMonth', 'lastMonth', 'yearToDate', 'thisYear', 'lastYear'];
-
-/**
- * Presets listed when the presets input is not set.
- * @group Constants
- */
-export const DATE_RANGE_DEFAULT_PRESETS: readonly DateRangePresetKey[] = ['today', 'last7Days', 'thisWeek', 'thisMonth', 'lastMonth', 'thisYear'];
-
-/**
- * The day of a date, at midnight.
- * @group Utils
- */
-export function dateRangeStartOfDay(date: Date): Date {
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-/**
- * Whether two dates fall on the same day.
- * @group Utils
- */
-export function dateRangeSameDay(a: Date | null | undefined, b: Date | null | undefined): boolean {
-    return !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-}
-
-/**
- * Whether two ranges cover the same days.
- * @group Utils
- */
-export function dateRangeEquals(a: readonly (Date | null)[] | null | undefined, b: readonly (Date | null)[] | null | undefined): boolean {
-    return !!a && !!b && dateRangeSameDay(a[0], b[0]) && dateRangeSameDay(a[1], b[1]);
-}
-
-const day = (date: Date, offset: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + offset);
-
-/**
- * The range of a built-in preset, relative to a day.
- * @param key - built-in preset.
- * @param today - the current day.
- * @param firstDayOfWeek - first day of the week, 0 for Sunday to 6 for Saturday.
- * @group Utils
- */
-export function dateRangePresetRange(key: DateRangePresetKey, today: Date = new Date(), firstDayOfWeek: number = 0): DateRange {
-    const t = dateRangeStartOfDay(today);
-    const y = t.getFullYear();
-    const m = t.getMonth();
-    const weekStart = day(t, -((t.getDay() - (((firstDayOfWeek % 7) + 7) % 7) + 7) % 7));
-    switch (key) {
-        case 'today':
-            return [t, new Date(t)];
-        case 'yesterday':
-            return [day(t, -1), day(t, -1)];
-        case 'last7Days':
-            return [day(t, -6), t];
-        case 'last30Days':
-            return [day(t, -29), t];
-        case 'last90Days':
-            return [day(t, -89), t];
-        case 'thisWeek':
-            return [weekStart, day(weekStart, 6)];
-        case 'lastWeek':
-            return [day(weekStart, -7), day(weekStart, -1)];
-        case 'monthToDate':
-            return [new Date(y, m, 1), t];
-        case 'thisMonth':
-            return [new Date(y, m, 1), new Date(y, m + 1, 0)];
-        case 'lastMonth':
-            return [new Date(y, m - 1, 1), new Date(y, m, 0)];
-        case 'yearToDate':
-            return [new Date(y, 0, 1), t];
-        case 'thisYear':
-            return [new Date(y, 0, 1), new Date(y, 11, 31)];
-        case 'lastYear':
-            return [new Date(y - 1, 0, 1), new Date(y - 1, 11, 31)];
-    }
 }
 
 /**
@@ -278,20 +201,4 @@ export function dateRangeParseTime(text: string, hourFormat: '12' | '24' = '24')
     }
     if (minutes > 59 || seconds > 59) return null;
     return { hours, minutes, seconds };
-}
-
-/**
- * Splits the text of a range on its separator: the given one, an en dash, an em dash, a hyphen between spaces or `to`.
- * @group Utils
- */
-export function dateRangeSplit(text: string, separator: string = ' – '): string[] {
-    const trimmed = separator.trim();
-    const candidates = [separator, trimmed && ` ${trimmed} `, trimmed && trimmed !== '-' ? trimmed : '', ' – ', ' — ', ' - ', '–', '—', ' to '].filter((candidate, i, list) => !!candidate && list.indexOf(candidate) === i);
-    for (const candidate of candidates) {
-        const at = text.indexOf(candidate);
-        if (at > 0) {
-            return [text.slice(0, at).trim(), text.slice(at + candidate.length).trim()];
-        }
-    }
-    return [text.trim()];
 }

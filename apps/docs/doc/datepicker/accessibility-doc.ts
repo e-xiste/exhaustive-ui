@@ -37,6 +37,12 @@ import { Component } from '@angular/core';
             </p>
 
             <p>DatePicker also includes a hidden section that is only available to screen readers with <i>aria-live</i> as "polite". This element is updated when the selected date changes to instruct the user about the current date selected.</p>
+
+            <p>
+                The <a href="#presets">presets</a> of the range mode are a <i>listbox</i> named by the <i>presetsLabel</i> key of the <i>datePresets</i> locale. The list is a single tab stop placed before the calendar; its options have the
+                <i>option</i> role, <i>aria-selected</i> is true on the preset that matches the value, <i>aria-disabled</i> marks the presets that cannot be picked, and <i>aria-activedescendant</i> follows the preset focused with the keyboard.
+                Picking a preset is announced through a polite live region with the <i>presetSelectedMessage</i> key, such as "Last 7 days: Thursday, 26 November 2026 to Wednesday, 2 December 2026".
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>
@@ -92,6 +98,58 @@ import { Component } from '@angular/core';
                     <tr>
                         <td><i>shift</i> + <i>tab</i></td>
                         <td>Moves focus to the next focusable element within the popup.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Presets Keyboard Support</h3>
+        <div class="doc-tablewrapper" tabindex="0">
+            <table class="doc-table">
+                <thead>
+                    <tr>
+                        <th>Key</th>
+                        <th>Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <i>down arrow</i>
+                        </td>
+                        <td>Moves the focus to the next preset, skipping the disabled ones.</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <i>up arrow</i>
+                        </td>
+                        <td>Moves the focus to the previous preset, skipping the disabled ones.</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <i>home</i>
+                        </td>
+                        <td>Moves the focus to the first preset.</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <i>end</i>
+                        </td>
+                        <td>Moves the focus to the last preset.</td>
+                    </tr>
+                    <tr>
+                        <td><i>enter</i> / <i>space</i></td>
+                        <td>Picks the focused preset: sets the range and closes the popup.</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <i>escape</i>
+                        </td>
+                        <td>Closes the popup and moves focus to the input element.</td>
+                    </tr>
+                    <tr>
+                        <td><i>tab</i> / <i>shift</i> + <i>tab</i></td>
+                        <td>Moves focus to the next or previous focusable element of the popup; the focus starts on the active preset, otherwise on the first one.</td>
                     </tr>
                 </tbody>
             </table>

@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField, required } from '@angular/forms/signals';
 import type { DateRange, DateRangePreset } from '@exhaustive-ui/core/types/daterangepicker';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import { DateRangePicker } from './daterangepicker';
 import { dateRangeEquals, dateRangeFormatDate, dateRangeFormatTime, dateRangeParseDate, dateRangeParseTime, dateRangePresetRange, dateRangeSameDay, dateRangeSplit } from './daterangepicker.utils';
 
@@ -412,6 +413,16 @@ describe('DateRangePicker', () => {
             expect(list().getAttribute('aria-label')).toBe('Raccourcis');
             expect(panel()!.getAttribute('aria-label')).toBe('Choisir une période');
             expect(dropdown().getAttribute('aria-label')).toBe('Choisir une période');
+        });
+
+        it('should fall back to the datePresets translation shared with DatePicker', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ datePresets: { today: "Aujourd'hui", custom: 'Personnalisée' } });
+            fixture.componentRef.setInput('labels', { custom: 'Autre période' });
+            await open();
+            expect(option('today').textContent!.trim()).toBe("Aujourd'hui");
+            expect(option('last7Days').textContent!.trim()).toBe('Last 7 days');
+            // the labels input comes first
+            expect(option('custom').textContent!.trim()).toBe('Autre période');
         });
     });
 

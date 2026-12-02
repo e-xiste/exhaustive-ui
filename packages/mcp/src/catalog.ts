@@ -8,9 +8,10 @@ import type { Catalog, CodeLanguage, ComponentEntry, ComponentsJson, DirectiveEn
 export const COMPONENT_ALIASES: Record<string, string> = {
     calendar: 'datepicker',
     'date-range-picker': 'daterangepicker',
-    'date-range': 'daterangepicker',
-    daterange: 'daterangepicker',
-    'range-picker': 'daterangepicker',
+    // DateRangePicker is deprecated: a date range is a DatePicker with selectionMode="range" and presets
+    'date-range': 'datepicker',
+    daterange: 'datepicker',
+    'range-picker': 'datepicker',
     chips: 'inputchips',
     'input-chips': 'inputchips',
     tagsinput: 'inputchips',
