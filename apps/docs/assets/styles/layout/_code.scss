@@ -1,7 +1,7 @@
 code[class*="language-"],
 pre[class*="language-"] {
     background: none;
-    font-family: ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,Liberation Mono,monospace;
+    font-family: var(--font-code);
     text-align: start;
     white-space: pre;
     word-spacing: normal;
@@ -40,7 +40,7 @@ pre[class*="language-"] {
         box-shadow: none;
         margin: 0;
         font-size: 14px;
-        border-radius: 10px;
+        border-radius: 4px;
         color: #ffffff;
         max-height: inherit;
         height: inherit;

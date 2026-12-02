@@ -4,6 +4,13 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Documentation
+
+- **site:** a design of its own for the documentation site, which looked the same as the PrimeNG and Optimus UI sites. Ultramarine is the default primary color and a cool steel grey the surface, with Bricolage Grotesque for headings, Geist for text and Geist Mono for code; the logo takes the primary color. The top bar has text navigation and shows the version as a link to its release notes, the tabs of component pages read Features, API, Theming and Pass-through, and corners are tighter.
+- **landing:** the home page opens on the full index of the components, filterable and with the additions since the fork marked, instead of a sample crypto dashboard. A workbench built with DashboardGrid puts the new components to work on one release week: Kanban, Scheduler, Chat, PhoneInput, InputChips, Mention, JsonViewer, SignaturePad, QRCode and a CommandPalette. A table lists all the additions with the version each arrived in, and the features and footer are rewritten.
+
 ## 22.13.2 (2026-12-02)
 
 Galleria accessibility fixes, a report of untranslatable classes in migrate-from-primeflex, and a docs cleanup: galleria demos show their images again, no more PrimeTek branding in the demos, rewritten PrimeFlex guide.

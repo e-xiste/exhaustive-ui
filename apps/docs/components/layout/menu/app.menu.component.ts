@@ -1,6 +1,6 @@
 import { default as MenuData } from '@/assets/data/menu.json';
 import { githubBrand } from '@/components/brand/brand-icons';
-import { default as Versions } from '@/assets/data/versions.json';
+import DocsPackage from '@/package.json';
 import { AppConfiguratorComponent } from '@/components/layout/configurator/app.configurator.component';
 import { AppConfigService } from '@/service/appconfigservice';
 import { GITHUB_DISCUSSIONS_URL, GITHUB_REPO_URL } from '@/utils/constants';
@@ -10,7 +10,6 @@ import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { AutoComplete } from '@exhaustive-ui/core/autocomplete';
 import { DomHandler } from '@exhaustive-ui/core/dom';
-import { SelectModule } from '@exhaustive-ui/core/select';
 import { StyleClass } from '@exhaustive-ui/core/styleclass';
 import { Subscription } from 'rxjs';
 import { AppMenuItemComponent } from './app.menuitem.component';
@@ -69,18 +68,7 @@ export interface MenuItem {
                     <div class="menu-icon">
                         <svg pIcon [icon]="tag"></svg>
                     </div>
-                    <p-select
-                        [(ngModel)]="selectedVersion"
-                        [options]="versions"
-                        [group]="true"
-                        (onChange)="onVersionChange($event)"
-                        [pt]="{
-                            optionGroup: {
-                                class: 'version-group'
-                            }
-                        }"
-                    >
-                    </p-select>
+                    <a [href]="releaseUrl" target="_blank" rel="noopener noreferrer">Release notes, v{{ version }}</a>
                 </li>
             </ol>
         </nav>
@@ -90,7 +78,7 @@ export interface MenuItem {
         '[class.active]': 'isActive()'
     },
     standalone: true,
-    imports: [SvgIcon, CommonModule, FormsModule, RouterModule, SelectModule, StyleClass, AppConfiguratorComponent, AppMenuItemComponent]
+    imports: [SvgIcon, CommonModule, FormsModule, RouterModule, StyleClass, AppConfiguratorComponent, AppMenuItemComponent]
 })
 export class AppMenuComponent implements OnDestroy {
     githubBrand = githubBrand;
@@ -105,8 +93,8 @@ export class AppMenuComponent implements OnDestroy {
     readonly githubRepoUrl = GITHUB_REPO_URL;
     readonly githubDiscussionsUrl = GITHUB_DISCUSSIONS_URL;
 
-    versions: any[] = Versions;
-    selectedVersion = this.versions[0].items[0].value;
+    readonly version = DocsPackage.version;
+    readonly releaseUrl = `${GITHUB_REPO_URL}/releases/tag/v${DocsPackage.version}`;
 
     private routerSubscription: Subscription;
 
@@ -137,12 +125,6 @@ export class AppMenuComponent implements OnDestroy {
 
     toggleDarkMode() {
         this.configService.appState.update((state) => ({ ...state, darkTheme: !state.darkTheme }));
-    }
-
-    onVersionChange(event: any) {
-        if (event?.value && event.value.startsWith('http')) {
-            window.location.href = event.value;
-        }
     }
 
     scrollToActiveItem() {

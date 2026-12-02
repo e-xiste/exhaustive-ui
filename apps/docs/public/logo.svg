@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 1000 200">
-  <rect x="10" y="10" width="180" height="180" rx="42" fill="#010101"/>
+  <rect x="10" y="10" width="180" height="180" rx="42" fill="#2B3AE0"/>
   <rect x="52" y="49" width="96" height="21" rx="10.5" fill="#ffffff"/>
   <rect x="52" y="89.5" width="72" height="21" rx="10.5" fill="#ffffff"/>
   <rect x="52" y="130" width="96" height="21" rx="10.5" fill="#ffffff"/>
-  <text x="230" y="140" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="128" font-weight="700" letter-spacing="-4" fill="#010101">Exhaustive<tspan font-weight="400">UI</tspan></text>
+  <text x="230" y="140" font-family="'Bricolage Grotesque', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="128" font-weight="700" letter-spacing="-4" fill="#171A28">Exhaustive<tspan font-weight="400">UI</tspan></text>
 </svg>

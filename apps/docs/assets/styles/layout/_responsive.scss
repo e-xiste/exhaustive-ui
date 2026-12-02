@@ -20,6 +20,10 @@
             display: block;
         }
 
+        .layout-topbar-nav {
+            display: none;
+        }
+
         .layout-topbar-logo-container {
             width: auto;
             margin-right: 0;
@@ -170,12 +174,8 @@
         padding-left: 1rem;
         padding-right: 1rem;
 
-        .layout-topbar-logo {
-            display: none;
-        }
-
-        .layout-topbar-icon {
-            display: inline-flex;
+        .layout-topbar-wordmark {
+            font-size: 1.125rem;
         }
     }
 

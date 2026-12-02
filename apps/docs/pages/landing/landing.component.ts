@@ -12,12 +12,13 @@ import { FooterSectionComponent } from './footersection.component';
 import { HeroSectionComponent } from './herosection.component';
 import { IconsSectionComponent } from './iconssection.component';
 import { NewComponentsSectionComponent } from './newcomponentssection.component';
+import { WorkbenchSection } from './workbench.component';
 
 @Component({
     selector: 'landing',
     standalone: true,
     templateUrl: './landing.component.html',
-    imports: [CommonModule, AppTopBarComponent, AppMenuComponent, ButtonModule, HeroSectionComponent, FeaturesSectionComponent, NewComponentsSectionComponent, IconsSectionComponent, FooterSectionComponent]
+    imports: [CommonModule, AppTopBarComponent, AppMenuComponent, ButtonModule, HeroSectionComponent, FeaturesSectionComponent, NewComponentsSectionComponent, WorkbenchSection, IconsSectionComponent, FooterSectionComponent]
 })
 export class LandingComponent implements OnInit {
     subscription!: Subscription;

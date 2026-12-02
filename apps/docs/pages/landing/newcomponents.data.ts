@@ -1,0 +1,140 @@
+export interface NewComponent {
+    id: string;
+    name: string;
+    route: string;
+    since: string;
+    summary: string;
+}
+
+/** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing workbench and list of additions use them. */
+export const NEW_COMPONENTS: NewComponent[] = [
+    {
+        id: 'chat',
+        name: 'Chat',
+        route: '/chat',
+        since: '22.11',
+        summary: 'An accessible AI conversation UI: streamed Markdown answers, a stop button, attachments and message actions, for any model or backend.'
+    },
+    {
+        id: 'phoneinput',
+        name: 'PhoneInput',
+        route: '/phoneinput',
+        since: '22.11',
+        summary: 'International phone numbers with a searchable country list, formatting as you type and E.164 values, with no dependency required.'
+    },
+    {
+        id: 'signaturepad',
+        name: 'SignaturePad',
+        route: '/signaturepad',
+        since: '22.11',
+        summary: 'Handwritten signatures with a mouse, pen or finger, smooth pressure-sensitive strokes and a typed alternative, as PNG, SVG or points.'
+    },
+    {
+        id: 'jsonviewer',
+        name: 'JsonViewer',
+        route: '/jsonviewer',
+        since: '22.11',
+        summary: 'Inspect any JSON as an accessible tree: search, copy paths and values, and open 10,000-item arrays without a freeze.'
+    },
+    {
+        id: 'copybutton',
+        name: 'CopyButton',
+        route: '/copybutton',
+        since: '22.11',
+        summary: 'Copy any value, async result or element text to the clipboard, with a rich HTML copy, visual feedback and screen reader announcements.'
+    },
+    {
+        id: 'markdown',
+        name: 'Markdown',
+        route: '/markdown',
+        since: '22.10',
+        summary: 'GitHub-flavoured Markdown and streamed AI answers, correct while they stream, cheap to update, rendered on the server, sanitized and accessible.'
+    },
+    {
+        id: 'commandpalette',
+        name: 'CommandPalette',
+        route: '/commandpalette',
+        since: '22.10',
+        summary: 'A command menu opened with Ctrl+K or ⌘K, with fuzzy search, groups, nested pages and full keyboard support.'
+    },
+    {
+        id: 'qrcode',
+        name: 'QRCode',
+        route: '/qrcode',
+        since: '22.10',
+        summary: 'Crisp QR codes rendered on the server, with a logo, styled modules, an expired state and PNG or SVG export, with no dependency.'
+    },
+    {
+        id: 'dashboardgrid',
+        name: 'DashboardGrid',
+        route: '/dashboardgrid',
+        since: '22.10',
+        summary: 'Drag-and-drop, resizable dashboards that render on the server, work with the keyboard alone and need no dependency.'
+    },
+    {
+        id: 'imagecropper',
+        name: 'ImageCropper',
+        route: '/imagecropper',
+        since: '22.10',
+        summary: 'Crop, zoom and rotate images with the mouse, a finger or the keyboard, and get the result as a Blob, with no dependency.'
+    },
+    {
+        id: 'infinitescroll',
+        name: 'InfiniteScroll',
+        route: '/infinitescroll',
+        since: '22.10',
+        summary: 'Load the next page of any list when its end comes into view, with a load more fallback for the keyboard.'
+    },
+    {
+        id: 'scheduler',
+        name: 'Scheduler',
+        route: '/scheduler',
+        since: '22.8',
+        summary: 'A free, MIT event calendar: month, week, day and agenda views with drag and drop, and no calendar library underneath.'
+    },
+    {
+        id: 'richtexteditor',
+        name: 'RichTextEditor',
+        route: '/richtexteditor',
+        since: '22.8',
+        summary: 'A modern, accessible rich text editor built on Tiptap and ProseMirror, free and MIT.'
+    },
+    {
+        id: 'mention',
+        name: 'Mention',
+        route: '/mention',
+        since: '22.8',
+        summary: '@users, #tags and /commands suggested while typing, in a textarea or a single-line input.'
+    },
+    {
+        id: 'kanban',
+        name: 'Kanban',
+        route: '/kanban',
+        since: '22.8',
+        summary: 'A free, accessible task board: drag cards between columns with the mouse, touch or keyboard, with WIP limits and drop rules.'
+    },
+    {
+        id: 'inputchips',
+        name: 'InputChips',
+        route: '/inputchips',
+        since: '22.8',
+        summary: 'Type tags, keywords or emails as chips, without suggestions, with separators, limits and validation built in.'
+    },
+    {
+        id: 'tour',
+        name: 'Tour',
+        route: '/tour',
+        since: '22.8',
+        summary: 'Guided onboarding tours: a spotlight on each step and an accessible card that explains it.'
+    },
+    {
+        id: 'fileinput',
+        name: 'FileInput',
+        route: '/fileinput',
+        since: '22.2',
+        summary: 'Select, validate and upload files, from the file picker, by drag and drop, folders included, or by pasting a screenshot. Each file gets its own request, progress, cancel and retry.'
+    }
+];
+
+/** Names of the components added since the fork, used by the landing index to mark them. */
+export const NEW_COMPONENT_NAMES: readonly string[] = NEW_COMPONENTS.map((component) => component.name);

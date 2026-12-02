@@ -35,7 +35,7 @@
             text-align: center;
             color: var(--text-color);
             font-size: 1rem;
-            letter-spacing: 1px;
+            font-weight: 500;
             cursor: pointer;
             margin: 0;
             transition: outline-color 0.2s, border-color 0.2s;
@@ -85,6 +85,13 @@
 
 .doc-intro {
     margin-bottom: 1.5rem;
+
+    h1 {
+        font-variation-settings: "opsz" 72, "wdth" 90;
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+    }
 
     p {
         font-size: 1.25rem;
@@ -165,7 +172,7 @@
     line-height: 1.5;
     padding: 1rem;
     font-weight: 500;
-    border-radius: 10px;
+    border-radius: 4px;
     background: var(--mark-background);
     color: var(--mark-text);
     margin-bottom: 1rem;
@@ -362,12 +369,12 @@
 
             &:first-child {
                 color: var(--primary-text-color);
-                font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, Liberation Mono, monospace;
+                font-family: var(--font-code);
                 font-weight: 600;
             }
 
             .doc-option-type {
-                font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, Liberation Mono, monospace;
+                font-family: var(--font-code);
                 color: var(--primary-text-color);
                 font-weight: 500;
 
@@ -385,7 +392,7 @@
 
             .doc-option-name,
             i:not(.pi) {
-                font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, Liberation Mono, monospace;
+                font-family: var(--font-code);
                 position: relative;
                 scroll-margin-top: 6.5rem;
                 background-color: var(--mark-background);
@@ -423,7 +430,7 @@
             .doc-option-default,
             .doc-option-return-type,
             .doc-option-css-variable {
-                font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, Liberation Mono, monospace;
+                font-family: var(--font-code);
                 font-weight: 400;
                 font-style: normal;
                 display: flex;
@@ -443,16 +450,16 @@
             }
 
             .doc-option-parameter-name {
-                font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, Liberation Mono, monospace;
+                font-family: var(--font-code);
             }
 
             .doc-option-parameter-type {
-                font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, Liberation Mono, monospace;
+                font-family: var(--font-code);
                 color: var(--primary-text-color);
             }
 
             .doc-option-params {
-                font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, Liberation Mono, monospace;
+                font-family: var(--font-code);
             }
         }
     }
@@ -522,7 +529,7 @@
 
         &:first-child {
             color: var(--primary-text-color);
-            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, Liberation Mono, monospace;
+            font-family: var(--font-code);
             font-weight: 600;
         }
     }

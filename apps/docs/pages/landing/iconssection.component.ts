@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { AnimateOnScroll } from '@exhaustive-ui/core/animateonscroll';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { SelectButton } from '@exhaustive-ui/core/selectbutton';
 import * as R from '@exhaustive-ui/icons/round';
@@ -340,15 +339,17 @@ const SHARP = {
 @Component({
     selector: 'icons-section',
     standalone: true,
-    imports: [FormsModule, RouterModule, AnimateOnScroll, SelectButton, SvgIcon],
+    imports: [FormsModule, RouterModule, SelectButton, SvgIcon],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
-        <section class="landing-icons py-20">
-            <h2 class="section-header">Exhaustive Icons</h2>
-            <p class="section-detail">278 original icons drawn for ExhaustiveUI, in two styles and four weights. No icon font: each icon is a few dozen bytes of inline SVG, and only the ones you import reach your users.</p>
-            <div class="mt-16 px-8 lg:px-20">
+        <section class="landing-icons catalogue-section" aria-labelledby="icons-title">
+            <header class="catalogue-section-header">
+                <h2 id="icons-title">Exhaustive Icons, drawn for this library</h2>
+                <p>278 original icons in two styles and four weights. No icon font: each icon is a few dozen bytes of inline SVG, and only the ones you import reach your users.</p>
+            </header>
+            <div>
                 <div class="grid grid-cols-12 gap-6">
-                    <div class="col-span-12 lg:col-span-7 box p-6 lg:p-8 flex flex-col animate-duration-500" pAnimateOnScroll enterClass="animate-fadein">
+                    <div class="col-span-12 lg:col-span-7 box p-6 lg:p-8 flex flex-col">
                         <div class="flex flex-wrap gap-4 mb-8">
                             <span id="landing-icons-style" class="sr-only">Icon style</span>
                             <span id="landing-icons-weight" class="sr-only">Icon weight</span>
@@ -362,7 +363,7 @@ const SHARP = {
                         </div>
                     </div>
                     <div class="col-span-12 lg:col-span-5 flex flex-col gap-6">
-                        <div class="box p-6 lg:p-8 animate-duration-500" pAnimateOnScroll enterClass="animate-fadein">
+                        <div class="box p-6 lg:p-8">
                             <h3 class="mt-0 mb-4 text-lg font-semibold">Styled with your text classes</h3>
                             <p class="mt-0 mb-4 text-surface-600 dark:text-surface-300 font-medium">Icons are 1em and use the current colour, so Tailwind text utilities size, colour and weigh them.</p>
                             <ul class="list-none p-0 m-0 flex flex-col gap-3">
@@ -372,14 +373,14 @@ const SHARP = {
                                 <li class="flex items-center gap-3 text-lg font-bold"><svg pIcon [icon]="star"></svg> font-bold</li>
                             </ul>
                         </div>
-                        <div class="box p-6 lg:p-8 animate-duration-500" pAnimateOnScroll enterClass="animate-fadein">
+                        <div class="box p-6 lg:p-8">
                             <h3 class="mt-0 mb-4 text-lg font-semibold">Built for Core Web Vitals</h3>
                             <ul class="list-none p-0 m-0 flex flex-col gap-3 font-medium">
                                 <li class="flex items-center gap-2"><svg pIcon [icon]="check" class="text-primary"></svg> No font file, no extra request</li>
                                 <li class="flex items-center gap-2"><svg pIcon [icon]="check" class="text-primary"></svg> Rendered on the server, no layout shift</li>
                                 <li class="flex items-center gap-2"><svg pIcon [icon]="check" class="text-primary"></svg> About 45 bytes per icon in your bundle</li>
                             </ul>
-                            <a routerLink="/exhaustive-icons" class="new-component-link font-semibold inline-flex items-center gap-2 mt-6">Browse the 278 icons <svg pIcon [icon]="arrowRight"></svg></a>
+                            <a routerLink="/exhaustive-icons" class="new-component-link font-semibold inline-flex items-center gap-2 mt-6">Browse the 278 icons</a>
                         </div>
                     </div>
                 </div>
@@ -405,8 +406,6 @@ export class IconsSectionComponent {
     readonly star = R.star;
 
     readonly check = R.check;
-
-    readonly arrowRight = R.arrowRight;
 
     readonly styles = [
         { label: 'Round', value: 'round' },

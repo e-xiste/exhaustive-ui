@@ -2,8 +2,6 @@ import { Doc } from '@/domain/doc';
 import { CommonModule, DOCUMENT, isPlatformBrowser, Location } from '@angular/common';
 import { Component, DestroyRef, ElementRef, inject, input, OnInit, PLATFORM_ID, signal, ViewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
-import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DomHandler } from '@exhaustive-ui/core/dom';
 import { ObjectUtils } from '@exhaustive-ui/core/utils';
 import { fromEvent } from 'rxjs';
@@ -11,7 +9,7 @@ import { fromEvent } from 'rxjs';
 @Component({
     selector: 'app-docsection-nav',
     standalone: true,
-    imports: [CommonModule, ButtonModule, RouterLink],
+    imports: [CommonModule],
     template: `
         <div class="doc-section-nav-container">
             <ul #nav class="doc-section-nav">
@@ -38,37 +36,6 @@ import { fromEvent } from 'rxjs';
                     }
                 }
             </ul>
-            @if (ad) {
-                <div class="mt-8 px-4 py-6 rounded-lg border border-surface-200 dark:border-surface-800 bg-surface-0 dark:bg-surface-900 w-full">
-                    <img [src]="ad.lightImage" class="w-full rounded-xl block dark:hidden mb-4" />
-                    <img [src]="ad.darkImage" class="w-full rounded-xl hidden dark:block mb-4" />
-                    <div class="text-xl font-semibold flex flex-col gap-2 text-center">
-                        <span class="leading-none">{{ ad.title }}</span>
-                    </div>
-                    <div class="text-center text-sm mt-4 text-secondary">{{ ad.details }}</div>
-                    <span class="flex justify-center mt-4">
-                        @if (ad.href) {
-                            <a pButton label="Learn More" size="small" [href]="ad.href" target="_blank" rel="noopener" rounded></a>
-                        }
-                        @if (ad.routerLink) {
-                            <a pButton label="Learn More" size="small" [routerLink]="ad.routerLink" rounded></a>
-                        }
-                    </span>
-                </div>
-            }
-            @if (false) {
-                <div class="mt-8 p-4 rounded-lg border border-surface-200 dark:border-surface-800 bg-surface-0 dark:bg-surface-900 w-full">
-                    <img src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/store.images/discount/dec25/showcase/primestore-endofyear-2025-sm.jpg" class="w-full rounded-lg" alt="November Sale 2025" />
-                    <div class="text-xl font-semibold flex flex-col gap-2 text-center mt-4" v-if="false">
-                        <span class="leading-none">END OF YEAR SALE</span>
-                        <span class="leading-none text-primary">2025</span>
-                    </div>
-                    <div class="text-center text-sm mt-4">Apply coupon code <b>ENDOFYEAR25</b> at checkout to enjoy 25% off your order.</div>
-                    <span class="flex justify-center">
-                        <p-button label="Buy Now" size="small" href="https://primeui.store" target="_blank" rel="noopener" class="mt-4 inline-flex" rounded />
-                    </span>
-                </div>
-            }
         </div>
     `
 })
@@ -82,10 +49,6 @@ export class AppDocSectionNav implements OnInit {
     topbarHeight: number = 0;
 
     scrollEndTimer!: any;
-
-    ad = null;
-
-    ads = [];
 
     private readonly document = inject(DOCUMENT);
     private readonly platformId = inject(PLATFORM_ID);
@@ -102,8 +65,6 @@ export class AppDocSectionNav implements OnInit {
                 .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe(() => this.onScroll());
         }
-
-        this.ad = this.ads[Math.floor(Math.random() * this.ads.length)];
     }
 
     scrollCurrentUrl() {

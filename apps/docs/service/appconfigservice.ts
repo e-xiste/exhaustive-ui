@@ -7,7 +7,7 @@ import { computed, effect, inject, Injectable, PLATFORM_ID, signal } from '@angu
 export class AppConfigService {
     appState = signal<AppState>({
         preset: 'Aura',
-        primary: 'noir',
+        primary: 'ultramarine',
         surface: null,
         darkTheme: false,
         menuActive: false,
@@ -59,7 +59,9 @@ export class AppConfigService {
             const stored = JSON.parse(localStorage.getItem(this.STORAGE_KEY) ?? 'null');
 
             if (stored) {
-                const { preset, primary, surface, darkTheme } = stored;
+                const { preset, surface, darkTheme } = stored;
+                // Version 2 made ultramarine the default: a 'noir' saved before then was the old default, not a choice.
+                const primary = stored.version === 2 || stored.primary !== 'noir' ? stored.primary : 'ultramarine';
 
                 this.appState.update((state) => ({ ...state, preset, primary, surface, darkTheme }));
                 this.restoredState = true;
@@ -73,7 +75,7 @@ export class AppConfigService {
         if (!isPlatformBrowser(this.platformId)) return;
 
         try {
-            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(state));
+            localStorage.setItem(this.STORAGE_KEY, JSON.stringify({ ...state, version: 2 }));
         } catch {
             // storage unavailable: preferences are not kept
         }

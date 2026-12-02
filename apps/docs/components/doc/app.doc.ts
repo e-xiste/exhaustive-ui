@@ -23,7 +23,7 @@ import { AppDocIssuesSection } from './app.docissuessection';
         <ul class="doc-tabmenu">
             @if (isComponentDoc()) {
                 <li [ngClass]="{ 'doc-tabmenu-active': docService.activeTab() === 0 }">
-                    <button type="button" (click)="activateTab(0)">FEATURES</button>
+                    <button type="button" (click)="activateTab(0)">Features</button>
                 </li>
             }
             @if (apiDocs()) {
@@ -33,17 +33,17 @@ import { AppDocIssuesSection } from './app.docissuessection';
             }
             @if (themeDocs()) {
                 <li [ngClass]="{ 'doc-tabmenu-active': docService.activeTab() === 2 }">
-                    <button type="button" (click)="activateTab(2)">THEMING</button>
+                    <button type="button" (click)="activateTab(2)">Theming</button>
                 </li>
             }
             @if (ptDocs()) {
                 <li [ngClass]="{ 'doc-tabmenu-active': docService.activeTab() === 3 }">
-                    <button type="button" (click)="activateTab(3)">PASSTHROUGH</button>
+                    <button type="button" (click)="activateTab(3)">Pass-through</button>
                 </li>
             }
             @if (isComponentDoc() && githubIssuesCount() > 0) {
                 <li [ngClass]="{ 'doc-tabmenu-active': docService.activeTab() === 4 }">
-                    <button type="button" (click)="activateTab(4)" style="display: flex; gap: 0.5rem; align-items: center;">KNOWN ISSUES <p-tag [value]="githubIssuesCount()?.toString()" severity="danger" /></button>
+                    <button type="button" (click)="activateTab(4)" style="display: flex; gap: 0.5rem; align-items: center;">Known issues <p-tag [value]="githubIssuesCount()?.toString()" severity="danger" /></button>
                 </li>
             }
         </ul>

@@ -1,4 +1,5 @@
 import { AppConfigService } from '@/service/appconfigservice';
+import { brandSemantic, STEEL, ULTRAMARINE } from '@/themes/app-theme';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, computed, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -57,7 +58,7 @@ export interface PrimaryColor {
                             type="button"
                             [title]="surface.name"
                             (click)="updateColors($event, 'surface', surface)"
-                            [ngClass]="{ 'active-color': selectedSurfaceColor() ? selectedSurfaceColor() === surface.name : configService.appState().darkTheme ? surface.name === 'zinc' : surface.name === 'slate' }"
+                            [ngClass]="{ 'active-color': (selectedSurfaceColor() ?? 'steel') === surface.name }"
                             [style]="{
                                 'background-color': surface.name === 'noir' ? 'var(--text-color)' : surface?.palette['500']
                             }"
@@ -139,6 +140,10 @@ export class AppConfiguratorComponent implements OnInit {
     }
 
     surfaces = [
+        {
+            name: 'steel',
+            palette: STEEL
+        },
         {
             name: 'slate',
             palette: {
@@ -288,7 +293,10 @@ export class AppConfiguratorComponent implements OnInit {
     primaryColors = computed<PrimaryColor[]>(() => {
         const presetPalette = presets[this.configService.appState().preset].primitive;
         const colors: string[] = ['emerald', 'green', 'lime', 'orange', 'amber', 'yellow', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
-        const palettes: PrimaryColor[] = [{ name: 'noir', palette: {} }];
+        const palettes: PrimaryColor[] = [
+            { name: 'ultramarine', palette: ULTRAMARINE },
+            { name: 'noir', palette: {} }
+        ];
 
         colors.forEach((color) => {
             palettes.push({
@@ -302,6 +310,10 @@ export class AppConfiguratorComponent implements OnInit {
 
     getPresetExt() {
         const color = this.primaryColors().find((c) => c.name === this.selectedPrimaryColor());
+
+        if (color.name === 'ultramarine') {
+            return { semantic: brandSemantic };
+        }
 
         if (color.name === 'noir') {
             return {
@@ -485,7 +497,7 @@ export class AppConfiguratorComponent implements OnInit {
     onPresetChange(event: any) {
         this.configService.appState.update((state) => ({ ...state, preset: event }));
         const preset = presets[event];
-        const surfacePalette = this.surfaces.find((s) => s.name === this.selectedSurfaceColor())?.palette;
+        const surfacePalette = this.surfaces.find((s) => s.name === (this.selectedSurfaceColor() ?? 'steel'))?.palette;
         if (this.configService.appState().preset === 'Material') {
             document.body.classList.add('material');
             this.config.ripple.set(true);

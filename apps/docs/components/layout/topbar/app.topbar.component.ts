@@ -1,32 +1,38 @@
-import Versions from '@/assets/data/versions.json';
+import DocsPackage from '@/package.json';
+import { BrandMark } from '@/components/brand/brand-mark.component';
 import { githubBrand } from '@/components/brand/brand-icons';
 import { AppConfiguratorComponent } from '@/components/layout/configurator/app.configurator.component';
 import { AppConfigService } from '@/service/appconfigservice';
 import { GITHUB_DISCUSSIONS_URL, GITHUB_REPO_URL } from '@/utils/constants';
-import { CommonModule, DOCUMENT, NgOptimizedImage } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { afterNextRender, booleanAttribute, Component, computed, ElementRef, Inject, Input, OnDestroy, Renderer2 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { DomHandler } from '@exhaustive-ui/core/dom';
 import { StyleClass } from '@exhaustive-ui/core/styleclass';
-import { SelectModule } from '@exhaustive-ui/core/select';
 import { bars, comments, moon, palette, sun } from '@exhaustive-ui/icons/round';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'app-topbar',
     standalone: true,
-    imports: [SvgIcon, CommonModule, FormsModule, StyleClass, RouterModule, AppConfiguratorComponent, SelectModule, NgOptimizedImage],
+    imports: [SvgIcon, CommonModule, FormsModule, StyleClass, RouterModule, AppConfiguratorComponent, BrandMark],
     template: `<header class="layout-topbar">
         <div class="layout-topbar-inner">
             <div class="layout-topbar-logo-container">
-                <a [routerLink]="['/']" class="layout-topbar-logo" aria-label="ExhaustiveUI Logo">
-                    <img ngSrc="logo.svg" height="40" width="200" class="dark:invert" alt="" />
-                </a>
-                <a [routerLink]="['/']" class="layout-topbar-icon" aria-label="ExhaustiveUI Logo">
-                    <img ngSrc="logo-icon.svg" height="32" width="32" class="dark:invert" alt="" />
+                <a [routerLink]="['/']" class="layout-topbar-logo" aria-label="ExhaustiveUI home">
+                    <app-brand-mark [size]="28" />
+                    <span class="layout-topbar-wordmark">Exhaustive<span>UI</span></span>
                 </a>
             </div>
+
+            <nav class="layout-topbar-nav" aria-label="Main">
+                <a [routerLink]="['/installation']" routerLinkActive="active">Docs</a>
+                <a [routerLink]="['/']" fragment="components">Components</a>
+                <a [routerLink]="['/theming']" routerLinkActive="active">Theming</a>
+                <a [routerLink]="['/exhaustive-icons']" routerLinkActive="active">Icons</a>
+                <a [routerLink]="['/comparison']" routerLinkActive="active">Comparison</a>
+            </nav>
 
             <ul class="topbar-items">
                 <li class="topbar-desktop-item">
@@ -61,19 +67,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                     <app-configurator />
                 </li>
                 <li class="topbar-desktop-item">
-                    <p-select
-                        [(ngModel)]="selectedVersion"
-                        [options]="versions"
-                        [group]="true"
-                        ariaLabel="Documentation version"
-                        (onChange)="onVersionChange($event)"
-                        [pt]="{
-                            optionGroup: {
-                                class: 'version-group'
-                            }
-                        }"
-                    >
-                    </p-select>
+                    <a [href]="releaseUrl" target="_blank" rel="noopener noreferrer" class="topbar-version">v{{ version }}<span class="sr-only"> release notes</span></a>
                 </li>
                 <li *ngIf="showMenuButton" class="menu-button">
                     <button type="button" class="topbar-item menu-button" (click)="toggleMenu()" aria-label="Menu">
@@ -98,8 +92,8 @@ export class AppTopBarComponent implements OnDestroy {
 
     @Input({ transform: booleanAttribute }) showMenuButton = true;
 
-    versions: any[] = Versions;
-    selectedVersion = this.versions[0].items[0].value;
+    readonly version = DocsPackage.version;
+    readonly releaseUrl = `${GITHUB_REPO_URL}/releases/tag/v${DocsPackage.version}`;
 
     scrollListener: VoidFunction | null;
 
@@ -157,11 +151,5 @@ export class AppTopBarComponent implements OnDestroy {
 
     ngOnDestroy() {
         this.unbindScrollListener();
-    }
-
-    onVersionChange(event: any) {
-        if (event?.value && event.value.startsWith('http')) {
-            window.location.href = event.value;
-        }
     }
 }
