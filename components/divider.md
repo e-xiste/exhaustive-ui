@@ -223,7 +223,7 @@ Divider is used to separate contents.
 | pt | DividerPassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | layout | "vertical" \| "horizontal" | 'horizontal' | Specifies the orientation. |
-| type | "solid" \| "dashed" \| "dotted" | 'solid' | Border style type. |
+| type | "dashed" \| "solid" \| "dotted" | 'solid' | Border style type. |
 | align | "top" \| "bottom" \| "center" \| "left" \| "right" | - | Alignment of the content. |
 
 ## Pass Through Options

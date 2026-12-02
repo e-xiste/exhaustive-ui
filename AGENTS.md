@@ -1,6 +1,6 @@
-# ExhaustiveUI 22.13.3: guide for AI coding agents
+# ExhaustiveUI 22.14.0: guide for AI coding agents
 
-This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.13.3), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
+This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.14.0), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
 
 ## Rules
 
@@ -58,6 +58,7 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [AutoFocus](https://exhaustive-ui.com/llms/cards/autofocus.md): AutoFocus manages focus on focusable element on load.
 - [Avatar](https://exhaustive-ui.com/llms/cards/avatar.md): Avatar represents people using icons, labels and images.
 - [Badge](https://exhaustive-ui.com/llms/cards/badge.md): Badge is a small status indicator for another element.
+- [Barcode](https://exhaustive-ui.com/llms/cards/barcode.md): Barcode draws linear barcodes as SVG rendered on the server: Code 128, EAN-13, EAN-8, UPC-A, UPC-E, Code 39, ITF-14, Interleaved 2 of 5 and Codabar, with the human-readable digits, computed and validated check digits, an error state and PNG or SVG downloads.
 - [BlockUI](https://exhaustive-ui.com/llms/cards/blockui.md): BlockUI can either block other components or the whole page.
 - [Breadcrumb](https://exhaustive-ui.com/llms/cards/breadcrumb.md): Breadcrumb provides contextual information about page hierarchy.
 - [Button](https://exhaustive-ui.com/llms/cards/button.md): Button is an extension to standard button element with icons and theming.
@@ -78,6 +79,8 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [Dashboard Grid](https://exhaustive-ui.com/llms/cards/dashboardgrid.md): DashboardGrid lays out tiles on a grid.
 - [DataView](https://exhaustive-ui.com/llms/cards/dataview.md): DataView displays data in grid grid-cols-12 gap-4 or list layout with pagination and sorting features.
 - [DatePicker](https://exhaustive-ui.com/llms/cards/datepicker.md): DatePicker is an input component to select a date.
+- [DateRangePicker](https://exhaustive-ui.com/llms/cards/daterangepicker.md): DateRangePicker selects a range of dates: two months side by side, presets such as Today, Last 7 days or Last month next to them, and an input where the range can be typed.
+- [Diagram](https://exhaustive-ui.com/llms/cards/diagram.md): Diagram is a node-based flow editor for workflows, automations and pipelines: nodes drawn by your templates, connected by edges on a canvas that pans and zooms.
 - [Dialog](https://exhaustive-ui.com/llms/cards/dialog.md): Dialog is a container to display content in an overlay window.
 - [Divider](https://exhaustive-ui.com/llms/cards/divider.md): Divider is used to separate contents.
 - [Dock](https://exhaustive-ui.com/llms/cards/dock.md): Dock is a navigation component consisting of menuitems.
@@ -88,10 +91,13 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [Fieldset](https://exhaustive-ui.com/llms/cards/fieldset.md): Fieldset is a grouping component with a content toggle feature.
 - [FileInput](https://exhaustive-ui.com/llms/cards/fileinput.md): FileInput selects files by drag and drop, paste or the file picker, validates each file and uploads it with its own progress.
 - [FileUpload](https://exhaustive-ui.com/llms/cards/fileupload.md): FileUpload is an advanced uploader with dragdrop support, multi file uploads, auto uploading, progress tracking and validations.
+- [FilterBuilder](https://exhaustive-ui.com/llms/cards/filterbuilder.md): FilterBuilder builds a filter as a tree of conditions: groups joined by AND or OR, optionally negated, holding rules and sub-groups.
 - [Float Label](https://exhaustive-ui.com/llms/cards/floatlabel.md): FloatLabel appears on top of the input field when focused.
 - [Fluid](https://exhaustive-ui.com/llms/cards/fluid.md): Fluid is a layout component to make descendant components span full width of their container.
 - [Focus Trap](https://exhaustive-ui.com/llms/cards/focustrap.md): Focus Trap keeps focus within a certain DOM element while tabbing.
+- [FormField](https://exhaustive-ui.com/llms/cards/formfield.md): FormField gives any control a label, a hint and error messages, wired for screen readers without an id to write.
 - [Gallery](https://exhaustive-ui.com/llms/cards/galleria.md): Galleria is an advanced content gallery component.
+- [Gauge](https://exhaustive-ui.com/llms/cards/gauge.md): Gauge displays a value on a scale as an arc, a dial with a needle or a linear bar, with colored ranges, ticks and labels, a center template and smooth transitions.
 - [IconField](https://exhaustive-ui.com/llms/cards/iconfield.md): IconField wraps an input and an icon.
 - [Ifta Label](https://exhaustive-ui.com/llms/cards/iftalabel.md): IftaLabel is used to create infield top aligned labels.
 - [Image](https://exhaustive-ui.com/llms/cards/image.md): Displays an image with preview and tranformation options.
@@ -110,6 +116,7 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [KeyFilter](https://exhaustive-ui.com/llms/cards/keyfilter.md): KeyFilter is a directive to restrict individual key strokes.
 - [Knob](https://exhaustive-ui.com/llms/cards/knob.md): Knob is a form component to define number inputs with a dial.
 - [Listbox](https://exhaustive-ui.com/llms/cards/listbox.md): Listbox is used to select one or more values from a list of items.
+- [Map](https://exhaustive-ui.com/llms/cards/map.md): Map shows places on an interactive OpenStreetMap map, with popups rendered by Angular, two-way center and zoom, and a list of the places as its accessible alternative.
 - [Markdown](https://exhaustive-ui.com/llms/cards/markdown.md): Markdown renders GitHub flavoured Markdown, from a static text or an AI answer streamed token by token: tables, task lists, highlighted code blocks with a copy button and line numbers, heading anchors and a table of contents.
 - [MegaMenu](https://exhaustive-ui.com/llms/cards/megamenu.md): MegaMenu is navigation component that displays submenus together.
 - [Mention](https://exhaustive-ui.com/llms/cards/mention.md): Mention suggests users, tags or commands while a trigger such as @ or # is typed in a textarea or an input, and inserts the chosen suggestion in the text.
@@ -125,10 +132,12 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [Panel](https://exhaustive-ui.com/llms/cards/panel.md): Panel is a container component with an optional content toggle feature.
 - [PanelMenu](https://exhaustive-ui.com/llms/cards/panelmenu.md): PanelMenu is a hybrid of Accordion and Tree components.
 - [Password](https://exhaustive-ui.com/llms/cards/password.md): Password displays strength indicator for password fields.
+- [PdfViewer](https://exhaustive-ui.com/llms/cards/pdfviewer.md): PdfViewer shows PDF documents in the page with pdf.js: pages drawn on demand, selectable and searchable text read by screen readers, links, zoom, rotation, search with highlighted matches, protected files, download and full screen, with an accessible toolbar.
 - [PhoneInput](https://exhaustive-ui.com/llms/cards/phoneinput.md): PhoneInput enters an international phone number: a searchable list of countries with their flag and dial code, and a number input formatted as you type.
 - [PickList](https://exhaustive-ui.com/llms/cards/picklist.md): PickList is used to reorder items between different lists.
 - [Popover](https://exhaustive-ui.com/llms/cards/popover.md): Popover is a container component that can overlay other components on page.
 - [ProgressBar](https://exhaustive-ui.com/llms/cards/progressbar.md): ProgressBar is a process status indicator.
+- [ProgressCircle](https://exhaustive-ui.com/llms/cards/progresscircle.md): ProgressCircle shows the progress of a task as a ring that fills up, with the value, an icon or a count in its center, segments for steps, severities, sizes and an indeterminate mode.
 - [ProgressSpinner](https://exhaustive-ui.com/llms/cards/progressspinner.md): ProgressSpinner is a process status indicator.
 - [QRCode](https://exhaustive-ui.com/llms/cards/qrcode.md): QRCode turns a text or an URL into a QR code, as an SVG rendered on the server or on a canvas, with an optional logo in the center, rounded or dotted modules, a status overlay for expired codes and PNG or SVG downloads.
 - [RadioButton](https://exhaustive-ui.com/llms/cards/radiobutton.md): RadioButton is an extension to standard radio button element with theming.
@@ -144,9 +153,12 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [SignaturePad](https://exhaustive-ui.com/llms/cards/signaturepad.md): SignaturePad captures a handwritten signature with a mouse, a pen or a finger, with smooth lines that follow the speed and the pressure, undo and redo, and a typed alternative.
 - [Skeleton](https://exhaustive-ui.com/llms/cards/skeleton.md): Skeleton is a placeholder to display instead of the actual content.
 - [Slider](https://exhaustive-ui.com/llms/cards/slider.md): Slider is a component to provide input with a drag handle.
+- [Sparkline](https://exhaustive-ui.com/llms/cards/sparkline.md): Sparkline is a word-sized chart in pure SVG for table cells, cards and KPIs: a line, an area, bars with negative values, wins and losses or a bullet chart, with markers, a reference line, a tooltip, keyboard navigation and a text summary for screen readers.
+- [SpeechToTextButton](https://exhaustive-ui.com/llms/cards/speechtotextbutton.md): SpeechToTextButton dictates text into an input, a textarea, a Chat composer or a model, with the interim words replaced as the user speaks.
 - [Speed Dial](https://exhaustive-ui.com/llms/cards/speeddial.md): SpeedDial is a floating button with a popup menu.
 - [SplitButton](https://exhaustive-ui.com/llms/cards/splitbutton.md): SplitButton groups a set of commands in an overlay with a default action item.
 - [Splitter](https://exhaustive-ui.com/llms/cards/splitter.md): Splitter is utilized to separate and resize panels.
+- [StampDesigner](https://exhaustive-ui.com/llms/cards/stampdesigner.md): StampDesigner creates a company or official rubber stamp: type the texts, pick a round, oval or rectangular shape, a border and an ink, see a live preview and download a PNG or an SVG.
 - [Stepper](https://exhaustive-ui.com/llms/cards/stepper.md): The Stepper component displays a wizard-like workflow by guiding users through the multi-step progression.
 - [StyleClass](https://exhaustive-ui.com/llms/cards/styleclass.md): StyleClass manages css classes declaratively to during enter/leave animations or just to toggle classes on an element.
 - [Table](https://exhaustive-ui.com/llms/cards/table.md): Table displays data in tabular format.

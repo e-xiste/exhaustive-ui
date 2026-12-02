@@ -264,7 +264,7 @@ Avatar represents people using icons, labels and images.
 | label | string | - | Defines the text to display. |
 | icon | IconValue | - | Icon to display: a CSS class such as  `pi pi-user` , or an icon of  `@exhaustive-ui/icons`  such as  `user` , drawn inline as an svg. |
 | image | string | - | Defines the image to display. |
-| size | "large" \| "xlarge" \| "normal" | 'normal' | Size of the element. |
+| size | "large" \| "normal" \| "xlarge" | 'normal' | Size of the element. |
 | shape | "circle" \| "square" | 'square' | Shape of the element. |
 | ariaLabel | string | - | Establishes a string value that labels the component. |
 | ariaLabelledBy | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |

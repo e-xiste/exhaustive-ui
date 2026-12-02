@@ -549,6 +549,7 @@ Button is an extension to standard button element with icons and theming.
 | ariaLabel | string | - | Used to define a string that autocomplete attribute the current element. |
 | ariaExpanded | boolean | - | Value of the aria-expanded attribute of the button, for a button that shows or hides an element. |
 | ariaControls | string | - | Id of the element the button controls, set as its aria-controls attribute. |
+| ariaPressed | boolean | - | Value of the aria-pressed attribute of the button, for a toggle button. |
 | autofocus | boolean | - | When present, it specifies that the component should automatically get focus on load. |
 | iconPos | ButtonIconPosition | 'left' | Position of the icon. |
 | icon | IconValue | - | Icon of the button: a CSS class such as  `pi pi-check` , or an icon of  `@exhaustive-ui/icons`  such as  `check` , drawn inline as an svg. |
