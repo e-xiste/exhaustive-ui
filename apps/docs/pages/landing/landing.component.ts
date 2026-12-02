@@ -7,18 +7,33 @@ import { Meta, Title } from '@angular/platform-browser';
 import { DomHandler } from '@exhaustive-ui/core/dom';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { Subscription } from 'rxjs';
+import { AiSectionComponent } from './aisection.component';
+import { FeaturedSectionComponent } from './featuredsection.component';
 import { FeaturesSectionComponent } from './featuressection.component';
 import { FooterSectionComponent } from './footersection.component';
 import { HeroSectionComponent } from './herosection.component';
 import { IconsSectionComponent } from './iconssection.component';
-import { NewComponentsSectionComponent } from './newcomponentssection.component';
-import { WorkbenchSection } from './workbench.component';
+import { MigrateSectionComponent } from './migratesection.component';
+import { ShowcaseSection } from './showcase.component';
 
 @Component({
     selector: 'landing',
     standalone: true,
     templateUrl: './landing.component.html',
-    imports: [CommonModule, AppTopBarComponent, AppMenuComponent, ButtonModule, HeroSectionComponent, FeaturesSectionComponent, NewComponentsSectionComponent, WorkbenchSection, IconsSectionComponent, FooterSectionComponent]
+    imports: [
+        CommonModule,
+        AppTopBarComponent,
+        AppMenuComponent,
+        ButtonModule,
+        HeroSectionComponent,
+        ShowcaseSection,
+        FeaturedSectionComponent,
+        AiSectionComponent,
+        FeaturesSectionComponent,
+        IconsSectionComponent,
+        MigrateSectionComponent,
+        FooterSectionComponent
+    ]
 })
 export class LandingComponent implements OnInit {
     subscription!: Subscription;
@@ -52,7 +67,7 @@ export class LandingComponent implements OnInit {
         this.titleService.setTitle('ExhaustiveUI - Angular UI Component Library');
         this.metaService.updateTag({
             name: 'description',
-            content: 'The ultimate collection of design-agnostic, flexible and accessible Angular UI Components.'
+            content: 'Accessible Angular components and directives, built on Signals, MIT licensed for good and maintained in the open.'
         });
     }
 }

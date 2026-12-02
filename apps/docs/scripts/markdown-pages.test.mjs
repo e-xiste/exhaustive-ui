@@ -127,7 +127,8 @@ describe('the Markdown pages', () => {
             .readFileSync(path.join(ROOT, 'router/routes.txt'), 'utf8')
             .split('\n')
             .filter((route) => route && route !== '/' && !routes.has(route.slice(1)));
-        assert.deepEqual(without, ['/bind', '/filterservice', '/playground', '/roadmap']);
+        // /components is an index of the component pages, which llms.txt already lists
+        assert.deepEqual(without, ['/bind', '/components', '/filterservice', '/playground', '/roadmap']);
     });
 
     it('are copied from existing files', () => {

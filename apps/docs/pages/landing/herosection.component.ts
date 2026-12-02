@@ -1,176 +1,71 @@
-import Menu from '@/assets/data/menu.json';
+import DocsPackage from '@/package.json';
+import { CATALOGUE_COUNT } from '@/pages/components-catalogue/catalogue.data';
 import { isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, PLATFORM_ID, signal } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
-import { Button } from '@exhaustive-ui/core/button';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, PLATFORM_ID, signal } from '@angular/core';
+import { RouterModule } from '@angular/router';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
-import { IconField } from '@exhaustive-ui/core/iconfield';
-import { InputIcon } from '@exhaustive-ui/core/inputicon';
-import { InputText } from '@exhaustive-ui/core/inputtext';
-import { Tooltip } from '@exhaustive-ui/core/tooltip';
-import { check, copy, search } from '@exhaustive-ui/icons/round';
-import { NEW_COMPONENT_NAMES } from './newcomponentssection.component';
-
-interface IndexEntry {
-    name: string;
-    route: string;
-    isNew: boolean;
-}
-
-interface IndexGroup {
-    name: string;
-    entries: IndexEntry[];
-}
-
-interface MenuNode {
-    name: string;
-    routerLink?: string;
-    children?: MenuNode[];
-}
-
-/** Groups of the Components menu that are services rather than components. */
-const EXCLUDED_GROUPS = new Set(['Utilities']);
-
-/** The Components section of the docs menu, the single source of the index. */
-function buildIndex(): IndexGroup[] {
-    const components = (Menu.data as MenuNode[]).find((node) => node.name === 'Components');
-    const isNew = new Set(NEW_COMPONENT_NAMES);
-
-    return (components?.children ?? [])
-        .filter((group) => !EXCLUDED_GROUPS.has(group.name) && group.children?.length)
-        .map((group) => ({
-            name: group.name,
-            entries: group.children!.filter((item) => item.routerLink).map((item) => ({ name: item.name, route: item.routerLink!, isNew: isNew.has(item.name) }))
-        }));
-}
+import { check, copy } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'hero-section',
     standalone: true,
-    imports: [RouterModule, Button, SvgIcon, IconField, InputIcon, InputText, Tooltip],
+    imports: [RouterModule, SvgIcon],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
-        <section class="catalogue-hero" aria-labelledby="hero-title">
-            <div class="catalogue-hero-intro">
-                <h1 id="hero-title" class="catalogue-hero-title">Every component an Angular app needs.</h1>
-                <div class="catalogue-hero-aside">
-                    <p class="catalogue-hero-lead">{{ count }} accessible components and directives, MIT licensed for good. A community continuation of PrimeNG v21, rebuilt on Signals and maintained in the open.</p>
-                    <div class="catalogue-hero-actions">
-                        <a [routerLink]="'/installation'" class="catalogue-button catalogue-button-primary">Get started</a>
-                        <a [routerLink]="'/migration/primeng'" class="catalogue-button">Migrate from PrimeNG</a>
-                    </div>
-                    <div class="catalogue-install">
-                        <code>{{ installCommand }}</code>
-                        <p-button
-                            [icon]="commandCopied() ? check : copy"
-                            (onClick)="copyInstallCommand()"
-                            [pTooltip]="commandCopied() ? 'Copied' : 'Copy command'"
-                            tooltipPosition="bottom"
-                            ariaLabel="Copy install command"
-                            text
-                            severity="secondary"
-                            size="small"
-                        />
-                    </div>
-                    <p class="catalogue-hero-note">Coming from Optimus UI? <a [routerLink]="'/migration/optimus'">Switch in one command</a>.</p>
+        <section class="home-hero" aria-labelledby="hero-title">
+            <div class="home-field" aria-hidden="true"></div>
+            <div class="home-hero-content">
+                <a routerLink="/exhaustive-icons" class="home-pill">
+                    <span
+                        ><strong class="site-grad-text">ExhaustiveUI {{ version }} is out</strong> with Exhaustive Icons</span
+                    >
+                    <span class="home-pill-action">See what's new</span>
+                </a>
+                <h1 id="hero-title" class="home-hero-title">Every component an Angular app needs</h1>
+                <p class="home-hero-lead">{{ count }} accessible components and directives for Angular, built on Signals, MIT licensed for good and maintained in the open.</p>
+                <div class="home-actions">
+                    <a routerLink="/installation" class="home-btn home-btn-grad">Get started</a>
+                    <a routerLink="/migration/primeng" class="home-btn">Migrate from PrimeNG</a>
                 </div>
-            </div>
-
-            <div id="components" class="catalogue-index">
-                <div class="catalogue-index-bar">
-                    <h2 class="catalogue-index-title">Index</h2>
-                    <p-icon-field class="catalogue-index-search">
-                        <p-input-icon><svg pIcon [icon]="search"></svg></p-input-icon>
-                        <input
-                            pInputText
-                            type="search"
-                            [value]="query()"
-                            (input)="query.set($any($event.target).value)"
-                            (keydown.enter)="openFirstMatch()"
-                            placeholder="Find a component"
-                            aria-label="Find a component"
-                            aria-controls="catalogue-index-list"
-                            autocomplete="off"
-                        />
-                    </p-icon-field>
-                    <p class="catalogue-index-legend" aria-live="polite">
-                        @if (query()) {
-                            {{ matchCount() }} of {{ count }} components
-                        } @else {
-                            <span class="catalogue-new-mark" aria-hidden="true"></span>
-                            {{ newCount }} added since the fork
-                        }
-                    </p>
+                <div class="home-install">
+                    <code><span class="home-prompt" aria-hidden="true">$</span> {{ installCommand }}</code>
+                    <button type="button" class="home-icon-btn" (click)="copyInstallCommand()" [attr.aria-label]="copied() ? 'Install command copied' : 'Copy install command'">
+                        <svg pIcon [icon]="copied() ? check : copy" aria-hidden="true"></svg>
+                    </button>
+                    <span class="sr-only" aria-live="polite">{{ copied() ? 'Copied to the clipboard' : '' }}</span>
                 </div>
-
-                <div id="catalogue-index-list" class="catalogue-index-list">
-                    @for (group of filteredGroups(); track group.name) {
-                        <div class="catalogue-index-group">
-                            <h3>
-                                {{ group.name }} <span>{{ group.entries.length }}</span>
-                            </h3>
-                            <ul>
-                                @for (entry of group.entries; track entry.route) {
-                                    <li>
-                                        <a [routerLink]="entry.route"
-                                            >{{ entry.name }}
-                                            @if (entry.isNew) {
-                                                <span class="catalogue-new-mark" aria-hidden="true"></span><span class="sr-only">, added since the fork</span>
-                                            }
-                                        </a>
-                                    </li>
-                                }
-                            </ul>
-                        </div>
-                    } @empty {
-                        <p class="catalogue-index-empty">No component is called “{{ query() }}”. Try a shorter name, or browse the menu of the docs.</p>
-                    }
-                </div>
+                <p class="home-hero-note">Working with a coding agent? <code>ng add</code> also connects it to the <a routerLink="/mcp">ExhaustiveUI MCP server</a>.</p>
             </div>
         </section>
     `
 })
 export class HeroSectionComponent {
-    private router = inject(Router);
     private platformId = inject(PLATFORM_ID);
+    private timer?: ReturnType<typeof setTimeout>;
 
     readonly check = check;
     readonly copy = copy;
-    readonly search = search;
+
+    /** The minor version of the docs, "22.13" for 22.13.2. */
+    readonly version = DocsPackage.version.split('.').slice(0, 2).join('.');
+
+    readonly count = CATALOGUE_COUNT;
 
     readonly installCommand = 'ng add @exhaustive-ui/core';
 
-    readonly groups = buildIndex();
-    readonly count = this.groups.reduce((total, group) => total + group.entries.length, 0);
-    readonly newCount = this.groups.reduce((total, group) => total + group.entries.filter((entry) => entry.isNew).length, 0);
+    readonly copied = signal(false);
 
-    readonly query = signal('');
-    readonly commandCopied = signal(false);
-
-    readonly filteredGroups = computed(() => {
-        const query = this.query().trim().toLowerCase();
-
-        if (!query) return this.groups;
-
-        return this.groups.map((group) => ({ ...group, entries: group.entries.filter((entry) => entry.name.toLowerCase().includes(query)) })).filter((group) => group.entries.length);
-    });
-
-    readonly matchCount = computed(() => this.filteredGroups().reduce((total, group) => total + group.entries.length, 0));
-
-    openFirstMatch() {
-        const first = this.filteredGroups()[0]?.entries[0];
-
-        if (first && this.query().trim()) {
-            this.router.navigateByUrl(first.route);
-        }
+    constructor() {
+        inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
     }
 
     copyInstallCommand() {
         if (!isPlatformBrowser(this.platformId)) return;
 
         navigator.clipboard?.writeText(this.installCommand).then(() => {
-            this.commandCopied.set(true);
-            setTimeout(() => this.commandCopied.set(false), 2000);
+            this.copied.set(true);
+            clearTimeout(this.timer);
+            this.timer = setTimeout(() => this.copied.set(false), 2000);
         });
     }
 }
