@@ -29,7 +29,7 @@ export const style = /*css*/ `
         min-width: 0;
     }
 
-    .p-formfield-label {
+    :where(.p-formfield-label-container) > .p-formfield-label {
         color: dt('formfield.label.color');
         font-weight: dt('formfield.label.font.weight');
         font-size: dt('formfield.label.font.size');
@@ -113,7 +113,7 @@ export const style = /*css*/ `
         color: dt('formfield.error.color');
     }
 
-    .p-formfield-sm .p-formfield-label {
+    .p-formfield-sm :where(.p-formfield-label-container) > .p-formfield-label {
         font-size: dt('formfield.label.sm.font.size');
     }
 
@@ -121,7 +121,7 @@ export const style = /*css*/ `
         font-size: dt('formfield.message.sm.font.size');
     }
 
-    .p-formfield-lg .p-formfield-label {
+    .p-formfield-lg :where(.p-formfield-label-container) > .p-formfield-label {
         font-size: dt('formfield.label.lg.font.size');
     }
 
@@ -132,6 +132,20 @@ export const style = /*css*/ `
     .p-formfield-disabled .p-formfield-label,
     .p-formfield-disabled .p-formfield-hint {
         color: dt('formfield.label.disabled.color');
+    }
+
+    /* In-field labels: the look of FloatLabel and IftaLabel, which style the label; the label takes the invalid color while an error is shown, the focus color while the control is focused */
+    .p-formfield-label-over {
+        /* room for the label once it floats over the control */
+        padding-block-start: calc(-1 * dt('floatlabel.over.active.top'));
+    }
+
+    .p-formfield-invalid .p-formfield-control.p-floatlabel:not(:focus-within) > .p-formfield-label {
+        color: dt('floatlabel.invalid.color');
+    }
+
+    .p-formfield-invalid .p-formfield-control.p-iftalabel:not(:focus-within) > .p-formfield-label {
+        color: dt('iftalabel.invalid.color');
     }
 
     .p-formfield-invalid

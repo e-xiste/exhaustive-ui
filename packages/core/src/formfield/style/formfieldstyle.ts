@@ -6,7 +6,8 @@ const classes = {
     root: ({ instance }) => [
         'p-formfield p-component',
         {
-            'p-formfield-horizontal': instance.layout() === 'horizontal',
+            'p-formfield-horizontal': instance.layout() === 'horizontal' && !instance.inFieldLabel(),
+            [`p-formfield-label-${instance.$variant()}`]: instance.inFieldLabel(),
             'p-formfield-invalid': instance.$invalid(),
             'p-formfield-disabled': instance.$disabled(),
             'p-formfield-sm': instance.size() === 'small',
@@ -18,7 +19,16 @@ const classes = {
     required: 'p-formfield-required',
     optional: 'p-formfield-optional',
     content: 'p-formfield-content',
-    control: 'p-formfield-control',
+    control: ({ instance }) => [
+        'p-formfield-control',
+        {
+            'p-floatlabel': ['over', 'in', 'on'].includes(instance.$variant()),
+            'p-floatlabel-over': instance.$variant() === 'over',
+            'p-floatlabel-in': instance.$variant() === 'in',
+            'p-floatlabel-on': instance.$variant() === 'on',
+            'p-iftalabel': instance.$variant() === 'ifta'
+        }
+    ],
     footer: 'p-formfield-footer',
     messages: 'p-formfield-messages',
     hint: 'p-formfield-hint',
@@ -68,6 +78,22 @@ export enum FormFieldClasses {
      * Class name of the root element when the control is disabled
      */
     disabled = 'p-formfield-disabled',
+    /**
+     * Class name of the root element when the label floats over the control (variant 'over')
+     */
+    labelOver = 'p-formfield-label-over',
+    /**
+     * Class name of the root element when the label floats inside the control (variant 'in')
+     */
+    labelIn = 'p-formfield-label-in',
+    /**
+     * Class name of the root element when the label floats on the border of the control (variant 'on')
+     */
+    labelOn = 'p-formfield-label-on',
+    /**
+     * Class name of the root element when the label is inside the control, above the value (variant 'ifta')
+     */
+    labelIfta = 'p-formfield-label-ifta',
     /**
      * Class name of the element that holds the label
      */

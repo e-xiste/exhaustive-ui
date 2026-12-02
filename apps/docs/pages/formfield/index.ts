@@ -5,6 +5,7 @@ import { HintDoc } from '@/doc/formfield/hint-doc';
 import { HorizontalDoc } from '@/doc/formfield/horizontal-doc';
 import { ImportDoc } from '@/doc/formfield/import-doc';
 import { InputsDoc } from '@/doc/formfield/inputs-doc';
+import { LabelVariantsDoc } from '@/doc/formfield/labelvariants-doc';
 import { MessagesDoc } from '@/doc/formfield/messages-doc';
 import { ReactiveFormsDoc } from '@/doc/formfield/reactiveforms-doc';
 import { RequiredDoc } from '@/doc/formfield/required-doc';
@@ -20,7 +21,7 @@ import { AppDoc } from '@/components/doc/app.doc';
     template: `<app-doc
         docTitle="Angular FormField Component - ExhaustiveUI"
         header="FormField"
-        description="FormField gives any control a label, a hint and error messages, wired for screen readers without an id to write. It reads the errors of Reactive forms, template-driven forms and Signal Forms, turns their keys into localized messages, marks required fields and counts characters, in a vertical or horizontal layout."
+        description="FormField gives any control a label, a hint and error messages, wired for screen readers without an id to write. It reads the errors of Reactive forms, template-driven forms and Signal Forms, turns their keys into localized messages, marks required fields and counts characters, with the label above, beside or inside the field."
         [docs]="docs"
         [apiDocs]="['FormField', 'FormFieldHint', 'FormFieldError', 'FormFieldControl']"
         [ptDocs]="ptComponent"
@@ -48,6 +49,7 @@ export class FormFieldDemo {
         { id: 'messages', label: 'Custom Messages', component: MessagesDoc },
         { id: 'required', label: 'Required and Optional', component: RequiredDoc },
         { id: 'horizontal', label: 'Horizontal Layout', component: HorizontalDoc },
+        { id: 'labelvariants', label: 'Label Variants', component: LabelVariantsDoc },
         { id: 'inputs', label: 'With Other Inputs', component: InputsDoc },
         { id: 'counter', label: 'Character Counter', component: CounterDoc },
         { id: 'size', label: 'Size and Disabled', component: SizeDoc },

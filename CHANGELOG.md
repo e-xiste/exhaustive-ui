@@ -13,6 +13,7 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 ### Deprecations
 
 - **daterangepicker:** `DateRangePicker` is deprecated, use DatePicker with `selectionMode="range"` and `presets`; it will be removed in 23. It keeps working and now shares the preset code of DatePicker (`DATE_RANGE_PRESET_KEYS`, `dateRangePresetRange` and the other helpers are also exported by `@exhaustive-ui/core/datepicker`), and its labels fall back to the `datePresets` translation.
+- **formfield:** `variant` puts the label inside the field: `over`, `in` and `on` float it in the empty control and move it up when the control is focused, filled or has a placeholder, with the look and the design tokens of FloatLabel, and `ifta` keeps it inside the field above the value, with the look of IftaLabel; `top`, the default, keeps it above. It works with InputText, Textarea, Password, InputMask, InputNumber, DatePicker, Select, MultiSelect, AutoComplete, CascadeSelect, TreeSelect, InputChips and Mention, and the label stays above checkboxes, radio buttons, toggle switches, listboxes and the other controls with no room for it. The label keeps its id, its `for` and its required asterisk and takes the invalid color while an error is shown, the hint, the errors and the counter stay under the control, and `provideFormFieldVariant()` sets the default variant of the fields below an injector.
 
 ## 22.14.0 (2026-12-02)
 

@@ -2,14 +2,19 @@ import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, sig
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormGroupDirective, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField as SignalFormField, maxLength, minLength, required, submit } from '@angular/forms/signals';
+import { Base } from '@exhaustive-ui/core/base';
 import { Checkbox } from '@exhaustive-ui/core/checkbox';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { Listbox } from '@exhaustive-ui/core/listbox';
 import { RadioButton } from '@exhaustive-ui/core/radiobutton';
 import { Select } from '@exhaustive-ui/core/select';
 import { Textarea } from '@exhaustive-ui/core/textarea';
-import { UIFormField, FormFieldControl, FormFieldError, FormFieldHint, FormFieldModule } from './formfield';
+import { ToggleSwitch } from '@exhaustive-ui/core/toggleswitch';
+import type { FormFieldVariant } from '@exhaustive-ui/core/types/formfield';
+import { Theme } from '@exhaustive-ui/styled';
+import Aura from '@exhaustive-ui/themes/aura';
+import { UIFormField, FormFieldControl, FormFieldError, FormFieldHint, FormFieldModule, provideFormFieldVariant } from './formfield';
 import { FORMFIELD_DEFAULT_MESSAGES, interpolate, provideFormFieldMessages, readControlErrors, readSignalErrors, resolveError } from './messages';
 
 const wait = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -255,6 +260,66 @@ class ProvidedHost {
 class CounterHost {
     note = 'abc';
 }
+
+@Component({
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [FormFieldModule, InputText, Select, Textarea, Checkbox, RadioButton, ToggleSwitch, Listbox, FormsModule],
+    template: `
+        <p-form-field label="Name" hint="As on your passport." id="text-field" [variant]="variant()" [layout]="layout()" [error]="error()" [required]="true">
+            <input pInputText [(ngModel)]="name" [attr.placeholder]="placeholder()" />
+            <small pFormFieldHint>Custom hint</small>
+        </p-form-field>
+        <p-form-field label="Country" id="select-field" [variant]="variant()">
+            <p-select [options]="countries" [(ngModel)]="country" />
+        </p-form-field>
+        <p-form-field label="Bio" id="textarea-field" [variant]="variant()">
+            <textarea pTextarea [(ngModel)]="bio"></textarea>
+        </p-form-field>
+        <p-form-field label="Accept" id="checkbox-field" [variant]="variant()">
+            <p-checkbox [binary]="true" [(ngModel)]="accepted" />
+        </p-form-field>
+        <p-form-field label="Size" id="radio-field" [variant]="variant()">
+            @for (size of sizes; track size) {
+                <p-radio-button [inputId]="'v-' + size" name="v-size" [value]="size" [(ngModel)]="pickedSize" />
+                <label [for]="'v-' + size">{{ size }}</label>
+            }
+        </p-form-field>
+        <p-form-field label="Alerts" id="switch-field" [variant]="variant()">
+            <p-toggle-switch [(ngModel)]="alerts" />
+        </p-form-field>
+        <p-form-field label="Languages" id="listbox-field" [variant]="variant()">
+            <p-listbox [options]="countries" [(ngModel)]="languages" />
+        </p-form-field>
+    `
+})
+class VariantHost {
+    variant = signal<FormFieldVariant | undefined>(undefined);
+    layout = signal<'vertical' | 'horizontal'>('vertical');
+    error = signal<string | undefined>(undefined);
+    placeholder = signal<string | null>(null);
+    countries = ['France', 'Italy'];
+    name = '';
+    country = signal<string | null>(null);
+    bio = '';
+    accepted = false;
+    sizes = ['Small', 'Large'];
+    pickedSize: string | null = null;
+    alerts = false;
+    languages: string[] = [];
+    field = viewChild.required(UIFormField);
+}
+
+@Component({
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [UIFormField, InputText],
+    template: `
+        <p-form-field label="Provided"><input pInputText /></p-form-field>
+        <p-form-field label="Own" variant="ifta"><input pInputText /></p-form-field>
+    `
+})
+class ProvidedVariantHost {}
 
 /******************** Tests ********************/
 
@@ -748,6 +813,228 @@ describe('FormField', () => {
             expect(resolveError({ key: 'weird', params: {} }, {}, 'X').message).toBe(FORMFIELD_DEFAULT_MESSAGES['invalid']);
             expect(resolveError({ key: 'weird', params: {} }, { provided: { invalid: 'Bad {label}.' } }, 'X').message).toBe('Bad X.');
             expect(resolveError({ key: 'minLength', params: { requiredLength: 2 } }, { provided: { minlength: 'Min {requiredLength}' } }, undefined).message).toBe('Min 2');
+        });
+    });
+
+    describe('Label variants', () => {
+        let fixture: ComponentFixture<VariantHost>;
+        const field = (id: string) => q(fixture, '#' + id);
+        const control = (id: string) => field(id).querySelector('.p-formfield-control') as HTMLElement;
+        const label = (id: string) => field(id).querySelector('.p-formfield-label') as HTMLLabelElement;
+
+        beforeEach(async () => {
+            fixture = await create(VariantHost);
+        });
+
+        it('keeps the label above the control by default', () => {
+            expect(label('text-field').parentElement!.classList).toContain('p-formfield-label-container');
+            expect(control('text-field').className).not.toMatch(/p-floatlabel|p-iftalabel/);
+            expect(field('text-field').className).not.toMatch(/p-formfield-label-(over|in|on|ifta)/);
+            expect(fixture.componentInstance.field().$variant()).toBe('top');
+        });
+
+        for (const [variant, classes] of [
+            ['over', ['p-floatlabel', 'p-floatlabel-over']],
+            ['in', ['p-floatlabel', 'p-floatlabel-in']],
+            ['on', ['p-floatlabel', 'p-floatlabel-on']],
+            ['ifta', ['p-iftalabel']]
+        ] as [FormFieldVariant, string[]][]) {
+            it(`puts the label inside the field with the ${variant} variant`, async () => {
+                const input = q<HTMLInputElement>(fixture, '#text-field input');
+                const before = { id: label('text-field').id, for: label('text-field').getAttribute('for'), describedBy: input.getAttribute('aria-describedby') };
+                fixture.componentInstance.variant.set(variant);
+                await settle(fixture);
+
+                const wrapper = control('text-field');
+                const lbl = label('text-field');
+                for (const name of classes) {
+                    expect(wrapper.classList).toContain(name);
+                }
+                expect(field('text-field').classList).toContain(`p-formfield-label-${variant}`);
+                expect(field('text-field').getAttribute('data-p')).toContain(variant);
+                expect(field('text-field').querySelector('.p-formfield-label-container')).toBeNull();
+                // the label follows the control in the field, so that it is painted over it
+                expect(lbl.parentElement).toBe(wrapper);
+                expect(input.compareDocumentPosition(lbl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+                // the wiring does not change
+                expect(lbl.id).toBe(before.id);
+                expect(lbl.getAttribute('for')).toBe(before.for);
+                expect(lbl.getAttribute('for')).toBe(input.id);
+                expect(input.getAttribute('aria-describedby')).toBe(before.describedBy);
+                expect(input.getAttribute('aria-required')).toBe('true');
+                expect(lbl.querySelector('.p-formfield-required')!.getAttribute('aria-hidden')).toBe('true');
+                // the hint and the errors stay under the control
+                expect(wrapper.contains(field('text-field').querySelector('.p-formfield-hint'))).toBe(false);
+                expect(wrapper.contains(field('text-field').querySelector('[pFormFieldHint]'))).toBe(false);
+                expect(wrapper.contains(field('text-field').querySelector('.p-formfield-error'))).toBe(false);
+
+                // a Select and a Textarea get the same classes; the combobox stays labelled by the label
+                const combobox = field('select-field').querySelector('[role=combobox]') as HTMLElement;
+                expect(label('select-field').parentElement).toBe(control('select-field'));
+                expect(tokens(combobox, 'aria-labelledby')).toEqual([label('select-field').id]);
+                for (const name of classes) {
+                    expect(control('select-field').classList).toContain(name);
+                    expect(control('textarea-field').classList).toContain(name);
+                }
+            });
+        }
+
+        it('keeps the errors wired with a floating label', async () => {
+            fixture.componentInstance.variant.set('over');
+            fixture.componentInstance.error.set('Enter your name.');
+            await settle(fixture);
+            const input = q<HTMLInputElement>(fixture, '#text-field input');
+            const error = field('text-field').querySelector('.p-formfield-error') as HTMLElement;
+            expect(input.getAttribute('aria-invalid')).toBe('true');
+            expect(tokens(input, 'aria-describedby')).toContain(error.id);
+            expect(error.textContent).toContain('Enter your name.');
+            expect(field('text-field').classList).toContain('p-formfield-invalid');
+        });
+
+        it('keeps the label above controls that have no room for it', async () => {
+            fixture.componentInstance.variant.set('over');
+            await settle(fixture);
+            for (const id of ['checkbox-field', 'radio-field', 'switch-field', 'listbox-field']) {
+                expect(control(id).className).not.toMatch(/p-floatlabel|p-iftalabel/);
+                expect(label(id).parentElement!.classList).toContain('p-formfield-label-container');
+                expect(field(id).className).not.toContain('p-formfield-label-over');
+            }
+            expect(control('radio-field').getAttribute('role')).toBe('radiogroup');
+            expect(control('radio-field').getAttribute('aria-labelledby')).toBe(label('radio-field').id);
+        });
+
+        it('ignores the horizontal layout with a label inside the field', async () => {
+            fixture.componentInstance.layout.set('horizontal');
+            fixture.componentInstance.variant.set('in');
+            await settle(fixture);
+            expect(field('text-field').classList).not.toContain('p-formfield-horizontal');
+            fixture.componentInstance.variant.set('top');
+            await settle(fixture);
+            expect(field('text-field').classList).toContain('p-formfield-horizontal');
+            expect(label('text-field').parentElement!.classList).toContain('p-formfield-label-container');
+        });
+
+        it('takes the default variant from provideFormFieldVariant', async () => {
+            TestBed.resetTestingModule();
+            const provided = await create(ProvidedVariantHost, [provideFormFieldVariant('on')]);
+            const [first, second] = Array.from((provided.nativeElement as HTMLElement).querySelectorAll('.p-formfield-control'));
+            expect(first.classList).toContain('p-floatlabel-on');
+            expect(second.classList).toContain('p-iftalabel');
+            expect(second.classList).not.toContain('p-floatlabel');
+        });
+    });
+
+    describe('Label variants with a theme', () => {
+        let fixture: ComponentFixture<VariantHost>;
+        const transition = () => wait(300);
+        const top = (id: string) => q(fixture, `#${id} .p-formfield-label`).getBoundingClientRect().top - q(fixture, `#${id} .p-formfield-control`).getBoundingClientRect().top;
+        const fontSize = (id: string) => parseFloat(getComputedStyle(q(fixture, `#${id} .p-formfield-label`)).fontSize);
+
+        beforeEach(async () => {
+            fixture = await create(VariantHost, [provideExhaustive({ theme: { preset: Aura } })]);
+        });
+
+        afterEach(() => {
+            // the theme changes the global Theme state and adds style tags to the document that every test file shares
+            Theme._theme = undefined;
+            Theme._tokens = {};
+            Theme.clearLoadedStyleNames();
+            Base.clearLoadedStyleNames();
+            document.head.querySelectorAll('style[data-exhaustive-style-id]').forEach((style) => style.remove());
+        });
+
+        it('loads the styles and the design tokens of FloatLabel and IftaLabel', async () => {
+            fixture.componentInstance.variant.set('over');
+            await settle(fixture);
+            expect(document.head.querySelector('style[data-exhaustive-style-id="floatlabel-variables"]')).not.toBeNull();
+            expect(getComputedStyle(q(fixture, '#text-field .p-formfield-label')).position).toBe('absolute');
+            fixture.componentInstance.variant.set('ifta');
+            await settle(fixture);
+            expect(document.head.querySelector('style[data-exhaustive-style-id="iftalabel-variables"]')).not.toBeNull();
+            expect(getComputedStyle(q(fixture, '#text-field .p-formfield-label')).position).toBe('absolute');
+        });
+
+        for (const variant of ['over', 'in', 'on'] as FormFieldVariant[]) {
+            it(`floats the ${variant} label of an InputText when it is focused or filled`, async () => {
+                fixture.componentInstance.variant.set(variant);
+                await settle(fixture);
+                await transition();
+                const resting = top('text-field');
+                const restingSize = fontSize('text-field');
+                const input = q<HTMLInputElement>(fixture, '#text-field input');
+
+                input.focus();
+                await settle(fixture);
+                await transition();
+                expect(top('text-field')).toBeLessThan(resting);
+                expect(fontSize('text-field')).toBeLessThan(restingSize);
+
+                input.blur();
+                await settle(fixture);
+                await transition();
+                expect(top('text-field')).toBeCloseTo(resting, 0);
+
+                type(input, 'Ada');
+                await settle(fixture);
+                await transition();
+                expect(top('text-field')).toBeLessThan(resting);
+
+                type(input, '');
+                fixture.componentInstance.placeholder.set('Ada Lovelace');
+                await settle(fixture);
+                await transition();
+                // a placeholder keeps the label up, so that they do not overlap
+                expect(top('text-field')).toBeLessThan(resting);
+            });
+
+            it(`floats the ${variant} label of a Select when it is focused or filled`, async () => {
+                fixture.componentInstance.variant.set(variant);
+                await settle(fixture);
+                await transition();
+                const resting = top('select-field');
+                const combobox = q(fixture, '#select-field [role=combobox]');
+
+                combobox.focus();
+                await settle(fixture);
+                await transition();
+                expect(top('select-field')).toBeLessThan(resting);
+
+                combobox.blur();
+                await settle(fixture);
+                await transition();
+                expect(top('select-field')).toBeCloseTo(resting, 0);
+
+                fixture.componentInstance.country.set('Italy');
+                await settle(fixture);
+                await transition();
+                expect(q(fixture, '#select-field .p-select').classList).toContain('p-inputwrapper-filled');
+                expect(top('select-field')).toBeLessThan(resting);
+            });
+        }
+
+        it('keeps the ifta label at the top of the field, empty or filled, above the value', async () => {
+            fixture.componentInstance.variant.set('ifta');
+            await settle(fixture);
+            await transition();
+            const empty = top('text-field');
+            const input = q<HTMLInputElement>(fixture, '#text-field input');
+            type(input, 'Ada');
+            await settle(fixture);
+            await transition();
+            expect(top('text-field')).toBeCloseTo(empty, 0);
+            const labelBottom = q(fixture, '#text-field .p-formfield-label').getBoundingClientRect().bottom - input.getBoundingClientRect().top;
+            expect(parseFloat(getComputedStyle(input).paddingTop)).toBeGreaterThanOrEqual(labelBottom - 1);
+        });
+
+        it('gives the label the invalid color while an error is shown', async () => {
+            fixture.componentInstance.variant.set('over');
+            await settle(fixture);
+            const label = q(fixture, '#text-field .p-formfield-label');
+            const normal = getComputedStyle(label).color;
+            fixture.componentInstance.error.set('Enter your name.');
+            await settle(fixture);
+            await transition();
+            expect(getComputedStyle(label).color).not.toBe(normal);
         });
     });
 

@@ -29,6 +29,11 @@ import { Component } from '@angular/core';
                     The errors are in a polite live region that stays in the page, without the alert role: a new error is read once, after what the screen reader is saying, and again with the description of the control when it is focused. The icon of
                     an error is hidden, and the text, not only the color, tells the error.
                 </li>
+                <li>
+                    With a label inside the field, the <i>over</i>, <i>in</i>, <i>on</i> and <i>ifta</i> variants, the label is the same element with the same id, still tied to the control with <i>for</i> or <i>aria-labelledby</i>, and it comes after
+                    the control in the page; it stays visible while the field is filled, so the visible name always matches the accessible name. It does not catch clicks, which reach the control under it. A floating label moves up as soon as the
+                    control has a placeholder, so they never overlap.
+                </li>
                 <li>The visible character counter is hidden; the limit is read with the control, and the characters remaining are announced once the user pauses typing.</li>
             </ul>
             <p>
