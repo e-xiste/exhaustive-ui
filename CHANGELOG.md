@@ -4,6 +4,12 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Bug Fixes
+
+- **scheduler:** in a week or day view with a fixed height, the row of day names and numbers and the all-day row no longer shrink and cut the day numbers, and taller events wrap their title and time instead of cutting them.
+
 ## 22.13.3 (2026-12-02)
 
 A new documentation site: an angular.dev-inspired design with a top bar for Docs, Components, Icons and Playground, Ctrl K search, a new home page with the new components live, a components catalogue, and Build with AI and MCP server pages. No change to the packages.

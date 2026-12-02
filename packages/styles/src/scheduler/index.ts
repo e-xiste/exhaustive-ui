@@ -264,6 +264,13 @@ export const style = /*css*/ `
         flex-shrink: 100;
     }
 
+    /* a taller event wraps its title and time over several lines instead of cutting them */
+    .p-scheduler-event-block:not(.p-scheduler-event-compact) .p-scheduler-event-title,
+    .p-scheduler-event-block:not(.p-scheduler-event-compact) .p-scheduler-event-time {
+        white-space: normal;
+        text-overflow: clip;
+    }
+
     .p-scheduler-event-block:hover {
         box-shadow:
             0 0 0 1px dt('scheduler.background'),
@@ -368,6 +375,7 @@ export const style = /*css*/ `
 
     .p-scheduler-column-headers,
     .p-scheduler-all-day {
+        flex-shrink: 0;
         overflow: hidden;
         scrollbar-gutter: stable;
     }
