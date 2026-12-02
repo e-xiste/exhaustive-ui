@@ -22,29 +22,16 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 Leaflet 1.9 is published as CommonJS: add <i>leaflet</i> to <i>allowedCommonJsDependencies</i> in <i>angular.json</i> to silence the build warning about it. In unstyled mode the Leaflet layout rules are left out with the rest of the
                 styles: import <i>leaflet/dist/leaflet.css</i> and style the classes yourself. Clustering of many markers is not built in.
             </p>
-            <p>The class is named <i>Map</i>, like the element <i>p-map</i>. In a file that also uses the JavaScript <i>Map</i>, import the component under another name, or import <i>MapModule</i>.</p>
+            <p>The class is named <i>UIMap</i>, so that it does not hide the JavaScript <i>Map</i> in the files that import it; the element stays <i>p-map</i>. <i>MapModule</i> exports it as well.</p>
         </app-docsectiontext>
-        <app-code [code]="alias" [hideToggleCode]="true"></app-code>
     `
 })
 export class ImportDoc {
     code: Code = {
-        typescript: `import { Map } from '@exhaustive-ui/core/map';`
+        typescript: `import { UIMap } from '@exhaustive-ui/core/map';`
     };
 
     install: Code = {
         command: `npm install leaflet`
-    };
-
-    alias: Code = {
-        typescript: `import { Map as MapComponent } from '@exhaustive-ui/core/map';
-
-@Component({
-    imports: [MapComponent],
-    template: \`<p-map [center]="{ lat: 48.8584, lng: 2.2945 }" [zoom]="15" />\`
-})
-export class StoreLocator {
-    private cache = new Map<string, string>(); // the JavaScript Map
-}`
     };
 }

@@ -9,7 +9,7 @@ import { Listbox } from '@exhaustive-ui/core/listbox';
 import { RadioButton } from '@exhaustive-ui/core/radiobutton';
 import { Select } from '@exhaustive-ui/core/select';
 import { Textarea } from '@exhaustive-ui/core/textarea';
-import { FormField, FormFieldControl, FormFieldError, FormFieldHint, FormFieldModule } from './formfield';
+import { UIFormField, FormFieldControl, FormFieldError, FormFieldHint, FormFieldModule } from './formfield';
 import { FORMFIELD_DEFAULT_MESSAGES, interpolate, provideFormFieldMessages, readControlErrors, readSignalErrors, resolveError } from './messages';
 
 const wait = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -48,7 +48,7 @@ function type(element: HTMLInputElement | HTMLTextAreaElement, value: string) {
 @Component({
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormField, FormFieldHint, InputText],
+    imports: [UIFormField, FormFieldHint, InputText],
     template: `
         <p-form-field [label]="label()" [hint]="hint()" [layout]="layout()" [size]="size()" [requiredIndicator]="indicator()" [required]="required()" [disabled]="disabled()" [error]="error()" [inputId]="inputId()" [pt]="pt()" [unstyled]="unstyled()">
             <input pInputText aria-describedby="external" [disabled]="inputDisabled()" />
@@ -72,13 +72,13 @@ class BasicHost {
     inputDisabled = signal(false);
     pt = signal<any>(undefined);
     unstyled = signal<boolean | undefined>(undefined);
-    field = viewChild.required(FormField);
+    field = viewChild.required(UIFormField);
 }
 
 @Component({
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormField, InputText],
+    imports: [UIFormField, InputText],
     template: `
         <p-form-field label="Own id"><input pInputText id="mine" /></p-form-field>
         <p-form-field label="Given id" inputId="custom"><input pInputText /></p-form-field>
@@ -89,7 +89,7 @@ class IdsHost {}
 @Component({
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormField, InputText, ReactiveFormsModule],
+    imports: [UIFormField, InputText, ReactiveFormsModule],
     template: `
         <form [formGroup]="form" (ngSubmit)="submits = submits + 1">
             <p-form-field label="Name" [showErrors]="showErrors()" [showAllErrors]="all()" [errorMessages]="messages()">
@@ -111,7 +111,7 @@ class ReactiveHost {
 @Component({
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormField, InputText, FormsModule],
+    imports: [UIFormField, InputText, FormsModule],
     template: `
         <form>
             <p-form-field label="City">
@@ -127,7 +127,7 @@ class TemplateHost {
 @Component({
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormField, InputText, Textarea, SignalFormField],
+    imports: [UIFormField, InputText, Textarea, SignalFormField],
     template: `
         <form novalidate (submit)="$event.preventDefault()">
             <p-form-field label="Username" [showErrors]="showErrors()">
@@ -153,7 +153,7 @@ class SignalHost {
 @Component({
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormField, Select, Checkbox, RadioButton, Listbox, FormsModule],
+    imports: [UIFormField, Select, Checkbox, RadioButton, Listbox, FormsModule],
     template: `
         <p-form-field label="Country" id="select-field">
             <p-select [options]="countries" [(ngModel)]="country" placeholder="Pick one" required />
@@ -211,7 +211,7 @@ class TemplatesHost {
 @Component({
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormField, InputText, ReactiveFormsModule],
+    imports: [UIFormField, InputText, ReactiveFormsModule],
     template: `
         <p-form-field label="Name">
             <input pInputText [formControl]="control" />
@@ -228,7 +228,7 @@ class ErrorTemplateHost {
 @Component({
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormField, InputText, ReactiveFormsModule],
+    imports: [UIFormField, InputText, ReactiveFormsModule],
     template: `
         <p-form-field label="Code" [showErrors]="'always'">
             <input pInputText [formControl]="control" />
@@ -242,7 +242,7 @@ class ProvidedHost {
 @Component({
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormField, InputText, FormsModule],
+    imports: [UIFormField, InputText, FormsModule],
     template: `
         <p-form-field label="Note" [counter]="true">
             <input pInputText maxlength="10" [(ngModel)]="note" />

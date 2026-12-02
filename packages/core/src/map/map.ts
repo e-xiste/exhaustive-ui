@@ -184,7 +184,7 @@ interface MarkerEntry {
         </ng-template>
         <ng-container #viewHost />
     `,
-    providers: [MapStyle, { provide: PARENT_INSTANCE, useExisting: Map }],
+    providers: [MapStyle, { provide: PARENT_INSTANCE, useExisting: UIMap }],
     changeDetection: ChangeDetectionStrategy.OnPush,
     encapsulation: ViewEncapsulation.None,
     host: {
@@ -193,7 +193,7 @@ interface MarkerEntry {
     },
     hostDirectives: [Bind]
 })
-export class Map extends BaseComponent<MapPassThrough> {
+export class UIMap extends BaseComponent<MapPassThrough> {
     componentName = 'Map';
 
     bindDirectiveInstance = inject(Bind, { self: true });
@@ -999,7 +999,7 @@ export class Map extends BaseComponent<MapPassThrough> {
 }
 
 @NgModule({
-    imports: [Map, SharedModule],
-    exports: [Map, SharedModule]
+    imports: [UIMap, SharedModule],
+    exports: [UIMap, SharedModule]
 })
 export class MapModule {}

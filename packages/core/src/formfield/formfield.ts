@@ -262,7 +262,7 @@ export class FormFieldError {
             }
         </div>
     `,
-    providers: [FormFieldStyle, { provide: PARENT_INSTANCE, useExisting: FormField }],
+    providers: [FormFieldStyle, { provide: PARENT_INSTANCE, useExisting: UIFormField }],
     changeDetection: ChangeDetectionStrategy.OnPush,
     encapsulation: ViewEncapsulation.None,
     host: {
@@ -272,7 +272,7 @@ export class FormFieldError {
     },
     hostDirectives: [Bind]
 })
-export class FormField extends BaseComponent<FormFieldPassThrough> {
+export class UIFormField extends BaseComponent<FormFieldPassThrough> {
     componentName = 'FormField';
 
     bindDirectiveInstance = inject(Bind, { self: true });
@@ -894,7 +894,7 @@ export class FormField extends BaseComponent<FormFieldPassThrough> {
 }
 
 @NgModule({
-    imports: [FormField, FormFieldHint, FormFieldError, FormFieldControl, SharedModule],
-    exports: [FormField, FormFieldHint, FormFieldError, FormFieldControl, SharedModule]
+    imports: [UIFormField, FormFieldHint, FormFieldError, FormFieldControl, SharedModule],
+    exports: [UIFormField, FormFieldHint, FormFieldError, FormFieldControl, SharedModule]
 })
 export class FormFieldModule {}

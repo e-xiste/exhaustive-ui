@@ -2,7 +2,7 @@ import { Component, PLATFORM_ID, provideZonelessChangeDetection, signal } from '
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { MapClickEvent, MapLatLng, MapListMode, MapMarker, MapMarkerClickEvent, MapMoveEndEvent, MapReadyEvent, MapScrollWheelZoom } from '@exhaustive-ui/core/types/map';
-import { Map, MAP_DEFAULT_LABELS, MAP_LEAFLET_LOADER, MAP_OSM_ATTRIBUTION, MAP_OSM_TILE_URL } from './map';
+import { UIMap, MAP_DEFAULT_LABELS, MAP_LEAFLET_LOADER, MAP_OSM_ATTRIBUTION, MAP_OSM_TILE_URL } from './map';
 
 // A 1x1 transparent GIF: the tests never load a real tile.
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -46,7 +46,7 @@ const stubLeaflet = () => {
 
 @Component({
     standalone: true,
-    imports: [Map],
+    imports: [UIMap],
     template: `
         <p-map
             [markers]="markers()"
@@ -90,7 +90,7 @@ class MapHost {
 
 @Component({
     standalone: true,
-    imports: [Map],
+    imports: [UIMap],
     template: `
         <p-map [markers]="markers" [center]="{ lat: 48.8566, lng: 2.3522 }" [zoom]="12" height="300px">
             <ng-template #popup let-marker>
@@ -119,7 +119,7 @@ class TemplateHost {
 describe('Map', () => {
     let fixture: ComponentFixture<MapHost>;
     let hostComponent: MapHost;
-    let map: Map;
+    let map: UIMap;
     let host: HTMLElement;
 
     beforeAll(async () => {
@@ -697,7 +697,7 @@ describe('Map', () => {
     describe('Templates', () => {
         let templateFixture: ComponentFixture<TemplateHost>;
         let templateHost: HTMLElement;
-        let templateMap: Map;
+        let templateMap: UIMap;
 
         beforeEach(async () => {
             await TestBed.configureTestingModule({

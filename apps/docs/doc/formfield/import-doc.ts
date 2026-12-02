@@ -11,8 +11,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <app-code [code]="code" [hideToggleCode]="true"></app-code>
         <app-docsectiontext>
             <p>
-                <i>FormFieldModule</i> exports the component and its <i>pFormFieldHint</i>, <i>pFormFieldError</i> and <i>pFormFieldControl</i> directives. Angular Signal Forms also export a <i>FormField</i> directive, the one behind
-                <i>[formField]</i>: import the module, or rename one of the two classes, to use both in a component.
+                <i>FormFieldModule</i> exports the component and its <i>pFormFieldHint</i>, <i>pFormFieldError</i> and <i>pFormFieldControl</i> directives. The component class is <i>UIFormField</i>, so that it never clashes with the
+                <i>FormField</i> directive of Angular Signal Forms, the one behind <i>[formField]</i>; the element stays <i>p-form-field</i>.
             </p>
         </app-docsectiontext>
     `
