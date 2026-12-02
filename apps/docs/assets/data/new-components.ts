@@ -58,6 +58,13 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'Interactive OpenStreetMap maps with markers, Angular popups and a list of the places, on Leaflet loaded only where a map is shown, with no API key.'
     },
     {
+        id: 'filterbuilder',
+        name: 'FilterBuilder',
+        route: '/filterbuilder',
+        since: '22.14',
+        summary: 'A query builder for nested AND / OR conditions, with typed operators and editors, a JSON value and in-memory filtering of any array.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

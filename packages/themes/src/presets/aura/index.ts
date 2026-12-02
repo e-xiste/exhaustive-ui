@@ -35,6 +35,7 @@ import editor from '@exhaustive-ui/themes/aura/editor';
 import fieldset from '@exhaustive-ui/themes/aura/fieldset';
 import fileinput from '@exhaustive-ui/themes/aura/fileinput';
 import fileupload from '@exhaustive-ui/themes/aura/fileupload';
+import filterbuilder from '@exhaustive-ui/themes/aura/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/aura/floatlabel';
 import formfield from '@exhaustive-ui/themes/aura/formfield';
 import galleria from '@exhaustive-ui/themes/aura/galleria';
@@ -150,6 +151,7 @@ export default {
         fieldset,
         fileinput,
         fileupload,
+        filterbuilder,
         floatlabel,
         formfield,
         galleria,

@@ -37,6 +37,7 @@ import type { EditorDesignTokens } from './editor';
 import type { FieldsetDesignTokens } from './fieldset';
 import type { FileInputDesignTokens } from './fileinput';
 import type { FileUploadDesignTokens } from './fileupload';
+import type { FilterBuilderDesignTokens } from './filterbuilder';
 import type { FloatLabelDesignTokens } from './floatlabel';
 import type { FormFieldDesignTokens } from './formfield';
 import type { GalleriaDesignTokens } from './galleria';
@@ -188,6 +189,7 @@ export interface ComponentsDesignTokens {
     fieldset?: FieldsetDesignTokens;
     fileinput?: FileInputDesignTokens;
     fileupload?: FileUploadDesignTokens;
+    filterbuilder?: FilterBuilderDesignTokens;
     floatlabel?: FloatLabelDesignTokens;
     formfield?: FormFieldDesignTokens;
     galleria?: GalleriaDesignTokens;

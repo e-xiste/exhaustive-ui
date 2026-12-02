@@ -34,6 +34,7 @@ import editor from '@exhaustive-ui/themes/material/editor';
 import fieldset from '@exhaustive-ui/themes/material/fieldset';
 import fileinput from '@exhaustive-ui/themes/material/fileinput';
 import fileupload from '@exhaustive-ui/themes/material/fileupload';
+import filterbuilder from '@exhaustive-ui/themes/material/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/material/floatlabel';
 import formfield from '@exhaustive-ui/themes/material/formfield';
 import galleria from '@exhaustive-ui/themes/material/galleria';
@@ -149,6 +150,7 @@ export default {
         fieldset,
         fileinput,
         fileupload,
+        filterbuilder,
         iftalabel,
         floatlabel,
         formfield,

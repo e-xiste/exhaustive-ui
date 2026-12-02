@@ -34,6 +34,7 @@ import editor from '@exhaustive-ui/themes/lara/editor';
 import fieldset from '@exhaustive-ui/themes/lara/fieldset';
 import fileinput from '@exhaustive-ui/themes/lara/fileinput';
 import fileupload from '@exhaustive-ui/themes/lara/fileupload';
+import filterbuilder from '@exhaustive-ui/themes/lara/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/lara/floatlabel';
 import formfield from '@exhaustive-ui/themes/lara/formfield';
 import galleria from '@exhaustive-ui/themes/lara/galleria';
@@ -149,6 +150,7 @@ export default {
         fieldset,
         fileinput,
         fileupload,
+        filterbuilder,
         iftalabel,
         floatlabel,
         formfield,

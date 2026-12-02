@@ -42,6 +42,7 @@ export interface Tokens {
     fieldset: TokenMetaData;
     fileinput: TokenMetaData;
     fileupload: TokenMetaData;
+    filterbuilder: TokenMetaData;
     floatlabel: TokenMetaData;
     formfield: TokenMetaData;
     galleria: TokenMetaData;
@@ -7290,6 +7291,149 @@ export default {
                 token: 'fileupload.basic.gap',
                 variable: '--p-fileupload-basic-gap',
                 description: 'Gap of basic'
+            }
+        ]
+    },
+    filterbuilder: {
+        description: 'FilterBuilder Design Tokens',
+        tokens: [
+            {
+                name: 'filterbuilder.root.color',
+                token: 'filterbuilder.root.color',
+                variable: '--p-filterbuilder-root-color',
+                description: 'Text color of root'
+            },
+            {
+                name: 'filterbuilder.group.background',
+                token: 'filterbuilder.group.background',
+                variable: '--p-filterbuilder-group-background',
+                description: 'Background of the root group'
+            },
+            {
+                name: 'filterbuilder.group.nestedBackground',
+                token: 'filterbuilder.group.nested.background',
+                variable: '--p-filterbuilder-group-nested-background',
+                description: 'Background of a nested group'
+            },
+            {
+                name: 'filterbuilder.group.borderColor',
+                token: 'filterbuilder.group.border.color',
+                variable: '--p-filterbuilder-group-border-color',
+                description: 'Border color of group'
+            },
+            {
+                name: 'filterbuilder.group.borderRadius',
+                token: 'filterbuilder.group.border.radius',
+                variable: '--p-filterbuilder-group-border-radius',
+                description: 'Border radius of group'
+            },
+            {
+                name: 'filterbuilder.group.padding',
+                token: 'filterbuilder.group.padding',
+                variable: '--p-filterbuilder-group-padding',
+                description: 'Padding of group'
+            },
+            {
+                name: 'filterbuilder.group.gap',
+                token: 'filterbuilder.group.gap',
+                variable: '--p-filterbuilder-group-gap',
+                description: 'Gap between the items of group'
+            },
+            {
+                name: 'filterbuilder.group.negatedBorderColor',
+                token: 'filterbuilder.group.negated.border.color',
+                variable: '--p-filterbuilder-group-negated-border-color',
+                description: 'Border color of the start edge of a negated group'
+            },
+            {
+                name: 'filterbuilder.groupHeader.gap',
+                token: 'filterbuilder.group.header.gap',
+                variable: '--p-filterbuilder-group-header-gap',
+                description: 'Gap of group header'
+            },
+            {
+                name: 'filterbuilder.connector.gap',
+                token: 'filterbuilder.connector.gap',
+                variable: '--p-filterbuilder-connector-gap',
+                description: 'Gap between the connector and its item'
+            },
+            {
+                name: 'filterbuilder.connector.fontSize',
+                token: 'filterbuilder.connector.font.size',
+                variable: '--p-filterbuilder-connector-font-size',
+                description: 'Font size of connector'
+            },
+            {
+                name: 'filterbuilder.connector.fontWeight',
+                token: 'filterbuilder.connector.font.weight',
+                variable: '--p-filterbuilder-connector-font-weight',
+                description: 'Font weight of connector'
+            },
+            {
+                name: 'filterbuilder.connector.color',
+                token: 'filterbuilder.connector.color',
+                variable: '--p-filterbuilder-connector-color',
+                description: 'Color of connector'
+            },
+            {
+                name: 'filterbuilder.rule.background',
+                token: 'filterbuilder.rule.background',
+                variable: '--p-filterbuilder-rule-background',
+                description: 'Background of rule'
+            },
+            {
+                name: 'filterbuilder.rule.borderColor',
+                token: 'filterbuilder.rule.border.color',
+                variable: '--p-filterbuilder-rule-border-color',
+                description: 'Border color of rule'
+            },
+            {
+                name: 'filterbuilder.rule.borderRadius',
+                token: 'filterbuilder.rule.border.radius',
+                variable: '--p-filterbuilder-rule-border-radius',
+                description: 'Border radius of rule'
+            },
+            {
+                name: 'filterbuilder.rule.padding',
+                token: 'filterbuilder.rule.padding',
+                variable: '--p-filterbuilder-rule-padding',
+                description: 'Padding of rule'
+            },
+            {
+                name: 'filterbuilder.rule.gap',
+                token: 'filterbuilder.rule.gap',
+                variable: '--p-filterbuilder-rule-gap',
+                description: 'Gap of rule'
+            },
+            {
+                name: 'filterbuilder.rule.invalidBorderColor',
+                token: 'filterbuilder.rule.invalid.border.color',
+                variable: '--p-filterbuilder-rule-invalid-border-color',
+                description: 'Border color of an incomplete rule'
+            },
+            {
+                name: 'filterbuilder.ruleMessage.fontSize',
+                token: 'filterbuilder.rule.message.font.size',
+                variable: '--p-filterbuilder-rule-message-font-size',
+                description: 'Font size of rule message'
+            },
+            {
+                name: 'filterbuilder.ruleMessage.color',
+                token: 'filterbuilder.rule.message.color',
+                variable: '--p-filterbuilder-rule-message-color',
+                description: 'Color of rule message'
+            },
+            {
+                name: 'filterbuilder.emptyMessage.padding',
+                token: 'filterbuilder.empty.message.padding',
+                variable: '--p-filterbuilder-empty-message-padding',
+                description: 'Padding of empty message'
+            },
+            {
+                name: 'filterbuilder.emptyMessage.color',
+                token: 'filterbuilder.empty.message.color',
+                variable: '--p-filterbuilder-empty-message-color',
+                description: 'Color of empty message'
             }
         ]
     },
