@@ -351,8 +351,7 @@ function toHyphenatedName(name) {
         signaturepad: 'signature-pad',
         speechtotextbutton: 'speech-to-text-button',
         stampdesigner: 'stamp-designer',
-        pdfviewer: 'pdf-viewer',
-        signaturepad: 'signature-pad'
+        pdfviewer: 'pdf-viewer'
     };
     return compounds[name.toLowerCase()] || name;
 }
