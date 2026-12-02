@@ -42,7 +42,7 @@ import { CheckIcon, ChevronDownIcon, SearchIcon, SpinnerIcon, TimesIcon } from '
 import { InputIcon } from '@exhaustive-ui/core/inputicon';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { Overlay } from '@exhaustive-ui/core/overlay';
-import { Scroller } from '@exhaustive-ui/core/scroller';
+import { Scroller, ScrollerLazyLoadEvent } from '@exhaustive-ui/core/scroller';
 import { Tooltip } from '@exhaustive-ui/core/tooltip';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
 import type { IconValue } from '@exhaustive-ui/core/types/icon';
@@ -248,7 +248,7 @@ export class MultiSelectItem extends BaseComponent {
                         <ng-container>{{ label() || 'empty' }}</ng-container>
                     }
                     @if (display() === 'chip') {
-                        @if (chipSelectedItems() && chipSelectedItems().length === maxSelectedLabels()) {
+                        @if ((chipSelectedItems() && chipSelectedItems().length === maxSelectedLabels()) || hasUnknownLazySelection()) {
                             {{ getSelectedItemsLabel() }}
                         } @else {
                             @for (item of chipSelectedItems(); track $index; let i = $index) {
@@ -450,7 +450,7 @@ export class MultiSelectItem extends BaseComponent {
                                 [autoSize]="true"
                                 [tabindex]="-1"
                                 [lazy]="lazy()"
-                                (onLazyLoad)="onLazyLoad.emit($event)"
+                                (onLazyLoad)="onScrollerLazyLoad($event)"
                                 [options]="virtualScrollOptions()"
                             >
                                 <ng-template #content let-items let-scrollerOptions="options">
@@ -835,6 +835,11 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
      * @group Props
      */
     filterValue = input<string | undefined | null>(null);
+    /**
+     * In lazy mode, the options of the model values as full option objects, for when the pages holding them are not loaded. They are shown, and passed to the selecteditems template, only while they are not among the loaded options and their value is in the model: they never change the selection.
+     * @group Props
+     */
+    lazySelectedOptions = input<any[] | null | undefined>(undefined);
     /**
      * Whether all data is selected.
      * @group Props
@@ -1244,6 +1249,18 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
 
     _filterValue = linkedSignal<any>(() => this.filterValue());
 
+    /**
+     * The options to load: the range the scroller shows with the filter. A new filter resets it to the first page: once the
+     * scroller exists it does not request again by itself, even when the panel opens again. Nothing is requested before the
+     * first request of the scroller. An equal request is not emitted again: the scroller repeats its range whenever the items
+     * change, such as on the reply to a request.
+     */
+    lazyLoadRequest = linkedSignal<string | null, MultiSelectLazyLoadEvent | null>({
+        source: () => this._filterValue() || null,
+        computation: (filter, previous) => (previous?.value ? { first: 0, last: untracked(() => this.lazyPageSize()), filter } : null),
+        equal: deepEquals
+    });
+
     _options = computed<any[]>(() => this.options() || [], { equal: deepEquals });
 
     _overlayVisible = linkedSignal<boolean | undefined>(() => this.overlayVisible());
@@ -1252,9 +1269,22 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
 
     focusedOptionIndex = signal<number>(-1);
 
-    selectedOptions = linkedSignal<{ modelValue: any; options: any[]; optionValue: string | undefined; optionLabel: string | undefined }, any>({
-        source: () => ({ modelValue: this.modelValue(), options: this.getAllVisibleAndNonVisibleOptions(), optionValue: this.optionValue(), optionLabel: this.optionLabel() }),
-        computation: ({ modelValue, options, optionValue, optionLabel }, previous) => {
+    selectedOptions = linkedSignal<{ modelValue: any; options: any[]; optionValue: string | undefined; optionLabel: string | undefined; lazy: boolean; lazySelectedOptions: any[] | null | undefined }, any>({
+        source: () => ({
+            modelValue: this.modelValue(),
+            options: this.getAllVisibleAndNonVisibleOptions(),
+            optionValue: this.optionValue(),
+            optionLabel: this.optionLabel(),
+            lazy: this.lazy(),
+            lazySelectedOptions: this.lazySelectedOptions()
+        }),
+        computation: ({ modelValue, options, optionValue, optionLabel, lazy, lazySelectedOptions }, previous) => {
+            if (lazy) {
+                // The option of each model value: the loaded one, else the one found while its page was loaded, else the one
+                // given by the application. A value with none is left out.
+                const known = [...options, ...(isArray(previous?.value) ? previous!.value : []), ...(lazySelectedOptions || [])];
+                return (modelValue || []).map((value) => this.findOption(known, value)).filter((option) => option !== undefined);
+            }
             if (options && isNotEmpty(options)) {
                 if (optionValue && optionLabel && modelValue) {
                     return options.filter((option) => modelValue.includes(option[optionLabel]) || modelValue.includes(option[optionValue]));
@@ -1291,7 +1321,8 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
         const options = this.getAllVisibleAndNonVisibleOptions();
         const isArrayOfObjects = isArray(options) && ObjectUtils.isObject(options[0]);
 
-        if (this._filterValue()) {
+        // in lazy mode the filter goes with the lazy load requests: the loaded options already match it
+        if (this._filterValue() && !this.lazy()) {
             let filteredOptions;
 
             if (isArrayOfObjects) {
@@ -1328,7 +1359,7 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
         const modelValue = this.modelValue();
 
         if (modelValue && modelValue?.length && this.displaySelectedLabel()) {
-            if (isNotEmpty(this.maxSelectedLabels()) && modelValue?.length > (this.maxSelectedLabels() || 0)) {
+            if (this.hasUnknownLazySelection() || (isNotEmpty(this.maxSelectedLabels()) && modelValue?.length > (this.maxSelectedLabels() || 0))) {
                 return this.getSelectedItemsLabel();
             } else {
                 // values without a matching option (unknown, or options not loaded yet) have no label to show
@@ -1343,12 +1374,23 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
         return label;
     });
 
+    /**
+     * In lazy mode, some model values have no known option: their labels are unknown, so the number of values is shown
+     * instead. Read on every pass of the label: selectedOptions remembers the option of a value only if it is computed
+     * while that option is loaded.
+     */
+    hasUnknownLazySelection = computed(() => this.lazy() && (this.modelValue()?.length || 0) > this.selectedOptions().length);
+
     chipSelectedItems = computed(() => {
         return isNotEmpty(this.maxSelectedLabels()) && this.modelValue() && this.modelValue()?.length > (this.maxSelectedLabels() || 0) ? this.modelValue()?.slice(0, this.maxSelectedLabels()) : this.modelValue();
     });
 
     constructor() {
         super();
+        effect(() => {
+            const request = this.lazyLoadRequest();
+            untracked(() => request && this.lazy() && this.onLazyLoad.emit(request));
+        });
         afterNextRender(() => {
             if (this._overlayVisible()) {
                 this.show();
@@ -1549,9 +1591,19 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
     ariaSetSize = computed(() => this.visibleOptions().filter((option) => !this.isOptionGroup(option)).length);
 
     getLabelByValue(value) {
+        if (this.lazy()) {
+            // the options loaded, remembered or given by lazySelectedOptions
+            const option = this.findOption(this.selectedOptions(), value);
+            return option !== undefined ? this.getOptionLabel(option) : null;
+        }
         const options = this.group() ? this.flatOptions(this._options()) : this._options() || [];
         const matchedOption = options.find((option) => !this.isOptionGroup(option) && equals(this.getOptionValue(option), value, this.equalityKey() || ''));
         return matchedOption ? this.getOptionLabel(matchedOption) : null;
+    }
+
+    private findOption(options: any[], value: any) {
+        // the options of a lazy list not loaded yet are undefined
+        return options.find((option) => option != null && !this.isOptionGroup(option) && equals(this.getOptionValue(option), value, this.equalityKey() || ''));
     }
 
     getSelectedItemsLabel = computed(() => {
@@ -1940,6 +1992,27 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
         }
     }
 
+    onScrollerLazyLoad({ first, last }: ScrollerLazyLoadEvent) {
+        // The scroller caps the range to the length of the loaded items, which may belong to another filter or be none yet:
+        // at least a whole page is asked for, which also makes its requests for the first page equal to the one of a new filter.
+        this.lazyLoadRequest.set({ first, last: Math.max(last, first + this.lazyPageSize()), filter: this._filterValue() || null });
+    }
+
+    /**
+     * The options the scroller renders from the top: the viewport and the tolerated items around it, rounded up to whole
+     * steps. The viewport is the configured height: the measured one shrinks to the rendered items (autoSize).
+     */
+    private lazyPageSize(): number {
+        const scroller = this.scroller();
+        const scrollHeight = this.scrollHeight();
+        const itemSize = this.virtualScrollItemSize();
+        const numItemsInViewport = scrollHeight?.endsWith('px') && itemSize ? Math.ceil(parseFloat(scrollHeight) / itemSize) : Number(scroller?.numItemsInViewport()) || 0;
+
+        const size = numItemsInViewport ? numItemsInViewport + 2 * Math.ceil(numItemsInViewport / 2) : 20;
+        const step = scroller?._step();
+        return step ? Math.ceil(size / step) * step : size;
+    }
+
     onFilterBlur(event) {
         this.focusedOptionIndex.set(-1);
     }
@@ -1966,8 +2039,10 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
 
             const selectedOptionsBeforeSearch = this.filter() && !this.allSelected() ? this.getAllVisibleAndNonVisibleOptions().filter((option) => this.isSelected(option) && this.isValidOption(option)) : [];
 
+            // in lazy mode toggling all only applies to the loaded options: the values without a loaded option are kept
+            const keptValues = this.lazy() ? (this.modelValue() || []).filter((value) => !this.findOption(this.getAllVisibleAndNonVisibleOptions(), value)) : [];
             const optionValues = [...selectedOptionsBeforeSearch, ...selectedDisabledOptions, ...visibleOptions].map((option) => this.getOptionValue(option));
-            const value = [...new Set(optionValues)];
+            const value = [...new Set([...keptValues, ...optionValues])];
 
             this.updateModel(value, event);
 
@@ -1980,7 +2055,8 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
             }
         }
 
-        if (this.partialSelected()) {
+        // in lazy mode selectedOptions also holds the options remembered for the values whose page is not loaded
+        if (this.partialSelected() && !this.lazy()) {
             this.selectedOptions.set([]);
         }
 
@@ -2017,9 +2093,20 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
 
     focusedOptionId = computed(() => (this.focusedOptionIndex() !== -1 ? `${this._id()}_${this.focusedOptionIndex()}` : null));
 
-    allSelected = computed(() => (this.selectAll() !== null ? this.selectAll() : isNotEmpty(this.visibleOptions()) && this.visibleOptions().every((option) => this.isOptionGroup(option) || this.isOptionDisabled(option) || this.isSelected(option))));
+    allSelected = computed(() => {
+        if (this.selectAll() !== null) {
+            return this.selectAll();
+        }
+        // in lazy mode the options not loaded yet are left out: all the loaded ones are selected
+        const options = this.lazy() ? this.visibleOptions().filter((option) => option != null) : this.visibleOptions();
+        return isNotEmpty(options) && options.every((option) => this.isOptionGroup(option) || this.isOptionDisabled(option) || this.isSelected(option));
+    });
 
-    partialSelected = computed(() => this.selectedOptions() && this.selectedOptions().length > 0 && this.selectedOptions().length < this.getAllVisibleAndNonVisibleOptions().filter((option) => !this.isOptionGroup(option)).length);
+    partialSelected = computed(() => {
+        // in lazy mode selectedOptions leaves out the values without a known option: count the model values
+        const count = (this.lazy() ? this.modelValue() : this.selectedOptions())?.length || 0;
+        return count > 0 && count < this.getAllVisibleAndNonVisibleOptions().filter((option) => !this.isOptionGroup(option)).length;
+    });
 
     /**
      * Displays the panel.
