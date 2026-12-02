@@ -245,6 +245,10 @@
                             "routerLink": "/slider"
                         },
                         {
+                            "name": "StampDesigner",
+                            "routerLink": "/stampdesigner"
+                        },
+                        {
                             "name": "Textarea",
                             "routerLink": "/textarea"
                         },

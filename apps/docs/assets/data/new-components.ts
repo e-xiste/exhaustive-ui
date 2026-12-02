@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'stampdesigner',
+        name: 'StampDesigner',
+        route: '/stampdesigner',
+        since: '22.14',
+        summary: 'Design company and official rubber stamps with curved texts that always fit, a live SVG preview, a worn ink look and PNG or SVG downloads.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

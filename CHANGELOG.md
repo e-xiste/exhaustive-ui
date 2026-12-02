@@ -6,6 +6,10 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 ## Unreleased
 
+### Features
+
+- **stampdesigner:** new `StampDesigner` component (`p-stamp-designer`, `p-stampdesigner`) to design a company or official rubber stamp, and `Stamp` (`p-stamp`) to draw it anywhere, with no dependency. Round, oval or rectangular stamps with a single, double or dashed border, texts curved along the top and bottom arcs with star, dot or diamond separators, centre lines and a formatted date line, all fitted to their room so that no text overflows, the same on the server and in every browser; six system font families, five ink presets or any color, opacity, rotation and a deterministic worn ink texture. A form control for template-driven forms, reactive forms and Signal Forms whose value is a plain `StampConfig`; templates (company, Paid, Received, Approved, Confidential), a keyboard operable list of lines (Enter adds, Alt with the arrows moves, buttons to move and remove, with announcements), ink colors as a radio group, built from InputText, SelectButton, Select, Slider, ToggleSwitch, ColorPicker and DatePicker. `toSVG()`, `toDataURL()`, `toBlob()` and `download()` give an SVG or a transparent PNG at any size and pixel density, also as `stampToSVG()`, `stampToDataURL()` and `stampToBlob()` functions. The stamp is an image named with its texts; texts replaceable through `labels`; SSR and zoneless safe. Documentation page with 13 sections, the API reference and the pass-through options.
+
 ### Bug Fixes
 
 - **scheduler:** in a week or day view with a fixed height, the row of day names and numbers and the all-day row no longer shrink and cut the day numbers, and taller events wrap their title and time instead of cutting them.

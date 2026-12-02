@@ -86,6 +86,7 @@ import slider from '@exhaustive-ui/themes/nora/slider';
 import speeddial from '@exhaustive-ui/themes/nora/speeddial';
 import splitbutton from '@exhaustive-ui/themes/nora/splitbutton';
 import splitter from '@exhaustive-ui/themes/nora/splitter';
+import stampdesigner from '@exhaustive-ui/themes/nora/stampdesigner';
 import stepper from '@exhaustive-ui/themes/nora/stepper';
 import steps from '@exhaustive-ui/themes/nora/steps';
 import tabmenu from '@exhaustive-ui/themes/nora/tabmenu';
@@ -193,6 +194,7 @@ export default {
         slider,
         speeddial,
         splitter,
+        stampdesigner,
         splitbutton,
         stepper,
         steps,

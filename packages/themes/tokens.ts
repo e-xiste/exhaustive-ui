@@ -95,6 +95,7 @@ export interface Tokens {
     speeddial: TokenMetaData;
     splitbutton: TokenMetaData;
     splitter: TokenMetaData;
+    stampdesigner: TokenMetaData;
     stepper: TokenMetaData;
     steps: TokenMetaData;
     tabmenu: TokenMetaData;
@@ -16200,6 +16201,311 @@ export default {
                 token: 'splitter.handle.focus.ring.shadow',
                 variable: '--p-splitter-handle-focus-ring-shadow',
                 description: 'Focus ring shadow of handle'
+            }
+        ]
+    },
+    stampdesigner: {
+        description: 'StampDesigner Design Tokens',
+        tokens: [
+            {
+                name: 'stampdesigner.root.gap',
+                token: 'stampdesigner.gap',
+                variable: '--p-stampdesigner-gap',
+                description: 'Gap between the form and the preview'
+            },
+            {
+                name: 'stampdesigner.root.color',
+                token: 'stampdesigner.color',
+                variable: '--p-stampdesigner-color',
+                description: 'Text color of the component'
+            },
+            {
+                name: 'stampdesigner.root.transitionDuration',
+                token: 'stampdesigner.transition.duration',
+                variable: '--p-stampdesigner-transition-duration',
+                description: 'Transition duration of the component'
+            },
+            {
+                name: 'stampdesigner.root.disabledOpacity',
+                token: 'stampdesigner.disabled.opacity',
+                variable: '--p-stampdesigner-disabled-opacity',
+                description: 'Opacity of the disabled buttons and preview'
+            },
+            {
+                name: 'stampdesigner.form.gap',
+                token: 'stampdesigner.form.gap',
+                variable: '--p-stampdesigner-form-gap',
+                description: 'Gap between the groups of fields'
+            },
+            {
+                name: 'stampdesigner.section.gap',
+                token: 'stampdesigner.section.gap',
+                variable: '--p-stampdesigner-section-gap',
+                description: 'Gap between the fields of a group'
+            },
+            {
+                name: 'stampdesigner.legend.color',
+                token: 'stampdesigner.legend.color',
+                variable: '--p-stampdesigner-legend-color',
+                description: 'Text color of the legend of a group'
+            },
+            {
+                name: 'stampdesigner.legend.fontSize',
+                token: 'stampdesigner.legend.font.size',
+                variable: '--p-stampdesigner-legend-font-size',
+                description: 'Font size of the legend of a group'
+            },
+            {
+                name: 'stampdesigner.legend.fontWeight',
+                token: 'stampdesigner.legend.font.weight',
+                variable: '--p-stampdesigner-legend-font-weight',
+                description: 'Font weight of the legend of a group'
+            },
+            {
+                name: 'stampdesigner.field.gap',
+                token: 'stampdesigner.field.gap',
+                variable: '--p-stampdesigner-field-gap',
+                description: 'Gap between the label and the control of a field'
+            },
+            {
+                name: 'stampdesigner.field.inlineGap',
+                token: 'stampdesigner.field.inline.gap',
+                variable: '--p-stampdesigner-field-inline-gap',
+                description: 'Gap between the items of a row, like a switch and its label'
+            },
+            {
+                name: 'stampdesigner.label.color',
+                token: 'stampdesigner.label.color',
+                variable: '--p-stampdesigner-label-color',
+                description: 'Text color of a label'
+            },
+            {
+                name: 'stampdesigner.label.fontSize',
+                token: 'stampdesigner.label.font.size',
+                variable: '--p-stampdesigner-label-font-size',
+                description: 'Font size of a label'
+            },
+            {
+                name: 'stampdesigner.label.fontWeight',
+                token: 'stampdesigner.label.font.weight',
+                variable: '--p-stampdesigner-label-font-weight',
+                description: 'Font weight of a label'
+            },
+            {
+                name: 'stampdesigner.hint.color',
+                token: 'stampdesigner.hint.color',
+                variable: '--p-stampdesigner-hint-color',
+                description: 'Text color of the hints, line numbers and slider values'
+            },
+            {
+                name: 'stampdesigner.hint.fontSize',
+                token: 'stampdesigner.hint.font.size',
+                variable: '--p-stampdesigner-hint-font-size',
+                description: 'Font size of the hints, line numbers and slider values'
+            },
+            {
+                name: 'stampdesigner.line.gap',
+                token: 'stampdesigner.line.gap',
+                variable: '--p-stampdesigner-line-gap',
+                description: 'Gap between the parts of a centre line'
+            },
+            {
+                name: 'stampdesigner.line.labelWidth',
+                token: 'stampdesigner.line.label.width',
+                variable: '--p-stampdesigner-line-label-width',
+                description: 'Minimum width of the name of a centre line'
+            },
+            {
+                name: 'stampdesigner.lineButton.size',
+                token: 'stampdesigner.line.button.size',
+                variable: '--p-stampdesigner-line-button-size',
+                description: 'Size of the buttons of a centre line'
+            },
+            {
+                name: 'stampdesigner.lineButton.borderRadius',
+                token: 'stampdesigner.line.button.border.radius',
+                variable: '--p-stampdesigner-line-button-border-radius',
+                description: 'Border radius of the buttons of a centre line'
+            },
+            {
+                name: 'stampdesigner.lineButton.color',
+                token: 'stampdesigner.line.button.color',
+                variable: '--p-stampdesigner-line-button-color',
+                description: 'Color of the buttons of a centre line'
+            },
+            {
+                name: 'stampdesigner.lineButton.hoverColor',
+                token: 'stampdesigner.line.button.hover.color',
+                variable: '--p-stampdesigner-line-button-hover-color',
+                description: 'Color of the buttons of a centre line on hover'
+            },
+            {
+                name: 'stampdesigner.lineButton.hoverBackground',
+                token: 'stampdesigner.line.button.hover.background',
+                variable: '--p-stampdesigner-line-button-hover-background',
+                description: 'Background of the buttons of a centre line on hover'
+            },
+            {
+                name: 'stampdesigner.lineButton.iconSize',
+                token: 'stampdesigner.line.button.icon.size',
+                variable: '--p-stampdesigner-line-button-icon-size',
+                description: 'Icon size of the buttons of a centre line'
+            },
+            {
+                name: 'stampdesigner.lineButton.focusRing.width',
+                token: 'stampdesigner.line.button.focus.ring.width',
+                variable: '--p-stampdesigner-line-button-focus-ring-width',
+                description: 'Focus ring width of the buttons of a centre line'
+            },
+            {
+                name: 'stampdesigner.lineButton.focusRing.style',
+                token: 'stampdesigner.line.button.focus.ring.style',
+                variable: '--p-stampdesigner-line-button-focus-ring-style',
+                description: 'Focus ring style of the buttons of a centre line'
+            },
+            {
+                name: 'stampdesigner.lineButton.focusRing.color',
+                token: 'stampdesigner.line.button.focus.ring.color',
+                variable: '--p-stampdesigner-line-button-focus-ring-color',
+                description: 'Focus ring color of the buttons of a centre line'
+            },
+            {
+                name: 'stampdesigner.lineButton.focusRing.offset',
+                token: 'stampdesigner.line.button.focus.ring.offset',
+                variable: '--p-stampdesigner-line-button-focus-ring-offset',
+                description: 'Focus ring offset of the buttons of a centre line'
+            },
+            {
+                name: 'stampdesigner.lineButton.focusRing.shadow',
+                token: 'stampdesigner.line.button.focus.ring.shadow',
+                variable: '--p-stampdesigner-line-button-focus-ring-shadow',
+                description: 'Focus ring shadow of the buttons of a centre line'
+            },
+            {
+                name: 'stampdesigner.swatch.size',
+                token: 'stampdesigner.swatch.size',
+                variable: '--p-stampdesigner-swatch-size',
+                description: 'Size of an ink color'
+            },
+            {
+                name: 'stampdesigner.swatch.gap',
+                token: 'stampdesigner.swatch.gap',
+                variable: '--p-stampdesigner-swatch-gap',
+                description: 'Gap between the ink colors'
+            },
+            {
+                name: 'stampdesigner.swatch.borderColor',
+                token: 'stampdesigner.swatch.border.color',
+                variable: '--p-stampdesigner-swatch-border-color',
+                description: 'Border color of an ink color'
+            },
+            {
+                name: 'stampdesigner.swatch.checkedGapColor',
+                token: 'stampdesigner.swatch.checked.gap.color',
+                variable: '--p-stampdesigner-swatch-checked-gap-color',
+                description: 'Color of the gap between the selected ink color and its ring'
+            },
+            {
+                name: 'stampdesigner.swatch.checkedRingColor',
+                token: 'stampdesigner.swatch.checked.ring.color',
+                variable: '--p-stampdesigner-swatch-checked-ring-color',
+                description: 'Color of the ring of the selected ink color'
+            },
+            {
+                name: 'stampdesigner.swatch.focusRing.width',
+                token: 'stampdesigner.swatch.focus.ring.width',
+                variable: '--p-stampdesigner-swatch-focus-ring-width',
+                description: 'Focus ring width of an ink color'
+            },
+            {
+                name: 'stampdesigner.swatch.focusRing.style',
+                token: 'stampdesigner.swatch.focus.ring.style',
+                variable: '--p-stampdesigner-swatch-focus-ring-style',
+                description: 'Focus ring style of an ink color'
+            },
+            {
+                name: 'stampdesigner.swatch.focusRing.color',
+                token: 'stampdesigner.swatch.focus.ring.color',
+                variable: '--p-stampdesigner-swatch-focus-ring-color',
+                description: 'Focus ring color of an ink color'
+            },
+            {
+                name: 'stampdesigner.swatch.focusRing.offset',
+                token: 'stampdesigner.swatch.focus.ring.offset',
+                variable: '--p-stampdesigner-swatch-focus-ring-offset',
+                description: 'Focus ring offset of an ink color'
+            },
+            {
+                name: 'stampdesigner.aside.gap',
+                token: 'stampdesigner.aside.gap',
+                variable: '--p-stampdesigner-aside-gap',
+                description: 'Gap between the preview and the export buttons'
+            },
+            {
+                name: 'stampdesigner.aside.top',
+                token: 'stampdesigner.aside.top',
+                variable: '--p-stampdesigner-aside-top',
+                description: 'Distance from the top of the viewport of the sticky preview on wide screens'
+            },
+            {
+                name: 'stampdesigner.preview.padding',
+                token: 'stampdesigner.preview.padding',
+                variable: '--p-stampdesigner-preview-padding',
+                description: 'Padding of the preview'
+            },
+            {
+                name: 'stampdesigner.preview.minHeight',
+                token: 'stampdesigner.preview.min.height',
+                variable: '--p-stampdesigner-preview-min-height',
+                description: 'Minimum height of the preview'
+            },
+            {
+                name: 'stampdesigner.preview.background',
+                token: 'stampdesigner.preview.background',
+                variable: '--p-stampdesigner-preview-background',
+                description: 'Background color of the paper of the preview'
+            },
+            {
+                name: 'stampdesigner.preview.grainColor',
+                token: 'stampdesigner.preview.grain.color',
+                variable: '--p-stampdesigner-preview-grain-color',
+                description: 'Color of the grain of the paper of the preview'
+            },
+            {
+                name: 'stampdesigner.preview.borderColor',
+                token: 'stampdesigner.preview.border.color',
+                variable: '--p-stampdesigner-preview-border-color',
+                description: 'Border color of the preview'
+            },
+            {
+                name: 'stampdesigner.preview.invalidBorderColor',
+                token: 'stampdesigner.preview.invalid.border.color',
+                variable: '--p-stampdesigner-preview-invalid-border-color',
+                description: 'Border color of the preview when the component is invalid'
+            },
+            {
+                name: 'stampdesigner.preview.borderRadius',
+                token: 'stampdesigner.preview.border.radius',
+                variable: '--p-stampdesigner-preview-border-radius',
+                description: 'Border radius of the preview'
+            },
+            {
+                name: 'stampdesigner.preview.shadow',
+                token: 'stampdesigner.preview.shadow',
+                variable: '--p-stampdesigner-preview-shadow',
+                description: 'Shadow of the preview'
+            },
+            {
+                name: 'stampdesigner.preview.stampMaxWidth',
+                token: 'stampdesigner.preview.stamp.max.width',
+                variable: '--p-stampdesigner-preview-stamp-max-width',
+                description: 'Maximum width of the stamp in the preview'
+            },
+            {
+                name: 'stampdesigner.stamp.width',
+                token: 'stampdesigner.stamp.width',
+                variable: '--p-stampdesigner-stamp-width',
+                description: 'Default width of a Stamp component'
             }
         ]
     },

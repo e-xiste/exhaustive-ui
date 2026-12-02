@@ -86,6 +86,7 @@ import slider from '@exhaustive-ui/themes/material/slider';
 import speeddial from '@exhaustive-ui/themes/material/speeddial';
 import splitbutton from '@exhaustive-ui/themes/material/splitbutton';
 import splitter from '@exhaustive-ui/themes/material/splitter';
+import stampdesigner from '@exhaustive-ui/themes/material/stampdesigner';
 import stepper from '@exhaustive-ui/themes/material/stepper';
 import steps from '@exhaustive-ui/themes/material/steps';
 import tabmenu from '@exhaustive-ui/themes/material/tabmenu';
@@ -193,6 +194,7 @@ export default {
         slider,
         speeddial,
         splitter,
+        stampdesigner,
         splitbutton,
         stepper,
         steps,

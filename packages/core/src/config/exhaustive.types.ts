@@ -80,6 +80,7 @@ import type { SliderPassThrough } from '@exhaustive-ui/core/types/slider';
 import type { SpeedDialPassThrough } from '@exhaustive-ui/core/types/speeddial';
 import type { SplitButtonPassThrough } from '@exhaustive-ui/core/types/splitbutton';
 import type { SplitterPassThrough } from '@exhaustive-ui/core/types/splitter';
+import type { StampDesignerPassThrough, StampPassThrough } from '@exhaustive-ui/core/types/stampdesigner';
 import type { StepperPassThrough } from '@exhaustive-ui/core/types/stepper';
 import type { ColumnFilterPassThrough, TablePassThrough } from '@exhaustive-ui/core/types/table';
 import type { TabListPassThrough, TabPanelPassThrough, TabPanelsPassThrough, TabPassThrough, TabsPassThrough } from '@exhaustive-ui/core/types/tabs';
@@ -191,6 +192,8 @@ export interface GlobalPassThrough {
     speedDial?: SpeedDialPassThrough;
     splitButton?: SplitButtonPassThrough;
     splitter?: SplitterPassThrough;
+    stamp?: StampPassThrough;
+    stampDesigner?: StampDesignerPassThrough;
     stepper?: StepperPassThrough;
     tabs?: TabsPassThrough;
     tab?: TabPassThrough;

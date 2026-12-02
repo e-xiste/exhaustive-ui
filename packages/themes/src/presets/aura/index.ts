@@ -87,6 +87,7 @@ import slider from '@exhaustive-ui/themes/aura/slider';
 import speeddial from '@exhaustive-ui/themes/aura/speeddial';
 import splitbutton from '@exhaustive-ui/themes/aura/splitbutton';
 import splitter from '@exhaustive-ui/themes/aura/splitter';
+import stampdesigner from '@exhaustive-ui/themes/aura/stampdesigner';
 import stepper from '@exhaustive-ui/themes/aura/stepper';
 import steps from '@exhaustive-ui/themes/aura/steps';
 import tabmenu from '@exhaustive-ui/themes/aura/tabmenu';
@@ -195,6 +196,7 @@ export default {
         speeddial,
         splitbutton,
         splitter,
+        stampdesigner,
         stepper,
         steps,
         tabmenu,
