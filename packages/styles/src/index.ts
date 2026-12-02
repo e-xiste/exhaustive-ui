@@ -262,6 +262,9 @@ export * as SparklineStyle from '@exhaustive-ui/styles/sparkline';
 // SpeedDial
 export * as SpeedDialStyle from '@exhaustive-ui/styles/speeddial';
 
+// SpeechToTextButton
+export * as SpeechToTextButtonStyle from '@exhaustive-ui/styles/speechtotextbutton';
+
 // SplitButton
 export * as SplitButtonStyle from '@exhaustive-ui/styles/splitbutton';
 

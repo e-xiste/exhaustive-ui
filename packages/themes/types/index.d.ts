@@ -88,6 +88,7 @@ import type { SkeletonDesignTokens } from './skeleton';
 import type { SliderDesignTokens } from './slider';
 import type { SparklineDesignTokens } from './sparkline';
 import type { SpeedDialDesignTokens } from './speeddial';
+import type { SpeechToTextButtonDesignTokens } from './speechtotextbutton';
 import type { SplitButtonDesignTokens } from './splitbutton';
 import type { SplitterDesignTokens } from './splitter';
 import type { StepperDesignTokens } from './stepper';
@@ -233,6 +234,7 @@ export interface ComponentsDesignTokens {
     slider?: SliderDesignTokens;
     sparkline?: SparklineDesignTokens;
     speeddial?: SpeedDialDesignTokens;
+    speechtotextbutton?: SpeechToTextButtonDesignTokens;
     splitbutton?: SplitButtonDesignTokens;
     splitter?: SplitterDesignTokens;
     stepper?: StepperDesignTokens;

@@ -253,6 +253,7 @@ export const routes: Routes = [
                 path: 'speeddial',
                 loadChildren: () => import('@/pages/speeddial/routes')
             },
+            { path: 'speechtotextbutton', loadChildren: () => import('@/pages/speechtotextbutton/routes') },
             {
                 path: 'splitbutton',
                 loadChildren: () => import('@/pages/splitbutton/routes')

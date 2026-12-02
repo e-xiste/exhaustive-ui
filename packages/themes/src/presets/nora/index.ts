@@ -85,6 +85,7 @@ import skeleton from '@exhaustive-ui/themes/nora/skeleton';
 import slider from '@exhaustive-ui/themes/nora/slider';
 import sparkline from '@exhaustive-ui/themes/nora/sparkline';
 import speeddial from '@exhaustive-ui/themes/nora/speeddial';
+import speechtotextbutton from '@exhaustive-ui/themes/nora/speechtotextbutton';
 import splitbutton from '@exhaustive-ui/themes/nora/splitbutton';
 import splitter from '@exhaustive-ui/themes/nora/splitter';
 import stepper from '@exhaustive-ui/themes/nora/stepper';
@@ -194,6 +195,7 @@ export default {
         slider,
         sparkline,
         speeddial,
+        speechtotextbutton,
         splitter,
         splitbutton,
         stepper,

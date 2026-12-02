@@ -93,6 +93,7 @@ export interface Tokens {
     skeleton: TokenMetaData;
     slider: TokenMetaData;
     sparkline: TokenMetaData;
+    speechtotextbutton: TokenMetaData;
     speeddial: TokenMetaData;
     splitbutton: TokenMetaData;
     splitter: TokenMetaData;
@@ -16281,6 +16282,59 @@ export default {
                 token: 'sparkline.tooltip.gutter',
                 variable: '--p-sparkline-tooltip-gutter',
                 description: 'Gutter of tooltip'
+            }
+        ]
+    },
+    speechtotextbutton: {
+        description: 'SpeechToTextButton Design Tokens',
+        tokens: [
+            {
+                name: 'speechtotextbutton.root.transitionDuration',
+                token: 'speechtotextbutton.transition.duration',
+                variable: '--p-speechtotextbutton-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'speechtotextbutton.icon.size',
+                token: 'speechtotextbutton.icon.size',
+                variable: '--p-speechtotextbutton-icon-size',
+                description: 'Size of icon'
+            },
+            {
+                name: 'speechtotextbutton.icon.smSize',
+                token: 'speechtotextbutton.icon.sm.size',
+                variable: '--p-speechtotextbutton-icon-sm-size',
+                description: 'Size of icon in a small button'
+            },
+            {
+                name: 'speechtotextbutton.icon.lgSize',
+                token: 'speechtotextbutton.icon.lg.size',
+                variable: '--p-speechtotextbutton-icon-lg-size',
+                description: 'Size of icon in a large button'
+            },
+            {
+                name: 'speechtotextbutton.icon.errorColor',
+                token: 'speechtotextbutton.icon.error.color',
+                variable: '--p-speechtotextbutton-icon-error-color',
+                description: 'Error color of icon, in text and outlined buttons'
+            },
+            {
+                name: 'speechtotextbutton.pulse.size',
+                token: 'speechtotextbutton.pulse.size',
+                variable: '--p-speechtotextbutton-pulse-size',
+                description: 'Size of pulse, the ring around the button while listening'
+            },
+            {
+                name: 'speechtotextbutton.pulse.duration',
+                token: 'speechtotextbutton.pulse.duration',
+                variable: '--p-speechtotextbutton-pulse-duration',
+                description: 'Duration of pulse'
+            },
+            {
+                name: 'speechtotextbutton.pulse.color',
+                token: 'speechtotextbutton.pulse.color',
+                variable: '--p-speechtotextbutton-pulse-color',
+                description: 'Color of pulse'
             }
         ]
     },

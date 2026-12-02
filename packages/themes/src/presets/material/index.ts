@@ -85,6 +85,7 @@ import skeleton from '@exhaustive-ui/themes/material/skeleton';
 import slider from '@exhaustive-ui/themes/material/slider';
 import sparkline from '@exhaustive-ui/themes/material/sparkline';
 import speeddial from '@exhaustive-ui/themes/material/speeddial';
+import speechtotextbutton from '@exhaustive-ui/themes/material/speechtotextbutton';
 import splitbutton from '@exhaustive-ui/themes/material/splitbutton';
 import splitter from '@exhaustive-ui/themes/material/splitter';
 import stepper from '@exhaustive-ui/themes/material/stepper';
@@ -194,6 +195,7 @@ export default {
         slider,
         sparkline,
         speeddial,
+        speechtotextbutton,
         splitter,
         splitbutton,
         stepper,

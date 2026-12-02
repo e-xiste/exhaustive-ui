@@ -16,6 +16,13 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'Word-sized line, area, bar, win-loss and bullet charts in pure SVG for tables and KPIs, rendered on the server, with tooltips and a spoken summary.'
     },
     {
+        id: 'speechtotextbutton',
+        name: 'SpeechToTextButton',
+        route: '/speechtotextbutton',
+        since: '22.14',
+        summary: 'Voice dictation into any input, textarea or Chat composer with the speech recognition of the browser, live interim text and a pluggable engine.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',
