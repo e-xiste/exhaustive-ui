@@ -12,7 +12,7 @@ const DOCS_DIR = path.resolve(__dirname, '../doc');
 const OUTPUT_PATH = path.resolve(__dirname, '../public/demos.json');
 
 // Directories to skip (not component demos)
-const SKIP_DIRS = ['apidoc', 'theming', 'icons', 'installation', 'configuration', 'customicons', 'exhaustive-icons', 'playground', 'uikit', 'templates', 'primeflex', 'csslayer', 'migration', 'llms'];
+const SKIP_DIRS = ['apidoc', 'theming', 'icons', 'installation', 'configuration', 'customicons', 'exhaustive-icons', 'playground', 'uikit', 'templates', 'primeflex', 'csslayer', 'migration', 'llms', 'ai', 'mcp'];
 
 // Domain type definitions for auto-generated extFiles
 const DOMAIN_TYPE_DEFINITIONS = {

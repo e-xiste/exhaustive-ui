@@ -15,11 +15,13 @@ import { UsageDoc } from '@/doc/exhaustive-icons/usage-doc';
 import { WeightDoc } from '@/doc/exhaustive-icons/weight-doc';
 import { WhyDoc } from '@/doc/exhaustive-icons/why-doc';
 import { Component } from '@angular/core';
+import { IconsSpaceTabs } from './icons-space-tabs';
 
 @Component({
     standalone: true,
-    imports: [AppDoc],
+    imports: [AppDoc, IconsSpaceTabs],
     template: `
+        <app-icons-space-tabs />
         <app-doc
             docTitle="Exhaustive Icons, SVG icons for Angular - ExhaustiveUI"
             header="Exhaustive Icons"

@@ -125,9 +125,21 @@ const GUIDE_PAGES = [
         description: 'Integration between ExhaustiveUI and Tailwind CSS.'
     },
     {
+        route: 'ai',
+        docPath: 'ai',
+        title: 'Build with AI',
+        description: 'Give your coding agent the real ExhaustiveUI API: one command connects the MCP server and the agent instructions.'
+    },
+    {
+        route: 'mcp',
+        docPath: 'mcp',
+        title: 'MCP server',
+        description: '@exhaustive-ui/mcp lets coding agents query this documentation and the compiled API instead of guessing.'
+    },
+    {
         route: 'llms',
         docPath: 'llms',
-        title: 'LLMs.txt',
+        title: 'llms.txt and Markdown',
         description: 'LLM-optimized documentation endpoints for ExhaustiveUI components.'
     },
     {
@@ -588,7 +600,9 @@ function getAllComponents() {
         'nuxt',
         'accessibility',
         'templates',
-        'migration'
+        'migration',
+        'ai',
+        'mcp'
     ];
 
     for (const entry of entries) {

@@ -1,4 +1,4 @@
-<div class="landing" [ngClass]="landingClass()">
+<div class="landing home" [ngClass]="landingClass()">
     <app-topbar [showConfigurator]="true" [showMenuButton]="true" />
     @if (isMenuActive()) {
         <div class="layout-mask" (click)="hideMenu()" animate.enter="px-modal-enter" animate.leave="px-modal-leave"></div>
@@ -6,10 +6,12 @@
     <app-menu class="landing-menu" />
     <main>
         <hero-section />
-        <workbench-section />
-        <new-components-section />
+        <showcase-section />
+        <featured-section />
+        <ai-section />
         <features-section />
         <icons-section />
+        <migrate-section />
     </main>
     <footer-section />
 </div>
