@@ -270,7 +270,7 @@ import { Stamp, StampConfig, StampDesignerModule, stampToSVG } from '@exhaustive
 @Component({
     template: `
         <div class="card flex flex-col items-center gap-4">
-            <p-stamp #stamp [value]="stamp" style="width: 11rem" />
+            <p-stamp #exportStamp [value]="stamp" style="width: 11rem" />
             <div class="flex flex-wrap justify-center gap-2">
                 <p-button label="Download PNG" severity="secondary" outlined (onClick)="downloadPng()" />
                 <p-button label="Download SVG" severity="secondary" outlined (onClick)="downloadSvg()" />
@@ -285,7 +285,7 @@ import { Stamp, StampConfig, StampDesignerModule, stampToSVG } from '@exhaustive
     imports: [ButtonModule, StampDesignerModule]
 })
 export class StampdesignerExportDemo {
-    stampRef = viewChild.required<Stamp>('stamp');
+    stampRef = viewChild.required<Stamp>('exportStamp');
 
     message = signal<string | null>(null);
 
