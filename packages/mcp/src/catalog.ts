@@ -69,6 +69,9 @@ export const COMPONENT_ALIASES: Record<string, string> = {
     'rich-text-editor': 'richtexteditor',
     rte: 'richtexteditor',
     sidebar: 'drawer',
+    'spark-line': 'sparkline',
+    microchart: 'sparkline',
+    'micro-chart': 'sparkline',
     tabview: 'tabs',
     virtualscroller: 'scroller',
     walkthrough: 'tour'

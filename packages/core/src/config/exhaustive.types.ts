@@ -77,6 +77,7 @@ import type { SelectButtonPassThrough } from '@exhaustive-ui/core/types/selectbu
 import type { SignaturePadPassThrough } from '@exhaustive-ui/core/types/signaturepad';
 import type { SkeletonPassThrough } from '@exhaustive-ui/core/types/skeleton';
 import type { SliderPassThrough } from '@exhaustive-ui/core/types/slider';
+import type { SparklinePassThrough } from '@exhaustive-ui/core/types/sparkline';
 import type { SpeedDialPassThrough } from '@exhaustive-ui/core/types/speeddial';
 import type { SplitButtonPassThrough } from '@exhaustive-ui/core/types/splitbutton';
 import type { SplitterPassThrough } from '@exhaustive-ui/core/types/splitter';
@@ -188,6 +189,7 @@ export interface GlobalPassThrough {
     signaturePad?: SignaturePadPassThrough;
     skeleton?: SkeletonPassThrough;
     slider?: SliderPassThrough;
+    sparkline?: SparklinePassThrough;
     speedDial?: SpeedDialPassThrough;
     splitButton?: SplitButtonPassThrough;
     splitter?: SplitterPassThrough;

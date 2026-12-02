@@ -256,6 +256,9 @@ export * as SkeletonStyle from '@exhaustive-ui/styles/skeleton';
 // Slider
 export * as SliderStyle from '@exhaustive-ui/styles/slider';
 
+// Sparkline
+export * as SparklineStyle from '@exhaustive-ui/styles/sparkline';
+
 // SpeedDial
 export * as SpeedDialStyle from '@exhaustive-ui/styles/speeddial';
 

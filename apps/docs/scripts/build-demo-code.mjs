@@ -161,6 +161,7 @@ const SELECTOR_TO_MODULE = {
     'p-signaturepad': 'SignaturePadModule',
     'p-skeleton': 'SkeletonModule',
     'p-slider': 'SliderModule',
+    'p-sparkline': 'SparklineModule',
     'p-speed-dial': 'SpeedDialModule',
     'p-split-button': 'SplitButtonModule',
     'p-splitter': 'SplitterModule',

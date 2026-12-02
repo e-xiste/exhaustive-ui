@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'sparkline',
+        name: 'Sparkline',
+        route: '/sparkline',
+        since: '22.14',
+        summary: 'Word-sized line, area, bar, win-loss and bullet charts in pure SVG for tables and KPIs, rendered on the server, with tooltips and a spoken summary.'
+    },
+    {
         id: 'chat',
         name: 'Chat',
         route: '/chat',

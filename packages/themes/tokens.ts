@@ -92,6 +92,7 @@ export interface Tokens {
     signaturepad: TokenMetaData;
     skeleton: TokenMetaData;
     slider: TokenMetaData;
+    sparkline: TokenMetaData;
     speeddial: TokenMetaData;
     splitbutton: TokenMetaData;
     splitter: TokenMetaData;
@@ -16077,6 +16078,209 @@ export default {
                 token: 'slider.handle.focus.ring.shadow',
                 variable: '--p-slider-handle-focus-ring-shadow',
                 description: 'Focus ring shadow of handle'
+            }
+        ]
+    },
+    sparkline: {
+        description: 'Sparkline Design Tokens',
+        tokens: [
+            {
+                name: 'sparkline.root.color',
+                token: 'sparkline.color',
+                variable: '--p-sparkline-color',
+                description: 'Color of the line, the area and the positive bars of root'
+            },
+            {
+                name: 'sparkline.root.negativeColor',
+                token: 'sparkline.negative.color',
+                variable: '--p-sparkline-negative-color',
+                description: 'Color of the negative bars and the losses of root'
+            },
+            {
+                name: 'sparkline.root.padding',
+                token: 'sparkline.padding',
+                variable: '--p-sparkline-padding',
+                description: 'Padding of root'
+            },
+            {
+                name: 'sparkline.root.borderRadius',
+                token: 'sparkline.border.radius',
+                variable: '--p-sparkline-border-radius',
+                description: 'Border radius of root'
+            },
+            {
+                name: 'sparkline.focusRing.width',
+                token: 'sparkline.focus.ring.width',
+                variable: '--p-sparkline-focus-ring-width',
+                description: 'Width of focus ring'
+            },
+            {
+                name: 'sparkline.focusRing.style',
+                token: 'sparkline.focus.ring.style',
+                variable: '--p-sparkline-focus-ring-style',
+                description: 'Style of focus ring'
+            },
+            {
+                name: 'sparkline.focusRing.color',
+                token: 'sparkline.focus.ring.color',
+                variable: '--p-sparkline-focus-ring-color',
+                description: 'Color of focus ring'
+            },
+            {
+                name: 'sparkline.focusRing.offset',
+                token: 'sparkline.focus.ring.offset',
+                variable: '--p-sparkline-focus-ring-offset',
+                description: 'Offset of focus ring'
+            },
+            {
+                name: 'sparkline.focusRing.shadow',
+                token: 'sparkline.focus.ring.shadow',
+                variable: '--p-sparkline-focus-ring-shadow',
+                description: 'Shadow of focus ring'
+            },
+            {
+                name: 'sparkline.line.width',
+                token: 'sparkline.line.width',
+                variable: '--p-sparkline-line-width',
+                description: 'Width of line'
+            },
+            {
+                name: 'sparkline.area.opacity',
+                token: 'sparkline.area.opacity',
+                variable: '--p-sparkline-area-opacity',
+                description: 'Opacity of area'
+            },
+            {
+                name: 'sparkline.bar.inactiveOpacity',
+                token: 'sparkline.bar.inactive.opacity',
+                variable: '--p-sparkline-bar-inactive-opacity',
+                description: 'Opacity of the other bars while one is active, of bar'
+            },
+            {
+                name: 'sparkline.baseline.color',
+                token: 'sparkline.baseline.color',
+                variable: '--p-sparkline-baseline-color',
+                description: 'Color of baseline'
+            },
+            {
+                name: 'sparkline.referenceLine.color',
+                token: 'sparkline.reference.line.color',
+                variable: '--p-sparkline-reference-line-color',
+                description: 'Color of reference line'
+            },
+            {
+                name: 'sparkline.referenceLine.width',
+                token: 'sparkline.reference.line.width',
+                variable: '--p-sparkline-reference-line-width',
+                description: 'Width of reference line'
+            },
+            {
+                name: 'sparkline.target.color',
+                token: 'sparkline.target.color',
+                variable: '--p-sparkline-target-color',
+                description: 'Color of target'
+            },
+            {
+                name: 'sparkline.target.width',
+                token: 'sparkline.target.width',
+                variable: '--p-sparkline-target-width',
+                description: 'Width of target'
+            },
+            {
+                name: 'sparkline.range.firstBackground',
+                token: 'sparkline.range.first.background',
+                variable: '--p-sparkline-range-first-background',
+                description: 'Background of the first band of range'
+            },
+            {
+                name: 'sparkline.range.secondBackground',
+                token: 'sparkline.range.second.background',
+                variable: '--p-sparkline-range-second-background',
+                description: 'Background of the second band of range'
+            },
+            {
+                name: 'sparkline.range.thirdBackground',
+                token: 'sparkline.range.third.background',
+                variable: '--p-sparkline-range-third-background',
+                description: 'Background of the third band of range'
+            },
+            {
+                name: 'sparkline.marker.color',
+                token: 'sparkline.marker.color',
+                variable: '--p-sparkline-marker-color',
+                description: 'Color of marker'
+            },
+            {
+                name: 'sparkline.marker.size',
+                token: 'sparkline.marker.size',
+                variable: '--p-sparkline-marker-size',
+                description: 'Size of marker'
+            },
+            {
+                name: 'sparkline.marker.minColor',
+                token: 'sparkline.marker.min.color',
+                variable: '--p-sparkline-marker-min-color',
+                description: 'Color of the lowest value of marker'
+            },
+            {
+                name: 'sparkline.marker.maxColor',
+                token: 'sparkline.marker.max.color',
+                variable: '--p-sparkline-marker-max-color',
+                description: 'Color of the highest value of marker'
+            },
+            {
+                name: 'sparkline.activeMarker.size',
+                token: 'sparkline.active.marker.size',
+                variable: '--p-sparkline-active-marker-size',
+                description: 'Size of active marker'
+            },
+            {
+                name: 'sparkline.tooltip.background',
+                token: 'sparkline.tooltip.background',
+                variable: '--p-sparkline-tooltip-background',
+                description: 'Background of tooltip'
+            },
+            {
+                name: 'sparkline.tooltip.color',
+                token: 'sparkline.tooltip.color',
+                variable: '--p-sparkline-tooltip-color',
+                description: 'Color of tooltip'
+            },
+            {
+                name: 'sparkline.tooltip.padding',
+                token: 'sparkline.tooltip.padding',
+                variable: '--p-sparkline-tooltip-padding',
+                description: 'Padding of tooltip'
+            },
+            {
+                name: 'sparkline.tooltip.borderRadius',
+                token: 'sparkline.tooltip.border.radius',
+                variable: '--p-sparkline-tooltip-border-radius',
+                description: 'Border radius of tooltip'
+            },
+            {
+                name: 'sparkline.tooltip.shadow',
+                token: 'sparkline.tooltip.shadow',
+                variable: '--p-sparkline-tooltip-shadow',
+                description: 'Shadow of tooltip'
+            },
+            {
+                name: 'sparkline.tooltip.fontSize',
+                token: 'sparkline.tooltip.font.size',
+                variable: '--p-sparkline-tooltip-font-size',
+                description: 'Font size of tooltip'
+            },
+            {
+                name: 'sparkline.tooltip.maxWidth',
+                token: 'sparkline.tooltip.max.width',
+                variable: '--p-sparkline-tooltip-max-width',
+                description: 'Max width of tooltip'
+            },
+            {
+                name: 'sparkline.tooltip.gutter',
+                token: 'sparkline.tooltip.gutter',
+                variable: '--p-sparkline-tooltip-gutter',
+                description: 'Gutter of tooltip'
             }
         ]
     },
