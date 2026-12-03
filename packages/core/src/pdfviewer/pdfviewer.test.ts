@@ -590,7 +590,7 @@ describe('PdfViewer', () => {
                 await until(() => viewer.status() === 'error');
                 expect(errors[0].type).toBe('library');
                 expect(host.querySelector('[role="alert"]')!.textContent).toContain('The PDF reader could not be loaded.');
-                expect(consoleError.mock.calls[0][0]).toContain('npm install pdfjs-dist');
+                expect(consoleError.mock.calls.some(([message]) => String(message).includes('npm install pdfjs-dist'))).toBe(true);
             } finally {
                 consoleError.mockRestore();
             }
@@ -604,7 +604,7 @@ describe('PdfViewer', () => {
                 await open();
                 expect(viewer.numPages()).toBe(3);
                 expect((viewer as any).pdfWorker).toBeNull();
-                expect(consoleWarn.mock.calls[0][0]).toContain('could not start the pdf.js worker');
+                expect(consoleWarn.mock.calls.some(([message]) => String(message).includes('could not start the pdf.js worker'))).toBe(true);
             } finally {
                 consoleWarn.mockRestore();
                 URL.revokeObjectURL(workerSrc);
