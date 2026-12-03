@@ -48,6 +48,7 @@ import image from '@exhaustive-ui/themes/lara/image';
 import imagecompare from '@exhaustive-ui/themes/lara/imagecompare';
 import imagecropper from '@exhaustive-ui/themes/lara/imagecropper';
 import imageeditor from '@exhaustive-ui/themes/lara/imageeditor';
+import inlineaiassist from '@exhaustive-ui/themes/lara/inlineaiassist';
 import inlinemessage from '@exhaustive-ui/themes/lara/inlinemessage';
 import inplace from '@exhaustive-ui/themes/lara/inplace';
 import inputchips from '@exhaustive-ui/themes/lara/inputchips';
@@ -94,6 +95,8 @@ import selectbutton from '@exhaustive-ui/themes/lara/selectbutton';
 import signaturepad from '@exhaustive-ui/themes/lara/signaturepad';
 import skeleton from '@exhaustive-ui/themes/lara/skeleton';
 import slider from '@exhaustive-ui/themes/lara/slider';
+import smartpastebutton from '@exhaustive-ui/themes/lara/smartpastebutton';
+import smarttextarea from '@exhaustive-ui/themes/lara/smarttextarea';
 import sparkline from '@exhaustive-ui/themes/lara/sparkline';
 import speeddial from '@exhaustive-ui/themes/lara/speeddial';
 import speechtotextbutton from '@exhaustive-ui/themes/lara/speechtotextbutton';
@@ -170,6 +173,7 @@ export default {
         imagecompare,
         imagecropper,
         imageeditor,
+        inlineaiassist,
         inlinemessage,
         inplace,
         inputchips,
@@ -216,6 +220,8 @@ export default {
         signaturepad,
         skeleton,
         slider,
+        smartpastebutton,
+        smarttextarea,
         sparkline,
         speeddial,
         speechtotextbutton,

@@ -48,6 +48,7 @@ import image from '@exhaustive-ui/themes/nora/image';
 import imagecompare from '@exhaustive-ui/themes/nora/imagecompare';
 import imagecropper from '@exhaustive-ui/themes/nora/imagecropper';
 import imageeditor from '@exhaustive-ui/themes/nora/imageeditor';
+import inlineaiassist from '@exhaustive-ui/themes/nora/inlineaiassist';
 import inlinemessage from '@exhaustive-ui/themes/nora/inlinemessage';
 import inplace from '@exhaustive-ui/themes/nora/inplace';
 import inputchips from '@exhaustive-ui/themes/nora/inputchips';
@@ -94,6 +95,8 @@ import selectbutton from '@exhaustive-ui/themes/nora/selectbutton';
 import signaturepad from '@exhaustive-ui/themes/nora/signaturepad';
 import skeleton from '@exhaustive-ui/themes/nora/skeleton';
 import slider from '@exhaustive-ui/themes/nora/slider';
+import smartpastebutton from '@exhaustive-ui/themes/nora/smartpastebutton';
+import smarttextarea from '@exhaustive-ui/themes/nora/smarttextarea';
 import sparkline from '@exhaustive-ui/themes/nora/sparkline';
 import speeddial from '@exhaustive-ui/themes/nora/speeddial';
 import speechtotextbutton from '@exhaustive-ui/themes/nora/speechtotextbutton';
@@ -170,6 +173,7 @@ export default {
         imagecompare,
         imagecropper,
         imageeditor,
+        inlineaiassist,
         inlinemessage,
         inplace,
         inputchips,
@@ -216,6 +220,8 @@ export default {
         signaturepad,
         skeleton,
         slider,
+        smartpastebutton,
+        smarttextarea,
         sparkline,
         speeddial,
         speechtotextbutton,

@@ -631,6 +631,10 @@
                             "routerLink": "/infinitescroll"
                         },
                         {
+                            "name": "InlineAIAssist",
+                            "routerLink": "/inlineaiassist"
+                        },
+                        {
                             "name": "Inplace",
                             "routerLink": "/inplace"
                         },
@@ -669,6 +673,14 @@
                         {
                             "name": "Skeleton",
                             "routerLink": "/skeleton"
+                        },
+                        {
+                            "name": "SmartPasteButton",
+                            "routerLink": "/smartpastebutton"
+                        },
+                        {
+                            "name": "SmartTextarea",
+                            "routerLink": "/smarttextarea"
                         },
                         {
                             "name": "StyleClass",

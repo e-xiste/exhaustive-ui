@@ -48,6 +48,7 @@ import image from '@exhaustive-ui/themes/material/image';
 import imagecompare from '@exhaustive-ui/themes/material/imagecompare';
 import imagecropper from '@exhaustive-ui/themes/material/imagecropper';
 import imageeditor from '@exhaustive-ui/themes/material/imageeditor';
+import inlineaiassist from '@exhaustive-ui/themes/material/inlineaiassist';
 import inlinemessage from '@exhaustive-ui/themes/material/inlinemessage';
 import inplace from '@exhaustive-ui/themes/material/inplace';
 import inputchips from '@exhaustive-ui/themes/material/inputchips';
@@ -94,6 +95,8 @@ import selectbutton from '@exhaustive-ui/themes/material/selectbutton';
 import signaturepad from '@exhaustive-ui/themes/material/signaturepad';
 import skeleton from '@exhaustive-ui/themes/material/skeleton';
 import slider from '@exhaustive-ui/themes/material/slider';
+import smartpastebutton from '@exhaustive-ui/themes/material/smartpastebutton';
+import smarttextarea from '@exhaustive-ui/themes/material/smarttextarea';
 import sparkline from '@exhaustive-ui/themes/material/sparkline';
 import speeddial from '@exhaustive-ui/themes/material/speeddial';
 import speechtotextbutton from '@exhaustive-ui/themes/material/speechtotextbutton';
@@ -170,6 +173,7 @@ export default {
         imagecompare,
         imagecropper,
         imageeditor,
+        inlineaiassist,
         inlinemessage,
         inplace,
         inputchips,
@@ -216,6 +220,8 @@ export default {
         signaturepad,
         skeleton,
         slider,
+        smartpastebutton,
+        smarttextarea,
         sparkline,
         speeddial,
         speechtotextbutton,
