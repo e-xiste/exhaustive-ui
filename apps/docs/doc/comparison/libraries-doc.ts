@@ -28,8 +28,8 @@ import { RouterModule } from '@angular/router';
             </p>
             <h3>ExhaustiveUI</h3>
             <p>
-                80+ components under the MIT license, all on the Signals API, with majors that follow Angular's. It is a young project with one main maintainer and few users: that is its main risk. What limits it: the license lets anyone continue the
-                code, every release is published from public CI with npm provenance, and the API stays close to PrimeNG's. The <a [routerLink]="'/philosophy'" class="doc-link">philosophy page</a> sets out what the project commits to.
+                130+ components under the MIT license, all on the Signals API, with majors that follow Angular's. It is a young project with one main maintainer and few users: that is its main risk. What limits it: the license lets anyone continue
+                the code, every release is published from public CI with npm provenance, and the API stays close to PrimeNG's. The <a [routerLink]="'/philosophy'" class="doc-link">philosophy page</a> sets out what the project commits to.
             </p>
         </app-docsectiontext>
     `

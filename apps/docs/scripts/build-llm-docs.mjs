@@ -1127,7 +1127,7 @@ function generateMarkdownOutput(components, apiDocs, guidePages = []) {
  */
 function generateLlmsTxt(components, pages = [], cardNames = new Set()) {
     let content = '# ExhaustiveUI\n\n';
-    content += '> A community-maintained, MIT licensed suite of 80+ accessible Angular UI components.\n\n';
+    content += '> A community-maintained, MIT licensed suite of 130+ accessible Angular UI components.\n\n';
     content += `Before writing code with ExhaustiveUI, read the guide for AI coding agents (rules, setup, PrimeNG differences): ${SITE_URL}/llms/AGENTS.md\n\n`;
     content +=
         'Each component link below is a compact card (import, tag, key inputs, templates with their context, one example); the complete document is at /llms/components/<name>.md. Every page of the site has a Markdown version: add .md to its address, or ask for it with `Accept: text/markdown`.\n\n';

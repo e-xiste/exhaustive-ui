@@ -4,7 +4,7 @@
 
 # ExhaustiveUI
 
-**80+ accessible Angular UI components under the MIT license, rebuilt on Signals for Angular 22.**
+**130+ accessible Angular UI components under the MIT license, rebuilt on Signals for Angular 22.**
 
 A community-maintained continuation of PrimeNG & Optimus UI, built to stay open.
 

@@ -9,7 +9,7 @@ const SITE_URL = 'https://exhaustive-ui.com';
 const DISCOVERY_SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json';
 
 const SKILL_DESCRIPTION =
-    'Local, offline copy of the official ExhaustiveUI (@exhaustive-ui/core) documentation — usage examples, full API (props, events, templates), pass-through options, CSS classes and design tokens for all 80+ Angular components, plus the installation, configuration, theming (styled/unstyled), icons, Tailwind, pass-through, accessibility, update guide, the migration guides from PrimeNG and from Optimus UI, and the migration guide to v22. ' +
+    'Local, offline copy of the official ExhaustiveUI (@exhaustive-ui/core) documentation — usage examples, full API (props, events, templates), pass-through options, CSS classes and design tokens for all 130+ Angular components, plus the installation, configuration, theming (styled/unstyled), icons, Tailwind, pass-through, accessibility, update guide, the migration guides from PrimeNG and from Optimus UI, and the migration guide to v22. ' +
     'Use this skill whenever writing, reviewing, debugging or answering questions about Angular code that uses ExhaustiveUI — any `p-*` element or `p*` directive (p-button, p-table, p-select, p-dialog, pTooltip, ...), imports from `@exhaustive-ui/core` or `@exhaustive-ui/themes`, theming/design tokens, migrating from PrimeNG, or updating to ExhaustiveUI v22 — and prefer it over fetching exhaustive-ui.com pages.';
 
 /**
@@ -98,7 +98,7 @@ description: ${SKILL_DESCRIPTION}
 
 # ExhaustiveUI docs (local copy)
 
-ExhaustiveUI is a community-maintained, MIT-licensed continuation of PrimeNG: 80+ accessible Angular components. ExhaustiveUI v22 requires Angular v22 and its major versions follow Angular's. This skill bundles the documentation published at <${SITE_URL}/llms/llms.txt> (generated from ExhaustiveUI v${version}), so you can read it from disk instead of fetching \`${SITE_URL}/llms/components/<name>.md\` each time.
+ExhaustiveUI is a community-maintained, MIT-licensed continuation of PrimeNG: 130+ accessible Angular components. ExhaustiveUI v22 requires Angular v22 and its major versions follow Angular's. This skill bundles the documentation published at <${SITE_URL}/llms/llms.txt> (generated from ExhaustiveUI v${version}), so you can read it from disk instead of fetching \`${SITE_URL}/llms/components/<name>.md\` each time.
 
 All paths below are relative to this skill's directory (the folder containing this SKILL.md).
 

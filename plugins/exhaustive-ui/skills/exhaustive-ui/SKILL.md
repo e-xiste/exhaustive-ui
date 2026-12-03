@@ -5,7 +5,7 @@ description: Write, review, theme or migrate Angular code that uses ExhaustiveUI
 
 # ExhaustiveUI
 
-ExhaustiveUI is an MIT licensed Angular component library: 80+ accessible components built on Signals, forked from PrimeNG v21 by way of Optimus UI. Its majors follow Angular's: version 22 requires Angular 22. Its API is close to PrimeNG's, but not the same: look the API up instead of writing it from memory of PrimeNG.
+ExhaustiveUI is an MIT licensed Angular component library: 130+ accessible components built on Signals, forked from PrimeNG v21 by way of Optimus UI. Its majors follow Angular's: version 22 requires Angular 22. Its API is close to PrimeNG's, but not the same: look the API up instead of writing it from memory of PrimeNG.
 
 Check first that the project uses it: `@exhaustive-ui/core` in `package.json`. A project that uses `primeng` or `@openng/optimus-ui` has another API; do not rewrite it to ExhaustiveUI unless the user asks for the migration.
 

@@ -12,7 +12,7 @@ This package contains a collection of professionally designed themes and presets
 
 - **Standard Presets**: Built-in presets including Aura, Lara, Nora, and Material.
 - **Design Tokens**: Comprehensive set of tokens for colors, spacing, typography, and more.
-- **Component Themes**: Fine-grained styling for over 80+ ExhaustiveUI components.
+- **Component Themes**: Fine-grained styling for 130+ ExhaustiveUI components.
 - **Extensible**: Easily extend or customize existing presets to match your brand.
 - **Typed Definitions**: Full TypeScript support for all theme configurations and tokens.
 
