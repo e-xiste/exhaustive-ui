@@ -122,6 +122,8 @@ export class RoadmapDemo {
                     'Diagram, a dependency-free node-based flow editor for workflows, with custom nodes, connection handles, a pannable and zoomable canvas, a minimap and keyboard and screen reader editing',
                     'DateRangePicker, a new date range picker with two months side by side, presets such as Today, Last 7 days or Last month, typed ranges and announcements of the selected range',
                     'PdfViewer, a new PDF reader built on pdf.js, an optional dependency, with lazily drawn pages, selectable and searchable text, zoom, rotation, protected files and an accessible toolbar',
+                    'FormRenderer, schema-driven forms from plain JSON with every control inside FormField, validation, conditions, sections, columns, steps and repeatable groups',
+                    'FormBuilder, a visual form editor with a palette, drag and drop or keyboard reordering, properties, conditions, steps, undo and JSON export',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

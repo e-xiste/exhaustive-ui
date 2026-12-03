@@ -39,7 +39,9 @@ import fileinput from '@exhaustive-ui/themes/aura/fileinput';
 import fileupload from '@exhaustive-ui/themes/aura/fileupload';
 import filterbuilder from '@exhaustive-ui/themes/aura/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/aura/floatlabel';
+import formbuilder from '@exhaustive-ui/themes/aura/formbuilder';
 import formfield from '@exhaustive-ui/themes/aura/formfield';
+import formrenderer from '@exhaustive-ui/themes/aura/formrenderer';
 import galleria from '@exhaustive-ui/themes/aura/galleria';
 import gauge from '@exhaustive-ui/themes/aura/gauge';
 import iconfield from '@exhaustive-ui/themes/aura/iconfield';
@@ -159,7 +161,9 @@ export default {
         fileupload,
         filterbuilder,
         floatlabel,
+        formbuilder,
         formfield,
+        formrenderer,
         galleria,
         gauge,
         iconfield,

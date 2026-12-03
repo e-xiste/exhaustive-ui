@@ -38,7 +38,9 @@ import fileinput from '@exhaustive-ui/themes/material/fileinput';
 import fileupload from '@exhaustive-ui/themes/material/fileupload';
 import filterbuilder from '@exhaustive-ui/themes/material/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/material/floatlabel';
+import formbuilder from '@exhaustive-ui/themes/material/formbuilder';
 import formfield from '@exhaustive-ui/themes/material/formfield';
+import formrenderer from '@exhaustive-ui/themes/material/formrenderer';
 import galleria from '@exhaustive-ui/themes/material/galleria';
 import gauge from '@exhaustive-ui/themes/material/gauge';
 import iconfield from '@exhaustive-ui/themes/material/iconfield';
@@ -159,7 +161,9 @@ export default {
         filterbuilder,
         iftalabel,
         floatlabel,
+        formbuilder,
         formfield,
+        formrenderer,
         galleria,
         gauge,
         iconfield,

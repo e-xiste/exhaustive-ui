@@ -9,6 +9,20 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'formbuilder',
+        name: 'FormBuilder',
+        route: '/formbuilder',
+        since: '22.16',
+        summary: 'A visual form editor: a palette of field types, drag and drop or keyboard reordering, properties, validation and conditions, steps, undo and JSON export.'
+    },
+    {
+        id: 'formrenderer',
+        name: 'FormRenderer',
+        route: '/formrenderer',
+        since: '22.16',
+        summary: 'Forms from a plain JSON schema: every library control inside FormField, validation, conditional fields, sections, columns, steps and repeatable groups.'
+    },
+    {
         id: 'sparkline',
         name: 'Sparkline',
         route: '/sparkline',
