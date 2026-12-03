@@ -111,6 +111,7 @@ export class RoadmapDemo {
                     'StampDesigner, a dependency-free editor of company and official rubber stamps with curved texts that always fit, a live SVG preview and PNG or SVG downloads',
                     'Chat, a new accessible conversation UI for AI assistants, with streamed Markdown answers, a stop button, attachments, message actions and history loaded on scroll',
                     'Sparkline, a word-sized SVG chart for tables and KPI cards: line, area, bar, win-loss and bullet, with markers, a reference line, a tooltip and a text summary for screen readers',
+                    'InlineAIAssist, SmartPasteButton and SmartTextarea, three new AI-assisted components for rewriting a selection, filling a form from the clipboard and completing sentences, with any model through a small adapter to your own backend',
                     'SpeechToTextButton, a new voice dictation button that writes into inputs, textareas and the Chat composer with the speech recognition of the browser or your own engine',
                     'Excel export: a dependency-free xlsx utility with typed cells, dates, number formats and several sheets, and exportExcel() on Table',
                     'Barcode, a dependency-free linear barcode component for Code 128, EAN, UPC, Code 39, ITF-14 and Codabar, with check digits, validation errors and PNG or SVG downloads',

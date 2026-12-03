@@ -138,6 +138,9 @@ export * as ImageCompareStyle from '@exhaustive-ui/styles/imagecompare';
 // ImageCropper
 export * as ImageCropperStyle from '@exhaustive-ui/styles/imagecropper';
 
+// InlineAIAssist
+export * as InlineAIAssistStyle from '@exhaustive-ui/styles/inlineaiassist';
+
 // InlineMessage
 export * as InlineMessageStyle from '@exhaustive-ui/styles/inlinemessage';
 
@@ -281,6 +284,12 @@ export * as SkeletonStyle from '@exhaustive-ui/styles/skeleton';
 
 // Slider
 export * as SliderStyle from '@exhaustive-ui/styles/slider';
+
+// SmartPasteButton
+export * as SmartPasteButtonStyle from '@exhaustive-ui/styles/smartpastebutton';
+
+// SmartTextarea
+export * as SmartTextareaStyle from '@exhaustive-ui/styles/smarttextarea';
 
 // Sparkline
 export * as SparklineStyle from '@exhaustive-ui/styles/sparkline';

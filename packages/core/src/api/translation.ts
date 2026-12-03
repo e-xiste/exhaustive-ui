@@ -204,4 +204,12 @@ export interface Aria {
     characterLimit?: string;
     charactersRemaining?: string;
     charactersOver?: string;
+    aiAssist?: string;
+    aiAssistant?: string;
+    aiPrompt?: string;
+    aiSuggestion?: string;
+    aiSuggestionAccepted?: string;
+    smartTextareaHint?: string;
+    smartPaste?: string;
+    smartPasteFilled?: string;
 }

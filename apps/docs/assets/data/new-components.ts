@@ -9,6 +9,27 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'inlineaiassist',
+        name: 'InlineAIAssist',
+        route: '/inlineaiassist',
+        since: '22.16',
+        summary: 'Rewrite the selected text of any field with AI: improve, fix, shorten, change the tone or your own instructions, streamed into a preview and undone with Ctrl+Z.'
+    },
+    {
+        id: 'smartpastebutton',
+        name: 'SmartPasteButton',
+        route: '/smartpastebutton',
+        since: '22.16',
+        summary: 'Fill a reactive, template-driven or Signal Forms form from the clipboard with AI, with checked and converted values, a preview and announced results.'
+    },
+    {
+        id: 'smarttextarea',
+        name: 'SmartTextarea',
+        route: '/smarttextarea',
+        since: '22.16',
+        summary: 'Ghost-text sentence completion in a textarea from a role, a context and phrases, accepted with Tab, with IME support and screen reader announcements.'
+    },
+    {
         id: 'sparkline',
         name: 'Sparkline',
         route: '/sparkline',

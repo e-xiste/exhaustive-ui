@@ -134,6 +134,7 @@ export const routes: Routes = [
             { path: 'image', loadChildren: () => import('@/pages/image/routes') },
             { path: 'imagecompare', loadChildren: () => import('@/pages/imagecompare/routes') },
             { path: 'imagecropper', loadChildren: () => import('@/pages/imagecropper/routes') },
+            { path: 'inlineaiassist', loadChildren: () => import('@/pages/inlineaiassist/routes') },
             { path: 'inplace', loadChildren: () => import('@/pages/inplace/routes') },
             { path: 'inputchips', loadChildren: () => import('@/pages/inputchips/routes') },
             { path: 'fluid', loadChildren: () => import('@/pages/fluid/routes') },
@@ -263,6 +264,8 @@ export const routes: Routes = [
                 path: 'speeddial',
                 loadChildren: () => import('@/pages/speeddial/routes')
             },
+            { path: 'smartpastebutton', loadChildren: () => import('@/pages/smartpastebutton/routes') },
+            { path: 'smarttextarea', loadChildren: () => import('@/pages/smarttextarea/routes') },
             { path: 'speechtotextbutton', loadChildren: () => import('@/pages/speechtotextbutton/routes') },
             {
                 path: 'splitbutton',

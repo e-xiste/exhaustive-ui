@@ -181,6 +181,12 @@ const SELECTOR_TO_MODULE = {
     'p-sparkline': 'SparklineModule',
     'p-speed-dial': 'SpeedDialModule',
     'p-speech-to-text-button': 'SpeechToTextButtonModule',
+    'p-inline-ai-assist': 'InlineAIAssistModule',
+    'p-inlineaiassist': 'InlineAIAssistModule',
+    'p-smart-paste-button': 'SmartPasteButtonModule',
+    'p-smartpastebutton': 'SmartPasteButtonModule',
+    'p-smart-textarea': 'SmartTextareaModule',
+    'p-smarttextarea': 'SmartTextareaModule',
     'p-speechtotextbutton': 'SpeechToTextButtonModule',
     'p-split-button': 'SplitButtonModule',
     'p-splitter': 'SplitterModule',
@@ -411,6 +417,15 @@ function detectExhaustiveModules(template) {
     // Check for pInfiniteScroll directive
     if (/pInfiniteScroll/.test(template)) {
         modules.add('InfiniteScrollModule');
+    }
+
+    // Check for pInlineAIAssist and pSmartPasteField directives
+    if (/pInlineAIAssist/.test(template)) {
+        modules.add('InlineAIAssistModule');
+    }
+
+    if (/pSmartPasteField/.test(template)) {
+        modules.add('SmartPasteButtonModule');
     }
 
     // Check for pSpeechToText directive

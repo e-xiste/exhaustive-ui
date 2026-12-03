@@ -36,6 +36,9 @@ const COMPONENT_NAME_MAP = {
     splitbutton: 'SplitButton',
     speeddial: 'SpeedDial',
     speechtotextbutton: 'SpeechToTextButton',
+    inlineaiassist: 'InlineAIAssist',
+    smartpastebutton: 'SmartPasteButton',
+    smarttextarea: 'SmartTextarea',
     inputchips: 'InputChips',
     phoneinput: 'PhoneInput',
     filterbuilder: 'FilterBuilder',
@@ -350,6 +353,9 @@ function toHyphenatedName(name) {
         phoneinput: 'phone-input',
         signaturepad: 'signature-pad',
         speechtotextbutton: 'speech-to-text-button',
+        inlineaiassist: 'inline-ai-assist',
+        smartpastebutton: 'smart-paste-button',
+        smarttextarea: 'smart-textarea',
         stampdesigner: 'stamp-designer',
         pdfviewer: 'pdf-viewer'
     };

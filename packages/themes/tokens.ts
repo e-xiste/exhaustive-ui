@@ -55,6 +55,7 @@ export interface Tokens {
     imagecompare: TokenMetaData;
     imagecropper: TokenMetaData;
     themes: TokenMetaData;
+    inlineaiassist: TokenMetaData;
     inlinemessage: TokenMetaData;
     inplace: TokenMetaData;
     inputchips: TokenMetaData;
@@ -101,6 +102,8 @@ export interface Tokens {
     signaturepad: TokenMetaData;
     skeleton: TokenMetaData;
     slider: TokenMetaData;
+    smartpastebutton: TokenMetaData;
+    smarttextarea: TokenMetaData;
     sparkline: TokenMetaData;
     speechtotextbutton: TokenMetaData;
     speeddial: TokenMetaData;
@@ -9774,6 +9777,287 @@ export default {
         description: '',
         tokens: []
     },
+    inlineaiassist: {
+        description: 'InlineAIAssist Design Tokens',
+        tokens: [
+            {
+                name: 'inlineaiassist.root.transitionDuration',
+                token: 'inlineaiassist.transition.duration',
+                variable: '--p-inlineaiassist-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'inlineaiassist.icon.size',
+                token: 'inlineaiassist.icon.size',
+                variable: '--p-inlineaiassist-icon-size',
+                description: 'Size of the icons'
+            },
+            {
+                name: 'inlineaiassist.selectionButton.gap',
+                token: 'inlineaiassist.selection.button.gap',
+                variable: '--p-inlineaiassist-selection-button-gap',
+                description: 'Gap of the small button shown next to a selection'
+            },
+            {
+                name: 'inlineaiassist.selectionButton.padding',
+                token: 'inlineaiassist.selection.button.padding',
+                variable: '--p-inlineaiassist-selection-button-padding',
+                description: 'Padding of the small button shown next to a selection'
+            },
+            {
+                name: 'inlineaiassist.selectionButton.borderRadius',
+                token: 'inlineaiassist.selection.button.border.radius',
+                variable: '--p-inlineaiassist-selection-button-border-radius',
+                description: 'Border radius of the small button shown next to a selection'
+            },
+            {
+                name: 'inlineaiassist.selectionButton.background',
+                token: 'inlineaiassist.selection.button.background',
+                variable: '--p-inlineaiassist-selection-button-background',
+                description: 'Background of the small button shown next to a selection'
+            },
+            {
+                name: 'inlineaiassist.selectionButton.hoverBackground',
+                token: 'inlineaiassist.selection.button.hover.background',
+                variable: '--p-inlineaiassist-selection-button-hover-background',
+                description: 'Hover background of the small button shown next to a selection'
+            },
+            {
+                name: 'inlineaiassist.selectionButton.borderColor',
+                token: 'inlineaiassist.selection.button.border.color',
+                variable: '--p-inlineaiassist-selection-button-border-color',
+                description: 'Border color of the small button shown next to a selection'
+            },
+            {
+                name: 'inlineaiassist.selectionButton.color',
+                token: 'inlineaiassist.selection.button.color',
+                variable: '--p-inlineaiassist-selection-button-color',
+                description: 'Color of the small button shown next to a selection'
+            },
+            {
+                name: 'inlineaiassist.selectionButton.shadow',
+                token: 'inlineaiassist.selection.button.shadow',
+                variable: '--p-inlineaiassist-selection-button-shadow',
+                description: 'Shadow of the small button shown next to a selection'
+            },
+            {
+                name: 'inlineaiassist.selectionButton.fontSize',
+                token: 'inlineaiassist.selection.button.font.size',
+                variable: '--p-inlineaiassist-selection-button-font-size',
+                description: 'Font size of the small button shown next to a selection'
+            },
+            {
+                name: 'inlineaiassist.panel.width',
+                token: 'inlineaiassist.panel.width',
+                variable: '--p-inlineaiassist-panel-width',
+                description: 'Width of the panel of the assistant'
+            },
+            {
+                name: 'inlineaiassist.panel.background',
+                token: 'inlineaiassist.panel.background',
+                variable: '--p-inlineaiassist-panel-background',
+                description: 'Background of the panel of the assistant'
+            },
+            {
+                name: 'inlineaiassist.panel.borderColor',
+                token: 'inlineaiassist.panel.border.color',
+                variable: '--p-inlineaiassist-panel-border-color',
+                description: 'Border color of the panel of the assistant'
+            },
+            {
+                name: 'inlineaiassist.panel.borderRadius',
+                token: 'inlineaiassist.panel.border.radius',
+                variable: '--p-inlineaiassist-panel-border-radius',
+                description: 'Border radius of the panel of the assistant'
+            },
+            {
+                name: 'inlineaiassist.panel.color',
+                token: 'inlineaiassist.panel.color',
+                variable: '--p-inlineaiassist-panel-color',
+                description: 'Color of the panel of the assistant'
+            },
+            {
+                name: 'inlineaiassist.panel.shadow',
+                token: 'inlineaiassist.panel.shadow',
+                variable: '--p-inlineaiassist-panel-shadow',
+                description: 'Shadow of the panel of the assistant'
+            },
+            {
+                name: 'inlineaiassist.prompt.gap',
+                token: 'inlineaiassist.prompt.gap',
+                variable: '--p-inlineaiassist-prompt-gap',
+                description: 'Gap of the prompt input'
+            },
+            {
+                name: 'inlineaiassist.prompt.padding',
+                token: 'inlineaiassist.prompt.padding',
+                variable: '--p-inlineaiassist-prompt-padding',
+                description: 'Padding of the prompt input'
+            },
+            {
+                name: 'inlineaiassist.prompt.iconColor',
+                token: 'inlineaiassist.prompt.icon.color',
+                variable: '--p-inlineaiassist-prompt-icon-color',
+                description: 'Icon color of the prompt input'
+            },
+            {
+                name: 'inlineaiassist.prompt.placeholderColor',
+                token: 'inlineaiassist.prompt.placeholder.color',
+                variable: '--p-inlineaiassist-prompt-placeholder-color',
+                description: 'Placeholder color of the prompt input'
+            },
+            {
+                name: 'inlineaiassist.prompt.focusBorderColor',
+                token: 'inlineaiassist.prompt.focus.border.color',
+                variable: '--p-inlineaiassist-prompt-focus-border-color',
+                description: 'Focus border color of the prompt input'
+            },
+            {
+                name: 'inlineaiassist.list.padding',
+                token: 'inlineaiassist.list.padding',
+                variable: '--p-inlineaiassist-list-padding',
+                description: 'Padding of the list of actions'
+            },
+            {
+                name: 'inlineaiassist.list.gap',
+                token: 'inlineaiassist.list.gap',
+                variable: '--p-inlineaiassist-list-gap',
+                description: 'Gap of the list of actions'
+            },
+            {
+                name: 'inlineaiassist.list.maxHeight',
+                token: 'inlineaiassist.list.max.height',
+                variable: '--p-inlineaiassist-list-max-height',
+                description: 'Max height of the list of actions'
+            },
+            {
+                name: 'inlineaiassist.option.padding',
+                token: 'inlineaiassist.option.padding',
+                variable: '--p-inlineaiassist-option-padding',
+                description: 'Padding of an action'
+            },
+            {
+                name: 'inlineaiassist.option.borderRadius',
+                token: 'inlineaiassist.option.border.radius',
+                variable: '--p-inlineaiassist-option-border-radius',
+                description: 'Border radius of an action'
+            },
+            {
+                name: 'inlineaiassist.option.color',
+                token: 'inlineaiassist.option.color',
+                variable: '--p-inlineaiassist-option-color',
+                description: 'Color of an action'
+            },
+            {
+                name: 'inlineaiassist.option.focusBackground',
+                token: 'inlineaiassist.option.focus.background',
+                variable: '--p-inlineaiassist-option-focus-background',
+                description: 'Focus background of an action'
+            },
+            {
+                name: 'inlineaiassist.option.focusColor',
+                token: 'inlineaiassist.option.focus.color',
+                variable: '--p-inlineaiassist-option-focus-color',
+                description: 'Focus color of an action'
+            },
+            {
+                name: 'inlineaiassist.result.gap',
+                token: 'inlineaiassist.result.gap',
+                variable: '--p-inlineaiassist-result-gap',
+                description: 'Gap of the result area'
+            },
+            {
+                name: 'inlineaiassist.result.padding',
+                token: 'inlineaiassist.result.padding',
+                variable: '--p-inlineaiassist-result-padding',
+                description: 'Padding of the result area'
+            },
+            {
+                name: 'inlineaiassist.result.titleColor',
+                token: 'inlineaiassist.result.title.color',
+                variable: '--p-inlineaiassist-result-title-color',
+                description: 'Title color of the result area'
+            },
+            {
+                name: 'inlineaiassist.result.titleFontSize',
+                token: 'inlineaiassist.result.title.font.size',
+                variable: '--p-inlineaiassist-result-title-font-size',
+                description: 'Title font size of the result area'
+            },
+            {
+                name: 'inlineaiassist.result.titleFontWeight',
+                token: 'inlineaiassist.result.title.font.weight',
+                variable: '--p-inlineaiassist-result-title-font-weight',
+                description: 'Title font weight of the result area'
+            },
+            {
+                name: 'inlineaiassist.preview.maxHeight',
+                token: 'inlineaiassist.preview.max.height',
+                variable: '--p-inlineaiassist-preview-max-height',
+                description: 'Max height of the preview of the new text'
+            },
+            {
+                name: 'inlineaiassist.preview.padding',
+                token: 'inlineaiassist.preview.padding',
+                variable: '--p-inlineaiassist-preview-padding',
+                description: 'Padding of the preview of the new text'
+            },
+            {
+                name: 'inlineaiassist.preview.borderRadius',
+                token: 'inlineaiassist.preview.border.radius',
+                variable: '--p-inlineaiassist-preview-border-radius',
+                description: 'Border radius of the preview of the new text'
+            },
+            {
+                name: 'inlineaiassist.preview.background',
+                token: 'inlineaiassist.preview.background',
+                variable: '--p-inlineaiassist-preview-background',
+                description: 'Background of the preview of the new text'
+            },
+            {
+                name: 'inlineaiassist.preview.color',
+                token: 'inlineaiassist.preview.color',
+                variable: '--p-inlineaiassist-preview-color',
+                description: 'Color of the preview of the new text'
+            },
+            {
+                name: 'inlineaiassist.preview.focusRing.width',
+                token: 'inlineaiassist.preview.focus.ring.width',
+                variable: '--p-inlineaiassist-preview-focus-ring-width',
+                description: 'Focus ring width of the preview of the new text'
+            },
+            {
+                name: 'inlineaiassist.preview.focusRing.style',
+                token: 'inlineaiassist.preview.focus.ring.style',
+                variable: '--p-inlineaiassist-preview-focus-ring-style',
+                description: 'Focus ring style of the preview of the new text'
+            },
+            {
+                name: 'inlineaiassist.preview.focusRing.color',
+                token: 'inlineaiassist.preview.focus.ring.color',
+                variable: '--p-inlineaiassist-preview-focus-ring-color',
+                description: 'Focus ring color of the preview of the new text'
+            },
+            {
+                name: 'inlineaiassist.preview.focusRing.offset',
+                token: 'inlineaiassist.preview.focus.ring.offset',
+                variable: '--p-inlineaiassist-preview-focus-ring-offset',
+                description: 'Focus ring offset of the preview of the new text'
+            },
+            {
+                name: 'inlineaiassist.error.color',
+                token: 'inlineaiassist.error.color',
+                variable: '--p-inlineaiassist-error-color',
+                description: 'Color of the error message'
+            },
+            {
+                name: 'inlineaiassist.footer.gap',
+                token: 'inlineaiassist.footer.gap',
+                variable: '--p-inlineaiassist-footer-gap',
+                description: 'Gap of the buttons under the result'
+            }
+        ]
+    },
     inlinemessage: {
         description: 'InlineMessage Design Tokens',
         tokens: [
@@ -18822,6 +19106,262 @@ export default {
                 token: 'slider.handle.focus.ring.shadow',
                 variable: '--p-slider-handle-focus-ring-shadow',
                 description: 'Focus ring shadow of handle'
+            }
+        ]
+    },
+    smartpastebutton: {
+        description: 'SmartPasteButton Design Tokens',
+        tokens: [
+            {
+                name: 'smartpastebutton.root.gap',
+                token: 'smartpastebutton.gap',
+                variable: '--p-smartpastebutton-gap',
+                description: 'Gap of root'
+            },
+            {
+                name: 'smartpastebutton.root.transitionDuration',
+                token: 'smartpastebutton.transition.duration',
+                variable: '--p-smartpastebutton-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'smartpastebutton.icon.size',
+                token: 'smartpastebutton.icon.size',
+                variable: '--p-smartpastebutton-icon-size',
+                description: 'Size of the icon'
+            },
+            {
+                name: 'smartpastebutton.error.color',
+                token: 'smartpastebutton.error.color',
+                variable: '--p-smartpastebutton-error-color',
+                description: 'Color of the error message'
+            },
+            {
+                name: 'smartpastebutton.dialog.width',
+                token: 'smartpastebutton.dialog.width',
+                variable: '--p-smartpastebutton-dialog-width',
+                description: 'Width of the dialog'
+            },
+            {
+                name: 'smartpastebutton.dialog.padding',
+                token: 'smartpastebutton.dialog.padding',
+                variable: '--p-smartpastebutton-dialog-padding',
+                description: 'Padding of the dialog'
+            },
+            {
+                name: 'smartpastebutton.dialog.gap',
+                token: 'smartpastebutton.dialog.gap',
+                variable: '--p-smartpastebutton-dialog-gap',
+                description: 'Gap of the dialog'
+            },
+            {
+                name: 'smartpastebutton.dialog.background',
+                token: 'smartpastebutton.dialog.background',
+                variable: '--p-smartpastebutton-dialog-background',
+                description: 'Background of the dialog'
+            },
+            {
+                name: 'smartpastebutton.dialog.borderColor',
+                token: 'smartpastebutton.dialog.border.color',
+                variable: '--p-smartpastebutton-dialog-border-color',
+                description: 'Border color of the dialog'
+            },
+            {
+                name: 'smartpastebutton.dialog.borderRadius',
+                token: 'smartpastebutton.dialog.border.radius',
+                variable: '--p-smartpastebutton-dialog-border-radius',
+                description: 'Border radius of the dialog'
+            },
+            {
+                name: 'smartpastebutton.dialog.color',
+                token: 'smartpastebutton.dialog.color',
+                variable: '--p-smartpastebutton-dialog-color',
+                description: 'Color of the dialog'
+            },
+            {
+                name: 'smartpastebutton.dialog.shadow',
+                token: 'smartpastebutton.dialog.shadow',
+                variable: '--p-smartpastebutton-dialog-shadow',
+                description: 'Shadow of the dialog'
+            },
+            {
+                name: 'smartpastebutton.dialog.backdrop',
+                token: 'smartpastebutton.dialog.backdrop',
+                variable: '--p-smartpastebutton-dialog-backdrop',
+                description: 'Backdrop of the dialog'
+            },
+            {
+                name: 'smartpastebutton.dialog.titleFontSize',
+                token: 'smartpastebutton.dialog.title.font.size',
+                variable: '--p-smartpastebutton-dialog-title-font-size',
+                description: 'Title font size of the dialog'
+            },
+            {
+                name: 'smartpastebutton.dialog.titleFontWeight',
+                token: 'smartpastebutton.dialog.title.font.weight',
+                variable: '--p-smartpastebutton-dialog-title-font-weight',
+                description: 'Title font weight of the dialog'
+            },
+            {
+                name: 'smartpastebutton.dialog.descriptionColor',
+                token: 'smartpastebutton.dialog.description.color',
+                variable: '--p-smartpastebutton-dialog-description-color',
+                description: 'Description color of the dialog'
+            },
+            {
+                name: 'smartpastebutton.pasteInput.padding',
+                token: 'smartpastebutton.paste.input.padding',
+                variable: '--p-smartpastebutton-paste-input-padding',
+                description: 'Padding of the textarea where the text is pasted'
+            },
+            {
+                name: 'smartpastebutton.pasteInput.background',
+                token: 'smartpastebutton.paste.input.background',
+                variable: '--p-smartpastebutton-paste-input-background',
+                description: 'Background of the textarea where the text is pasted'
+            },
+            {
+                name: 'smartpastebutton.pasteInput.borderColor',
+                token: 'smartpastebutton.paste.input.border.color',
+                variable: '--p-smartpastebutton-paste-input-border-color',
+                description: 'Border color of the textarea where the text is pasted'
+            },
+            {
+                name: 'smartpastebutton.pasteInput.borderRadius',
+                token: 'smartpastebutton.paste.input.border.radius',
+                variable: '--p-smartpastebutton-paste-input-border-radius',
+                description: 'Border radius of the textarea where the text is pasted'
+            },
+            {
+                name: 'smartpastebutton.pasteInput.color',
+                token: 'smartpastebutton.paste.input.color',
+                variable: '--p-smartpastebutton-paste-input-color',
+                description: 'Color of the textarea where the text is pasted'
+            },
+            {
+                name: 'smartpastebutton.pasteInput.focusBorderColor',
+                token: 'smartpastebutton.paste.input.focus.border.color',
+                variable: '--p-smartpastebutton-paste-input-focus-border-color',
+                description: 'Focus border color of the textarea where the text is pasted'
+            },
+            {
+                name: 'smartpastebutton.pasteInput.focusRing.width',
+                token: 'smartpastebutton.paste.input.focus.ring.width',
+                variable: '--p-smartpastebutton-paste-input-focus-ring-width',
+                description: 'Focus ring width of the textarea where the text is pasted'
+            },
+            {
+                name: 'smartpastebutton.pasteInput.focusRing.style',
+                token: 'smartpastebutton.paste.input.focus.ring.style',
+                variable: '--p-smartpastebutton-paste-input-focus-ring-style',
+                description: 'Focus ring style of the textarea where the text is pasted'
+            },
+            {
+                name: 'smartpastebutton.pasteInput.focusRing.color',
+                token: 'smartpastebutton.paste.input.focus.ring.color',
+                variable: '--p-smartpastebutton-paste-input-focus-ring-color',
+                description: 'Focus ring color of the textarea where the text is pasted'
+            },
+            {
+                name: 'smartpastebutton.preview.gap',
+                token: 'smartpastebutton.preview.gap',
+                variable: '--p-smartpastebutton-preview-gap',
+                description: 'Gap of the list of values to check'
+            },
+            {
+                name: 'smartpastebutton.preview.checkColor',
+                token: 'smartpastebutton.preview.check.color',
+                variable: '--p-smartpastebutton-preview-check-color',
+                description: 'Check color of the list of values to check'
+            },
+            {
+                name: 'smartpastebutton.preview.labelFontWeight',
+                token: 'smartpastebutton.preview.label.font.weight',
+                variable: '--p-smartpastebutton-preview-label-font-weight',
+                description: 'Label font weight of the list of values to check'
+            },
+            {
+                name: 'smartpastebutton.preview.valueColor',
+                token: 'smartpastebutton.preview.value.color',
+                variable: '--p-smartpastebutton-preview-value-color',
+                description: 'Value color of the list of values to check'
+            },
+            {
+                name: 'smartpastebutton.filled.ringWidth',
+                token: 'smartpastebutton.filled.ring.width',
+                variable: '--p-smartpastebutton-filled-ring-width',
+                description: 'Ring width of the filled fields'
+            },
+            {
+                name: 'smartpastebutton.filled.ringColor',
+                token: 'smartpastebutton.filled.ring.color',
+                variable: '--p-smartpastebutton-filled-ring-color',
+                description: 'Ring color of the filled fields'
+            }
+        ]
+    },
+    smarttextarea: {
+        description: 'SmartTextarea Design Tokens',
+        tokens: [
+            {
+                name: 'smarttextarea.suggestion.color',
+                token: 'smarttextarea.suggestion.color',
+                variable: '--p-smarttextarea-suggestion-color',
+                description: 'Color of the suggestion, the ghost text'
+            },
+            {
+                name: 'smarttextarea.suggestion.fontStyle',
+                token: 'smarttextarea.suggestion.font.style',
+                variable: '--p-smarttextarea-suggestion-font-style',
+                description: 'Font style of the suggestion, the ghost text'
+            },
+            {
+                name: 'smarttextarea.suggestion.opacity',
+                token: 'smarttextarea.suggestion.opacity',
+                variable: '--p-smarttextarea-suggestion-opacity',
+                description: 'Opacity of the suggestion, the ghost text'
+            },
+            {
+                name: 'smarttextarea.key.gap',
+                token: 'smarttextarea.key.gap',
+                variable: '--p-smarttextarea-key-gap',
+                description: 'Gap of the accept key shown after the suggestion'
+            },
+            {
+                name: 'smarttextarea.key.padding',
+                token: 'smarttextarea.key.padding',
+                variable: '--p-smarttextarea-key-padding',
+                description: 'Padding of the accept key shown after the suggestion'
+            },
+            {
+                name: 'smarttextarea.key.borderRadius',
+                token: 'smarttextarea.key.border.radius',
+                variable: '--p-smarttextarea-key-border-radius',
+                description: 'Border radius of the accept key shown after the suggestion'
+            },
+            {
+                name: 'smarttextarea.key.borderColor',
+                token: 'smarttextarea.key.border.color',
+                variable: '--p-smarttextarea-key-border-color',
+                description: 'Border color of the accept key shown after the suggestion'
+            },
+            {
+                name: 'smarttextarea.key.background',
+                token: 'smarttextarea.key.background',
+                variable: '--p-smarttextarea-key-background',
+                description: 'Background of the accept key shown after the suggestion'
+            },
+            {
+                name: 'smarttextarea.key.color',
+                token: 'smarttextarea.key.color',
+                variable: '--p-smarttextarea-key-color',
+                description: 'Color of the accept key shown after the suggestion'
+            },
+            {
+                name: 'smarttextarea.key.fontSize',
+                token: 'smarttextarea.key.font.size',
+                variable: '--p-smarttextarea-key-font-size',
+                description: 'Font size of the accept key shown after the suggestion'
             }
         ]
     },

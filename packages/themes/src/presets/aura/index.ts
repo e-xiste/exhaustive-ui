@@ -47,6 +47,7 @@ import iftalabel from '@exhaustive-ui/themes/aura/iftalabel';
 import image from '@exhaustive-ui/themes/aura/image';
 import imagecompare from '@exhaustive-ui/themes/aura/imagecompare';
 import imagecropper from '@exhaustive-ui/themes/aura/imagecropper';
+import inlineaiassist from '@exhaustive-ui/themes/aura/inlineaiassist';
 import inlinemessage from '@exhaustive-ui/themes/aura/inlinemessage';
 import inplace from '@exhaustive-ui/themes/aura/inplace';
 import inputchips from '@exhaustive-ui/themes/aura/inputchips';
@@ -93,6 +94,8 @@ import selectbutton from '@exhaustive-ui/themes/aura/selectbutton';
 import signaturepad from '@exhaustive-ui/themes/aura/signaturepad';
 import skeleton from '@exhaustive-ui/themes/aura/skeleton';
 import slider from '@exhaustive-ui/themes/aura/slider';
+import smartpastebutton from '@exhaustive-ui/themes/aura/smartpastebutton';
+import smarttextarea from '@exhaustive-ui/themes/aura/smarttextarea';
 import sparkline from '@exhaustive-ui/themes/aura/sparkline';
 import speeddial from '@exhaustive-ui/themes/aura/speeddial';
 import speechtotextbutton from '@exhaustive-ui/themes/aura/speechtotextbutton';
@@ -167,6 +170,7 @@ export default {
         image,
         imagecompare,
         imagecropper,
+        inlineaiassist,
         inlinemessage,
         inplace,
         inputchips,
@@ -213,6 +217,8 @@ export default {
         signaturepad,
         skeleton,
         slider,
+        smartpastebutton,
+        smarttextarea,
         sparkline,
         speeddial,
         speechtotextbutton,
