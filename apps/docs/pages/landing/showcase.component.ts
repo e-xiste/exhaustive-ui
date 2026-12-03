@@ -3,20 +3,19 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { Button } from '@exhaustive-ui/core/button';
 import { ChatMessage, ChatModule, ChatSendEvent } from '@exhaustive-ui/core/chat';
-import { CommandPaletteItem, CommandPaletteModule } from '@exhaustive-ui/core/commandpalette';
-import { DashboardGridItem, DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
 import { DiagramEdge, DiagramModule, DiagramNode } from '@exhaustive-ui/core/diagram';
-import { FilterBuilderExpression, FilterBuilderField, FilterBuilderModule } from '@exhaustive-ui/core/filterbuilder';
+import { createMemoryFileProvider, FileManagerModule } from '@exhaustive-ui/core/filemanager';
+import { FormRendererModule, FormRendererValue, FormSchema } from '@exhaustive-ui/core/formrenderer';
+import { fakeAIAssistAdapter } from '@exhaustive-ui/core/aiassist';
+import { SmartTextareaModule } from '@exhaustive-ui/core/smarttextarea';
 import { GaugeModule, GaugeRange } from '@exhaustive-ui/core/gauge';
-import { JsonViewerModule } from '@exhaustive-ui/core/jsonviewer';
 import { KanbanColumn, KanbanModule } from '@exhaustive-ui/core/kanban';
-import { QRCodeModule } from '@exhaustive-ui/core/qrcode';
 import { SchedulerEvent, SchedulerEventChangeEvent, SchedulerModule } from '@exhaustive-ui/core/scheduler';
-import { calendar, chevronLeft, chevronRight, comments, objectsColumn, search, thLarge } from '@exhaustive-ui/icons/round';
+import { chevronLeft, chevronRight } from '@exhaustive-ui/icons/round';
 import { HomeCodeCard } from './codecard.component';
 import { NEW_COMPONENTS, NewComponent } from './newcomponents.data';
 
-type ShowcaseId = 'diagram' | 'gauge' | 'filterbuilder' | 'kanban' | 'scheduler' | 'chat' | 'commandpalette' | 'dashboardgrid';
+type ShowcaseId = 'filemanager' | 'formrenderer' | 'smarttextarea' | 'diagram' | 'gauge' | 'kanban' | 'scheduler' | 'chat';
 
 interface Snippet {
     fileName: string;
@@ -45,6 +44,82 @@ const component = (id: string): NewComponent => {
 
 /** The tabs of the showcase, with the snippets of their right column: written against the real inputs and outputs. */
 const TABS: ShowcaseTab[] = [
+    {
+        id: 'filemanager',
+        component: component('filemanager'),
+        description: 'A file explorer on top of your own backend: tree, breadcrumb, details and grid views, drag and drop, uploads and inline rename, all usable from the keyboard. Implement only list() to start.',
+        snippets: [
+            {
+                fileName: 'files.component.html',
+                language: 'html',
+                code: `<p-file-manager
+  [provider]="provider"
+  [(path)]="path"
+  (onFileOpen)="preview($event)"
+/>`
+            },
+            {
+                fileName: 'files.component.ts',
+                language: 'ts',
+                code: `// Your backend, behind a small adapter.
+provider: FileManagerProvider = {
+  list: (path) => this.http.get<FileItem[]>('/api/files', { params: { path } }),
+  rename: (item, name) => this.http.patch('/api/files', { item, name })
+};`
+            }
+        ]
+    },
+    {
+        id: 'formrenderer',
+        component: component('formrenderer'),
+        description: 'Forms described in plain JSON and rendered with the controls of the library: validation, conditions, sections, steps and repeatable groups. Build the schema in code or with FormBuilder.',
+        snippets: [
+            {
+                fileName: 'signup.component.html',
+                language: 'html',
+                code: `<p-form-renderer
+  [schema]="schema"
+  [(value)]="value"
+  (onSubmit)="save($event.value)"
+/>`
+            },
+            {
+                fileName: 'signup.component.ts',
+                language: 'ts',
+                code: `schema: FormSchema = {
+  version: 1,
+  fields: [
+    { key: 'email', type: 'email', label: 'Email', required: true },
+    { key: 'plan', type: 'select', options: ['Free', 'Team'] }
+  ]
+};`
+            }
+        ]
+    },
+    {
+        id: 'smarttextarea',
+        component: component('smarttextarea'),
+        description: 'Sentence completion as ghost text, accepted with Tab. Plug any model through your own endpoint: no key in the browser. Here, answers are written in advance: type "Thank you" or "Let me know".',
+        snippets: [
+            {
+                fileName: 'reply.component.html',
+                language: 'html',
+                code: `<p-smart-textarea
+  [(ngModel)]="reply"
+  [adapter]="adapter"
+  role="Support agent"
+/>`
+            },
+            {
+                fileName: 'reply.component.ts',
+                language: 'ts',
+                code: `// Any model, through your own backend.
+adapter: AIAssistAdapter = {
+  complete: (request) => this.http.post<string>('/api/complete', request)
+};`
+            }
+        ]
+    },
     {
         id: 'diagram',
         component: component('diagram'),
@@ -95,31 +170,6 @@ edges: DiagramEdge[] = [{ id: 'b-p', source: 'build', target: 'publish' }];`
   { from: 60, to: 80, severity: 'warn', label: 'Fair' },
   { from: 80, to: 100, label: 'Good',
     color: 'var(--p-primary-color)' }
-];`
-            }
-        ]
-    },
-    {
-        id: 'filterbuilder',
-        component: component('filterbuilder'),
-        description: 'Let people build nested AND / OR filters from your fields, with operators and editors that follow each type. The value is a plain tree, ready to store or to send to an API.',
-        snippets: [
-            {
-                fileName: 'issues.component.html',
-                language: 'html',
-                code: `<p-filter-builder
-  [(ngModel)]="filter"
-  [fields]="fields"
-  (onlyValid)="search($event)"
-/>`
-            },
-            {
-                fileName: 'issues.component.ts',
-                language: 'ts',
-                code: `fields: FilterBuilderField[] = [
-  { name: 'title', label: 'Title', type: 'text' },
-  { name: 'points', label: 'Points', type: 'number' },
-  { name: 'label', label: 'Label', type: 'select', options: labels }
 ];`
             }
         ]
@@ -201,59 +251,8 @@ messages = signal<ChatMessage[]>([]);
 streaming = signal(false);`
             }
         ]
-    },
-    {
-        id: 'commandpalette',
-        component: component('commandpalette'),
-        description: 'A command menu on Ctrl K or ⌘K with fuzzy search, groups, nested pages and recent items, fully usable from the keyboard.',
-        snippets: [
-            {
-                fileName: 'app.component.html',
-                language: 'html',
-                code: `<p-command-palette
-  [items]="commands"
-  [(visible)]="open"
-  shortcut="mod+k"
-  (onSelect)="run($event)"
-/>`
-            },
-            {
-                fileName: 'app.component.ts',
-                language: 'ts',
-                code: `open = signal(false);
-commands: CommandPaletteItem[] = [
-  { label: 'Components', items: components },
-  { label: 'New release', shortcut: 'R', command: () => this.release() }
-];`
-            }
-        ]
-    },
-    {
-        id: 'dashboardgrid',
-        component: component('dashboardgrid'),
-        description: 'Drag-and-drop, resizable dashboards that render on the server and work with the keyboard alone. Put any component in a tile.',
-        snippets: [
-            {
-                fileName: 'home.component.html',
-                language: 'html',
-                code: `<p-dashboard-grid [(layout)]="layout" [columns]="4" editable>
-  <ng-template [pDashboardGridItem]="layout()" let-tile>
-    @if (tile.id === 'qr') {
-      <p-qr-code value="https://exhaustive-ui.com" />
-    }
-  </ng-template>
-</p-dashboard-grid>`
-            }
-        ]
     }
 ];
-
-const MANIFEST = {
-    release: '22.14.0',
-    status: 'release-candidate',
-    checks: { build: 'passed', e2e: 'passed', axeViolations: 0 },
-    owners: { release: 'Mira', qa: 'Priya' }
-};
 
 const ANSWERS: { keywords: string[]; text: string }[] = [
     {
@@ -272,7 +271,7 @@ const FALLBACK_ANSWER = 'I only know about **Release 22.14**: ask me what is lef
 @Component({
     selector: 'showcase-section',
     standalone: true,
-    imports: [FormsModule, RouterModule, Button, ChatModule, CommandPaletteModule, DashboardGridModule, DiagramModule, FilterBuilderModule, GaugeModule, JsonViewerModule, KanbanModule, QRCodeModule, SchedulerModule, HomeCodeCard],
+    imports: [FormsModule, RouterModule, Button, ChatModule, DiagramModule, FileManagerModule, FormRendererModule, GaugeModule, KanbanModule, SmartTextareaModule, SchedulerModule, HomeCodeCard],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <section class="home-section home-showcase" aria-labelledby="showcase-title">
@@ -312,6 +311,21 @@ const FALLBACK_ANSWER = 'I only know about **Release 22.14**: ask me what is lef
                             @defer (on viewport) {
                                 <div class="home-showcase-demo">
                                     @switch (tab.id) {
+                                        @case ('filemanager') {
+                                            <p-file-manager class="block h-full" style="height: 100%" [provider]="files" [(path)]="filePath" ariaLabel="Release files" />
+                                        }
+                                        @case ('formrenderer') {
+                                            <p-form-renderer [schema]="formSchema" [(value)]="formValue" [headingLevel]="4" (onSubmit)="formSent.set(true)" />
+                                            @if (formSent()) {
+                                                <p class="home-showcase-status" aria-live="polite">Sent: {{ formValue.email }}</p>
+                                            }
+                                        }
+                                        @case ('smarttextarea') {
+                                            <div class="flex flex-col gap-2">
+                                                <label for="home-reply" class="text-sm font-medium">Reply to the customer</label>
+                                                <p-smart-textarea inputId="home-reply" [(ngModel)]="reply" [adapter]="replyAdapter" [rows]="6" fluid />
+                                            </div>
+                                        }
                                         @case ('diagram') {
                                             <p-diagram class="block h-full" [(nodes)]="nodes" [(edges)]="edges" fitViewOnInit ariaLabel="Release pipeline" />
                                         }
@@ -323,9 +337,6 @@ const FALLBACK_ANSWER = 'I only know about **Release 22.14**: ask me what is lef
                                                 </div>
                                                 <p-gauge type="linear" [value]="12" [max]="40" label="Open issues" />
                                             </div>
-                                        }
-                                        @case ('filterbuilder') {
-                                            <p-filter-builder [(ngModel)]="filter" [fields]="filterFields" ariaLabel="Issue filter" />
                                         }
                                         @case ('kanban') {
                                             <p-kanban class="block h-full" [(columns)]="columns" dataKey="id" scrollHeight="100%" ariaLabel="Release board" [dt]="kanbanTokens">
@@ -365,30 +376,6 @@ const FALLBACK_ANSWER = 'I only know about **Release 22.14**: ask me what is lef
                                         @case ('chat') {
                                             <p-chat class="h-full" [messages]="chatMessages()" [generating]="chatGenerating()" [suggestions]="chatSuggestions" placeholder="Ask about Release 22.14" (send)="sendChat($event)" (stop)="stopChat()" />
                                         }
-                                        @case ('commandpalette') {
-                                            <div class="flex flex-col gap-2 h-full">
-                                                <p-command-palette inline [items]="commands" [shortcut]="false" scrollHeight="232px" placeholder="Search the release" ariaLabel="Release commands" />
-                                                <p class="home-showcase-status" aria-live="polite">Last command: {{ lastCommand() }}</p>
-                                            </div>
-                                        }
-                                        @case ('dashboardgrid') {
-                                            <p-dashboard-grid [(layout)]="layout" [columns]="4" [rowHeight]="44" [gap]="8" editable [stackBelow]="320" ariaLabel="Release dashboard" [dt]="gridTokens">
-                                                <ng-template [pDashboardGridItem]="layout()" let-tile>
-                                                    <span class="text-[13px] font-semibold">{{ tile.label }}</span>
-                                                    @switch (tile.id) {
-                                                        @case ('qr') {
-                                                            <p-qr-code class="mt-1" value="https://exhaustive-ui.com" [size]="96" [margin]="1" ariaLabel="QR code of exhaustive-ui.com" />
-                                                        }
-                                                        @case ('manifest') {
-                                                            <p-json-viewer class="border-0! p-0!" [value]="manifest" [expandDepth]="1" rootName="release" scrollHeight="96px" ariaLabel="Release manifest" />
-                                                        }
-                                                        @default {
-                                                            <span class="text-[13px] text-muted-color">{{ tile.data }}</span>
-                                                        }
-                                                    }
-                                                </ng-template>
-                                            </p-dashboard-grid>
-                                        }
                                     }
                                 </div>
                             } @placeholder {
@@ -414,7 +401,62 @@ export class ShowcaseSection {
 
     readonly total = NEW_COMPONENTS.length;
 
-    readonly active = signal<ShowcaseId>('diagram');
+    readonly active = signal<ShowcaseId>('filemanager');
+
+    readonly filePath = signal('/');
+
+    readonly files = createMemoryFileProvider([
+        {
+            name: 'Release 22.16',
+            children: [
+                { name: 'notes.md', content: '# 22.16', modified: '2026-12-03' },
+                { name: 'audit.json', size: 18_400, modified: '2026-12-03' }
+            ]
+        },
+        {
+            name: 'Design',
+            children: [
+                { name: 'mountain.jpg', size: 320_400, thumbnail: '/demo/galleria/galleria1s.jpg', modified: '2026-11-12' },
+                { name: 'lake.jpg', size: 298_000, thumbnail: '/demo/galleria/galleria2s.jpg', modified: '2026-11-13' }
+            ]
+        },
+        { name: 'Contracts', children: [{ name: 'support-plan.pdf', size: 1_254_000, modified: '2026-10-14' }] },
+        { name: 'roadmap.xlsx', size: 42_800, modified: '2026-11-28' },
+        { name: 'readme.md', content: '# ExhaustiveUI', modified: '2026-12-01' }
+    ]);
+
+    readonly formSchema: FormSchema = {
+        version: 1,
+        columns: 2,
+        fields: [
+            { key: 'name', type: 'text', label: 'Name', required: true },
+            { key: 'email', type: 'email', label: 'Email', required: true },
+            { key: 'plan', type: 'select', label: 'Plan', options: ['Free', 'Team', 'Enterprise'], required: true },
+            { key: 'seats', type: 'number', label: 'Seats', minimum: 1, visibleWhen: { logic: 'and', filters: [{ field: 'plan', operator: 'notEquals', value: 'Free' }] } },
+            { key: 'newsletter', type: 'toggle', label: 'Release notes by email', colSpan: 2 }
+        ],
+        submitLabel: 'Sign up'
+    };
+
+    formValue: FormRendererValue = { plan: 'Team', seats: 5 };
+
+    readonly formSent = signal(false);
+
+    reply = '';
+
+    readonly replyAdapter = fakeAIAssistAdapter({
+        latency: 150,
+        respond: ({ text }) => {
+            const endings: [RegExp, string][] = [
+                [/thank you for\s*$/i, ' your quick answer.'],
+                [/thank you\s*$/i, ' for your patience.'],
+                [/let me know\s*$/i, ' if you have any questions.'],
+                [/looking forward\s*$/i, ' to hearing from you.'],
+                [/(^|[.!?]\s+)(hi|hello) \w+,?\s*$/i, ' I hope you are doing well.']
+            ];
+            return endings.find(([pattern]) => pattern.test(text))?.[1] ?? '';
+        }
+    });
 
     nodes: DiagramNode[] = [
         { id: 'build', position: { x: 0, y: 90 }, data: { label: 'Build' } },
@@ -438,26 +480,10 @@ export class ShowcaseSection {
 
     readonly percent = (value: number) => `${value} %`;
 
-    readonly filterFields: FilterBuilderField[] = [
-        { name: 'title', label: 'Title', type: 'text' },
-        { name: 'points', label: 'Points', type: 'number' },
-        { name: 'label', label: 'Label', type: 'select', options: ['a11y', 'docs', 'feature', 'i18n'] }
-    ];
-
-    filter: FilterBuilderExpression = {
-        logic: 'and',
-        filters: [
-            { field: 'label', operator: 'equals', value: 'feature' },
-            { field: 'points', operator: 'lt', value: 5 }
-        ]
-    };
-
     readonly chevronLeft = chevronLeft;
     readonly chevronRight = chevronRight;
 
     readonly kanbanTokens = { board: { padding: '0' }, column: { width: '100%', minWidth: '8.5rem' } };
-
-    readonly gridTokens = { item: { padding: '0.625rem', shadow: 'none' } };
 
     readonly columns = signal<KanbanColumn<ReleaseCard>[]>([
         {
@@ -498,37 +524,6 @@ export class ShowcaseSection {
     private chatId = 3;
 
     private chatTimer?: ReturnType<typeof setInterval>;
-
-    readonly lastCommand = signal('none');
-
-    readonly commands: CommandPaletteItem[] = [
-        {
-            label: 'Release',
-            items: [
-                { id: 'board', label: 'Open the release board', icon: objectsColumn, command: () => this.lastCommand.set('Open the release board') },
-                { id: 'calendar', label: 'Schedule the go / no-go', icon: calendar, command: () => this.lastCommand.set('Schedule the go / no-go') },
-                { id: 'assistant', label: 'Ask the release assistant', icon: comments, command: () => this.lastCommand.set('Ask the release assistant') }
-            ]
-        },
-        {
-            label: 'Components',
-            items: TABS.map((tab) => ({ id: tab.id, label: tab.component.name, description: tab.component.summary, icon: thLarge, command: () => this.select(tab.id) }))
-        },
-        {
-            label: 'Docs',
-            items: [{ id: 'search', label: 'Search the documentation', icon: search, command: () => this.lastCommand.set('Search the documentation') }]
-        }
-    ];
-
-    readonly layout = signal<DashboardGridItem<string>[]>([
-        { id: 'qr', label: 'QRCode', x: 0, y: 0, w: 2, h: 3 },
-        { id: 'manifest', label: 'JsonViewer', x: 2, y: 0, w: 2, h: 3 },
-        { id: 'status', label: 'Status', x: 0, y: 3, w: 1, h: 2, data: 'rc.2' },
-        { id: 'checks', label: 'Checks', x: 1, y: 3, w: 1, h: 2, data: 'All green' },
-        { id: 'owner', label: 'Owner', x: 2, y: 3, w: 2, h: 2, data: 'Mira, with Priya on QA' }
-    ]);
-
-    readonly manifest = MANIFEST;
 
     constructor() {
         inject(DestroyRef).onDestroy(() => clearInterval(this.chatTimer));
