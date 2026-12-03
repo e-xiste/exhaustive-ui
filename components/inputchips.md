@@ -614,7 +614,7 @@ InputChips enters several free-text values, such as tags or email addresses, eac
 | placeholder | string | - | Placeholder of the input, shown while there is no chip. |
 | readonly | boolean | false | When present, the chips can be read but not added or removed. |
 | fluid | boolean | false | Spans 100% width of the container when enabled. |
-| variant | "outlined" \| "filled" | 'outlined' | Specifies the input variant of the component. |
+| variant | "filled" \| "outlined" | 'outlined' | Specifies the input variant of the component. |
 | size | "small" \| "large" | - | Specifies the size of the component. |
 | inputId | string | - | Identifier of the text input, for a label element. |
 | tabindex | number | - | Index of the text input in the tab order. |

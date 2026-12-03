@@ -616,7 +616,7 @@ Tree is used to display hierarchical data.
 | pt | TreePassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | value | any | - | An array of treenodes. |
-| selectionMode | "multiple" \| "single" \| "checkbox" | - | Defines the selection mode. |
+| selectionMode | "multiple" \| "checkbox" \| "single" | - | Defines the selection mode. |
 | loadingMode | "mask" \| "icon" | 'mask' | Loading mode display. |
 | selection | TreeNode<any> \| TreeNode<any>[] | - | A single treenode instance or an array to refer to the selections. |
 | contextMenu | any | - | Context menu instance. |

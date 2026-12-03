@@ -828,7 +828,7 @@ TreeSelect is a form component to choose from hierarchical data.
 | scrollHeight | string | '400px' | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
 | metaKeySelection | boolean | false | Defines how multiple items can be selected, when true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually. On touch enabled devices, metaKeySelection is turned off automatically. |
 | display | "chip" \| "comma" | 'comma' | Defines how the selected items are displayed. |
-| selectionMode | "multiple" \| "single" \| "checkbox" | 'single' | Defines the selection mode. |
+| selectionMode | "multiple" \| "checkbox" \| "single" | 'single' | Defines the selection mode. |
 | tabindex | string | '0' | Index of the element in tabbing order. |
 | ariaLabel | string | - | Defines a string that labels the input for accessibility. |
 | ariaLabelledBy | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
@@ -859,7 +859,7 @@ TreeSelect is a form component to choose from hierarchical data.
 | loading | boolean | - | Displays a loader to indicate data load is in progress. |
 | loadingMode | "mask" \| "icon" | 'mask' | Loading mode display. |
 | size | "small" \| "large" | undefined | Specifies the size of the component. |
-| variant | "outlined" \| "filled" | undefined | Specifies the input variant of the component. |
+| variant | "filled" \| "outlined" | undefined | Specifies the input variant of the component. |
 | fluid | boolean | undefined | Spans 100% width of the container when enabled. |
 | appendTo | any | 'self' | Target element to attach the overlay, valid values are "body" or a local ng-template variable of another element (note: use binding with brackets for template variables, e.g. [appendTo]="mydiv" for a div element having #mydiv as variable name). |
 | motionOptions | MotionOptions | - | The motion options. |

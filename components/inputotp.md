@@ -360,7 +360,7 @@ Input Otp is used to enter one time passwords.
 | mask | boolean | false | Mask pattern. |
 | integerOnly | boolean | false | When present, it specifies that an input field is integer-only. |
 | autofocus | boolean | - | When present, it specifies that the component should automatically get focus on load. |
-| variant | "outlined" \| "filled" | undefined | Specifies the input variant of the component. |
+| variant | "filled" \| "outlined" | undefined | Specifies the input variant of the component. |
 | size | "small" \| "large" | undefined | Specifies the size of the component. |
 
 ### Emits

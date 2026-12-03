@@ -519,7 +519,7 @@ Checkbox is an extension to standard checkbox element with theming.
 | autofocus | boolean | - | When present, it specifies that the component should automatically get focus on load. |
 | trueValue | any | true | Value in checked state. |
 | falseValue | any | false | Value in unchecked state. |
-| variant | "outlined" \| "filled" | undefined | Specifies the input variant of the component. |
+| variant | "filled" \| "outlined" | undefined | Specifies the input variant of the component. |
 | size | "small" \| "large" | undefined | Specifies the size of the component. |
 
 ### Emits

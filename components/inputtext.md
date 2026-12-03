@@ -462,7 +462,7 @@ InputText directive is an extension to standard input element with theming.
 | pInputTextPT | InputTextPassThrough | undefined | Used to pass attributes to DOM elements inside the InputText component. |
 | pInputTextUnstyled | boolean | undefined | Indicates whether the component should be rendered without styles. |
 | pSize | "small" \| "large" | - | Defines the size of the component. |
-| variant | "outlined" \| "filled" | undefined | Specifies the input variant of the component. |
+| variant | "filled" \| "outlined" | undefined | Specifies the input variant of the component. |
 | fluid | boolean | undefined | Spans 100% width of the container when enabled. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | touched | boolean | undefined | Whether the field has been touched. Signal Forms sets it through  `[formField]` : the invalid style and  `aria-invalid`  then wait until the field is touched, or the form is submitted, like the error messages. Left unset,  `invalid`  applies at once. |

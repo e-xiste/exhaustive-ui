@@ -582,7 +582,7 @@ DateRangePicker selects a range of dates: two months side by side, a list of pre
 | disabled | boolean | false | When present, it specifies that the component should have disabled state style. |
 | name | string | undefined | When present, it specifies that the name of the input. |
 | fluid | boolean | false | Spans 100% width of the container when enabled. |
-| variant | "outlined" \| "filled" | 'outlined' | Specifies the input variant of the component. |
+| variant | "filled" \| "outlined" | 'outlined' | Specifies the input variant of the component. |
 | size | "small" \| "large" | undefined | Specifies the size of the component. |
 | inputSize | number | undefined | Specifies the visible width of the input element in characters. |
 | pattern | string | undefined | Specifies the value must match the pattern. |

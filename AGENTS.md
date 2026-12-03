@@ -1,6 +1,6 @@
-# ExhaustiveUI 22.15.0: guide for AI coding agents
+# ExhaustiveUI 22.16.0: guide for AI coding agents
 
-This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.15.0), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
+This project uses ExhaustiveUI (`@exhaustive-ui/core` 22.16.0), an Angular 22 component library forked from PrimeNG v21. Its API is close to PrimeNG but not the same: read this file, then the card of each component you use, before writing code.
 
 ## Rules
 
@@ -90,12 +90,15 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [Editor](https://exhaustive-ui.com/llms/cards/editor.md): Editor is rich text editor component based on Quill.
 - [Fieldset](https://exhaustive-ui.com/llms/cards/fieldset.md): Fieldset is a grouping component with a content toggle feature.
 - [FileInput](https://exhaustive-ui.com/llms/cards/fileinput.md): FileInput selects files by drag and drop, paste or the file picker, validates each file and uploads it with its own progress.
+- [FileManager](https://exhaustive-ui.com/llms/cards/filemanager.md): FileManager is a file explorer bound to your own backend through a provider: a toolbar, a breadcrumb, a tree of the folders, the content in a details, list or grid view, a details pane and a status bar.
 - [FileUpload](https://exhaustive-ui.com/llms/cards/fileupload.md): FileUpload is an advanced uploader with dragdrop support, multi file uploads, auto uploading, progress tracking and validations.
 - [FilterBuilder](https://exhaustive-ui.com/llms/cards/filterbuilder.md): FilterBuilder builds a filter as a tree of conditions: groups joined by AND or OR, optionally negated, holding rules and sub-groups.
 - [Float Label](https://exhaustive-ui.com/llms/cards/floatlabel.md): FloatLabel appears on top of the input field when focused.
 - [Fluid](https://exhaustive-ui.com/llms/cards/fluid.md): Fluid is a layout component to make descendant components span full width of their container.
 - [Focus Trap](https://exhaustive-ui.com/llms/cards/focustrap.md): Focus Trap keeps focus within a certain DOM element while tabbing.
+- [FormBuilder](https://exhaustive-ui.com/llms/cards/formbuilder.md): FormBuilder is a visual editor of FormRenderer schemas: a palette of field types, a canvas with a live preview, drag and drop with a full keyboard alternative, a properties panel for validation, options and conditions, sections, steps, undo and redo, and JSON import and export.
 - [FormField](https://exhaustive-ui.com/llms/cards/formfield.md): FormField gives any control a label, a hint and error messages, wired for screen readers without an id to write.
+- [FormRenderer](https://exhaustive-ui.com/llms/cards/formrenderer.md): FormRenderer builds a form from a plain JSON schema: every control of the library inside a FormField, validation with built-in and custom validators, declarative conditions, sections, columns, steps and repeatable groups, on top of Reactive Forms.
 - [Gallery](https://exhaustive-ui.com/llms/cards/galleria.md): Galleria is an advanced content gallery component.
 - [Gauge](https://exhaustive-ui.com/llms/cards/gauge.md): Gauge displays a value on a scale as an arc, a dial with a needle or a linear bar, with colored ranges, ticks and labels, a center template and smooth transitions.
 - [IconField](https://exhaustive-ui.com/llms/cards/iconfield.md): IconField wraps an input and an icon.
@@ -103,7 +106,9 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [Image](https://exhaustive-ui.com/llms/cards/image.md): Displays an image with preview and tranformation options.
 - [ImageCompare](https://exhaustive-ui.com/llms/cards/imagecompare.md): Compare two images side by side with a slider.
 - [Image Cropper](https://exhaustive-ui.com/llms/cards/imagecropper.md): ImageCropper crops an image with a fixed crop area over an image that moves, zooms and rotates underneath, with the mouse, a finger or the keyboard, and gives the cropped image as a Blob.
+- [Image Editor](https://exhaustive-ui.com/llms/cards/imageeditor.md): ImageEditor edits an image in the browser: crop, rotate, flip, resize, color adjustments, filters and annotations, with undo and redo, zoom and pan, keyboard and touch support, and the result as a Blob.
 - [Infinite Scroll](https://exhaustive-ui.com/llms/cards/infinitescroll.md): InfiniteScroll loads the next page of a list when its end comes into view, down or up, with a load more fallback for keyboard users.
+- [InlineAIAssist](https://exhaustive-ui.com/llms/cards/inlineaiassist.md): InlineAIAssist rewrites the selected text of a field with AI: improve, fix, shorten, change the tone or follow your own instructions, with the answer streamed into a preview to replace, retry or discard.
 - [Inplace](https://exhaustive-ui.com/llms/cards/inplace.md): Inplace provides an easy to do editing and display at the same time where clicking the output displays the actual content.
 - [InputChips](https://exhaustive-ui.com/llms/cards/inputchips.md): InputChips enters several free-text values, such as tags, keywords or email addresses, each shown as a removable chip.
 - [InputGroup](https://exhaustive-ui.com/llms/cards/inputgroup.md): Text, icon, buttons and other content can be grouped next to an input.
@@ -153,6 +158,8 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [SignaturePad](https://exhaustive-ui.com/llms/cards/signaturepad.md): SignaturePad captures a handwritten signature with a mouse, a pen or a finger, with smooth lines that follow the speed and the pressure, undo and redo, and a typed alternative.
 - [Skeleton](https://exhaustive-ui.com/llms/cards/skeleton.md): Skeleton is a placeholder to display instead of the actual content.
 - [Slider](https://exhaustive-ui.com/llms/cards/slider.md): Slider is a component to provide input with a drag handle.
+- [SmartPasteButton](https://exhaustive-ui.com/llms/cards/smartpastebutton.md): SmartPasteButton fills a form from the text in the clipboard, such as an email or a signature, with AI.
+- [SmartTextarea](https://exhaustive-ui.com/llms/cards/smarttextarea.md): SmartTextarea suggests the end of the sentence being typed as ghost text, accepted with Tab and dismissed with Escape, from a role, a context and phrases you give.
 - [Sparkline](https://exhaustive-ui.com/llms/cards/sparkline.md): Sparkline is a word-sized chart in pure SVG for table cells, cards and KPIs: a line, an area, bars with negative values, wins and losses or a bullet chart, with markers, a reference line, a tooltip, keyboard navigation and a text summary for screen readers.
 - [SpeechToTextButton](https://exhaustive-ui.com/llms/cards/speechtotextbutton.md): SpeechToTextButton dictates text into an input, a textarea, a Chat composer or a model, with the interim words replaced as the user speaks.
 - [Speed Dial](https://exhaustive-ui.com/llms/cards/speeddial.md): SpeedDial is a floating button with a popup menu.

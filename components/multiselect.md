@@ -1014,7 +1014,7 @@ MultiSelect is used to select multiple items from a collection.
 | autoOptionFocus | boolean | false | Whether to focus on the first visible or selected element when the overlay panel is shown. |
 | highlightOnSelect | boolean | true | Whether the selected option will be add highlight class. |
 | size | "small" \| "large" | undefined | Specifies the size of the component. |
-| variant | "outlined" \| "filled" | undefined | Specifies the input variant of the component. |
+| variant | "filled" \| "outlined" | undefined | Specifies the input variant of the component. |
 | fluid | boolean | undefined | Spans 100% width of the container when enabled. |
 | appendTo | any | 'self' | Target element to attach the overlay, valid values are "body" or a local ng-template variable of another element (note: use binding with brackets for template variables, e.g. [appendTo]="mydiv" for a div element having #mydiv as variable name). |
 | motionOptions | MotionOptions | - | The motion options. |
