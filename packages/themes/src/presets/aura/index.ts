@@ -36,6 +36,7 @@ import drawer from '@exhaustive-ui/themes/aura/drawer';
 import editor from '@exhaustive-ui/themes/aura/editor';
 import fieldset from '@exhaustive-ui/themes/aura/fieldset';
 import fileinput from '@exhaustive-ui/themes/aura/fileinput';
+import filemanager from '@exhaustive-ui/themes/aura/filemanager';
 import fileupload from '@exhaustive-ui/themes/aura/fileupload';
 import filterbuilder from '@exhaustive-ui/themes/aura/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/aura/floatlabel';
@@ -156,6 +157,7 @@ export default {
         editor,
         fieldset,
         fileinput,
+        filemanager,
         fileupload,
         filterbuilder,
         floatlabel,

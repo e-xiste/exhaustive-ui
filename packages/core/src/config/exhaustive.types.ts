@@ -30,6 +30,7 @@ import type { DrawerPassThrough } from '@exhaustive-ui/core/types/drawer';
 import type { EditorPassThrough } from '@exhaustive-ui/core/types/editor';
 import type { FieldsetPassThrough } from '@exhaustive-ui/core/types/fieldset';
 import type { FileInputPassThrough } from '@exhaustive-ui/core/types/fileinput';
+import type { FileManagerPassThrough } from '@exhaustive-ui/core/types/filemanager';
 import type { FileUploadPassThrough } from '@exhaustive-ui/core/types/fileupload';
 import type { FilterBuilderPassThrough } from '@exhaustive-ui/core/types/filterbuilder';
 import type { FloatLabelPassThrough } from '@exhaustive-ui/core/types/floatlabel';
@@ -157,6 +158,7 @@ export interface GlobalPassThrough {
     drawer?: DrawerPassThrough;
     editor?: EditorPassThrough;
     fileInput?: FileInputPassThrough;
+    fileManager?: FileManagerPassThrough;
     fileUpload?: FileUploadPassThrough;
     filterBuilder?: FilterBuilderPassThrough;
     floatLabel?: FloatLabelPassThrough;

@@ -43,6 +43,7 @@ export interface Tokens {
     editor: TokenMetaData;
     fieldset: TokenMetaData;
     fileinput: TokenMetaData;
+    filemanager: TokenMetaData;
     fileupload: TokenMetaData;
     filterbuilder: TokenMetaData;
     floatlabel: TokenMetaData;
@@ -8038,6 +8039,383 @@ export default {
                 token: 'fileinput.avatar.overlay.color',
                 variable: '--p-fileinput-avatar-overlay-color',
                 description: 'Text color of the avatar overlay'
+            }
+        ]
+    },
+    filemanager: {
+        description: 'FileManager Design Tokens',
+        tokens: [
+            {
+                name: 'filemanager.root.background',
+                token: 'filemanager.root.background',
+                variable: '--p-filemanager-root-background',
+                description: 'Background of root'
+            },
+            {
+                name: 'filemanager.root.borderColor',
+                token: 'filemanager.root.border.color',
+                variable: '--p-filemanager-root-border-color',
+                description: 'Border color of root'
+            },
+            {
+                name: 'filemanager.root.borderRadius',
+                token: 'filemanager.root.border.radius',
+                variable: '--p-filemanager-root-border-radius',
+                description: 'Border radius of root'
+            },
+            {
+                name: 'filemanager.root.color',
+                token: 'filemanager.root.color',
+                variable: '--p-filemanager-root-color',
+                description: 'Text color of root'
+            },
+            {
+                name: 'filemanager.root.height',
+                token: 'filemanager.root.height',
+                variable: '--p-filemanager-root-height',
+                description: 'Height of root'
+            },
+            {
+                name: 'filemanager.root.transitionDuration',
+                token: 'filemanager.root.transition.duration',
+                variable: '--p-filemanager-root-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'filemanager.toolbar.background',
+                token: 'filemanager.toolbar.background',
+                variable: '--p-filemanager-toolbar-background',
+                description: 'Background of toolbar'
+            },
+            {
+                name: 'filemanager.toolbar.borderColor',
+                token: 'filemanager.toolbar.border.color',
+                variable: '--p-filemanager-toolbar-border-color',
+                description: 'Border color of toolbar'
+            },
+            {
+                name: 'filemanager.toolbar.padding',
+                token: 'filemanager.toolbar.padding',
+                variable: '--p-filemanager-toolbar-padding',
+                description: 'Padding of toolbar'
+            },
+            {
+                name: 'filemanager.toolbar.gap',
+                token: 'filemanager.toolbar.gap',
+                variable: '--p-filemanager-toolbar-gap',
+                description: 'Gap between the groups of toolbar'
+            },
+            {
+                name: 'filemanager.search.width',
+                token: 'filemanager.search.width',
+                variable: '--p-filemanager-search-width',
+                description: 'Width of search'
+            },
+            {
+                name: 'filemanager.search.background',
+                token: 'filemanager.search.background',
+                variable: '--p-filemanager-search-background',
+                description: 'Background of search'
+            },
+            {
+                name: 'filemanager.search.borderColor',
+                token: 'filemanager.search.border.color',
+                variable: '--p-filemanager-search-border-color',
+                description: 'Border color of search'
+            },
+            {
+                name: 'filemanager.search.focusBorderColor',
+                token: 'filemanager.search.focus.border.color',
+                variable: '--p-filemanager-search-focus-border-color',
+                description: 'Focus border color of search'
+            },
+            {
+                name: 'filemanager.search.color',
+                token: 'filemanager.search.color',
+                variable: '--p-filemanager-search-color',
+                description: 'Text color of search'
+            },
+            {
+                name: 'filemanager.search.placeholderColor',
+                token: 'filemanager.search.placeholder.color',
+                variable: '--p-filemanager-search-placeholder-color',
+                description: 'Placeholder color of search'
+            },
+            {
+                name: 'filemanager.search.borderRadius',
+                token: 'filemanager.search.border.radius',
+                variable: '--p-filemanager-search-border-radius',
+                description: 'Border radius of search'
+            },
+            {
+                name: 'filemanager.search.padding',
+                token: 'filemanager.search.padding',
+                variable: '--p-filemanager-search-padding',
+                description: 'Padding of search'
+            },
+            {
+                name: 'filemanager.breadcrumb.padding',
+                token: 'filemanager.breadcrumb.padding',
+                variable: '--p-filemanager-breadcrumb-padding',
+                description: 'Padding of breadcrumb'
+            },
+            {
+                name: 'filemanager.breadcrumb.borderColor',
+                token: 'filemanager.breadcrumb.border.color',
+                variable: '--p-filemanager-breadcrumb-border-color',
+                description: 'Border color of breadcrumb'
+            },
+            {
+                name: 'filemanager.tree.background',
+                token: 'filemanager.tree.background',
+                variable: '--p-filemanager-tree-background',
+                description: 'Background of tree'
+            },
+            {
+                name: 'filemanager.tree.padding',
+                token: 'filemanager.tree.padding',
+                variable: '--p-filemanager-tree-padding',
+                description: 'Padding of tree'
+            },
+            {
+                name: 'filemanager.content.background',
+                token: 'filemanager.content.background',
+                variable: '--p-filemanager-content-background',
+                description: 'Background of content'
+            },
+            {
+                name: 'filemanager.content.padding',
+                token: 'filemanager.content.padding',
+                variable: '--p-filemanager-content-padding',
+                description: 'Padding of content'
+            },
+            {
+                name: 'filemanager.item.padding',
+                token: 'filemanager.item.padding',
+                variable: '--p-filemanager-item-padding',
+                description: 'Padding of item'
+            },
+            {
+                name: 'filemanager.item.gap',
+                token: 'filemanager.item.gap',
+                variable: '--p-filemanager-item-gap',
+                description: 'Gap between the icon and the name of item'
+            },
+            {
+                name: 'filemanager.item.borderRadius',
+                token: 'filemanager.item.border.radius',
+                variable: '--p-filemanager-item-border-radius',
+                description: 'Border radius of item'
+            },
+            {
+                name: 'filemanager.item.hoverBackground',
+                token: 'filemanager.item.hover.background',
+                variable: '--p-filemanager-item-hover-background',
+                description: 'Hover background of item'
+            },
+            {
+                name: 'filemanager.item.selectedBackground',
+                token: 'filemanager.item.selected.background',
+                variable: '--p-filemanager-item-selected-background',
+                description: 'Selected background of item'
+            },
+            {
+                name: 'filemanager.item.selectedColor',
+                token: 'filemanager.item.selected.color',
+                variable: '--p-filemanager-item-selected-color',
+                description: 'Selected text color of item'
+            },
+            {
+                name: 'filemanager.item.cutOpacity',
+                token: 'filemanager.item.cut.opacity',
+                variable: '--p-filemanager-item-cut-opacity',
+                description: 'Opacity of a cut item'
+            },
+            {
+                name: 'filemanager.item.focusRing.width',
+                token: 'filemanager.item.focus.ring.width',
+                variable: '--p-filemanager-item-focus-ring-width',
+                description: 'Width of the focus ring of item'
+            },
+            {
+                name: 'filemanager.item.focusRing.style',
+                token: 'filemanager.item.focus.ring.style',
+                variable: '--p-filemanager-item-focus-ring-style',
+                description: 'Style of the focus ring of item'
+            },
+            {
+                name: 'filemanager.item.focusRing.color',
+                token: 'filemanager.item.focus.ring.color',
+                variable: '--p-filemanager-item-focus-ring-color',
+                description: 'Color of the focus ring of item'
+            },
+            {
+                name: 'filemanager.item.focusRing.offset',
+                token: 'filemanager.item.focus.ring.offset',
+                variable: '--p-filemanager-item-focus-ring-offset',
+                description: 'Offset of the focus ring of item'
+            },
+            {
+                name: 'filemanager.item.focusRing.shadow',
+                token: 'filemanager.item.focus.ring.shadow',
+                variable: '--p-filemanager-item-focus-ring-shadow',
+                description: 'Shadow of the focus ring of item'
+            },
+            {
+                name: 'filemanager.itemIcon.color',
+                token: 'filemanager.item.icon.color',
+                variable: '--p-filemanager-item-icon-color',
+                description: 'Color of item icon'
+            },
+            {
+                name: 'filemanager.itemIcon.folderColor',
+                token: 'filemanager.item.icon.folder.color',
+                variable: '--p-filemanager-item-icon-folder-color',
+                description: 'Color of the icon of a folder'
+            },
+            {
+                name: 'filemanager.itemIcon.imageColor',
+                token: 'filemanager.item.icon.image.color',
+                variable: '--p-filemanager-item-icon-image-color',
+                description: 'Color of the icon of an image'
+            },
+            {
+                name: 'filemanager.grid.itemWidth',
+                token: 'filemanager.grid.item.width',
+                variable: '--p-filemanager-grid-item-width',
+                description: 'Width of an item in the grid view'
+            },
+            {
+                name: 'filemanager.grid.gap',
+                token: 'filemanager.grid.gap',
+                variable: '--p-filemanager-grid-gap',
+                description: 'Gap between the items in the grid view'
+            },
+            {
+                name: 'filemanager.grid.thumbnailSize',
+                token: 'filemanager.grid.thumbnail.size',
+                variable: '--p-filemanager-grid-thumbnail-size',
+                description: 'Size of the thumbnails in the grid view'
+            },
+            {
+                name: 'filemanager.dropTarget.background',
+                token: 'filemanager.drop.target.background',
+                variable: '--p-filemanager-drop-target-background',
+                description: 'Background of drop target'
+            },
+            {
+                name: 'filemanager.dropTarget.borderColor',
+                token: 'filemanager.drop.target.border.color',
+                variable: '--p-filemanager-drop-target-border-color',
+                description: 'Border color of drop target'
+            },
+            {
+                name: 'filemanager.preview.width',
+                token: 'filemanager.preview.width',
+                variable: '--p-filemanager-preview-width',
+                description: 'Width of preview'
+            },
+            {
+                name: 'filemanager.preview.background',
+                token: 'filemanager.preview.background',
+                variable: '--p-filemanager-preview-background',
+                description: 'Background of preview'
+            },
+            {
+                name: 'filemanager.preview.borderColor',
+                token: 'filemanager.preview.border.color',
+                variable: '--p-filemanager-preview-border-color',
+                description: 'Border color of preview'
+            },
+            {
+                name: 'filemanager.preview.padding',
+                token: 'filemanager.preview.padding',
+                variable: '--p-filemanager-preview-padding',
+                description: 'Padding of preview'
+            },
+            {
+                name: 'filemanager.preview.gap',
+                token: 'filemanager.preview.gap',
+                variable: '--p-filemanager-preview-gap',
+                description: 'Gap of preview'
+            },
+            {
+                name: 'filemanager.emptyMessage.color',
+                token: 'filemanager.empty.message.color',
+                variable: '--p-filemanager-empty-message-color',
+                description: 'Text color of empty message'
+            },
+            {
+                name: 'filemanager.emptyMessage.padding',
+                token: 'filemanager.empty.message.padding',
+                variable: '--p-filemanager-empty-message-padding',
+                description: 'Padding of empty message'
+            },
+            {
+                name: 'filemanager.emptyMessage.gap',
+                token: 'filemanager.empty.message.gap',
+                variable: '--p-filemanager-empty-message-gap',
+                description: 'Gap of empty message'
+            },
+            {
+                name: 'filemanager.statusBar.background',
+                token: 'filemanager.status.bar.background',
+                variable: '--p-filemanager-status-bar-background',
+                description: 'Background of status bar'
+            },
+            {
+                name: 'filemanager.statusBar.borderColor',
+                token: 'filemanager.status.bar.border.color',
+                variable: '--p-filemanager-status-bar-border-color',
+                description: 'Border color of status bar'
+            },
+            {
+                name: 'filemanager.statusBar.color',
+                token: 'filemanager.status.bar.color',
+                variable: '--p-filemanager-status-bar-color',
+                description: 'Text color of status bar'
+            },
+            {
+                name: 'filemanager.statusBar.padding',
+                token: 'filemanager.status.bar.padding',
+                variable: '--p-filemanager-status-bar-padding',
+                description: 'Padding of status bar'
+            },
+            {
+                name: 'filemanager.statusBar.fontSize',
+                token: 'filemanager.status.bar.font.size',
+                variable: '--p-filemanager-status-bar-font-size',
+                description: 'Font size of status bar'
+            },
+            {
+                name: 'filemanager.statusBar.gap',
+                token: 'filemanager.status.bar.gap',
+                variable: '--p-filemanager-status-bar-gap',
+                description: 'Gap of status bar'
+            },
+            {
+                name: 'filemanager.upload.barHeight',
+                token: 'filemanager.upload.bar.height',
+                variable: '--p-filemanager-upload-bar-height',
+                description: 'Height of the progress bar of upload'
+            },
+            {
+                name: 'filemanager.upload.barBackground',
+                token: 'filemanager.upload.bar.background',
+                variable: '--p-filemanager-upload-bar-background',
+                description: 'Background of the progress bar of upload'
+            },
+            {
+                name: 'filemanager.upload.barValueBackground',
+                token: 'filemanager.upload.bar.value.background',
+                variable: '--p-filemanager-upload-bar-value-background',
+                description: 'Background of the value of the progress bar of upload'
+            },
+            {
+                name: 'filemanager.error.color',
+                token: 'filemanager.error.color',
+                variable: '--p-filemanager-error-color',
+                description: 'Text color of the errors'
             }
         ]
     },

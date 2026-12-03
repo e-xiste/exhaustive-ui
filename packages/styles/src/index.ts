@@ -105,6 +105,9 @@ export * as FieldsetStyle from '@exhaustive-ui/styles/fieldset';
 // FileInput
 export * as FileInputStyle from '@exhaustive-ui/styles/fileinput';
 
+// FileManager
+export * as FileManagerStyle from '@exhaustive-ui/styles/filemanager';
+
 // FileUpload
 export * as FileUploadStyle from '@exhaustive-ui/styles/fileupload';
 

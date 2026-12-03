@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'filemanager',
+        name: 'FileManager',
+        route: '/filemanager',
+        since: '22.16',
+        summary: 'A file explorer for your own backend: folder tree, details, list and grid views, drag and drop, uploads with progress and full keyboard support.'
+    },
+    {
         id: 'sparkline',
         name: 'Sparkline',
         route: '/sparkline',

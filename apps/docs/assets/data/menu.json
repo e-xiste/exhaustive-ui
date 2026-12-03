@@ -454,6 +454,10 @@
                             "routerLink": "/fileinput"
                         },
                         {
+                            "name": "FileManager",
+                            "routerLink": "/filemanager"
+                        },
+                        {
                             "name": "Upload",
                             "routerLink": "/fileupload"
                         }

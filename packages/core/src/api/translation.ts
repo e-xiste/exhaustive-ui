@@ -83,6 +83,10 @@ export interface Translation {
      * Messages of the validation errors shown by FormField, by error key (required, email, minlength...), with {param} placeholders.
      */
     formErrors?: { [key: string]: string };
+    /**
+     * Texts of FileManager, by key of `FileManagerLabels` (newFolder, emptyFolder, deleteMessage...), with {0} placeholders; missing keys fall back to English.
+     */
+    fileManager?: { [key: string]: string };
 }
 /**
  * Texts of the date range presets. `{0}` and `{1}` are replaced by the first and the last day, `{2}` by the label of the preset.
