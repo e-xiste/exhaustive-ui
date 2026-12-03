@@ -47,6 +47,7 @@ import iftalabel from '@exhaustive-ui/themes/aura/iftalabel';
 import image from '@exhaustive-ui/themes/aura/image';
 import imagecompare from '@exhaustive-ui/themes/aura/imagecompare';
 import imagecropper from '@exhaustive-ui/themes/aura/imagecropper';
+import imageeditor from '@exhaustive-ui/themes/aura/imageeditor';
 import inlinemessage from '@exhaustive-ui/themes/aura/inlinemessage';
 import inplace from '@exhaustive-ui/themes/aura/inplace';
 import inputchips from '@exhaustive-ui/themes/aura/inputchips';
@@ -167,6 +168,7 @@ export default {
         image,
         imagecompare,
         imagecropper,
+        imageeditor,
         inlinemessage,
         inplace,
         inputchips,

@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'imageeditor',
+        name: 'ImageEditor',
+        route: '/imageeditor',
+        since: '22.16',
+        summary: 'Edit photos in the browser: crop, rotate, resize, color adjustments, filters and annotations, with undo and redo, keyboard and touch support, and the result as a Blob.'
+    },
+    {
         id: 'sparkline',
         name: 'Sparkline',
         route: '/sparkline',
