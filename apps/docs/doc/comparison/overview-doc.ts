@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
     template: `
         <app-docsectiontext>
             <p>
-                Last checked on 2026-12-02. ExhaustiveUI is our project, so read this page with that in mind: the facts link to their source, and the section on when another library suits you better is meant seriously. If something is wrong or out of
+                Last checked on 2026-12-03. ExhaustiveUI is our project, so read this page with that in mind: the facts link to their source, and the section on when another library suits you better is meant seriously. If something is wrong or out of
                 date,
                 <a href="https://github.com/e-xiste/exhaustive-ui/issues" target="_blank" rel="noopener noreferrer" class="doc-link">open an issue</a>.
             </p>
@@ -26,7 +26,7 @@ import { Component } from '@angular/core';
                     <tbody>
                         <tr>
                             <th scope="row">Version</th>
-                            <td>22.15.0</td>
+                            <td>22.16.0</td>
                             <td>22.1.6</td>
                             <td>2.2.0</td>
                             <td>22.3.2</td>
