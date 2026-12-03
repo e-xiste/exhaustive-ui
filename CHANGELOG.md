@@ -4,6 +4,22 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **select:** in lazy mode the filter is sent to the server instead of filtering the loaded options on the client: `SelectLazyLoadEvent` has a new `filter` field (null when nothing is typed), and a change of the filter, typed or by `filterValue`, emits one `onLazyLoad` for the first page with the new filter. Every request asks for at least a whole page, even when the previous results were shorter, and a request equal to the last one, such as the scroller's repeat of it once the data arrives, is not emitted again.
+- **select:** new `lazySelectedOption` input: in lazy mode, the option of the model value as a full object, shown and passed to the `selecteditem` template while the page holding it is not loaded, such as a value restored from a saved record. It only describes the value: one whose value differs from the model is ignored, and it never changes the selection.
+- **multiselect:** in lazy mode the filter is sent to the server instead of filtering the loaded options on the client: `MultiSelectLazyLoadEvent` has a new `filter` field, with the same requests as Select: one for the first page on a filter change, at least a whole page each, and none repeated.
+- **multiselect:** new `lazySelectedOptions` input: in lazy mode, the options of the model values as full objects, shown and passed to the `selecteditems` template while the pages holding them are not loaded. Options whose value is not in the model are ignored, and it never changes the selection.
+
+### Bug Fixes
+
+- **select:** in lazy mode the label of the value is kept once the page holding its option is replaced by another page or filter, a value whose option is not known shows that one value is selected (the `selectionMessage` translation, as MultiSelect) instead of the placeholder, and the option of a previous value is no longer shown for a new value that is not loaded.
+- **select:** the options of a lazy list that are not loaded yet no longer throw with `optionGroupLabel` set.
+- **multiselect:** in lazy mode the labels of the values are kept once the pages holding their options are replaced, and when a value has no known option the field shows the number of values selected (`selectedItemsLabel`), as with chips, instead of leaving it out; the options seen while that number is shown are remembered too.
+- **multiselect:** in lazy mode the header checkbox toggles the loaded options: it is checked once all of them are selected, whatever is not loaded, and selecting or unselecting all keeps the values whose option is not loaded. Its `partialSelected` counts the model values, and the options kept for the `selecteditems` template are no longer emptied after toggling all.
+
 ## 22.16.1 (2026-12-04)
 
 ### Bug Fixes

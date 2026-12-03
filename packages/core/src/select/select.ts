@@ -22,7 +22,8 @@ import {
     viewChild,
     contentChild,
     contentChildren,
-    output
+    output,
+    untracked
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -41,7 +42,7 @@ import { InputIcon } from '@exhaustive-ui/core/inputicon';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { Overlay } from '@exhaustive-ui/core/overlay';
 import { Ripple } from '@exhaustive-ui/core/ripple';
-import { Scroller } from '@exhaustive-ui/core/scroller';
+import { Scroller, ScrollerLazyLoadEvent } from '@exhaustive-ui/core/scroller';
 import { Tooltip } from '@exhaustive-ui/core/tooltip';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
 import type { IconValue } from '@exhaustive-ui/core/types/icon';
@@ -388,7 +389,7 @@ export class SelectItem extends BaseComponent {
                                 [itemSize]="virtualScrollItemSize()"
                                 [autoSize]="true"
                                 [lazy]="lazy()"
-                                (onLazyLoad)="onLazyLoad.emit($event)"
+                                (onLazyLoad)="onScrollerLazyLoad($event)"
                                 [options]="virtualScrollOptions()"
                                 [pt]="ptm('virtualScroller')"
                             >
@@ -733,6 +734,11 @@ export class Select extends BaseInput<SelectPassThrough> {
      */
     filterValue = input<string | undefined | null>(null);
     /**
+     * In lazy mode, the option of the model value as a full option object, for when the page holding it is not loaded. It is shown, and passed to the selecteditem template, only while the option is not among the loaded options and its value equals the model value: it never changes the selection.
+     * @group Props
+     */
+    lazySelectedOption = input<any>(undefined);
+    /**
      * An array of objects to display as the available options.
      * @group Props
      */
@@ -1019,6 +1025,12 @@ export class Select extends BaseInput<SelectPassThrough> {
 
     _filterValue = linkedSignal<any>(() => this.filterValue());
 
+    lazyLoadRequest = linkedSignal<string | null, SelectLazyLoadEvent | null>({
+        source: () => this._filterValue() || null,
+        computation: (filter, previous) => (previous?.value ? { first: 0, last: untracked(() => this.lazyPageSize()), filter } : null),
+        equal: deepEquals
+    });
+
     searchValue = signal<Nullable<string>>(undefined);
 
     searchTimeout = signal<any>(undefined);
@@ -1057,7 +1069,7 @@ export class Select extends BaseInput<SelectPassThrough> {
     visibleOptions = computed(() => {
         const options = this.getAllVisibleAndNonVisibleOptions();
 
-        if (this._filterValue()) {
+        if (this._filterValue() && !this.lazy()) {
             const _filterBy = this.filterBy() || this.optionLabel();
 
             const filteredOptions =
@@ -1094,6 +1106,9 @@ export class Select extends BaseInput<SelectPassThrough> {
     });
 
     label = computed(() => {
+        // read on every pass: selectedOption only remembers an option it was computed with while that option was loaded
+        const lazySelectedOption = this.lazy() ? this.selectedOption() : undefined;
+
         // use  getAllVisibleAndNonVisibleOptions verses just visible options
         // this will find the selected option whether or not the user is currently filtering  because the filtered (i.e. visible) options, are a subset of all the options
         const options = this.getAllVisibleAndNonVisibleOptions();
@@ -1110,12 +1125,20 @@ export class Select extends BaseInput<SelectPassThrough> {
             return this.getOptionLabel(selectedOption);
         }
 
+        if (this.lazy() && this.modelValue() != null) {
+            if (this.isOptionValueEqualsModelValue(lazySelectedOption)) {
+                return this.getOptionLabel(lazySelectedOption);
+            }
+            // the label of the value is unknown: tell that one is selected, as MultiSelect does
+            return this.translation()[TranslationKeys.SELECTION_MESSAGE].replace('{0}', '1');
+        }
+
         return this._placeholder() || 'p-emptylabel';
     });
 
-    selectedOption = linkedSignal<{ modelValue: any; visibleOptions: any[] }, any>({
-        source: () => ({ modelValue: this.modelValue(), visibleOptions: this.visibleOptions() }),
-        computation: ({ modelValue, visibleOptions }, previous) => {
+    selectedOption = linkedSignal<{ modelValue: any; visibleOptions: any[]; lazy: boolean; lazySelectedOption: any }, any>({
+        source: () => ({ modelValue: this.modelValue(), visibleOptions: this.visibleOptions(), lazy: this.lazy(), lazySelectedOption: this.lazySelectedOption() }),
+        computation: ({ modelValue, visibleOptions, lazy, lazySelectedOption }, previous) => {
             let selectedOption = previous?.value;
 
             if (visibleOptions && isNotEmpty(visibleOptions)) {
@@ -1137,12 +1160,20 @@ export class Select extends BaseInput<SelectPassThrough> {
                 selectedOption = null;
             }
 
+            if (lazy && modelValue != null && !this.isOptionValueEqualsModelValue(selectedOption)) {
+                selectedOption = this.isOptionValueEqualsModelValue(lazySelectedOption) ? lazySelectedOption : null;
+            }
+
             return selectedOption;
         }
     });
 
     constructor() {
         super();
+        effect(() => {
+            const request = this.lazyLoadRequest();
+            untracked(() => request && this.lazy() && this.onLazyLoad.emit(request));
+        });
         effect(() => {
             if (this.modelValue() !== undefined && this.editable()) {
                 this.updateEditableLabel();
@@ -1743,7 +1774,7 @@ export class Select extends BaseInput<SelectPassThrough> {
     }
 
     isOptionGroup(option) {
-        return this.optionGroupLabel() !== undefined && this.optionGroupLabel() !== null && option.optionGroup !== undefined && option.optionGroup !== null && option.group;
+        return this.optionGroupLabel() !== undefined && this.optionGroupLabel() !== null && option?.optionGroup !== undefined && option?.optionGroup !== null && option.group;
     }
 
     onArrowUpKey(event: KeyboardEvent, pressedInInputText: boolean = false) {
@@ -1962,6 +1993,21 @@ export class Select extends BaseInput<SelectPassThrough> {
 
     isOptionMatched(option) {
         return this.isValidOption(option) && this.getOptionLabel(option).toString().toLocaleLowerCase(this.filterLocale()).startsWith(this.searchValue()?.toLocaleLowerCase(this.filterLocale()));
+    }
+
+    onScrollerLazyLoad({ first, last }: ScrollerLazyLoadEvent) {
+        this.lazyLoadRequest.set({ first, last: Math.max(last, first + this.lazyPageSize()), filter: this._filterValue() || null });
+    }
+
+    private lazyPageSize(): number {
+        const scroller = this.scroller();
+        const scrollHeight = this.scrollHeight();
+        const itemSize = this.virtualScrollItemSize();
+        const numItemsInViewport = scrollHeight?.endsWith('px') && itemSize ? Math.ceil(parseFloat(scrollHeight) / itemSize) : Number(scroller?.numItemsInViewport()) || 0;
+
+        const size = numItemsInViewport ? numItemsInViewport + 2 * Math.ceil(numItemsInViewport / 2) : 20;
+        const step = scroller?._step();
+        return step ? Math.ceil(size / step) * step : size;
     }
 
     onFilterInputChange(event: Event | any): void {
