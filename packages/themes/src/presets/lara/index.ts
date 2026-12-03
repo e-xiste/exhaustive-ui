@@ -35,6 +35,7 @@ import drawer from '@exhaustive-ui/themes/lara/drawer';
 import editor from '@exhaustive-ui/themes/lara/editor';
 import fieldset from '@exhaustive-ui/themes/lara/fieldset';
 import fileinput from '@exhaustive-ui/themes/lara/fileinput';
+import filemanager from '@exhaustive-ui/themes/lara/filemanager';
 import fileupload from '@exhaustive-ui/themes/lara/fileupload';
 import filterbuilder from '@exhaustive-ui/themes/lara/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/lara/floatlabel';
@@ -156,6 +157,7 @@ export default {
         editor,
         fieldset,
         fileinput,
+        filemanager,
         fileupload,
         filterbuilder,
         iftalabel,

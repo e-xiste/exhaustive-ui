@@ -38,6 +38,7 @@ import type { DrawerDesignTokens } from './drawer';
 import type { EditorDesignTokens } from './editor';
 import type { FieldsetDesignTokens } from './fieldset';
 import type { FileInputDesignTokens } from './fileinput';
+import type { FileManagerDesignTokens } from './filemanager';
 import type { FileUploadDesignTokens } from './fileupload';
 import type { FilterBuilderDesignTokens } from './filterbuilder';
 import type { FloatLabelDesignTokens } from './floatlabel';
@@ -195,6 +196,7 @@ export interface ComponentsDesignTokens {
     editor?: EditorDesignTokens;
     fieldset?: FieldsetDesignTokens;
     fileinput?: FileInputDesignTokens;
+    filemanager?: FileManagerDesignTokens;
     fileupload?: FileUploadDesignTokens;
     filterbuilder?: FilterBuilderDesignTokens;
     floatlabel?: FloatLabelDesignTokens;

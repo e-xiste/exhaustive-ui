@@ -35,6 +35,7 @@ import drawer from '@exhaustive-ui/themes/material/drawer';
 import editor from '@exhaustive-ui/themes/material/editor';
 import fieldset from '@exhaustive-ui/themes/material/fieldset';
 import fileinput from '@exhaustive-ui/themes/material/fileinput';
+import filemanager from '@exhaustive-ui/themes/material/filemanager';
 import fileupload from '@exhaustive-ui/themes/material/fileupload';
 import filterbuilder from '@exhaustive-ui/themes/material/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/material/floatlabel';
@@ -156,6 +157,7 @@ export default {
         editor,
         fieldset,
         fileinput,
+        filemanager,
         fileupload,
         filterbuilder,
         iftalabel,

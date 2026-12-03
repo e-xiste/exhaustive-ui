@@ -123,6 +123,7 @@ export class RoadmapDemo {
                     'DateRangePicker, a new date range picker with two months side by side, presets such as Today, Last 7 days or Last month, typed ranges and announcements of the selected range',
                     'PdfViewer, a new PDF reader built on pdf.js, an optional dependency, with lazily drawn pages, selectable and searchable text, zoom, rotation, protected files and an accessible toolbar',
                     'ImageEditor, a dependency-free photo editor with crop, rotation, resize, adjustments, filters and annotations, non-destructive edits with undo and redo, and a keyboard operable toolbar',
+                    'FileManager, a file explorer bound to your own backend through a provider, with a folder tree, details, list and grid views, drag and drop, uploads and full keyboard support',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

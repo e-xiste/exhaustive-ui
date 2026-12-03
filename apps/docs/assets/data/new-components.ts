@@ -16,6 +16,13 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'Edit photos in the browser: crop, rotate, resize, color adjustments, filters and annotations, with undo and redo, keyboard and touch support, and the result as a Blob.'
     },
     {
+        id: 'filemanager',
+        name: 'FileManager',
+        route: '/filemanager',
+        since: '22.16',
+        summary: 'A file explorer for your own backend: folder tree, details, list and grid views, drag and drop, uploads with progress and full keyboard support.'
+    },
+    {
         id: 'sparkline',
         name: 'Sparkline',
         route: '/sparkline',

@@ -103,6 +103,8 @@ const SELECTOR_TO_MODULE = {
     'p-editor': 'EditorModule',
     'p-fieldset': 'FieldsetModule',
     'p-file-input': 'FileInputModule',
+    'p-file-manager': 'FileManagerModule',
+    'p-filemanager': 'FileManagerModule',
     'p-file-upload': 'FileUploadModule',
     'p-filter-builder': 'FilterBuilderModule',
     'p-filterbuilder': 'FilterBuilderModule',
