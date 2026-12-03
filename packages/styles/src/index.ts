@@ -117,8 +117,14 @@ export * as FilterBuilderStyle from '@exhaustive-ui/styles/filterbuilder';
 // FloatLabel
 export * as FloatLabelStyle from '@exhaustive-ui/styles/floatlabel';
 
+// FormBuilder
+export * as FormBuilderStyle from '@exhaustive-ui/styles/formbuilder';
+
 // FormField
 export * as FormFieldStyle from '@exhaustive-ui/styles/formfield';
+
+// FormRenderer
+export * as FormRendererStyle from '@exhaustive-ui/styles/formrenderer';
 
 // Galleria
 export * as GalleriaStyle from '@exhaustive-ui/styles/galleria';

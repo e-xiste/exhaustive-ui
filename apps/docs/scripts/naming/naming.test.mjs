@@ -11,7 +11,7 @@ const srcDir = path.join(root, 'packages/core/src');
 const docsDir = path.join(root, 'apps/docs');
 
 // Classes whose name is not the public name of the component
-const PUBLIC_NAMES = { UIChart: 'Chart', UIMap: 'Map', UIFormField: 'FormField', UITreeNode: 'TreeNode', TTSortIcon: 'TreeTableSortIcon', TTCheckbox: 'TreeTableCheckbox', TTHeaderCheckbox: 'TreeTableHeaderCheckbox' };
+const PUBLIC_NAMES = { UIChart: 'Chart', UIMap: 'Map', UIFormField: 'FormField', UIFormBuilder: 'FormBuilder', UITreeNode: 'TreeNode', TTSortIcon: 'TreeTableSortIcon', TTCheckbox: 'TreeTableCheckbox', TTHeaderCheckbox: 'TreeTableHeaderCheckbox' };
 
 const kebab = (name) =>
     'p-' +

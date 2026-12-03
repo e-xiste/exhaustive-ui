@@ -91,6 +91,14 @@ export interface Translation {
      * Texts of FileManager, by key of `FileManagerLabels` (newFolder, emptyFolder, deleteMessage...), with {0} placeholders; missing keys fall back to English.
      */
     fileManager?: { [key: string]: string };
+    /**
+     * Texts of FormRenderer; missing keys fall back to English.
+     */
+    formRenderer?: FormRendererTranslation;
+    /**
+     * Texts of FormBuilder; missing keys fall back to English.
+     */
+    formBuilder?: { [key: string]: string };
 }
 /**
  * Texts of the date range presets. `{0}` and `{1}` are replaced by the first and the last day, `{2}` by the label of the preset.
@@ -220,4 +228,25 @@ export interface Aria {
     smartTextareaHint?: string;
     smartPaste?: string;
     smartPasteFilled?: string;
+}
+/**
+ * Texts of FormRenderer. `{0}`, `{1}` and `{2}` are replaced as described in FormRendererLabels.
+ * @group Interface
+ */
+export interface FormRendererTranslation {
+    submit?: string;
+    reset?: string;
+    previous?: string;
+    next?: string;
+    stepsLabel?: string;
+    stepMessage?: string;
+    errorSummaryTitle?: string;
+    errorsMessage?: string;
+    addItem?: string;
+    removeItem?: string;
+    itemLabel?: string;
+    itemAddedMessage?: string;
+    itemRemovedMessage?: string;
+    loading?: string;
+    resetMessage?: string;
 }

@@ -47,7 +47,9 @@ export interface Tokens {
     fileupload: TokenMetaData;
     filterbuilder: TokenMetaData;
     floatlabel: TokenMetaData;
+    formbuilder: TokenMetaData;
     formfield: TokenMetaData;
+    formrenderer: TokenMetaData;
     galleria: TokenMetaData;
     gauge: TokenMetaData;
     iconfield: TokenMetaData;
@@ -8894,6 +8896,191 @@ export default {
             }
         ]
     },
+    formbuilder: {
+        description: 'FormBuilder Design Tokens',
+        tokens: [
+            {
+                name: 'formbuilder.root.color',
+                token: 'formbuilder.root.color',
+                variable: '--p-formbuilder-root-color',
+                description: 'Text color of root'
+            },
+            {
+                name: 'formbuilder.root.gap',
+                token: 'formbuilder.root.gap',
+                variable: '--p-formbuilder-root-gap',
+                description: 'Gap between the toolbar and the panels'
+            },
+            {
+                name: 'formbuilder.toolbar.gap',
+                token: 'formbuilder.toolbar.gap',
+                variable: '--p-formbuilder-toolbar-gap',
+                description: 'Gap between the buttons of the toolbar'
+            },
+            {
+                name: 'formbuilder.panel.background',
+                token: 'formbuilder.panel.background',
+                variable: '--p-formbuilder-panel-background',
+                description: 'Background of the palette, the canvas and the properties'
+            },
+            {
+                name: 'formbuilder.panel.borderColor',
+                token: 'formbuilder.panel.border.color',
+                variable: '--p-formbuilder-panel-border-color',
+                description: 'Border color of a panel'
+            },
+            {
+                name: 'formbuilder.panel.borderRadius',
+                token: 'formbuilder.panel.border.radius',
+                variable: '--p-formbuilder-panel-border-radius',
+                description: 'Border radius of a panel'
+            },
+            {
+                name: 'formbuilder.panel.padding',
+                token: 'formbuilder.panel.padding',
+                variable: '--p-formbuilder-panel-padding',
+                description: 'Padding of a panel'
+            },
+            {
+                name: 'formbuilder.panel.gap',
+                token: 'formbuilder.panel.gap',
+                variable: '--p-formbuilder-panel-gap',
+                description: 'Gap between the items of a panel'
+            },
+            {
+                name: 'formbuilder.panelTitle.fontSize',
+                token: 'formbuilder.panel.title.font.size',
+                variable: '--p-formbuilder-panel-title-font-size',
+                description: 'Font size of the title of a panel'
+            },
+            {
+                name: 'formbuilder.panelTitle.fontWeight',
+                token: 'formbuilder.panel.title.font.weight',
+                variable: '--p-formbuilder-panel-title-font-weight',
+                description: 'Font weight of the title of a panel'
+            },
+            {
+                name: 'formbuilder.panelTitle.color',
+                token: 'formbuilder.panel.title.color',
+                variable: '--p-formbuilder-panel-title-color',
+                description: 'Color of the title of a panel'
+            },
+            {
+                name: 'formbuilder.paletteItem.background',
+                token: 'formbuilder.palette.item.background',
+                variable: '--p-formbuilder-palette-item-background',
+                description: 'Background of an item of the palette'
+            },
+            {
+                name: 'formbuilder.paletteItem.hoverBackground',
+                token: 'formbuilder.palette.item.hover.background',
+                variable: '--p-formbuilder-palette-item-hover-background',
+                description: 'Background of an item of the palette on hover'
+            },
+            {
+                name: 'formbuilder.paletteItem.borderColor',
+                token: 'formbuilder.palette.item.border.color',
+                variable: '--p-formbuilder-palette-item-border-color',
+                description: 'Border color of an item of the palette'
+            },
+            {
+                name: 'formbuilder.paletteItem.borderRadius',
+                token: 'formbuilder.palette.item.border.radius',
+                variable: '--p-formbuilder-palette-item-border-radius',
+                description: 'Border radius of an item of the palette'
+            },
+            {
+                name: 'formbuilder.paletteItem.padding',
+                token: 'formbuilder.palette.item.padding',
+                variable: '--p-formbuilder-palette-item-padding',
+                description: 'Padding of an item of the palette'
+            },
+            {
+                name: 'formbuilder.paletteItem.color',
+                token: 'formbuilder.palette.item.color',
+                variable: '--p-formbuilder-palette-item-color',
+                description: 'Text color of an item of the palette'
+            },
+            {
+                name: 'formbuilder.canvas.background',
+                token: 'formbuilder.canvas.background',
+                variable: '--p-formbuilder-canvas-background',
+                description: 'Background of the canvas'
+            },
+            {
+                name: 'formbuilder.canvas.minHeight',
+                token: 'formbuilder.canvas.min.height',
+                variable: '--p-formbuilder-canvas-min-height',
+                description: 'Minimum height of the canvas'
+            },
+            {
+                name: 'formbuilder.canvasField.background',
+                token: 'formbuilder.canvas.field.background',
+                variable: '--p-formbuilder-canvas-field-background',
+                description: 'Background of a field of the canvas'
+            },
+            {
+                name: 'formbuilder.canvasField.borderColor',
+                token: 'formbuilder.canvas.field.border.color',
+                variable: '--p-formbuilder-canvas-field-border-color',
+                description: 'Border color of a field of the canvas'
+            },
+            {
+                name: 'formbuilder.canvasField.hoverBorderColor',
+                token: 'formbuilder.canvas.field.hover.border.color',
+                variable: '--p-formbuilder-canvas-field-hover-border-color',
+                description: 'Border color of a field of the canvas on hover'
+            },
+            {
+                name: 'formbuilder.canvasField.selectedBorderColor',
+                token: 'formbuilder.canvas.field.selected.border.color',
+                variable: '--p-formbuilder-canvas-field-selected-border-color',
+                description: 'Border color of the selected field'
+            },
+            {
+                name: 'formbuilder.canvasField.borderRadius',
+                token: 'formbuilder.canvas.field.border.radius',
+                variable: '--p-formbuilder-canvas-field-border-radius',
+                description: 'Border radius of a field of the canvas'
+            },
+            {
+                name: 'formbuilder.canvasField.padding',
+                token: 'formbuilder.canvas.field.padding',
+                variable: '--p-formbuilder-canvas-field-padding',
+                description: 'Padding of a field of the canvas'
+            },
+            {
+                name: 'formbuilder.canvasField.gap',
+                token: 'formbuilder.canvas.field.gap',
+                variable: '--p-formbuilder-canvas-field-gap',
+                description: 'Gap between the parts of a field of the canvas'
+            },
+            {
+                name: 'formbuilder.placeholder.borderColor',
+                token: 'formbuilder.placeholder.border.color',
+                variable: '--p-formbuilder-placeholder-border-color',
+                description: 'Border color of the drop placeholder'
+            },
+            {
+                name: 'formbuilder.placeholder.background',
+                token: 'formbuilder.placeholder.background',
+                variable: '--p-formbuilder-placeholder-background',
+                description: 'Background of the drop placeholder'
+            },
+            {
+                name: 'formbuilder.emptyMessage.color',
+                token: 'formbuilder.empty.message.color',
+                variable: '--p-formbuilder-empty-message-color',
+                description: 'Color of the empty message'
+            },
+            {
+                name: 'formbuilder.emptyMessage.padding',
+                token: 'formbuilder.empty.message.padding',
+                variable: '--p-formbuilder-empty-message-padding',
+                description: 'Padding of the empty message'
+            }
+        ]
+    },
     formfield: {
         description: 'FormField Design Tokens',
         tokens: [
@@ -9046,6 +9233,179 @@ export default {
                 token: 'formfield.invalid.border.color',
                 variable: '--p-formfield-invalid-border-color',
                 description: 'Border color of the controls while an error is shown'
+            }
+        ]
+    },
+    formrenderer: {
+        description: 'FormRenderer Design Tokens',
+        tokens: [
+            {
+                name: 'formrenderer.root.color',
+                token: 'formrenderer.root.color',
+                variable: '--p-formrenderer-root-color',
+                description: 'Text color of root'
+            },
+            {
+                name: 'formrenderer.root.gap',
+                token: 'formrenderer.root.gap',
+                variable: '--p-formrenderer-root-gap',
+                description: 'Gap between the parts of the form'
+            },
+            {
+                name: 'formrenderer.title.fontSize',
+                token: 'formrenderer.title.font.size',
+                variable: '--p-formrenderer-title-font-size',
+                description: 'Font size of the title'
+            },
+            {
+                name: 'formrenderer.title.fontWeight',
+                token: 'formrenderer.title.font.weight',
+                variable: '--p-formrenderer-title-font-weight',
+                description: 'Font weight of the title'
+            },
+            {
+                name: 'formrenderer.description.color',
+                token: 'formrenderer.description.color',
+                variable: '--p-formrenderer-description-color',
+                description: 'Color of the description'
+            },
+            {
+                name: 'formrenderer.section.background',
+                token: 'formrenderer.section.background',
+                variable: '--p-formrenderer-section-background',
+                description: 'Background of a section'
+            },
+            {
+                name: 'formrenderer.section.borderColor',
+                token: 'formrenderer.section.border.color',
+                variable: '--p-formrenderer-section-border-color',
+                description: 'Border color of a section'
+            },
+            {
+                name: 'formrenderer.section.borderRadius',
+                token: 'formrenderer.section.border.radius',
+                variable: '--p-formrenderer-section-border-radius',
+                description: 'Border radius of a section'
+            },
+            {
+                name: 'formrenderer.section.padding',
+                token: 'formrenderer.section.padding',
+                variable: '--p-formrenderer-section-padding',
+                description: 'Padding of a section'
+            },
+            {
+                name: 'formrenderer.legend.padding',
+                token: 'formrenderer.legend.padding',
+                variable: '--p-formrenderer-legend-padding',
+                description: 'Padding of a legend'
+            },
+            {
+                name: 'formrenderer.legend.fontSize',
+                token: 'formrenderer.legend.font.size',
+                variable: '--p-formrenderer-legend-font-size',
+                description: 'Font size of a legend'
+            },
+            {
+                name: 'formrenderer.legend.fontWeight',
+                token: 'formrenderer.legend.font.weight',
+                variable: '--p-formrenderer-legend-font-weight',
+                description: 'Font weight of a legend'
+            },
+            {
+                name: 'formrenderer.legend.color',
+                token: 'formrenderer.legend.color',
+                variable: '--p-formrenderer-legend-color',
+                description: 'Color of a legend'
+            },
+            {
+                name: 'formrenderer.grid.columnGap',
+                token: 'formrenderer.grid.column.gap',
+                variable: '--p-formrenderer-grid-column-gap',
+                description: 'Gap between the columns of the grid'
+            },
+            {
+                name: 'formrenderer.grid.rowGap',
+                token: 'formrenderer.grid.row.gap',
+                variable: '--p-formrenderer-grid-row-gap',
+                description: 'Gap between the rows of the grid'
+            },
+            {
+                name: 'formrenderer.arrayItem.background',
+                token: 'formrenderer.array.item.background',
+                variable: '--p-formrenderer-array-item-background',
+                description: 'Background of an item of a repeatable group'
+            },
+            {
+                name: 'formrenderer.arrayItem.borderColor',
+                token: 'formrenderer.array.item.border.color',
+                variable: '--p-formrenderer-array-item-border-color',
+                description: 'Border color of an item of a repeatable group'
+            },
+            {
+                name: 'formrenderer.arrayItem.borderRadius',
+                token: 'formrenderer.array.item.border.radius',
+                variable: '--p-formrenderer-array-item-border-radius',
+                description: 'Border radius of an item of a repeatable group'
+            },
+            {
+                name: 'formrenderer.arrayItem.padding',
+                token: 'formrenderer.array.item.padding',
+                variable: '--p-formrenderer-array-item-padding',
+                description: 'Padding of an item of a repeatable group'
+            },
+            {
+                name: 'formrenderer.option.gap',
+                token: 'formrenderer.option.gap',
+                variable: '--p-formrenderer-option-gap',
+                description: 'Gap between the options of a radio field and beside a checkbox'
+            },
+            {
+                name: 'formrenderer.error.color',
+                token: 'formrenderer.error.color',
+                variable: '--p-formrenderer-error-color',
+                description: 'Color of the errors of a repeatable group and of the required marker'
+            },
+            {
+                name: 'formrenderer.error.fontSize',
+                token: 'formrenderer.error.font.size',
+                variable: '--p-formrenderer-error-font-size',
+                description: 'Font size of the errors of a repeatable group'
+            },
+            {
+                name: 'formrenderer.errorSummary.background',
+                token: 'formrenderer.error.summary.background',
+                variable: '--p-formrenderer-error-summary-background',
+                description: 'Background of the error summary'
+            },
+            {
+                name: 'formrenderer.errorSummary.borderColor',
+                token: 'formrenderer.error.summary.border.color',
+                variable: '--p-formrenderer-error-summary-border-color',
+                description: 'Border color of the error summary'
+            },
+            {
+                name: 'formrenderer.errorSummary.borderRadius',
+                token: 'formrenderer.error.summary.border.radius',
+                variable: '--p-formrenderer-error-summary-border-radius',
+                description: 'Border radius of the error summary'
+            },
+            {
+                name: 'formrenderer.errorSummary.color',
+                token: 'formrenderer.error.summary.color',
+                variable: '--p-formrenderer-error-summary-color',
+                description: 'Text color of the error summary'
+            },
+            {
+                name: 'formrenderer.errorSummary.padding',
+                token: 'formrenderer.error.summary.padding',
+                variable: '--p-formrenderer-error-summary-padding',
+                description: 'Padding of the error summary'
+            },
+            {
+                name: 'formrenderer.actions.gap',
+                token: 'formrenderer.actions.gap',
+                variable: '--p-formrenderer-actions-gap',
+                description: 'Gap between the buttons of the form'
             }
         ]
     },

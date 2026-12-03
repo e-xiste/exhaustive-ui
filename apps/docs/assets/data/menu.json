@@ -157,8 +157,16 @@
                             "routerLink": "/floatlabel"
                         },
                         {
+                            "name": "FormBuilder",
+                            "routerLink": "/formbuilder"
+                        },
+                        {
                             "name": "FormField",
                             "routerLink": "/formfield"
+                        },
+                        {
+                            "name": "FormRenderer",
+                            "routerLink": "/formrenderer"
                         },
                         {
                             "name": "IconField",

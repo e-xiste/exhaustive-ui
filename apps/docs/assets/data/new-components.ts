@@ -44,6 +44,20 @@ export const NEW_COMPONENTS: NewComponent[] = [
         summary: 'Ghost-text sentence completion in a textarea from a role, a context and phrases, accepted with Tab, with IME support and screen reader announcements.'
     },
     {
+        id: 'formbuilder',
+        name: 'FormBuilder',
+        route: '/formbuilder',
+        since: '22.16',
+        summary: 'A visual form editor: a palette of field types, drag and drop or keyboard reordering, properties, validation and conditions, steps, undo and JSON export.'
+    },
+    {
+        id: 'formrenderer',
+        name: 'FormRenderer',
+        route: '/formrenderer',
+        since: '22.16',
+        summary: 'Forms from a plain JSON schema: every library control inside FormField, validation, conditional fields, sections, columns, steps and repeatable groups.'
+    },
+    {
         id: 'sparkline',
         name: 'Sparkline',
         route: '/sparkline',

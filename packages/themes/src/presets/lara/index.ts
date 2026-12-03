@@ -39,7 +39,9 @@ import filemanager from '@exhaustive-ui/themes/lara/filemanager';
 import fileupload from '@exhaustive-ui/themes/lara/fileupload';
 import filterbuilder from '@exhaustive-ui/themes/lara/filterbuilder';
 import floatlabel from '@exhaustive-ui/themes/lara/floatlabel';
+import formbuilder from '@exhaustive-ui/themes/lara/formbuilder';
 import formfield from '@exhaustive-ui/themes/lara/formfield';
+import formrenderer from '@exhaustive-ui/themes/lara/formrenderer';
 import galleria from '@exhaustive-ui/themes/lara/galleria';
 import gauge from '@exhaustive-ui/themes/lara/gauge';
 import iconfield from '@exhaustive-ui/themes/lara/iconfield';
@@ -165,7 +167,9 @@ export default {
         filterbuilder,
         iftalabel,
         floatlabel,
+        formbuilder,
         formfield,
+        formrenderer,
         galleria,
         gauge,
         iconfield,
