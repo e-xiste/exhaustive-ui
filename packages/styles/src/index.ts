@@ -138,6 +138,9 @@ export * as ImageCompareStyle from '@exhaustive-ui/styles/imagecompare';
 // ImageCropper
 export * as ImageCropperStyle from '@exhaustive-ui/styles/imagecropper';
 
+// ImageEditor
+export * as ImageEditorStyle from '@exhaustive-ui/styles/imageeditor';
+
 // InlineMessage
 export * as InlineMessageStyle from '@exhaustive-ui/styles/inlinemessage';
 

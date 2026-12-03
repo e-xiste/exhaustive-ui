@@ -46,6 +46,7 @@ import iftalabel from '@exhaustive-ui/themes/nora/iftalabel';
 import image from '@exhaustive-ui/themes/nora/image';
 import imagecompare from '@exhaustive-ui/themes/nora/imagecompare';
 import imagecropper from '@exhaustive-ui/themes/nora/imagecropper';
+import imageeditor from '@exhaustive-ui/themes/nora/imageeditor';
 import inlinemessage from '@exhaustive-ui/themes/nora/inlinemessage';
 import inplace from '@exhaustive-ui/themes/nora/inplace';
 import inputchips from '@exhaustive-ui/themes/nora/inputchips';
@@ -166,6 +167,7 @@ export default {
         image,
         imagecompare,
         imagecropper,
+        imageeditor,
         inlinemessage,
         inplace,
         inputchips,

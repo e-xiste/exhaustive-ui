@@ -46,6 +46,7 @@ import iftalabel from '@exhaustive-ui/themes/lara/iftalabel';
 import image from '@exhaustive-ui/themes/lara/image';
 import imagecompare from '@exhaustive-ui/themes/lara/imagecompare';
 import imagecropper from '@exhaustive-ui/themes/lara/imagecropper';
+import imageeditor from '@exhaustive-ui/themes/lara/imageeditor';
 import inlinemessage from '@exhaustive-ui/themes/lara/inlinemessage';
 import inplace from '@exhaustive-ui/themes/lara/inplace';
 import inputchips from '@exhaustive-ui/themes/lara/inputchips';
@@ -166,6 +167,7 @@ export default {
         image,
         imagecompare,
         imagecropper,
+        imageeditor,
         inlinemessage,
         inplace,
         inputchips,

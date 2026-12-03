@@ -54,6 +54,7 @@ export interface Tokens {
     image: TokenMetaData;
     imagecompare: TokenMetaData;
     imagecropper: TokenMetaData;
+    imageeditor: TokenMetaData;
     themes: TokenMetaData;
     inlinemessage: TokenMetaData;
     inplace: TokenMetaData;
@@ -9766,6 +9767,377 @@ export default {
                 name: 'imagecropper.errorIcon.color',
                 token: 'imagecropper.error.icon.color',
                 variable: '--p-imagecropper-error-icon-color',
+                description: 'Color of the error icon'
+            }
+        ]
+    },
+    imageeditor: {
+        description: 'ImageEditor Design Tokens',
+        tokens: [
+            {
+                name: 'imageeditor.root.background',
+                token: 'imageeditor.background',
+                variable: '--p-imageeditor-background',
+                description: 'Background of the toolbar and the panel'
+            },
+            {
+                name: 'imageeditor.root.borderColor',
+                token: 'imageeditor.border.color',
+                variable: '--p-imageeditor-border-color',
+                description: 'Border color of the component'
+            },
+            {
+                name: 'imageeditor.root.borderRadius',
+                token: 'imageeditor.border.radius',
+                variable: '--p-imageeditor-border-radius',
+                description: 'Border radius of the component'
+            },
+            {
+                name: 'imageeditor.root.color',
+                token: 'imageeditor.color',
+                variable: '--p-imageeditor-color',
+                description: 'Text color of the component'
+            },
+            {
+                name: 'imageeditor.root.height',
+                token: 'imageeditor.height',
+                variable: '--p-imageeditor-height',
+                description: 'Height of the component'
+            },
+            {
+                name: 'imageeditor.root.transitionDuration',
+                token: 'imageeditor.transition.duration',
+                variable: '--p-imageeditor-transition-duration',
+                description: 'Duration of the transitions'
+            },
+            {
+                name: 'imageeditor.root.disabledOpacity',
+                token: 'imageeditor.disabled.opacity',
+                variable: '--p-imageeditor-disabled-opacity',
+                description: 'Opacity of a disabled toolbar button'
+            },
+            {
+                name: 'imageeditor.toolbar.padding',
+                token: 'imageeditor.toolbar.padding',
+                variable: '--p-imageeditor-toolbar-padding',
+                description: 'Padding of the toolbar'
+            },
+            {
+                name: 'imageeditor.toolbar.gap',
+                token: 'imageeditor.toolbar.gap',
+                variable: '--p-imageeditor-toolbar-gap',
+                description: 'Gap between the items of the toolbar'
+            },
+            {
+                name: 'imageeditor.toolbarButton.size',
+                token: 'imageeditor.toolbar.button.size',
+                variable: '--p-imageeditor-toolbar-button-size',
+                description: 'Size of a toolbar button'
+            },
+            {
+                name: 'imageeditor.toolbarButton.borderRadius',
+                token: 'imageeditor.toolbar.button.border.radius',
+                variable: '--p-imageeditor-toolbar-button-border-radius',
+                description: 'Border radius of a toolbar button'
+            },
+            {
+                name: 'imageeditor.toolbarButton.color',
+                token: 'imageeditor.toolbar.button.color',
+                variable: '--p-imageeditor-toolbar-button-color',
+                description: 'Color of a toolbar button'
+            },
+            {
+                name: 'imageeditor.toolbarButton.hoverColor',
+                token: 'imageeditor.toolbar.button.hover.color',
+                variable: '--p-imageeditor-toolbar-button-hover-color',
+                description: 'Color of a hovered toolbar button'
+            },
+            {
+                name: 'imageeditor.toolbarButton.hoverBackground',
+                token: 'imageeditor.toolbar.button.hover.background',
+                variable: '--p-imageeditor-toolbar-button-hover-background',
+                description: 'Background of a hovered toolbar button'
+            },
+            {
+                name: 'imageeditor.toolbarButton.activeColor',
+                token: 'imageeditor.toolbar.button.active.color',
+                variable: '--p-imageeditor-toolbar-button-active-color',
+                description: 'Color of the button of the open tool'
+            },
+            {
+                name: 'imageeditor.toolbarButton.activeBackground',
+                token: 'imageeditor.toolbar.button.active.background',
+                variable: '--p-imageeditor-toolbar-button-active-background',
+                description: 'Background of the button of the open tool'
+            },
+            {
+                name: 'imageeditor.toolbarButton.iconSize',
+                token: 'imageeditor.toolbar.button.icon.size',
+                variable: '--p-imageeditor-toolbar-button-icon-size',
+                description: 'Size of the icons'
+            },
+            {
+                name: 'imageeditor.toolbarButton.focusRing.width',
+                token: 'imageeditor.toolbar.button.focus.ring.width',
+                variable: '--p-imageeditor-toolbar-button-focus-ring-width',
+                description: 'Focus ring width of a toolbar button'
+            },
+            {
+                name: 'imageeditor.toolbarButton.focusRing.style',
+                token: 'imageeditor.toolbar.button.focus.ring.style',
+                variable: '--p-imageeditor-toolbar-button-focus-ring-style',
+                description: 'Focus ring style of a toolbar button'
+            },
+            {
+                name: 'imageeditor.toolbarButton.focusRing.color',
+                token: 'imageeditor.toolbar.button.focus.ring.color',
+                variable: '--p-imageeditor-toolbar-button-focus-ring-color',
+                description: 'Focus ring color of a toolbar button'
+            },
+            {
+                name: 'imageeditor.toolbarButton.focusRing.offset',
+                token: 'imageeditor.toolbar.button.focus.ring.offset',
+                variable: '--p-imageeditor-toolbar-button-focus-ring-offset',
+                description: 'Focus ring offset of a toolbar button'
+            },
+            {
+                name: 'imageeditor.toolbarButton.focusRing.shadow',
+                token: 'imageeditor.toolbar.button.focus.ring.shadow',
+                variable: '--p-imageeditor-toolbar-button-focus-ring-shadow',
+                description: 'Focus ring shadow of a toolbar button'
+            },
+            {
+                name: 'imageeditor.panel.width',
+                token: 'imageeditor.panel.width',
+                variable: '--p-imageeditor-panel-width',
+                description: 'Width of the side panel'
+            },
+            {
+                name: 'imageeditor.panel.padding',
+                token: 'imageeditor.panel.padding',
+                variable: '--p-imageeditor-panel-padding',
+                description: 'Padding of the panel'
+            },
+            {
+                name: 'imageeditor.panel.gap',
+                token: 'imageeditor.panel.gap',
+                variable: '--p-imageeditor-panel-gap',
+                description: 'Gap between the groups of the panel'
+            },
+            {
+                name: 'imageeditor.panel.sheetMaxHeight',
+                token: 'imageeditor.panel.sheet.max.height',
+                variable: '--p-imageeditor-panel-sheet-max-height',
+                description: 'Maximum height of the bottom sheet on small containers'
+            },
+            {
+                name: 'imageeditor.panel.sheetShadow',
+                token: 'imageeditor.panel.sheet.shadow',
+                variable: '--p-imageeditor-panel-sheet-shadow',
+                description: 'Shadow of the bottom sheet'
+            },
+            {
+                name: 'imageeditor.label.color',
+                token: 'imageeditor.label.color',
+                variable: '--p-imageeditor-label-color',
+                description: 'Color of the labels'
+            },
+            {
+                name: 'imageeditor.label.fontSize',
+                token: 'imageeditor.label.font.size',
+                variable: '--p-imageeditor-label-font-size',
+                description: 'Font size of the labels'
+            },
+            {
+                name: 'imageeditor.label.fontWeight',
+                token: 'imageeditor.label.font.weight',
+                variable: '--p-imageeditor-label-font-weight',
+                description: 'Font weight of the labels'
+            },
+            {
+                name: 'imageeditor.value.color',
+                token: 'imageeditor.value.color',
+                variable: '--p-imageeditor-value-color',
+                description: 'Color of the slider values and the hints'
+            },
+            {
+                name: 'imageeditor.value.fontSize',
+                token: 'imageeditor.value.font.size',
+                variable: '--p-imageeditor-value-font-size',
+                description: 'Font size of the slider values and the hints'
+            },
+            {
+                name: 'imageeditor.option.padding',
+                token: 'imageeditor.option.padding',
+                variable: '--p-imageeditor-option-padding',
+                description: 'Padding of a choice'
+            },
+            {
+                name: 'imageeditor.option.borderRadius',
+                token: 'imageeditor.option.border.radius',
+                variable: '--p-imageeditor-option-border-radius',
+                description: 'Border radius of a choice and a button'
+            },
+            {
+                name: 'imageeditor.option.borderColor',
+                token: 'imageeditor.option.border.color',
+                variable: '--p-imageeditor-option-border-color',
+                description: 'Border color of a choice and a button'
+            },
+            {
+                name: 'imageeditor.option.background',
+                token: 'imageeditor.option.background',
+                variable: '--p-imageeditor-option-background',
+                description: 'Background of a choice and a button'
+            },
+            {
+                name: 'imageeditor.option.color',
+                token: 'imageeditor.option.color',
+                variable: '--p-imageeditor-option-color',
+                description: 'Color of a choice and a button'
+            },
+            {
+                name: 'imageeditor.option.hoverBackground',
+                token: 'imageeditor.option.hover.background',
+                variable: '--p-imageeditor-option-hover-background',
+                description: 'Background of a hovered choice or button'
+            },
+            {
+                name: 'imageeditor.option.checkedBackground',
+                token: 'imageeditor.option.checked.background',
+                variable: '--p-imageeditor-option-checked-background',
+                description: 'Background of a checked choice'
+            },
+            {
+                name: 'imageeditor.option.checkedColor',
+                token: 'imageeditor.option.checked.color',
+                variable: '--p-imageeditor-option-checked-color',
+                description: 'Color of a checked choice'
+            },
+            {
+                name: 'imageeditor.option.checkedBorderColor',
+                token: 'imageeditor.option.checked.border.color',
+                variable: '--p-imageeditor-option-checked-border-color',
+                description: 'Border color of a checked choice'
+            },
+            {
+                name: 'imageeditor.option.focusRing.width',
+                token: 'imageeditor.option.focus.ring.width',
+                variable: '--p-imageeditor-option-focus-ring-width',
+                description: 'Focus ring width of a choice or a button'
+            },
+            {
+                name: 'imageeditor.option.focusRing.style',
+                token: 'imageeditor.option.focus.ring.style',
+                variable: '--p-imageeditor-option-focus-ring-style',
+                description: 'Focus ring style of a choice or a button'
+            },
+            {
+                name: 'imageeditor.option.focusRing.color',
+                token: 'imageeditor.option.focus.ring.color',
+                variable: '--p-imageeditor-option-focus-ring-color',
+                description: 'Focus ring color of a choice or a button'
+            },
+            {
+                name: 'imageeditor.option.focusRing.offset',
+                token: 'imageeditor.option.focus.ring.offset',
+                variable: '--p-imageeditor-option-focus-ring-offset',
+                description: 'Focus ring offset of a choice or a button'
+            },
+            {
+                name: 'imageeditor.option.focusRing.shadow',
+                token: 'imageeditor.option.focus.ring.shadow',
+                variable: '--p-imageeditor-option-focus-ring-shadow',
+                description: 'Focus ring shadow of a choice or a button'
+            },
+            {
+                name: 'imageeditor.primaryButton.background',
+                token: 'imageeditor.primary.button.background',
+                variable: '--p-imageeditor-primary-button-background',
+                description: 'Background of the apply button'
+            },
+            {
+                name: 'imageeditor.primaryButton.color',
+                token: 'imageeditor.primary.button.color',
+                variable: '--p-imageeditor-primary-button-color',
+                description: 'Color of the apply button'
+            },
+            {
+                name: 'imageeditor.primaryButton.hoverBackground',
+                token: 'imageeditor.primary.button.hover.background',
+                variable: '--p-imageeditor-primary-button-hover-background',
+                description: 'Background of the hovered apply button'
+            },
+            {
+                name: 'imageeditor.stage.background',
+                token: 'imageeditor.stage.background',
+                variable: '--p-imageeditor-stage-background',
+                description: 'Background around the image'
+            },
+            {
+                name: 'imageeditor.stage.focusRing.width',
+                token: 'imageeditor.stage.focus.ring.width',
+                variable: '--p-imageeditor-stage-focus-ring-width',
+                description: 'Focus ring width of the stage'
+            },
+            {
+                name: 'imageeditor.stage.focusRing.style',
+                token: 'imageeditor.stage.focus.ring.style',
+                variable: '--p-imageeditor-stage-focus-ring-style',
+                description: 'Focus ring style of the stage'
+            },
+            {
+                name: 'imageeditor.stage.focusRing.color',
+                token: 'imageeditor.stage.focus.ring.color',
+                variable: '--p-imageeditor-stage-focus-ring-color',
+                description: 'Focus ring color of the stage'
+            },
+            {
+                name: 'imageeditor.stage.focusRing.offset',
+                token: 'imageeditor.stage.focus.ring.offset',
+                variable: '--p-imageeditor-stage-focus-ring-offset',
+                description: 'Focus ring offset of the stage'
+            },
+            {
+                name: 'imageeditor.stage.focusRing.shadow',
+                token: 'imageeditor.stage.focus.ring.shadow',
+                variable: '--p-imageeditor-stage-focus-ring-shadow',
+                description: 'Focus ring shadow of the stage'
+            },
+            {
+                name: 'imageeditor.message.gap',
+                token: 'imageeditor.message.gap',
+                variable: '--p-imageeditor-message-gap',
+                description: 'Gap of the messages'
+            },
+            {
+                name: 'imageeditor.message.padding',
+                token: 'imageeditor.message.padding',
+                variable: '--p-imageeditor-message-padding',
+                description: 'Padding of the messages'
+            },
+            {
+                name: 'imageeditor.message.color',
+                token: 'imageeditor.message.color',
+                variable: '--p-imageeditor-message-color',
+                description: 'Text color of the messages'
+            },
+            {
+                name: 'imageeditor.message.fontSize',
+                token: 'imageeditor.message.font.size',
+                variable: '--p-imageeditor-message-font-size',
+                description: 'Font size of the messages'
+            },
+            {
+                name: 'imageeditor.message.dragBorderColor',
+                token: 'imageeditor.message.drag.border.color',
+                variable: '--p-imageeditor-message-drag-border-color',
+                description: 'Border color of the drop zone while an image is dragged over it'
+            },
+            {
+                name: 'imageeditor.errorIcon.color',
+                token: 'imageeditor.error.icon.color',
+                variable: '--p-imageeditor-error-icon-color',
                 description: 'Color of the error icon'
             }
         ]

@@ -550,6 +550,10 @@
                             "routerLink": "/imagecropper"
                         },
                         {
+                            "name": "ImageEditor",
+                            "routerLink": "/imageeditor"
+                        },
+                        {
                             "name": "Map",
                             "routerLink": "/map"
                         },
