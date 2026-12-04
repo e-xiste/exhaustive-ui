@@ -10,7 +10,7 @@ const SEARCH_ITEMS: CommandPaletteItem[] = [
         items: COMPONENT_LINKS.map((link) => ({
             id: `component:${link.routerLink}`,
             label: link.name,
-            description: link.isNew ? `${link.section}, new` : link.section,
+            description: [link.section, link.isNew ? 'new' : '', link.stability === 'experimental' ? 'experimental' : link.stability === 'developer-preview' ? 'developer preview' : ''].filter(Boolean).join(', '),
             keywords: [link.routerLink.slice(1)],
             routerLink: link.routerLink
         }))

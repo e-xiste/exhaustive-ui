@@ -1,15 +1,15 @@
 import { AppConfigService } from '@/service/appconfigservice';
 import { CommonModule, Location } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, numberAttribute } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { AppDocSectionText } from './app.docsectiontext';
+import { AppStabilityBadge } from './app.stabilitybadge';
 import { link } from '@exhaustive-ui/icons/round';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
 
 @Component({
     selector: 'app-docapitable',
     standalone: true,
-    imports: [SvgIcon, CommonModule, AppDocSectionText, RouterLink],
+    imports: [SvgIcon, CommonModule, AppDocSectionText, AppStabilityBadge],
     template: `
         @if (data()) {
             <!-- Parent Section Header -->
@@ -71,13 +71,7 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
                         </a>
                     </span>
                     @if (prop.stability) {
-                        <a
-                            routerLink="/stability"
-                            [fragment]="prop.stability"
-                            class="doc-option-stability ml-8 inline-block align-middle rounded-md border border-surface-300 dark:border-surface-600 bg-surface-100 dark:bg-surface-800 px-2 py-0.5 font-sans text-xs font-medium leading-none text-surface-700 dark:text-surface-200 no-underline whitespace-nowrap hover:underline"
-                            [attr.title]="stabilityTitle(prop.stability)"
-                            >{{ stabilityLabel(prop.stability) }}</a
-                        >
+                        <app-stability-badge [level]="prop.stability" class="doc-option-stability" />
                     }
                 }
                 @case ('type') {
@@ -198,14 +192,6 @@ export class AppDocApiTable {
             if (key === 'parameters' && !this.hasParameters()) return false;
             return true;
         });
-    }
-
-    stabilityLabel(stability: string): string {
-        return stability === 'experimental' ? 'Experimental' : 'Developer preview';
-    }
-
-    stabilityTitle(stability: string): string {
-        return stability === 'experimental' ? 'May change or be removed in any minor release' : 'May still change in a minor release, always announced in the changelog';
     }
 
     parseType(value: string | null): string[] {

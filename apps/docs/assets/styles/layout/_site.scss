@@ -17,6 +17,43 @@
     letter-spacing: 0;
 }
 
+// The badge of an experimental (dashed violet, with a flask) or developer preview (plain gray) API, see /stability.
+.site-badge-stability {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    height: 20px;
+    padding: 0 7px;
+    border: 1px dashed var(--site-accent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--site-accent);
+    font-family: var(--font-text);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+    vertical-align: middle;
+    text-decoration: none;
+
+    svg {
+        width: 12px;
+        height: 12px;
+    }
+
+    &.site-badge-stability-preview {
+        border-style: solid;
+        border-color: var(--site-line-strong);
+        color: var(--site-muted);
+    }
+}
+
+a.site-badge-stability:hover {
+    text-decoration: underline;
+}
+
 // A 1.5px border drawn with the signature gradient, over the background of the page.
 .site-grad-border {
     border: 1.5px solid transparent !important;

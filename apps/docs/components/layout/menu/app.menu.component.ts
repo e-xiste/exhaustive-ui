@@ -1,6 +1,7 @@
 import { githubBrand } from '@/components/brand/brand-icons';
 import DocsPackage from '@/package.json';
 import { AppConfiguratorComponent } from '@/components/layout/configurator/app.configurator.component';
+import { AppStabilityBadge } from '@/components/doc/app.stabilitybadge';
 import { COMPONENT_LINKS, COMPONENTS_MENU, DOCS_MENU, DocsNavigation, NavSection, SPACE_LINKS } from '@/components/layout/docs-navigation';
 import { AppConfigService } from '@/service/appconfigservice';
 import { GITHUB_REPO_URL } from '@/utils/constants';
@@ -47,6 +48,9 @@ import { moon, palette, search, sun, tag } from '@exhaustive-ui/icons/round';
                                     <span>{{ link.name }}</span>
                                     @if (link.isNew) {
                                         <span class="site-badge-new">New</span>
+                                    }
+                                    @if (link.stability) {
+                                        <app-stability-badge [level]="link.stability" [link]="false" [compact]="true" />
                                     }
                                 </a>
                             </li>
@@ -103,7 +107,7 @@ import { moon, palette, search, sun, tag } from '@exhaustive-ui/icons/round';
         '[class.layout-sidebar-none]': '!navigation.sidebar()'
     },
     standalone: true,
-    imports: [SvgIcon, RouterModule, StyleClass, AppConfiguratorComponent]
+    imports: [SvgIcon, RouterModule, StyleClass, AppConfiguratorComponent, AppStabilityBadge]
 })
 export class AppMenuComponent {
     readonly githubBrand = githubBrand;
