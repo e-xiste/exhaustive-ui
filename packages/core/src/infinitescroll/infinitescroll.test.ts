@@ -159,8 +159,11 @@ describe('InfiniteScroll', () => {
 
         it('should not count the sentinel as an item', async () => {
             await create();
-            await waitFor(() => component.items().length > 0);
-            expect(component.infinite().getItems().length).toBe(component.items().length);
+            await waitFor(() => component.items().length > 0 && !!sentinel());
+            // read the DOM once: more pages may load meanwhile, and the items signal changes before they are rendered
+            const items = component.infinite().getItems();
+            expect(items).not.toContain(sentinel());
+            expect(items.length).toBe(feed.children.length - 1);
         });
     });
 
