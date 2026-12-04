@@ -49,7 +49,7 @@ describe('the component documents', () => {
     const { components } = JSON.parse(fs.readFileSync(path.join(LLMS_DIR, 'components.json'), 'utf8'));
 
     it('title their sections, instead of naming the doc file', () => {
-        const raw = components.flatMap((component) => component.sections.filter((section) => /^[a-z]+(-?[a-z]+)*-?doc$/.test(section.label)).map((section) => `${component.name}: ${section.label}`));
+        const raw = components.flatMap((component) => component.sections.filter((section) => /^[a-z][a-z-]*doc$/.test(section.label)).map((section) => `${component.name}: ${section.label}`));
 
         assert.deepEqual(raw, []);
     });

@@ -26,7 +26,7 @@ export interface ImportStatement {
 
 const TAG_PATTERN = /<([A-Za-z][\w.-]*)((?:\s+(?:[^\s<>"'=/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'<>]+))?))*)\s*\/?>/g;
 const ATTRIBUTE_PATTERN = /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+)))?/g;
-const IMPORT_PATTERN = /import\s+(?:type\s+)?(?:([\w$]+)\s*,?\s*)?(?:\{([^}]*)\}|\*\s+as\s+([\w$]+))?\s*from\s*['"]([^'"]+)['"]/g;
+const IMPORT_PATTERN = /import\s+(?:type\s+)?(?:([\w$]+)\s*,?\s*)?(?:\{([^{}]*)\}|\*\s+as\s+([\w$]+))?\s*from\s*['"]([^'"]+)['"]/g;
 
 /** Every opening element of the template with its attributes. */
 export function scanElements(code: string): TemplateElement[] {
@@ -106,7 +106,7 @@ export function scanImports(code: string): ImportStatement[] {
                 (name) =>
                     name
                         .trim()
-                        .split(/\s+as\s+/)
+                        .split(/\s+/)
                         .pop() ?? ''
             )
         ].filter((name): name is string => !!name);

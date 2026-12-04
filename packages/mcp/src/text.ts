@@ -4,7 +4,8 @@ export function slugify(value: string): string {
         .trim()
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '');
+        .replace(/^-/, '')
+        .replace(/-$/, '');
 }
 
 /** Letters and digits only ("Angular CLI" -> "angularcli"); used to compare environment names and selectors loosely. */
@@ -283,5 +284,7 @@ export function snippetsForTerm(text: string, term: string): string[] {
 
 /** Human readable title without the "Angular ... Component" wrapper of the generated docs ("Angular Button Component" -> "Button"). */
 export function shortTitle(title: string): string {
-    return title.replace(/^Angular\s+/i, '').replace(/\s+(Component|Directive|API)$/i, '');
+    const withoutPrefix = title.replace(/^Angular\s+/i, '');
+    const suffix = /(?:^|\s)(?:Component|Directive|API)$/i.exec(withoutPrefix);
+    return suffix && suffix.index > 0 ? withoutPrefix.slice(0, suffix.index).trimEnd() : withoutPrefix;
 }
