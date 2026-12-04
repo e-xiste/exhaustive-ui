@@ -30,6 +30,7 @@ interface Item {
                 optionValue="id"
                 [lazySelectedOptions]="savedItems"
                 placeholder="Select Items"
+                ariaLabel="Items"
                 [filter]="true"
                 [virtualScroll]="true"
                 [virtualScrollItemSize]="32"
