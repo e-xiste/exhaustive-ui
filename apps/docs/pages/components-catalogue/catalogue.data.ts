@@ -1,10 +1,13 @@
 import Menu from '@/assets/data/menu.json';
 import { NEW_COMPONENT_NAMES } from '@/pages/landing/newcomponents.data';
+import type { Stability } from '@/components/doc/app.stabilitybadge';
+import { PAGE_STABILITY } from '@/components/layout/docs-navigation';
 
 export interface CatalogueEntry {
     name: string;
     route: string;
     isNew: boolean;
+    stability?: Stability;
 }
 
 export interface CatalogueGroup {
@@ -39,7 +42,7 @@ export function catalogueGroups(menu: unknown = Menu): CatalogueGroup[] {
         .filter((group) => group.name && !group.routerLink && !EXCLUDED_GROUPS.has(group.name))
         .map((group) => ({
             name: group.name!,
-            entries: pages(group).map((item) => ({ name: item.name ?? '', route: item.routerLink!, isNew: isNew.has(item.name ?? '') }))
+            entries: pages(group).map((item) => ({ name: item.name ?? '', route: item.routerLink!, isNew: isNew.has(item.name ?? ''), stability: PAGE_STABILITY[item.routerLink!] }))
         }))
         .filter((group) => group.entries.length);
 }

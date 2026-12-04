@@ -1,5 +1,7 @@
 import MenuData from '@/assets/data/menu.json';
 import { NEW_COMPONENT_NAMES } from '@/assets/data/new-components';
+import type { Stability } from '@/components/doc/app.stabilitybadge';
+import STABILITY from '@/doc/apidoc/stability.json';
 import { computed, inject, Injectable } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
@@ -20,6 +22,8 @@ export interface NavLink {
     href?: string;
     section: string;
     isNew?: boolean;
+    /** Experimental or developer preview component, see /stability */
+    stability?: Stability;
 }
 
 export interface NavSection {
@@ -49,9 +53,12 @@ export type DocsSidebar = 'docs' | 'components' | null;
 
 const NEW_NAMES = new Set(NEW_COMPONENT_NAMES);
 
+/** The stability level of a component page, by route, generated with the API docs from the @experimental and @developerPreview tags. */
+export const PAGE_STABILITY = STABILITY as Record<string, Stability>;
+
 const toSection = (item: MenuItem): NavSection => ({
     name: item.name,
-    links: (item.children ?? []).map((child) => ({ name: child.name, routerLink: child.routerLink, href: child.href, section: item.name, isNew: NEW_NAMES.has(child.name) }))
+    links: (item.children ?? []).map((child) => ({ name: child.name, routerLink: child.routerLink, href: child.href, section: item.name, isNew: NEW_NAMES.has(child.name), stability: child.routerLink ? PAGE_STABILITY[child.routerLink] : undefined }))
 });
 
 const menu = MenuData.data as MenuItem[];

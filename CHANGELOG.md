@@ -10,6 +10,10 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 - **docs, mcp:** API stability levels, as in Angular: an API tagged `@experimental` (may change or be removed in any minor release, always opt-in) or `@developerPreview` (may still change in a minor release, announced in the changelog) shows the level next to its name in the API tables of the docs and in the LLM docs, and the MCP server's `validate_usage` warns when code uses it (`unstable-api`). The levels are described on the new [API Stability](https://exhaustive-ui.com/stability) page. Every current API is stable.
 
+### Documentation
+
+- **docs:** experimental and developer preview APIs are visible across the docs: a badge next to the component in the menu, the component catalogue and the search, a badge and a note at the top of its page, a badge next to the title of a demo section for one feature of a stable component, and the existing badge in the API tables.
+
 ### Bug Fixes
 
 - **datepicker:** `responsiveOptions` works again: below a breakpoint only `numMonths` months are shown and the last one shown has the next button. The style targeted class names the calendar no longer has, and the popup panel lacked the attribute it selected, so the months were never hidden.

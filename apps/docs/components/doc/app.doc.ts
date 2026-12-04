@@ -5,7 +5,8 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap, from, catchError, of, map } from 'rxjs';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
-import { DocsNavigation } from '@/components/layout/docs-navigation';
+import { DocsNavigation, PAGE_STABILITY } from '@/components/layout/docs-navigation';
+import { AppStabilityBadge } from './app.stabilitybadge';
 import { AppDocCopyMarkdown } from './app.doccopymarkdown';
 import { AppDocService } from './app.doc.service';
 import { SeoService } from '@/service/seoservice';
@@ -18,7 +19,7 @@ import { AppDocIssuesSection } from './app.docissuessection';
 @Component({
     selector: 'app-doc',
     standalone: true,
-    imports: [CommonModule, RouterLink, AppDocFeaturesSection, AppDocApiSection, AppDocThemingSection, AppDocPtSection, AppDocIssuesSection, AppDocCopyMarkdown],
+    imports: [CommonModule, RouterLink, AppStabilityBadge, AppDocFeaturesSection, AppDocApiSection, AppDocThemingSection, AppDocPtSection, AppDocIssuesSection, AppDocCopyMarkdown],
     providers: [AppDocService],
     template: ` <div class="doc-component">
         <header class="doc-intro">
@@ -32,9 +33,32 @@ import { AppDocIssuesSection } from './app.docissuessection';
                     <li aria-current="page">{{ pageName() }}</li>
                 </ol>
             </nav>
-            <h1>{{ pageName() }}</h1>
+            <h1>
+                {{ pageName() }}
+                @if (pageStability(); as level) {
+                    <app-stability-badge [level]="level" class="doc-intro-stability" />
+                }
+            </h1>
             @if (description()) {
                 <p>{{ description() }}</p>
+            }
+            @if (pageStability(); as level) {
+                <aside class="doc-stability-note" [class.doc-stability-note-preview]="level === 'developer-preview'" [attr.aria-label]="level === 'experimental' ? 'Experimental' : 'Developer preview'">
+                    @if (level === 'experimental') {
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 2h4M7 2v4L3.5 12.5A1 1 0 0 0 4.4 14h7.2a1 1 0 0 0 .9-1.5L9 6V2" />
+                        </svg>
+                        <p>
+                            <strong>Experimental.</strong> This component may change or be removed in a minor release. Pin the version if you depend on it, and tell us how it works for you in
+                            <a href="https://github.com/e-xiste/exhaustive-ui/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>. <a routerLink="/stability" fragment="experimental">What the levels mean</a>
+                        </p>
+                    } @else {
+                        <p>
+                            <strong>Developer preview.</strong> This component is complete and tested, but its API may still change in a minor release, always announced in the changelog.
+                            <a routerLink="/stability" fragment="developer-preview">What the levels mean</a>
+                        </p>
+                    }
+                </aside>
             }
             <app-doccopymarkdown [componentName]="isComponentDoc() ? _componentName() : ''" [docType]="docType()" />
         </header>
@@ -151,6 +175,9 @@ export class AppDoc implements OnInit, OnChanges {
     docService = inject(AppDocService);
 
     navigation = inject(DocsNavigation);
+
+    /** Experimental or developer preview component, from its @experimental or @developerPreview tag, see /stability */
+    pageStability = computed(() => (this.isComponentDoc() ? PAGE_STABILITY['/' + this.routeName()] : undefined));
 
     /** The title of the page. */
     pageName = computed(() => this.header() || this._componentName());

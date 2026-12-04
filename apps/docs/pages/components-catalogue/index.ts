@@ -7,10 +7,11 @@ import { search } from '@exhaustive-ui/icons/round';
 import { CATALOGUE_COUNT, CATALOGUE_GROUPS, CATALOGUE_NEW_COUNT } from './catalogue.data';
 
 /** The /components page: every component and directive of the docs, grouped like the menu, with a filter. */
+import { AppStabilityBadge } from '@/components/doc/app.stabilitybadge';
 @Component({
     selector: 'components-catalogue',
     standalone: true,
-    imports: [RouterModule, SvgIcon],
+    imports: [RouterModule, SvgIcon, AppStabilityBadge],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <div class="catalogue-page">
@@ -40,6 +41,9 @@ import { CATALOGUE_COUNT, CATALOGUE_GROUPS, CATALOGUE_NEW_COUNT } from './catalo
                                         >{{ entry.name }}
                                         @if (entry.isNew) {
                                             <span class="site-badge-new">New</span>
+                                        }
+                                        @if (entry.stability) {
+                                            <app-stability-badge [level]="entry.stability" [link]="false" [compact]="true" />
                                         }
                                     </a>
                                 </li>

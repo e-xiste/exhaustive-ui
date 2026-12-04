@@ -11,6 +11,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const outputPath = path.resolve(__dirname, '../../../apps/docs/doc/apidoc/');
 const outputFile = path.resolve(outputPath, 'index.json');
+// The stability level of each component page, by route, for the menu and the page header (a few bytes, unlike index.json)
+const stabilityFile = path.resolve(outputPath, 'stability.json');
 
 // On a clean checkout apps/docs/doc/apidoc/index.json doesn't exist yet (it's
 // gitignored, generated output). TypeDoc bootstraps its own TS program from
@@ -22,6 +24,9 @@ const outputFile = path.resolve(outputPath, 'index.json');
 if (!fs.existsSync(outputFile)) {
     fs.mkdirSync(outputPath, { recursive: true });
     fs.writeFileSync(outputFile, '{}', 'utf-8');
+}
+if (!fs.existsSync(stabilityFile)) {
+    fs.writeFileSync(stabilityFile, '{}', 'utf-8');
 }
 
 // The name users write in <ng-template #name>, read from each contentChild('name') call,
@@ -659,6 +664,14 @@ async function main() {
 
         !fs.existsSync(outputPath) && fs.mkdirSync(outputPath, { recursive: true });
         fs.writeFileSync(outputFile, typedocJSON);
+
+        // a page is experimental or in developer preview when its main component is: the one named after the entry point
+        const stability = {};
+        for (const [name, module] of Object.entries(mergedDocs)) {
+            const main = Object.entries(module.components ?? {}).find(([componentName]) => componentName.toLowerCase() === name.replace(/-/g, ''))?.[1];
+            if (main?.stability) stability[`/${name}`] = main.stability;
+        }
+        fs.writeFileSync(stabilityFile, JSON.stringify(stability, null, 4));
     }
 }
 

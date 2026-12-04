@@ -193,6 +193,59 @@
 }
 
 // The banner of the component pages that points the AI agents to the MCP server.
+// The note under the title of an experimental or developer preview component, see /stability
+.doc-stability-note {
+    display: flex;
+    gap: 12px;
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border: 1px dashed var(--site-accent);
+    border-radius: 12px;
+    background: var(--site-tint);
+    font-size: 14px;
+    color: var(--site-text);
+
+    svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        color: var(--site-accent);
+    }
+
+    p {
+        margin: 0;
+    }
+
+    a {
+        color: var(--site-accent);
+    }
+
+    &.doc-stability-note-preview {
+        border-style: solid;
+        border-color: var(--site-line-strong);
+    }
+}
+
+.doc-intro-stability {
+    margin-left: 12px;
+    vertical-align: middle;
+    display: inline-flex;
+}
+
+.doc-section-stability {
+    margin-left: 8px;
+    display: inline-flex;
+    vertical-align: middle;
+}
+
+// after the link icon of the name, shown on hover at -1.5rem
+.doc-option-stability {
+    margin-left: 2rem;
+    display: inline-flex;
+    vertical-align: middle;
+}
+
 .doc-agent-banner {
     display: flex;
     flex-wrap: wrap;

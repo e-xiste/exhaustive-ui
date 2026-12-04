@@ -89,7 +89,7 @@ A change that is visible to users updates, in the same PR:
 
 ### New APIs that are not final yet
 
-A new API can ship before its design is final, as **experimental** (may change or be removed in any minor release, always opt-in) or **developer preview** (may still change in a minor release, announced in the changelog). Add the `@experimental` or `@developerPreview` tag to its JSDoc and say so in its changelog entry: the docs and the MCP server pick the tag up. Use experimental when the API relies on a browser feature that is not yet [Baseline widely available](https://web.dev/baseline). See [API Stability](https://exhaustive-ui.com/stability).
+A new API can ship before its design is final, as **experimental** (may change or be removed in any minor release, always opt-in) or **developer preview** (may still change in a minor release, announced in the changelog). Add the `@experimental` or `@developerPreview` tag to its JSDoc and say so in its changelog entry: the docs (menu, page header, API tables) and the MCP server pick the tag up. For one feature of a stable component, also add `stability: 'experimental'` to its demo section in the `docs` list of the page. Use experimental when the API relies on a browser feature that is not yet [Baseline widely available](https://web.dev/baseline). See [API Stability](https://exhaustive-ui.com/stability).
 
 ### AI-assisted contributions
 
