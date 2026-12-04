@@ -2,6 +2,8 @@ import { Component, signal } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { createMemoryFileProvider, FileManagerContextMenuContext, FileManagerItem, FileManagerModule } from '@exhaustive-ui/core/filemanager';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { shareAlt } from '@exhaustive-ui/icons/round';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
@@ -9,7 +11,7 @@ import { Code } from '@/domain/code';
 @Component({
     selector: 'toolbar-doc',
     standalone: true,
-    imports: [FileManagerModule, ButtonModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, FileManagerModule, ButtonModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -22,7 +24,7 @@ import { Code } from '@/domain/code';
             <p-file-manager [provider]="provider" [contextMenuItems]="menuItems" [showTree]="false" view="list" ariaLabel="Team files">
                 <ng-template #toolbar let-selection let-path="path">
                     <p-button label="Share" [text]="true" severity="secondary" size="small" [disabled]="!selection.length" (onClick)="share(selection)">
-                        <ng-template #icon><i class="pi pi-share-alt" aria-hidden="true"></i></ng-template>
+                        <ng-template #icon><svg pIcon [icon]="shareAlt"></svg></ng-template>
                     </p-button>
                 </ng-template>
             </p-file-manager>
@@ -39,6 +41,8 @@ import { Code } from '@/domain/code';
     `
 })
 export class ToolbarDoc {
+    shareAlt = shareAlt;
+
     message = signal('');
 
     provider = createMemoryFileProvider([

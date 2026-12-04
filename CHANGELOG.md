@@ -4,6 +4,18 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Bug Fixes
+
+- **diagram:** the connection handles are 24px targets on screen at every zoom level (WCAG 2.2 success criterion 2.5.8). The dot keeps its size: it is now drawn by the `::before` pseudo-element of the handle, so a custom style of the dot moves from `.p-diagram-handle` to `.p-diagram-handle::before`.
+- **scheduler:** the event chips and the "+N more" button of the month view are at least 24px high (WCAG 2.5.8).
+- **galleria:** each indicator is at least a 24px target around its dot (WCAG 2.5.8).
+
+### Documentation
+
+- The icons of the DataView loading, Table expandable row group, JsonViewer template and FileManager template and toolbar demos were not displayed: they now use the SVG icons.
+
 ## 22.16.0 (2026-12-03)
 
 ### Features

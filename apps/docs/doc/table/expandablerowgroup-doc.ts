@@ -9,12 +9,13 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { chevronDown, chevronRight } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'expandablerowgroup-doc',
     standalone: true,
-    imports: [CommonModule, TableModule, ButtonModule, RippleModule, TagModule, AppDocSectionText, AppCode, DeferredDemo],
+    imports: [SvgIcon, CommonModule, TableModule, ButtonModule, RippleModule, TagModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>
                 In subheader based row grouping, groups can be expanded and collapsed by placing a <i>pRowToggler</i> in the <i>groupheader</i> template and rendering the rows in the <i>expandedrow</i> template, with <i>dataKey</i> set to the
@@ -37,7 +38,7 @@ import { chevronDown, chevronRight } from '@exhaustive-ui/icons/round';
                         <tr>
                             <td colspan="5">
                                 <button type="button" pButton pRipple [pRowToggler]="customer" text rounded plain class="mr-2">
-                                    <i [class]="expanded ? chevronDown : chevronRight" pButtonIcon></i>
+                                    <svg pIcon [icon]="expanded ? chevronDown : chevronRight" pButtonIcon></svg>
                                 </button>
                                 <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle; display: inline-block" />
                                 <span class="font-bold ml-2">{{ customer.representative.name }}</span>

@@ -35,6 +35,16 @@ const SETTLE_MS = 2000;
 const THEMES = ['light', 'dark'];
 // The tags of the rules that make up WCAG 2.2 level A and AA
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+// Nodes a rule does not apply to, each with the reason. Keep this list short and justified.
+const EXEMPTIONS = [
+    {
+        rule: 'target-size',
+        selector: '.p-pdfviewer-link',
+        // The links of a PDF cover the words the author linked, at the size the page is drawn:
+        // the "essential" exception of WCAG 2.5.8, since moving or growing them would cover other text.
+        reason: 'link areas drawn by the PDF document'
+    }
+];
 
 if (!fs.existsSync(path.join(dist, 'index.html')) && !fs.existsSync(path.join(dist, 'index.csr.html'))) {
     console.error(`No built site in ${dist}: run the docs build first.`);
@@ -111,13 +121,22 @@ for (const route of routes) {
             const found = new Map();
             const audit = async (index) => {
                 const list = await page.evaluate(
-                    async ([index, tags]) => {
+                    async ([index, tags, exemptions]) => {
                         const target = index < 0 ? document : document.querySelectorAll('.card')[index];
                         if (!target) return [];
                         const result = await window.axe.run(target, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] });
-                        return result.violations.map((violation) => ({ id: violation.id, impact: violation.impact, help: violation.help, nodes: violation.nodes.map((node) => node.html.slice(0, 200)) }));
+                        const exempt = (id, node) => exemptions.some((e) => e.rule === id && document.querySelector(node.target[0])?.matches(e.selector));
+                        return result.violations
+                            .map((violation) => ({ ...violation, nodes: violation.nodes.filter((node) => !exempt(violation.id, node)) }))
+                            .filter((violation) => violation.nodes.length)
+                            .map((violation) => ({
+                                id: violation.id,
+                                impact: violation.impact,
+                                help: violation.help,
+                                nodes: violation.nodes.map((node) => `${node.html.slice(0, 200)}\n        ${(node.failureSummary ?? '').split('\n').slice(1).join(' ').trim().slice(0, 240)}`)
+                            }));
                     },
-                    [index, WCAG_TAGS]
+                    [index, WCAG_TAGS, EXEMPTIONS]
                 );
                 for (const violation of list) {
                     const entry = found.get(violation.id) ?? { impact: violation.impact, help: violation.help, nodes: new Set() };

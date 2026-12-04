@@ -137,6 +137,7 @@ export const style = /*css*/ `
 
     .p-scheduler-more {
         align-self: flex-start;
+        min-height: 24px;
         margin: 0;
         padding: dt('scheduler.more.padding');
         border: 0 none;
@@ -184,6 +185,12 @@ export const style = /*css*/ `
             box-shadow dt('scheduler.transition.duration'),
             opacity dt('scheduler.transition.duration'),
             outline-color dt('scheduler.transition.duration');
+    }
+
+    /* The month chips hold one line of small text: 24px keeps them a WCAG 2.5.8 target */
+    .p-scheduler-event-chip {
+        align-items: center;
+        min-height: 24px;
     }
 
     .p-scheduler-event:hover {

@@ -1,12 +1,14 @@
 import { Component } from '@angular/core';
 import { createMemoryFileProvider, FileManagerModule } from '@exhaustive-ui/core/filemanager';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { folder, inbox } from '@exhaustive-ui/icons/round';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [FileManagerModule, AppCode, AppDocSectionText],
+    imports: [SvgIcon, FileManagerModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -18,14 +20,14 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p-file-manager [provider]="provider" view="list" [showTree]="false" ariaLabel="Code files">
                 <ng-template #itemicon let-item let-view="view">
                     @if (item.type === 'folder') {
-                        <i class="pi pi-folder text-yellow-600 dark:text-yellow-400" [class.text-4xl]="view === 'grid'" aria-hidden="true"></i>
+                        <svg pIcon [icon]="folder" class="text-yellow-600 dark:text-yellow-400" [class.text-4xl]="view === 'grid'"></svg>
                     } @else {
                         <span class="inline-flex items-center justify-center rounded px-1 text-[0.625rem] font-bold uppercase bg-primary text-primary-contrast" style="min-width: 2.25rem">{{ extension(item.name) }}</span>
                     }
                 </ng-template>
                 <ng-template #empty let-path let-query="query">
                     <div class="flex flex-col items-center gap-2">
-                        <i class="pi pi-inbox text-3xl" aria-hidden="true"></i>
+                        <svg pIcon [icon]="inbox" class="text-3xl"></svg>
                         <span>{{ query ? 'Nothing found for ' + query : 'Nothing in ' + path + ' yet. Drop files here.' }}</span>
                     </div>
                 </ng-template>
@@ -35,6 +37,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `
 })
 export class TemplateDoc {
+    folder = folder;
+    inbox = inbox;
+
     provider = createMemoryFileProvider([
         { name: 'Empty folder', children: [] },
         { name: 'design.fig', size: 2_400_000 },

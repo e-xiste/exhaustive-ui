@@ -87,27 +87,33 @@ export const style = /*css*/ `
         outline-offset: dt('diagram.node.focus.ring.offset');
     }
 
+    /* The handle is a 24px target on screen (WCAG 2.5.8), whatever the zoom, centered on the side of the node; the dot is drawn inside it */
     .p-diagram-handle {
         position: absolute;
         z-index: 1;
         box-sizing: border-box;
-        width: dt('diagram.handle.size');
-        height: dt('diagram.handle.size');
+        width: max(24px / var(--p-diagram-zoom, 1), dt('diagram.handle.size'));
+        height: max(24px / var(--p-diagram-zoom, 1), dt('diagram.handle.size'));
         border-radius: 50%;
-        background: dt('diagram.handle.background');
-        border: dt('diagram.handle.border.width') solid dt('diagram.handle.border.color');
         outline: 0 none;
-        transition:
-            background dt('diagram.transition.duration'),
-            transform dt('diagram.transition.duration');
+        transition: transform dt('diagram.transition.duration');
     }
 
     .p-diagram-handle::before {
-        /* a larger hit area than the dot */
         content: '';
         position: absolute;
-        inset: -0.5rem;
+        top: 50%;
+        left: 50%;
+        box-sizing: border-box;
+        width: dt('diagram.handle.size');
+        height: dt('diagram.handle.size');
+        transform: translate(-50%, -50%);
         border-radius: 50%;
+        background: dt('diagram.handle.background');
+        border: dt('diagram.handle.border.width') solid dt('diagram.handle.border.color');
+        transition:
+            background dt('diagram.transition.duration'),
+            border-color dt('diagram.transition.duration');
     }
 
     .p-diagram-handle-top {
@@ -138,8 +144,8 @@ export const style = /*css*/ `
         cursor: crosshair;
     }
 
-    .p-diagram-handle-connectable:hover,
-    .p-diagram-handle[aria-expanded='true'] {
+    .p-diagram-handle-connectable:hover::before,
+    .p-diagram-handle[aria-expanded='true']::before {
         background: dt('diagram.handle.hover.background');
         border-color: dt('diagram.handle.hover.background');
     }
@@ -149,12 +155,12 @@ export const style = /*css*/ `
         outline-offset: 2px;
     }
 
-    .p-diagram-handle-valid {
+    .p-diagram-handle-valid::before {
         background: dt('diagram.handle.valid.background');
         border-color: dt('diagram.handle.valid.background');
     }
 
-    .p-diagram-handle-invalid {
+    .p-diagram-handle-invalid::before {
         background: dt('diagram.handle.invalid.background');
         border-color: dt('diagram.handle.invalid.background');
     }
@@ -389,6 +395,7 @@ export const style = /*css*/ `
 
         .p-diagram-node,
         .p-diagram-handle,
+        .p-diagram-handle::before,
         .p-diagram-edge-path,
         .p-diagram-control-button {
             transition: none;

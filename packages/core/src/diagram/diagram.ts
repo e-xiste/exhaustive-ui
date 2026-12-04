@@ -330,7 +330,7 @@ export class DiagramHandle {
                     <rect width="100%" height="100%" [attr.fill]="'url(#' + uid + '_pattern)'" />
                 </svg>
             }
-            <div [class]="cx('transform')" [style.position]="'absolute'" [style.left]="0" [style.top]="0" [style.transform-origin]="'0 0'" [style.transform]="transform()" [pBind]="ptm('transform')">
+            <div [class]="cx('transform')" [style.position]="'absolute'" [style.left]="0" [style.top]="0" [style.transform-origin]="'0 0'" [style.transform]="transform()" [style.--p-diagram-zoom]="viewportValue().zoom" [pBind]="ptm('transform')">
                 <div #nodesLayer [class]="cx('nodes')" [style.position]="'absolute'" [style.left]="0" [style.top]="0" [style.z-index]="2" [pBind]="ptm('nodes')">
                     @for (node of nodes(); track node.id) {
                         @let position = positionOf(node);

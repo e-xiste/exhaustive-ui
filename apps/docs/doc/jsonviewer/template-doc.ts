@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { JsonViewerModule, JsonViewerNodeSelectEvent } from '@exhaustive-ui/core/jsonviewer';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { checkCircle, timesCircle } from '@exhaustive-ui/icons/round';
@@ -8,7 +9,7 @@ import { checkCircle, timesCircle } from '@exhaustive-ui/icons/round';
 @Component({
     selector: 'template-doc',
     standalone: true,
-    imports: [JsonViewerModule, DatePipe, AppCode, AppDocSectionText],
+    imports: [SvgIcon, JsonViewerModule, DatePipe, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
             <p>
@@ -30,7 +31,7 @@ import { checkCircle, timesCircle } from '@exhaustive-ui/icons/round';
                     }
                 </ng-template>
                 <ng-template #boolean let-value>
-                    <span class="inline-flex items-center gap-1"><i [class]="value ? checkCircle : timesCircle" aria-hidden="true"></i>{{ value ? 'yes' : 'no' }}</span>
+                    <span class="inline-flex items-center gap-1"><svg pIcon [icon]="value ? checkCircle : timesCircle"></svg>{{ value ? 'yes' : 'no' }}</span>
                 </ng-template>
             </p-json-viewer>
         </div>

@@ -260,6 +260,15 @@ export const style = /*css*/ `
         list-style: none;
     }
 
+    /* The tab, not the dot, is the target: 24px at least, for WCAG 2.5.8 */
+    .p-galleria-indicator {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 24px;
+        min-height: 24px;
+    }
+
     .p-galleria-indicator-button {
         display: inline-flex;
         align-items: center;
