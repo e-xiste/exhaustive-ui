@@ -4,7 +4,7 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
-## Unreleased
+## 22.16.1 (2026-12-04)
 
 ### Bug Fixes
 
@@ -12,6 +12,7 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 - **scheduler:** the event chips and the "+N more" button of the month view are at least 24px high (WCAG 2.5.8).
 - **galleria:** each indicator is at least a 24px target around its dot (WCAG 2.5.8).
 - **smartpastebutton:** where `CSS.escape` is missing, a field name with a backslash no longer breaks the selector used to find its element.
+- **styled:** the token and `calc()` expressions run in linear time on long values with many braces or digits.
 - **mcp:** the trailing slashes of the docs URL are removed in linear time (the previous expression was quadratic on a long run of slashes).
 
 ### Documentation
