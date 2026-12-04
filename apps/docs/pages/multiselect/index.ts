@@ -16,6 +16,7 @@ import { SizesDoc } from '@/doc/multiselect/sizes-doc';
 import { TemplateDoc } from '@/doc/multiselect/template-doc';
 import { TemplateDrivenFormsDoc } from '@/doc/multiselect/templatedrivenforms-doc';
 import { VirtualScrollDoc } from '@/doc/multiselect/virtualscroll-doc';
+import { LazyVirtualScrollDoc } from '@/doc/multiselect/lazyvirtualscroll-doc';
 import { ClearIconDoc } from '@/doc/multiselect/clearicon-doc';
 import { FluidDoc } from '@/doc/multiselect/fluid-doc';
 import { PTComponent } from '@/doc/multiselect/pt/PTComponent';
@@ -77,6 +78,11 @@ export class MultiSelectDemo {
             id: 'virtualscroll',
             label: 'VirtualScroll',
             component: VirtualScrollDoc
+        },
+        {
+            id: 'lazyvirtualscroll',
+            label: 'Lazy Virtual Scroll',
+            component: LazyVirtualScrollDoc
         },
         {
             id: 'floatlabel',

@@ -1879,6 +1879,7 @@ describe('MultiSelect Virtual Scrolling', () => {
                 first: 0,
                 last: 10
             });
+            await fixture.whenStable();
 
             expect(component.onLazyLoad).toHaveBeenCalled();
         }
@@ -5030,5 +5031,248 @@ describe('MultiSelect - PageDown and PageUp (optimus-ui#721)', () => {
         expect(multiSelect.focusedOptionIndex()).toBe(multiSelect.visibleOptions().length - 1);
         for (let i = 0; i < 12; i++) await press('PageUp');
         expect(multiSelect.focusedOptionIndex()).toBe(1);
+    });
+});
+
+@Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [MultiSelect, FormsModule],
+    template: `<p-multiselect
+        [options]="items()"
+        [(ngModel)]="value"
+        optionLabel="name"
+        optionValue="id"
+        [filter]="true"
+        [virtualScroll]="true"
+        [virtualScrollItemSize]="32"
+        [lazy]="true"
+        [lazySelectedOptions]="lazySelectedOptions()"
+        [display]="display()"
+        (onLazyLoad)="onLazyLoad($event)"
+        placeholder="Select"
+        appendTo="self"
+    />`
+})
+class TestLazyFilterMultiSelectComponent {
+    backend = Array.from({ length: 1000 }, (_, i) => ({ id: i, name: `Item ${i}` }));
+    items = signal<any[] | null>(null);
+    value = signal<number[] | null>(null);
+    lazySelectedOptions = signal<any[] | undefined>(undefined);
+    display = signal<'comma' | 'chip'>('comma');
+    serverFilters = true;
+    requests: any[] = [];
+    private currentFilter: string | null = null;
+
+    onLazyLoad(event: any) {
+        this.requests.push(event);
+        const { first, last, filter } = event;
+        setTimeout(() => {
+            const rows = this.serverFilters && filter ? this.backend.filter((item) => item.name.includes(filter)) : this.backend;
+            const items = filter === this.currentFilter && this.items() ? [...this.items()!] : Array.from({ length: rows.length });
+            this.currentFilter = filter;
+            rows.slice(first, last).forEach((row, i) => (items[first + i] = row));
+            this.items.set(items);
+        }, 20);
+    }
+}
+
+describe('MultiSelect - lazy loading with a filter', () => {
+    let fixture: ComponentFixture<TestLazyFilterMultiSelectComponent>;
+    let host: TestLazyFilterMultiSelectComponent;
+
+    const settle = async (ms = 200) => {
+        await fixture.whenStable();
+        await new Promise((resolve) => setTimeout(resolve, ms));
+        await fixture.whenStable();
+    };
+    const open = async () => {
+        multiSelect().show();
+        await settle();
+    };
+    const type = async (text: string) => {
+        const input = fixture.nativeElement.querySelector('.p-multiselect-filter') as HTMLInputElement;
+        input.value = text;
+        input.dispatchEvent(new Event('input'));
+        await settle();
+    };
+    const setValue = async (value: number[] | null) => {
+        host.value.set(value);
+        fixture.changeDetectorRef.markForCheck();
+        await settle(0);
+    };
+    const label = () => (fixture.nativeElement.querySelector('.p-multiselect-label') as HTMLElement).textContent?.trim();
+    const optionElements = () => Array.from(fixture.nativeElement.querySelectorAll('li[role="option"]') as NodeListOf<HTMLElement>);
+    const renderedOptions = () => optionElements().map((li) => li.textContent?.trim());
+    const multiSelect = () => fixture.debugElement.query(By.directive(MultiSelect)).componentInstance as MultiSelect;
+
+    beforeEach(async () => {
+        TestBed.configureTestingModule({ imports: [TestLazyFilterMultiSelectComponent], providers: [provideZonelessChangeDetection()] });
+        fixture = TestBed.createComponent(TestLazyFilterMultiSelectComponent);
+        host = fixture.componentInstance;
+        await fixture.whenStable();
+    });
+
+    afterEach(() => fixture.destroy());
+
+    it('requests nothing before the panel is opened', async () => {
+        await settle();
+        expect(host.requests).toEqual([]);
+    });
+
+    it('requests a whole page on opening an empty list, once', async () => {
+        await open();
+
+        expect(host.requests.length).toBe(1);
+        expect(host.requests[0]).toEqual(expect.objectContaining({ first: 0, filter: null }));
+        expect(host.requests[0].last).toBeGreaterThan(200 / 32);
+        expect(renderedOptions()).toContain('Item 0');
+    });
+
+    it('requests the first page with the filter, once, when the filter changes', async () => {
+        await open();
+        host.requests = [];
+
+        await type('Item 1');
+
+        expect(host.requests.length).toBe(1);
+        expect(host.requests[0]).toEqual(expect.objectContaining({ first: 0, filter: 'Item 1' }));
+        expect(host.requests[0].last).toBeGreaterThan(200 / 32);
+        expect(renderedOptions()[0]).toBe('Item 1');
+    });
+
+    it('requests once a filter matching nothing', async () => {
+        await open();
+        host.requests = [];
+
+        await type('nothing');
+
+        expect(host.requests).toEqual([expect.objectContaining({ first: 0, filter: 'nothing' })]);
+    });
+
+    it('requests a range once when the scroller repeats it', async () => {
+        await open();
+        host.requests = [];
+        const scroller = multiSelect().scroller()!;
+
+        scroller.onLazyLoad.emit({ first: 0, last: 5 });
+        await settle();
+        expect(host.requests).toEqual([]);
+
+        scroller.onLazyLoad.emit({ first: 900, last: 905 });
+        await settle(0);
+        scroller.onLazyLoad.emit({ first: 900, last: 905 });
+        await settle();
+
+        expect(host.requests).toEqual([expect.objectContaining({ first: 900, filter: null })]);
+    });
+
+    it('does not filter the loaded options on the client', async () => {
+        host.serverFilters = false;
+        await open();
+
+        await type('Item 5');
+
+        expect(renderedOptions()[0]).toBe('Item 0');
+    });
+
+    it('labels the values whose page is not loaded with lazySelectedOptions', async () => {
+        host.lazySelectedOptions.set([
+            { id: 500, name: 'Item 500' },
+            { id: 600, name: 'Item 600' }
+        ]);
+        await setValue([500, 600]);
+
+        expect(label()).toBe('Item 500, Item 600');
+        expect(multiSelect().selectedOptions()).toEqual([
+            { id: 500, name: 'Item 500' },
+            { id: 600, name: 'Item 600' }
+        ]);
+    });
+
+    it('ignores lazySelectedOptions of other values and shows the number of values when one has no option', async () => {
+        host.lazySelectedOptions.set([
+            { id: 4, name: 'Item 4' },
+            { id: 600, name: 'Item 600' }
+        ]);
+        await setValue([500, 600]);
+
+        expect(label()).toBe('2 items selected');
+        expect(multiSelect().selectedOptions()).toEqual([{ id: 600, name: 'Item 600' }]);
+        expect(host.value()).toEqual([500, 600]);
+    });
+
+    it('shows the number of values instead of chips when one has no option', async () => {
+        host.display.set('chip');
+        host.lazySelectedOptions.set([{ id: 600, name: 'Item 600' }]);
+        await setValue([500, 600]);
+
+        expect(fixture.nativeElement.querySelectorAll('p-chip').length).toBe(0);
+        expect(label()).toBe('2 items selected');
+
+        host.lazySelectedOptions.set([
+            { id: 500, name: 'Item 500' },
+            { id: 600, name: 'Item 600' }
+        ]);
+        await setValue([500, 600]);
+
+        expect(Array.from(fixture.nativeElement.querySelectorAll('p-chip') as NodeListOf<HTMLElement>).map((chip) => chip.textContent?.trim())).toEqual(['Item 500', 'Item 600']);
+    });
+
+    it('remembers the options seen while the number of values is shown', async () => {
+        await open();
+        for (const name of ['Item 1', 'Item 2', 'Item 3', 'Item 4']) {
+            optionElements()
+                .find((li) => li.textContent?.trim() === name)!
+                .click();
+            await settle(0);
+        }
+        expect(label()).toBe('4 items selected');
+
+        await type('Item 9');
+        await setValue([1, 4]);
+
+        expect(label()).toBe('Item 1, Item 4');
+    });
+
+    it('keeps the label of a selected option once its page is replaced', async () => {
+        await open();
+        optionElements()
+            .find((li) => li.textContent?.trim() === 'Item 3')!
+            .click();
+        await settle();
+        expect(host.value()).toEqual([3]);
+
+        await type('Item 9');
+
+        expect(renderedOptions()).not.toContain('Item 3');
+        expect(label()).toBe('Item 3');
+    });
+
+    it('toggles all the loaded options and keeps the values without a loaded option', async () => {
+        await setValue([500]);
+        await open();
+        const headerCheckbox = () => fixture.nativeElement.querySelector('.p-multiselect-header input[type="checkbox"]') as HTMLInputElement;
+
+        headerCheckbox().click();
+        await settle();
+        expect(host.value()).toContain(500);
+        expect(host.value()).toContain(0);
+        expect(multiSelect().allSelected()).toBe(true);
+
+        headerCheckbox().click();
+        await settle();
+        expect(host.value()).toEqual([500]);
+        expect(multiSelect().allSelected()).toBe(false);
+
+        headerCheckbox().click();
+        await settle();
+        expect(host.value()).toContain(0);
+    });
+
+    it('is partially selected from the model, whatever options are known', async () => {
+        await setValue([500]);
+        await open();
+
+        expect(multiSelect().partialSelected()).toBe(true);
     });
 });
