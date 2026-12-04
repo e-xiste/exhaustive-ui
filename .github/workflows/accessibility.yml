@@ -1,0 +1,82 @@
+name: Accessibility
+
+# Audits every page of the documentation site with axe-core against WCAG 2.2 A and AA, in the
+# light and the dark theme, demo by demo (the demos render lazily, so a page-level run misses
+# most of them). The README badge points to this workflow.
+on:
+    push:
+        branches: [main]
+    schedule:
+        - cron: '0 5 * * 1'
+    workflow_dispatch:
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+
+            - name: Build
+              env:
+                  NODE_ENV: production
+              run: |
+                  pnpm run build:packages
+
+            - name: Upload the site
+              uses: actions/upload-artifact@v7
+              with:
+                  name: docs-site
+                  path: apps/docs/dist/docs/browser
+                  retention-days: 1
+
+    audit:
+        needs: build
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                shard: [1, 2, 3, 4, 5, 6, 7, 8]
+
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+
+            - name: Download the site
+              uses: actions/download-artifact@v8
+              with:
+                  name: docs-site
+                  path: apps/docs/dist/docs/browser
+
+            - name: Cache Playwright browsers
+              uses: actions/cache@v6
+              with:
+                  path: ~/.cache/ms-playwright
+                  key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+                  restore-keys: |
+                      playwright-${{ runner.os }}-
+
+            - name: Install Playwright Chromium
+              run: |
+                  pnpm --filter docs exec playwright install --with-deps chromium
+
+            - name: Audit with axe
+              working-directory: apps/docs
+              run: |
+                  node scripts/a11y/axe-audit.mjs --shard ${{ matrix.shard }}/8 --report axe-${{ matrix.shard }}.json
+
+            - name: Upload the report
+              if: always()
+              uses: actions/upload-artifact@v7
+              with:
+                  name: axe-report-${{ matrix.shard }}
+                  path: apps/docs/axe-${{ matrix.shard }}.json
+                  if-no-files-found: ignore

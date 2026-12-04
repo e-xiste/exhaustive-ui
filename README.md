@@ -12,6 +12,15 @@ A community-maintained continuation of PrimeNG & Optimus UI, built to stay open.
 [![license](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE.md)
 [![angular](https://img.shields.io/badge/angular-22-black.svg)](https://angular.dev)
 [![CI](https://github.com/e-xiste/exhaustive-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/e-xiste/exhaustive-ui/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/release-date/e-xiste/exhaustive-ui?label=released&color=black)](https://github.com/e-xiste/exhaustive-ui/releases)
+[![last commit](https://img.shields.io/github/last-commit/e-xiste/exhaustive-ui/main?color=black)](https://github.com/e-xiste/exhaustive-ui/commits/main)
+
+[![WCAG 2.2 AA](https://github.com/e-xiste/exhaustive-ui/actions/workflows/accessibility.yml/badge.svg)](https://github.com/e-xiste/exhaustive-ui/actions/workflows/accessibility.yml)
+[![npm provenance](https://img.shields.io/badge/npm-provenance-black.svg)](https://www.npmjs.com/package/@exhaustive-ui/core#provenance)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/e-xiste/exhaustive-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/e-xiste/exhaustive-ui)
+[![signals](https://img.shields.io/badge/API-signals-black.svg)](https://exhaustive-ui.com/philosophy)
+[![zoneless](https://img.shields.io/badge/zoneless-ready-black.svg)](https://exhaustive-ui.com/installation)
+[![SSR](https://img.shields.io/badge/SSR-ready-black.svg)](https://exhaustive-ui.com/installation)
 
 [Documentation](https://exhaustive-ui.com) · [Getting started](https://exhaustive-ui.com/installation) · [Migrate from PrimeNG](https://exhaustive-ui.com/migration/primeng) · [Roadmap](https://exhaustive-ui.com/roadmap) · [FAQ](https://exhaustive-ui.com/faq)
 
