@@ -1178,8 +1178,7 @@ describe('Select', () => {
         });
 
         it('should handle lazy load event via virtual scroller', async () => {
-            // Enable virtual scroll so the internal p-scroller (which owns the real
-            // "(onLazyLoad)" wiring: (onLazyLoad)="onLazyLoad.emit($event)") renders.
+            // Enable virtual scroll so the internal p-scroller, which emits the lazy load requests, renders.
             component.virtualScroll = true;
             component.virtualScrollItemSize = 38;
             component.lazy = true;
@@ -1193,13 +1192,11 @@ describe('Select', () => {
             const scrollerElement = fixture.debugElement.query(By.css('p-scroller'));
             expect(scrollerElement).toBeTruthy();
 
-            // Emit through the real child scroller output; Angular's template
-            // event binding on p-select then forwards it to Select.onLazyLoad.
-            const lazyLoadEvent = { first: 0, last: 3 };
-            scrollerElement.componentInstance.onLazyLoad.emit(lazyLoadEvent);
+            // Emit through the real child scroller output; Select forwards it to onLazyLoad with the filter.
+            scrollerElement.componentInstance.onLazyLoad.emit({ first: 20, last: 50 });
+            await fixture.whenStable();
 
-            expect(component.lazyLoadEvent).toBeDefined();
-            expect(component.lazyLoadEvent).toEqual(lazyLoadEvent);
+            expect(component.lazyLoadEvent).toEqual({ first: 20, last: 50, filter: null });
         });
     });
 
@@ -5836,5 +5833,227 @@ describe('IconData icons', () => {
         expect(span.classList.contains('pi-check')).toBe(true);
 
         expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
+    });
+});
+
+@Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [Select, FormsModule],
+    template: `<p-select
+        [options]="items()"
+        [(ngModel)]="value"
+        optionLabel="name"
+        optionValue="id"
+        [optionGroupLabel]="optionGroupLabel()"
+        [filter]="true"
+        [virtualScroll]="true"
+        [virtualScrollItemSize]="32"
+        [lazy]="true"
+        [lazySelectedOption]="lazySelectedOption()"
+        (onLazyLoad)="onLazyLoad($event)"
+        placeholder="Select"
+        appendTo="self"
+    />`
+})
+class TestLazyFilterSelectComponent {
+    backend = Array.from({ length: 1000 }, (_, i) => ({ id: i, name: `Item ${i}` }));
+    items = signal<any[] | null>(null);
+    value = signal<number | null>(null);
+    lazySelectedOption = signal<any>(undefined);
+    optionGroupLabel = signal<string | undefined>(undefined);
+    serverFilters = true;
+    requests: any[] = [];
+    private currentFilter: string | null = null;
+
+    onLazyLoad(event: any) {
+        this.requests.push(event);
+        const { first, last, filter } = event;
+        setTimeout(() => {
+            const rows = this.serverFilters && filter ? this.backend.filter((item) => item.name.includes(filter)) : this.backend;
+            const items = filter === this.currentFilter && this.items() ? [...this.items()!] : new Array(rows.length);
+            this.currentFilter = filter;
+            rows.slice(first, last).forEach((row, i) => (items[first + i] = row));
+            this.items.set(items);
+        }, 20);
+    }
+}
+
+describe('Select - lazy loading with a filter', () => {
+    let fixture: ComponentFixture<TestLazyFilterSelectComponent>;
+    let host: TestLazyFilterSelectComponent;
+
+    const settle = async (ms = 200) => {
+        await fixture.whenStable();
+        await new Promise((resolve) => setTimeout(resolve, ms));
+        await fixture.whenStable();
+    };
+    const open = async () => {
+        (fixture.nativeElement.querySelector('.p-select') as HTMLElement).click();
+        await settle();
+    };
+    const type = async (text: string) => {
+        const input = fixture.nativeElement.querySelector('.p-select-filter') as HTMLInputElement;
+        input.value = text;
+        input.dispatchEvent(new Event('input'));
+        await settle();
+    };
+    const label = () => (fixture.nativeElement.querySelector('.p-select-label') as HTMLElement).textContent?.trim();
+    const renderedOptions = () => Array.from(fixture.nativeElement.querySelectorAll('li[role="option"]') as NodeListOf<HTMLElement>).map((li) => li.textContent?.trim());
+    const select = () => fixture.debugElement.query(By.directive(Select)).componentInstance as Select;
+
+    beforeEach(async () => {
+        TestBed.configureTestingModule({ imports: [TestLazyFilterSelectComponent], providers: [provideZonelessChangeDetection()] });
+        fixture = TestBed.createComponent(TestLazyFilterSelectComponent);
+        host = fixture.componentInstance;
+        await fixture.whenStable();
+    });
+
+    afterEach(() => fixture.destroy());
+
+    it('requests nothing before the panel is opened', async () => {
+        await settle();
+        expect(host.requests).toEqual([]);
+    });
+
+    it('requests a whole page on opening an empty list, once', async () => {
+        await open();
+
+        expect(host.requests.length).toBe(1);
+        expect(host.requests[0].first).toBe(0);
+        expect(host.requests[0].last).toBeGreaterThan(200 / 32);
+        expect(host.requests[0].filter).toBeNull();
+        expect(renderedOptions()).toContain('Item 0');
+    });
+
+    it('requests the first page with the filter, once, when the filter changes', async () => {
+        await open();
+        host.requests = [];
+
+        await type('Item 1');
+
+        expect(host.requests.length).toBe(1);
+        expect(host.requests[0].first).toBe(0);
+        expect(host.requests[0].last).toBeGreaterThan(200 / 32);
+        expect(host.requests[0].filter).toBe('Item 1');
+        expect(renderedOptions()[0]).toBe('Item 1');
+    });
+
+    it('requests a whole page on the next filter, whatever the length of the previous results', async () => {
+        await open();
+        await type('Item 999');
+        expect(renderedOptions()).toEqual(['Item 999']);
+        host.requests = [];
+
+        await type('Item 99');
+
+        expect(host.requests.length).toBe(1);
+        expect(host.requests[0]).toEqual(expect.objectContaining({ first: 0, filter: 'Item 99' }));
+        expect(host.requests[0].last).toBeGreaterThan(200 / 32);
+        expect(renderedOptions().slice(0, 3)).toEqual(['Item 99', 'Item 990', 'Item 991']);
+    });
+
+    it('requests once a filter matching nothing', async () => {
+        await open();
+        host.requests = [];
+
+        await type('nothing');
+
+        expect(host.requests).toEqual([expect.objectContaining({ first: 0, filter: 'nothing' })]);
+    });
+
+    it('requests a range once when the scroller repeats it', async () => {
+        await open();
+        host.requests = [];
+        const scroller = select().scroller()!;
+
+        scroller.onLazyLoad.emit({ first: 0, last: 5 });
+        await settle();
+        expect(host.requests).toEqual([]);
+
+        scroller.onLazyLoad.emit({ first: 900, last: 905 });
+        await settle(0);
+        scroller.onLazyLoad.emit({ first: 900, last: 905 });
+        await settle();
+
+        expect(host.requests).toEqual([expect.objectContaining({ first: 900, filter: null })]);
+    });
+
+    it('sends a null filter once the filter is erased', async () => {
+        await open();
+        await type('Item 5');
+        host.requests = [];
+
+        await type('');
+
+        expect(host.requests.length).toBe(1);
+        expect(host.requests[0]).toEqual(expect.objectContaining({ first: 0, filter: null }));
+        expect(renderedOptions()[0]).toBe('Item 0');
+    });
+
+    it('does not filter the loaded options on the client', async () => {
+        host.serverFilters = false;
+        await open();
+
+        await type('Item 5');
+
+        expect(renderedOptions()[0]).toBe('Item 0');
+    });
+
+    it('labels a value whose page is not loaded with lazySelectedOption', async () => {
+        host.value.set(500);
+        host.lazySelectedOption.set({ id: 500, name: 'Item 500' });
+        fixture.changeDetectorRef.markForCheck();
+        await settle(0);
+
+        expect(label()).toBe('Item 500');
+        expect(select().selectedOption()).toEqual({ id: 500, name: 'Item 500' });
+    });
+
+    it('ignores a lazySelectedOption of another value and shows that a value is selected', async () => {
+        host.value.set(500);
+        host.lazySelectedOption.set({ id: 4, name: 'Item 4' });
+        fixture.changeDetectorRef.markForCheck();
+        await settle(0);
+
+        expect(label()).toBe('1 items selected');
+        expect(select().selectedOption()).toBeNull();
+        expect(host.value()).toBe(500);
+    });
+
+    it('keeps the label of a selected option once its page is replaced', async () => {
+        await open();
+        const option = Array.from(fixture.nativeElement.querySelectorAll('li[role="option"]') as NodeListOf<HTMLElement>).find((li) => li.textContent?.trim() === 'Item 3')!;
+        option.click();
+        await settle();
+        expect(host.value()).toBe(3);
+
+        await open();
+        await type('Item 9');
+
+        expect(renderedOptions()).not.toContain('Item 3');
+        expect(label()).toBe('Item 3');
+    });
+
+    it('does not show the option of a previous value for a value that is not loaded', async () => {
+        await open();
+        (Array.from(fixture.nativeElement.querySelectorAll('li[role="option"]') as NodeListOf<HTMLElement>).find((li) => li.textContent?.trim() === 'Item 3') as HTMLElement).click();
+        await settle();
+
+        host.value.set(700);
+        fixture.changeDetectorRef.markForCheck();
+        await settle(0);
+
+        expect(label()).toBe('1 items selected');
+        expect(select().selectedOption()).toBeNull();
+    });
+
+    it('treats an option that is not loaded yet as an option, not a group', async () => {
+        host.optionGroupLabel.set('name');
+        fixture.changeDetectorRef.markForCheck();
+        await fixture.whenStable();
+
+        expect(select().isOptionGroup(undefined)).toBeFalsy();
+        await open();
+        expect(renderedOptions()).toContain('Item 0');
     });
 });
