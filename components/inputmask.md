@@ -553,7 +553,7 @@ InputMask component is used to enter input in a certain format such as numeric, 
 | autofocus | boolean | - | When present, the input gets a focus automatically on load. |
 | autocomplete | string | - | Used to define a string that autocomplete attribute the current element. |
 | keepBuffer | boolean | false | When present, it specifies that whether to clean buffer value from model. |
-| mask | string | - | Mask pattern. A backslash makes the next character a literal, e.g. mask="+\9 999" for a fixed '+9' prefix. |
+| mask | string | - | Mask pattern. A backslash makes the next character a literal, e.g. mask="+\\9 999" for a fixed '+9' prefix. |
 
 ### Emits
 
