@@ -701,7 +701,8 @@ describe('CopyToClipboard', () => {
     it('copies an async value with its HTML version', async () => {
         const link = byId('directive-link');
         link.click();
-        await wait(10);
+        // The value resolves asynchronously: wait for the write rather than for a fixed delay
+        await vi.waitFor(() => expect(clipboard.written.length).toBe(1), { timeout: 2000 });
 
         expect(clipboard.written[0]).toEqual({ types: ['text/plain', 'text/html'], text: 'async link', html: '<b>rich</b>' });
         expect(fixture.componentInstance.copied[0]).toEqual(expect.objectContaining({ text: 'async link', html: '<b>rich</b>' }));
