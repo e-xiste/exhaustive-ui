@@ -114,7 +114,8 @@ function describeClass(symbol, checker) {
                 kind: isMethod ? 'method' : 'property',
                 type: typeToString(checker.getTypeOfSymbolAtLocation(prop, prop.valueDeclaration ?? symbol.valueDeclaration), checker),
                 description: propDocs.description,
-                deprecated: propDocs.deprecated
+                deprecated: propDocs.deprecated,
+                stability: propDocs.stability
             });
         });
     return compact({ kind: 'class', name: symbol.name, description: docs.description, deprecated: docs.deprecated, members });
@@ -138,7 +139,8 @@ function describeType(symbol, checker) {
                 type: typeToString(checker.getTypeOfSymbol(prop), checker),
                 optional: prop.flags & ts.SymbolFlags.Optional ? true : undefined,
                 description: propDocs.description,
-                deprecated: propDocs.deprecated
+                deprecated: propDocs.deprecated,
+                stability: propDocs.stability
             });
         });
         return compact({ kind: 'interface', name: symbol.name, description: docs.description, deprecated: docs.deprecated, properties });
@@ -199,7 +201,8 @@ function describeDeclaration({ entry, symbol, classDecl, meta, checker, sourceIn
             signal: input.isSignal || undefined,
             transform: source?.transform,
             description: docs.description,
-            deprecated: docs.deprecated
+            deprecated: docs.deprecated,
+            stability: docs.stability
         });
     });
 
@@ -211,7 +214,7 @@ function describeDeclaration({ entry, symbol, classDecl, meta, checker, sourceIn
             const prop = checker.getPropertyOfType(checker.getDeclaredTypeOfSymbol(hostSymbol), property);
             const { type } = unwrapInputType(prop, checker);
             const docs = readDocs(prop, checker);
-            inputs.push(compact({ name, type: typeToString(type, checker), values: literalValues(type), hostDirective: hostSymbol.name, description: docs.description, deprecated: docs.deprecated }));
+            inputs.push(compact({ name, type: typeToString(type, checker), values: literalValues(type), hostDirective: hostSymbol.name, description: docs.description, deprecated: docs.deprecated, stability: docs.stability }));
         }
     }
 
@@ -222,7 +225,8 @@ function describeDeclaration({ entry, symbol, classDecl, meta, checker, sourceIn
             name: output.name,
             payload: typeToString(unwrapOutputType(prop, checker), checker),
             description: docs.description,
-            deprecated: docs.deprecated
+            deprecated: docs.deprecated,
+            stability: docs.stability
         });
     });
 
@@ -255,6 +259,7 @@ function describeDeclaration({ entry, symbol, classDecl, meta, checker, sourceIn
         standalone: meta.standalone,
         description: readDocs(symbol, checker).description || apiComponent?.description || undefined,
         deprecated: readDocs(symbol, checker).deprecated,
+        stability: readDocs(symbol, checker).stability,
         // A rendering detail of another component (`@internal` in its JSDoc): exported, but not written by users
         internal: readDocs(symbol, checker).internal || undefined,
         inputs: sortByName(inputs),
@@ -367,6 +372,15 @@ function literalValues(type) {
     return parts.map((t) => t.value);
 }
 
+/**
+ * The stability level of an API from its JSDoc tags (see /stability): 'experimental' for @experimental,
+ * 'developer-preview' for @developerPreview, undefined when stable. Experimental wins when both are set.
+ */
+export function readStability(tags) {
+    const names = new Set((tags ?? []).map((tag) => tag.name));
+    return names.has('experimental') ? 'experimental' : names.has('developerPreview') ? 'developer-preview' : undefined;
+}
+
 function readDocs(symbol, checker) {
     if (!symbol) return {};
     const description = ts.displayPartsToString(symbol.getDocumentationComment(checker)).trim() || undefined;
@@ -375,7 +389,7 @@ function readDocs(symbol, checker) {
         const tag = tags.find((t) => t.name === name);
         return tag ? ts.displayPartsToString(tag.text).trim() || true : undefined;
     };
-    return { description, deprecated: tagText('deprecated'), defaultValue: tagText('defaultValue'), internal: tagText('internal') !== undefined };
+    return { description, deprecated: tagText('deprecated'), defaultValue: tagText('defaultValue'), internal: tagText('internal') !== undefined, stability: readStability(tags) };
 }
 
 function getPassThrough(apiDoc, className) {

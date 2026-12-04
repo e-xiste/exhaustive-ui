@@ -117,6 +117,10 @@
                     "routerLink": "/faq"
                 },
                 {
+                    "name": "API Stability",
+                    "routerLink": "/stability"
+                },
+                {
                     "name": "GitHub Discussions",
                     "href": "https://github.com/e-xiste/exhaustive-ui/discussions"
                 }

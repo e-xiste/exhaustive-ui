@@ -848,8 +848,10 @@ function generateApiSection(apiDocs, componentName, includeRelated = true) {
                 const defaultValue = prop.default || '-';
                 const description = tableCell(prop.description || '');
                 const deprecated = prop.deprecated ? ' **(Deprecated)**' : '';
+                // see https://exhaustive-ui.com/stability
+                const stability = prop.stability === 'experimental' ? ' **(Experimental)**' : prop.stability === 'developer-preview' ? ' **(Developer preview)**' : '';
 
-                markdown += `| ${name} | ${type} | ${defaultValue} | ${description}${deprecated} |\n`;
+                markdown += `| ${name} | ${type} | ${defaultValue} | ${description}${deprecated}${stability} |\n`;
             }
 
             markdown += '\n';

@@ -165,7 +165,7 @@ function registerTools(server: McpServer, ctx: ToolContext): void {
         {
             title: 'Validate component usage',
             description:
-                'Check an Angular template or component source against the compiled API of an ExhaustiveUI component: unknown inputs and outputs, invalid literal values, unsupported two-way bindings, deprecated inputs, inputs and outputs removed or renamed in v22 (with their replacement), wrong selectors and PrimeNG imports. Accepts a batch of up to 10 usages.',
+                'Check an Angular template or component source against the compiled API of an ExhaustiveUI component: unknown inputs and outputs, invalid literal values, unsupported two-way bindings, deprecated inputs, experimental or developer preview APIs, inputs and outputs removed or renamed in v22 (with their replacement), wrong selectors and PrimeNG imports. Accepts a batch of up to 10 usages.',
             inputSchema: validateUsageInput,
             annotations: readOnly
         },

@@ -87,6 +87,10 @@ A change that is visible to users updates, in the same PR:
 5. Follow [Conventional Commits](https://www.conventionalcommits.org/) for commit messages (`fix:`, `feat:`, `chore:`, ...) — this is enforced via commitlint.
 6. Open a PR describing the change and, if it fixes a bug, the steps to reproduce it.
 
+### New APIs that are not final yet
+
+A new API can ship before its design is final, as **experimental** (may change or be removed in any minor release, always opt-in) or **developer preview** (may still change in a minor release, announced in the changelog). Add the `@experimental` or `@developerPreview` tag to its JSDoc and say so in its changelog entry: the docs and the MCP server pick the tag up. Use experimental when the API relies on a browser feature that is not yet [Baseline widely available](https://web.dev/baseline). See [API Stability](https://exhaustive-ui.com/stability).
+
 ### AI-assisted contributions
 
 Contributions written with AI coding agents are welcome, on the same terms as any other: the pull request is yours. Understand the change and be ready to answer questions about it in review, keep it scoped to one problem, and add tests that fail without the fix. Agents can use the `@exhaustive-ui/mcp` server, the `exhaustive-ui` agent skill (`npx skills add https://exhaustive-ui.com`) and the LLM docs.
