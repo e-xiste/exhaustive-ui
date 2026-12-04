@@ -21,7 +21,7 @@ jobs:
             MCP_PUBLISHER_VERSION: v1.8.16
 
         steps:
-            - uses: actions/checkout@v7
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
             # The registry checks the mcpName of the version published on npm, which can take a few minutes to appear.
             - name: Wait for the version on npm

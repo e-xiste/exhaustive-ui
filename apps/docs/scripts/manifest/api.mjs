@@ -85,7 +85,8 @@ export function collectApi({ libDir, apiDocs }) {
                 description: firstComponentDescription(apiDoc),
                 modules,
                 services,
-                declarations,
+                // Sorted here: the order of the typings depends on the compiler version (alphabetical up to Angular 22.2)
+                declarations: declarations.sort((a, b) => (a.className < b.className ? -1 : a.className > b.className ? 1 : 0)),
                 classes: sortByName(classes),
                 types: sortByName(types),
                 cssClasses: getCssClasses(apiDoc)

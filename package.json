@@ -40,7 +40,6 @@
         "test:mcp": "pnpm --filter @exhaustive-ui/mcp type:check && pnpm --filter @exhaustive-ui/mcp test"
     },
     "devDependencies": {
-        "@angular-devkit/build-angular": "catalog:angular22",
         "@angular-eslint/eslint-plugin": "catalog:angular22",
         "@angular-eslint/eslint-plugin-template": "catalog:angular22",
         "@angular-eslint/schematics": "catalog:angular22",
@@ -73,7 +72,7 @@
         "eslint-plugin-prefer-arrow": "^1.2.3",
         "eslint-plugin-prettier": "^5.5.6",
         "fs-extra": "^11.4.0",
-        "glob": "^13.0.6",
+        "glob": "^14.0.7",
         "lefthook": "^2.1.10",
         "ng-packagr": "catalog:angular22",
         "prettier": "^3.9.6",
