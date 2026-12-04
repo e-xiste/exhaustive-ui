@@ -184,6 +184,7 @@ const DATEPICKER_INSTANCE = new InjectionToken<DatePicker>('DATEPICKER_INSTANCE'
                 <div
                     #contentWrapper
                     [attr.id]="panelId"
+                    [attr.data-p-responsive]="responsiveOptions() ? attributeSelector : null"
                     [ngStyle]="panelStyle()"
                     [class]="cn(cx('panel'), panelStyleClass())"
                     [attr.aria-label]="getTranslation('chooseDate')"
@@ -4080,17 +4081,21 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             if (this.responsiveOptions()) {
                 let responsiveOptions = [...this.responsiveOptions()!].filter((o) => !!(o.breakpoint && o.numMonths)).sort((o1: any, o2: any) => -1 * o1.breakpoint.localeCompare(o2.breakpoint, undefined, { numeric: true }));
 
+                // the panel carries the id in data-p-responsive, popup or inline
+                const calendar = `[data-p-responsive="${this.attributeSelector}"] .p-datepicker-calendar-container > .p-datepicker-calendar`;
+
                 for (let i = 0; i < responsiveOptions.length; i++) {
                     let { breakpoint, numMonths } = responsiveOptions[i];
+                    // the last visible month shows the next button, hidden on all but the last month
                     let styles = `
-                        .p-datepicker[${this.attributeSelector}] .p-datepicker-group:nth-child(${numMonths}) .p-datepicker-next {
-                            display: inline-flex !important;
+                        ${calendar}:nth-child(${numMonths}) .p-datepicker-next-button {
+                            visibility: visible !important;
                         }
                     `;
 
                     for (let j: number = <number>numMonths; j < this.numberOfMonths(); j++) {
                         styles += `
-                            .p-datepicker[${this.attributeSelector}] .p-datepicker-group:nth-child(${j + 1}) {
+                            ${calendar}:nth-child(${j + 1}) {
                                 display: none !important;
                             }
                         `;

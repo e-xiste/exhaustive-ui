@@ -4,6 +4,12 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Bug Fixes
+
+- **datepicker:** `responsiveOptions` works again: below a breakpoint only `numMonths` months are shown and the last one shown has the next button. The style targeted class names the calendar no longer has, and the popup panel lacked the attribute it selected, so the months were never hidden.
+
 ## 22.17.0 (2026-12-04)
 
 ### Features
