@@ -369,6 +369,86 @@ export class MultiselectVirtualscrollDemo {
 }
 ```
 
+## Lazy Virtual Scroll
+
+With lazy enabled, the options are loaded on demand: onLazyLoad is called with the first and last indexes to load and the current filter , and options holds the total number of options with only the loaded ones set. The options are not filtered on the client, the loaded data has to match the filter. When the options of the values may not be loaded, such as values restored from a saved record, lazySelectedOptions provides them so that their labels are shown. Selecting or unselecting all applies to the loaded options and keeps the other values; to select every option, bind selectAll and handle onSelectAllChange .
+
+```typescript
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MultiSelectLazyLoadEvent, MultiSelectModule } from '@exhaustive-ui/core/multiselect';
+
+interface Item {
+    id: number;
+    name: string;
+}
+
+@Component({
+    template: `
+        <div class="card flex justify-center">
+            <p-multi-select
+                [options]="items()"
+                [(ngModel)]="selectedItems"
+                optionLabel="name"
+                optionValue="id"
+                [lazySelectedOptions]="savedItems"
+                placeholder="Select Items"
+                ariaLabel="Items"
+                [filter]="true"
+                [virtualScroll]="true"
+                [virtualScrollItemSize]="32"
+                [lazy]="true"
+                [loading]="loading()"
+                (onLazyLoad)="onLazyLoad($event)"
+                class="w-full md:w-80"
+            />
+        </div>
+    `,
+    standalone: true,
+    imports: [FormsModule, MultiSelectModule]
+})
+export class MultiselectLazyvirtualscrollDemo {
+    database: Item[] = Array.from({ length: 10000 }, (_, i) => ({ id: i, name: `Item #${i}` }));
+
+    savedItems: Item[] = [this.database[5000], this.database[7500]];
+
+    selectedItems: number[] = this.savedItems.map((item) => item.id);
+
+    items = signal<Item[] | null>(null);
+
+    loading = signal<boolean>(false);
+
+    currentFilter: string | null = null;
+
+    loadLazyTimeout = null;
+
+    onLazyLoad(event: MultiSelectLazyLoadEvent) {
+        this.loading.set(true);
+
+        if (this.loadLazyTimeout) {
+            clearTimeout(this.loadLazyTimeout);
+        }
+
+        // imitate the delay of a backend call
+        this.loadLazyTimeout = setTimeout(
+            () => {
+                const { first, last, filter } = event;
+                const rows = filter ? this.database.filter((item) => item.name.toLowerCase().includes(filter.toLowerCase())) : this.database;
+
+                const items = filter === this.currentFilter && this.items() ? [...this.items()] : new Array<Item>(rows.length);
+                this.currentFilter = filter;
+
+                rows.slice(first, last).forEach((row, i) => (items[first + i] = row));
+
+                this.items.set(items);
+                this.loading.set(false);
+            },
+            Math.random() * 1000 + 250
+        );
+    }
+}
+```
+
 ## Float Label
 
 A floating label appears on top of the input field when focused. Visit FloatLabel documentation for more information.
@@ -1008,6 +1088,7 @@ MultiSelect is used to select multiple items from a collection.
 | placeholder | string | - | Label to display when there are no selections. |
 | options | any[] | - | An array of objects to display as the available options. |
 | filterValue | string | - | When specified, filter displays with this value. |
+| lazySelectedOptions | any[] | - | In lazy mode, the options of the model values as full option objects, for when the pages holding them are not loaded. They are shown, and passed to the selecteditems template, only while they are not among the loaded options and their value is in the model: they never change the selection. |
 | selectAll | boolean | - | Whether all data is selected. |
 | focusOnHover | boolean | true | Indicates whether to focus on options when hovering over them, defaults to optionLabel. |
 | selectOnFocus | boolean | false | Determines if the option will be selected on focus. |
