@@ -3041,6 +3041,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { TagModule } from '@exhaustive-ui/core/tag';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { chevronDown, chevronRight } from '@exhaustive-ui/icons/round';
 import { Customer } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
@@ -3062,7 +3063,7 @@ import { CustomerService } from '@/service/customerservice';
                     <tr>
                         <td colspan="5">
                             <button type="button" pButton pRipple [pRowToggler]="customer" text rounded plain class="mr-2">
-                                <i [class]="expanded ? chevronDown : chevronRight" pButtonIcon></i>
+                                <svg pIcon [icon]="expanded ? chevronDown : chevronRight" pButtonIcon></svg>
                             </button>
                             <img alt="" src="https://exhaustive-ui.com/demo/avatar/{{ customer.representative.image }}" width="32" style="vertical-align: middle; display: inline-block" />
                             <span class="font-bold ml-2">{{ customer.representative.name }}</span>
@@ -3101,7 +3102,7 @@ import { CustomerService } from '@/service/customerservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, TableModule, ButtonModule, RippleModule, TagModule],
+    imports: [SvgIcon, CommonModule, TableModule, ButtonModule, RippleModule, TagModule],
     providers: [CustomerService]
 })
 export class TableExpandablerowgroupDemo implements OnInit {

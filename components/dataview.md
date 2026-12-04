@@ -482,6 +482,7 @@ import { Component, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { DataViewModule } from '@exhaustive-ui/core/dataview';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { SelectButtonModule } from '@exhaustive-ui/core/selectbutton';
 import { SkeletonModule } from '@exhaustive-ui/core/skeleton';
 import { bars, table } from '@exhaustive-ui/icons/round';
@@ -496,7 +497,7 @@ import { ProductService } from '@/service/productservice';
                     <div class="flex justify-end">
                         <p-select-button [(ngModel)]="layout" [options]="options" [allowEmpty]="false">
                             <ng-template #item let-option>
-                                <i [class]="option === 'list' ? bars : table"></i>
+                                <svg pIcon [icon]="option === 'list' ? bars : table"></svg>
                             </ng-template>
                         </p-select-button>
                     </div>
@@ -549,7 +550,7 @@ import { ProductService } from '@/service/productservice';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, RouterModule, DataViewModule, SkeletonModule, SelectButtonModule],
+    imports: [SvgIcon, CommonModule, FormsModule, RouterModule, DataViewModule, SkeletonModule, SelectButtonModule],
     providers: [ProductService]
 })
 export class DataviewLoadingDemo {

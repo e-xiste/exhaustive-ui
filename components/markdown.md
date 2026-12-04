@@ -291,7 +291,7 @@ import { MarkdownHeading, MarkdownModule } from '@exhaustive-ui/core/markdown';
                 <ul class="list-none p-0 m-0 flex flex-col gap-1">
                     @for (heading of headings(); track heading.id) {
                         <li [style.padding-inline-start.rem]="(heading.level - 2) * 1">
-                            <a [href]="'#' + heading.id" class="text-primary hover:underline" (click)="$event.preventDefault(); markdown.scrollTo(heading.id)">{{ heading.text }}</a>
+                            <a [href]="'#' + heading.id" class="inline-flex min-h-6 items-center text-primary hover:underline" (click)="$event.preventDefault(); markdown.scrollTo(heading.id)">{{ heading.text }}</a>
                         </li>
                     }
                 </ul>

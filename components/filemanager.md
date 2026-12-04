@@ -307,6 +307,8 @@ The itemicon template replaces the icon of the entries, with the entry, the view
 ```typescript
 import { Component } from '@angular/core';
 import { createMemoryFileProvider, FileManagerModule } from '@exhaustive-ui/core/filemanager';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { folder, inbox } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -314,14 +316,14 @@ import { createMemoryFileProvider, FileManagerModule } from '@exhaustive-ui/core
             <p-file-manager [provider]="provider" view="list" [showTree]="false" ariaLabel="Code files">
                 <ng-template #itemicon let-item let-view="view">
                     @if (item.type === 'folder') {
-                        <i class="pi pi-folder text-yellow-600 dark:text-yellow-400" [class.text-4xl]="view === 'grid'" aria-hidden="true"></i>
+                        <svg pIcon [icon]="folder" class="text-yellow-600 dark:text-yellow-400" [class.text-4xl]="view === 'grid'"></svg>
                     } @else {
                         <span class="inline-flex items-center justify-center rounded px-1 text-[0.625rem] font-bold uppercase bg-primary text-primary-contrast" style="min-width: 2.25rem">{{ extension(item.name) }}</span>
                     }
                 </ng-template>
                 <ng-template #empty let-path let-query="query">
                     <div class="flex flex-col items-center gap-2">
-                        <i class="pi pi-inbox text-3xl" aria-hidden="true"></i>
+                        <svg pIcon [icon]="inbox" class="text-3xl"></svg>
                         <span>{{ query ? 'Nothing found for ' + query : 'Nothing in ' + path + ' yet. Drop files here.' }}</span>
                     </div>
                 </ng-template>
@@ -329,9 +331,12 @@ import { createMemoryFileProvider, FileManagerModule } from '@exhaustive-ui/core
         </div>
     `,
     standalone: true,
-    imports: [FileManagerModule]
+    imports: [SvgIcon, FileManagerModule]
 })
 export class FilemanagerTemplateDemo {
+    folder = folder;
+    inbox = inbox;
+
     provider = createMemoryFileProvider([
         { name: 'Empty folder', children: [] },
         { name: 'design.fig', size: 2_400_000 },
@@ -355,6 +360,8 @@ import { Component, signal } from '@angular/core';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { createMemoryFileProvider, FileManagerContextMenuContext, FileManagerItem, FileManagerModule } from '@exhaustive-ui/core/filemanager';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { shareAlt } from '@exhaustive-ui/icons/round';
 
 @Component({
     template: `
@@ -362,7 +369,7 @@ import { createMemoryFileProvider, FileManagerContextMenuContext, FileManagerIte
             <p-file-manager [provider]="provider" [contextMenuItems]="menuItems" [showTree]="false" view="list" ariaLabel="Team files">
                 <ng-template #toolbar let-selection let-path="path">
                     <p-button label="Share" [text]="true" severity="secondary" size="small" [disabled]="!selection.length" (onClick)="share(selection)">
-                        <ng-template #icon><i class="pi pi-share-alt" aria-hidden="true"></i></ng-template>
+                        <ng-template #icon><svg pIcon [icon]="shareAlt"></svg></ng-template>
                     </p-button>
                 </ng-template>
             </p-file-manager>
@@ -370,9 +377,11 @@ import { createMemoryFileProvider, FileManagerContextMenuContext, FileManagerIte
         </div>
     `,
     standalone: true,
-    imports: [FileManagerModule, ButtonModule]
+    imports: [SvgIcon, FileManagerModule, ButtonModule]
 })
 export class FilemanagerToolbarDemo {
+    shareAlt = shareAlt;
+
     message = signal('');
 
     provider = createMemoryFileProvider([
