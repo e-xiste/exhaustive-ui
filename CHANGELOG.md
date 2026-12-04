@@ -11,6 +11,8 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 - **diagram:** the connection handles are 24px targets on screen at every zoom level (WCAG 2.2 success criterion 2.5.8). The dot keeps its size: it is now drawn by the `::before` pseudo-element of the handle, so a custom style of the dot moves from `.p-diagram-handle` to `.p-diagram-handle::before`.
 - **scheduler:** the event chips and the "+N more" button of the month view are at least 24px high (WCAG 2.5.8).
 - **galleria:** each indicator is at least a 24px target around its dot (WCAG 2.5.8).
+- **smartpastebutton:** where `CSS.escape` is missing, a field name with a backslash no longer breaks the selector used to find its element.
+- **mcp:** the trailing slashes of the docs URL are removed in linear time (the previous expression was quadratic on a long run of slashes).
 
 ### Documentation
 

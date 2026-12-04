@@ -676,20 +676,11 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
     }
 
     parseValue(text: any) {
-        const suffixRegex = this._suffix() ? new RegExp(this._suffix(), '') : /(?:)/;
-        const prefixRegex = this._prefix() ? new RegExp(this._prefix(), '') : /(?:)/;
-        const currencyRegex = this._currency() ? new RegExp(this._currency() as RegExp | string, '') : /(?:)/;
+        // Removes the first match of an affix expression, if the affix is set: an empty expression matches nothing to remove
+        const stripFirst = (value: any, expression: RegExp): any => (expression.source && expression.source !== '(?:)' ? value.replace(new RegExp(expression.source, ''), '') : value);
 
-        let filteredText = text
-            .replace(suffixRegex, '')
-            .replace(prefixRegex, '')
-            .trim()
-            .replace(/\s/g, '')
-            .replace(currencyRegex, '')
-            .replace(this._group(), '')
-            .replace(this._minusSign(), '-')
-            .replace(this._decimal(), '.')
-            .replace(this._numeral(), this._index());
+        let filteredText = stripFirst(stripFirst(text, this._suffix()), this._prefix()).trim().replace(/\s/g, '');
+        filteredText = stripFirst(filteredText, this._currency()).replace(this._group(), '').replace(this._minusSign(), '-').replace(this._decimal(), '.').replace(this._numeral(), this._index());
 
         if (filteredText) {
             if (filteredText === '-')

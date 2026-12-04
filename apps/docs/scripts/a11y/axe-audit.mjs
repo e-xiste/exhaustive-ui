@@ -85,8 +85,8 @@ const types = {
 };
 const fallback = fs.existsSync(path.join(dist, 'index.csr.html')) ? 'index.csr.html' : 'index.html';
 const server = http.createServer((request, response) => {
-    let file = path.join(dist, decodeURIComponent(request.url.split('?')[0]));
-    if (!file.startsWith(dist)) file = path.join(dist, fallback);
+    let file = path.resolve(dist, '.' + path.posix.normalize(decodeURIComponent(request.url.split('?')[0])));
+    if (!file.startsWith(dist + path.sep)) file = path.join(dist, fallback);
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
     if (!fs.existsSync(file)) file = path.join(dist, fallback);
     response.writeHead(200, { 'content-type': types[path.extname(file)] ?? 'application/octet-stream' });

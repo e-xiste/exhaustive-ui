@@ -54,7 +54,7 @@ describe('AGENTS.md', () => {
 
         assert.ok(links.length > 80, `${links.length} cards linked`);
         for (const link of links) assert.ok(fs.existsSync(path.join(CORE_DIST, link)), link);
-        assert.match(agents, new RegExp(`^# ExhaustiveUI ${readJson(path.join(ROOT, 'packages/core/package.json')).version.replace(/\./g, '\\.')}:`));
+        assert.match(agents, new RegExp(`^# ExhaustiveUI ${readJson(path.join(ROOT, 'packages/core/package.json')).version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:`));
     });
 });
 

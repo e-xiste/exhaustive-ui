@@ -822,7 +822,7 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
     private findElement(root: HTMLElement, handle: FieldHandle): HTMLElement | null {
         const parts = handle.name.split('.');
         const last = parts[parts.length - 1];
-        const escape = (value: string) => (typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(value) : value.replace(/"/g, '\\"'));
+        const escape = (value: string) => (typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(value) : value.replace(/["\\]/g, '\\$&'));
         const names = [handle.domName, handle.name, last].filter((name, index, all): name is string => !!name && all.indexOf(name) === index);
         const candidates = Array.from(root.querySelectorAll<HTMLElement>([...names.map((name) => `[name="${escape(name)}"]`), `[formcontrolname="${escape(last)}"]`].join(', ')));
         if (candidates.length <= 1 || parts.length === 1) {

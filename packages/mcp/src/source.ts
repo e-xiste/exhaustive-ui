@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ServerConfig } from './config';
 import { DocsFetchError, DocsNotFoundError, describeError } from './errors';
+import { trimTrailingSlashes } from './url';
 
 /**
  * Where the machine-readable docs come from. Paths are relative to the `/llms/` directory of the docs site:
@@ -80,7 +81,7 @@ export class RemoteSource implements DocsSource {
     }
 
     urlFor(docsPath: string): string {
-        return `${this.options.baseUrl.replace(/\/+$/, '')}/llms/${assertDocsPath(docsPath)}`;
+        return `${trimTrailingSlashes(this.options.baseUrl)}/llms/${assertDocsPath(docsPath)}`;
     }
 
     async readText(docsPath: string): Promise<string> {

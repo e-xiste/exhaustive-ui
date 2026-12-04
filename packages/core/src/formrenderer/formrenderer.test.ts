@@ -190,7 +190,7 @@ describe('FormRenderer', () => {
     });
 
     it('should render the fields inside FormFields with their labels, hints and required state', () => {
-        const labels = Array.from(el.querySelectorAll('.p-formfield-label')).map((label) => label.textContent?.replace('*', '').trim());
+        const labels = Array.from(el.querySelectorAll('.p-formfield-label')).map((label) => label.textContent?.replaceAll('*', '').trim());
         expect(labels).toEqual(['Name', 'Email', 'Age']);
         const name = input(el, 'name');
         expect(name.getAttribute('aria-required')).toBe('true');

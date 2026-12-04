@@ -39,7 +39,7 @@ export const isDocOnlyModule = (specifier) => specifier.startsWith('@/components
 /** Folder of the files a demo imports with a relative path, as StackBlitz lays them out (see ROUTE_FILE_DEFINITIONS in domain/types.ts) */
 const ROUTE_DIR = 'src/app/demo';
 
-const wordRegex = (name) => new RegExp(`(?<![\\w$])${name.replace(/\$/g, '\\$')}(?![\\w$])`);
+const wordRegex = (name) => new RegExp(`(?<![\\w$])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w$])`);
 const mentions = (text, name) => wordRegex(name).test(text);
 
 const decoratorName = (decorator) => {

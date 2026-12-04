@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { trimTrailingSlashes } from './url';
 
 export const DEFAULT_DOCS_URL = 'https://exhaustive-ui.com';
 export const DEFAULT_CACHE_TTL_SECONDS = 15 * 60;
@@ -25,7 +26,7 @@ export type Env = Record<string, string | undefined>;
 
 export function resolveConfig(env: Env = process.env, overrides: Partial<ServerConfig> = {}): ServerConfig {
     return {
-        docsUrl: (overrides.docsUrl ?? env.EXHAUSTIVE_UI_DOCS_URL ?? DEFAULT_DOCS_URL).replace(/\/+$/, ''),
+        docsUrl: trimTrailingSlashes(overrides.docsUrl ?? env.EXHAUSTIVE_UI_DOCS_URL ?? DEFAULT_DOCS_URL),
         cacheTtlMs: overrides.cacheTtlMs ?? parseNumber(env.EXHAUSTIVE_UI_MCP_CACHE_TTL, DEFAULT_CACHE_TTL_SECONDS) * 1000,
         fetchTimeoutMs: overrides.fetchTimeoutMs ?? parseNumber(env.EXHAUSTIVE_UI_MCP_FETCH_TIMEOUT, DEFAULT_FETCH_TIMEOUT_MS),
         offline: overrides.offline ?? parseBoolean(env.EXHAUSTIVE_UI_MCP_OFFLINE),

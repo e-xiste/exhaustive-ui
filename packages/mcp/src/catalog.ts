@@ -3,6 +3,7 @@ import { ToolError } from './errors';
 import type { DocsSource } from './source';
 import { compact, expandTerm, shortTitle, slugify, unique } from './text';
 import type { Catalog, CodeLanguage, ComponentEntry, ComponentsJson, DirectiveEntry, GuideEntry, ManifestEntryPoint, ManifestJson, RawSection, SectionEntry } from './types';
+import { trimTrailingSlashes } from './url';
 
 /** Names PrimeNG users (and older ExhaustiveUI versions) may still use for a component. */
 export const COMPONENT_ALIASES: Record<string, string> = {
@@ -165,8 +166,8 @@ export interface BuildCatalogOptions {
 
 /** Normalize the two generated indexes into one catalog. */
 export function buildCatalog(componentsJson: ComponentsJson, manifest: ManifestJson, options: BuildCatalogOptions = {}): Catalog {
-    const base = (options.resourceBaseUri ?? RESOURCE_BASE_URI).replace(/\/+$/, '');
-    const site = manifest.site.replace(/\/+$/, '');
+    const base = trimTrailingSlashes(options.resourceBaseUri ?? RESOURCE_BASE_URI);
+    const site = trimTrailingSlashes(manifest.site);
     const entryPoints = new Map<string, ManifestEntryPoint>(manifest.entryPoints.map((entryPoint) => [entryPoint.name, entryPoint]));
     const guideNames = new Set(componentsJson.pages.map((page) => page.name));
 

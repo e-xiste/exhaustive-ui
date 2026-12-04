@@ -2,9 +2,18 @@ import { APP_BASE_HREF } from '@angular/common';
 import { CommonEngine } from '@angular/ssr/node';
 import express from 'express';
 import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bootstrap from './main.server';
+/**
+ * Resolves a file under a folder from request parameters, or returns null when the parameters
+ * would leave it: Express decodes %2F in route parameters, so "..%2F" must not escape the folder.
+ */
+function fileIn(folder: string, ...parts: string[]): string | null {
+    const file = resolve(folder, ...parts);
+    return file.startsWith(folder + sep) ? file : null;
+}
+
 // The Express app is exported so that it can be used by serverless Functions.
 export function app(): express.Express {
     const server = express();
@@ -69,17 +78,10 @@ export function app(): express.Express {
             return next();
         }
 
-        let filePath: string;
+        // A known page, otherwise a component
+        const filePath = fileIn(llmsFolder, pageNames.has(name) ? 'pages' : 'components', `${name}.md`);
 
-        // Check if it's a known page
-        if (pageNames.has(name)) {
-            filePath = join(llmsFolder, 'pages', `${name}.md`);
-        } else {
-            // Try components folder first
-            filePath = join(llmsFolder, 'components', `${name}.md`);
-        }
-
-        if (!existsSync(filePath)) {
+        if (!filePath || !existsSync(filePath)) {
             return next();
         }
 
@@ -105,9 +107,9 @@ export function app(): express.Express {
         }
 
         // All nested pages go to pages folder
-        const filePath = join(llmsFolder, 'pages', `${page}.md`);
+        const filePath = fileIn(llmsFolder, 'pages', `${page}.md`);
 
-        if (!existsSync(filePath)) {
+        if (!filePath || !existsSync(filePath)) {
             return next();
         }
 
@@ -127,9 +129,9 @@ export function app(): express.Express {
             return next();
         }
 
-        const filePath = join(llmsFolder, folder, `${name}.md`);
+        const filePath = fileIn(llmsFolder, folder, `${name}.md`);
 
-        if (!existsSync(filePath)) {
+        if (!filePath || !existsSync(filePath)) {
             return next();
         }
 
@@ -148,9 +150,9 @@ export function app(): express.Express {
             return next();
         }
 
-        const filePath = join(llmsFolder, file);
+        const filePath = fileIn(llmsFolder, file);
 
-        if (!existsSync(filePath)) {
+        if (!filePath || !existsSync(filePath)) {
             return next();
         }
 

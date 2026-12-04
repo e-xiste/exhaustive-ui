@@ -8,6 +8,19 @@ import { generateCards } from './llm/cards.mjs';
 import { componentRoute } from './llm/routes.mjs';
 import { getPageSections } from './llm/sections.mjs';
 
+/** Escapes text for a Markdown table cell: backslashes first, then the pipes, and the line breaks become spaces. */
+const escapePipes = (text) => text.replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
+const tableCell = (text) => escapePipes(text).replace(/\n/g, ' ');
+/** Removes HTML tags until none is left, so that removing one cannot join the pieces of another. */
+const stripTags = (text) => {
+    let previous;
+    do {
+        previous = text;
+        text = text.replace(/<[^>]+>/g, '');
+    } while (text !== previous);
+    return text;
+};
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -831,9 +844,9 @@ function generateApiSection(apiDocs, componentName, includeRelated = true) {
 
             for (const prop of comp.props.values) {
                 const name = prop.name || '';
-                const type = (prop.type || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+                const type = tableCell(prop.type || '');
                 const defaultValue = prop.default || '-';
-                const description = (prop.description || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+                const description = tableCell(prop.description || '');
                 const deprecated = prop.deprecated ? ' **(Deprecated)**' : '';
 
                 markdown += `| ${name} | ${type} | ${defaultValue} | ${description}${deprecated} |\n`;
@@ -854,9 +867,10 @@ function generateApiSection(apiDocs, componentName, includeRelated = true) {
                     ? emit.parameters
                           .map((p) => `${p.name}: ${p.type}`)
                           .join(', ')
+                          .replace(/\\/g, '\\\\')
                           .replace(/\|/g, '\\|')
                     : '';
-                const description = (emit.description || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+                const description = tableCell(emit.description || '');
 
                 markdown += `| ${name} | ${params} | ${description} |\n`;
             }
@@ -872,8 +886,8 @@ function generateApiSection(apiDocs, componentName, includeRelated = true) {
 
             for (const template of comp.templates.values) {
                 const name = template.name || '';
-                const type = (template.type || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
-                const description = (template.description || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+                const type = tableCell(template.type || '');
+                const description = tableCell(template.description || '');
 
                 markdown += `| ${name} | ${type} | ${description} |\n`;
             }
@@ -893,10 +907,11 @@ function generateApiSection(apiDocs, componentName, includeRelated = true) {
                     ? method.parameters
                           .map((p) => `${p.name}: ${p.type}`)
                           .join(', ')
+                          .replace(/\\/g, '\\\\')
                           .replace(/\|/g, '\\|')
                     : '';
-                const returnType = (method.returnType || 'void').replace(/\|/g, '\\|');
-                const description = (method.description || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+                const returnType = escapePipes(method.returnType || 'void');
+                const description = tableCell(method.description || '');
 
                 markdown += `| ${name} | ${params} | ${returnType} | ${description} |\n`;
             }
@@ -922,8 +937,8 @@ function generatePTSection(apiDocs, componentName) {
 
         for (const pt of ptOptions) {
             const name = pt.name || '';
-            const type = (pt.type || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
-            const description = (pt.description || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+            const type = tableCell(pt.type || '');
+            const description = tableCell(pt.description || '');
 
             markdown += `| ${name} | ${type} | ${description} |\n`;
         }
@@ -950,7 +965,7 @@ function generateThemingSection(apiDocs, componentName) {
 
         for (const style of styleClasses) {
             const className = style.class || '';
-            const description = (style.description || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+            const description = tableCell(style.description || '');
 
             markdown += `| ${className} | ${description} |\n`;
         }
@@ -1283,16 +1298,7 @@ function guideTemplateToMarkdown(content) {
             usedCode.add(name);
             return `\n\n@@CODE:${name}@@\n\n`;
         });
-        html = html.replace(
-            /<(i|code)>([\s\S]*?)<\/\1>/g,
-            (_, __, t) =>
-                '`' +
-                t
-                    .replace(/<[^>]+>/g, '')
-                    .replace(/\s+/g, ' ')
-                    .trim() +
-                '`'
-        );
+        html = html.replace(/<(i|code)>([\s\S]*?)<\/\1>/g, (_, __, t) => '`' + stripTags(t).replace(/\s+/g, ' ').trim() + '`');
         html = html.replace(/<(b|strong)>([\s\S]*?)<\/\1>/g, (_, __, t) => '**' + t.trim() + '**');
         html = html.replace(/<a\s[^>]*?(?:href="([^"]+)"|\[routerLink\]="'([^']+)'")[^>]*>([\s\S]*?)<\/a>/g, (_, href, route, text) => {
             const url = href || (route ? SITE_URL + route : '');
