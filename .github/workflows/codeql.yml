@@ -10,8 +10,10 @@ on:
     schedule:
         - cron: '0 4 * * 3'
 
+# A push to main never cancels the run of the previous commit: the status badges read the last
+# finished run of main, and a cancelled one shows as failing. Pull requests keep only their last push.
 concurrency:
-    group: ${{ github.workflow }}-${{ github.ref }}
+    group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
     cancel-in-progress: true
 
 permissions:
