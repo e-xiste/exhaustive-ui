@@ -57,6 +57,8 @@ async function main() {
         disableSources: true,
         logLevel: 'Error',
         sort: ['source-order'],
+        // the stability levels of the API, see /stability: @experimental is a default modifier tag of TypeDoc
+        modifierTags: [...TypeDoc.OptionDefaults.modifierTags, '@developerPreview'],
         exclude: ['node_modules', 'src/**/*spec.ts']
     });
 
@@ -72,6 +74,14 @@ async function main() {
         const getDeprecatedText = (signature) => {
             const deprecatedTag = signature?.comment?.getTag('@deprecated');
             return deprecatedTag ? parseText(deprecatedTag.content[0].text) : undefined;
+        };
+
+        // 'experimental' or 'developer-preview' from the @experimental and @developerPreview tags, else stable (undefined)
+        const getStability = (...reflections) => {
+            const comments = reflections.map((reflection) => reflection?.comment).filter(Boolean);
+            if (comments.some((comment) => comment.hasModifier('@experimental'))) return 'experimental';
+            if (comments.some((comment) => comment.hasModifier('@developerPreview'))) return 'developer-preview';
+            return undefined;
         };
 
         const parameters = (template) => {
@@ -173,7 +183,8 @@ async function main() {
                                 const comment = component.comment;
 
                                 doc[actualName]['components'][componentName] = {
-                                    description: comment && comment.summary.map((s) => s.text || '').join(' ')
+                                    description: comment && comment.summary.map((s) => s.text || '').join(' '),
+                                    stability: getStability(component)
                                 };
 
                                 const component_props_group = component.groups.find((g) => g.title === 'Props');
@@ -205,7 +216,8 @@ async function main() {
                                             type: unwrapSignalType(prop.getSignature && prop.getSignature.type ? prop.getSignature.type.toString() : prop.type ? prop.type.toString() : null),
                                             default: prop.type && prop.type.name === 'boolean' && !prop.defaultValue && !source ? 'false' : defaultValue,
                                             description: (prop.getSignature?.comment?.summary || prop.setSignature?.comment?.summary || prop.comment?.summary)?.map((s) => s.text || '').join(' '),
-                                            deprecated: getDeprecatedText(prop.getSignature) || getDeprecatedText(prop.setSignature) || getDeprecatedText(prop)
+                                            deprecated: getDeprecatedText(prop.getSignature) || getDeprecatedText(prop.setSignature) || getDeprecatedText(prop),
+                                            stability: getStability(prop, prop.getSignature, prop.setSignature)
                                         });
                                     });
 
@@ -229,7 +241,8 @@ async function main() {
                                                 }
                                             ],
                                             description: emitter.comment && emitter.comment.summary.map((s) => s.text || '').join(' '),
-                                            deprecated: getDeprecatedText(emitter)
+                                            deprecated: getDeprecatedText(emitter),
+                                            stability: getStability(emitter)
                                         });
                                     });
 
@@ -254,7 +267,8 @@ async function main() {
                                                     description: param.comment && param.comment.summary.map((s) => s.text || '').join(' ')
                                                 };
                                             }),
-                                            description: signature.comment && signature.comment.summary.map((s) => s.text || '').join(' ')
+                                            description: signature.comment && signature.comment.summary.map((s) => s.text || '').join(' '),
+                                            stability: getStability(method, signature)
                                         });
                                     });
 

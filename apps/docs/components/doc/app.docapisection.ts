@@ -349,7 +349,8 @@ export class AppDocApiSection {
             name: emitter.name,
             parameters: emitter.parameters && emitter.parameters.length > 0 ? emitter.parameters : null,
             description: emitter.description,
-            deprecated: emitter.deprecated
+            deprecated: emitter.deprecated,
+            stability: emitter.stability
         }));
     }
 
@@ -370,6 +371,7 @@ export class AppDocApiSection {
             default: prop.default ? prop.default : 'null',
             description: prop.description,
             deprecated: prop.deprecated,
+            stability: prop.stability,
             optional: prop.optional
         }));
     }

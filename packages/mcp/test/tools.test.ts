@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { RemoteSource } from '../src/source';
 import { getComponentTool, getExampleTool, getGuideTool, getSetupTool, guard, listTool, searchTool, validateUsageTool, versionTool, type ToolResult } from '../src/tools';
-import { fixtureContext, forbiddenFetch, memorySource } from './helpers';
+import { MemorySource } from '../src/source';
+import { createToolContext } from '../src/server';
+import { fixtureContext, fixtureDocuments, forbiddenFetch, memorySource } from './helpers';
 
 const ctx = fixtureContext();
 
@@ -338,6 +340,30 @@ describe('validate_usage', () => {
         expect(deprecated.isError).toBeUndefined();
         expect(structured(deprecated)).toMatchObject({ valid: true });
         expect(structured(deprecated).issues).toEqual([expect.objectContaining({ kind: 'deprecated-prop', name: 'styleClass', severity: 'warning' })]);
+    });
+
+    it('warns about experimental and developer preview APIs', async () => {
+        const documents = fixtureDocuments();
+        const manifest = JSON.parse(documents.get('manifest.json')!);
+        const select = manifest.entryPoints.find((entry: any) => entry.name === 'select').declarations.find((declaration: any) => declaration.className === 'Select');
+        select.inputs.find((input: any) => input.name === 'filter').stability = 'experimental';
+        documents.set('manifest.json', JSON.stringify(manifest));
+        const unstable = createToolContext({ source: new MemorySource(documents), version: '0.0.0-test', env: {} });
+
+        const result = structured(await validateUsageTool(unstable, { component: 'select', code: `<p-select [options]="items" [filter]="true" />` }));
+
+        expect(result).toMatchObject({ valid: true });
+        expect(result.issues).toEqual([expect.objectContaining({ kind: 'unstable-api', name: 'filter', severity: 'warning' })]);
+        expect(result.issues[0].message).toContain('experimental');
+
+        select.inputs.find((input: any) => input.name === 'filter').stability = undefined;
+        select.stability = 'developer-preview';
+        documents.set('manifest.json', JSON.stringify(manifest));
+        const preview = createToolContext({ source: new MemorySource(documents), version: '0.0.0-test', env: {} });
+
+        const issues = structured(await validateUsageTool(preview, { component: 'select', code: `<p-select [options]="items" />` })).issues;
+        expect(issues).toEqual([expect.objectContaining({ kind: 'unstable-api', name: 'Select', severity: 'warning' })]);
+        expect(issues[0].message).toContain('developer preview');
     });
 
     it('warns when ngModel is bound to a component without forms support', async () => {

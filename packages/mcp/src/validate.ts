@@ -2,7 +2,7 @@ import { COMPONENT_ALIASES, attributeSelectorName, splitSelectors } from './cata
 import { isInterpolated, literalOfBinding, scanElements, scanImports, type TemplateElement } from './template';
 import { compact, slugify } from './text';
 import { removedInputHint, removedOutputHint } from './v22';
-import type { Catalog, ComponentEntry, ManifestDeclaration, ManifestInput } from './types';
+import type { Catalog, ComponentEntry, ManifestDeclaration, ManifestInput, Stability } from './types';
 
 export type IssueSeverity = 'error' | 'warning';
 
@@ -16,6 +16,11 @@ export interface UsageIssue {
     allowedEvents?: string;
     suggestion?: string;
 }
+
+const STABILITY_NOTES: Record<Stability, string> = {
+    experimental: 'experimental: it may change or be removed in any minor release (https://exhaustive-ui.com/stability)',
+    'developer-preview': 'in developer preview: it may still change in a minor release, announced in the changelog (https://exhaustive-ui.com/stability)'
+};
 
 /** Attributes any element may carry; never reported as unknown inputs. */
 const GLOBAL_ATTRIBUTES = new Set([
@@ -333,6 +338,12 @@ function checkElement(component: ComponentEntry, element: TemplateElement, match
     const allowedEvents = [...outputs].sort().join(', ');
     const supportsForms = own.some((declaration) => declaration.forms);
     const label = own[0]?.className ?? component.title;
+
+    for (const declaration of own) {
+        if (declaration.stability) {
+            issues.push({ kind: 'unstable-api', severity: 'warning', name: declaration.className, message: `${declaration.className} is ${STABILITY_NOTES[declaration.stability]}.` });
+        }
+    }
     const onRouterLink = element.attributes.some((candidate) => candidate.name.toLowerCase() === 'routerlink');
 
     for (const attribute of element.attributes) {
@@ -385,6 +396,10 @@ function checkElement(component: ComponentEntry, element: TemplateElement, match
                         name: input.name,
                         message: `Input "${input.name}" of ${label} is deprecated: ${input.deprecated}`
                     });
+                }
+
+                if (input.stability) {
+                    issues.push({ kind: 'unstable-api', severity: 'warning', name: input.name, message: `Input "${input.name}" of ${label} is ${STABILITY_NOTES[input.stability]}.` });
                 }
 
                 const literal = attribute.kind === 'static' ? (isInterpolated(attribute.value) ? undefined : attribute.value) : literalOfBinding(attribute.value);

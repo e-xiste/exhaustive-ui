@@ -106,8 +106,12 @@ export interface ComponentsJson {
 // /llms/manifest.json
 // ---------------------------------------------------------------------------------------------------------------------
 
+/** The stability level of an API (https://exhaustive-ui.com/stability); stable when absent. */
+export type Stability = 'experimental' | 'developer-preview';
+
 export interface ManifestInput {
     name: string;
+    stability?: Stability;
     type?: string;
     description?: string;
     signal?: boolean;
@@ -123,6 +127,7 @@ export interface ManifestInput {
 
 export interface ManifestOutput {
     name: string;
+    stability?: Stability;
     payload?: string;
     description?: string;
 }
@@ -157,6 +162,7 @@ export interface ManifestDeclaration {
     passThrough?: ManifestPassThrough[];
     /** A rendering detail of another component (`@internal`): exported, but not used directly in templates. */
     internal?: boolean;
+    stability?: Stability;
     /** True when the declaration implements ControlValueAccessor (works with ngModel and reactive forms). */
     forms?: boolean;
     methods?: ManifestMethod[];

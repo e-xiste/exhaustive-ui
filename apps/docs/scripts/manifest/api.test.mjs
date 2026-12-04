@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { before, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { collectApi } from './api.mjs';
+import { collectApi, readStability } from './api.mjs';
 
 // Reads the built library typings, so run `pnpm run build:lib` and `pnpm --filter docs build:apidoc` first
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -77,5 +77,20 @@ describe('collectApi', () => {
                 .types.find((t) => t.name === 'MenuItem')
                 .properties.some((p) => p.name === 'routerLink')
         );
+    });
+});
+
+describe('readStability', () => {
+    it('reads the stability level from the JSDoc tags', () => {
+        assert.equal(readStability([{ name: 'experimental', text: [] }]), 'experimental');
+        assert.equal(readStability([{ name: 'developerPreview', text: [] }]), 'developer-preview');
+        assert.equal(readStability([{ name: 'developerPreview' }, { name: 'experimental' }]), 'experimental');
+        assert.equal(readStability([{ name: 'group', text: [{ text: 'Props', kind: 'text' }] }]), undefined);
+        assert.equal(readStability(undefined), undefined);
+    });
+
+    it('leaves stable APIs without a stability field', () => {
+        assert.equal(input('button', 'Button', 'label').stability, undefined);
+        assert.equal(declaration('button', 'Button').stability, undefined);
     });
 });
