@@ -2389,7 +2389,7 @@ describe('DatePicker Signals API', () => {
 
         const first = picker.responsiveStyleElement()!;
         expect(first.innerHTML).toContain('max-width: 1024px');
-        expect(first.innerHTML).toContain(`[${picker.attributeSelector}]`);
+        expect(first.innerHTML).toContain(`[data-p-responsive="${picker.attributeSelector}"]`);
 
         fixture.componentRef.setInput('responsiveOptions', [{ breakpoint: '768px', numMonths: 1 }]);
         await render();
@@ -2398,6 +2398,35 @@ describe('DatePicker Signals API', () => {
         expect(second).not.toBe(first);
         expect(first.isConnected).toBe(false);
         expect(second.innerHTML).toContain('max-width: 768px');
+    });
+
+    it('shows only numMonths months below the breakpoint, with the next button on the last one shown', async () => {
+        fixture.componentRef.setInput('inline', true);
+        fixture.componentRef.setInput('numberOfMonths', 3);
+        // a breakpoint wider than any test viewport, so that the media query applies
+        fixture.componentRef.setInput('responsiveOptions', [{ breakpoint: '100000px', numMonths: 1 }]);
+        await render();
+
+        const panel = fixture.nativeElement.querySelector('.p-datepicker-panel') as HTMLElement;
+        expect(panel.getAttribute('data-p-responsive')).toBe(picker.attributeSelector);
+
+        const calendars = Array.from(panel.querySelectorAll<HTMLElement>('.p-datepicker-calendar'));
+        expect(calendars.length).toBe(3);
+        expect(calendars.map((calendar) => getComputedStyle(calendar).display === 'none')).toEqual([false, true, true]);
+
+        const next = calendars[0].querySelector('.p-datepicker-next-button') as HTMLElement;
+        expect(getComputedStyle(next).visibility).toBe('visible');
+    });
+
+    it('shows every month above the breakpoint', async () => {
+        fixture.componentRef.setInput('inline', true);
+        fixture.componentRef.setInput('numberOfMonths', 2);
+        fixture.componentRef.setInput('responsiveOptions', [{ breakpoint: '1px', numMonths: 1 }]);
+        await render();
+
+        const calendars = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('.p-datepicker-calendar'));
+        expect(calendars.map((calendar) => getComputedStyle(calendar).display === 'none')).toEqual([false, false]);
+        expect(getComputedStyle(calendars[0].querySelector('.p-datepicker-next-button') as HTMLElement).visibility).toBe('hidden');
     });
 
     it('resolves the pTemplate computed fallbacks, the last unknown type winning for the date template', async () => {
