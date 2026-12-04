@@ -99,17 +99,7 @@ export function scanImports(code: string): ImportStatement[] {
     const imports: ImportStatement[] = [];
 
     for (const match of code.matchAll(IMPORT_PATTERN)) {
-        const names = [
-            match[1],
-            match[3],
-            ...(match[2] ?? '').split(',').map(
-                (name) =>
-                    name
-                        .trim()
-                        .split(/\s+/)
-                        .pop() ?? ''
-            )
-        ].filter((name): name is string => !!name);
+        const names = [match[1], match[3], ...(match[2] ?? '').split(',').map((name) => name.trim().split(/\s+/).pop() ?? '')].filter((name): name is string => !!name);
 
         imports.push({ source: match[4]!, names });
     }
