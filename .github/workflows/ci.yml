@@ -67,9 +67,6 @@ jobs:
                   pnpm run test:mcp
 
     test-vitest:
-        permissions:
-            contents: read # a job-level block replaces the workflow default, so restate it
-            checks: write # action-junit-report publishes the results as a check run
         runs-on: ubuntu-latest
 
         steps:
@@ -95,12 +92,14 @@ jobs:
             # A pull_request from a fork gets a read-only GITHUB_TOKEN whatever the
             # permissions block asks for, so creating the check run fails there. The report
             # is still uploaded as an artifact below.
+            # annotate_only: annotations and a job summary, no check run, so the job needs no checks: write
+            # (a read-only token, fork pull requests included).
             - name: Publish test report
-              if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+              if: always()
               uses: mikepenz/action-junit-report@a16be3a69023e9bd7e748ede768b3282ea7b30ce # v6.7.1
               with:
                   report_paths: 'packages/core/reports/junit/vitest.xml'
-                  check_name: 'Test Results (vitest)'
+                  annotate_only: true
                   detailed_summary: true
                   include_passed: false
                   fail_on_failure: false

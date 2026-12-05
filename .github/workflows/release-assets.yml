@@ -1,0 +1,69 @@
+name: Release assets
+
+# Attaches to a GitHub release the npm tarballs of every @exhaustive-ui/* package at that version, each with the
+# Sigstore bundles npm recorded when release.yml published it (SLSA provenance and the npm publish attestation).
+# The tarballs are downloaded from npm, so they are the published bytes; the bundles are signed by release.yml
+# through trusted publishing, not by this workflow. Verify with `npm audit signatures` or `cosign verify-blob-attestation`.
+
+on:
+    release:
+        types: [published]
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: release tag (e.g. v22.18.0)
+                required: true
+
+permissions:
+    contents: read
+
+jobs:
+    attach:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write # gh release upload
+        env:
+            TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ inputs.tag || github.event.release.tag_name }}
+                  sparse-checkout: packages
+                  persist-credentials: false
+
+            - name: Download the tarballs and their attestations from npm
+              run: |
+                  version="${TAG#v}"
+                  mkdir -p "$RUNNER_TEMP/assets"
+                  cd "$RUNNER_TEMP/assets"
+                  for manifest in "$GITHUB_WORKSPACE"/packages/*/package.json; do
+                      if [ "$(node -p "require('$manifest').private === true")" = "true" ]; then continue; fi
+                      name=$(node -p "require('$manifest').name")
+                      # A release is usually published a few minutes after npm: give the registry time to catch up.
+                      for attempt in 1 2 3 4 5 6 7 8 9 10; do
+                          npm pack "$name@$version" --silent >/dev/null && break
+                          if [ "$attempt" = 10 ]; then echo "$name@$version is not on npm" >&2; exit 1; fi
+                          sleep 60
+                      done
+                      base="${name#@exhaustive-ui/}-$version"
+                      curl -fsS "https://registry.npmjs.org/-/npm/v1/attestations/$name@$version" > attestations.json
+                      node -e '
+                          const fs = require("fs");
+                          const { attestations } = JSON.parse(fs.readFileSync("attestations.json", "utf8"));
+                          const names = { "https://slsa.dev/provenance/v1": "provenance", "https://github.com/npm/attestation/tree/main/specs/publish/v0.1": "publish" };
+                          for (const a of attestations) {
+                              const kind = names[a.predicateType];
+                              if (kind) fs.writeFileSync(`${process.argv[1]}.${kind}.sigstore.json`, JSON.stringify(a.bundle));
+                          }
+                          if (!attestations.some((a) => a.predicateType === "https://slsa.dev/provenance/v1")) throw new Error(`no provenance for ${process.argv[1]}`);
+                      ' "exhaustive-ui-$base"
+                      rm attestations.json
+                  done
+                  ls -l
+
+            - name: Upload to the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  gh release upload "$TAG" "$RUNNER_TEMP"/assets/* --clobber --repo "$GITHUB_REPOSITORY"
