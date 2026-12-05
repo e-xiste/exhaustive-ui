@@ -55,8 +55,6 @@ minimumReleaseAgeExclude:
   - '@angular/router@22.1.4'
 
 overrides:
-  # GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249: minimatch 10 is pulled in by @typescript-eslint/typescript-estree (lint only).
-  minimatch@>=7 <11.0.8: ^11.0.8
   # GHSA-mrhx-c7xc-m3w5 (high): pulled in by @angular/forms, which declares zod ^4.0.10.
   zod: ^4.6.6
   # GHSA (high) host confusion in fast-uri <3.1.7: pulled in by @modelcontextprotocol/sdk through ajv.
