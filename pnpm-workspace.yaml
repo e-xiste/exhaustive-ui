@@ -67,7 +67,10 @@ overrides:
   body-parser@>=2.0.0: ^2.4.0
   # GHSA-ghv9-86vm-4v8m (critical) command injection on Windows in cross-spawn <7.1.0: pulled in by @modelcontextprotocol/sdk.
   cross-spawn@>=7.0.0 <7.1.0: ^7.1.2
-  # Advisories (high) in the dev-only test servers that @angular/build pulls in through its optional
+  # The unit tests run on Vitest: drop the optional karma peer of @angular/build, which brings glob 7
+  # (GHSA-c6wh-w8c3-cv3g, no fix in glob 7) through karma and rimraf 3.
+  karma: '-'
+  # Advisories (high) in the dev-only test servers that @angular/build pulled in through its optional
   # karma peer, and in vitest's coverage tooling: patch versions within the same ranges.
   engine.io@6: ^6.6.12
   socket.io-parser@4: ^4.2.7
