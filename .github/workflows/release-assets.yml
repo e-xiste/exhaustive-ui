@@ -1,7 +1,8 @@
 name: Release assets
 
 # Attaches to a GitHub release the npm tarballs of every @exhaustive-ui/* package at that version, each with the
-# Sigstore bundles npm recorded when release.yml published it (SLSA provenance and the npm publish attestation).
+# Sigstore bundles npm recorded when release.yml published it (SLSA provenance and the npm publish attestation),
+# and the SLSA provenance's signed in-toto envelope as .intoto.jsonl.
 # The tarballs are downloaded from npm, so they are the published bytes; the bundles are signed by release.yml
 # through trusted publishing, not by this workflow. Verify with `npm audit signatures` or `cosign verify-blob-attestation`.
 
@@ -55,6 +56,8 @@ jobs:
                           for (const a of attestations) {
                               const kind = names[a.predicateType];
                               if (kind) fs.writeFileSync(`${process.argv[1]}.${kind}.sigstore.json`, JSON.stringify(a.bundle));
+                              // The signed in-toto statement (DSSE envelope) of the SLSA provenance on its own, one JSON per line.
+                              if (kind === "provenance") fs.writeFileSync(`${process.argv[1]}.intoto.jsonl`, JSON.stringify(a.bundle.dsseEnvelope) + "\n");
                           }
                           if (!attestations.some((a) => a.predicateType === "https://slsa.dev/provenance/v1")) throw new Error(`no provenance for ${process.argv[1]}`);
                       ' "exhaustive-ui-$base"
