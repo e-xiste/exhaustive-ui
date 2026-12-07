@@ -56,6 +56,11 @@ export const NEW_COMPONENTS: NewComponent[] = [
         route: '/calendarheatmap',
         since: '22.19',
         summary: 'A year or a range of days in columns of weeks, like a contribution graph, colored from the primary palette, with localized labels, tooltips and keyboard navigation.'
+        id: 'mediaplayer',
+        name: 'MediaPlayer',
+        route: '/mediaplayer',
+        since: '22.19',
+        summary: 'A video and audio player with accessible custom controls: seek slider with chapters, volume, speed, captions drawn above the controls, Picture-in-Picture, fullscreen and keyboard shortcuts.'
     },
     {
         id: 'imageeditor',

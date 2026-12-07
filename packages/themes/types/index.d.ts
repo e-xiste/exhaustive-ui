@@ -73,6 +73,7 @@ import type { KnobDesignTokens } from './knob';
 import type { ListboxDesignTokens } from './listbox';
 import type { MapDesignTokens } from './map';
 import type { MarkdownDesignTokens } from './markdown';
+import type { MediaPlayerDesignTokens } from './mediaplayer';
 import type { MegaMenuDesignTokens } from './megamenu';
 import type { MentionDesignTokens } from './mention';
 import type { MenuDesignTokens } from './menu';
@@ -243,6 +244,7 @@ export interface ComponentsDesignTokens {
     listbox?: ListboxDesignTokens;
     map?: MapDesignTokens;
     markdown?: MarkdownDesignTokens;
+    mediaplayer?: MediaPlayerDesignTokens;
     megamenu?: MegaMenuDesignTokens;
     mention?: MentionDesignTokens;
     menu?: MenuDesignTokens;

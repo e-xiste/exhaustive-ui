@@ -209,6 +209,9 @@ export * as MapStyle from '@exhaustive-ui/styles/map';
 // Markdown
 export * as MarkdownStyle from '@exhaustive-ui/styles/markdown';
 
+// MediaPlayer
+export * as MediaPlayerStyle from '@exhaustive-ui/styles/mediaplayer';
+
 // MegaMenu
 export * as MegaMenuStyle from '@exhaustive-ui/styles/megamenu';
 

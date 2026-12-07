@@ -79,6 +79,7 @@ export interface Tokens {
     listbox: TokenMetaData;
     map: TokenMetaData;
     markdown: TokenMetaData;
+    mediaplayer: TokenMetaData;
     megamenu: TokenMetaData;
     mention: TokenMetaData;
     menu: TokenMetaData;
@@ -16020,6 +16021,563 @@ export default {
                 token: 'markdown.caret.width',
                 variable: '--p-markdown-caret-width',
                 description: 'Width of the caret shown while the text is streaming'
+            }
+        ]
+    },
+    mediaplayer: {
+        description: 'MediaPlayer Design Tokens',
+        tokens: [
+            {
+                name: 'mediaplayer.root.borderRadius',
+                token: 'mediaplayer.border.radius',
+                variable: '--p-mediaplayer-border-radius',
+                description: 'Border radius of root'
+            },
+            {
+                name: 'mediaplayer.root.color',
+                token: 'mediaplayer.color',
+                variable: '--p-mediaplayer-color',
+                description: 'Color of root'
+            },
+            {
+                name: 'mediaplayer.root.transitionDuration',
+                token: 'mediaplayer.transition.duration',
+                variable: '--p-mediaplayer-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'mediaplayer.root.focusRing.width',
+                token: 'mediaplayer.focus.ring.width',
+                variable: '--p-mediaplayer-focus-ring-width',
+                description: 'Focus ring width of root'
+            },
+            {
+                name: 'mediaplayer.root.focusRing.style',
+                token: 'mediaplayer.focus.ring.style',
+                variable: '--p-mediaplayer-focus-ring-style',
+                description: 'Focus ring style of root'
+            },
+            {
+                name: 'mediaplayer.root.focusRing.color',
+                token: 'mediaplayer.focus.ring.color',
+                variable: '--p-mediaplayer-focus-ring-color',
+                description: 'Focus ring color of root'
+            },
+            {
+                name: 'mediaplayer.root.focusRing.offset',
+                token: 'mediaplayer.focus.ring.offset',
+                variable: '--p-mediaplayer-focus-ring-offset',
+                description: 'Focus ring offset of root'
+            },
+            {
+                name: 'mediaplayer.root.focusRing.shadow',
+                token: 'mediaplayer.focus.ring.shadow',
+                variable: '--p-mediaplayer-focus-ring-shadow',
+                description: 'Focus ring shadow of root'
+            },
+            {
+                name: 'mediaplayer.stage.background',
+                token: 'mediaplayer.stage.background',
+                variable: '--p-mediaplayer-stage-background',
+                description: 'Background of the video area, behind the letterboxing'
+            },
+            {
+                name: 'mediaplayer.controls.background',
+                token: 'mediaplayer.controls.background',
+                variable: '--p-mediaplayer-controls-background',
+                description: 'Background of the controls over a video'
+            },
+            {
+                name: 'mediaplayer.controls.color',
+                token: 'mediaplayer.controls.color',
+                variable: '--p-mediaplayer-controls-color',
+                description: 'Color of the controls over a video'
+            },
+            {
+                name: 'mediaplayer.controls.padding',
+                token: 'mediaplayer.controls.padding',
+                variable: '--p-mediaplayer-controls-padding',
+                description: 'Padding of the controls over a video'
+            },
+            {
+                name: 'mediaplayer.controls.gap',
+                token: 'mediaplayer.controls.gap',
+                variable: '--p-mediaplayer-controls-gap',
+                description: 'Gap between the seek slider and the buttons over a video'
+            },
+            {
+                name: 'mediaplayer.controls.hideDuration',
+                token: 'mediaplayer.controls.hide.duration',
+                variable: '--p-mediaplayer-controls-hide-duration',
+                description: 'Duration of the fade of the controls'
+            },
+            {
+                name: 'mediaplayer.controls.focusRingColor',
+                token: 'mediaplayer.controls.focus.ring.color',
+                variable: '--p-mediaplayer-controls-focus-ring-color',
+                description: 'Focus ring color of the controls over a video'
+            },
+            {
+                name: 'mediaplayer.bar.background',
+                token: 'mediaplayer.bar.background',
+                variable: '--p-mediaplayer-bar-background',
+                description: 'Background of the bar of an audio player'
+            },
+            {
+                name: 'mediaplayer.bar.borderColor',
+                token: 'mediaplayer.bar.border.color',
+                variable: '--p-mediaplayer-bar-border-color',
+                description: 'Border color of the bar of an audio player'
+            },
+            {
+                name: 'mediaplayer.bar.color',
+                token: 'mediaplayer.bar.color',
+                variable: '--p-mediaplayer-bar-color',
+                description: 'Color of the bar of an audio player'
+            },
+            {
+                name: 'mediaplayer.bar.padding',
+                token: 'mediaplayer.bar.padding',
+                variable: '--p-mediaplayer-bar-padding',
+                description: 'Padding of the bar of an audio player'
+            },
+            {
+                name: 'mediaplayer.bar.gap',
+                token: 'mediaplayer.bar.gap',
+                variable: '--p-mediaplayer-bar-gap',
+                description: 'Gap between the controls'
+            },
+            {
+                name: 'mediaplayer.button.size',
+                token: 'mediaplayer.button.size',
+                variable: '--p-mediaplayer-button-size',
+                description: 'Width and height of button'
+            },
+            {
+                name: 'mediaplayer.button.borderRadius',
+                token: 'mediaplayer.button.border.radius',
+                variable: '--p-mediaplayer-button-border-radius',
+                description: 'Border radius of button'
+            },
+            {
+                name: 'mediaplayer.button.iconSize',
+                token: 'mediaplayer.button.icon.size',
+                variable: '--p-mediaplayer-button-icon-size',
+                description: 'Icon size of button'
+            },
+            {
+                name: 'mediaplayer.button.color',
+                token: 'mediaplayer.button.color',
+                variable: '--p-mediaplayer-button-color',
+                description: 'Color of button in an audio player'
+            },
+            {
+                name: 'mediaplayer.button.hoverColor',
+                token: 'mediaplayer.button.hover.color',
+                variable: '--p-mediaplayer-button-hover-color',
+                description: 'Hover color of button in an audio player'
+            },
+            {
+                name: 'mediaplayer.button.hoverBackground',
+                token: 'mediaplayer.button.hover.background',
+                variable: '--p-mediaplayer-button-hover-background',
+                description: 'Hover background of button in an audio player'
+            },
+            {
+                name: 'mediaplayer.button.overlayColor',
+                token: 'mediaplayer.button.overlay.color',
+                variable: '--p-mediaplayer-button-overlay-color',
+                description: 'Color of button over a video'
+            },
+            {
+                name: 'mediaplayer.button.overlayHoverBackground',
+                token: 'mediaplayer.button.overlay.hover.background',
+                variable: '--p-mediaplayer-button-overlay-hover-background',
+                description: 'Hover background of button over a video'
+            },
+            {
+                name: 'mediaplayer.button.fontSize',
+                token: 'mediaplayer.button.font.size',
+                variable: '--p-mediaplayer-button-font-size',
+                description: 'Font size of the text of the speed button'
+            },
+            {
+                name: 'mediaplayer.button.fontWeight',
+                token: 'mediaplayer.button.font.weight',
+                variable: '--p-mediaplayer-button-font-weight',
+                description: 'Font weight of the text of the speed button'
+            },
+            {
+                name: 'mediaplayer.slider.trackSize',
+                token: 'mediaplayer.slider.track.size',
+                variable: '--p-mediaplayer-slider-track-size',
+                description: 'Height of the track of slider'
+            },
+            {
+                name: 'mediaplayer.slider.trackHoverSize',
+                token: 'mediaplayer.slider.track.hover.size',
+                variable: '--p-mediaplayer-slider-track-hover-size',
+                description: 'Height of the track of slider on hover and focus'
+            },
+            {
+                name: 'mediaplayer.slider.trackBorderRadius',
+                token: 'mediaplayer.slider.track.border.radius',
+                variable: '--p-mediaplayer-slider-track-border-radius',
+                description: 'Border radius of the track of slider'
+            },
+            {
+                name: 'mediaplayer.slider.thumbSize',
+                token: 'mediaplayer.slider.thumb.size',
+                variable: '--p-mediaplayer-slider-thumb-size',
+                description: 'Size of the thumb of slider'
+            },
+            {
+                name: 'mediaplayer.slider.rangeBackground',
+                token: 'mediaplayer.slider.range.background',
+                variable: '--p-mediaplayer-slider-range-background',
+                description: 'Background of the filled part of slider in an audio player'
+            },
+            {
+                name: 'mediaplayer.slider.thumbBackground',
+                token: 'mediaplayer.slider.thumb.background',
+                variable: '--p-mediaplayer-slider-thumb-background',
+                description: 'Background of the thumb of slider in an audio player'
+            },
+            {
+                name: 'mediaplayer.slider.overlayTrackBackground',
+                token: 'mediaplayer.slider.overlay.track.background',
+                variable: '--p-mediaplayer-slider-overlay-track-background',
+                description: 'Background of the track of slider over a video'
+            },
+            {
+                name: 'mediaplayer.slider.overlayBufferedBackground',
+                token: 'mediaplayer.slider.overlay.buffered.background',
+                variable: '--p-mediaplayer-slider-overlay-buffered-background',
+                description: 'Background of the buffered part of the seek slider over a video'
+            },
+            {
+                name: 'mediaplayer.slider.overlayRangeBackground',
+                token: 'mediaplayer.slider.overlay.range.background',
+                variable: '--p-mediaplayer-slider-overlay-range-background',
+                description: 'Background of the filled part of slider over a video'
+            },
+            {
+                name: 'mediaplayer.slider.overlayThumbBackground',
+                token: 'mediaplayer.slider.overlay.thumb.background',
+                variable: '--p-mediaplayer-slider-overlay-thumb-background',
+                description: 'Background of the thumb of slider over a video'
+            },
+            {
+                name: 'mediaplayer.slider.volumeWidth',
+                token: 'mediaplayer.slider.volume.width',
+                variable: '--p-mediaplayer-slider-volume-width',
+                description: 'Width of the volume slider'
+            },
+            {
+                name: 'mediaplayer.slider.trackBackground',
+                token: 'mediaplayer.slider.track.background',
+                variable: '--p-mediaplayer-slider-track-background',
+                description: 'Background of the track of slider in an audio player'
+            },
+            {
+                name: 'mediaplayer.slider.bufferedBackground',
+                token: 'mediaplayer.slider.buffered.background',
+                variable: '--p-mediaplayer-slider-buffered-background',
+                description: 'Background of the buffered part of the seek slider in an audio player'
+            },
+            {
+                name: 'mediaplayer.chapterMarker.width',
+                token: 'mediaplayer.chapter.marker.width',
+                variable: '--p-mediaplayer-chapter-marker-width',
+                description: 'Width of chapter marker'
+            },
+            {
+                name: 'mediaplayer.chapterMarker.overlayBackground',
+                token: 'mediaplayer.chapter.marker.overlay.background',
+                variable: '--p-mediaplayer-chapter-marker-overlay-background',
+                description: 'Background of chapter marker over a video'
+            },
+            {
+                name: 'mediaplayer.chapterMarker.background',
+                token: 'mediaplayer.chapter.marker.background',
+                variable: '--p-mediaplayer-chapter-marker-background',
+                description: 'Background of chapter marker in an audio player'
+            },
+            {
+                name: 'mediaplayer.time.fontSize',
+                token: 'mediaplayer.time.font.size',
+                variable: '--p-mediaplayer-time-font-size',
+                description: 'Font size of time'
+            },
+            {
+                name: 'mediaplayer.time.color',
+                token: 'mediaplayer.time.color',
+                variable: '--p-mediaplayer-time-color',
+                description: 'Color of time in an audio player'
+            },
+            {
+                name: 'mediaplayer.time.overlayColor',
+                token: 'mediaplayer.time.overlay.color',
+                variable: '--p-mediaplayer-time-overlay-color',
+                description: 'Color of time over a video'
+            },
+            {
+                name: 'mediaplayer.captions.background',
+                token: 'mediaplayer.captions.background',
+                variable: '--p-mediaplayer-captions-background',
+                description: 'Background of captions over a video'
+            },
+            {
+                name: 'mediaplayer.captions.color',
+                token: 'mediaplayer.captions.color',
+                variable: '--p-mediaplayer-captions-color',
+                description: 'Color of captions over a video'
+            },
+            {
+                name: 'mediaplayer.captions.fontSize',
+                token: 'mediaplayer.captions.font.size',
+                variable: '--p-mediaplayer-captions-font-size',
+                description: 'Font size of captions over a video, relative to the width of the player'
+            },
+            {
+                name: 'mediaplayer.captions.fontWeight',
+                token: 'mediaplayer.captions.font.weight',
+                variable: '--p-mediaplayer-captions-font-weight',
+                description: 'Font weight of captions'
+            },
+            {
+                name: 'mediaplayer.captions.lineHeight',
+                token: 'mediaplayer.captions.line.height',
+                variable: '--p-mediaplayer-captions-line-height',
+                description: 'Line height of captions'
+            },
+            {
+                name: 'mediaplayer.captions.padding',
+                token: 'mediaplayer.captions.padding',
+                variable: '--p-mediaplayer-captions-padding',
+                description: 'Padding of captions'
+            },
+            {
+                name: 'mediaplayer.captions.borderRadius',
+                token: 'mediaplayer.captions.border.radius',
+                variable: '--p-mediaplayer-captions-border-radius',
+                description: 'Border radius of captions'
+            },
+            {
+                name: 'mediaplayer.captions.offset',
+                token: 'mediaplayer.captions.offset',
+                variable: '--p-mediaplayer-captions-offset',
+                description: 'Space between captions and the bottom of the video or the controls'
+            },
+            {
+                name: 'mediaplayer.captions.audioColor',
+                token: 'mediaplayer.captions.audio.color',
+                variable: '--p-mediaplayer-captions-audio-color',
+                description: 'Color of captions in an audio player'
+            },
+            {
+                name: 'mediaplayer.captions.audioFontSize',
+                token: 'mediaplayer.captions.audio.font.size',
+                variable: '--p-mediaplayer-captions-audio-font-size',
+                description: 'Font size of captions in an audio player'
+            },
+            {
+                name: 'mediaplayer.indicator.size',
+                token: 'mediaplayer.indicator.size',
+                variable: '--p-mediaplayer-indicator-size',
+                description: 'Size of the play indicator of a paused video'
+            },
+            {
+                name: 'mediaplayer.indicator.iconSize',
+                token: 'mediaplayer.indicator.icon.size',
+                variable: '--p-mediaplayer-indicator-icon-size',
+                description: 'Icon size of the play indicator'
+            },
+            {
+                name: 'mediaplayer.indicator.background',
+                token: 'mediaplayer.indicator.background',
+                variable: '--p-mediaplayer-indicator-background',
+                description: 'Background of the play indicator'
+            },
+            {
+                name: 'mediaplayer.indicator.color',
+                token: 'mediaplayer.indicator.color',
+                variable: '--p-mediaplayer-indicator-color',
+                description: 'Color of the play indicator'
+            },
+            {
+                name: 'mediaplayer.tooltip.background',
+                token: 'mediaplayer.tooltip.background',
+                variable: '--p-mediaplayer-tooltip-background',
+                description: 'Background of the time tooltip'
+            },
+            {
+                name: 'mediaplayer.tooltip.color',
+                token: 'mediaplayer.tooltip.color',
+                variable: '--p-mediaplayer-tooltip-color',
+                description: 'Color of the time tooltip'
+            },
+            {
+                name: 'mediaplayer.tooltip.padding',
+                token: 'mediaplayer.tooltip.padding',
+                variable: '--p-mediaplayer-tooltip-padding',
+                description: 'Padding of the time tooltip'
+            },
+            {
+                name: 'mediaplayer.tooltip.borderRadius',
+                token: 'mediaplayer.tooltip.border.radius',
+                variable: '--p-mediaplayer-tooltip-border-radius',
+                description: 'Border radius of the time tooltip'
+            },
+            {
+                name: 'mediaplayer.tooltip.fontSize',
+                token: 'mediaplayer.tooltip.font.size',
+                variable: '--p-mediaplayer-tooltip-font-size',
+                description: 'Font size of the time tooltip'
+            },
+            {
+                name: 'mediaplayer.menu.background',
+                token: 'mediaplayer.menu.background',
+                variable: '--p-mediaplayer-menu-background',
+                description: 'Background of menu'
+            },
+            {
+                name: 'mediaplayer.menu.borderColor',
+                token: 'mediaplayer.menu.border.color',
+                variable: '--p-mediaplayer-menu-border-color',
+                description: 'Border color of menu'
+            },
+            {
+                name: 'mediaplayer.menu.color',
+                token: 'mediaplayer.menu.color',
+                variable: '--p-mediaplayer-menu-color',
+                description: 'Color of menu'
+            },
+            {
+                name: 'mediaplayer.menu.borderRadius',
+                token: 'mediaplayer.menu.border.radius',
+                variable: '--p-mediaplayer-menu-border-radius',
+                description: 'Border radius of menu'
+            },
+            {
+                name: 'mediaplayer.menu.shadow',
+                token: 'mediaplayer.menu.shadow',
+                variable: '--p-mediaplayer-menu-shadow',
+                description: 'Shadow of menu'
+            },
+            {
+                name: 'mediaplayer.menu.padding',
+                token: 'mediaplayer.menu.padding',
+                variable: '--p-mediaplayer-menu-padding',
+                description: 'Padding of menu'
+            },
+            {
+                name: 'mediaplayer.menu.gap',
+                token: 'mediaplayer.menu.gap',
+                variable: '--p-mediaplayer-menu-gap',
+                description: 'Gap between the items of menu'
+            },
+            {
+                name: 'mediaplayer.menu.minWidth',
+                token: 'mediaplayer.menu.min.width',
+                variable: '--p-mediaplayer-menu-min-width',
+                description: 'Minimum width of menu'
+            },
+            {
+                name: 'mediaplayer.menu.maxHeight',
+                token: 'mediaplayer.menu.max.height',
+                variable: '--p-mediaplayer-menu-max-height',
+                description: 'Maximum height of menu'
+            },
+            {
+                name: 'mediaplayer.menuItem.padding',
+                token: 'mediaplayer.menu.item.padding',
+                variable: '--p-mediaplayer-menu-item-padding',
+                description: 'Padding of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.borderRadius',
+                token: 'mediaplayer.menu.item.border.radius',
+                variable: '--p-mediaplayer-menu-item-border-radius',
+                description: 'Border radius of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.gap',
+                token: 'mediaplayer.menu.item.gap',
+                variable: '--p-mediaplayer-menu-item-gap',
+                description: 'Gap of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.color',
+                token: 'mediaplayer.menu.item.color',
+                variable: '--p-mediaplayer-menu-item-color',
+                description: 'Color of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.focusBackground',
+                token: 'mediaplayer.menu.item.focus.background',
+                variable: '--p-mediaplayer-menu-item-focus-background',
+                description: 'Focus background of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.focusColor',
+                token: 'mediaplayer.menu.item.focus.color',
+                variable: '--p-mediaplayer-menu-item-focus-color',
+                description: 'Focus color of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.checkedBackground',
+                token: 'mediaplayer.menu.item.checked.background',
+                variable: '--p-mediaplayer-menu-item-checked-background',
+                description: 'Background of the checked menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.checkedColor',
+                token: 'mediaplayer.menu.item.checked.color',
+                variable: '--p-mediaplayer-menu-item-checked-color',
+                description: 'Color of the checked menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.checkedFocusBackground',
+                token: 'mediaplayer.menu.item.checked.focus.background',
+                variable: '--p-mediaplayer-menu-item-checked-focus-background',
+                description: 'Focus background of the checked menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.checkedFocusColor',
+                token: 'mediaplayer.menu.item.checked.focus.color',
+                variable: '--p-mediaplayer-menu-item-checked-focus-color',
+                description: 'Focus color of the checked menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.detailColor',
+                token: 'mediaplayer.menu.item.detail.color',
+                variable: '--p-mediaplayer-menu-item-detail-color',
+                description: 'Color of the time of a chapter'
+            },
+            {
+                name: 'mediaplayer.error.color',
+                token: 'mediaplayer.error.color',
+                variable: '--p-mediaplayer-error-color',
+                description: 'Color of the error message over a video'
+            },
+            {
+                name: 'mediaplayer.error.background',
+                token: 'mediaplayer.error.background',
+                variable: '--p-mediaplayer-error-background',
+                description: 'Background of the error message over a video'
+            },
+            {
+                name: 'mediaplayer.error.padding',
+                token: 'mediaplayer.error.padding',
+                variable: '--p-mediaplayer-error-padding',
+                description: 'Padding of the error message'
+            },
+            {
+                name: 'mediaplayer.error.audioColor',
+                token: 'mediaplayer.error.audio.color',
+                variable: '--p-mediaplayer-error-audio-color',
+                description: 'Color of the error message in an audio player'
             }
         ]
     },

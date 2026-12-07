@@ -70,6 +70,7 @@ import knob from '@exhaustive-ui/themes/nora/knob';
 import listbox from '@exhaustive-ui/themes/nora/listbox';
 import map from '@exhaustive-ui/themes/nora/map';
 import markdown from '@exhaustive-ui/themes/nora/markdown';
+import mediaplayer from '@exhaustive-ui/themes/nora/mediaplayer';
 import megamenu from '@exhaustive-ui/themes/nora/megamenu';
 import mention from '@exhaustive-ui/themes/nora/mention';
 import menu from '@exhaustive-ui/themes/nora/menu';
@@ -204,6 +205,7 @@ export default {
         listbox,
         map,
         markdown,
+        mediaplayer,
         megamenu,
         mention,
         menu,

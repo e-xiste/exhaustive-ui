@@ -66,6 +66,7 @@ import type { KanbanPassThrough } from '@exhaustive-ui/core/types/kanban';
 import type { KnobPassThrough } from '@exhaustive-ui/core/types/knob';
 import type { MapPassThrough } from '@exhaustive-ui/core/types/map';
 import type { MarkdownPassThrough } from '@exhaustive-ui/core/types/markdown';
+import type { MediaPlayerPassThrough } from '@exhaustive-ui/core/types/mediaplayer';
 import type { MegaMenuPassThrough } from '@exhaustive-ui/core/types/megamenu';
 import type { MentionPassThrough } from '@exhaustive-ui/core/types/mention';
 import type { MenuPassThrough } from '@exhaustive-ui/core/types/menu';
@@ -171,6 +172,7 @@ export interface GlobalPassThrough {
     dock?: DockPassThrough;
     map?: MapPassThrough;
     markdown?: MarkdownPassThrough;
+    mediaPlayer?: MediaPlayerPassThrough;
     megaMenu?: MegaMenuPassThrough;
     drawer?: DrawerPassThrough;
     editor?: EditorPassThrough;

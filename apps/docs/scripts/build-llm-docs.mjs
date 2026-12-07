@@ -376,6 +376,7 @@ function toHyphenatedName(name) {
         imagecompare: 'image-compare',
         imagecropper: 'image-cropper',
         imageeditor: 'image-editor',
+        mediaplayer: 'media-player',
         phoneinput: 'phone-input',
         signaturepad: 'signature-pad',
         speechtotextbutton: 'speech-to-text-button',

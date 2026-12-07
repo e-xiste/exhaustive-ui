@@ -598,6 +598,10 @@
                             "routerLink": "/map"
                         },
                         {
+                            "name": "MediaPlayer",
+                            "routerLink": "/mediaplayer"
+                        },
+                        {
                             "name": "PdfViewer",
                             "routerLink": "/pdfviewer"
                         }
