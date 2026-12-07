@@ -28,6 +28,9 @@ export * as ButtonStyle from '@exhaustive-ui/styles/button';
 // ButtonGroup
 export * as ButtonGroupStyle from '@exhaustive-ui/styles/buttongroup';
 
+// CalendarHeatmap
+export * as CalendarHeatmapStyle from '@exhaustive-ui/styles/calendarheatmap';
+
 // Card
 export * as CardStyle from '@exhaustive-ui/styles/card';
 
@@ -131,6 +134,9 @@ export * as GalleriaStyle from '@exhaustive-ui/styles/galleria';
 
 // Gauge
 export * as GaugeStyle from '@exhaustive-ui/styles/gauge';
+
+// Heatmap
+export * as HeatmapStyle from '@exhaustive-ui/styles/heatmap';
 
 // IconField
 export * as IconFieldStyle from '@exhaustive-ui/styles/iconfield';

@@ -110,6 +110,7 @@ export class RoadmapDemo {
                     'SignaturePad, a dependency-free signature pad with smooth pressure-sensitive strokes, undo and redo, a typed alternative and PNG, SVG or points values',
                     'StampDesigner, a dependency-free editor of company and official rubber stamps with curved texts that always fit, a live SVG preview and PNG or SVG downloads',
                     'Chat, a new accessible conversation UI for AI assistants, with streamed Markdown answers, a stop button, attachments, message actions and history loaded on scroll',
+                    'Heatmap and CalendarHeatmap, two new SVG charts: a matrix of values on a sequential or diverging color scale, and a year of days in weeks like a contribution graph, both keyboard navigable grids for screen readers',
                     'Sparkline, a word-sized SVG chart for tables and KPI cards: line, area, bar, win-loss and bullet, with markers, a reference line, a tooltip and a text summary for screen readers',
                     'InlineAIAssist, SmartPasteButton and SmartTextarea, three new AI-assisted components for rewriting a selection, filling a form from the clipboard and completing sentences, with any model through a small adapter to your own backend',
                     'SpeechToTextButton, a new voice dictation button that writes into inputs, textareas and the Chat composer with the speech recognition of the browser or your own engine',

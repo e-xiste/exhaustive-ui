@@ -10,6 +10,7 @@ import base from '@exhaustive-ui/themes/material/base';
 import blockui from '@exhaustive-ui/themes/material/blockui';
 import breadcrumb from '@exhaustive-ui/themes/material/breadcrumb';
 import button from '@exhaustive-ui/themes/material/button';
+import calendarheatmap from '@exhaustive-ui/themes/material/calendarheatmap';
 import card from '@exhaustive-ui/themes/material/card';
 import carousel from '@exhaustive-ui/themes/material/carousel';
 import cascadeselect from '@exhaustive-ui/themes/material/cascadeselect';
@@ -44,6 +45,7 @@ import formfield from '@exhaustive-ui/themes/material/formfield';
 import formrenderer from '@exhaustive-ui/themes/material/formrenderer';
 import galleria from '@exhaustive-ui/themes/material/galleria';
 import gauge from '@exhaustive-ui/themes/material/gauge';
+import heatmap from '@exhaustive-ui/themes/material/heatmap';
 import iconfield from '@exhaustive-ui/themes/material/iconfield';
 import iftalabel from '@exhaustive-ui/themes/material/iftalabel';
 import image from '@exhaustive-ui/themes/material/image';
@@ -140,6 +142,7 @@ export default {
         datepicker,
         diagram,
         daterangepicker,
+        calendarheatmap,
         card,
         carousel,
         cascadeselect,
@@ -172,6 +175,7 @@ export default {
         formrenderer,
         galleria,
         gauge,
+        heatmap,
         iconfield,
         image,
         imagecompare,

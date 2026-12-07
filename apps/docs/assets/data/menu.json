@@ -526,6 +526,14 @@
                         {
                             "name": "Sparkline",
                             "routerLink": "/sparkline"
+                        },
+                        {
+                            "name": "Heatmap",
+                            "routerLink": "/heatmap"
+                        },
+                        {
+                            "name": "CalendarHeatmap",
+                            "routerLink": "/calendarheatmap"
                         }
                     ]
                 },

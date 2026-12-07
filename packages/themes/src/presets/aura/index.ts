@@ -10,6 +10,7 @@ import base from '@exhaustive-ui/themes/aura/base';
 import blockui from '@exhaustive-ui/themes/aura/blockui';
 import breadcrumb from '@exhaustive-ui/themes/aura/breadcrumb';
 import button from '@exhaustive-ui/themes/aura/button';
+import calendarheatmap from '@exhaustive-ui/themes/aura/calendarheatmap';
 import card from '@exhaustive-ui/themes/aura/card';
 import carousel from '@exhaustive-ui/themes/aura/carousel';
 import cascadeselect from '@exhaustive-ui/themes/aura/cascadeselect';
@@ -45,6 +46,7 @@ import formfield from '@exhaustive-ui/themes/aura/formfield';
 import formrenderer from '@exhaustive-ui/themes/aura/formrenderer';
 import galleria from '@exhaustive-ui/themes/aura/galleria';
 import gauge from '@exhaustive-ui/themes/aura/gauge';
+import heatmap from '@exhaustive-ui/themes/aura/heatmap';
 import iconfield from '@exhaustive-ui/themes/aura/iconfield';
 import iftalabel from '@exhaustive-ui/themes/aura/iftalabel';
 import image from '@exhaustive-ui/themes/aura/image';
@@ -138,6 +140,7 @@ export default {
         blockui,
         breadcrumb,
         button,
+        calendarheatmap,
         card,
         carousel,
         cascadeselect,
@@ -172,6 +175,7 @@ export default {
         formrenderer,
         galleria,
         gauge,
+        heatmap,
         iconfield,
         iftalabel,
         image,

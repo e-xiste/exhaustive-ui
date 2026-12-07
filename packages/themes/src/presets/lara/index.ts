@@ -10,6 +10,7 @@ import base from '@exhaustive-ui/themes/lara/base';
 import blockui from '@exhaustive-ui/themes/lara/blockui';
 import breadcrumb from '@exhaustive-ui/themes/lara/breadcrumb';
 import button from '@exhaustive-ui/themes/lara/button';
+import calendarheatmap from '@exhaustive-ui/themes/lara/calendarheatmap';
 import card from '@exhaustive-ui/themes/lara/card';
 import carousel from '@exhaustive-ui/themes/lara/carousel';
 import cascadeselect from '@exhaustive-ui/themes/lara/cascadeselect';
@@ -44,6 +45,7 @@ import formfield from '@exhaustive-ui/themes/lara/formfield';
 import formrenderer from '@exhaustive-ui/themes/lara/formrenderer';
 import galleria from '@exhaustive-ui/themes/lara/galleria';
 import gauge from '@exhaustive-ui/themes/lara/gauge';
+import heatmap from '@exhaustive-ui/themes/lara/heatmap';
 import iconfield from '@exhaustive-ui/themes/lara/iconfield';
 import iftalabel from '@exhaustive-ui/themes/lara/iftalabel';
 import image from '@exhaustive-ui/themes/lara/image';
@@ -140,6 +142,7 @@ export default {
         datepicker,
         diagram,
         daterangepicker,
+        calendarheatmap,
         card,
         carousel,
         cascadeselect,
@@ -172,6 +175,7 @@ export default {
         formrenderer,
         galleria,
         gauge,
+        heatmap,
         iconfield,
         image,
         imagecompare,

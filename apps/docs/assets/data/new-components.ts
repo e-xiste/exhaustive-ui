@@ -9,6 +9,20 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'heatmap',
+        name: 'Heatmap',
+        route: '/heatmap',
+        since: '22.19',
+        summary: 'A matrix of values colored on a sequential or diverging scale, in pure SVG, with a legend, values, tooltips and a keyboard navigable grid for screen readers.'
+    },
+    {
+        id: 'calendarheatmap',
+        name: 'CalendarHeatmap',
+        route: '/calendarheatmap',
+        since: '22.19',
+        summary: 'A year or a range of days in columns of weeks, like a contribution graph, colored from the primary palette, with localized labels, tooltips and keyboard navigation.'
+    },
+    {
         id: 'imageeditor',
         name: 'ImageEditor',
         route: '/imageeditor',

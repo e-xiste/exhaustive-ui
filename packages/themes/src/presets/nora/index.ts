@@ -10,6 +10,7 @@ import base from '@exhaustive-ui/themes/nora/base';
 import blockui from '@exhaustive-ui/themes/nora/blockui';
 import breadcrumb from '@exhaustive-ui/themes/nora/breadcrumb';
 import button from '@exhaustive-ui/themes/nora/button';
+import calendarheatmap from '@exhaustive-ui/themes/nora/calendarheatmap';
 import card from '@exhaustive-ui/themes/nora/card';
 import carousel from '@exhaustive-ui/themes/nora/carousel';
 import cascadeselect from '@exhaustive-ui/themes/nora/cascadeselect';
@@ -44,6 +45,7 @@ import formfield from '@exhaustive-ui/themes/nora/formfield';
 import formrenderer from '@exhaustive-ui/themes/nora/formrenderer';
 import galleria from '@exhaustive-ui/themes/nora/galleria';
 import gauge from '@exhaustive-ui/themes/nora/gauge';
+import heatmap from '@exhaustive-ui/themes/nora/heatmap';
 import iconfield from '@exhaustive-ui/themes/nora/iconfield';
 import iftalabel from '@exhaustive-ui/themes/nora/iftalabel';
 import image from '@exhaustive-ui/themes/nora/image';
@@ -140,6 +142,7 @@ export default {
         datepicker,
         diagram,
         daterangepicker,
+        calendarheatmap,
         card,
         carousel,
         cascadeselect,
@@ -172,6 +175,7 @@ export default {
         formrenderer,
         galleria,
         gauge,
+        heatmap,
         iconfield,
         image,
         imagecompare,
