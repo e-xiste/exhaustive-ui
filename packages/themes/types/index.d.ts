@@ -32,6 +32,7 @@ import type { DatePickerDesignTokens } from './datepicker';
 import type { DiagramDesignTokens } from './diagram';
 import type { DateRangePickerDesignTokens } from './daterangepicker';
 import type { DialogDesignTokens } from './dialog';
+import type { DiffViewerDesignTokens } from './diffviewer';
 import type { DividerDesignTokens } from './divider';
 import type { DockDesignTokens } from './dock';
 import type { DrawerDesignTokens } from './drawer';
@@ -195,6 +196,7 @@ export interface ComponentsDesignTokens {
     diagram?: DiagramDesignTokens;
     daterangepicker?: DateRangePickerDesignTokens;
     dialog?: DialogDesignTokens;
+    diffviewer?: DiffViewerDesignTokens;
     divider?: DividerDesignTokens;
     dock?: DockDesignTokens;
     drawer?: DrawerDesignTokens;

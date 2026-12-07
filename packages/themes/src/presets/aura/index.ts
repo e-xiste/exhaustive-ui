@@ -30,6 +30,7 @@ import datepicker from '@exhaustive-ui/themes/aura/datepicker';
 import diagram from '@exhaustive-ui/themes/aura/diagram';
 import daterangepicker from '@exhaustive-ui/themes/aura/daterangepicker';
 import dialog from '@exhaustive-ui/themes/aura/dialog';
+import diffviewer from '@exhaustive-ui/themes/aura/diffviewer';
 import divider from '@exhaustive-ui/themes/aura/divider';
 import dock from '@exhaustive-ui/themes/aura/dock';
 import drawer from '@exhaustive-ui/themes/aura/drawer';
@@ -157,6 +158,7 @@ export default {
         diagram,
         daterangepicker,
         dialog,
+        diffviewer,
         divider,
         dock,
         drawer,

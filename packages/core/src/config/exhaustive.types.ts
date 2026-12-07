@@ -24,6 +24,7 @@ import type { DashboardGridPassThrough } from '@exhaustive-ui/core/types/dashboa
 import type { DiagramPassThrough } from '@exhaustive-ui/core/types/diagram';
 import type { DateRangePickerPassThrough } from '@exhaustive-ui/core/types/daterangepicker';
 import type { DialogPassThrough } from '@exhaustive-ui/core/types/dialog';
+import type { DiffViewerPassThrough } from '@exhaustive-ui/core/types/diffviewer';
 import type { DividerPassThrough } from '@exhaustive-ui/core/types/divider';
 import type { DockPassThrough } from '@exhaustive-ui/core/types/dock';
 import type { DrawerPassThrough } from '@exhaustive-ui/core/types/drawer';
@@ -156,6 +157,7 @@ export interface GlobalPassThrough {
     diagram?: DiagramPassThrough;
     dateRangePicker?: DateRangePickerPassThrough;
     dialog?: DialogPassThrough;
+    diffViewer?: DiffViewerPassThrough;
     divider?: DividerPassThrough;
     dock?: DockPassThrough;
     map?: MapPassThrough;

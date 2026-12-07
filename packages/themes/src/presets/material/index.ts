@@ -29,6 +29,7 @@ import datepicker from '@exhaustive-ui/themes/material/datepicker';
 import diagram from '@exhaustive-ui/themes/material/diagram';
 import daterangepicker from '@exhaustive-ui/themes/material/daterangepicker';
 import dialog from '@exhaustive-ui/themes/material/dialog';
+import diffviewer from '@exhaustive-ui/themes/material/diffviewer';
 import divider from '@exhaustive-ui/themes/material/divider';
 import dock from '@exhaustive-ui/themes/material/dock';
 import drawer from '@exhaustive-ui/themes/material/drawer';
@@ -156,6 +157,7 @@ export default {
         dashboardgrid,
         datatable,
         dialog,
+        diffviewer,
         divider,
         dock,
         drawer,

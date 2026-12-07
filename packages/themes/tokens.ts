@@ -37,6 +37,7 @@ export interface Tokens {
     daterangepicker: TokenMetaData;
     diagram: TokenMetaData;
     dialog: TokenMetaData;
+    diffviewer: TokenMetaData;
     divider: TokenMetaData;
     dock: TokenMetaData;
     drawer: TokenMetaData;
@@ -7091,6 +7092,419 @@ export default {
                 token: 'dialog.footer.gap',
                 variable: '--p-dialog-footer-gap',
                 description: 'Gap of footer'
+            }
+        ]
+    },
+    diffviewer: {
+        description: 'DiffViewer Design Tokens',
+        tokens: [
+            {
+                name: 'diffviewer.root.background',
+                token: 'diffviewer.background',
+                variable: '--p-diffviewer-background',
+                description: 'Background of the component'
+            },
+            {
+                name: 'diffviewer.root.color',
+                token: 'diffviewer.color',
+                variable: '--p-diffviewer-color',
+                description: 'Text color of the component'
+            },
+            {
+                name: 'diffviewer.root.borderColor',
+                token: 'diffviewer.border.color',
+                variable: '--p-diffviewer-border-color',
+                description: 'Border color of the component'
+            },
+            {
+                name: 'diffviewer.root.borderRadius',
+                token: 'diffviewer.border.radius',
+                variable: '--p-diffviewer-border-radius',
+                description: 'Border radius of the component'
+            },
+            {
+                name: 'diffviewer.root.transitionDuration',
+                token: 'diffviewer.transition.duration',
+                variable: '--p-diffviewer-transition-duration',
+                description: 'Duration of the color transitions'
+            },
+            {
+                name: 'diffviewer.root.focusRing.width',
+                token: 'diffviewer.focus.ring.width',
+                variable: '--p-diffviewer-focus-ring-width',
+                description: 'Focus ring width'
+            },
+            {
+                name: 'diffviewer.root.focusRing.style',
+                token: 'diffviewer.focus.ring.style',
+                variable: '--p-diffviewer-focus-ring-style',
+                description: 'Focus ring style'
+            },
+            {
+                name: 'diffviewer.root.focusRing.color',
+                token: 'diffviewer.focus.ring.color',
+                variable: '--p-diffviewer-focus-ring-color',
+                description: 'Focus ring color'
+            },
+            {
+                name: 'diffviewer.root.focusRing.offset',
+                token: 'diffviewer.focus.ring.offset',
+                variable: '--p-diffviewer-focus-ring-offset',
+                description: 'Focus ring offset'
+            },
+            {
+                name: 'diffviewer.root.focusRing.shadow',
+                token: 'diffviewer.focus.ring.shadow',
+                variable: '--p-diffviewer-focus-ring-shadow',
+                description: 'Focus ring shadow'
+            },
+            {
+                name: 'diffviewer.header.background',
+                token: 'diffviewer.header.background',
+                variable: '--p-diffviewer-header-background',
+                description: 'Background of the header'
+            },
+            {
+                name: 'diffviewer.header.borderColor',
+                token: 'diffviewer.header.border.color',
+                variable: '--p-diffviewer-header-border-color',
+                description: 'Border color below the header'
+            },
+            {
+                name: 'diffviewer.header.padding',
+                token: 'diffviewer.header.padding',
+                variable: '--p-diffviewer-header-padding',
+                description: 'Padding of the header'
+            },
+            {
+                name: 'diffviewer.header.gap',
+                token: 'diffviewer.header.gap',
+                variable: '--p-diffviewer-header-gap',
+                description: 'Space between the parts of the header'
+            },
+            {
+                name: 'diffviewer.header.fontSize',
+                token: 'diffviewer.header.font.size',
+                variable: '--p-diffviewer-header-font-size',
+                description: 'Font size of the header'
+            },
+            {
+                name: 'diffviewer.header.mutedColor',
+                token: 'diffviewer.header.muted.color',
+                variable: '--p-diffviewer-header-muted-color',
+                description: 'Color of the secondary texts: number of changes, hunk ranges, pending status'
+            },
+            {
+                name: 'diffviewer.header.title.fontWeight',
+                token: 'diffviewer.header.title.font.weight',
+                variable: '--p-diffviewer-header-title-font-weight',
+                description: 'Font weight of the titles'
+            },
+            {
+                name: 'diffviewer.button.size',
+                token: 'diffviewer.button.size',
+                variable: '--p-diffviewer-button-size',
+                description: 'Minimum size of the buttons'
+            },
+            {
+                name: 'diffviewer.button.padding',
+                token: 'diffviewer.button.padding',
+                variable: '--p-diffviewer-button-padding',
+                description: 'Padding of the buttons'
+            },
+            {
+                name: 'diffviewer.button.color',
+                token: 'diffviewer.button.color',
+                variable: '--p-diffviewer-button-color',
+                description: 'Text color of the buttons'
+            },
+            {
+                name: 'diffviewer.button.hoverColor',
+                token: 'diffviewer.button.hover.color',
+                variable: '--p-diffviewer-button-hover-color',
+                description: 'Text color of the buttons on hover'
+            },
+            {
+                name: 'diffviewer.button.hoverBackground',
+                token: 'diffviewer.button.hover.background',
+                variable: '--p-diffviewer-button-hover-background',
+                description: 'Background of the buttons on hover'
+            },
+            {
+                name: 'diffviewer.button.activeColor',
+                token: 'diffviewer.button.active.color',
+                variable: '--p-diffviewer-button-active-color',
+                description: 'Text color of a pressed accept or reject button'
+            },
+            {
+                name: 'diffviewer.button.borderColor',
+                token: 'diffviewer.button.border.color',
+                variable: '--p-diffviewer-button-border-color',
+                description: 'Border color of the buttons'
+            },
+            {
+                name: 'diffviewer.button.borderRadius',
+                token: 'diffviewer.button.border.radius',
+                variable: '--p-diffviewer-button-border-radius',
+                description: 'Border radius of the buttons'
+            },
+            {
+                name: 'diffviewer.code.fontFamily',
+                token: 'diffviewer.code.font.family',
+                variable: '--p-diffviewer-code-font-family',
+                description: 'Font family of the lines'
+            },
+            {
+                name: 'diffviewer.code.fontSize',
+                token: 'diffviewer.code.font.size',
+                variable: '--p-diffviewer-code-font-size',
+                description: 'Font size of the lines'
+            },
+            {
+                name: 'diffviewer.code.lineHeight',
+                token: 'diffviewer.code.line.height',
+                variable: '--p-diffviewer-code-line-height',
+                description: 'Line height of the lines'
+            },
+            {
+                name: 'diffviewer.code.padding',
+                token: 'diffviewer.code.padding',
+                variable: '--p-diffviewer-code-padding',
+                description: 'Padding at the end of the code cells'
+            },
+            {
+                name: 'diffviewer.lineNumber.width',
+                token: 'diffviewer.line.number.width',
+                variable: '--p-diffviewer-line-number-width',
+                description: 'Width of a line number column'
+            },
+            {
+                name: 'diffviewer.lineNumber.padding',
+                token: 'diffviewer.line.number.padding',
+                variable: '--p-diffviewer-line-number-padding',
+                description: 'Horizontal padding of the line numbers'
+            },
+            {
+                name: 'diffviewer.lineNumber.color',
+                token: 'diffviewer.line.number.color',
+                variable: '--p-diffviewer-line-number-color',
+                description: 'Color of the line numbers'
+            },
+            {
+                name: 'diffviewer.marker.width',
+                token: 'diffviewer.marker.width',
+                variable: '--p-diffviewer-marker-width',
+                description: 'Width of the + and - marker column'
+            },
+            {
+                name: 'diffviewer.columnHeader.background',
+                token: 'diffviewer.column.header.background',
+                variable: '--p-diffviewer-column-header-background',
+                description: 'Background of the column headers of the split view'
+            },
+            {
+                name: 'diffviewer.columnHeader.color',
+                token: 'diffviewer.column.header.color',
+                variable: '--p-diffviewer-column-header-color',
+                description: 'Text color of the column headers'
+            },
+            {
+                name: 'diffviewer.columnHeader.fontWeight',
+                token: 'diffviewer.column.header.font.weight',
+                variable: '--p-diffviewer-column-header-font-weight',
+                description: 'Font weight of the column headers'
+            },
+            {
+                name: 'diffviewer.columnHeader.padding',
+                token: 'diffviewer.column.header.padding',
+                variable: '--p-diffviewer-column-header-padding',
+                description: 'Padding of the column headers'
+            },
+            {
+                name: 'diffviewer.gap.background',
+                token: 'diffviewer.gap.background',
+                variable: '--p-diffviewer-gap-background',
+                description: 'Background of a row of collapsed lines'
+            },
+            {
+                name: 'diffviewer.gap.color',
+                token: 'diffviewer.gap.color',
+                variable: '--p-diffviewer-gap-color',
+                description: 'Text color of the buttons that show collapsed lines'
+            },
+            {
+                name: 'diffviewer.gap.padding',
+                token: 'diffviewer.gap.padding',
+                variable: '--p-diffviewer-gap-padding',
+                description: 'Padding of a row of collapsed lines'
+            },
+            {
+                name: 'diffviewer.gap.fontSize',
+                token: 'diffviewer.gap.font.size',
+                variable: '--p-diffviewer-gap-font-size',
+                description: 'Font size of a row of collapsed lines'
+            },
+            {
+                name: 'diffviewer.gap.button.size',
+                token: 'diffviewer.gap.button.size',
+                variable: '--p-diffviewer-gap-button-size',
+                description: 'Minimum size of the buttons that show collapsed lines'
+            },
+            {
+                name: 'diffviewer.gap.button.padding',
+                token: 'diffviewer.gap.button.padding',
+                variable: '--p-diffviewer-gap-button-padding',
+                description: 'Padding of the buttons that show collapsed lines'
+            },
+            {
+                name: 'diffviewer.hunkHeader.background',
+                token: 'diffviewer.hunk.header.background',
+                variable: '--p-diffviewer-hunk-header-background',
+                description: 'Background of the header row of a change in review mode'
+            },
+            {
+                name: 'diffviewer.hunkHeader.color',
+                token: 'diffviewer.hunk.header.color',
+                variable: '--p-diffviewer-hunk-header-color',
+                description: 'Text color of the header row of a change'
+            },
+            {
+                name: 'diffviewer.hunkHeader.padding',
+                token: 'diffviewer.hunk.header.padding',
+                variable: '--p-diffviewer-hunk-header-padding',
+                description: 'Padding of the header row of a change'
+            },
+            {
+                name: 'diffviewer.hunkHeader.gap',
+                token: 'diffviewer.hunk.header.gap',
+                variable: '--p-diffviewer-hunk-header-gap',
+                description: 'Space between the parts of the header row of a change'
+            },
+            {
+                name: 'diffviewer.hunkHeader.fontSize',
+                token: 'diffviewer.hunk.header.font.size',
+                variable: '--p-diffviewer-hunk-header-font-size',
+                description: 'Font size of the header row of a change'
+            },
+            {
+                name: 'diffviewer.emptyCell.background',
+                token: 'diffviewer.empty.cell.background',
+                variable: '--p-diffviewer-empty-cell-background',
+                description: 'Background of the empty side of a split row'
+            },
+            {
+                name: 'diffviewer.added.background',
+                token: 'diffviewer.added.background',
+                variable: '--p-diffviewer-added-background',
+                description: 'Background of the added lines'
+            },
+            {
+                name: 'diffviewer.added.lineNumberBackground',
+                token: 'diffviewer.added.line.number.background',
+                variable: '--p-diffviewer-added-line-number-background',
+                description: 'Background of the line numbers of the added lines'
+            },
+            {
+                name: 'diffviewer.added.inlineBackground',
+                token: 'diffviewer.added.inline.background',
+                variable: '--p-diffviewer-added-inline-background',
+                description: 'Background of the added words'
+            },
+            {
+                name: 'diffviewer.added.markerColor',
+                token: 'diffviewer.added.marker.color',
+                variable: '--p-diffviewer-added-marker-color',
+                description: 'Color of the + marker, the added count and the accepted status'
+            },
+            {
+                name: 'diffviewer.removed.background',
+                token: 'diffviewer.removed.background',
+                variable: '--p-diffviewer-removed-background',
+                description: 'Background of the removed lines'
+            },
+            {
+                name: 'diffviewer.removed.lineNumberBackground',
+                token: 'diffviewer.removed.line.number.background',
+                variable: '--p-diffviewer-removed-line-number-background',
+                description: 'Background of the line numbers of the removed lines'
+            },
+            {
+                name: 'diffviewer.removed.inlineBackground',
+                token: 'diffviewer.removed.inline.background',
+                variable: '--p-diffviewer-removed-inline-background',
+                description: 'Background of the removed words'
+            },
+            {
+                name: 'diffviewer.removed.markerColor',
+                token: 'diffviewer.removed.marker.color',
+                variable: '--p-diffviewer-removed-marker-color',
+                description: 'Color of the - marker, the removed count and the rejected status'
+            },
+            {
+                name: 'diffviewer.current.borderColor',
+                token: 'diffviewer.current.border.color',
+                variable: '--p-diffviewer-current-border-color',
+                description: 'Color of the bar next to the current change'
+            },
+            {
+                name: 'diffviewer.highlight.keyword',
+                token: 'diffviewer.highlight.keyword',
+                variable: '--p-diffviewer-highlight-keyword',
+                description: 'Color of the keywords in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.string',
+                token: 'diffviewer.highlight.string',
+                variable: '--p-diffviewer-highlight-string',
+                description: 'Color of the strings and regular expressions in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.number',
+                token: 'diffviewer.highlight.number',
+                variable: '--p-diffviewer-highlight-number',
+                description: 'Color of the numbers and literals in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.comment',
+                token: 'diffviewer.highlight.comment',
+                variable: '--p-diffviewer-highlight-comment',
+                description: 'Color of the comments in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.title',
+                token: 'diffviewer.highlight.title',
+                variable: '--p-diffviewer-highlight-title',
+                description: 'Color of the function names and titles in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.type',
+                token: 'diffviewer.highlight.type',
+                variable: '--p-diffviewer-highlight-type',
+                description: 'Color of the types and built-ins in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.attribute',
+                token: 'diffviewer.highlight.attribute',
+                variable: '--p-diffviewer-highlight-attribute',
+                description: 'Color of the attributes and properties in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.variable',
+                token: 'diffviewer.highlight.variable',
+                variable: '--p-diffviewer-highlight-variable',
+                description: 'Color of the variables and parameters in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.tag',
+                token: 'diffviewer.highlight.tag',
+                variable: '--p-diffviewer-highlight-tag',
+                description: 'Color of the tags in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.meta',
+                token: 'diffviewer.highlight.meta',
+                variable: '--p-diffviewer-highlight-meta',
+                description: 'Color of the meta information, punctuation and operators in highlighted code'
             }
         ]
     },

@@ -87,6 +87,9 @@ export * as DateRangePickerStyle from '@exhaustive-ui/styles/daterangepicker';
 // Dialog
 export * as DialogStyle from '@exhaustive-ui/styles/dialog';
 
+// DiffViewer
+export * as DiffViewerStyle from '@exhaustive-ui/styles/diffviewer';
+
 // Divider
 export * as DividerStyle from '@exhaustive-ui/styles/divider';
 

@@ -4,6 +4,12 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **diffviewer:** new `DiffViewer` component (`p-diff-viewer`, also `p-diffviewer`), a text and code diff with no dependency. It compares `oldValue` with `newValue` line by line with the Myers O(ND) algorithm, which falls back to anchoring the lines found once in each text past `maxEditLength` edits, so files of thousands of lines stay fast, then highlights the changed words or characters inside the modified lines (`inlineDiff`). A `split` view side by side, with `oldTitle` and `newTitle` as column headers, or a `unified` view, line numbers, wrapped or scrolling lines, `ignoreWhitespace` and `ignoreCase`, and a `json` mode that sorts the keys and pretty prints both documents before the comparison. Unchanged regions are collapsed with `contextLines` of context and buttons that show all their lines or `expandStep` more at the top or at the bottom; above `virtualScrollThreshold` rows only the visible rows are rendered. The header shows the added and removed counts, also exposed with the `stats`, `hunks` and `diff` signals, and buttons to the previous and next change. Optional syntax highlighting through a `highlighter`, such as `highlightJs(() => import('highlight.js/lib/common'))` from the Markdown entry, read as tokens and rendered by Angular, never as HTML, with colors from design tokens. A `review` mode for AI suggestions: accept or reject each change, or all of them, with `hunkAccept`, `hunkReject`, `resultChange` and the merged `result`. Changes are shown with + and − markers and "Added" and "Removed" for screen readers, never by color only; N, P, F7 and Shift F7 move between the changes and A and R decide in review mode, with announcements in a live region and texts through `labels`. The diff is also exported as tree-shakable functions: `computeDiff`, `mergeDiff`, `diffArrays`, `diffInline` and `formatJsonForDiff`. With the diffviewer design tokens in the four presets, the pass-through options and a documentation page.
+
 ## 22.18.0 (2026-12-04)
 
 ### Features

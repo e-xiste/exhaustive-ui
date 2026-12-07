@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'diffviewer',
+        name: 'DiffViewer',
+        route: '/diffviewer',
+        since: '22.19',
+        summary: 'Compare two texts side by side or unified, with word highlights, collapsed unchanged lines, JSON mode, syntax highlighting and an accept or reject review of AI suggestions.'
+    },
+    {
         id: 'imageeditor',
         name: 'ImageEditor',
         route: '/imageeditor',
