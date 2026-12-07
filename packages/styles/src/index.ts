@@ -1,6 +1,9 @@
 // Accordion
 export * as AccordionStyle from '@exhaustive-ui/styles/accordion';
 
+// AnimatedNumber
+export * as AnimatedNumberStyle from '@exhaustive-ui/styles/animatednumber';
+
 // AutoComplete
 export * as AutoCompleteStyle from '@exhaustive-ui/styles/autocomplete';
 
@@ -27,6 +30,9 @@ export * as ButtonStyle from '@exhaustive-ui/styles/button';
 
 // ButtonGroup
 export * as ButtonGroupStyle from '@exhaustive-ui/styles/buttongroup';
+
+// CalendarHeatmap
+export * as CalendarHeatmapStyle from '@exhaustive-ui/styles/calendarheatmap';
 
 // Card
 export * as CardStyle from '@exhaustive-ui/styles/card';
@@ -64,6 +70,9 @@ export * as ConfirmPopupStyle from '@exhaustive-ui/styles/confirmpopup';
 // ContextMenu
 export * as ContextMenuStyle from '@exhaustive-ui/styles/contextmenu';
 
+// CookieConsent
+export * as CookieConsentStyle from '@exhaustive-ui/styles/cookieconsent';
+
 // CopyButton
 export * as CopyButtonStyle from '@exhaustive-ui/styles/copybutton';
 
@@ -87,6 +96,9 @@ export * as DateRangePickerStyle from '@exhaustive-ui/styles/daterangepicker';
 // Dialog
 export * as DialogStyle from '@exhaustive-ui/styles/dialog';
 
+// DiffViewer
+export * as DiffViewerStyle from '@exhaustive-ui/styles/diffviewer';
+
 // Divider
 export * as DividerStyle from '@exhaustive-ui/styles/divider';
 
@@ -98,6 +110,9 @@ export * as DrawerStyle from '@exhaustive-ui/styles/drawer';
 
 // Editor
 export * as EditorStyle from '@exhaustive-ui/styles/editor';
+
+// EmojiPicker
+export * as EmojiPickerStyle from '@exhaustive-ui/styles/emojipicker';
 
 // Fieldset
 export * as FieldsetStyle from '@exhaustive-ui/styles/fieldset';
@@ -131,6 +146,9 @@ export * as GalleriaStyle from '@exhaustive-ui/styles/galleria';
 
 // Gauge
 export * as GaugeStyle from '@exhaustive-ui/styles/gauge';
+
+// Heatmap
+export * as HeatmapStyle from '@exhaustive-ui/styles/heatmap';
 
 // IconField
 export * as IconFieldStyle from '@exhaustive-ui/styles/iconfield';
@@ -190,6 +208,9 @@ export * as MapStyle from '@exhaustive-ui/styles/map';
 
 // Markdown
 export * as MarkdownStyle from '@exhaustive-ui/styles/markdown';
+
+// MediaPlayer
+export * as MediaPlayerStyle from '@exhaustive-ui/styles/mediaplayer';
 
 // MegaMenu
 export * as MegaMenuStyle from '@exhaustive-ui/styles/megamenu';
@@ -370,6 +391,9 @@ export * as TourStyle from '@exhaustive-ui/styles/tour';
 
 // Tree
 export * as TreeStyle from '@exhaustive-ui/styles/tree';
+
+// Treemap
+export * as TreemapStyle from '@exhaustive-ui/styles/treemap';
 
 // TreeSelect
 export * as TreeSelectStyle from '@exhaustive-ui/styles/treeselect';

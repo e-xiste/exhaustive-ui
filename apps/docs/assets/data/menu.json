@@ -157,6 +157,10 @@
                             "routerLink": "/editor"
                         },
                         {
+                            "name": "EmojiPicker",
+                            "routerLink": "/emojipicker"
+                        },
+                        {
                             "name": "FloatLabel",
                             "routerLink": "/floatlabel"
                         },
@@ -321,6 +325,10 @@
                         {
                             "name": "Diagram",
                             "routerLink": "/diagram"
+                        },
+                        {
+                            "name": "DiffViewer",
+                            "routerLink": "/diffviewer"
                         },
                         {
                             "name": "JsonViewer",
@@ -526,12 +534,28 @@
                         {
                             "name": "Sparkline",
                             "routerLink": "/sparkline"
+                        },
+                        {
+                            "name": "Treemap",
+                            "routerLink": "/treemap"
+                        },
+                        {
+                            "name": "Heatmap",
+                            "routerLink": "/heatmap"
+                        },
+                        {
+                            "name": "CalendarHeatmap",
+                            "routerLink": "/calendarheatmap"
                         }
                     ]
                 },
                 {
                     "name": "Messages",
                     "children": [
+                        {
+                            "name": "CookieConsent",
+                            "routerLink": "/cookieconsent"
+                        },
                         {
                             "name": "Message",
                             "routerLink": "/message"
@@ -574,6 +598,10 @@
                             "routerLink": "/map"
                         },
                         {
+                            "name": "MediaPlayer",
+                            "routerLink": "/mediaplayer"
+                        },
+                        {
                             "name": "PdfViewer",
                             "routerLink": "/pdfviewer"
                         }
@@ -585,6 +613,10 @@
                         {
                             "name": "AnimateOnScroll",
                             "routerLink": "/animateonscroll"
+                        },
+                        {
+                            "name": "AnimatedNumber",
+                            "routerLink": "/animatednumber"
                         },
                         {
                             "name": "AutoFocus",

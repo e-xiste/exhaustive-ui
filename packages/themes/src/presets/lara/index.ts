@@ -2,6 +2,7 @@ import type { Preset } from '@exhaustive-ui/themes/types';
 import type { LaraBaseDesignTokens } from './base/index.d';
 
 import accordion from '@exhaustive-ui/themes/lara/accordion';
+import animatednumber from '@exhaustive-ui/themes/lara/animatednumber';
 import autocomplete from '@exhaustive-ui/themes/lara/autocomplete';
 import avatar from '@exhaustive-ui/themes/lara/avatar';
 import badge from '@exhaustive-ui/themes/lara/badge';
@@ -10,6 +11,7 @@ import base from '@exhaustive-ui/themes/lara/base';
 import blockui from '@exhaustive-ui/themes/lara/blockui';
 import breadcrumb from '@exhaustive-ui/themes/lara/breadcrumb';
 import button from '@exhaustive-ui/themes/lara/button';
+import calendarheatmap from '@exhaustive-ui/themes/lara/calendarheatmap';
 import card from '@exhaustive-ui/themes/lara/card';
 import carousel from '@exhaustive-ui/themes/lara/carousel';
 import cascadeselect from '@exhaustive-ui/themes/lara/cascadeselect';
@@ -21,6 +23,7 @@ import commandpalette from '@exhaustive-ui/themes/lara/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/lara/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/lara/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/lara/contextmenu';
+import cookieconsent from '@exhaustive-ui/themes/lara/cookieconsent';
 import copybutton from '@exhaustive-ui/themes/lara/copybutton';
 import dashboardgrid from '@exhaustive-ui/themes/lara/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/lara/datatable';
@@ -29,10 +32,12 @@ import datepicker from '@exhaustive-ui/themes/lara/datepicker';
 import diagram from '@exhaustive-ui/themes/lara/diagram';
 import daterangepicker from '@exhaustive-ui/themes/lara/daterangepicker';
 import dialog from '@exhaustive-ui/themes/lara/dialog';
+import diffviewer from '@exhaustive-ui/themes/lara/diffviewer';
 import divider from '@exhaustive-ui/themes/lara/divider';
 import dock from '@exhaustive-ui/themes/lara/dock';
 import drawer from '@exhaustive-ui/themes/lara/drawer';
 import editor from '@exhaustive-ui/themes/lara/editor';
+import emojipicker from '@exhaustive-ui/themes/lara/emojipicker';
 import fieldset from '@exhaustive-ui/themes/lara/fieldset';
 import fileinput from '@exhaustive-ui/themes/lara/fileinput';
 import filemanager from '@exhaustive-ui/themes/lara/filemanager';
@@ -44,6 +49,7 @@ import formfield from '@exhaustive-ui/themes/lara/formfield';
 import formrenderer from '@exhaustive-ui/themes/lara/formrenderer';
 import galleria from '@exhaustive-ui/themes/lara/galleria';
 import gauge from '@exhaustive-ui/themes/lara/gauge';
+import heatmap from '@exhaustive-ui/themes/lara/heatmap';
 import iconfield from '@exhaustive-ui/themes/lara/iconfield';
 import iftalabel from '@exhaustive-ui/themes/lara/iftalabel';
 import image from '@exhaustive-ui/themes/lara/image';
@@ -64,6 +70,7 @@ import knob from '@exhaustive-ui/themes/lara/knob';
 import listbox from '@exhaustive-ui/themes/lara/listbox';
 import map from '@exhaustive-ui/themes/lara/map';
 import markdown from '@exhaustive-ui/themes/lara/markdown';
+import mediaplayer from '@exhaustive-ui/themes/lara/mediaplayer';
 import megamenu from '@exhaustive-ui/themes/lara/megamenu';
 import mention from '@exhaustive-ui/themes/lara/mention';
 import menu from '@exhaustive-ui/themes/lara/menu';
@@ -122,6 +129,7 @@ import toolbar from '@exhaustive-ui/themes/lara/toolbar';
 import tooltip from '@exhaustive-ui/themes/lara/tooltip';
 import tour from '@exhaustive-ui/themes/lara/tour';
 import tree from '@exhaustive-ui/themes/lara/tree';
+import treemap from '@exhaustive-ui/themes/lara/treemap';
 import treeselect from '@exhaustive-ui/themes/lara/treeselect';
 import treetable from '@exhaustive-ui/themes/lara/treetable';
 import virtualscroller from '@exhaustive-ui/themes/lara/virtualscroller';
@@ -130,6 +138,7 @@ export default {
     ...base,
     components: {
         accordion,
+        animatednumber,
         autocomplete,
         avatar,
         badge,
@@ -140,6 +149,7 @@ export default {
         datepicker,
         diagram,
         daterangepicker,
+        calendarheatmap,
         card,
         carousel,
         cascadeselect,
@@ -151,15 +161,18 @@ export default {
         confirmdialog,
         confirmpopup,
         contextmenu,
+        cookieconsent,
         copybutton,
         dataview,
         dashboardgrid,
         datatable,
         dialog,
+        diffviewer,
         divider,
         dock,
         drawer,
         editor,
+        emojipicker,
         fieldset,
         fileinput,
         filemanager,
@@ -172,6 +185,7 @@ export default {
         formrenderer,
         galleria,
         gauge,
+        heatmap,
         iconfield,
         image,
         imagecompare,
@@ -191,6 +205,7 @@ export default {
         listbox,
         map,
         markdown,
+        mediaplayer,
         megamenu,
         mention,
         menu,
@@ -245,6 +260,7 @@ export default {
         togglebutton,
         toggleswitch,
         tree,
+        treemap,
         treeselect,
         treetable,
         toast,

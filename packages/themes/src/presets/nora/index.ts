@@ -2,6 +2,7 @@ import type { Preset } from '@exhaustive-ui/themes/types';
 import type { NoraBaseDesignTokens } from './base/index.d';
 
 import accordion from '@exhaustive-ui/themes/nora/accordion';
+import animatednumber from '@exhaustive-ui/themes/nora/animatednumber';
 import autocomplete from '@exhaustive-ui/themes/nora/autocomplete';
 import avatar from '@exhaustive-ui/themes/nora/avatar';
 import badge from '@exhaustive-ui/themes/nora/badge';
@@ -10,6 +11,7 @@ import base from '@exhaustive-ui/themes/nora/base';
 import blockui from '@exhaustive-ui/themes/nora/blockui';
 import breadcrumb from '@exhaustive-ui/themes/nora/breadcrumb';
 import button from '@exhaustive-ui/themes/nora/button';
+import calendarheatmap from '@exhaustive-ui/themes/nora/calendarheatmap';
 import card from '@exhaustive-ui/themes/nora/card';
 import carousel from '@exhaustive-ui/themes/nora/carousel';
 import cascadeselect from '@exhaustive-ui/themes/nora/cascadeselect';
@@ -21,6 +23,7 @@ import commandpalette from '@exhaustive-ui/themes/nora/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/nora/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/nora/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/nora/contextmenu';
+import cookieconsent from '@exhaustive-ui/themes/nora/cookieconsent';
 import copybutton from '@exhaustive-ui/themes/nora/copybutton';
 import dashboardgrid from '@exhaustive-ui/themes/nora/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/nora/datatable';
@@ -29,10 +32,12 @@ import datepicker from '@exhaustive-ui/themes/nora/datepicker';
 import diagram from '@exhaustive-ui/themes/nora/diagram';
 import daterangepicker from '@exhaustive-ui/themes/nora/daterangepicker';
 import dialog from '@exhaustive-ui/themes/nora/dialog';
+import diffviewer from '@exhaustive-ui/themes/nora/diffviewer';
 import divider from '@exhaustive-ui/themes/nora/divider';
 import dock from '@exhaustive-ui/themes/nora/dock';
 import drawer from '@exhaustive-ui/themes/nora/drawer';
 import editor from '@exhaustive-ui/themes/nora/editor';
+import emojipicker from '@exhaustive-ui/themes/nora/emojipicker';
 import fieldset from '@exhaustive-ui/themes/nora/fieldset';
 import fileinput from '@exhaustive-ui/themes/nora/fileinput';
 import filemanager from '@exhaustive-ui/themes/nora/filemanager';
@@ -44,6 +49,7 @@ import formfield from '@exhaustive-ui/themes/nora/formfield';
 import formrenderer from '@exhaustive-ui/themes/nora/formrenderer';
 import galleria from '@exhaustive-ui/themes/nora/galleria';
 import gauge from '@exhaustive-ui/themes/nora/gauge';
+import heatmap from '@exhaustive-ui/themes/nora/heatmap';
 import iconfield from '@exhaustive-ui/themes/nora/iconfield';
 import iftalabel from '@exhaustive-ui/themes/nora/iftalabel';
 import image from '@exhaustive-ui/themes/nora/image';
@@ -64,6 +70,7 @@ import knob from '@exhaustive-ui/themes/nora/knob';
 import listbox from '@exhaustive-ui/themes/nora/listbox';
 import map from '@exhaustive-ui/themes/nora/map';
 import markdown from '@exhaustive-ui/themes/nora/markdown';
+import mediaplayer from '@exhaustive-ui/themes/nora/mediaplayer';
 import megamenu from '@exhaustive-ui/themes/nora/megamenu';
 import mention from '@exhaustive-ui/themes/nora/mention';
 import menu from '@exhaustive-ui/themes/nora/menu';
@@ -122,6 +129,7 @@ import toolbar from '@exhaustive-ui/themes/nora/toolbar';
 import tooltip from '@exhaustive-ui/themes/nora/tooltip';
 import tour from '@exhaustive-ui/themes/nora/tour';
 import tree from '@exhaustive-ui/themes/nora/tree';
+import treemap from '@exhaustive-ui/themes/nora/treemap';
 import treeselect from '@exhaustive-ui/themes/nora/treeselect';
 import treetable from '@exhaustive-ui/themes/nora/treetable';
 import virtualscroller from '@exhaustive-ui/themes/nora/virtualscroller';
@@ -130,6 +138,7 @@ export default {
     ...base,
     components: {
         accordion,
+        animatednumber,
         autocomplete,
         avatar,
         badge,
@@ -140,6 +149,7 @@ export default {
         datepicker,
         diagram,
         daterangepicker,
+        calendarheatmap,
         card,
         carousel,
         cascadeselect,
@@ -151,15 +161,18 @@ export default {
         confirmdialog,
         confirmpopup,
         contextmenu,
+        cookieconsent,
         copybutton,
         dataview,
         dashboardgrid,
         datatable,
         dialog,
+        diffviewer,
         divider,
         dock,
         drawer,
         editor,
+        emojipicker,
         fieldset,
         fileinput,
         filemanager,
@@ -172,6 +185,7 @@ export default {
         formrenderer,
         galleria,
         gauge,
+        heatmap,
         iconfield,
         image,
         imagecompare,
@@ -191,6 +205,7 @@ export default {
         listbox,
         map,
         markdown,
+        mediaplayer,
         megamenu,
         mention,
         menu,
@@ -245,6 +260,7 @@ export default {
         togglebutton,
         toggleswitch,
         tree,
+        treemap,
         treeselect,
         treetable,
         toast,

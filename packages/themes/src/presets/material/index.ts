@@ -2,6 +2,7 @@ import type { Preset } from '@exhaustive-ui/themes/types';
 import type { MaterialBaseDesignTokens } from './base/index.d';
 
 import accordion from '@exhaustive-ui/themes/material/accordion';
+import animatednumber from '@exhaustive-ui/themes/material/animatednumber';
 import autocomplete from '@exhaustive-ui/themes/material/autocomplete';
 import avatar from '@exhaustive-ui/themes/material/avatar';
 import badge from '@exhaustive-ui/themes/material/badge';
@@ -10,6 +11,7 @@ import base from '@exhaustive-ui/themes/material/base';
 import blockui from '@exhaustive-ui/themes/material/blockui';
 import breadcrumb from '@exhaustive-ui/themes/material/breadcrumb';
 import button from '@exhaustive-ui/themes/material/button';
+import calendarheatmap from '@exhaustive-ui/themes/material/calendarheatmap';
 import card from '@exhaustive-ui/themes/material/card';
 import carousel from '@exhaustive-ui/themes/material/carousel';
 import cascadeselect from '@exhaustive-ui/themes/material/cascadeselect';
@@ -21,6 +23,7 @@ import commandpalette from '@exhaustive-ui/themes/material/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/material/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/material/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/material/contextmenu';
+import cookieconsent from '@exhaustive-ui/themes/material/cookieconsent';
 import copybutton from '@exhaustive-ui/themes/material/copybutton';
 import dashboardgrid from '@exhaustive-ui/themes/material/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/material/datatable';
@@ -29,10 +32,12 @@ import datepicker from '@exhaustive-ui/themes/material/datepicker';
 import diagram from '@exhaustive-ui/themes/material/diagram';
 import daterangepicker from '@exhaustive-ui/themes/material/daterangepicker';
 import dialog from '@exhaustive-ui/themes/material/dialog';
+import diffviewer from '@exhaustive-ui/themes/material/diffviewer';
 import divider from '@exhaustive-ui/themes/material/divider';
 import dock from '@exhaustive-ui/themes/material/dock';
 import drawer from '@exhaustive-ui/themes/material/drawer';
 import editor from '@exhaustive-ui/themes/material/editor';
+import emojipicker from '@exhaustive-ui/themes/material/emojipicker';
 import fieldset from '@exhaustive-ui/themes/material/fieldset';
 import fileinput from '@exhaustive-ui/themes/material/fileinput';
 import filemanager from '@exhaustive-ui/themes/material/filemanager';
@@ -44,6 +49,7 @@ import formfield from '@exhaustive-ui/themes/material/formfield';
 import formrenderer from '@exhaustive-ui/themes/material/formrenderer';
 import galleria from '@exhaustive-ui/themes/material/galleria';
 import gauge from '@exhaustive-ui/themes/material/gauge';
+import heatmap from '@exhaustive-ui/themes/material/heatmap';
 import iconfield from '@exhaustive-ui/themes/material/iconfield';
 import iftalabel from '@exhaustive-ui/themes/material/iftalabel';
 import image from '@exhaustive-ui/themes/material/image';
@@ -64,6 +70,7 @@ import knob from '@exhaustive-ui/themes/material/knob';
 import listbox from '@exhaustive-ui/themes/material/listbox';
 import map from '@exhaustive-ui/themes/material/map';
 import markdown from '@exhaustive-ui/themes/material/markdown';
+import mediaplayer from '@exhaustive-ui/themes/material/mediaplayer';
 import megamenu from '@exhaustive-ui/themes/material/megamenu';
 import mention from '@exhaustive-ui/themes/material/mention';
 import menu from '@exhaustive-ui/themes/material/menu';
@@ -122,6 +129,7 @@ import toolbar from '@exhaustive-ui/themes/material/toolbar';
 import tooltip from '@exhaustive-ui/themes/material/tooltip';
 import tour from '@exhaustive-ui/themes/material/tour';
 import tree from '@exhaustive-ui/themes/material/tree';
+import treemap from '@exhaustive-ui/themes/material/treemap';
 import treeselect from '@exhaustive-ui/themes/material/treeselect';
 import treetable from '@exhaustive-ui/themes/material/treetable';
 import virtualscroller from '@exhaustive-ui/themes/material/virtualscroller';
@@ -130,6 +138,7 @@ export default {
     ...base,
     components: {
         accordion,
+        animatednumber,
         autocomplete,
         avatar,
         badge,
@@ -140,6 +149,7 @@ export default {
         datepicker,
         diagram,
         daterangepicker,
+        calendarheatmap,
         card,
         carousel,
         cascadeselect,
@@ -151,15 +161,18 @@ export default {
         confirmdialog,
         confirmpopup,
         contextmenu,
+        cookieconsent,
         copybutton,
         dataview,
         dashboardgrid,
         datatable,
         dialog,
+        diffviewer,
         divider,
         dock,
         drawer,
         editor,
+        emojipicker,
         fieldset,
         fileinput,
         filemanager,
@@ -172,6 +185,7 @@ export default {
         formrenderer,
         galleria,
         gauge,
+        heatmap,
         iconfield,
         image,
         imagecompare,
@@ -191,6 +205,7 @@ export default {
         listbox,
         map,
         markdown,
+        mediaplayer,
         megamenu,
         mention,
         menu,
@@ -245,6 +260,7 @@ export default {
         togglebutton,
         toggleswitch,
         tree,
+        treemap,
         treeselect,
         treetable,
         toast,

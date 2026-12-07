@@ -2,6 +2,7 @@ import type { Preset } from '@exhaustive-ui/themes/types';
 import type { AuraBaseDesignTokens } from './base/index.d';
 
 import accordion from '@exhaustive-ui/themes/aura/accordion';
+import animatednumber from '@exhaustive-ui/themes/aura/animatednumber';
 import autocomplete from '@exhaustive-ui/themes/aura/autocomplete';
 import avatar from '@exhaustive-ui/themes/aura/avatar';
 import badge from '@exhaustive-ui/themes/aura/badge';
@@ -10,6 +11,7 @@ import base from '@exhaustive-ui/themes/aura/base';
 import blockui from '@exhaustive-ui/themes/aura/blockui';
 import breadcrumb from '@exhaustive-ui/themes/aura/breadcrumb';
 import button from '@exhaustive-ui/themes/aura/button';
+import calendarheatmap from '@exhaustive-ui/themes/aura/calendarheatmap';
 import card from '@exhaustive-ui/themes/aura/card';
 import carousel from '@exhaustive-ui/themes/aura/carousel';
 import cascadeselect from '@exhaustive-ui/themes/aura/cascadeselect';
@@ -21,6 +23,7 @@ import commandpalette from '@exhaustive-ui/themes/aura/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/aura/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/aura/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/aura/contextmenu';
+import cookieconsent from '@exhaustive-ui/themes/aura/cookieconsent';
 import copybutton from '@exhaustive-ui/themes/aura/copybutton';
 import css from '@exhaustive-ui/themes/aura/css';
 import dashboardgrid from '@exhaustive-ui/themes/aura/dashboardgrid';
@@ -30,10 +33,12 @@ import datepicker from '@exhaustive-ui/themes/aura/datepicker';
 import diagram from '@exhaustive-ui/themes/aura/diagram';
 import daterangepicker from '@exhaustive-ui/themes/aura/daterangepicker';
 import dialog from '@exhaustive-ui/themes/aura/dialog';
+import diffviewer from '@exhaustive-ui/themes/aura/diffviewer';
 import divider from '@exhaustive-ui/themes/aura/divider';
 import dock from '@exhaustive-ui/themes/aura/dock';
 import drawer from '@exhaustive-ui/themes/aura/drawer';
 import editor from '@exhaustive-ui/themes/aura/editor';
+import emojipicker from '@exhaustive-ui/themes/aura/emojipicker';
 import fieldset from '@exhaustive-ui/themes/aura/fieldset';
 import fileinput from '@exhaustive-ui/themes/aura/fileinput';
 import filemanager from '@exhaustive-ui/themes/aura/filemanager';
@@ -45,6 +50,7 @@ import formfield from '@exhaustive-ui/themes/aura/formfield';
 import formrenderer from '@exhaustive-ui/themes/aura/formrenderer';
 import galleria from '@exhaustive-ui/themes/aura/galleria';
 import gauge from '@exhaustive-ui/themes/aura/gauge';
+import heatmap from '@exhaustive-ui/themes/aura/heatmap';
 import iconfield from '@exhaustive-ui/themes/aura/iconfield';
 import iftalabel from '@exhaustive-ui/themes/aura/iftalabel';
 import image from '@exhaustive-ui/themes/aura/image';
@@ -65,6 +71,7 @@ import knob from '@exhaustive-ui/themes/aura/knob';
 import listbox from '@exhaustive-ui/themes/aura/listbox';
 import map from '@exhaustive-ui/themes/aura/map';
 import markdown from '@exhaustive-ui/themes/aura/markdown';
+import mediaplayer from '@exhaustive-ui/themes/aura/mediaplayer';
 import megamenu from '@exhaustive-ui/themes/aura/megamenu';
 import mention from '@exhaustive-ui/themes/aura/mention';
 import menu from '@exhaustive-ui/themes/aura/menu';
@@ -123,6 +130,7 @@ import toolbar from '@exhaustive-ui/themes/aura/toolbar';
 import tooltip from '@exhaustive-ui/themes/aura/tooltip';
 import tour from '@exhaustive-ui/themes/aura/tour';
 import tree from '@exhaustive-ui/themes/aura/tree';
+import treemap from '@exhaustive-ui/themes/aura/treemap';
 import treeselect from '@exhaustive-ui/themes/aura/treeselect';
 import treetable from '@exhaustive-ui/themes/aura/treetable';
 import virtualscroller from '@exhaustive-ui/themes/aura/virtualscroller';
@@ -131,6 +139,7 @@ export default {
     ...base,
     components: {
         accordion,
+        animatednumber,
         autocomplete,
         avatar,
         badge,
@@ -138,6 +147,7 @@ export default {
         blockui,
         breadcrumb,
         button,
+        calendarheatmap,
         card,
         carousel,
         cascadeselect,
@@ -149,6 +159,7 @@ export default {
         confirmdialog,
         confirmpopup,
         contextmenu,
+        cookieconsent,
         copybutton,
         dashboardgrid,
         datatable,
@@ -157,10 +168,12 @@ export default {
         diagram,
         daterangepicker,
         dialog,
+        diffviewer,
         divider,
         dock,
         drawer,
         editor,
+        emojipicker,
         fieldset,
         fileinput,
         filemanager,
@@ -172,6 +185,7 @@ export default {
         formrenderer,
         galleria,
         gauge,
+        heatmap,
         iconfield,
         iftalabel,
         image,
@@ -192,6 +206,7 @@ export default {
         listbox,
         map,
         markdown,
+        mediaplayer,
         megamenu,
         mention,
         menu,
@@ -250,6 +265,7 @@ export default {
         tooltip,
         tour,
         tree,
+        treemap,
         treeselect,
         treetable,
         virtualscroller

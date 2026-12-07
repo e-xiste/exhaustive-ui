@@ -65,6 +65,8 @@ export interface Customer {
 // ExhaustiveUI selector to module mapping
 const SELECTOR_TO_MODULE = {
     'p-accordion': 'AccordionModule',
+    'p-animated-number': 'AnimatedNumberModule',
+    'p-animatednumber': 'AnimatedNumberModule',
     'p-auto-complete': 'AutoCompleteModule',
     'p-avatar': 'AvatarModule',
     'p-avatar-group': 'AvatarGroupModule',
@@ -73,6 +75,7 @@ const SELECTOR_TO_MODULE = {
     'p-block-ui': 'BlockUIModule',
     'p-breadcrumb': 'BreadcrumbModule',
     'p-button': 'ButtonModule',
+    'p-calendar-heatmap': 'CalendarHeatmapModule',
     'p-card': 'CardModule',
     'p-carousel': 'CarouselModule',
     'p-cascade-select': 'CascadeSelectModule',
@@ -86,6 +89,8 @@ const SELECTOR_TO_MODULE = {
     'p-confirm-dialog': 'ConfirmDialogModule',
     'p-confirm-popup': 'ConfirmPopupModule',
     'p-context-menu': 'ContextMenuModule',
+    'p-cookie-consent': 'CookieConsentModule',
+    'p-cookieconsent': 'CookieConsentModule',
     'p-copy-button': 'CopyButtonModule',
     'p-copybutton': 'CopyButtonModule',
     'p-dashboard-grid': 'DashboardGridModule',
@@ -95,12 +100,16 @@ const SELECTOR_TO_MODULE = {
     'p-diagram': 'DiagramModule',
     'p-date-range-picker': 'DateRangePickerModule',
     'p-daterangepicker': 'DateRangePickerModule',
+    'p-diff-viewer': 'DiffViewerModule',
+    'p-diffviewer': 'DiffViewerModule',
     'p-dialog': 'DialogModule',
     'p-divider': 'DividerModule',
     'p-dock': 'DockModule',
     'p-drawer': 'DrawerModule',
     'p-dynamic-dialog': 'DynamicDialogModule',
     'p-editor': 'EditorModule',
+    'p-emoji-picker': 'EmojiPickerModule',
+    'p-emojipicker': 'EmojiPickerModule',
     'p-fieldset': 'FieldsetModule',
     'p-file-input': 'FileInputModule',
     'p-file-manager': 'FileManagerModule',
@@ -117,12 +126,14 @@ const SELECTOR_TO_MODULE = {
     'p-formbuilder': 'FormBuilderModule',
     'p-galleria': 'GalleriaModule',
     'p-gauge': 'GaugeModule',
+    'p-heatmap': 'HeatmapModule',
     'p-icon-field': 'IconFieldModule',
     'p-ifta-label': 'IftaLabelModule',
     'p-image': 'ImageModule',
     'p-image-compare': 'ImageCompareModule',
     'p-image-cropper': 'ImageCropperModule',
     'p-image-editor': 'ImageEditorModule',
+    'p-media-player': 'MediaPlayerModule',
     'p-inplace': 'InplaceModule',
     'p-input-chips': 'InputChipsModule',
     'p-input-group': 'InputGroupModule',
@@ -132,6 +143,7 @@ const SELECTOR_TO_MODULE = {
     'p-input-otp': 'InputOtpModule',
     'p-imagecropper': 'ImageCropperModule',
     'p-imageeditor': 'ImageEditorModule',
+    'p-mediaplayer': 'MediaPlayerModule',
     'p-inputchips': 'InputChipsModule',
     'p-inputgroupaddon': 'InputGroupAddonModule',
     'p-inputtext': 'InputTextModule',
@@ -214,6 +226,7 @@ const SELECTOR_TO_MODULE = {
     'p-toolbar': 'ToolbarModule',
     'p-tooltip': 'TooltipModule',
     'p-tree': 'TreeModule',
+    'p-treemap': 'TreemapModule',
     'p-tree-select': 'TreeSelectModule',
     'p-tree-table': 'TreeTableModule'
 };
@@ -444,6 +457,11 @@ function detectExhaustiveModules(template) {
     // Check for pCopyToClipboard directive
     if (/pCopyToClipboard/.test(template)) {
         modules.add('CopyButtonModule');
+    }
+
+    // Check for pIfConsent directive
+    if (/pIfConsent/.test(template)) {
+        modules.add('CookieConsentModule');
     }
 
     // Check for pTooltip directive

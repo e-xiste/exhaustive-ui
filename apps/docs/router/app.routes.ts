@@ -37,6 +37,7 @@ export const routes: Routes = [
             },
             { path: 'passthrough', loadChildren: () => import('@/pages/passthrough/routes') },
             { path: 'accordion', loadChildren: () => import('@/pages/accordion/routes') },
+            { path: 'animatednumber', loadChildren: () => import('@/pages/animatednumber/routes') },
             { path: 'avatar', loadChildren: () => import('@/pages/avatar/routes') },
             { path: 'blockui', loadChildren: () => import('@/pages/blockui/routes') },
             { path: 'badge', loadChildren: () => import('@/pages/badge/routes') },
@@ -48,6 +49,7 @@ export const routes: Routes = [
                 loadChildren: () => import('@/pages/datepicker/routes')
             },
             { path: 'daterangepicker', loadChildren: () => import('@/pages/daterangepicker/routes') },
+            { path: 'calendarheatmap', loadChildren: () => import('@/pages/calendarheatmap/routes') },
             { path: 'card', loadChildren: () => import('@/pages/card/routes') },
             {
                 path: 'cascadeselect',
@@ -76,6 +78,7 @@ export const routes: Routes = [
                 loadChildren: () => import('@/pages/contextmenu/routes')
             },
             { path: 'contribution', loadChildren: () => import('@/pages/contribution/routes') },
+            { path: 'cookieconsent', loadChildren: () => import('@/pages/cookieconsent/routes') },
             { path: 'copybutton', loadChildren: () => import('@/pages/copybutton/routes') },
             { path: 'dashboardgrid', loadChildren: () => import('@/pages/dashboardgrid/routes') },
             { path: 'diagram', loadChildren: () => import('@/pages/diagram/routes') },
@@ -83,6 +86,7 @@ export const routes: Routes = [
                 path: 'dataview',
                 loadChildren: () => import('@/pages/dataview/routes')
             },
+            { path: 'diffviewer', loadChildren: () => import('@/pages/diffviewer/routes') },
             { path: 'dialog', loadChildren: () => import('@/pages/dialog/routes') },
             { path: 'dock', loadChildren: () => import('@/pages/dock/routes') },
             { path: 'divider', loadChildren: () => import('@/pages/divider/routes') },
@@ -104,6 +108,7 @@ export const routes: Routes = [
                 loadChildren: () => import('@/pages/iftalabel/routes')
             },
             { path: 'editor', loadChildren: () => import('@/pages/editor/routes') },
+            { path: 'emojipicker', loadChildren: () => import('@/pages/emojipicker/routes') },
             {
                 path: 'floatlabel',
                 loadChildren: () => import('@/pages/floatlabel/routes')
@@ -144,6 +149,7 @@ export const routes: Routes = [
             { path: 'inputchips', loadChildren: () => import('@/pages/inputchips/routes') },
             { path: 'fluid', loadChildren: () => import('@/pages/fluid/routes') },
             { path: 'gauge', loadChildren: () => import('@/pages/gauge/routes') },
+            { path: 'heatmap', loadChildren: () => import('@/pages/heatmap/routes') },
             {
                 path: 'metergroup',
                 loadChildren: () => import('@/pages/metergroup/routes')
@@ -180,6 +186,7 @@ export const routes: Routes = [
             { path: 'kanban', loadChildren: () => import('@/pages/kanban/routes') },
             { path: 'map', loadChildren: () => import('@/pages/map/routes') },
             { path: 'markdown', loadChildren: () => import('@/pages/markdown/routes') },
+            { path: 'mediaplayer', loadChildren: () => import('@/pages/mediaplayer/routes') },
             { path: 'knob', loadChildren: () => import('@/pages/knob/routes') },
             {
                 path: 'keyfilter',
@@ -313,6 +320,7 @@ export const routes: Routes = [
             { path: 'tooltip', loadChildren: () => import('@/pages/tooltip/routes') },
             { path: 'tour', loadChildren: () => import('@/pages/tour/routes') },
             { path: 'tree', loadChildren: () => import('@/pages/tree/routes') },
+            { path: 'treemap', loadChildren: () => import('@/pages/treemap/routes') },
             {
                 path: 'treeselect',
                 loadChildren: () => import('@/pages/treeselect/routes')

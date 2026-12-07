@@ -11,6 +11,7 @@ export interface TokenMetaData {
 
 export interface Tokens {
     accordion: TokenMetaData;
+    animatednumber: TokenMetaData;
     autocomplete: TokenMetaData;
     avatar: TokenMetaData;
     badge: TokenMetaData;
@@ -18,6 +19,7 @@ export interface Tokens {
     blockui: TokenMetaData;
     breadcrumb: TokenMetaData;
     button: TokenMetaData;
+    calendarheatmap: TokenMetaData;
     card: TokenMetaData;
     carousel: TokenMetaData;
     cascadeselect: TokenMetaData;
@@ -29,6 +31,7 @@ export interface Tokens {
     confirmdialog: TokenMetaData;
     confirmpopup: TokenMetaData;
     contextmenu: TokenMetaData;
+    cookieconsent: TokenMetaData;
     copybutton: TokenMetaData;
     dashboardgrid: TokenMetaData;
     datatable: TokenMetaData;
@@ -37,10 +40,12 @@ export interface Tokens {
     daterangepicker: TokenMetaData;
     diagram: TokenMetaData;
     dialog: TokenMetaData;
+    diffviewer: TokenMetaData;
     divider: TokenMetaData;
     dock: TokenMetaData;
     drawer: TokenMetaData;
     editor: TokenMetaData;
+    emojipicker: TokenMetaData;
     fieldset: TokenMetaData;
     fileinput: TokenMetaData;
     filemanager: TokenMetaData;
@@ -52,6 +57,7 @@ export interface Tokens {
     formrenderer: TokenMetaData;
     galleria: TokenMetaData;
     gauge: TokenMetaData;
+    heatmap: TokenMetaData;
     iconfield: TokenMetaData;
     iftalabel: TokenMetaData;
     image: TokenMetaData;
@@ -73,6 +79,7 @@ export interface Tokens {
     listbox: TokenMetaData;
     map: TokenMetaData;
     markdown: TokenMetaData;
+    mediaplayer: TokenMetaData;
     megamenu: TokenMetaData;
     mention: TokenMetaData;
     menu: TokenMetaData;
@@ -131,6 +138,7 @@ export interface Tokens {
     tooltip: TokenMetaData;
     tour: TokenMetaData;
     tree: TokenMetaData;
+    treemap: TokenMetaData;
     treeselect: TokenMetaData;
     treetable: TokenMetaData;
     virtualscroller: TokenMetaData;
@@ -349,6 +357,35 @@ export default {
                 token: 'accordion.content.padding',
                 variable: '--p-accordion-content-padding',
                 description: 'Padding of content'
+            }
+        ]
+    },
+    animatednumber: {
+        description: 'AnimatedNumber Design Tokens',
+        tokens: [
+            {
+                name: 'animatednumber.root.transitionDuration',
+                token: 'animatednumber.transition.duration',
+                variable: '--p-animatednumber-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'animatednumber.digit.maskSize',
+                token: 'animatednumber.digit.mask.size',
+                variable: '--p-animatednumber-digit-mask-size',
+                description: 'Mask size of digit'
+            },
+            {
+                name: 'animatednumber.up.color',
+                token: 'animatednumber.up.color',
+                variable: '--p-animatednumber-up-color',
+                description: 'Color of up'
+            },
+            {
+                name: 'animatednumber.down.color',
+                token: 'animatednumber.down.color',
+                variable: '--p-animatednumber-down-color',
+                description: 'Color of down'
             }
         ]
     },
@@ -2316,6 +2353,143 @@ export default {
                 token: 'button.link.active.color',
                 variable: '--p-button-link-active-color',
                 description: 'Active color of link'
+            }
+        ]
+    },
+    calendarheatmap: {
+        description: 'CalendarHeatmap Design Tokens',
+        tokens: [
+            {
+                name: 'calendarheatmap.root.gap',
+                token: 'calendarheatmap.gap',
+                variable: '--p-calendarheatmap-gap',
+                description: 'Gap between the calendar and the legend of root'
+            },
+            {
+                name: 'calendarheatmap.root.fontSize',
+                token: 'calendarheatmap.font.size',
+                variable: '--p-calendarheatmap-font-size',
+                description: 'Font size of the labels and the legend of root'
+            },
+            {
+                name: 'calendarheatmap.axis.color',
+                token: 'calendarheatmap.axis.color',
+                variable: '--p-calendarheatmap-axis-color',
+                description: 'Color of the month and day labels of axis'
+            },
+            {
+                name: 'calendarheatmap.day.borderRadius',
+                token: 'calendarheatmap.day.border.radius',
+                variable: '--p-calendarheatmap-day-border-radius',
+                description: 'Border radius of day'
+            },
+            {
+                name: 'calendarheatmap.day.emptyBackground',
+                token: 'calendarheatmap.day.empty.background',
+                variable: '--p-calendarheatmap-day-empty-background',
+                description: 'Background of a day without value'
+            },
+            {
+                name: 'calendarheatmap.day.emptyBorderColor',
+                token: 'calendarheatmap.day.empty.border.color',
+                variable: '--p-calendarheatmap-day-empty-border-color',
+                description: 'Border color of a day without value'
+            },
+            {
+                name: 'calendarheatmap.day.hoverBorderColor',
+                token: 'calendarheatmap.day.hover.border.color',
+                variable: '--p-calendarheatmap-day-hover-border-color',
+                description: 'Border color of a hovered day'
+            },
+            {
+                name: 'calendarheatmap.scale.lowColor',
+                token: 'calendarheatmap.scale.low.color',
+                variable: '--p-calendarheatmap-scale-low-color',
+                description: 'Color of the lowest level of scale'
+            },
+            {
+                name: 'calendarheatmap.scale.highColor',
+                token: 'calendarheatmap.scale.high.color',
+                variable: '--p-calendarheatmap-scale-high-color',
+                description: 'Color of the highest level of scale'
+            },
+            {
+                name: 'calendarheatmap.focusRing.width',
+                token: 'calendarheatmap.focus.ring.width',
+                variable: '--p-calendarheatmap-focus-ring-width',
+                description: 'Width of focus ring'
+            },
+            {
+                name: 'calendarheatmap.focusRing.color',
+                token: 'calendarheatmap.focus.ring.color',
+                variable: '--p-calendarheatmap-focus-ring-color',
+                description: 'Color of focus ring'
+            },
+            {
+                name: 'calendarheatmap.legend.gap',
+                token: 'calendarheatmap.legend.gap',
+                variable: '--p-calendarheatmap-legend-gap',
+                description: 'Gap of legend'
+            },
+            {
+                name: 'calendarheatmap.legend.color',
+                token: 'calendarheatmap.legend.color',
+                variable: '--p-calendarheatmap-legend-color',
+                description: 'Color of the texts of legend'
+            },
+            {
+                name: 'calendarheatmap.legend.swatchSize',
+                token: 'calendarheatmap.legend.swatch.size',
+                variable: '--p-calendarheatmap-legend-swatch-size',
+                description: 'Size of a swatch of legend'
+            },
+            {
+                name: 'calendarheatmap.tooltip.background',
+                token: 'calendarheatmap.tooltip.background',
+                variable: '--p-calendarheatmap-tooltip-background',
+                description: 'Background of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.color',
+                token: 'calendarheatmap.tooltip.color',
+                variable: '--p-calendarheatmap-tooltip-color',
+                description: 'Color of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.padding',
+                token: 'calendarheatmap.tooltip.padding',
+                variable: '--p-calendarheatmap-tooltip-padding',
+                description: 'Padding of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.borderRadius',
+                token: 'calendarheatmap.tooltip.border.radius',
+                variable: '--p-calendarheatmap-tooltip-border-radius',
+                description: 'Border radius of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.shadow',
+                token: 'calendarheatmap.tooltip.shadow',
+                variable: '--p-calendarheatmap-tooltip-shadow',
+                description: 'Shadow of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.fontSize',
+                token: 'calendarheatmap.tooltip.font.size',
+                variable: '--p-calendarheatmap-tooltip-font-size',
+                description: 'Font size of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.maxWidth',
+                token: 'calendarheatmap.tooltip.max.width',
+                variable: '--p-calendarheatmap-tooltip-max-width',
+                description: 'Max width of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.gutter',
+                token: 'calendarheatmap.tooltip.gutter',
+                variable: '--p-calendarheatmap-tooltip-gutter',
+                description: 'Gutter of tooltip'
             }
         ]
     },
@@ -4663,6 +4837,437 @@ export default {
                 token: 'contextmenu.separator.border.color',
                 variable: '--p-contextmenu-separator-border-color',
                 description: 'Border color of separator'
+            }
+        ]
+    },
+    cookieconsent: {
+        description: 'CookieConsent Design Tokens',
+        tokens: [
+            {
+                name: 'cookieconsent.root.background',
+                token: 'cookieconsent.background',
+                variable: '--p-cookieconsent-background',
+                description: 'Background of the banner and the preferences'
+            },
+            {
+                name: 'cookieconsent.root.borderColor',
+                token: 'cookieconsent.border.color',
+                variable: '--p-cookieconsent-border-color',
+                description: 'Border color of the banner and the preferences'
+            },
+            {
+                name: 'cookieconsent.root.color',
+                token: 'cookieconsent.color',
+                variable: '--p-cookieconsent-color',
+                description: 'Text color of the banner and the preferences'
+            },
+            {
+                name: 'cookieconsent.root.borderRadius',
+                token: 'cookieconsent.border.radius',
+                variable: '--p-cookieconsent-border-radius',
+                description: 'Border radius of the box, the modal and the preferences'
+            },
+            {
+                name: 'cookieconsent.root.shadow',
+                token: 'cookieconsent.shadow',
+                variable: '--p-cookieconsent-shadow',
+                description: 'Shadow of the banner and the preferences'
+            },
+            {
+                name: 'cookieconsent.root.padding',
+                token: 'cookieconsent.padding',
+                variable: '--p-cookieconsent-padding',
+                description: 'Padding of the banner'
+            },
+            {
+                name: 'cookieconsent.root.gap',
+                token: 'cookieconsent.gap',
+                variable: '--p-cookieconsent-gap',
+                description: 'Gap between the content and the actions of the banner'
+            },
+            {
+                name: 'cookieconsent.root.transitionDuration',
+                token: 'cookieconsent.transition.duration',
+                variable: '--p-cookieconsent-transition-duration',
+                description: 'Transition duration of the buttons'
+            },
+            {
+                name: 'cookieconsent.mask.background',
+                token: 'cookieconsent.mask.background',
+                variable: '--p-cookieconsent-mask-background',
+                description: 'Background of the backdrop'
+            },
+            {
+                name: 'cookieconsent.box.width',
+                token: 'cookieconsent.box.width',
+                variable: '--p-cookieconsent-box-width',
+                description: 'Width of the box layout'
+            },
+            {
+                name: 'cookieconsent.box.margin',
+                token: 'cookieconsent.box.margin',
+                variable: '--p-cookieconsent-box-margin',
+                description: 'Distance of the box from the edges of the viewport'
+            },
+            {
+                name: 'cookieconsent.modal.width',
+                token: 'cookieconsent.modal.width',
+                variable: '--p-cookieconsent-modal-width',
+                description: 'Width of the modal layout'
+            },
+            {
+                name: 'cookieconsent.title.fontSize',
+                token: 'cookieconsent.title.font.size',
+                variable: '--p-cookieconsent-title-font-size',
+                description: 'Font size of the titles'
+            },
+            {
+                name: 'cookieconsent.title.fontWeight',
+                token: 'cookieconsent.title.font.weight',
+                variable: '--p-cookieconsent-title-font-weight',
+                description: 'Font weight of the titles'
+            },
+            {
+                name: 'cookieconsent.message.color',
+                token: 'cookieconsent.message.color',
+                variable: '--p-cookieconsent-message-color',
+                description: 'Text color of the messages'
+            },
+            {
+                name: 'cookieconsent.message.fontSize',
+                token: 'cookieconsent.message.font.size',
+                variable: '--p-cookieconsent-message-font-size',
+                description: 'Font size of the messages'
+            },
+            {
+                name: 'cookieconsent.link.color',
+                token: 'cookieconsent.link.color',
+                variable: '--p-cookieconsent-link-color',
+                description: 'Color of the privacy policy link'
+            },
+            {
+                name: 'cookieconsent.link.hoverColor',
+                token: 'cookieconsent.link.hover.color',
+                variable: '--p-cookieconsent-link-hover-color',
+                description: 'Hover color of the privacy policy link'
+            },
+            {
+                name: 'cookieconsent.button.background',
+                token: 'cookieconsent.button.background',
+                variable: '--p-cookieconsent-button-background',
+                description: 'Background of the buttons, the same for every choice'
+            },
+            {
+                name: 'cookieconsent.button.hoverBackground',
+                token: 'cookieconsent.button.hover.background',
+                variable: '--p-cookieconsent-button-hover-background',
+                description: 'Hover background of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.activeBackground',
+                token: 'cookieconsent.button.active.background',
+                variable: '--p-cookieconsent-button-active-background',
+                description: 'Active background of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.borderColor',
+                token: 'cookieconsent.button.border.color',
+                variable: '--p-cookieconsent-button-border-color',
+                description: 'Border color of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.color',
+                token: 'cookieconsent.button.color',
+                variable: '--p-cookieconsent-button-color',
+                description: 'Text color of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.borderRadius',
+                token: 'cookieconsent.button.border.radius',
+                variable: '--p-cookieconsent-button-border-radius',
+                description: 'Border radius of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.padding',
+                token: 'cookieconsent.button.padding',
+                variable: '--p-cookieconsent-button-padding',
+                description: 'Padding of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.fontWeight',
+                token: 'cookieconsent.button.font.weight',
+                variable: '--p-cookieconsent-button-font-weight',
+                description: 'Font weight of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.focusRing.width',
+                token: 'cookieconsent.button.focus.ring.width',
+                variable: '--p-cookieconsent-button-focus-ring-width',
+                description: 'Focus ring width of a button'
+            },
+            {
+                name: 'cookieconsent.button.focusRing.style',
+                token: 'cookieconsent.button.focus.ring.style',
+                variable: '--p-cookieconsent-button-focus-ring-style',
+                description: 'Focus ring style of a button'
+            },
+            {
+                name: 'cookieconsent.button.focusRing.color',
+                token: 'cookieconsent.button.focus.ring.color',
+                variable: '--p-cookieconsent-button-focus-ring-color',
+                description: 'Focus ring color of a button'
+            },
+            {
+                name: 'cookieconsent.button.focusRing.offset',
+                token: 'cookieconsent.button.focus.ring.offset',
+                variable: '--p-cookieconsent-button-focus-ring-offset',
+                description: 'Focus ring offset of a button'
+            },
+            {
+                name: 'cookieconsent.button.focusRing.shadow',
+                token: 'cookieconsent.button.focus.ring.shadow',
+                variable: '--p-cookieconsent-button-focus-ring-shadow',
+                description: 'Focus ring shadow of a button'
+            },
+            {
+                name: 'cookieconsent.preferences.width',
+                token: 'cookieconsent.preferences.width',
+                variable: '--p-cookieconsent-preferences-width',
+                description: 'Width of the preferences'
+            },
+            {
+                name: 'cookieconsent.preferences.padding',
+                token: 'cookieconsent.preferences.padding',
+                variable: '--p-cookieconsent-preferences-padding',
+                description: 'Padding of the preferences'
+            },
+            {
+                name: 'cookieconsent.preferences.gap',
+                token: 'cookieconsent.preferences.gap',
+                variable: '--p-cookieconsent-preferences-gap',
+                description: 'Gap between the parts of the preferences'
+            },
+            {
+                name: 'cookieconsent.category.borderColor',
+                token: 'cookieconsent.category.border.color',
+                variable: '--p-cookieconsent-category-border-color',
+                description: 'Border color of a category'
+            },
+            {
+                name: 'cookieconsent.category.borderRadius',
+                token: 'cookieconsent.category.border.radius',
+                variable: '--p-cookieconsent-category-border-radius',
+                description: 'Border radius of a category'
+            },
+            {
+                name: 'cookieconsent.category.padding',
+                token: 'cookieconsent.category.padding',
+                variable: '--p-cookieconsent-category-padding',
+                description: 'Padding of a category'
+            },
+            {
+                name: 'cookieconsent.category.gap',
+                token: 'cookieconsent.category.gap',
+                variable: '--p-cookieconsent-category-gap',
+                description: 'Gap between the categories'
+            },
+            {
+                name: 'cookieconsent.category.toggleColor',
+                token: 'cookieconsent.category.toggle.color',
+                variable: '--p-cookieconsent-category-toggle-color',
+                description: 'Text color of the button that shows the details of a category'
+            },
+            {
+                name: 'cookieconsent.category.toggleHoverBackground',
+                token: 'cookieconsent.category.toggle.hover.background',
+                variable: '--p-cookieconsent-category-toggle-hover-background',
+                description: 'Hover background of the button that shows the details of a category'
+            },
+            {
+                name: 'cookieconsent.category.requiredColor',
+                token: 'cookieconsent.category.required.color',
+                variable: '--p-cookieconsent-category-required-color',
+                description: 'Color of the "always active" text'
+            },
+            {
+                name: 'cookieconsent.category.focusRing.width',
+                token: 'cookieconsent.category.focus.ring.width',
+                variable: '--p-cookieconsent-category-focus-ring-width',
+                description: 'Focus ring width of the details button of a category'
+            },
+            {
+                name: 'cookieconsent.category.focusRing.style',
+                token: 'cookieconsent.category.focus.ring.style',
+                variable: '--p-cookieconsent-category-focus-ring-style',
+                description: 'Focus ring style of the details button of a category'
+            },
+            {
+                name: 'cookieconsent.category.focusRing.color',
+                token: 'cookieconsent.category.focus.ring.color',
+                variable: '--p-cookieconsent-category-focus-ring-color',
+                description: 'Focus ring color of the details button of a category'
+            },
+            {
+                name: 'cookieconsent.category.focusRing.offset',
+                token: 'cookieconsent.category.focus.ring.offset',
+                variable: '--p-cookieconsent-category-focus-ring-offset',
+                description: 'Focus ring offset of the details button of a category'
+            },
+            {
+                name: 'cookieconsent.category.focusRing.shadow',
+                token: 'cookieconsent.category.focus.ring.shadow',
+                variable: '--p-cookieconsent-category-focus-ring-shadow',
+                description: 'Focus ring shadow of the details button of a category'
+            },
+            {
+                name: 'cookieconsent.table.borderColor',
+                token: 'cookieconsent.table.border.color',
+                variable: '--p-cookieconsent-table-border-color',
+                description: 'Border color of the services table'
+            },
+            {
+                name: 'cookieconsent.table.fontSize',
+                token: 'cookieconsent.table.font.size',
+                variable: '--p-cookieconsent-table-font-size',
+                description: 'Font size of the services table'
+            },
+            {
+                name: 'cookieconsent.table.cellPadding',
+                token: 'cookieconsent.table.cell.padding',
+                variable: '--p-cookieconsent-table-cell-padding',
+                description: 'Padding of the cells of the services table'
+            },
+            {
+                name: 'cookieconsent.table.headerBackground',
+                token: 'cookieconsent.table.header.background',
+                variable: '--p-cookieconsent-table-header-background',
+                description: 'Background of the header row of the services table'
+            },
+            {
+                name: 'cookieconsent.closeButton.size',
+                token: 'cookieconsent.close.button.size',
+                variable: '--p-cookieconsent-close-button-size',
+                description: 'Size of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.color',
+                token: 'cookieconsent.close.button.color',
+                variable: '--p-cookieconsent-close-button-color',
+                description: 'Color of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.hoverColor',
+                token: 'cookieconsent.close.button.hover.color',
+                variable: '--p-cookieconsent-close-button-hover-color',
+                description: 'Hover color of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.hoverBackground',
+                token: 'cookieconsent.close.button.hover.background',
+                variable: '--p-cookieconsent-close-button-hover-background',
+                description: 'Hover background of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.borderRadius',
+                token: 'cookieconsent.close.button.border.radius',
+                variable: '--p-cookieconsent-close-button-border-radius',
+                description: 'Border radius of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.focusRing.width',
+                token: 'cookieconsent.close.button.focus.ring.width',
+                variable: '--p-cookieconsent-close-button-focus-ring-width',
+                description: 'Focus ring width of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.focusRing.style',
+                token: 'cookieconsent.close.button.focus.ring.style',
+                variable: '--p-cookieconsent-close-button-focus-ring-style',
+                description: 'Focus ring style of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.focusRing.color',
+                token: 'cookieconsent.close.button.focus.ring.color',
+                variable: '--p-cookieconsent-close-button-focus-ring-color',
+                description: 'Focus ring color of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.focusRing.offset',
+                token: 'cookieconsent.close.button.focus.ring.offset',
+                variable: '--p-cookieconsent-close-button-focus-ring-offset',
+                description: 'Focus ring offset of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.focusRing.shadow',
+                token: 'cookieconsent.close.button.focus.ring.shadow',
+                variable: '--p-cookieconsent-close-button-focus-ring-shadow',
+                description: 'Focus ring shadow of the close button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.size',
+                token: 'cookieconsent.reopen.button.size',
+                variable: '--p-cookieconsent-reopen-button-size',
+                description: 'Size of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.background',
+                token: 'cookieconsent.reopen.button.background',
+                variable: '--p-cookieconsent-reopen-button-background',
+                description: 'Background of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.hoverBackground',
+                token: 'cookieconsent.reopen.button.hover.background',
+                variable: '--p-cookieconsent-reopen-button-hover-background',
+                description: 'Hover background of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.color',
+                token: 'cookieconsent.reopen.button.color',
+                variable: '--p-cookieconsent-reopen-button-color',
+                description: 'Color of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.shadow',
+                token: 'cookieconsent.reopen.button.shadow',
+                variable: '--p-cookieconsent-reopen-button-shadow',
+                description: 'Shadow of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.margin',
+                token: 'cookieconsent.reopen.button.margin',
+                variable: '--p-cookieconsent-reopen-button-margin',
+                description: 'Distance of the reopen button from the edges'
+            },
+            {
+                name: 'cookieconsent.reopenButton.focusRing.width',
+                token: 'cookieconsent.reopen.button.focus.ring.width',
+                variable: '--p-cookieconsent-reopen-button-focus-ring-width',
+                description: 'Focus ring width of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.focusRing.style',
+                token: 'cookieconsent.reopen.button.focus.ring.style',
+                variable: '--p-cookieconsent-reopen-button-focus-ring-style',
+                description: 'Focus ring style of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.focusRing.color',
+                token: 'cookieconsent.reopen.button.focus.ring.color',
+                variable: '--p-cookieconsent-reopen-button-focus-ring-color',
+                description: 'Focus ring color of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.focusRing.offset',
+                token: 'cookieconsent.reopen.button.focus.ring.offset',
+                variable: '--p-cookieconsent-reopen-button-focus-ring-offset',
+                description: 'Focus ring offset of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.focusRing.shadow',
+                token: 'cookieconsent.reopen.button.focus.ring.shadow',
+                variable: '--p-cookieconsent-reopen-button-focus-ring-shadow',
+                description: 'Focus ring shadow of the reopen button'
             }
         ]
     },
@@ -7094,6 +7699,419 @@ export default {
             }
         ]
     },
+    diffviewer: {
+        description: 'DiffViewer Design Tokens',
+        tokens: [
+            {
+                name: 'diffviewer.root.background',
+                token: 'diffviewer.background',
+                variable: '--p-diffviewer-background',
+                description: 'Background of the component'
+            },
+            {
+                name: 'diffviewer.root.color',
+                token: 'diffviewer.color',
+                variable: '--p-diffviewer-color',
+                description: 'Text color of the component'
+            },
+            {
+                name: 'diffviewer.root.borderColor',
+                token: 'diffviewer.border.color',
+                variable: '--p-diffviewer-border-color',
+                description: 'Border color of the component'
+            },
+            {
+                name: 'diffviewer.root.borderRadius',
+                token: 'diffviewer.border.radius',
+                variable: '--p-diffviewer-border-radius',
+                description: 'Border radius of the component'
+            },
+            {
+                name: 'diffviewer.root.transitionDuration',
+                token: 'diffviewer.transition.duration',
+                variable: '--p-diffviewer-transition-duration',
+                description: 'Duration of the color transitions'
+            },
+            {
+                name: 'diffviewer.root.focusRing.width',
+                token: 'diffviewer.focus.ring.width',
+                variable: '--p-diffviewer-focus-ring-width',
+                description: 'Focus ring width'
+            },
+            {
+                name: 'diffviewer.root.focusRing.style',
+                token: 'diffviewer.focus.ring.style',
+                variable: '--p-diffviewer-focus-ring-style',
+                description: 'Focus ring style'
+            },
+            {
+                name: 'diffviewer.root.focusRing.color',
+                token: 'diffviewer.focus.ring.color',
+                variable: '--p-diffviewer-focus-ring-color',
+                description: 'Focus ring color'
+            },
+            {
+                name: 'diffviewer.root.focusRing.offset',
+                token: 'diffviewer.focus.ring.offset',
+                variable: '--p-diffviewer-focus-ring-offset',
+                description: 'Focus ring offset'
+            },
+            {
+                name: 'diffviewer.root.focusRing.shadow',
+                token: 'diffviewer.focus.ring.shadow',
+                variable: '--p-diffviewer-focus-ring-shadow',
+                description: 'Focus ring shadow'
+            },
+            {
+                name: 'diffviewer.header.background',
+                token: 'diffviewer.header.background',
+                variable: '--p-diffviewer-header-background',
+                description: 'Background of the header'
+            },
+            {
+                name: 'diffviewer.header.borderColor',
+                token: 'diffviewer.header.border.color',
+                variable: '--p-diffviewer-header-border-color',
+                description: 'Border color below the header'
+            },
+            {
+                name: 'diffviewer.header.padding',
+                token: 'diffviewer.header.padding',
+                variable: '--p-diffviewer-header-padding',
+                description: 'Padding of the header'
+            },
+            {
+                name: 'diffviewer.header.gap',
+                token: 'diffviewer.header.gap',
+                variable: '--p-diffviewer-header-gap',
+                description: 'Space between the parts of the header'
+            },
+            {
+                name: 'diffviewer.header.fontSize',
+                token: 'diffviewer.header.font.size',
+                variable: '--p-diffviewer-header-font-size',
+                description: 'Font size of the header'
+            },
+            {
+                name: 'diffviewer.header.mutedColor',
+                token: 'diffviewer.header.muted.color',
+                variable: '--p-diffviewer-header-muted-color',
+                description: 'Color of the secondary texts: number of changes, hunk ranges, pending status'
+            },
+            {
+                name: 'diffviewer.header.title.fontWeight',
+                token: 'diffviewer.header.title.font.weight',
+                variable: '--p-diffviewer-header-title-font-weight',
+                description: 'Font weight of the titles'
+            },
+            {
+                name: 'diffviewer.button.size',
+                token: 'diffviewer.button.size',
+                variable: '--p-diffviewer-button-size',
+                description: 'Minimum size of the buttons'
+            },
+            {
+                name: 'diffviewer.button.padding',
+                token: 'diffviewer.button.padding',
+                variable: '--p-diffviewer-button-padding',
+                description: 'Padding of the buttons'
+            },
+            {
+                name: 'diffviewer.button.color',
+                token: 'diffviewer.button.color',
+                variable: '--p-diffviewer-button-color',
+                description: 'Text color of the buttons'
+            },
+            {
+                name: 'diffviewer.button.hoverColor',
+                token: 'diffviewer.button.hover.color',
+                variable: '--p-diffviewer-button-hover-color',
+                description: 'Text color of the buttons on hover'
+            },
+            {
+                name: 'diffviewer.button.hoverBackground',
+                token: 'diffviewer.button.hover.background',
+                variable: '--p-diffviewer-button-hover-background',
+                description: 'Background of the buttons on hover'
+            },
+            {
+                name: 'diffviewer.button.activeColor',
+                token: 'diffviewer.button.active.color',
+                variable: '--p-diffviewer-button-active-color',
+                description: 'Text color of a pressed accept or reject button'
+            },
+            {
+                name: 'diffviewer.button.borderColor',
+                token: 'diffviewer.button.border.color',
+                variable: '--p-diffviewer-button-border-color',
+                description: 'Border color of the buttons'
+            },
+            {
+                name: 'diffviewer.button.borderRadius',
+                token: 'diffviewer.button.border.radius',
+                variable: '--p-diffviewer-button-border-radius',
+                description: 'Border radius of the buttons'
+            },
+            {
+                name: 'diffviewer.code.fontFamily',
+                token: 'diffviewer.code.font.family',
+                variable: '--p-diffviewer-code-font-family',
+                description: 'Font family of the lines'
+            },
+            {
+                name: 'diffviewer.code.fontSize',
+                token: 'diffviewer.code.font.size',
+                variable: '--p-diffviewer-code-font-size',
+                description: 'Font size of the lines'
+            },
+            {
+                name: 'diffviewer.code.lineHeight',
+                token: 'diffviewer.code.line.height',
+                variable: '--p-diffviewer-code-line-height',
+                description: 'Line height of the lines'
+            },
+            {
+                name: 'diffviewer.code.padding',
+                token: 'diffviewer.code.padding',
+                variable: '--p-diffviewer-code-padding',
+                description: 'Padding at the end of the code cells'
+            },
+            {
+                name: 'diffviewer.lineNumber.width',
+                token: 'diffviewer.line.number.width',
+                variable: '--p-diffviewer-line-number-width',
+                description: 'Width of a line number column'
+            },
+            {
+                name: 'diffviewer.lineNumber.padding',
+                token: 'diffviewer.line.number.padding',
+                variable: '--p-diffviewer-line-number-padding',
+                description: 'Horizontal padding of the line numbers'
+            },
+            {
+                name: 'diffviewer.lineNumber.color',
+                token: 'diffviewer.line.number.color',
+                variable: '--p-diffviewer-line-number-color',
+                description: 'Color of the line numbers'
+            },
+            {
+                name: 'diffviewer.marker.width',
+                token: 'diffviewer.marker.width',
+                variable: '--p-diffviewer-marker-width',
+                description: 'Width of the + and - marker column'
+            },
+            {
+                name: 'diffviewer.columnHeader.background',
+                token: 'diffviewer.column.header.background',
+                variable: '--p-diffviewer-column-header-background',
+                description: 'Background of the column headers of the split view'
+            },
+            {
+                name: 'diffviewer.columnHeader.color',
+                token: 'diffviewer.column.header.color',
+                variable: '--p-diffviewer-column-header-color',
+                description: 'Text color of the column headers'
+            },
+            {
+                name: 'diffviewer.columnHeader.fontWeight',
+                token: 'diffviewer.column.header.font.weight',
+                variable: '--p-diffviewer-column-header-font-weight',
+                description: 'Font weight of the column headers'
+            },
+            {
+                name: 'diffviewer.columnHeader.padding',
+                token: 'diffviewer.column.header.padding',
+                variable: '--p-diffviewer-column-header-padding',
+                description: 'Padding of the column headers'
+            },
+            {
+                name: 'diffviewer.gap.background',
+                token: 'diffviewer.gap.background',
+                variable: '--p-diffviewer-gap-background',
+                description: 'Background of a row of collapsed lines'
+            },
+            {
+                name: 'diffviewer.gap.color',
+                token: 'diffviewer.gap.color',
+                variable: '--p-diffviewer-gap-color',
+                description: 'Text color of the buttons that show collapsed lines'
+            },
+            {
+                name: 'diffviewer.gap.padding',
+                token: 'diffviewer.gap.padding',
+                variable: '--p-diffviewer-gap-padding',
+                description: 'Padding of a row of collapsed lines'
+            },
+            {
+                name: 'diffviewer.gap.fontSize',
+                token: 'diffviewer.gap.font.size',
+                variable: '--p-diffviewer-gap-font-size',
+                description: 'Font size of a row of collapsed lines'
+            },
+            {
+                name: 'diffviewer.gap.button.size',
+                token: 'diffviewer.gap.button.size',
+                variable: '--p-diffviewer-gap-button-size',
+                description: 'Minimum size of the buttons that show collapsed lines'
+            },
+            {
+                name: 'diffviewer.gap.button.padding',
+                token: 'diffviewer.gap.button.padding',
+                variable: '--p-diffviewer-gap-button-padding',
+                description: 'Padding of the buttons that show collapsed lines'
+            },
+            {
+                name: 'diffviewer.hunkHeader.background',
+                token: 'diffviewer.hunk.header.background',
+                variable: '--p-diffviewer-hunk-header-background',
+                description: 'Background of the header row of a change in review mode'
+            },
+            {
+                name: 'diffviewer.hunkHeader.color',
+                token: 'diffviewer.hunk.header.color',
+                variable: '--p-diffviewer-hunk-header-color',
+                description: 'Text color of the header row of a change'
+            },
+            {
+                name: 'diffviewer.hunkHeader.padding',
+                token: 'diffviewer.hunk.header.padding',
+                variable: '--p-diffviewer-hunk-header-padding',
+                description: 'Padding of the header row of a change'
+            },
+            {
+                name: 'diffviewer.hunkHeader.gap',
+                token: 'diffviewer.hunk.header.gap',
+                variable: '--p-diffviewer-hunk-header-gap',
+                description: 'Space between the parts of the header row of a change'
+            },
+            {
+                name: 'diffviewer.hunkHeader.fontSize',
+                token: 'diffviewer.hunk.header.font.size',
+                variable: '--p-diffviewer-hunk-header-font-size',
+                description: 'Font size of the header row of a change'
+            },
+            {
+                name: 'diffviewer.emptyCell.background',
+                token: 'diffviewer.empty.cell.background',
+                variable: '--p-diffviewer-empty-cell-background',
+                description: 'Background of the empty side of a split row'
+            },
+            {
+                name: 'diffviewer.added.background',
+                token: 'diffviewer.added.background',
+                variable: '--p-diffviewer-added-background',
+                description: 'Background of the added lines'
+            },
+            {
+                name: 'diffviewer.added.lineNumberBackground',
+                token: 'diffviewer.added.line.number.background',
+                variable: '--p-diffviewer-added-line-number-background',
+                description: 'Background of the line numbers of the added lines'
+            },
+            {
+                name: 'diffviewer.added.inlineBackground',
+                token: 'diffviewer.added.inline.background',
+                variable: '--p-diffviewer-added-inline-background',
+                description: 'Background of the added words'
+            },
+            {
+                name: 'diffviewer.added.markerColor',
+                token: 'diffviewer.added.marker.color',
+                variable: '--p-diffviewer-added-marker-color',
+                description: 'Color of the + marker, the added count and the accepted status'
+            },
+            {
+                name: 'diffviewer.removed.background',
+                token: 'diffviewer.removed.background',
+                variable: '--p-diffviewer-removed-background',
+                description: 'Background of the removed lines'
+            },
+            {
+                name: 'diffviewer.removed.lineNumberBackground',
+                token: 'diffviewer.removed.line.number.background',
+                variable: '--p-diffviewer-removed-line-number-background',
+                description: 'Background of the line numbers of the removed lines'
+            },
+            {
+                name: 'diffviewer.removed.inlineBackground',
+                token: 'diffviewer.removed.inline.background',
+                variable: '--p-diffviewer-removed-inline-background',
+                description: 'Background of the removed words'
+            },
+            {
+                name: 'diffviewer.removed.markerColor',
+                token: 'diffviewer.removed.marker.color',
+                variable: '--p-diffviewer-removed-marker-color',
+                description: 'Color of the - marker, the removed count and the rejected status'
+            },
+            {
+                name: 'diffviewer.current.borderColor',
+                token: 'diffviewer.current.border.color',
+                variable: '--p-diffviewer-current-border-color',
+                description: 'Color of the bar next to the current change'
+            },
+            {
+                name: 'diffviewer.highlight.keyword',
+                token: 'diffviewer.highlight.keyword',
+                variable: '--p-diffviewer-highlight-keyword',
+                description: 'Color of the keywords in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.string',
+                token: 'diffviewer.highlight.string',
+                variable: '--p-diffviewer-highlight-string',
+                description: 'Color of the strings and regular expressions in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.number',
+                token: 'diffviewer.highlight.number',
+                variable: '--p-diffviewer-highlight-number',
+                description: 'Color of the numbers and literals in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.comment',
+                token: 'diffviewer.highlight.comment',
+                variable: '--p-diffviewer-highlight-comment',
+                description: 'Color of the comments in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.title',
+                token: 'diffviewer.highlight.title',
+                variable: '--p-diffviewer-highlight-title',
+                description: 'Color of the function names and titles in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.type',
+                token: 'diffviewer.highlight.type',
+                variable: '--p-diffviewer-highlight-type',
+                description: 'Color of the types and built-ins in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.attribute',
+                token: 'diffviewer.highlight.attribute',
+                variable: '--p-diffviewer-highlight-attribute',
+                description: 'Color of the attributes and properties in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.variable',
+                token: 'diffviewer.highlight.variable',
+                variable: '--p-diffviewer-highlight-variable',
+                description: 'Color of the variables and parameters in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.tag',
+                token: 'diffviewer.highlight.tag',
+                variable: '--p-diffviewer-highlight-tag',
+                description: 'Color of the tags in highlighted code'
+            },
+            {
+                name: 'diffviewer.highlight.meta',
+                token: 'diffviewer.highlight.meta',
+                variable: '--p-diffviewer-highlight-meta',
+                description: 'Color of the meta information, punctuation and operators in highlighted code'
+            }
+        ]
+    },
     divider: {
         description: 'Divider Design Tokens',
         tokens: [
@@ -7423,6 +8441,377 @@ export default {
                 token: 'editor.content.border.radius',
                 variable: '--p-editor-content-border-radius',
                 description: 'Border radius of content'
+            }
+        ]
+    },
+    emojipicker: {
+        description: 'EmojiPicker Design Tokens',
+        tokens: [
+            {
+                name: 'emojipicker.root.background',
+                token: 'emojipicker.background',
+                variable: '--p-emojipicker-background',
+                description: 'Background of root'
+            },
+            {
+                name: 'emojipicker.root.borderColor',
+                token: 'emojipicker.border.color',
+                variable: '--p-emojipicker-border-color',
+                description: 'Border color of root'
+            },
+            {
+                name: 'emojipicker.root.borderRadius',
+                token: 'emojipicker.border.radius',
+                variable: '--p-emojipicker-border-radius',
+                description: 'Border radius of root'
+            },
+            {
+                name: 'emojipicker.root.color',
+                token: 'emojipicker.color',
+                variable: '--p-emojipicker-color',
+                description: 'Color of root'
+            },
+            {
+                name: 'emojipicker.root.transitionDuration',
+                token: 'emojipicker.transition.duration',
+                variable: '--p-emojipicker-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'emojipicker.focusRing.width',
+                token: 'emojipicker.focus.ring.width',
+                variable: '--p-emojipicker-focus-ring-width',
+                description: 'Focus ring width of the buttons and tabs'
+            },
+            {
+                name: 'emojipicker.focusRing.style',
+                token: 'emojipicker.focus.ring.style',
+                variable: '--p-emojipicker-focus-ring-style',
+                description: 'Focus ring style of the buttons and tabs'
+            },
+            {
+                name: 'emojipicker.focusRing.color',
+                token: 'emojipicker.focus.ring.color',
+                variable: '--p-emojipicker-focus-ring-color',
+                description: 'Focus ring color of the buttons and tabs'
+            },
+            {
+                name: 'emojipicker.focusRing.offset',
+                token: 'emojipicker.focus.ring.offset',
+                variable: '--p-emojipicker-focus-ring-offset',
+                description: 'Focus ring offset of the buttons and tabs'
+            },
+            {
+                name: 'emojipicker.focusRing.shadow',
+                token: 'emojipicker.focus.ring.shadow',
+                variable: '--p-emojipicker-focus-ring-shadow',
+                description: 'Focus ring shadow of the buttons and tabs'
+            },
+            {
+                name: 'emojipicker.header.padding',
+                token: 'emojipicker.header.padding',
+                variable: '--p-emojipicker-header-padding',
+                description: 'Padding of header'
+            },
+            {
+                name: 'emojipicker.header.gap',
+                token: 'emojipicker.header.gap',
+                variable: '--p-emojipicker-header-gap',
+                description: 'Gap of header'
+            },
+            {
+                name: 'emojipicker.header.iconColor',
+                token: 'emojipicker.header.icon.color',
+                variable: '--p-emojipicker-header-icon-color',
+                description: 'Color of the search and clear icons'
+            },
+            {
+                name: 'emojipicker.tabList.padding',
+                token: 'emojipicker.tab.list.padding',
+                variable: '--p-emojipicker-tab-list-padding',
+                description: 'Padding of tab list'
+            },
+            {
+                name: 'emojipicker.tabList.gap',
+                token: 'emojipicker.tab.list.gap',
+                variable: '--p-emojipicker-tab-list-gap',
+                description: 'Gap of tab list'
+            },
+            {
+                name: 'emojipicker.tabList.borderColor',
+                token: 'emojipicker.tab.list.border.color',
+                variable: '--p-emojipicker-tab-list-border-color',
+                description: 'Border color of tab list'
+            },
+            {
+                name: 'emojipicker.tab.size',
+                token: 'emojipicker.tab.size',
+                variable: '--p-emojipicker-tab-size',
+                description: 'Size of tab'
+            },
+            {
+                name: 'emojipicker.tab.iconSize',
+                token: 'emojipicker.tab.icon.size',
+                variable: '--p-emojipicker-tab-icon-size',
+                description: 'Icon size of tab'
+            },
+            {
+                name: 'emojipicker.tab.borderRadius',
+                token: 'emojipicker.tab.border.radius',
+                variable: '--p-emojipicker-tab-border-radius',
+                description: 'Border radius of tab'
+            },
+            {
+                name: 'emojipicker.tab.color',
+                token: 'emojipicker.tab.color',
+                variable: '--p-emojipicker-tab-color',
+                description: 'Color of tab'
+            },
+            {
+                name: 'emojipicker.tab.hoverColor',
+                token: 'emojipicker.tab.hover.color',
+                variable: '--p-emojipicker-tab-hover-color',
+                description: 'Hover color of tab'
+            },
+            {
+                name: 'emojipicker.tab.hoverBackground',
+                token: 'emojipicker.tab.hover.background',
+                variable: '--p-emojipicker-tab-hover-background',
+                description: 'Hover background of tab'
+            },
+            {
+                name: 'emojipicker.tab.selectedColor',
+                token: 'emojipicker.tab.selected.color',
+                variable: '--p-emojipicker-tab-selected-color',
+                description: 'Selected color of tab'
+            },
+            {
+                name: 'emojipicker.tab.selectedBorderColor',
+                token: 'emojipicker.tab.selected.border.color',
+                variable: '--p-emojipicker-tab-selected-border-color',
+                description: 'Selected border color of tab'
+            },
+            {
+                name: 'emojipicker.viewport.padding',
+                token: 'emojipicker.viewport.padding',
+                variable: '--p-emojipicker-viewport-padding',
+                description: 'Inline padding of viewport'
+            },
+            {
+                name: 'emojipicker.heading.height',
+                token: 'emojipicker.heading.height',
+                variable: '--p-emojipicker-heading-height',
+                description: 'Height of heading'
+            },
+            {
+                name: 'emojipicker.heading.padding',
+                token: 'emojipicker.heading.padding',
+                variable: '--p-emojipicker-heading-padding',
+                description: 'Padding of heading'
+            },
+            {
+                name: 'emojipicker.heading.fontSize',
+                token: 'emojipicker.heading.font.size',
+                variable: '--p-emojipicker-heading-font-size',
+                description: 'Font size of heading'
+            },
+            {
+                name: 'emojipicker.heading.fontWeight',
+                token: 'emojipicker.heading.font.weight',
+                variable: '--p-emojipicker-heading-font-weight',
+                description: 'Font weight of heading'
+            },
+            {
+                name: 'emojipicker.heading.color',
+                token: 'emojipicker.heading.color',
+                variable: '--p-emojipicker-heading-color',
+                description: 'Color of heading'
+            },
+            {
+                name: 'emojipicker.cell.size',
+                token: 'emojipicker.cell.size',
+                variable: '--p-emojipicker-cell-size',
+                description: 'Size of cell'
+            },
+            {
+                name: 'emojipicker.cell.borderRadius',
+                token: 'emojipicker.cell.border.radius',
+                variable: '--p-emojipicker-cell-border-radius',
+                description: 'Border radius of cell'
+            },
+            {
+                name: 'emojipicker.cell.hoverBackground',
+                token: 'emojipicker.cell.hover.background',
+                variable: '--p-emojipicker-cell-hover-background',
+                description: 'Hover background of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusBackground',
+                token: 'emojipicker.cell.focus.background',
+                variable: '--p-emojipicker-cell-focus-background',
+                description: 'Focus background of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusRing.width',
+                token: 'emojipicker.cell.focus.ring.width',
+                variable: '--p-emojipicker-cell-focus-ring-width',
+                description: 'Focus ring width of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusRing.style',
+                token: 'emojipicker.cell.focus.ring.style',
+                variable: '--p-emojipicker-cell-focus-ring-style',
+                description: 'Focus ring style of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusRing.color',
+                token: 'emojipicker.cell.focus.ring.color',
+                variable: '--p-emojipicker-cell-focus-ring-color',
+                description: 'Focus ring color of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusRing.offset',
+                token: 'emojipicker.cell.focus.ring.offset',
+                variable: '--p-emojipicker-cell-focus-ring-offset',
+                description: 'Focus ring offset of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusRing.shadow',
+                token: 'emojipicker.cell.focus.ring.shadow',
+                variable: '--p-emojipicker-cell-focus-ring-shadow',
+                description: 'Focus ring shadow of cell'
+            },
+            {
+                name: 'emojipicker.emoji.size',
+                token: 'emojipicker.emoji.size',
+                variable: '--p-emojipicker-emoji-size',
+                description: 'Font size of emoji'
+            },
+            {
+                name: 'emojipicker.emoji.fontFamily',
+                token: 'emojipicker.emoji.font.family',
+                variable: '--p-emojipicker-emoji-font-family',
+                description: 'Font family of emoji'
+            },
+            {
+                name: 'emojipicker.skinTones.gap',
+                token: 'emojipicker.skin.tones.gap',
+                variable: '--p-emojipicker-skin-tones-gap',
+                description: 'Gap of skin tones'
+            },
+            {
+                name: 'emojipicker.skinTone.size',
+                token: 'emojipicker.skin.tone.size',
+                variable: '--p-emojipicker-skin-tone-size',
+                description: 'Size of skin tone'
+            },
+            {
+                name: 'emojipicker.skinTone.borderRadius',
+                token: 'emojipicker.skin.tone.border.radius',
+                variable: '--p-emojipicker-skin-tone-border-radius',
+                description: 'Border radius of skin tone'
+            },
+            {
+                name: 'emojipicker.skinTone.emojiSize',
+                token: 'emojipicker.skin.tone.emoji.size',
+                variable: '--p-emojipicker-skin-tone-emoji-size',
+                description: 'Emoji size of skin tone'
+            },
+            {
+                name: 'emojipicker.skinTone.hoverBackground',
+                token: 'emojipicker.skin.tone.hover.background',
+                variable: '--p-emojipicker-skin-tone-hover-background',
+                description: 'Hover background of skin tone'
+            },
+            {
+                name: 'emojipicker.skinTone.checkedBackground',
+                token: 'emojipicker.skin.tone.checked.background',
+                variable: '--p-emojipicker-skin-tone-checked-background',
+                description: 'Checked background of skin tone'
+            },
+            {
+                name: 'emojipicker.skinTone.checkedBorderColor',
+                token: 'emojipicker.skin.tone.checked.border.color',
+                variable: '--p-emojipicker-skin-tone-checked-border-color',
+                description: 'Checked border color of skin tone'
+            },
+            {
+                name: 'emojipicker.emptyMessage.padding',
+                token: 'emojipicker.empty.message.padding',
+                variable: '--p-emojipicker-empty-message-padding',
+                description: 'Padding of empty message'
+            },
+            {
+                name: 'emojipicker.emptyMessage.gap',
+                token: 'emojipicker.empty.message.gap',
+                variable: '--p-emojipicker-empty-message-gap',
+                description: 'Gap of empty message'
+            },
+            {
+                name: 'emojipicker.emptyMessage.color',
+                token: 'emojipicker.empty.message.color',
+                variable: '--p-emojipicker-empty-message-color',
+                description: 'Color of empty message'
+            },
+            {
+                name: 'emojipicker.preview.height',
+                token: 'emojipicker.preview.height',
+                variable: '--p-emojipicker-preview-height',
+                description: 'Min height of preview'
+            },
+            {
+                name: 'emojipicker.preview.padding',
+                token: 'emojipicker.preview.padding',
+                variable: '--p-emojipicker-preview-padding',
+                description: 'Padding of preview'
+            },
+            {
+                name: 'emojipicker.preview.gap',
+                token: 'emojipicker.preview.gap',
+                variable: '--p-emojipicker-preview-gap',
+                description: 'Gap of preview'
+            },
+            {
+                name: 'emojipicker.preview.borderColor',
+                token: 'emojipicker.preview.border.color',
+                variable: '--p-emojipicker-preview-border-color',
+                description: 'Border color of preview'
+            },
+            {
+                name: 'emojipicker.preview.emojiSize',
+                token: 'emojipicker.preview.emoji.size',
+                variable: '--p-emojipicker-preview-emoji-size',
+                description: 'Emoji size of preview'
+            },
+            {
+                name: 'emojipicker.preview.labelColor',
+                token: 'emojipicker.preview.label.color',
+                variable: '--p-emojipicker-preview-label-color',
+                description: 'Label color of preview'
+            },
+            {
+                name: 'emojipicker.preview.labelFontSize',
+                token: 'emojipicker.preview.label.font.size',
+                variable: '--p-emojipicker-preview-label-font-size',
+                description: 'Label font size of preview'
+            },
+            {
+                name: 'emojipicker.preview.labelFontWeight',
+                token: 'emojipicker.preview.label.font.weight',
+                variable: '--p-emojipicker-preview-label-font-weight',
+                description: 'Label font weight of preview'
+            },
+            {
+                name: 'emojipicker.preview.shortcodeColor',
+                token: 'emojipicker.preview.shortcode.color',
+                variable: '--p-emojipicker-preview-shortcode-color',
+                description: 'Shortcode color of preview'
+            },
+            {
+                name: 'emojipicker.preview.shortcodeFontSize',
+                token: 'emojipicker.preview.shortcode.font.size',
+                variable: '--p-emojipicker-preview-shortcode-font-size',
+                description: 'Shortcode font size of preview'
             }
         ]
     },
@@ -9980,6 +11369,203 @@ export default {
                 token: 'gauge.pointer.background',
                 variable: '--p-gauge-pointer-background',
                 description: 'Background of pointer'
+            }
+        ]
+    },
+    heatmap: {
+        description: 'Heatmap Design Tokens',
+        tokens: [
+            {
+                name: 'heatmap.root.gap',
+                token: 'heatmap.gap',
+                variable: '--p-heatmap-gap',
+                description: 'Gap between the grid and the legend of root'
+            },
+            {
+                name: 'heatmap.root.fontSize',
+                token: 'heatmap.font.size',
+                variable: '--p-heatmap-font-size',
+                description: 'Font size of the axis labels and the legend of root'
+            },
+            {
+                name: 'heatmap.axis.color',
+                token: 'heatmap.axis.color',
+                variable: '--p-heatmap-axis-color',
+                description: 'Color of the labels of axis'
+            },
+            {
+                name: 'heatmap.cell.borderRadius',
+                token: 'heatmap.cell.border.radius',
+                variable: '--p-heatmap-cell-border-radius',
+                description: 'Border radius of cell'
+            },
+            {
+                name: 'heatmap.cell.emptyBackground',
+                token: 'heatmap.cell.empty.background',
+                variable: '--p-heatmap-cell-empty-background',
+                description: 'Background of an empty cell'
+            },
+            {
+                name: 'heatmap.cell.emptyBorderColor',
+                token: 'heatmap.cell.empty.border.color',
+                variable: '--p-heatmap-cell-empty-border-color',
+                description: 'Border color of an empty cell'
+            },
+            {
+                name: 'heatmap.cell.hoverBorderColor',
+                token: 'heatmap.cell.hover.border.color',
+                variable: '--p-heatmap-cell-hover-border-color',
+                description: 'Border color of a hovered cell'
+            },
+            {
+                name: 'heatmap.cell.labelColor',
+                token: 'heatmap.cell.label.color',
+                variable: '--p-heatmap-cell-label-color',
+                description: 'Color of the value on the lightest levels of cell'
+            },
+            {
+                name: 'heatmap.cell.labelMediumColor',
+                token: 'heatmap.cell.label.medium.color',
+                variable: '--p-heatmap-cell-label-medium-color',
+                description: 'Color of the value on the medium levels of cell'
+            },
+            {
+                name: 'heatmap.cell.labelStrongColor',
+                token: 'heatmap.cell.label.strong.color',
+                variable: '--p-heatmap-cell-label-strong-color',
+                description: 'Color of the value on the strongest levels of cell'
+            },
+            {
+                name: 'heatmap.cell.labelFontSize',
+                token: 'heatmap.cell.label.font.size',
+                variable: '--p-heatmap-cell-label-font-size',
+                description: 'Font size of the value of cell'
+            },
+            {
+                name: 'heatmap.cell.labelFontWeight',
+                token: 'heatmap.cell.label.font.weight',
+                variable: '--p-heatmap-cell-label-font-weight',
+                description: 'Font weight of the value of cell'
+            },
+            {
+                name: 'heatmap.scale.lowColor',
+                token: 'heatmap.scale.low.color',
+                variable: '--p-heatmap-scale-low-color',
+                description: 'Color of the lowest level of a sequential scale'
+            },
+            {
+                name: 'heatmap.scale.highColor',
+                token: 'heatmap.scale.high.color',
+                variable: '--p-heatmap-scale-high-color',
+                description: 'Color of the highest level of a sequential scale'
+            },
+            {
+                name: 'heatmap.diverging.negativeColor',
+                token: 'heatmap.diverging.negative.color',
+                variable: '--p-heatmap-diverging-negative-color',
+                description: 'Color of the lowest level of a diverging scale'
+            },
+            {
+                name: 'heatmap.diverging.middleColor',
+                token: 'heatmap.diverging.middle.color',
+                variable: '--p-heatmap-diverging-middle-color',
+                description: 'Color of the middle of a diverging scale'
+            },
+            {
+                name: 'heatmap.diverging.positiveColor',
+                token: 'heatmap.diverging.positive.color',
+                variable: '--p-heatmap-diverging-positive-color',
+                description: 'Color of the highest level of a diverging scale'
+            },
+            {
+                name: 'heatmap.focusRing.width',
+                token: 'heatmap.focus.ring.width',
+                variable: '--p-heatmap-focus-ring-width',
+                description: 'Width of focus ring'
+            },
+            {
+                name: 'heatmap.focusRing.color',
+                token: 'heatmap.focus.ring.color',
+                variable: '--p-heatmap-focus-ring-color',
+                description: 'Color of focus ring'
+            },
+            {
+                name: 'heatmap.legend.gap',
+                token: 'heatmap.legend.gap',
+                variable: '--p-heatmap-legend-gap',
+                description: 'Gap of legend'
+            },
+            {
+                name: 'heatmap.legend.color',
+                token: 'heatmap.legend.color',
+                variable: '--p-heatmap-legend-color',
+                description: 'Color of the texts of legend'
+            },
+            {
+                name: 'heatmap.legend.swatchWidth',
+                token: 'heatmap.legend.swatch.width',
+                variable: '--p-heatmap-legend-swatch-width',
+                description: 'Width of a swatch of legend'
+            },
+            {
+                name: 'heatmap.legend.swatchHeight',
+                token: 'heatmap.legend.swatch.height',
+                variable: '--p-heatmap-legend-swatch-height',
+                description: 'Height of a swatch of legend'
+            },
+            {
+                name: 'heatmap.legend.swatchBorderRadius',
+                token: 'heatmap.legend.swatch.border.radius',
+                variable: '--p-heatmap-legend-swatch-border-radius',
+                description: 'Border radius of a swatch of legend'
+            },
+            {
+                name: 'heatmap.tooltip.background',
+                token: 'heatmap.tooltip.background',
+                variable: '--p-heatmap-tooltip-background',
+                description: 'Background of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.color',
+                token: 'heatmap.tooltip.color',
+                variable: '--p-heatmap-tooltip-color',
+                description: 'Color of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.padding',
+                token: 'heatmap.tooltip.padding',
+                variable: '--p-heatmap-tooltip-padding',
+                description: 'Padding of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.borderRadius',
+                token: 'heatmap.tooltip.border.radius',
+                variable: '--p-heatmap-tooltip-border-radius',
+                description: 'Border radius of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.shadow',
+                token: 'heatmap.tooltip.shadow',
+                variable: '--p-heatmap-tooltip-shadow',
+                description: 'Shadow of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.fontSize',
+                token: 'heatmap.tooltip.font.size',
+                variable: '--p-heatmap-tooltip-font-size',
+                description: 'Font size of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.maxWidth',
+                token: 'heatmap.tooltip.max.width',
+                variable: '--p-heatmap-tooltip-max-width',
+                description: 'Max width of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.gutter',
+                token: 'heatmap.tooltip.gutter',
+                variable: '--p-heatmap-tooltip-gutter',
+                description: 'Gutter of tooltip'
             }
         ]
     },
@@ -14435,6 +16021,563 @@ export default {
                 token: 'markdown.caret.width',
                 variable: '--p-markdown-caret-width',
                 description: 'Width of the caret shown while the text is streaming'
+            }
+        ]
+    },
+    mediaplayer: {
+        description: 'MediaPlayer Design Tokens',
+        tokens: [
+            {
+                name: 'mediaplayer.root.borderRadius',
+                token: 'mediaplayer.border.radius',
+                variable: '--p-mediaplayer-border-radius',
+                description: 'Border radius of root'
+            },
+            {
+                name: 'mediaplayer.root.color',
+                token: 'mediaplayer.color',
+                variable: '--p-mediaplayer-color',
+                description: 'Color of root'
+            },
+            {
+                name: 'mediaplayer.root.transitionDuration',
+                token: 'mediaplayer.transition.duration',
+                variable: '--p-mediaplayer-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'mediaplayer.root.focusRing.width',
+                token: 'mediaplayer.focus.ring.width',
+                variable: '--p-mediaplayer-focus-ring-width',
+                description: 'Focus ring width of root'
+            },
+            {
+                name: 'mediaplayer.root.focusRing.style',
+                token: 'mediaplayer.focus.ring.style',
+                variable: '--p-mediaplayer-focus-ring-style',
+                description: 'Focus ring style of root'
+            },
+            {
+                name: 'mediaplayer.root.focusRing.color',
+                token: 'mediaplayer.focus.ring.color',
+                variable: '--p-mediaplayer-focus-ring-color',
+                description: 'Focus ring color of root'
+            },
+            {
+                name: 'mediaplayer.root.focusRing.offset',
+                token: 'mediaplayer.focus.ring.offset',
+                variable: '--p-mediaplayer-focus-ring-offset',
+                description: 'Focus ring offset of root'
+            },
+            {
+                name: 'mediaplayer.root.focusRing.shadow',
+                token: 'mediaplayer.focus.ring.shadow',
+                variable: '--p-mediaplayer-focus-ring-shadow',
+                description: 'Focus ring shadow of root'
+            },
+            {
+                name: 'mediaplayer.stage.background',
+                token: 'mediaplayer.stage.background',
+                variable: '--p-mediaplayer-stage-background',
+                description: 'Background of the video area, behind the letterboxing'
+            },
+            {
+                name: 'mediaplayer.controls.background',
+                token: 'mediaplayer.controls.background',
+                variable: '--p-mediaplayer-controls-background',
+                description: 'Background of the controls over a video'
+            },
+            {
+                name: 'mediaplayer.controls.color',
+                token: 'mediaplayer.controls.color',
+                variable: '--p-mediaplayer-controls-color',
+                description: 'Color of the controls over a video'
+            },
+            {
+                name: 'mediaplayer.controls.padding',
+                token: 'mediaplayer.controls.padding',
+                variable: '--p-mediaplayer-controls-padding',
+                description: 'Padding of the controls over a video'
+            },
+            {
+                name: 'mediaplayer.controls.gap',
+                token: 'mediaplayer.controls.gap',
+                variable: '--p-mediaplayer-controls-gap',
+                description: 'Gap between the seek slider and the buttons over a video'
+            },
+            {
+                name: 'mediaplayer.controls.hideDuration',
+                token: 'mediaplayer.controls.hide.duration',
+                variable: '--p-mediaplayer-controls-hide-duration',
+                description: 'Duration of the fade of the controls'
+            },
+            {
+                name: 'mediaplayer.controls.focusRingColor',
+                token: 'mediaplayer.controls.focus.ring.color',
+                variable: '--p-mediaplayer-controls-focus-ring-color',
+                description: 'Focus ring color of the controls over a video'
+            },
+            {
+                name: 'mediaplayer.bar.background',
+                token: 'mediaplayer.bar.background',
+                variable: '--p-mediaplayer-bar-background',
+                description: 'Background of the bar of an audio player'
+            },
+            {
+                name: 'mediaplayer.bar.borderColor',
+                token: 'mediaplayer.bar.border.color',
+                variable: '--p-mediaplayer-bar-border-color',
+                description: 'Border color of the bar of an audio player'
+            },
+            {
+                name: 'mediaplayer.bar.color',
+                token: 'mediaplayer.bar.color',
+                variable: '--p-mediaplayer-bar-color',
+                description: 'Color of the bar of an audio player'
+            },
+            {
+                name: 'mediaplayer.bar.padding',
+                token: 'mediaplayer.bar.padding',
+                variable: '--p-mediaplayer-bar-padding',
+                description: 'Padding of the bar of an audio player'
+            },
+            {
+                name: 'mediaplayer.bar.gap',
+                token: 'mediaplayer.bar.gap',
+                variable: '--p-mediaplayer-bar-gap',
+                description: 'Gap between the controls'
+            },
+            {
+                name: 'mediaplayer.button.size',
+                token: 'mediaplayer.button.size',
+                variable: '--p-mediaplayer-button-size',
+                description: 'Width and height of button'
+            },
+            {
+                name: 'mediaplayer.button.borderRadius',
+                token: 'mediaplayer.button.border.radius',
+                variable: '--p-mediaplayer-button-border-radius',
+                description: 'Border radius of button'
+            },
+            {
+                name: 'mediaplayer.button.iconSize',
+                token: 'mediaplayer.button.icon.size',
+                variable: '--p-mediaplayer-button-icon-size',
+                description: 'Icon size of button'
+            },
+            {
+                name: 'mediaplayer.button.color',
+                token: 'mediaplayer.button.color',
+                variable: '--p-mediaplayer-button-color',
+                description: 'Color of button in an audio player'
+            },
+            {
+                name: 'mediaplayer.button.hoverColor',
+                token: 'mediaplayer.button.hover.color',
+                variable: '--p-mediaplayer-button-hover-color',
+                description: 'Hover color of button in an audio player'
+            },
+            {
+                name: 'mediaplayer.button.hoverBackground',
+                token: 'mediaplayer.button.hover.background',
+                variable: '--p-mediaplayer-button-hover-background',
+                description: 'Hover background of button in an audio player'
+            },
+            {
+                name: 'mediaplayer.button.overlayColor',
+                token: 'mediaplayer.button.overlay.color',
+                variable: '--p-mediaplayer-button-overlay-color',
+                description: 'Color of button over a video'
+            },
+            {
+                name: 'mediaplayer.button.overlayHoverBackground',
+                token: 'mediaplayer.button.overlay.hover.background',
+                variable: '--p-mediaplayer-button-overlay-hover-background',
+                description: 'Hover background of button over a video'
+            },
+            {
+                name: 'mediaplayer.button.fontSize',
+                token: 'mediaplayer.button.font.size',
+                variable: '--p-mediaplayer-button-font-size',
+                description: 'Font size of the text of the speed button'
+            },
+            {
+                name: 'mediaplayer.button.fontWeight',
+                token: 'mediaplayer.button.font.weight',
+                variable: '--p-mediaplayer-button-font-weight',
+                description: 'Font weight of the text of the speed button'
+            },
+            {
+                name: 'mediaplayer.slider.trackSize',
+                token: 'mediaplayer.slider.track.size',
+                variable: '--p-mediaplayer-slider-track-size',
+                description: 'Height of the track of slider'
+            },
+            {
+                name: 'mediaplayer.slider.trackHoverSize',
+                token: 'mediaplayer.slider.track.hover.size',
+                variable: '--p-mediaplayer-slider-track-hover-size',
+                description: 'Height of the track of slider on hover and focus'
+            },
+            {
+                name: 'mediaplayer.slider.trackBorderRadius',
+                token: 'mediaplayer.slider.track.border.radius',
+                variable: '--p-mediaplayer-slider-track-border-radius',
+                description: 'Border radius of the track of slider'
+            },
+            {
+                name: 'mediaplayer.slider.thumbSize',
+                token: 'mediaplayer.slider.thumb.size',
+                variable: '--p-mediaplayer-slider-thumb-size',
+                description: 'Size of the thumb of slider'
+            },
+            {
+                name: 'mediaplayer.slider.rangeBackground',
+                token: 'mediaplayer.slider.range.background',
+                variable: '--p-mediaplayer-slider-range-background',
+                description: 'Background of the filled part of slider in an audio player'
+            },
+            {
+                name: 'mediaplayer.slider.thumbBackground',
+                token: 'mediaplayer.slider.thumb.background',
+                variable: '--p-mediaplayer-slider-thumb-background',
+                description: 'Background of the thumb of slider in an audio player'
+            },
+            {
+                name: 'mediaplayer.slider.overlayTrackBackground',
+                token: 'mediaplayer.slider.overlay.track.background',
+                variable: '--p-mediaplayer-slider-overlay-track-background',
+                description: 'Background of the track of slider over a video'
+            },
+            {
+                name: 'mediaplayer.slider.overlayBufferedBackground',
+                token: 'mediaplayer.slider.overlay.buffered.background',
+                variable: '--p-mediaplayer-slider-overlay-buffered-background',
+                description: 'Background of the buffered part of the seek slider over a video'
+            },
+            {
+                name: 'mediaplayer.slider.overlayRangeBackground',
+                token: 'mediaplayer.slider.overlay.range.background',
+                variable: '--p-mediaplayer-slider-overlay-range-background',
+                description: 'Background of the filled part of slider over a video'
+            },
+            {
+                name: 'mediaplayer.slider.overlayThumbBackground',
+                token: 'mediaplayer.slider.overlay.thumb.background',
+                variable: '--p-mediaplayer-slider-overlay-thumb-background',
+                description: 'Background of the thumb of slider over a video'
+            },
+            {
+                name: 'mediaplayer.slider.volumeWidth',
+                token: 'mediaplayer.slider.volume.width',
+                variable: '--p-mediaplayer-slider-volume-width',
+                description: 'Width of the volume slider'
+            },
+            {
+                name: 'mediaplayer.slider.trackBackground',
+                token: 'mediaplayer.slider.track.background',
+                variable: '--p-mediaplayer-slider-track-background',
+                description: 'Background of the track of slider in an audio player'
+            },
+            {
+                name: 'mediaplayer.slider.bufferedBackground',
+                token: 'mediaplayer.slider.buffered.background',
+                variable: '--p-mediaplayer-slider-buffered-background',
+                description: 'Background of the buffered part of the seek slider in an audio player'
+            },
+            {
+                name: 'mediaplayer.chapterMarker.width',
+                token: 'mediaplayer.chapter.marker.width',
+                variable: '--p-mediaplayer-chapter-marker-width',
+                description: 'Width of chapter marker'
+            },
+            {
+                name: 'mediaplayer.chapterMarker.overlayBackground',
+                token: 'mediaplayer.chapter.marker.overlay.background',
+                variable: '--p-mediaplayer-chapter-marker-overlay-background',
+                description: 'Background of chapter marker over a video'
+            },
+            {
+                name: 'mediaplayer.chapterMarker.background',
+                token: 'mediaplayer.chapter.marker.background',
+                variable: '--p-mediaplayer-chapter-marker-background',
+                description: 'Background of chapter marker in an audio player'
+            },
+            {
+                name: 'mediaplayer.time.fontSize',
+                token: 'mediaplayer.time.font.size',
+                variable: '--p-mediaplayer-time-font-size',
+                description: 'Font size of time'
+            },
+            {
+                name: 'mediaplayer.time.color',
+                token: 'mediaplayer.time.color',
+                variable: '--p-mediaplayer-time-color',
+                description: 'Color of time in an audio player'
+            },
+            {
+                name: 'mediaplayer.time.overlayColor',
+                token: 'mediaplayer.time.overlay.color',
+                variable: '--p-mediaplayer-time-overlay-color',
+                description: 'Color of time over a video'
+            },
+            {
+                name: 'mediaplayer.captions.background',
+                token: 'mediaplayer.captions.background',
+                variable: '--p-mediaplayer-captions-background',
+                description: 'Background of captions over a video'
+            },
+            {
+                name: 'mediaplayer.captions.color',
+                token: 'mediaplayer.captions.color',
+                variable: '--p-mediaplayer-captions-color',
+                description: 'Color of captions over a video'
+            },
+            {
+                name: 'mediaplayer.captions.fontSize',
+                token: 'mediaplayer.captions.font.size',
+                variable: '--p-mediaplayer-captions-font-size',
+                description: 'Font size of captions over a video, relative to the width of the player'
+            },
+            {
+                name: 'mediaplayer.captions.fontWeight',
+                token: 'mediaplayer.captions.font.weight',
+                variable: '--p-mediaplayer-captions-font-weight',
+                description: 'Font weight of captions'
+            },
+            {
+                name: 'mediaplayer.captions.lineHeight',
+                token: 'mediaplayer.captions.line.height',
+                variable: '--p-mediaplayer-captions-line-height',
+                description: 'Line height of captions'
+            },
+            {
+                name: 'mediaplayer.captions.padding',
+                token: 'mediaplayer.captions.padding',
+                variable: '--p-mediaplayer-captions-padding',
+                description: 'Padding of captions'
+            },
+            {
+                name: 'mediaplayer.captions.borderRadius',
+                token: 'mediaplayer.captions.border.radius',
+                variable: '--p-mediaplayer-captions-border-radius',
+                description: 'Border radius of captions'
+            },
+            {
+                name: 'mediaplayer.captions.offset',
+                token: 'mediaplayer.captions.offset',
+                variable: '--p-mediaplayer-captions-offset',
+                description: 'Space between captions and the bottom of the video or the controls'
+            },
+            {
+                name: 'mediaplayer.captions.audioColor',
+                token: 'mediaplayer.captions.audio.color',
+                variable: '--p-mediaplayer-captions-audio-color',
+                description: 'Color of captions in an audio player'
+            },
+            {
+                name: 'mediaplayer.captions.audioFontSize',
+                token: 'mediaplayer.captions.audio.font.size',
+                variable: '--p-mediaplayer-captions-audio-font-size',
+                description: 'Font size of captions in an audio player'
+            },
+            {
+                name: 'mediaplayer.indicator.size',
+                token: 'mediaplayer.indicator.size',
+                variable: '--p-mediaplayer-indicator-size',
+                description: 'Size of the play indicator of a paused video'
+            },
+            {
+                name: 'mediaplayer.indicator.iconSize',
+                token: 'mediaplayer.indicator.icon.size',
+                variable: '--p-mediaplayer-indicator-icon-size',
+                description: 'Icon size of the play indicator'
+            },
+            {
+                name: 'mediaplayer.indicator.background',
+                token: 'mediaplayer.indicator.background',
+                variable: '--p-mediaplayer-indicator-background',
+                description: 'Background of the play indicator'
+            },
+            {
+                name: 'mediaplayer.indicator.color',
+                token: 'mediaplayer.indicator.color',
+                variable: '--p-mediaplayer-indicator-color',
+                description: 'Color of the play indicator'
+            },
+            {
+                name: 'mediaplayer.tooltip.background',
+                token: 'mediaplayer.tooltip.background',
+                variable: '--p-mediaplayer-tooltip-background',
+                description: 'Background of the time tooltip'
+            },
+            {
+                name: 'mediaplayer.tooltip.color',
+                token: 'mediaplayer.tooltip.color',
+                variable: '--p-mediaplayer-tooltip-color',
+                description: 'Color of the time tooltip'
+            },
+            {
+                name: 'mediaplayer.tooltip.padding',
+                token: 'mediaplayer.tooltip.padding',
+                variable: '--p-mediaplayer-tooltip-padding',
+                description: 'Padding of the time tooltip'
+            },
+            {
+                name: 'mediaplayer.tooltip.borderRadius',
+                token: 'mediaplayer.tooltip.border.radius',
+                variable: '--p-mediaplayer-tooltip-border-radius',
+                description: 'Border radius of the time tooltip'
+            },
+            {
+                name: 'mediaplayer.tooltip.fontSize',
+                token: 'mediaplayer.tooltip.font.size',
+                variable: '--p-mediaplayer-tooltip-font-size',
+                description: 'Font size of the time tooltip'
+            },
+            {
+                name: 'mediaplayer.menu.background',
+                token: 'mediaplayer.menu.background',
+                variable: '--p-mediaplayer-menu-background',
+                description: 'Background of menu'
+            },
+            {
+                name: 'mediaplayer.menu.borderColor',
+                token: 'mediaplayer.menu.border.color',
+                variable: '--p-mediaplayer-menu-border-color',
+                description: 'Border color of menu'
+            },
+            {
+                name: 'mediaplayer.menu.color',
+                token: 'mediaplayer.menu.color',
+                variable: '--p-mediaplayer-menu-color',
+                description: 'Color of menu'
+            },
+            {
+                name: 'mediaplayer.menu.borderRadius',
+                token: 'mediaplayer.menu.border.radius',
+                variable: '--p-mediaplayer-menu-border-radius',
+                description: 'Border radius of menu'
+            },
+            {
+                name: 'mediaplayer.menu.shadow',
+                token: 'mediaplayer.menu.shadow',
+                variable: '--p-mediaplayer-menu-shadow',
+                description: 'Shadow of menu'
+            },
+            {
+                name: 'mediaplayer.menu.padding',
+                token: 'mediaplayer.menu.padding',
+                variable: '--p-mediaplayer-menu-padding',
+                description: 'Padding of menu'
+            },
+            {
+                name: 'mediaplayer.menu.gap',
+                token: 'mediaplayer.menu.gap',
+                variable: '--p-mediaplayer-menu-gap',
+                description: 'Gap between the items of menu'
+            },
+            {
+                name: 'mediaplayer.menu.minWidth',
+                token: 'mediaplayer.menu.min.width',
+                variable: '--p-mediaplayer-menu-min-width',
+                description: 'Minimum width of menu'
+            },
+            {
+                name: 'mediaplayer.menu.maxHeight',
+                token: 'mediaplayer.menu.max.height',
+                variable: '--p-mediaplayer-menu-max-height',
+                description: 'Maximum height of menu'
+            },
+            {
+                name: 'mediaplayer.menuItem.padding',
+                token: 'mediaplayer.menu.item.padding',
+                variable: '--p-mediaplayer-menu-item-padding',
+                description: 'Padding of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.borderRadius',
+                token: 'mediaplayer.menu.item.border.radius',
+                variable: '--p-mediaplayer-menu-item-border-radius',
+                description: 'Border radius of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.gap',
+                token: 'mediaplayer.menu.item.gap',
+                variable: '--p-mediaplayer-menu-item-gap',
+                description: 'Gap of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.color',
+                token: 'mediaplayer.menu.item.color',
+                variable: '--p-mediaplayer-menu-item-color',
+                description: 'Color of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.focusBackground',
+                token: 'mediaplayer.menu.item.focus.background',
+                variable: '--p-mediaplayer-menu-item-focus-background',
+                description: 'Focus background of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.focusColor',
+                token: 'mediaplayer.menu.item.focus.color',
+                variable: '--p-mediaplayer-menu-item-focus-color',
+                description: 'Focus color of menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.checkedBackground',
+                token: 'mediaplayer.menu.item.checked.background',
+                variable: '--p-mediaplayer-menu-item-checked-background',
+                description: 'Background of the checked menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.checkedColor',
+                token: 'mediaplayer.menu.item.checked.color',
+                variable: '--p-mediaplayer-menu-item-checked-color',
+                description: 'Color of the checked menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.checkedFocusBackground',
+                token: 'mediaplayer.menu.item.checked.focus.background',
+                variable: '--p-mediaplayer-menu-item-checked-focus-background',
+                description: 'Focus background of the checked menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.checkedFocusColor',
+                token: 'mediaplayer.menu.item.checked.focus.color',
+                variable: '--p-mediaplayer-menu-item-checked-focus-color',
+                description: 'Focus color of the checked menu item'
+            },
+            {
+                name: 'mediaplayer.menuItem.detailColor',
+                token: 'mediaplayer.menu.item.detail.color',
+                variable: '--p-mediaplayer-menu-item-detail-color',
+                description: 'Color of the time of a chapter'
+            },
+            {
+                name: 'mediaplayer.error.color',
+                token: 'mediaplayer.error.color',
+                variable: '--p-mediaplayer-error-color',
+                description: 'Color of the error message over a video'
+            },
+            {
+                name: 'mediaplayer.error.background',
+                token: 'mediaplayer.error.background',
+                variable: '--p-mediaplayer-error-background',
+                description: 'Background of the error message over a video'
+            },
+            {
+                name: 'mediaplayer.error.padding',
+                token: 'mediaplayer.error.padding',
+                variable: '--p-mediaplayer-error-padding',
+                description: 'Padding of the error message'
+            },
+            {
+                name: 'mediaplayer.error.audioColor',
+                token: 'mediaplayer.error.audio.color',
+                variable: '--p-mediaplayer-error-audio-color',
+                description: 'Color of the error message in an audio player'
             }
         ]
     },
@@ -23977,6 +26120,431 @@ export default {
                 token: 'tree.filter.margin',
                 variable: '--p-tree-filter-margin',
                 description: 'Margin of filter'
+            }
+        ]
+    },
+    treemap: {
+        description: 'Treemap Design Tokens',
+        tokens: [
+            {
+                name: 'treemap.root.height',
+                token: 'treemap.height',
+                variable: '--p-treemap-height',
+                description: 'Height of the tiles area, of root'
+            },
+            {
+                name: 'treemap.root.gap',
+                token: 'treemap.gap',
+                variable: '--p-treemap-gap',
+                description: 'Gap between the breadcrumb and the tiles, of root'
+            },
+            {
+                name: 'treemap.root.background',
+                token: 'treemap.background',
+                variable: '--p-treemap-background',
+                description: 'Background of root, visible between the tiles'
+            },
+            {
+                name: 'treemap.root.borderRadius',
+                token: 'treemap.border.radius',
+                variable: '--p-treemap-border-radius',
+                description: 'Border radius of root'
+            },
+            {
+                name: 'treemap.root.color',
+                token: 'treemap.color',
+                variable: '--p-treemap-color',
+                description: 'Color of root'
+            },
+            {
+                name: 'treemap.root.transitionDuration',
+                token: 'treemap.transition.duration',
+                variable: '--p-treemap-transition-duration',
+                description: 'Duration of the drill transitions, of root'
+            },
+            {
+                name: 'treemap.breadcrumb.gap',
+                token: 'treemap.breadcrumb.gap',
+                variable: '--p-treemap-breadcrumb-gap',
+                description: 'Gap between the items of breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.fontSize',
+                token: 'treemap.breadcrumb.font.size',
+                variable: '--p-treemap-breadcrumb-font-size',
+                description: 'Font size of breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.color',
+                token: 'treemap.breadcrumb.color',
+                variable: '--p-treemap-breadcrumb-color',
+                description: 'Color of the ancestors in breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.hoverColor',
+                token: 'treemap.breadcrumb.hover.color',
+                variable: '--p-treemap-breadcrumb-hover-color',
+                description: 'Hover color of the ancestors in breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.currentColor',
+                token: 'treemap.breadcrumb.current.color',
+                variable: '--p-treemap-breadcrumb-current-color',
+                description: 'Color of the current level in breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.currentFontWeight',
+                token: 'treemap.breadcrumb.current.font.weight',
+                variable: '--p-treemap-breadcrumb-current-font-weight',
+                description: 'Font weight of the current level in breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.separatorColor',
+                token: 'treemap.breadcrumb.separator.color',
+                variable: '--p-treemap-breadcrumb-separator-color',
+                description: 'Color of the separators of breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.padding',
+                token: 'treemap.breadcrumb.padding',
+                variable: '--p-treemap-breadcrumb-padding',
+                description: 'Padding of the buttons of breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.borderRadius',
+                token: 'treemap.breadcrumb.border.radius',
+                variable: '--p-treemap-breadcrumb-border-radius',
+                description: 'Border radius of the buttons of breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.focusRing.width',
+                token: 'treemap.breadcrumb.focus.ring.width',
+                variable: '--p-treemap-breadcrumb-focus-ring-width',
+                description: 'Focus ring width'
+            },
+            {
+                name: 'treemap.breadcrumb.focusRing.style',
+                token: 'treemap.breadcrumb.focus.ring.style',
+                variable: '--p-treemap-breadcrumb-focus-ring-style',
+                description: 'Focus ring style'
+            },
+            {
+                name: 'treemap.breadcrumb.focusRing.color',
+                token: 'treemap.breadcrumb.focus.ring.color',
+                variable: '--p-treemap-breadcrumb-focus-ring-color',
+                description: 'Focus ring color'
+            },
+            {
+                name: 'treemap.breadcrumb.focusRing.offset',
+                token: 'treemap.breadcrumb.focus.ring.offset',
+                variable: '--p-treemap-breadcrumb-focus-ring-offset',
+                description: 'Focus ring offset'
+            },
+            {
+                name: 'treemap.breadcrumb.focusRing.shadow',
+                token: 'treemap.breadcrumb.focus.ring.shadow',
+                variable: '--p-treemap-breadcrumb-focus-ring-shadow',
+                description: 'Focus ring shadow'
+            },
+            {
+                name: 'treemap.tile.borderColor',
+                token: 'treemap.tile.border.color',
+                variable: '--p-treemap-tile-border-color',
+                description: 'Border color of tile, that separates the tiles'
+            },
+            {
+                name: 'treemap.tile.borderWidth',
+                token: 'treemap.tile.border.width',
+                variable: '--p-treemap-tile-border-width',
+                description: 'Border width of tile'
+            },
+            {
+                name: 'treemap.tile.padding',
+                token: 'treemap.tile.padding',
+                variable: '--p-treemap-tile-padding',
+                description: 'Padding of tile'
+            },
+            {
+                name: 'treemap.tile.fontSize',
+                token: 'treemap.tile.font.size',
+                variable: '--p-treemap-tile-font-size',
+                description: 'Font size of the label of tile'
+            },
+            {
+                name: 'treemap.tile.fontWeight',
+                token: 'treemap.tile.font.weight',
+                variable: '--p-treemap-tile-font-weight',
+                description: 'Font weight of the label of tile'
+            },
+            {
+                name: 'treemap.tile.valueFontSize',
+                token: 'treemap.tile.value.font.size',
+                variable: '--p-treemap-tile-value-font-size',
+                description: 'Font size of the value of tile'
+            },
+            {
+                name: 'treemap.tile.valueFontWeight',
+                token: 'treemap.tile.value.font.weight',
+                variable: '--p-treemap-tile-value-font-weight',
+                description: 'Font weight of the value of tile'
+            },
+            {
+                name: 'treemap.tile.color',
+                token: 'treemap.tile.color',
+                variable: '--p-treemap-tile-color',
+                description: 'Text color of tile on a light background'
+            },
+            {
+                name: 'treemap.tile.invertedColor',
+                token: 'treemap.tile.inverted.color',
+                variable: '--p-treemap-tile-inverted-color',
+                description: 'Text color of tile on a dark background'
+            },
+            {
+                name: 'treemap.tile.focusWidth',
+                token: 'treemap.tile.focus.width',
+                variable: '--p-treemap-tile-focus-width',
+                description: 'Width of each of the two rings of a focused tile'
+            },
+            {
+                name: 'treemap.tile.selectedWidth',
+                token: 'treemap.tile.selected.width',
+                variable: '--p-treemap-tile-selected-width',
+                description: 'Width of the ring of a selected tile'
+            },
+            {
+                name: 'treemap.header.padding',
+                token: 'treemap.header.padding',
+                variable: '--p-treemap-header-padding',
+                description: 'Padding of header'
+            },
+            {
+                name: 'treemap.header.fontSize',
+                token: 'treemap.header.font.size',
+                variable: '--p-treemap-header-font-size',
+                description: 'Font size of header'
+            },
+            {
+                name: 'treemap.header.fontWeight',
+                token: 'treemap.header.font.weight',
+                variable: '--p-treemap-header-font-weight',
+                description: 'Font weight of header'
+            },
+            {
+                name: 'treemap.tooltip.padding',
+                token: 'treemap.tooltip.padding',
+                variable: '--p-treemap-tooltip-padding',
+                description: 'Padding of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.borderRadius',
+                token: 'treemap.tooltip.border.radius',
+                variable: '--p-treemap-tooltip-border-radius',
+                description: 'Border radius of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.shadow',
+                token: 'treemap.tooltip.shadow',
+                variable: '--p-treemap-tooltip-shadow',
+                description: 'Shadow of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.fontSize',
+                token: 'treemap.tooltip.font.size',
+                variable: '--p-treemap-tooltip-font-size',
+                description: 'Font size of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.maxWidth',
+                token: 'treemap.tooltip.max.width',
+                variable: '--p-treemap-tooltip-max-width',
+                description: 'Max width of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.background',
+                token: 'treemap.tooltip.background',
+                variable: '--p-treemap-tooltip-background',
+                description: 'Background of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.color',
+                token: 'treemap.tooltip.color',
+                variable: '--p-treemap-tooltip-color',
+                description: 'Color of tooltip'
+            },
+            {
+                name: 'treemap.empty.color',
+                token: 'treemap.empty.color',
+                variable: '--p-treemap-empty-color',
+                description: 'Color of empty'
+            },
+            {
+                name: 'treemap.neutral.background',
+                token: 'treemap.neutral.background',
+                variable: '--p-treemap-neutral-background',
+                description: 'Background of the groups in value mode, of neutral'
+            },
+            {
+                name: 'treemap.neutral.color',
+                token: 'treemap.neutral.color',
+                variable: '--p-treemap-neutral-color',
+                description: 'Color of the groups in value mode, of neutral'
+            },
+            {
+                name: 'treemap.palette.color1.background',
+                token: 'treemap.palette.color1.background',
+                variable: '--p-treemap-palette-color1-background',
+                description: 'Background of the first color of palette'
+            },
+            {
+                name: 'treemap.palette.color1.color',
+                token: 'treemap.palette.color1.color',
+                variable: '--p-treemap-palette-color1-color',
+                description: 'Text color of the first color of palette'
+            },
+            {
+                name: 'treemap.palette.color2.background',
+                token: 'treemap.palette.color2.background',
+                variable: '--p-treemap-palette-color2-background',
+                description: 'Background of the second color of palette'
+            },
+            {
+                name: 'treemap.palette.color2.color',
+                token: 'treemap.palette.color2.color',
+                variable: '--p-treemap-palette-color2-color',
+                description: 'Text color of the second color of palette'
+            },
+            {
+                name: 'treemap.palette.color3.background',
+                token: 'treemap.palette.color3.background',
+                variable: '--p-treemap-palette-color3-background',
+                description: 'Background of the third color of palette'
+            },
+            {
+                name: 'treemap.palette.color3.color',
+                token: 'treemap.palette.color3.color',
+                variable: '--p-treemap-palette-color3-color',
+                description: 'Text color of the third color of palette'
+            },
+            {
+                name: 'treemap.palette.color4.background',
+                token: 'treemap.palette.color4.background',
+                variable: '--p-treemap-palette-color4-background',
+                description: 'Background of the fourth color of palette'
+            },
+            {
+                name: 'treemap.palette.color4.color',
+                token: 'treemap.palette.color4.color',
+                variable: '--p-treemap-palette-color4-color',
+                description: 'Text color of the fourth color of palette'
+            },
+            {
+                name: 'treemap.palette.color5.background',
+                token: 'treemap.palette.color5.background',
+                variable: '--p-treemap-palette-color5-background',
+                description: 'Background of the fifth color of palette'
+            },
+            {
+                name: 'treemap.palette.color5.color',
+                token: 'treemap.palette.color5.color',
+                variable: '--p-treemap-palette-color5-color',
+                description: 'Text color of the fifth color of palette'
+            },
+            {
+                name: 'treemap.palette.color6.background',
+                token: 'treemap.palette.color6.background',
+                variable: '--p-treemap-palette-color6-background',
+                description: 'Background of the sixth color of palette'
+            },
+            {
+                name: 'treemap.palette.color6.color',
+                token: 'treemap.palette.color6.color',
+                variable: '--p-treemap-palette-color6-color',
+                description: 'Text color of the sixth color of palette'
+            },
+            {
+                name: 'treemap.scale.step1.background',
+                token: 'treemap.scale.step1.background',
+                variable: '--p-treemap-scale-step1-background',
+                description: 'Background of the first step of scale'
+            },
+            {
+                name: 'treemap.scale.step1.color',
+                token: 'treemap.scale.step1.color',
+                variable: '--p-treemap-scale-step1-color',
+                description: 'Text color of the first step of scale'
+            },
+            {
+                name: 'treemap.scale.step2.background',
+                token: 'treemap.scale.step2.background',
+                variable: '--p-treemap-scale-step2-background',
+                description: 'Background of the second step of scale'
+            },
+            {
+                name: 'treemap.scale.step2.color',
+                token: 'treemap.scale.step2.color',
+                variable: '--p-treemap-scale-step2-color',
+                description: 'Text color of the second step of scale'
+            },
+            {
+                name: 'treemap.scale.step3.background',
+                token: 'treemap.scale.step3.background',
+                variable: '--p-treemap-scale-step3-background',
+                description: 'Background of the third step of scale'
+            },
+            {
+                name: 'treemap.scale.step3.color',
+                token: 'treemap.scale.step3.color',
+                variable: '--p-treemap-scale-step3-color',
+                description: 'Text color of the third step of scale'
+            },
+            {
+                name: 'treemap.scale.step4.background',
+                token: 'treemap.scale.step4.background',
+                variable: '--p-treemap-scale-step4-background',
+                description: 'Background of the fourth step of scale'
+            },
+            {
+                name: 'treemap.scale.step4.color',
+                token: 'treemap.scale.step4.color',
+                variable: '--p-treemap-scale-step4-color',
+                description: 'Text color of the fourth step of scale'
+            },
+            {
+                name: 'treemap.scale.step5.background',
+                token: 'treemap.scale.step5.background',
+                variable: '--p-treemap-scale-step5-background',
+                description: 'Background of the fifth step of scale'
+            },
+            {
+                name: 'treemap.scale.step5.color',
+                token: 'treemap.scale.step5.color',
+                variable: '--p-treemap-scale-step5-color',
+                description: 'Text color of the fifth step of scale'
+            },
+            {
+                name: 'treemap.scale.step6.background',
+                token: 'treemap.scale.step6.background',
+                variable: '--p-treemap-scale-step6-background',
+                description: 'Background of the sixth step of scale'
+            },
+            {
+                name: 'treemap.scale.step6.color',
+                token: 'treemap.scale.step6.color',
+                variable: '--p-treemap-scale-step6-color',
+                description: 'Text color of the sixth step of scale'
+            },
+            {
+                name: 'treemap.scale.step7.background',
+                token: 'treemap.scale.step7.background',
+                variable: '--p-treemap-scale-step7-background',
+                description: 'Background of the seventh step of scale'
+            },
+            {
+                name: 'treemap.scale.step7.color',
+                token: 'treemap.scale.step7.color',
+                variable: '--p-treemap-scale-step7-color',
+                description: 'Text color of the seventh step of scale'
             }
         ]
     },

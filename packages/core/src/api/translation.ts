@@ -92,6 +92,10 @@ export interface Translation {
      */
     fileManager?: { [key: string]: string };
     /**
+     * Texts of MediaPlayer, by key of `MediaPlayerLabels` (play, pause, captions, seek...), with {0} placeholders; missing keys fall back to English.
+     */
+    mediaPlayer?: { [key: string]: string };
+    /**
      * Texts of FormRenderer; missing keys fall back to English.
      */
     formRenderer?: FormRendererTranslation;
@@ -99,6 +103,14 @@ export interface Translation {
      * Texts of FormBuilder; missing keys fall back to English.
      */
     formBuilder?: { [key: string]: string };
+    /**
+     * Texts of CookieConsent, by key of `CookieConsentLabels` (title, message, acceptAll, rejectAll...); missing keys fall back to English.
+     */
+    cookieConsent?: { [key: string]: string };
+    /**
+     * Texts of EmojiPicker, by key of `EmojiPickerLabels` (search, frequent, skinTone, food-drink...), with {0} placeholders; missing keys fall back to the names of the dataset, then to English.
+     */
+    emojiPicker?: { [key: string]: string };
 }
 /**
  * Texts of the date range presets. `{0}` and `{1}` are replaced by the first and the last day, `{2}` by the label of the preset.
