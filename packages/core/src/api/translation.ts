@@ -103,6 +103,7 @@ export interface Translation {
      * Texts of CookieConsent, by key of `CookieConsentLabels` (title, message, acceptAll, rejectAll...); missing keys fall back to English.
      */
     cookieConsent?: { [key: string]: string };
+    /**
      * Texts of EmojiPicker, by key of `EmojiPickerLabels` (search, frequent, skinTone, food-drink...), with {0} placeholders; missing keys fall back to the names of the dataset, then to English.
      */
     emojiPicker?: { [key: string]: string };

@@ -132,7 +132,6 @@ export class RoadmapDemo {
                     'EmojiPicker, a new emoji picker with categories, a localized search, skin tones, frequently used emojis and a preview, in a keyboard accessible grid fed by emojibase-data, an optional dependency, or your own data',
                     'DiffViewer, a dependency-free text and code diff with split and unified views, word highlights, collapsed regions, a JSON mode and an accept or reject review of AI suggestions',
                     'Treemap, a dependency-free hierarchical chart with drill down, a breadcrumb, colors by group or by value with readable text on every tile, and keyboard and screen reader navigation as a tree',
-                    'Treemap, a dependency-free hierarchical chart with drill down, a breadcrumb, colors by group or by value with readable text on every tile, and keyboard and screen reader navigation as a tree',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

@@ -14,21 +14,29 @@ export const NEW_COMPONENTS: NewComponent[] = [
         route: '/animatednumber',
         since: '22.19',
         summary: 'Numbers that roll digit by digit or count up to their new value, formatted with Intl for currencies, percents and compact figures, for KPI cards, prices and live counters.'
+    },
+    {
         id: 'cookieconsent',
         name: 'CookieConsent',
         route: '/cookieconsent',
         since: '22.19',
         summary: 'A cookie banner where rejecting is as easy as accepting, preferences per purpose, consent-gated content and scripts, a revisioned proof of consent and Google consent mode v2.'
+    },
+    {
         id: 'emojipicker',
         name: 'EmojiPicker',
         route: '/emojipicker',
         since: '22.19',
         summary: 'Native emojis by category with a localized search, skin tones, frequently used emojis and a preview, in a keyboard accessible grid that draws only the visible rows.'
+    },
+    {
         id: 'diffviewer',
         name: 'DiffViewer',
         route: '/diffviewer',
         since: '22.19',
         summary: 'Compare two texts side by side or unified, with word highlights, collapsed unchanged lines, JSON mode, syntax highlighting and an accept or reject review of AI suggestions.'
+    },
+    {
         id: 'treemap',
         name: 'Treemap',
         route: '/treemap',
