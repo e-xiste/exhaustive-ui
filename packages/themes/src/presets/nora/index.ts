@@ -2,6 +2,7 @@ import type { Preset } from '@exhaustive-ui/themes/types';
 import type { NoraBaseDesignTokens } from './base/index.d';
 
 import accordion from '@exhaustive-ui/themes/nora/accordion';
+import animatednumber from '@exhaustive-ui/themes/nora/animatednumber';
 import autocomplete from '@exhaustive-ui/themes/nora/autocomplete';
 import avatar from '@exhaustive-ui/themes/nora/avatar';
 import badge from '@exhaustive-ui/themes/nora/badge';
@@ -130,6 +131,7 @@ export default {
     ...base,
     components: {
         accordion,
+        animatednumber,
         autocomplete,
         avatar,
         badge,

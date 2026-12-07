@@ -2,6 +2,7 @@ import type { Preset } from '@exhaustive-ui/themes/types';
 import type { MaterialBaseDesignTokens } from './base/index.d';
 
 import accordion from '@exhaustive-ui/themes/material/accordion';
+import animatednumber from '@exhaustive-ui/themes/material/animatednumber';
 import autocomplete from '@exhaustive-ui/themes/material/autocomplete';
 import avatar from '@exhaustive-ui/themes/material/avatar';
 import badge from '@exhaustive-ui/themes/material/badge';
@@ -130,6 +131,7 @@ export default {
     ...base,
     components: {
         accordion,
+        animatednumber,
         autocomplete,
         avatar,
         badge,

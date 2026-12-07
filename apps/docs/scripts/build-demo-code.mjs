@@ -65,6 +65,8 @@ export interface Customer {
 // ExhaustiveUI selector to module mapping
 const SELECTOR_TO_MODULE = {
     'p-accordion': 'AccordionModule',
+    'p-animated-number': 'AnimatedNumberModule',
+    'p-animatednumber': 'AnimatedNumberModule',
     'p-auto-complete': 'AutoCompleteModule',
     'p-avatar': 'AvatarModule',
     'p-avatar-group': 'AvatarGroupModule',

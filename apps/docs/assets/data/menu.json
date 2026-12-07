@@ -587,6 +587,10 @@
                             "routerLink": "/animateonscroll"
                         },
                         {
+                            "name": "AnimatedNumber",
+                            "routerLink": "/animatednumber"
+                        },
+                        {
                             "name": "AutoFocus",
                             "routerLink": "/autofocus"
                         },

@@ -1,6 +1,7 @@
 import type { ElementRef, TemplateRef } from '@angular/core';
 import type { OverlayOptions, PassThroughOptions, Translation } from '@exhaustive-ui/core/api';
 import type { AccordionPassThrough } from '@exhaustive-ui/core/types/accordion';
+import type { AnimatedNumberPassThrough } from '@exhaustive-ui/core/types/animatednumber';
 import type { AutoCompletePassThrough } from '@exhaustive-ui/core/types/autocomplete';
 import type { AvatarPassThrough } from '@exhaustive-ui/core/types/avatar';
 import type { AvatarGroupPassThrough } from '@exhaustive-ui/core/types/avatargroup';
@@ -135,6 +136,7 @@ export type ThemeConfigType = {
 
 export interface GlobalPassThrough {
     accordion?: AccordionPassThrough;
+    animatedNumber?: AnimatedNumberPassThrough;
     autoComplete?: AutoCompletePassThrough;
     avatar?: AvatarPassThrough;
     avatarGroup?: AvatarGroupPassThrough;

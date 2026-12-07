@@ -127,6 +127,7 @@ export class RoadmapDemo {
                     'FileManager, a file explorer bound to your own backend through a provider, with a folder tree, details, list and grid views, drag and drop, uploads and full keyboard support',
                     'FormRenderer, schema-driven forms from plain JSON with every control inside FormField, validation, conditions, sections, columns, steps and repeatable groups',
                     'FormBuilder, a visual form editor with a palette, drag and drop or keyboard reordering, properties, conditions, steps, undo and JSON export',
+                    'AnimatedNumber, a dependency-free animated number for KPIs and prices: digits that roll to the new value or a count-up, Intl formatting for currencies, percents and compact numbers, and a screen reader text that always holds the final value',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',
