@@ -155,6 +155,9 @@ export const COMPONENT_ALIASES: Record<string, string> = {
     'spark-line': 'sparkline',
     microchart: 'sparkline',
     'micro-chart': 'sparkline',
+    'tree-map': 'treemap',
+    'market-map': 'treemap',
+    marketmap: 'treemap',
     tabview: 'tabs',
     virtualscroller: 'scroller',
     walkthrough: 'tour'

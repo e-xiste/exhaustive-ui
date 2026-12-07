@@ -127,6 +127,8 @@ export class RoadmapDemo {
                     'FileManager, a file explorer bound to your own backend through a provider, with a folder tree, details, list and grid views, drag and drop, uploads and full keyboard support',
                     'FormRenderer, schema-driven forms from plain JSON with every control inside FormField, validation, conditions, sections, columns, steps and repeatable groups',
                     'FormBuilder, a visual form editor with a palette, drag and drop or keyboard reordering, properties, conditions, steps, undo and JSON export',
+                    'Treemap, a dependency-free hierarchical chart with drill down, a breadcrumb, colors by group or by value with readable text on every tile, and keyboard and screen reader navigation as a tree',
+                    'Treemap, a dependency-free hierarchical chart with drill down, a breadcrumb, colors by group or by value with readable text on every tile, and keyboard and screen reader navigation as a tree',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

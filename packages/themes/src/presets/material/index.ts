@@ -122,6 +122,7 @@ import toolbar from '@exhaustive-ui/themes/material/toolbar';
 import tooltip from '@exhaustive-ui/themes/material/tooltip';
 import tour from '@exhaustive-ui/themes/material/tour';
 import tree from '@exhaustive-ui/themes/material/tree';
+import treemap from '@exhaustive-ui/themes/material/treemap';
 import treeselect from '@exhaustive-ui/themes/material/treeselect';
 import treetable from '@exhaustive-ui/themes/material/treetable';
 import virtualscroller from '@exhaustive-ui/themes/material/virtualscroller';
@@ -245,6 +246,7 @@ export default {
         togglebutton,
         toggleswitch,
         tree,
+        treemap,
         treeselect,
         treetable,
         toast,

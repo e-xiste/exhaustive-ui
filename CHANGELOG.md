@@ -4,6 +4,16 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **treemap:** new `Treemap` component (`p-treemap`), a hierarchical chart drawn with absolutely positioned tiles and no dependency. `value` takes nodes with a `label` and a `value` or `children`, the size of a group being the sum of its children, laid out by a tested squarified algorithm (`squarify`, `layoutTreemap`), largest first. `maxDepth` levels are displayed at once, the groups with a header (`headerHeight`, `padding`); a click or Enter on a group drills down into it with a transition of the tiles, disabled when the user prefers reduced motion or with `animate`, and a breadcrumb, Escape or Backspace go back up; `drill` gives the current node and its path, `drillDown()`, `drillUp()` and `resetView()` do the same from code. `colorMode` colors the tiles by top group with steps of the primary palette or by `colorValue` on a primary scale, and a node `color` takes any CSS color: every tile gets a light or dark text with a 4.5:1 contrast, in light and dark mode. Labels and values are truncated or hidden in small tiles, sizes are formatted with `valueFormat` (`Intl.NumberFormat` options) or `valueFormatter`, and the `tile` and `tooltip` templates customize the content. `nodeClick`, `nodeSelect` with `selectionMode` and a two-way `selection`. The layout follows the size of the component with a ResizeObserver and is mirrored in right-to-left pages; the server renders it at a default size. The tiles form a WAI-ARIA tree: tree items with level, position and set size, accessible names with the label, the size and the share of the parent (`tileAriaLabel`), arrow keys between siblings and levels, Home, End and type-ahead, a polite announcement of each drill, a visually hidden list of the hierarchy and forced colors support. `labels` translates its texts. Theming through the new `treemap` design tokens in the four presets.
+
+### Documentation
+
+- **treemap:** documentation page with 7 sections (disk usage explorer, budget with drill down, color by value, market map with custom colors and templates), the API reference and the pass-through options.
+
 ## 22.18.0 (2026-12-04)
 
 ### Features

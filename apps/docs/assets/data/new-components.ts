@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'treemap',
+        name: 'Treemap',
+        route: '/treemap',
+        since: '22.19',
+        summary: 'Hierarchical data as nested rectangles with drill down, a breadcrumb, colors by group or by value with readable text on every tile, and keyboard navigation as a tree.'
+    },
+    {
         id: 'imageeditor',
         name: 'ImageEditor',
         route: '/imageeditor',

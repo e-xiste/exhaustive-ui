@@ -122,6 +122,7 @@ import toolbar from '@exhaustive-ui/themes/nora/toolbar';
 import tooltip from '@exhaustive-ui/themes/nora/tooltip';
 import tour from '@exhaustive-ui/themes/nora/tour';
 import tree from '@exhaustive-ui/themes/nora/tree';
+import treemap from '@exhaustive-ui/themes/nora/treemap';
 import treeselect from '@exhaustive-ui/themes/nora/treeselect';
 import treetable from '@exhaustive-ui/themes/nora/treetable';
 import virtualscroller from '@exhaustive-ui/themes/nora/virtualscroller';
@@ -245,6 +246,7 @@ export default {
         togglebutton,
         toggleswitch,
         tree,
+        treemap,
         treeselect,
         treetable,
         toast,

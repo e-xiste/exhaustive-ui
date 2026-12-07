@@ -112,6 +112,7 @@ import type { ToggleSwitchPassThrough } from '@exhaustive-ui/core/types/togglesw
 import type { ToolbarPassThrough } from '@exhaustive-ui/core/types/toolbar';
 import type { TourPassThrough } from '@exhaustive-ui/core/types/tour';
 import type { TreePassThrough } from '@exhaustive-ui/core/types/tree';
+import type { TreemapPassThrough } from '@exhaustive-ui/core/types/treemap';
 import type { TreeSelectPassThrough } from '@exhaustive-ui/core/types/treeselect';
 import type { TreeTablePassThrough } from '@exhaustive-ui/core/types/treetable';
 
@@ -246,6 +247,7 @@ export interface GlobalPassThrough {
     toolbar?: ToolbarPassThrough;
     tour?: TourPassThrough;
     tree?: TreePassThrough;
+    treemap?: TreemapPassThrough;
     treeSelect?: TreeSelectPassThrough;
     treeTable?: TreeTablePassThrough;
     panel?: PanelPassThrough;

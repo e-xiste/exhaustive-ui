@@ -371,6 +371,9 @@ export * as TourStyle from '@exhaustive-ui/styles/tour';
 // Tree
 export * as TreeStyle from '@exhaustive-ui/styles/tree';
 
+// Treemap
+export * as TreemapStyle from '@exhaustive-ui/styles/treemap';
+
 // TreeSelect
 export * as TreeSelectStyle from '@exhaustive-ui/styles/treeselect';
 
