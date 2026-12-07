@@ -28,6 +28,7 @@ import type { DividerPassThrough } from '@exhaustive-ui/core/types/divider';
 import type { DockPassThrough } from '@exhaustive-ui/core/types/dock';
 import type { DrawerPassThrough } from '@exhaustive-ui/core/types/drawer';
 import type { EditorPassThrough } from '@exhaustive-ui/core/types/editor';
+import type { EmojiPickerPassThrough } from '@exhaustive-ui/core/types/emojipicker';
 import type { FieldsetPassThrough } from '@exhaustive-ui/core/types/fieldset';
 import type { FileInputPassThrough } from '@exhaustive-ui/core/types/fileinput';
 import type { FileManagerPassThrough } from '@exhaustive-ui/core/types/filemanager';
@@ -163,6 +164,7 @@ export interface GlobalPassThrough {
     megaMenu?: MegaMenuPassThrough;
     drawer?: DrawerPassThrough;
     editor?: EditorPassThrough;
+    emojiPicker?: EmojiPickerPassThrough;
     fileInput?: FileInputPassThrough;
     fileManager?: FileManagerPassThrough;
     fileUpload?: FileUploadPassThrough;

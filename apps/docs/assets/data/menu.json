@@ -157,6 +157,10 @@
                             "routerLink": "/editor"
                         },
                         {
+                            "name": "EmojiPicker",
+                            "routerLink": "/emojipicker"
+                        },
+                        {
                             "name": "FloatLabel",
                             "routerLink": "/floatlabel"
                         },

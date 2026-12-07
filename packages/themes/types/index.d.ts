@@ -36,6 +36,7 @@ import type { DividerDesignTokens } from './divider';
 import type { DockDesignTokens } from './dock';
 import type { DrawerDesignTokens } from './drawer';
 import type { EditorDesignTokens } from './editor';
+import type { EmojiPickerDesignTokens } from './emojipicker';
 import type { FieldsetDesignTokens } from './fieldset';
 import type { FileInputDesignTokens } from './fileinput';
 import type { FileManagerDesignTokens } from './filemanager';
@@ -199,6 +200,7 @@ export interface ComponentsDesignTokens {
     dock?: DockDesignTokens;
     drawer?: DrawerDesignTokens;
     editor?: EditorDesignTokens;
+    emojipicker?: EmojiPickerDesignTokens;
     fieldset?: FieldsetDesignTokens;
     fileinput?: FileInputDesignTokens;
     filemanager?: FileManagerDesignTokens;

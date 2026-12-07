@@ -33,6 +33,7 @@ import divider from '@exhaustive-ui/themes/lara/divider';
 import dock from '@exhaustive-ui/themes/lara/dock';
 import drawer from '@exhaustive-ui/themes/lara/drawer';
 import editor from '@exhaustive-ui/themes/lara/editor';
+import emojipicker from '@exhaustive-ui/themes/lara/emojipicker';
 import fieldset from '@exhaustive-ui/themes/lara/fieldset';
 import fileinput from '@exhaustive-ui/themes/lara/fileinput';
 import filemanager from '@exhaustive-ui/themes/lara/filemanager';
@@ -160,6 +161,7 @@ export default {
         dock,
         drawer,
         editor,
+        emojipicker,
         fieldset,
         fileinput,
         filemanager,

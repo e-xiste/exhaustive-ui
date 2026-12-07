@@ -33,6 +33,7 @@ import divider from '@exhaustive-ui/themes/material/divider';
 import dock from '@exhaustive-ui/themes/material/dock';
 import drawer from '@exhaustive-ui/themes/material/drawer';
 import editor from '@exhaustive-ui/themes/material/editor';
+import emojipicker from '@exhaustive-ui/themes/material/emojipicker';
 import fieldset from '@exhaustive-ui/themes/material/fieldset';
 import fileinput from '@exhaustive-ui/themes/material/fileinput';
 import filemanager from '@exhaustive-ui/themes/material/filemanager';
@@ -160,6 +161,7 @@ export default {
         dock,
         drawer,
         editor,
+        emojipicker,
         fieldset,
         fileinput,
         filemanager,

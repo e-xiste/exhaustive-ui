@@ -34,6 +34,7 @@ import divider from '@exhaustive-ui/themes/aura/divider';
 import dock from '@exhaustive-ui/themes/aura/dock';
 import drawer from '@exhaustive-ui/themes/aura/drawer';
 import editor from '@exhaustive-ui/themes/aura/editor';
+import emojipicker from '@exhaustive-ui/themes/aura/emojipicker';
 import fieldset from '@exhaustive-ui/themes/aura/fieldset';
 import fileinput from '@exhaustive-ui/themes/aura/fileinput';
 import filemanager from '@exhaustive-ui/themes/aura/filemanager';
@@ -161,6 +162,7 @@ export default {
         dock,
         drawer,
         editor,
+        emojipicker,
         fieldset,
         fileinput,
         filemanager,

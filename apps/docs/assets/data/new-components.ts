@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'emojipicker',
+        name: 'EmojiPicker',
+        route: '/emojipicker',
+        since: '22.19',
+        summary: 'Native emojis by category with a localized search, skin tones, frequently used emojis and a preview, in a keyboard accessible grid that draws only the visible rows.'
+    },
+    {
         id: 'imageeditor',
         name: 'ImageEditor',
         route: '/imageeditor',

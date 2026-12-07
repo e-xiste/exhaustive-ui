@@ -41,6 +41,7 @@ export interface Tokens {
     dock: TokenMetaData;
     drawer: TokenMetaData;
     editor: TokenMetaData;
+    emojipicker: TokenMetaData;
     fieldset: TokenMetaData;
     fileinput: TokenMetaData;
     filemanager: TokenMetaData;
@@ -7423,6 +7424,377 @@ export default {
                 token: 'editor.content.border.radius',
                 variable: '--p-editor-content-border-radius',
                 description: 'Border radius of content'
+            }
+        ]
+    },
+    emojipicker: {
+        description: 'EmojiPicker Design Tokens',
+        tokens: [
+            {
+                name: 'emojipicker.root.background',
+                token: 'emojipicker.background',
+                variable: '--p-emojipicker-background',
+                description: 'Background of root'
+            },
+            {
+                name: 'emojipicker.root.borderColor',
+                token: 'emojipicker.border.color',
+                variable: '--p-emojipicker-border-color',
+                description: 'Border color of root'
+            },
+            {
+                name: 'emojipicker.root.borderRadius',
+                token: 'emojipicker.border.radius',
+                variable: '--p-emojipicker-border-radius',
+                description: 'Border radius of root'
+            },
+            {
+                name: 'emojipicker.root.color',
+                token: 'emojipicker.color',
+                variable: '--p-emojipicker-color',
+                description: 'Color of root'
+            },
+            {
+                name: 'emojipicker.root.transitionDuration',
+                token: 'emojipicker.transition.duration',
+                variable: '--p-emojipicker-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'emojipicker.focusRing.width',
+                token: 'emojipicker.focus.ring.width',
+                variable: '--p-emojipicker-focus-ring-width',
+                description: 'Focus ring width of the buttons and tabs'
+            },
+            {
+                name: 'emojipicker.focusRing.style',
+                token: 'emojipicker.focus.ring.style',
+                variable: '--p-emojipicker-focus-ring-style',
+                description: 'Focus ring style of the buttons and tabs'
+            },
+            {
+                name: 'emojipicker.focusRing.color',
+                token: 'emojipicker.focus.ring.color',
+                variable: '--p-emojipicker-focus-ring-color',
+                description: 'Focus ring color of the buttons and tabs'
+            },
+            {
+                name: 'emojipicker.focusRing.offset',
+                token: 'emojipicker.focus.ring.offset',
+                variable: '--p-emojipicker-focus-ring-offset',
+                description: 'Focus ring offset of the buttons and tabs'
+            },
+            {
+                name: 'emojipicker.focusRing.shadow',
+                token: 'emojipicker.focus.ring.shadow',
+                variable: '--p-emojipicker-focus-ring-shadow',
+                description: 'Focus ring shadow of the buttons and tabs'
+            },
+            {
+                name: 'emojipicker.header.padding',
+                token: 'emojipicker.header.padding',
+                variable: '--p-emojipicker-header-padding',
+                description: 'Padding of header'
+            },
+            {
+                name: 'emojipicker.header.gap',
+                token: 'emojipicker.header.gap',
+                variable: '--p-emojipicker-header-gap',
+                description: 'Gap of header'
+            },
+            {
+                name: 'emojipicker.header.iconColor',
+                token: 'emojipicker.header.icon.color',
+                variable: '--p-emojipicker-header-icon-color',
+                description: 'Color of the search and clear icons'
+            },
+            {
+                name: 'emojipicker.tabList.padding',
+                token: 'emojipicker.tab.list.padding',
+                variable: '--p-emojipicker-tab-list-padding',
+                description: 'Padding of tab list'
+            },
+            {
+                name: 'emojipicker.tabList.gap',
+                token: 'emojipicker.tab.list.gap',
+                variable: '--p-emojipicker-tab-list-gap',
+                description: 'Gap of tab list'
+            },
+            {
+                name: 'emojipicker.tabList.borderColor',
+                token: 'emojipicker.tab.list.border.color',
+                variable: '--p-emojipicker-tab-list-border-color',
+                description: 'Border color of tab list'
+            },
+            {
+                name: 'emojipicker.tab.size',
+                token: 'emojipicker.tab.size',
+                variable: '--p-emojipicker-tab-size',
+                description: 'Size of tab'
+            },
+            {
+                name: 'emojipicker.tab.iconSize',
+                token: 'emojipicker.tab.icon.size',
+                variable: '--p-emojipicker-tab-icon-size',
+                description: 'Icon size of tab'
+            },
+            {
+                name: 'emojipicker.tab.borderRadius',
+                token: 'emojipicker.tab.border.radius',
+                variable: '--p-emojipicker-tab-border-radius',
+                description: 'Border radius of tab'
+            },
+            {
+                name: 'emojipicker.tab.color',
+                token: 'emojipicker.tab.color',
+                variable: '--p-emojipicker-tab-color',
+                description: 'Color of tab'
+            },
+            {
+                name: 'emojipicker.tab.hoverColor',
+                token: 'emojipicker.tab.hover.color',
+                variable: '--p-emojipicker-tab-hover-color',
+                description: 'Hover color of tab'
+            },
+            {
+                name: 'emojipicker.tab.hoverBackground',
+                token: 'emojipicker.tab.hover.background',
+                variable: '--p-emojipicker-tab-hover-background',
+                description: 'Hover background of tab'
+            },
+            {
+                name: 'emojipicker.tab.selectedColor',
+                token: 'emojipicker.tab.selected.color',
+                variable: '--p-emojipicker-tab-selected-color',
+                description: 'Selected color of tab'
+            },
+            {
+                name: 'emojipicker.tab.selectedBorderColor',
+                token: 'emojipicker.tab.selected.border.color',
+                variable: '--p-emojipicker-tab-selected-border-color',
+                description: 'Selected border color of tab'
+            },
+            {
+                name: 'emojipicker.viewport.padding',
+                token: 'emojipicker.viewport.padding',
+                variable: '--p-emojipicker-viewport-padding',
+                description: 'Inline padding of viewport'
+            },
+            {
+                name: 'emojipicker.heading.height',
+                token: 'emojipicker.heading.height',
+                variable: '--p-emojipicker-heading-height',
+                description: 'Height of heading'
+            },
+            {
+                name: 'emojipicker.heading.padding',
+                token: 'emojipicker.heading.padding',
+                variable: '--p-emojipicker-heading-padding',
+                description: 'Padding of heading'
+            },
+            {
+                name: 'emojipicker.heading.fontSize',
+                token: 'emojipicker.heading.font.size',
+                variable: '--p-emojipicker-heading-font-size',
+                description: 'Font size of heading'
+            },
+            {
+                name: 'emojipicker.heading.fontWeight',
+                token: 'emojipicker.heading.font.weight',
+                variable: '--p-emojipicker-heading-font-weight',
+                description: 'Font weight of heading'
+            },
+            {
+                name: 'emojipicker.heading.color',
+                token: 'emojipicker.heading.color',
+                variable: '--p-emojipicker-heading-color',
+                description: 'Color of heading'
+            },
+            {
+                name: 'emojipicker.cell.size',
+                token: 'emojipicker.cell.size',
+                variable: '--p-emojipicker-cell-size',
+                description: 'Size of cell'
+            },
+            {
+                name: 'emojipicker.cell.borderRadius',
+                token: 'emojipicker.cell.border.radius',
+                variable: '--p-emojipicker-cell-border-radius',
+                description: 'Border radius of cell'
+            },
+            {
+                name: 'emojipicker.cell.hoverBackground',
+                token: 'emojipicker.cell.hover.background',
+                variable: '--p-emojipicker-cell-hover-background',
+                description: 'Hover background of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusBackground',
+                token: 'emojipicker.cell.focus.background',
+                variable: '--p-emojipicker-cell-focus-background',
+                description: 'Focus background of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusRing.width',
+                token: 'emojipicker.cell.focus.ring.width',
+                variable: '--p-emojipicker-cell-focus-ring-width',
+                description: 'Focus ring width of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusRing.style',
+                token: 'emojipicker.cell.focus.ring.style',
+                variable: '--p-emojipicker-cell-focus-ring-style',
+                description: 'Focus ring style of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusRing.color',
+                token: 'emojipicker.cell.focus.ring.color',
+                variable: '--p-emojipicker-cell-focus-ring-color',
+                description: 'Focus ring color of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusRing.offset',
+                token: 'emojipicker.cell.focus.ring.offset',
+                variable: '--p-emojipicker-cell-focus-ring-offset',
+                description: 'Focus ring offset of cell'
+            },
+            {
+                name: 'emojipicker.cell.focusRing.shadow',
+                token: 'emojipicker.cell.focus.ring.shadow',
+                variable: '--p-emojipicker-cell-focus-ring-shadow',
+                description: 'Focus ring shadow of cell'
+            },
+            {
+                name: 'emojipicker.emoji.size',
+                token: 'emojipicker.emoji.size',
+                variable: '--p-emojipicker-emoji-size',
+                description: 'Font size of emoji'
+            },
+            {
+                name: 'emojipicker.emoji.fontFamily',
+                token: 'emojipicker.emoji.font.family',
+                variable: '--p-emojipicker-emoji-font-family',
+                description: 'Font family of emoji'
+            },
+            {
+                name: 'emojipicker.skinTones.gap',
+                token: 'emojipicker.skin.tones.gap',
+                variable: '--p-emojipicker-skin-tones-gap',
+                description: 'Gap of skin tones'
+            },
+            {
+                name: 'emojipicker.skinTone.size',
+                token: 'emojipicker.skin.tone.size',
+                variable: '--p-emojipicker-skin-tone-size',
+                description: 'Size of skin tone'
+            },
+            {
+                name: 'emojipicker.skinTone.borderRadius',
+                token: 'emojipicker.skin.tone.border.radius',
+                variable: '--p-emojipicker-skin-tone-border-radius',
+                description: 'Border radius of skin tone'
+            },
+            {
+                name: 'emojipicker.skinTone.emojiSize',
+                token: 'emojipicker.skin.tone.emoji.size',
+                variable: '--p-emojipicker-skin-tone-emoji-size',
+                description: 'Emoji size of skin tone'
+            },
+            {
+                name: 'emojipicker.skinTone.hoverBackground',
+                token: 'emojipicker.skin.tone.hover.background',
+                variable: '--p-emojipicker-skin-tone-hover-background',
+                description: 'Hover background of skin tone'
+            },
+            {
+                name: 'emojipicker.skinTone.checkedBackground',
+                token: 'emojipicker.skin.tone.checked.background',
+                variable: '--p-emojipicker-skin-tone-checked-background',
+                description: 'Checked background of skin tone'
+            },
+            {
+                name: 'emojipicker.skinTone.checkedBorderColor',
+                token: 'emojipicker.skin.tone.checked.border.color',
+                variable: '--p-emojipicker-skin-tone-checked-border-color',
+                description: 'Checked border color of skin tone'
+            },
+            {
+                name: 'emojipicker.emptyMessage.padding',
+                token: 'emojipicker.empty.message.padding',
+                variable: '--p-emojipicker-empty-message-padding',
+                description: 'Padding of empty message'
+            },
+            {
+                name: 'emojipicker.emptyMessage.gap',
+                token: 'emojipicker.empty.message.gap',
+                variable: '--p-emojipicker-empty-message-gap',
+                description: 'Gap of empty message'
+            },
+            {
+                name: 'emojipicker.emptyMessage.color',
+                token: 'emojipicker.empty.message.color',
+                variable: '--p-emojipicker-empty-message-color',
+                description: 'Color of empty message'
+            },
+            {
+                name: 'emojipicker.preview.height',
+                token: 'emojipicker.preview.height',
+                variable: '--p-emojipicker-preview-height',
+                description: 'Min height of preview'
+            },
+            {
+                name: 'emojipicker.preview.padding',
+                token: 'emojipicker.preview.padding',
+                variable: '--p-emojipicker-preview-padding',
+                description: 'Padding of preview'
+            },
+            {
+                name: 'emojipicker.preview.gap',
+                token: 'emojipicker.preview.gap',
+                variable: '--p-emojipicker-preview-gap',
+                description: 'Gap of preview'
+            },
+            {
+                name: 'emojipicker.preview.borderColor',
+                token: 'emojipicker.preview.border.color',
+                variable: '--p-emojipicker-preview-border-color',
+                description: 'Border color of preview'
+            },
+            {
+                name: 'emojipicker.preview.emojiSize',
+                token: 'emojipicker.preview.emoji.size',
+                variable: '--p-emojipicker-preview-emoji-size',
+                description: 'Emoji size of preview'
+            },
+            {
+                name: 'emojipicker.preview.labelColor',
+                token: 'emojipicker.preview.label.color',
+                variable: '--p-emojipicker-preview-label-color',
+                description: 'Label color of preview'
+            },
+            {
+                name: 'emojipicker.preview.labelFontSize',
+                token: 'emojipicker.preview.label.font.size',
+                variable: '--p-emojipicker-preview-label-font-size',
+                description: 'Label font size of preview'
+            },
+            {
+                name: 'emojipicker.preview.labelFontWeight',
+                token: 'emojipicker.preview.label.font.weight',
+                variable: '--p-emojipicker-preview-label-font-weight',
+                description: 'Label font weight of preview'
+            },
+            {
+                name: 'emojipicker.preview.shortcodeColor',
+                token: 'emojipicker.preview.shortcode.color',
+                variable: '--p-emojipicker-preview-shortcode-color',
+                description: 'Shortcode color of preview'
+            },
+            {
+                name: 'emojipicker.preview.shortcodeFontSize',
+                token: 'emojipicker.preview.shortcode.font.size',
+                variable: '--p-emojipicker-preview-shortcode-font-size',
+                description: 'Shortcode font size of preview'
             }
         ]
     },

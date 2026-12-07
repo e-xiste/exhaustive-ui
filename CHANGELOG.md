@@ -4,6 +4,12 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **emojipicker:** new `EmojiPicker` component (`p-emoji-picker`) that shows the emojis of the system fonts by category, with category tabs, a search by name, keyword and shortcode that ignores case and accents, a skin tone selector, frequently used emojis and a preview of the focused emoji; `emojiSelect` emits the emoji, the text to insert with the skin tone, its name and its shortcodes. The emojis, in 28 languages, come from `emojibase-data`, an MIT licensed optional peer dependency imported per locale in the browser only through `provideEmojiPicker({ loader: emojibase() })` from the new `@exhaustive-ui/core/emojipicker/emojibase` entry point, or from the application with the `data` input, without dependency. Only the visible rows are drawn, the emojis the device cannot draw are hidden (`hideUnsupported`), the skin tone and the frequently used emojis are remembered in the local storage (`storageKey`, SSR safe), and the grid follows the WAI-ARIA grid pattern with arrow keys, Home, End, Page Up and Page Down, a tab list with a roving focus, a skin tone radio group and an announced number of results; texts through `labels` or the new `emojiPicker` key of the translation, `emoji` and `empty` templates. Theming through the new `emojipicker` design tokens in the four presets.
+
 ## 22.18.0 (2026-12-04)
 
 ### Features

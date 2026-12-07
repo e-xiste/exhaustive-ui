@@ -99,6 +99,10 @@ export interface Translation {
      * Texts of FormBuilder; missing keys fall back to English.
      */
     formBuilder?: { [key: string]: string };
+    /**
+     * Texts of EmojiPicker, by key of `EmojiPickerLabels` (search, frequent, skinTone, food-drink...), with {0} placeholders; missing keys fall back to the names of the dataset, then to English.
+     */
+    emojiPicker?: { [key: string]: string };
 }
 /**
  * Texts of the date range presets. `{0}` and `{1}` are replaced by the first and the last day, `{2}` by the label of the preset.
