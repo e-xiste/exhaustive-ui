@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'cookieconsent',
+        name: 'CookieConsent',
+        route: '/cookieconsent',
+        since: '22.19',
+        summary: 'A cookie banner where rejecting is as easy as accepting, preferences per purpose, consent-gated content and scripts, a revisioned proof of consent and Google consent mode v2.'
+    },
+    {
         id: 'imageeditor',
         name: 'ImageEditor',
         route: '/imageeditor',

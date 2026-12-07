@@ -533,6 +533,10 @@
                     "name": "Messages",
                     "children": [
                         {
+                            "name": "CookieConsent",
+                            "routerLink": "/cookieconsent"
+                        },
+                        {
                             "name": "Message",
                             "routerLink": "/message"
                         },

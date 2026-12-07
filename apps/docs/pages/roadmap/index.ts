@@ -127,6 +127,7 @@ export class RoadmapDemo {
                     'FileManager, a file explorer bound to your own backend through a provider, with a folder tree, details, list and grid views, drag and drop, uploads and full keyboard support',
                     'FormRenderer, schema-driven forms from plain JSON with every control inside FormField, validation, conditions, sections, columns, steps and repeatable groups',
                     'FormBuilder, a visual form editor with a palette, drag and drop or keyboard reordering, properties, conditions, steps, undo and JSON export',
+                    'CookieConsent, a consent banner where rejecting is as easy as accepting, with preferences per purpose, consent-gated content and scripts, a revisioned record and Google consent mode v2',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

@@ -4,6 +4,16 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **cookieconsent:** new `CookieConsent` component (`p-cookie-consent`, also `p-cookieconsent`) with the `CookieConsentService` and `provideCookieConsent()`, a consent banner for cookies and trackers with no dependency, no remote script and no network call. A `bar`, `box` or `modal` `layout` with three buttons of the same style and level, "Accept all", "Reject all" and "Customize", and a preferences dialog with one switch per category (none of the optional ones pre-ticked, required ones always on), expandable descriptions and a table of the services and cookies of each category. The choices are kept per category in a first-party cookie or `localStorage` with a `revision` (a new revision asks again) and `expiresInDays` (182 by default), and exposed as signals (`consent()`, `hasDecided()`, `record()` with the date, the method and an id for a proof of consent) with `acceptAll()`, `rejectAll()`, `save()`, `reset()` and `showPreferences()` to reopen them from a link. The `*pIfConsent` structural directive renders content only while its categories are granted, with an `else` template, and `<script type="text/plain" data-consent-category>` tags are made executable once granted; cookies listed by a refused category are deleted. An optional `googleConsentMode` mapping sets the Google consent mode v2 types to denied by default and updates them through `window.gtag` when it exists. `consentChange` and `firstConsent` outputs, `reopenButton`, `policyUrl`, a `message` template, texts through `labels` or the new `cookieConsent` key of the translation, and an `inline` mode for previews. The bar is a named region that never takes the focus, the box a non-modal dialog, the modal and the preferences modal dialogs that keep the focus and give it back; the saved choice is announced. Server-side rendering renders no banner. Theming through the new `cookieconsent` design tokens in the four presets.
+
+### Documentation
+
+- **cookieconsent:** documentation page with the layouts, the preferences, consent-gated content and scripts, persistence and proof of consent, Google consent mode, translations in English and French, accessibility, the API reference and the pass-through options.
+
 ## 22.18.0 (2026-12-04)
 
 ### Features

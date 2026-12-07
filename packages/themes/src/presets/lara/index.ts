@@ -21,6 +21,7 @@ import commandpalette from '@exhaustive-ui/themes/lara/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/lara/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/lara/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/lara/contextmenu';
+import cookieconsent from '@exhaustive-ui/themes/lara/cookieconsent';
 import copybutton from '@exhaustive-ui/themes/lara/copybutton';
 import dashboardgrid from '@exhaustive-ui/themes/lara/dashboardgrid';
 import datatable from '@exhaustive-ui/themes/lara/datatable';
@@ -151,6 +152,7 @@ export default {
         confirmdialog,
         confirmpopup,
         contextmenu,
+        cookieconsent,
         copybutton,
         dataview,
         dashboardgrid,

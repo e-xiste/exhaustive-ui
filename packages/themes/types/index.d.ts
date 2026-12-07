@@ -24,6 +24,7 @@ import type { CommandPaletteDesignTokens } from './commandpalette';
 import type { ConfirmDialogDesignTokens } from './confirmdialog';
 import type { ConfirmPopupDesignTokens } from './confirmpopup';
 import type { ContextMenuDesignTokens } from './contextmenu';
+import type { CookieConsentDesignTokens } from './cookieconsent';
 import type { CopyButtonDesignTokens } from './copybutton';
 import type { DashboardGridDesignTokens } from './dashboardgrid';
 import type { DataTableDesignTokens } from './datatable';
@@ -187,6 +188,7 @@ export interface ComponentsDesignTokens {
     confirmdialog?: ConfirmDialogDesignTokens;
     confirmpopup?: ConfirmPopupDesignTokens;
     contextmenu?: ContextMenuDesignTokens;
+    cookieconsent?: CookieConsentDesignTokens;
     copybutton?: CopyButtonDesignTokens;
     dashboardgrid?: DashboardGridDesignTokens;
     datatable?: DataTableDesignTokens;

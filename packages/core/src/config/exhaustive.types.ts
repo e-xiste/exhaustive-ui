@@ -19,6 +19,7 @@ import type { ColorPickerPassThrough } from '@exhaustive-ui/core/types/colorpick
 import type { CommandPalettePassThrough } from '@exhaustive-ui/core/types/commandpalette';
 import type { ConfirmDialogPassThrough } from '@exhaustive-ui/core/types/confirmdialog';
 import type { ConfirmPopupPassThrough } from '@exhaustive-ui/core/types/confirmpopup';
+import type { CookieConsentPassThrough } from '@exhaustive-ui/core/types/cookieconsent';
 import type { CopyButtonPassThrough } from '@exhaustive-ui/core/types/copybutton';
 import type { DashboardGridPassThrough } from '@exhaustive-ui/core/types/dashboardgrid';
 import type { DiagramPassThrough } from '@exhaustive-ui/core/types/diagram';
@@ -151,6 +152,7 @@ export interface GlobalPassThrough {
     commandPalette?: CommandPalettePassThrough;
     confirmDialog?: ConfirmDialogPassThrough;
     confirmPopup?: ConfirmPopupPassThrough;
+    cookieConsent?: CookieConsentPassThrough;
     copyButton?: CopyButtonPassThrough;
     dashboardGrid?: DashboardGridPassThrough;
     diagram?: DiagramPassThrough;

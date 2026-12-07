@@ -29,6 +29,7 @@ export interface Tokens {
     confirmdialog: TokenMetaData;
     confirmpopup: TokenMetaData;
     contextmenu: TokenMetaData;
+    cookieconsent: TokenMetaData;
     copybutton: TokenMetaData;
     dashboardgrid: TokenMetaData;
     datatable: TokenMetaData;
@@ -4663,6 +4664,437 @@ export default {
                 token: 'contextmenu.separator.border.color',
                 variable: '--p-contextmenu-separator-border-color',
                 description: 'Border color of separator'
+            }
+        ]
+    },
+    cookieconsent: {
+        description: 'CookieConsent Design Tokens',
+        tokens: [
+            {
+                name: 'cookieconsent.root.background',
+                token: 'cookieconsent.background',
+                variable: '--p-cookieconsent-background',
+                description: 'Background of the banner and the preferences'
+            },
+            {
+                name: 'cookieconsent.root.borderColor',
+                token: 'cookieconsent.border.color',
+                variable: '--p-cookieconsent-border-color',
+                description: 'Border color of the banner and the preferences'
+            },
+            {
+                name: 'cookieconsent.root.color',
+                token: 'cookieconsent.color',
+                variable: '--p-cookieconsent-color',
+                description: 'Text color of the banner and the preferences'
+            },
+            {
+                name: 'cookieconsent.root.borderRadius',
+                token: 'cookieconsent.border.radius',
+                variable: '--p-cookieconsent-border-radius',
+                description: 'Border radius of the box, the modal and the preferences'
+            },
+            {
+                name: 'cookieconsent.root.shadow',
+                token: 'cookieconsent.shadow',
+                variable: '--p-cookieconsent-shadow',
+                description: 'Shadow of the banner and the preferences'
+            },
+            {
+                name: 'cookieconsent.root.padding',
+                token: 'cookieconsent.padding',
+                variable: '--p-cookieconsent-padding',
+                description: 'Padding of the banner'
+            },
+            {
+                name: 'cookieconsent.root.gap',
+                token: 'cookieconsent.gap',
+                variable: '--p-cookieconsent-gap',
+                description: 'Gap between the content and the actions of the banner'
+            },
+            {
+                name: 'cookieconsent.root.transitionDuration',
+                token: 'cookieconsent.transition.duration',
+                variable: '--p-cookieconsent-transition-duration',
+                description: 'Transition duration of the buttons'
+            },
+            {
+                name: 'cookieconsent.mask.background',
+                token: 'cookieconsent.mask.background',
+                variable: '--p-cookieconsent-mask-background',
+                description: 'Background of the backdrop'
+            },
+            {
+                name: 'cookieconsent.box.width',
+                token: 'cookieconsent.box.width',
+                variable: '--p-cookieconsent-box-width',
+                description: 'Width of the box layout'
+            },
+            {
+                name: 'cookieconsent.box.margin',
+                token: 'cookieconsent.box.margin',
+                variable: '--p-cookieconsent-box-margin',
+                description: 'Distance of the box from the edges of the viewport'
+            },
+            {
+                name: 'cookieconsent.modal.width',
+                token: 'cookieconsent.modal.width',
+                variable: '--p-cookieconsent-modal-width',
+                description: 'Width of the modal layout'
+            },
+            {
+                name: 'cookieconsent.title.fontSize',
+                token: 'cookieconsent.title.font.size',
+                variable: '--p-cookieconsent-title-font-size',
+                description: 'Font size of the titles'
+            },
+            {
+                name: 'cookieconsent.title.fontWeight',
+                token: 'cookieconsent.title.font.weight',
+                variable: '--p-cookieconsent-title-font-weight',
+                description: 'Font weight of the titles'
+            },
+            {
+                name: 'cookieconsent.message.color',
+                token: 'cookieconsent.message.color',
+                variable: '--p-cookieconsent-message-color',
+                description: 'Text color of the messages'
+            },
+            {
+                name: 'cookieconsent.message.fontSize',
+                token: 'cookieconsent.message.font.size',
+                variable: '--p-cookieconsent-message-font-size',
+                description: 'Font size of the messages'
+            },
+            {
+                name: 'cookieconsent.link.color',
+                token: 'cookieconsent.link.color',
+                variable: '--p-cookieconsent-link-color',
+                description: 'Color of the privacy policy link'
+            },
+            {
+                name: 'cookieconsent.link.hoverColor',
+                token: 'cookieconsent.link.hover.color',
+                variable: '--p-cookieconsent-link-hover-color',
+                description: 'Hover color of the privacy policy link'
+            },
+            {
+                name: 'cookieconsent.button.background',
+                token: 'cookieconsent.button.background',
+                variable: '--p-cookieconsent-button-background',
+                description: 'Background of the buttons, the same for every choice'
+            },
+            {
+                name: 'cookieconsent.button.hoverBackground',
+                token: 'cookieconsent.button.hover.background',
+                variable: '--p-cookieconsent-button-hover-background',
+                description: 'Hover background of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.activeBackground',
+                token: 'cookieconsent.button.active.background',
+                variable: '--p-cookieconsent-button-active-background',
+                description: 'Active background of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.borderColor',
+                token: 'cookieconsent.button.border.color',
+                variable: '--p-cookieconsent-button-border-color',
+                description: 'Border color of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.color',
+                token: 'cookieconsent.button.color',
+                variable: '--p-cookieconsent-button-color',
+                description: 'Text color of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.borderRadius',
+                token: 'cookieconsent.button.border.radius',
+                variable: '--p-cookieconsent-button-border-radius',
+                description: 'Border radius of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.padding',
+                token: 'cookieconsent.button.padding',
+                variable: '--p-cookieconsent-button-padding',
+                description: 'Padding of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.fontWeight',
+                token: 'cookieconsent.button.font.weight',
+                variable: '--p-cookieconsent-button-font-weight',
+                description: 'Font weight of the buttons'
+            },
+            {
+                name: 'cookieconsent.button.focusRing.width',
+                token: 'cookieconsent.button.focus.ring.width',
+                variable: '--p-cookieconsent-button-focus-ring-width',
+                description: 'Focus ring width of a button'
+            },
+            {
+                name: 'cookieconsent.button.focusRing.style',
+                token: 'cookieconsent.button.focus.ring.style',
+                variable: '--p-cookieconsent-button-focus-ring-style',
+                description: 'Focus ring style of a button'
+            },
+            {
+                name: 'cookieconsent.button.focusRing.color',
+                token: 'cookieconsent.button.focus.ring.color',
+                variable: '--p-cookieconsent-button-focus-ring-color',
+                description: 'Focus ring color of a button'
+            },
+            {
+                name: 'cookieconsent.button.focusRing.offset',
+                token: 'cookieconsent.button.focus.ring.offset',
+                variable: '--p-cookieconsent-button-focus-ring-offset',
+                description: 'Focus ring offset of a button'
+            },
+            {
+                name: 'cookieconsent.button.focusRing.shadow',
+                token: 'cookieconsent.button.focus.ring.shadow',
+                variable: '--p-cookieconsent-button-focus-ring-shadow',
+                description: 'Focus ring shadow of a button'
+            },
+            {
+                name: 'cookieconsent.preferences.width',
+                token: 'cookieconsent.preferences.width',
+                variable: '--p-cookieconsent-preferences-width',
+                description: 'Width of the preferences'
+            },
+            {
+                name: 'cookieconsent.preferences.padding',
+                token: 'cookieconsent.preferences.padding',
+                variable: '--p-cookieconsent-preferences-padding',
+                description: 'Padding of the preferences'
+            },
+            {
+                name: 'cookieconsent.preferences.gap',
+                token: 'cookieconsent.preferences.gap',
+                variable: '--p-cookieconsent-preferences-gap',
+                description: 'Gap between the parts of the preferences'
+            },
+            {
+                name: 'cookieconsent.category.borderColor',
+                token: 'cookieconsent.category.border.color',
+                variable: '--p-cookieconsent-category-border-color',
+                description: 'Border color of a category'
+            },
+            {
+                name: 'cookieconsent.category.borderRadius',
+                token: 'cookieconsent.category.border.radius',
+                variable: '--p-cookieconsent-category-border-radius',
+                description: 'Border radius of a category'
+            },
+            {
+                name: 'cookieconsent.category.padding',
+                token: 'cookieconsent.category.padding',
+                variable: '--p-cookieconsent-category-padding',
+                description: 'Padding of a category'
+            },
+            {
+                name: 'cookieconsent.category.gap',
+                token: 'cookieconsent.category.gap',
+                variable: '--p-cookieconsent-category-gap',
+                description: 'Gap between the categories'
+            },
+            {
+                name: 'cookieconsent.category.toggleColor',
+                token: 'cookieconsent.category.toggle.color',
+                variable: '--p-cookieconsent-category-toggle-color',
+                description: 'Text color of the button that shows the details of a category'
+            },
+            {
+                name: 'cookieconsent.category.toggleHoverBackground',
+                token: 'cookieconsent.category.toggle.hover.background',
+                variable: '--p-cookieconsent-category-toggle-hover-background',
+                description: 'Hover background of the button that shows the details of a category'
+            },
+            {
+                name: 'cookieconsent.category.requiredColor',
+                token: 'cookieconsent.category.required.color',
+                variable: '--p-cookieconsent-category-required-color',
+                description: 'Color of the "always active" text'
+            },
+            {
+                name: 'cookieconsent.category.focusRing.width',
+                token: 'cookieconsent.category.focus.ring.width',
+                variable: '--p-cookieconsent-category-focus-ring-width',
+                description: 'Focus ring width of the details button of a category'
+            },
+            {
+                name: 'cookieconsent.category.focusRing.style',
+                token: 'cookieconsent.category.focus.ring.style',
+                variable: '--p-cookieconsent-category-focus-ring-style',
+                description: 'Focus ring style of the details button of a category'
+            },
+            {
+                name: 'cookieconsent.category.focusRing.color',
+                token: 'cookieconsent.category.focus.ring.color',
+                variable: '--p-cookieconsent-category-focus-ring-color',
+                description: 'Focus ring color of the details button of a category'
+            },
+            {
+                name: 'cookieconsent.category.focusRing.offset',
+                token: 'cookieconsent.category.focus.ring.offset',
+                variable: '--p-cookieconsent-category-focus-ring-offset',
+                description: 'Focus ring offset of the details button of a category'
+            },
+            {
+                name: 'cookieconsent.category.focusRing.shadow',
+                token: 'cookieconsent.category.focus.ring.shadow',
+                variable: '--p-cookieconsent-category-focus-ring-shadow',
+                description: 'Focus ring shadow of the details button of a category'
+            },
+            {
+                name: 'cookieconsent.table.borderColor',
+                token: 'cookieconsent.table.border.color',
+                variable: '--p-cookieconsent-table-border-color',
+                description: 'Border color of the services table'
+            },
+            {
+                name: 'cookieconsent.table.fontSize',
+                token: 'cookieconsent.table.font.size',
+                variable: '--p-cookieconsent-table-font-size',
+                description: 'Font size of the services table'
+            },
+            {
+                name: 'cookieconsent.table.cellPadding',
+                token: 'cookieconsent.table.cell.padding',
+                variable: '--p-cookieconsent-table-cell-padding',
+                description: 'Padding of the cells of the services table'
+            },
+            {
+                name: 'cookieconsent.table.headerBackground',
+                token: 'cookieconsent.table.header.background',
+                variable: '--p-cookieconsent-table-header-background',
+                description: 'Background of the header row of the services table'
+            },
+            {
+                name: 'cookieconsent.closeButton.size',
+                token: 'cookieconsent.close.button.size',
+                variable: '--p-cookieconsent-close-button-size',
+                description: 'Size of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.color',
+                token: 'cookieconsent.close.button.color',
+                variable: '--p-cookieconsent-close-button-color',
+                description: 'Color of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.hoverColor',
+                token: 'cookieconsent.close.button.hover.color',
+                variable: '--p-cookieconsent-close-button-hover-color',
+                description: 'Hover color of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.hoverBackground',
+                token: 'cookieconsent.close.button.hover.background',
+                variable: '--p-cookieconsent-close-button-hover-background',
+                description: 'Hover background of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.borderRadius',
+                token: 'cookieconsent.close.button.border.radius',
+                variable: '--p-cookieconsent-close-button-border-radius',
+                description: 'Border radius of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.focusRing.width',
+                token: 'cookieconsent.close.button.focus.ring.width',
+                variable: '--p-cookieconsent-close-button-focus-ring-width',
+                description: 'Focus ring width of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.focusRing.style',
+                token: 'cookieconsent.close.button.focus.ring.style',
+                variable: '--p-cookieconsent-close-button-focus-ring-style',
+                description: 'Focus ring style of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.focusRing.color',
+                token: 'cookieconsent.close.button.focus.ring.color',
+                variable: '--p-cookieconsent-close-button-focus-ring-color',
+                description: 'Focus ring color of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.focusRing.offset',
+                token: 'cookieconsent.close.button.focus.ring.offset',
+                variable: '--p-cookieconsent-close-button-focus-ring-offset',
+                description: 'Focus ring offset of the close button'
+            },
+            {
+                name: 'cookieconsent.closeButton.focusRing.shadow',
+                token: 'cookieconsent.close.button.focus.ring.shadow',
+                variable: '--p-cookieconsent-close-button-focus-ring-shadow',
+                description: 'Focus ring shadow of the close button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.size',
+                token: 'cookieconsent.reopen.button.size',
+                variable: '--p-cookieconsent-reopen-button-size',
+                description: 'Size of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.background',
+                token: 'cookieconsent.reopen.button.background',
+                variable: '--p-cookieconsent-reopen-button-background',
+                description: 'Background of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.hoverBackground',
+                token: 'cookieconsent.reopen.button.hover.background',
+                variable: '--p-cookieconsent-reopen-button-hover-background',
+                description: 'Hover background of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.color',
+                token: 'cookieconsent.reopen.button.color',
+                variable: '--p-cookieconsent-reopen-button-color',
+                description: 'Color of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.shadow',
+                token: 'cookieconsent.reopen.button.shadow',
+                variable: '--p-cookieconsent-reopen-button-shadow',
+                description: 'Shadow of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.margin',
+                token: 'cookieconsent.reopen.button.margin',
+                variable: '--p-cookieconsent-reopen-button-margin',
+                description: 'Distance of the reopen button from the edges'
+            },
+            {
+                name: 'cookieconsent.reopenButton.focusRing.width',
+                token: 'cookieconsent.reopen.button.focus.ring.width',
+                variable: '--p-cookieconsent-reopen-button-focus-ring-width',
+                description: 'Focus ring width of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.focusRing.style',
+                token: 'cookieconsent.reopen.button.focus.ring.style',
+                variable: '--p-cookieconsent-reopen-button-focus-ring-style',
+                description: 'Focus ring style of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.focusRing.color',
+                token: 'cookieconsent.reopen.button.focus.ring.color',
+                variable: '--p-cookieconsent-reopen-button-focus-ring-color',
+                description: 'Focus ring color of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.focusRing.offset',
+                token: 'cookieconsent.reopen.button.focus.ring.offset',
+                variable: '--p-cookieconsent-reopen-button-focus-ring-offset',
+                description: 'Focus ring offset of the reopen button'
+            },
+            {
+                name: 'cookieconsent.reopenButton.focusRing.shadow',
+                token: 'cookieconsent.reopen.button.focus.ring.shadow',
+                variable: '--p-cookieconsent-reopen-button-focus-ring-shadow',
+                description: 'Focus ring shadow of the reopen button'
             }
         ]
     },

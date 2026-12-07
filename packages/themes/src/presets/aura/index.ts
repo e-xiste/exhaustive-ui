@@ -21,6 +21,7 @@ import commandpalette from '@exhaustive-ui/themes/aura/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/aura/confirmdialog';
 import confirmpopup from '@exhaustive-ui/themes/aura/confirmpopup';
 import contextmenu from '@exhaustive-ui/themes/aura/contextmenu';
+import cookieconsent from '@exhaustive-ui/themes/aura/cookieconsent';
 import copybutton from '@exhaustive-ui/themes/aura/copybutton';
 import css from '@exhaustive-ui/themes/aura/css';
 import dashboardgrid from '@exhaustive-ui/themes/aura/dashboardgrid';
@@ -149,6 +150,7 @@ export default {
         confirmdialog,
         confirmpopup,
         contextmenu,
+        cookieconsent,
         copybutton,
         dashboardgrid,
         datatable,

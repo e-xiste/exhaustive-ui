@@ -64,6 +64,9 @@ export * as ConfirmPopupStyle from '@exhaustive-ui/styles/confirmpopup';
 // ContextMenu
 export * as ContextMenuStyle from '@exhaustive-ui/styles/contextmenu';
 
+// CookieConsent
+export * as CookieConsentStyle from '@exhaustive-ui/styles/cookieconsent';
+
 // CopyButton
 export * as CopyButtonStyle from '@exhaustive-ui/styles/copybutton';
 
