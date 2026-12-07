@@ -105,10 +105,10 @@ export const colorScheme: DiffViewerTokenSections.ColorScheme = {
             background: '{surface.50}'
         },
         added: {
-            background: 'color-mix(in srgb, {primary.500}, transparent 88%)',
-            lineNumberBackground: 'color-mix(in srgb, {primary.500}, transparent 80%)',
-            inlineBackground: 'color-mix(in srgb, {primary.500}, transparent 68%)',
-            markerColor: '{primary.700}'
+            background: 'color-mix(in srgb, {green.500}, transparent 88%)',
+            lineNumberBackground: 'color-mix(in srgb, {green.500}, transparent 80%)',
+            inlineBackground: 'color-mix(in srgb, {green.500}, transparent 68%)',
+            markerColor: '{green.700}'
         },
         removed: {
             background: 'color-mix(in srgb, {red.500}, transparent 90%)',
@@ -155,10 +155,10 @@ export const colorScheme: DiffViewerTokenSections.ColorScheme = {
             background: 'color-mix(in srgb, {surface.800}, transparent 50%)'
         },
         added: {
-            background: 'color-mix(in srgb, {primary.400}, transparent 86%)',
-            lineNumberBackground: 'color-mix(in srgb, {primary.400}, transparent 80%)',
-            inlineBackground: 'color-mix(in srgb, {primary.400}, transparent 62%)',
-            markerColor: '{primary.300}'
+            background: 'color-mix(in srgb, {green.400}, transparent 86%)',
+            lineNumberBackground: 'color-mix(in srgb, {green.400}, transparent 80%)',
+            inlineBackground: 'color-mix(in srgb, {green.400}, transparent 62%)',
+            markerColor: '{green.300}'
         },
         removed: {
             background: 'color-mix(in srgb, {red.400}, transparent 86%)',
