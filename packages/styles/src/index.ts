@@ -105,6 +105,9 @@ export * as DrawerStyle from '@exhaustive-ui/styles/drawer';
 // Editor
 export * as EditorStyle from '@exhaustive-ui/styles/editor';
 
+// EmojiPicker
+export * as EmojiPickerStyle from '@exhaustive-ui/styles/emojipicker';
+
 // Fieldset
 export * as FieldsetStyle from '@exhaustive-ui/styles/fieldset';
 

@@ -105,6 +105,8 @@ const SELECTOR_TO_MODULE = {
     'p-drawer': 'DrawerModule',
     'p-dynamic-dialog': 'DynamicDialogModule',
     'p-editor': 'EditorModule',
+    'p-emoji-picker': 'EmojiPickerModule',
+    'p-emojipicker': 'EmojiPickerModule',
     'p-fieldset': 'FieldsetModule',
     'p-file-input': 'FileInputModule',
     'p-file-manager': 'FileManagerModule',

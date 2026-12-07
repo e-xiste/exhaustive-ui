@@ -35,6 +35,7 @@ import divider from '@exhaustive-ui/themes/nora/divider';
 import dock from '@exhaustive-ui/themes/nora/dock';
 import drawer from '@exhaustive-ui/themes/nora/drawer';
 import editor from '@exhaustive-ui/themes/nora/editor';
+import emojipicker from '@exhaustive-ui/themes/nora/emojipicker';
 import fieldset from '@exhaustive-ui/themes/nora/fieldset';
 import fileinput from '@exhaustive-ui/themes/nora/fileinput';
 import filemanager from '@exhaustive-ui/themes/nora/filemanager';
@@ -164,6 +165,7 @@ export default {
         dock,
         drawer,
         editor,
+        emojipicker,
         fieldset,
         fileinput,
         filemanager,

@@ -106,6 +106,7 @@ export const routes: Routes = [
                 loadChildren: () => import('@/pages/iftalabel/routes')
             },
             { path: 'editor', loadChildren: () => import('@/pages/editor/routes') },
+            { path: 'emojipicker', loadChildren: () => import('@/pages/emojipicker/routes') },
             {
                 path: 'floatlabel',
                 loadChildren: () => import('@/pages/floatlabel/routes')
