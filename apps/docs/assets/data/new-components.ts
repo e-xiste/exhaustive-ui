@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'mediaplayer',
+        name: 'MediaPlayer',
+        route: '/mediaplayer',
+        since: '22.19',
+        summary: 'A video and audio player with accessible custom controls: seek slider with chapters, volume, speed, captions drawn above the controls, Picture-in-Picture, fullscreen and keyboard shortcuts.'
+    },
+    {
         id: 'imageeditor',
         name: 'ImageEditor',
         route: '/imageeditor',

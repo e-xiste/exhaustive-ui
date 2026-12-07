@@ -65,6 +65,7 @@ import knob from '@exhaustive-ui/themes/aura/knob';
 import listbox from '@exhaustive-ui/themes/aura/listbox';
 import map from '@exhaustive-ui/themes/aura/map';
 import markdown from '@exhaustive-ui/themes/aura/markdown';
+import mediaplayer from '@exhaustive-ui/themes/aura/mediaplayer';
 import megamenu from '@exhaustive-ui/themes/aura/megamenu';
 import mention from '@exhaustive-ui/themes/aura/mention';
 import menu from '@exhaustive-ui/themes/aura/menu';
@@ -192,6 +193,7 @@ export default {
         listbox,
         map,
         markdown,
+        mediaplayer,
         megamenu,
         mention,
         menu,

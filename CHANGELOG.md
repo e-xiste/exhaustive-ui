@@ -4,6 +4,16 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **mediaplayer:** new `MediaPlayer` component (`p-media-player`), a video and audio player with accessible custom controls and no dependency. It wraps a native video or audio element (`type`), with `src` or several `sources`, a `poster`, `autoplay`, `loop`, `preload`, `playsInline` and `crossOrigin`, and two-way `volume`, `muted` and `playbackRate`. The controls have play and pause, a seek slider with the buffered range, a time tooltip and chapter markers, the current and total time, a mute button and a volume slider, a speed menu (`playbackRates`), a captions menu with an off item, a chapters menu, Picture-in-Picture (`pictureInPicture`, experimental, shown only where the browser supports it), fullscreen and an optional `download` link; over a video they fade out during playback without activity (`autoHide`, `hideDelay`) and come back on any pointer move or key press, and `type="audio"` gives a compact bar without video area. Captions and subtitles from WebVTT `tracks` are rendered by the component, styled by the design tokens, above the controls and in fullscreen; chapters come from a chapters track or the `chapters` input. Keyboard shortcuts anywhere in the player: Space and K, the arrows (5 seconds, `seekStep`, and the volume), J and L (10 seconds, `jumpStep`), M, C, F, Home, End and 0 to 9. The sliders follow the slider pattern with the position read as a duration in `aria-valuetext`, the menus the menu button pattern, and a polite live region announces the changes of state; texts through `labels` or the new `mediaPlayer` key of the translation. Outputs `onPlay`, `onPause`, `onTimeUpdate`, `onEnded`, `onVolumeChange`, `onRateChange` and `onError`, signals for the state, the methods `play()`, `pause()`, `seek(time)`, `skip(seconds)`, `setCaptions(index)`, `toggleFullscreen()`..., and `controls`, `start` and `end` templates. SSR and zoneless safe, right-to-left aware. Theming through the new `mediaplayer` design tokens in the four presets.
+
+### Documentation
+
+- **mediaplayer:** documentation page with 10 sections, the API reference and the pass-through options, with a short test pattern video, a chord and their WebVTT captions and chapters generated for the demos.
+
 ## 22.18.0 (2026-12-04)
 
 ### Features

@@ -180,6 +180,7 @@ export const routes: Routes = [
             { path: 'kanban', loadChildren: () => import('@/pages/kanban/routes') },
             { path: 'map', loadChildren: () => import('@/pages/map/routes') },
             { path: 'markdown', loadChildren: () => import('@/pages/markdown/routes') },
+            { path: 'mediaplayer', loadChildren: () => import('@/pages/mediaplayer/routes') },
             { path: 'knob', loadChildren: () => import('@/pages/knob/routes') },
             {
                 path: 'keyfilter',

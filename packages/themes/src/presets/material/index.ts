@@ -64,6 +64,7 @@ import knob from '@exhaustive-ui/themes/material/knob';
 import listbox from '@exhaustive-ui/themes/material/listbox';
 import map from '@exhaustive-ui/themes/material/map';
 import markdown from '@exhaustive-ui/themes/material/markdown';
+import mediaplayer from '@exhaustive-ui/themes/material/mediaplayer';
 import megamenu from '@exhaustive-ui/themes/material/megamenu';
 import mention from '@exhaustive-ui/themes/material/mention';
 import menu from '@exhaustive-ui/themes/material/menu';
@@ -191,6 +192,7 @@ export default {
         listbox,
         map,
         markdown,
+        mediaplayer,
         megamenu,
         mention,
         menu,

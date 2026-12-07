@@ -64,6 +64,7 @@ import knob from '@exhaustive-ui/themes/lara/knob';
 import listbox from '@exhaustive-ui/themes/lara/listbox';
 import map from '@exhaustive-ui/themes/lara/map';
 import markdown from '@exhaustive-ui/themes/lara/markdown';
+import mediaplayer from '@exhaustive-ui/themes/lara/mediaplayer';
 import megamenu from '@exhaustive-ui/themes/lara/megamenu';
 import mention from '@exhaustive-ui/themes/lara/mention';
 import menu from '@exhaustive-ui/themes/lara/menu';
@@ -191,6 +192,7 @@ export default {
         listbox,
         map,
         markdown,
+        mediaplayer,
         megamenu,
         mention,
         menu,
