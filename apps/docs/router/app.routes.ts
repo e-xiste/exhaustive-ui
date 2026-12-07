@@ -85,6 +85,7 @@ export const routes: Routes = [
                 path: 'dataview',
                 loadChildren: () => import('@/pages/dataview/routes')
             },
+            { path: 'diffviewer', loadChildren: () => import('@/pages/diffviewer/routes') },
             { path: 'dialog', loadChildren: () => import('@/pages/dialog/routes') },
             { path: 'dock', loadChildren: () => import('@/pages/dock/routes') },
             { path: 'divider', loadChildren: () => import('@/pages/divider/routes') },

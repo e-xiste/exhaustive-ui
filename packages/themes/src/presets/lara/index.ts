@@ -31,6 +31,7 @@ import datepicker from '@exhaustive-ui/themes/lara/datepicker';
 import diagram from '@exhaustive-ui/themes/lara/diagram';
 import daterangepicker from '@exhaustive-ui/themes/lara/daterangepicker';
 import dialog from '@exhaustive-ui/themes/lara/dialog';
+import diffviewer from '@exhaustive-ui/themes/lara/diffviewer';
 import divider from '@exhaustive-ui/themes/lara/divider';
 import dock from '@exhaustive-ui/themes/lara/dock';
 import drawer from '@exhaustive-ui/themes/lara/drawer';
@@ -161,6 +162,7 @@ export default {
         dashboardgrid,
         datatable,
         dialog,
+        diffviewer,
         divider,
         dock,
         drawer,

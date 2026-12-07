@@ -327,6 +327,10 @@
                             "routerLink": "/diagram"
                         },
                         {
+                            "name": "DiffViewer",
+                            "routerLink": "/diffviewer"
+                        },
+                        {
                             "name": "JsonViewer",
                             "routerLink": "/jsonviewer"
                         },

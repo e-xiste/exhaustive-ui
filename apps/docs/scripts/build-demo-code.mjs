@@ -99,6 +99,8 @@ const SELECTOR_TO_MODULE = {
     'p-diagram': 'DiagramModule',
     'p-date-range-picker': 'DateRangePickerModule',
     'p-daterangepicker': 'DateRangePickerModule',
+    'p-diff-viewer': 'DiffViewerModule',
+    'p-diffviewer': 'DiffViewerModule',
     'p-dialog': 'DialogModule',
     'p-divider': 'DividerModule',
     'p-dock': 'DockModule',

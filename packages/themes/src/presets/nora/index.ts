@@ -31,6 +31,7 @@ import datepicker from '@exhaustive-ui/themes/nora/datepicker';
 import diagram from '@exhaustive-ui/themes/nora/diagram';
 import daterangepicker from '@exhaustive-ui/themes/nora/daterangepicker';
 import dialog from '@exhaustive-ui/themes/nora/dialog';
+import diffviewer from '@exhaustive-ui/themes/nora/diffviewer';
 import divider from '@exhaustive-ui/themes/nora/divider';
 import dock from '@exhaustive-ui/themes/nora/dock';
 import drawer from '@exhaustive-ui/themes/nora/drawer';
@@ -161,6 +162,7 @@ export default {
         dashboardgrid,
         datatable,
         dialog,
+        diffviewer,
         divider,
         dock,
         drawer,

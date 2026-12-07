@@ -130,6 +130,7 @@ export class RoadmapDemo {
                     'AnimatedNumber, a dependency-free animated number for KPIs and prices: digits that roll to the new value or a count-up, Intl formatting for currencies, percents and compact numbers, and a screen reader text that always holds the final value',
                     'CookieConsent, a consent banner where rejecting is as easy as accepting, with preferences per purpose, consent-gated content and scripts, a revisioned record and Google consent mode v2',
                     'EmojiPicker, a new emoji picker with categories, a localized search, skin tones, frequently used emojis and a preview, in a keyboard accessible grid fed by emojibase-data, an optional dependency, or your own data',
+                    'DiffViewer, a dependency-free text and code diff with split and unified views, word highlights, collapsed regions, a JSON mode and an accept or reject review of AI suggestions',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',
                     'Feedback and bug reports on 22.0.0',

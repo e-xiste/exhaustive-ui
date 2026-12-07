@@ -24,6 +24,11 @@ export const NEW_COMPONENTS: NewComponent[] = [
         route: '/emojipicker',
         since: '22.19',
         summary: 'Native emojis by category with a localized search, skin tones, frequently used emojis and a preview, in a keyboard accessible grid that draws only the visible rows.'
+        id: 'diffviewer',
+        name: 'DiffViewer',
+        route: '/diffviewer',
+        since: '22.19',
+        summary: 'Compare two texts side by side or unified, with word highlights, collapsed unchanged lines, JSON mode, syntax highlighting and an accept or reject review of AI suggestions.'
     },
     {
         id: 'imageeditor',
