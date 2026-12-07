@@ -53,6 +53,7 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 ## Components
 
 - [Accordion](https://exhaustive-ui.com/llms/cards/accordion.md): Accordion groups a collection of contents in tabs.
+- [AnimatedNumber](https://exhaustive-ui.com/llms/cards/animatednumber.md): AnimatedNumber displays a number formatted with Intl.NumberFormat and animates its changes: each digit rolls to its new value, or the value counts up.
 - [Animate On Scroll](https://exhaustive-ui.com/llms/cards/animateonscroll.md): AnimateOnScroll is used to apply animations to elements when entering or leaving the viewport during scrolling.
 - [AutoComplete](https://exhaustive-ui.com/llms/cards/autocomplete.md): AutoComplete is an input component that provides real-time suggestions when being typed.
 - [AutoFocus](https://exhaustive-ui.com/llms/cards/autofocus.md): AutoFocus manages focus on focusable element on load.
@@ -62,6 +63,7 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [BlockUI](https://exhaustive-ui.com/llms/cards/blockui.md): BlockUI can either block other components or the whole page.
 - [Breadcrumb](https://exhaustive-ui.com/llms/cards/breadcrumb.md): Breadcrumb provides contextual information about page hierarchy.
 - [Button](https://exhaustive-ui.com/llms/cards/button.md): Button is an extension to standard button element with icons and theming.
+- [Calendar Heatmap](https://exhaustive-ui.com/llms/cards/calendarheatmap.md): CalendarHeatmap shows a value per day over a year or a range of dates in columns of weeks, like a contribution graph, with color levels from the primary palette, localized month and day labels, tooltips and a legend.
 - [Card](https://exhaustive-ui.com/llms/cards/card.md): Card is a flexible container component.
 - [Carousel](https://exhaustive-ui.com/llms/cards/carousel.md): Carousel is a content slider featuring various customization options.
 - [CascadeSelect](https://exhaustive-ui.com/llms/cards/cascadeselect.md): CascadeSelect displays a nested structure of options.
@@ -75,6 +77,7 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [ConfirmDialog](https://exhaustive-ui.com/llms/cards/confirmdialog.md): ConfirmDialog is backed by a service utilizing Observables to display confirmation windows easily that can be shared by multiple actions on the same component.
 - [ConfirmPopup](https://exhaustive-ui.com/llms/cards/confirmpopup.md): ConfirmPopup displays a confirmation overlay displayed relatively to its target.
 - [ContextMenu](https://exhaustive-ui.com/llms/cards/contextmenu.md): ContextMenu displays an overlay menu on right click of its target.
+- [CookieConsent](https://exhaustive-ui.com/llms/cards/cookieconsent.md): CookieConsent asks visitors for their consent per purpose with a banner where rejecting is as easy as accepting, a preferences dialog with a switch per category, content and scripts that wait for the consent, a revisioned proof of consent and the Google consent mode v2.
 - [CopyButton](https://exhaustive-ui.com/llms/cards/copybutton.md): CopyButton copies a value, the result of an async function or the text of an input or a code block to the clipboard, with an optional HTML version for a rich copy.
 - [Dashboard Grid](https://exhaustive-ui.com/llms/cards/dashboardgrid.md): DashboardGrid lays out tiles on a grid.
 - [DataView](https://exhaustive-ui.com/llms/cards/dataview.md): DataView displays data in grid grid-cols-12 gap-4 or list layout with pagination and sorting features.
@@ -82,12 +85,14 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [DateRangePicker](https://exhaustive-ui.com/llms/cards/daterangepicker.md): Deprecated, use DatePicker with presets.
 - [Diagram](https://exhaustive-ui.com/llms/cards/diagram.md): Diagram is a node-based flow editor for workflows, automations and pipelines: nodes drawn by your templates, connected by edges on a canvas that pans and zooms.
 - [Dialog](https://exhaustive-ui.com/llms/cards/dialog.md): Dialog is a container to display content in an overlay window.
+- [DiffViewer](https://exhaustive-ui.com/llms/cards/diffviewer.md): DiffViewer compares two texts line by line, side by side or in one column, with the changed words highlighted, collapsed unchanged regions, a JSON mode, optional syntax highlighting and a review mode to accept or reject each change of an AI suggestion.
 - [Divider](https://exhaustive-ui.com/llms/cards/divider.md): Divider is used to separate contents.
 - [Dock](https://exhaustive-ui.com/llms/cards/dock.md): Dock is a navigation component consisting of menuitems.
 - [Drag and Drop](https://exhaustive-ui.com/llms/cards/dragdrop.md): pDraggable and pDroppable directives apply drag-drop behaviors to any element.
 - [Drawer](https://exhaustive-ui.com/llms/cards/drawer.md): Drawer is a container component displayed as an overlay.
 - [Dynamic Dialog](https://exhaustive-ui.com/llms/cards/dynamicdialog.md): Dialogs can be created dynamically with any component as the content using a DialogService.
 - [Editor](https://exhaustive-ui.com/llms/cards/editor.md): Editor is rich text editor component based on Quill.
+- [EmojiPicker](https://exhaustive-ui.com/llms/cards/emojipicker.md): EmojiPicker shows native emojis by category in a keyboard accessible grid, with a localized search by name, keyword and shortcode, skin tones, frequently used emojis and a preview.
 - [Fieldset](https://exhaustive-ui.com/llms/cards/fieldset.md): Fieldset is a grouping component with a content toggle feature.
 - [FileInput](https://exhaustive-ui.com/llms/cards/fileinput.md): FileInput selects files by drag and drop, paste or the file picker, validates each file and uploads it with its own progress.
 - [FileManager](https://exhaustive-ui.com/llms/cards/filemanager.md): FileManager is a file explorer bound to your own backend through a provider: a toolbar, a breadcrumb, a tree of the folders, the content in a details, list or grid view, a details pane and a status bar.
@@ -101,6 +106,7 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [FormRenderer](https://exhaustive-ui.com/llms/cards/formrenderer.md): FormRenderer builds a form from a plain JSON schema: every control of the library inside a FormField, validation with built-in and custom validators, declarative conditions, sections, columns, steps and repeatable groups, on top of Reactive Forms.
 - [Gallery](https://exhaustive-ui.com/llms/cards/galleria.md): Galleria is an advanced content gallery component.
 - [Gauge](https://exhaustive-ui.com/llms/cards/gauge.md): Gauge displays a value on a scale as an arc, a dial with a needle or a linear bar, with colored ranges, ticks and labels, a center template and smooth transitions.
+- [Heatmap](https://exhaustive-ui.com/llms/cards/heatmap.md): Heatmap shows a value per cell of a matrix of x and y categories with a sequential or diverging color scale, a legend, values and tooltips.
 - [IconField](https://exhaustive-ui.com/llms/cards/iconfield.md): IconField wraps an input and an icon.
 - [Ifta Label](https://exhaustive-ui.com/llms/cards/iftalabel.md): IftaLabel is used to create infield top aligned labels.
 - [Image](https://exhaustive-ui.com/llms/cards/image.md): Displays an image with preview and tranformation options.
@@ -123,6 +129,7 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [Listbox](https://exhaustive-ui.com/llms/cards/listbox.md): Listbox is used to select one or more values from a list of items.
 - [Map](https://exhaustive-ui.com/llms/cards/map.md): Map shows places on an interactive OpenStreetMap map, with popups rendered by Angular, two-way center and zoom, and a list of the places as its accessible alternative.
 - [Markdown](https://exhaustive-ui.com/llms/cards/markdown.md): Markdown renders GitHub flavoured Markdown, from a static text or an AI answer streamed token by token: tables, task lists, highlighted code blocks with a copy button and line numbers, heading anchors and a table of contents.
+- [MediaPlayer](https://exhaustive-ui.com/llms/cards/mediaplayer.md): MediaPlayer plays a video or an audio file with accessible custom controls: a seek slider with the buffered range and chapter markers, volume, playback speed, captions rendered by the component, Picture-in-Picture, fullscreen and keyboard shortcuts.
 - [MegaMenu](https://exhaustive-ui.com/llms/cards/megamenu.md): MegaMenu is navigation component that displays submenus together.
 - [Mention](https://exhaustive-ui.com/llms/cards/mention.md): Mention suggests users, tags or commands while a trigger such as @ or # is typed in a textarea or an input, and inserts the chosen suggestion in the text.
 - [Menu](https://exhaustive-ui.com/llms/cards/menu.md): Menu is a navigation / command component that supports dynamic and static positioning.
@@ -182,5 +189,6 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [Tooltip](https://exhaustive-ui.com/llms/cards/tooltip.md): Tooltip directive provides advisory information for a component.
 - [Tour](https://exhaustive-ui.com/llms/cards/tour.md): Tour guides the user through the interface, one step at a time: a spotlight highlights an element and a card next to it explains it, with a step counter and back and next buttons.
 - [Tree](https://exhaustive-ui.com/llms/cards/tree.md): Tree is used to display hierarchical data.
+- [Treemap](https://exhaustive-ui.com/llms/cards/treemap.md): Treemap displays a hierarchy as nested rectangles whose areas are proportional to their values, with drill down and a breadcrumb, colors by group or by value, labels that fit, a tooltip and templates.
 - [TreeSelect](https://exhaustive-ui.com/llms/cards/treeselect.md): TreeSelect is a form component to choose from hierarchical data.
 - [TreeTable](https://exhaustive-ui.com/llms/cards/treetable.md): TreeTable is used to display hierarchical data in tabular format.
