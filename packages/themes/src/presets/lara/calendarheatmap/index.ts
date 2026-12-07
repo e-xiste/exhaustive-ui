@@ -60,7 +60,7 @@ export const colorScheme: CalendarHeatmapTokenSections.ColorScheme = {
             hoverBorderColor: '{surface.0}'
         },
         scale: {
-            lowColor: '{primary.900}',
+            lowColor: '{primary.700}',
             highColor: '{primary.200}'
         },
         tooltip: {

@@ -1,21 +1,18 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal, viewChildren } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChildren } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { AnimatedNumber, AnimatedNumberFormat } from '@exhaustive-ui/core/animatednumber';
 import { Button } from '@exhaustive-ui/core/button';
-import { ChatMessage, ChatModule, ChatSendEvent } from '@exhaustive-ui/core/chat';
-import { DiagramEdge, DiagramModule, DiagramNode } from '@exhaustive-ui/core/diagram';
+import { CalendarHeatmap, CalendarHeatmapDatum } from '@exhaustive-ui/core/calendarheatmap';
+import { DiffViewer } from '@exhaustive-ui/core/diffviewer';
+import { EmojiPicker, EmojiPickerLoader, EmojiPickerSelectEvent } from '@exhaustive-ui/core/emojipicker';
 import { createMemoryFileProvider, FileManagerModule } from '@exhaustive-ui/core/filemanager';
 import { FormRendererModule, FormRendererValue, FormSchema } from '@exhaustive-ui/core/formrenderer';
-import { fakeAIAssistAdapter } from '@exhaustive-ui/core/aiassist';
-import { SmartTextareaModule } from '@exhaustive-ui/core/smarttextarea';
-import { GaugeModule, GaugeRange } from '@exhaustive-ui/core/gauge';
-import { KanbanColumn, KanbanModule } from '@exhaustive-ui/core/kanban';
-import { SchedulerEvent, SchedulerEventChangeEvent, SchedulerModule } from '@exhaustive-ui/core/scheduler';
-import { chevronLeft, chevronRight } from '@exhaustive-ui/icons/round';
+import { MediaPlayer, MediaPlayerSource, MediaPlayerTrack } from '@exhaustive-ui/core/mediaplayer';
+import { Treemap, TreemapNode } from '@exhaustive-ui/core/treemap';
 import { HomeCodeCard } from './codecard.component';
 import { NEW_COMPONENTS, NewComponent } from './newcomponents.data';
 
-type ShowcaseId = 'filemanager' | 'formrenderer' | 'smarttextarea' | 'diagram' | 'gauge' | 'kanban' | 'scheduler' | 'chat';
+type ShowcaseId = 'diffviewer' | 'mediaplayer' | 'emojipicker' | 'treemap' | 'calendarheatmap' | 'animatednumber' | 'filemanager' | 'formrenderer';
 
 interface Snippet {
     fileName: string;
@@ -30,10 +27,10 @@ interface ShowcaseTab {
     snippets: Snippet[];
 }
 
-interface ReleaseCard {
-    id: number;
+interface Kpi {
     title: string;
-    tag: string;
+    format: AnimatedNumberFormat;
+    suffix?: string;
 }
 
 const component = (id: string): NewComponent => {
@@ -44,6 +41,165 @@ const component = (id: string): NewComponent => {
 
 /** The tabs of the showcase, with the snippets of their right column: written against the real inputs and outputs. */
 const TABS: ShowcaseTab[] = [
+    {
+        id: 'diffviewer',
+        component: component('diffviewer'),
+        description: 'Two versions of a text side by side or unified, with the changed words highlighted and the unchanged lines collapsed. In review mode, each change can be accepted or rejected, for example the edits of a model.',
+        snippets: [
+            {
+                fileName: 'review.component.html',
+                language: 'html',
+                code: `<p-diff-viewer
+  [oldValue]="draft"
+  [newValue]="suggestion"
+  review
+  oldTitle="Before"
+  newTitle="After"
+  (hunkAccept)="onHunkAccept($event)"
+  (resultChange)="result.set($event)"
+/>`
+            },
+            {
+                fileName: 'review.component.ts',
+                language: 'ts',
+                code: `// Accepted changes are applied, the others keep the old text.
+onHunkAccept(event: DiffViewerHunkEvent) {
+  console.log(\`Change \${event.index + 1} accepted\`);
+}`
+            }
+        ]
+    },
+    {
+        id: 'mediaplayer',
+        component: component('mediaplayer'),
+        description: 'A video and audio player with its own controls on top of the native element: seek bar, volume, speed, captions, Picture-in-Picture and fullscreen, all reachable from the keyboard.',
+        snippets: [
+            {
+                fileName: 'tutorial.component.html',
+                language: 'html',
+                code: `<p-media-player
+  [sources]="sources"
+  [tracks]="tracks"
+  poster="/media/poster.jpg"
+  ariaLabel="Tutorial"
+/>`
+            },
+            {
+                fileName: 'tutorial.component.ts',
+                language: 'ts',
+                code: `sources: MediaPlayerSource[] = [
+  { src: '/media/tutorial.webm', type: 'video/webm' },
+  { src: '/media/tutorial.mp4', type: 'video/mp4' }
+];
+tracks: MediaPlayerTrack[] = [
+  { kind: 'captions', src: '/media/en.vtt', srclang: 'en',
+    label: 'English', default: true }
+];`
+            }
+        ]
+    },
+    {
+        id: 'emojipicker',
+        component: component('emojipicker'),
+        description: 'Native emojis by category, with a search by name and shortcode, skin tones and the emojis used most. The data is loaded per locale only when a picker is shown.',
+        snippets: [
+            {
+                fileName: 'reactions.component.html',
+                language: 'html',
+                code: `<p-emoji-picker
+  [columns]="8"
+  (emojiSelect)="react($event.unicode)"
+/>`
+            },
+            {
+                fileName: 'app.config.ts',
+                language: 'ts',
+                code: `// emojibase-data, imported per locale in the browser.
+providers: [
+  provideEmojiPicker({ loader: emojibase() })
+]`
+            }
+        ]
+    },
+    {
+        id: 'treemap',
+        component: component('treemap'),
+        description: 'A hierarchy drawn as nested rectangles sized by value. Click a group to drill down, and use the breadcrumb or the keyboard to move back up.',
+        snippets: [
+            {
+                fileName: 'disk.component.html',
+                language: 'html',
+                code: `<p-treemap
+  [value]="folders"
+  [valueFormatter]="megabytes"
+  ariaLabel="Disk usage"
+  (drill)="path = $event.path"
+/>`
+            },
+            {
+                fileName: 'disk.component.ts',
+                language: 'ts',
+                code: `folders: TreemapNode[] = [
+  { label: 'src', children: [
+    { label: 'app', value: 9.2 },
+    { label: 'assets', value: 18.5 }
+  ] },
+  { label: 'dist', value: 28.4 }
+];`
+            }
+        ]
+    },
+    {
+        id: 'calendarheatmap',
+        component: component('calendarheatmap'),
+        description: 'One value per day over a year, in columns of weeks, with month and day labels in the language of the page. Each day has a tooltip, and the arrow keys move from day to day.',
+        snippets: [
+            {
+                fileName: 'activity.component.html',
+                language: 'html',
+                code: `<p-calendar-heatmap
+  [data]="commits"
+  [year]="2026"
+  [valueFormatter]="format"
+  (dayClick)="open($event.day.date)"
+/>`
+            },
+            {
+                fileName: 'activity.component.ts',
+                language: 'ts',
+                code: `commits: CalendarHeatmapDatum[] = [
+  { date: '2026-03-02', value: 4 },
+  { date: '2026-03-03', value: 9 }
+];
+format = (value: number) => \`\${value} commits\`;`
+            }
+        ]
+    },
+    {
+        id: 'animatednumber',
+        component: component('animatednumber'),
+        description: 'Numbers that roll digit by digit or count up when their value changes, formatted with Intl. With reduced motion, the new value is shown at once.',
+        snippets: [
+            {
+                fileName: 'kpi.component.html',
+                language: 'html',
+                code: `<p-animated-number
+  [value]="revenue()"
+  [format]="{ style: 'currency', currency: 'EUR' }"
+  locale="en-US"
+/>`
+            },
+            {
+                fileName: 'kpi.component.ts',
+                language: 'ts',
+                code: `// Set the signal: the digits roll to the new value.
+revenue = signal(48_200);
+refresh() {
+  this.revenue.set(52_940);
+}`
+            }
+        ]
+    },
     {
         id: 'filemanager',
         component: component('filemanager'),
@@ -95,183 +251,14 @@ provider: FileManagerProvider = {
 };`
             }
         ]
-    },
-    {
-        id: 'smarttextarea',
-        component: component('smarttextarea'),
-        description: 'Sentence completion as ghost text, accepted with Tab. Plug any model through your own endpoint: no key in the browser. Here, answers are written in advance: type "Thank you" or "Let me know".',
-        snippets: [
-            {
-                fileName: 'reply.component.html',
-                language: 'html',
-                code: `<p-smart-textarea
-  [(ngModel)]="reply"
-  [adapter]="adapter"
-  role="Support agent"
-/>`
-            },
-            {
-                fileName: 'reply.component.ts',
-                language: 'ts',
-                code: `// Any model, through your own backend.
-adapter: AIAssistAdapter = {
-  complete: (request) => this.http.post<string>('/api/complete', request)
-};`
-            }
-        ]
-    },
-    {
-        id: 'diagram',
-        component: component('diagram'),
-        description: 'Node-based editors and flowcharts: drag the nodes, connect their handles, pan and zoom. Any Angular template draws a node, and the whole graph is two models you can save as JSON.',
-        snippets: [
-            {
-                fileName: 'pipeline.component.html',
-                language: 'html',
-                code: `<p-diagram
-  [(nodes)]="nodes"
-  [(edges)]="edges"
-  fitViewOnInit
-  (onConnect)="check($event)"
-/>`
-            },
-            {
-                fileName: 'pipeline.component.ts',
-                language: 'ts',
-                code: `nodes: DiagramNode[] = [
-  { id: 'build', position: { x: 0, y: 60 }, data: { label: 'Build' } },
-  { id: 'publish', position: { x: 440, y: 60 }, data: { label: 'Publish' } }
-];
-edges: DiagramEdge[] = [{ id: 'b-p', source: 'build', target: 'publish' }];`
-            }
-        ]
-    },
-    {
-        id: 'gauge',
-        component: component('gauge'),
-        description: 'Arc, radial and linear gauges drawn in SVG, with colored ranges, a scale and an animated value. Screen readers get a meter with its value in words.',
-        snippets: [
-            {
-                fileName: 'health.component.html',
-                language: 'html',
-                code: `<p-gauge
-  [value]="coverage()"
-  [ranges]="ranges"
-  label="Test coverage"
-/>
-<p-gauge type="radial" [value]="budget()" />
-<p-gauge type="linear" [value]="issues()" />`
-            },
-            {
-                fileName: 'health.component.ts',
-                language: 'ts',
-                code: `ranges: GaugeRange[] = [
-  { from: 0, to: 60, severity: 'danger', label: 'Low' },
-  { from: 60, to: 80, severity: 'warn', label: 'Fair' },
-  { from: 80, to: 100, label: 'Good',
-    color: 'var(--p-primary-color)' }
-];`
-            }
-        ]
-    },
-    {
-        id: 'kanban',
-        component: component('kanban'),
-        description: 'A task board people can drag with a mouse, a finger or the keyboard. Columns, limits and drop rules are inputs; the board is a model you keep in a signal.',
-        snippets: [
-            {
-                fileName: 'board.component.html',
-                language: 'html',
-                code: `<p-kanban
-  [(columns)]="columns"
-  dataKey="id"
-  itemLabel="title"
-  (onCardMove)="save($event)"
-/>`
-            },
-            {
-                fileName: 'board.component.ts',
-                language: 'ts',
-                code: `// The board is a model: moving a card updates the signal.
-columns = signal<KanbanColumn<Task>[]>([
-  { id: 'todo', title: 'To do', items: todo },
-  { id: 'doing', title: 'In progress', items: [], limit: 3 },
-  { id: 'done', title: 'Done', items: [] }
-]);`
-            }
-        ]
-    },
-    {
-        id: 'scheduler',
-        component: component('scheduler'),
-        description: 'Month, week, day and agenda views with drag and drop, written from scratch: no calendar library underneath and nothing to pay for.',
-        snippets: [
-            {
-                fileName: 'planning.component.html',
-                language: 'html',
-                code: `<p-scheduler
-  [events]="events()"
-  [(view)]="view"
-  [showWeekends]="false"
-  editable
-  (onEventChange)="move($event)"
-/>`
-            },
-            {
-                fileName: 'planning.component.ts',
-                language: 'ts',
-                code: `view = signal<SchedulerView>('week');
-events = signal<SchedulerEvent[]>([
-  { id: 1, title: 'Ship 22.14', start: wed10, end: wed12 }
-]);`
-            }
-        ]
-    },
-    {
-        id: 'chat',
-        component: component('chat'),
-        description: 'An AI conversation UI for any model or backend: streamed Markdown answers, a stop button, attachments and message actions, announced to screen readers.',
-        snippets: [
-            {
-                fileName: 'assistant.component.html',
-                language: 'html',
-                code: `<p-chat
-  [messages]="messages()"
-  [generating]="streaming()"
-  allowAttachments
-  (send)="ask($event)"
-  (stop)="abort()"
-/>`
-            },
-            {
-                fileName: 'assistant.component.ts',
-                language: 'ts',
-                code: `// Plug any model: append the tokens as they stream.
-messages = signal<ChatMessage[]>([]);
-streaming = signal(false);`
-            }
-        ]
     }
 ];
-
-const ANSWERS: { keywords: string[]; text: string }[] = [
-    {
-        keywords: ['left', 'block', 'todo', 'remain', 'status'],
-        text: 'One blocker is left before **22.14.0**: the `worker` still runs 22.13.4, and its export queue needs a migration. The build and the end-to-end suite are green.'
-    },
-    {
-        keywords: ['when', 'date', 'ship', 'publish', 'day'],
-        text: 'The **go / no-go** is on Thursday at 15:00, and **22.14.0** is published on Friday at 11:00 if it is a go.'
-    }
-];
-
-const FALLBACK_ANSWER = 'I only know about **Release 22.14**: ask me what is left or when it ships. My answers are written in advance, with no network.';
 
 /** "New in the library": a tab per recent component, with a live demo and the code it takes. */
 @Component({
     selector: 'showcase-section',
     standalone: true,
-    imports: [FormsModule, RouterModule, Button, ChatModule, DiagramModule, FileManagerModule, FormRendererModule, GaugeModule, KanbanModule, SmartTextareaModule, SchedulerModule, HomeCodeCard],
+    imports: [RouterModule, AnimatedNumber, Button, CalendarHeatmap, DiffViewer, EmojiPicker, FileManagerModule, FormRendererModule, MediaPlayer, Treemap, HomeCodeCard],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <section class="home-section home-showcase" aria-labelledby="showcase-title">
@@ -311,6 +298,67 @@ const FALLBACK_ANSWER = 'I only know about **Release 22.14**: ask me what is lef
                             @defer (on viewport) {
                                 <div class="home-showcase-demo">
                                     @switch (tab.id) {
+                                        @case ('diffviewer') {
+                                            <p-diff-viewer
+                                                [oldValue]="diffBefore"
+                                                [newValue]="diffAfter"
+                                                review
+                                                oldTitle="Before"
+                                                newTitle="After"
+                                                [contextLines]="1"
+                                                ariaLabel="Changes to profile.ts"
+                                                (hunkAccept)="diffStatus.set('Change ' + ($event.index + 1) + ' accepted')"
+                                                (hunkReject)="diffStatus.set('Change ' + ($event.index + 1) + ' rejected')"
+                                            />
+                                            <p class="home-showcase-status" aria-live="polite">{{ diffStatus() }}</p>
+                                        }
+                                        @case ('mediaplayer') {
+                                            <div class="flex h-full items-center">
+                                                <p-media-player class="w-full" [sources]="videoSources" [tracks]="videoTracks" poster="/demo/media/poster.jpg" ariaLabel="Test pattern clip with captions" />
+                                            </div>
+                                        }
+                                        @case ('emojipicker') {
+                                            <div class="flex h-full flex-wrap items-start justify-center gap-6">
+                                                <p-emoji-picker [loader]="emojiLoader" [columns]="8" scrollHeight="14rem" ariaLabel="Emojis" (emojiSelect)="emoji.set($event)" />
+                                                <div class="hidden min-w-32 flex-col gap-2 pt-2 sm:flex" aria-live="polite">
+                                                    @if (emoji(); as choice) {
+                                                        <span class="text-5xl leading-none">{{ choice.unicode }}</span>
+                                                        <span class="text-sm">{{ choice.label }}</span>
+                                                    } @else {
+                                                        <span class="home-showcase-status">Choose an emoji</span>
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+                                        @case ('treemap') {
+                                            <p-treemap [value]="folders" [valueFormatter]="megabytes" height="320px" ariaLabel="Disk usage of a project" />
+                                        }
+                                        @case ('calendarheatmap') {
+                                            <div class="flex h-full flex-col justify-center gap-6">
+                                                <p-calendar-heatmap [data]="commits" [year]="2026" [cellSize]="7" [cellGap]="2" [valueFormatter]="commitFormat" locale="en-US" ariaLabel="Commits in 2026" />
+                                                <ul class="home-showcase-kpis home-showcase-kpis-3">
+                                                    @for (stat of commitStats; track stat.label) {
+                                                        <li>
+                                                            <span class="home-showcase-status">{{ stat.label }}</span>
+                                                            <span class="text-2xl font-semibold">{{ stat.value }}</span>
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            </div>
+                                        }
+                                        @case ('animatednumber') {
+                                            <div class="flex h-full flex-col justify-center gap-6">
+                                                <ul class="home-showcase-kpis">
+                                                    @for (kpi of kpis; track kpi.title; let index = $index) {
+                                                        <li>
+                                                            <span class="home-showcase-status">{{ kpi.title }}</span>
+                                                            <p-animated-number [value]="kpiValues()[index]" [format]="kpi.format" [suffix]="kpi.suffix" locale="en-US" class="text-3xl font-semibold" />
+                                                        </li>
+                                                    }
+                                                </ul>
+                                                <p-button class="self-center" label="Next month" severity="secondary" [outlined]="true" (onClick)="nextMonth()" />
+                                            </div>
+                                        }
                                         @case ('filemanager') {
                                             <p-file-manager class="block h-full" style="height: 100%" [provider]="files" [(path)]="filePath" ariaLabel="Release files" />
                                         }
@@ -319,62 +367,6 @@ const FALLBACK_ANSWER = 'I only know about **Release 22.14**: ask me what is lef
                                             @if (formSent()) {
                                                 <p class="home-showcase-status" aria-live="polite">Sent: {{ formValue.email }}</p>
                                             }
-                                        }
-                                        @case ('smarttextarea') {
-                                            <div class="flex flex-col gap-2">
-                                                <label for="home-reply" class="text-sm font-medium">Reply to the customer</label>
-                                                <p-smart-textarea inputId="home-reply" [(ngModel)]="reply" [adapter]="replyAdapter" [rows]="6" fluid />
-                                            </div>
-                                        }
-                                        @case ('diagram') {
-                                            <p-diagram class="block h-full" [(nodes)]="nodes" [(edges)]="edges" fitViewOnInit ariaLabel="Release pipeline" />
-                                        }
-                                        @case ('gauge') {
-                                            <div class="flex h-full flex-col justify-center gap-8 px-2">
-                                                <div class="flex flex-wrap items-end justify-center gap-6">
-                                                    <p-gauge [value]="86" label="Test coverage" [ranges]="coverageRanges" [valueFormatter]="percent" size="160px" />
-                                                    <p-gauge type="radial" [value]="64" label="Bundle budget" [valueFormatter]="percent" size="140px" />
-                                                </div>
-                                                <p-gauge type="linear" [value]="12" [max]="40" label="Open issues" />
-                                            </div>
-                                        }
-                                        @case ('kanban') {
-                                            <p-kanban class="block h-full" [(columns)]="columns" dataKey="id" scrollHeight="100%" ariaLabel="Release board" [dt]="kanbanTokens">
-                                                <ng-template #card let-card>
-                                                    <span class="flex flex-col gap-1 text-left">
-                                                        <span class="text-sm font-medium leading-snug">{{ card.title }}</span>
-                                                        <span class="text-xs text-muted-color">{{ card.tag }}</span>
-                                                    </span>
-                                                </ng-template>
-                                            </p-kanban>
-                                        }
-                                        @case ('scheduler') {
-                                            <p-scheduler
-                                                class="block h-full"
-                                                [events]="events()"
-                                                view="week"
-                                                [views]="['week', 'day', 'agenda']"
-                                                [showWeekends]="false"
-                                                [dayStartHour]="8"
-                                                [dayEndHour]="19"
-                                                [scrollToHour]="9"
-                                                scrollHeight="232px"
-                                                editable
-                                                (onEventChange)="moveEvent($event)"
-                                                ariaLabel="Release week"
-                                            >
-                                                <ng-template #header let-title let-prev="prev" let-next="next" let-today="today">
-                                                    <div class="flex items-center gap-1 px-2 py-1">
-                                                        <span class="flex-1 truncate text-sm font-medium px-1">{{ title }}</span>
-                                                        <p-button [icon]="chevronLeft" severity="secondary" text size="small" ariaLabel="Previous week" (onClick)="prev()" />
-                                                        <p-button label="Today" severity="secondary" text size="small" (onClick)="today()" />
-                                                        <p-button [icon]="chevronRight" severity="secondary" text size="small" ariaLabel="Next week" (onClick)="next()" />
-                                                    </div>
-                                                </ng-template>
-                                            </p-scheduler>
-                                        }
-                                        @case ('chat') {
-                                            <p-chat class="h-full" [messages]="chatMessages()" [generating]="chatGenerating()" [suggestions]="chatSuggestions" placeholder="Ask about Release 22.14" (send)="sendChat($event)" (stop)="stopChat()" />
                                         }
                                     }
                                 </div>
@@ -401,7 +393,7 @@ export class ShowcaseSection {
 
     readonly total = NEW_COMPONENTS.length;
 
-    readonly active = signal<ShowcaseId>('filemanager');
+    readonly active = signal<ShowcaseId>('diffviewer');
 
     readonly filePath = signal('/');
 
@@ -442,92 +434,96 @@ export class ShowcaseSection {
 
     readonly formSent = signal(false);
 
-    reply = '';
+    readonly diffBefore = `import { load } from './api';
 
-    readonly replyAdapter = fakeAIAssistAdapter({
-        latency: 150,
-        respond: ({ text }) => {
-            const endings: [RegExp, string][] = [
-                [/thank you for\s*$/i, ' your quick answer.'],
-                [/thank you\s*$/i, ' for your patience.'],
-                [/let me know\s*$/i, ' if you have any questions.'],
-                [/looking forward\s*$/i, ' to hearing from you.'],
-                [/(^|[.!?]\s+)(hi|hello) \w+,?\s*$/i, ' I hope you are doing well.']
-            ];
-            return endings.find(([pattern]) => pattern.test(text))?.[1] ?? '';
-        }
-    });
+const user = await load(id);
+if (user == null) {
+  return;
+}
+show(user.name);
+log('open', user.id);`;
 
-    nodes: DiagramNode[] = [
-        { id: 'build', position: { x: 0, y: 90 }, data: { label: 'Build' } },
-        { id: 'tests', position: { x: 220, y: 0 }, data: { label: 'Tests' } },
-        { id: 'audit', position: { x: 220, y: 180 }, data: { label: 'Accessibility audit' } },
-        { id: 'publish', position: { x: 440, y: 90 }, data: { label: 'Publish' } }
+    readonly diffAfter = `import { load, log } from './api';
+
+const user = await load(id);
+if (!user) return;
+show(user.displayName);
+log('open', user.id);`;
+
+    readonly diffStatus = signal('');
+
+    readonly videoSources: MediaPlayerSource[] = [
+        { src: '/demo/media/sample.webm', type: 'video/webm' },
+        { src: '/demo/media/sample.mp4', type: 'video/mp4' }
     ];
 
-    edges: DiagramEdge[] = [
-        { id: 'build-tests', source: 'build', target: 'tests' },
-        { id: 'build-audit', source: 'build', target: 'audit' },
-        { id: 'tests-publish', source: 'tests', target: 'publish' },
-        { id: 'audit-publish', source: 'audit', target: 'publish' }
+    readonly videoTracks: MediaPlayerTrack[] = [
+        { kind: 'captions', src: '/demo/media/captions-en.vtt', srclang: 'en', label: 'English', default: true },
+        { kind: 'subtitles', src: '/demo/media/captions-fr.vtt', srclang: 'fr', label: 'Français' }
     ];
 
-    readonly coverageRanges: GaugeRange[] = [
-        { from: 0, to: 60, severity: 'danger', label: 'Low' },
-        { from: 60, to: 80, severity: 'warn', label: 'Fair' },
-        { from: 80, to: 100, color: 'var(--p-primary-color)', label: 'Good' }
-    ];
+    /** The emoji data and its loader are imported only when the picker is shown. */
+    readonly emojiLoader: EmojiPickerLoader = async (locale) => (await import('@exhaustive-ui/core/emojipicker/emojibase')).emojibase()(locale);
 
-    readonly percent = (value: number) => `${value} %`;
+    readonly emoji = signal<EmojiPickerSelectEvent | null>(null);
 
-    readonly chevronLeft = chevronLeft;
-    readonly chevronRight = chevronRight;
-
-    readonly kanbanTokens = { board: { padding: '0' }, column: { width: '100%', minWidth: '8.5rem' } };
-
-    readonly columns = signal<KanbanColumn<ReleaseCard>[]>([
+    readonly folders: TreemapNode[] = [
         {
-            id: 'todo',
-            title: 'To do',
-            items: [
-                { id: 1, title: 'Write the 22.14 notes', tag: 'docs' },
-                { id: 2, title: 'Review PhoneInput locales', tag: 'i18n' }
+            label: 'node_modules',
+            children: [
+                { label: '@angular', value: 96 },
+                { label: 'typescript', value: 23 },
+                { label: 'esbuild', value: 10 },
+                { label: 'Others', value: 38 }
             ]
         },
         {
-            id: 'doing',
-            title: 'In progress',
-            limit: 3,
-            items: [
-                { id: 3, title: 'Scheduler week view', tag: 'feature' },
-                { id: 4, title: 'Docs search', tag: 'docs' }
+            label: '.git',
+            children: [
+                { label: 'objects', value: 48 },
+                { label: 'packs', value: 16 }
             ]
         },
         {
-            id: 'done',
-            title: 'Done',
-            items: [{ id: 5, title: 'Run the axe audit', tag: 'a11y' }]
+            label: 'dist',
+            children: [
+                { label: 'browser', value: 22 },
+                { label: 'server', value: 6.4 }
+            ]
+        },
+        {
+            label: 'src',
+            children: [
+                { label: 'assets', value: 18.5 },
+                { label: 'app', value: 9.2 }
+            ]
         }
-    ]);
+    ];
 
-    readonly events = signal<SchedulerEvent[]>(createEvents());
+    readonly megabytes = (value: number) => `${Math.round(value * 10) / 10} MB`;
 
-    readonly chatMessages = signal<ChatMessage[]>([
-        { id: 1, role: 'user', content: 'What is left before 22.14?' },
-        { id: 2, role: 'assistant', content: ANSWERS[0].text }
-    ]);
+    readonly commits: CalendarHeatmapDatum[] = createCommits(2026);
 
-    readonly chatGenerating = signal(false);
+    readonly commitStats = summarize(this.commits);
 
-    readonly chatSuggestions = ['When does it ship?'];
+    readonly commitFormat = (value: number) => (value === 1 ? '1 commit' : `${value} commits`);
 
-    private chatId = 3;
+    readonly kpis: Kpi[] = [
+        { title: 'Weekly downloads', format: { notation: 'compact', maximumFractionDigits: 1 } },
+        { title: 'Revenue', format: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 } },
+        { title: 'Open issues', format: {} },
+        { title: 'Test coverage', format: { style: 'percent', maximumFractionDigits: 1 } }
+    ];
 
-    private chatTimer?: ReturnType<typeof setInterval>;
+    private readonly months = [
+        [48_200, 12_480, 37, 0.912],
+        [53_900, 14_215, 29, 0.927],
+        [61_400, 13_860, 18, 0.944]
+    ];
 
-    constructor() {
-        inject(DestroyRef).onDestroy(() => clearInterval(this.chatTimer));
-    }
+    private month = 0;
+
+    readonly kpiValues = signal(this.months[0]);
 
     select(id: ShowcaseId) {
         this.active.set(id);
@@ -546,44 +542,44 @@ export class ShowcaseSection {
         this.tabButtons()[target]?.nativeElement.focus();
     }
 
-    moveEvent(event: SchedulerEventChangeEvent) {
-        this.events.update((events) => events.map((e) => (e.id === event.event.id ? { ...e, start: event.start, end: event.end } : e)));
-    }
-
-    sendChat({ text }: ChatSendEvent) {
-        const answerId = this.chatId + 1;
-        this.chatMessages.update((messages) => [...messages, { id: this.chatId, role: 'user', content: text }, { id: answerId, role: 'assistant', content: '', status: 'streaming' }]);
-        this.chatId += 2;
-        const question = text.toLowerCase();
-        const answer = ANSWERS.find((entry) => entry.keywords.some((keyword) => question.includes(keyword)))?.text ?? FALLBACK_ANSWER;
-        let length = 0;
-        clearInterval(this.chatTimer);
-        this.chatGenerating.set(true);
-        this.chatTimer = setInterval(() => {
-            length = Math.min(answer.length, length + 3 + Math.floor(Math.random() * 5));
-            const done = length >= answer.length;
-            this.chatMessages.update((messages) => messages.map((message) => (message.id === answerId ? { ...message, content: answer.slice(0, length), status: done ? 'done' : 'streaming' } : message)));
-            if (done) this.stopChat();
-        }, 30);
-    }
-
-    stopChat() {
-        clearInterval(this.chatTimer);
-        this.chatGenerating.set(false);
-        this.chatMessages.update((messages) => messages.map((message) => (message.status === 'streaming' ? { ...message, status: 'done' } : message)));
+    nextMonth() {
+        this.month = (this.month + 1) % this.months.length;
+        this.kpiValues.set(this.months[this.month]);
     }
 }
 
-/** The events of the release, in the current week, so that the calendar always opens on them. */
-function createEvents(): SchedulerEvent[] {
-    const today = new Date();
-    const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7));
-    const at = (day: number, hour: number, minute = 0) => new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + day, hour, minute);
+/** Commits per day over a year, from a seeded generator: the same data on the server and in the browser. */
+function createCommits(year: number): CalendarHeatmapDatum[] {
+    let seed = year;
+    // mulberry32
+    const random = () => {
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4_294_967_296;
+    };
+    const days = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86_400_000;
+    return Array.from({ length: days }, (_, index) => {
+        const date = new Date(year, 0, 1 + index);
+        const weekend = date.getDay() === 0 || date.getDay() === 6;
+        const busy = 3 + 3 * Math.sin(index / 14);
+        const value = weekend ? (random() < 0.8 ? 0 : Math.floor(random() * 3)) : Math.max(0, Math.round(busy + random() * 6 - 2));
+        return { date, value };
+    });
+}
+
+/** The figures shown under the calendar: total, active days and longest streak of active days. */
+function summarize(days: CalendarHeatmapDatum[]): { label: string; value: string }[] {
+    let streak = 0;
+    let longest = 0;
+    for (const day of days) {
+        streak = day.value ? streak + 1 : 0;
+        longest = Math.max(longest, streak);
+    }
+    const format = new Intl.NumberFormat('en-US');
     return [
-        { id: 1, title: 'Release planning', start: at(0, 9), end: at(0, 11) },
-        { id: 2, title: 'Pairing on Chat', start: at(1, 11), end: at(1, 13), color: '#475569' },
-        { id: 3, title: 'Ship 22.14', start: at(2, 10), end: at(2, 12), color: '#0f766e' },
-        { id: 4, title: 'Docs review', start: at(3, 9), end: at(3, 10), color: '#475569' },
-        { id: 5, title: 'Retro', start: at(4, 12), end: at(4, 13) }
+        { label: 'Commits in 2026', value: format.format(days.reduce((total, day) => total + (day.value ?? 0), 0)) },
+        { label: 'Active days', value: format.format(days.filter((day) => day.value).length) },
+        { label: 'Longest streak', value: `${longest} days` }
     ];
 }
