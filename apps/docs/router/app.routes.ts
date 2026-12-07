@@ -77,6 +77,7 @@ export const routes: Routes = [
                 loadChildren: () => import('@/pages/contextmenu/routes')
             },
             { path: 'contribution', loadChildren: () => import('@/pages/contribution/routes') },
+            { path: 'cookieconsent', loadChildren: () => import('@/pages/cookieconsent/routes') },
             { path: 'copybutton', loadChildren: () => import('@/pages/copybutton/routes') },
             { path: 'dashboardgrid', loadChildren: () => import('@/pages/dashboardgrid/routes') },
             { path: 'diagram', loadChildren: () => import('@/pages/diagram/routes') },

@@ -14,6 +14,11 @@ export const NEW_COMPONENTS: NewComponent[] = [
         route: '/animatednumber',
         since: '22.19',
         summary: 'Numbers that roll digit by digit or count up to their new value, formatted with Intl for currencies, percents and compact figures, for KPI cards, prices and live counters.'
+        id: 'cookieconsent',
+        name: 'CookieConsent',
+        route: '/cookieconsent',
+        since: '22.19',
+        summary: 'A cookie banner where rejecting is as easy as accepting, preferences per purpose, consent-gated content and scripts, a revisioned proof of consent and Google consent mode v2.'
     },
     {
         id: 'imageeditor',

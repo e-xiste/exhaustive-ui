@@ -88,6 +88,8 @@ const SELECTOR_TO_MODULE = {
     'p-confirm-dialog': 'ConfirmDialogModule',
     'p-confirm-popup': 'ConfirmPopupModule',
     'p-context-menu': 'ContextMenuModule',
+    'p-cookie-consent': 'CookieConsentModule',
+    'p-cookieconsent': 'CookieConsentModule',
     'p-copy-button': 'CopyButtonModule',
     'p-copybutton': 'CopyButtonModule',
     'p-dashboard-grid': 'DashboardGridModule',
@@ -446,6 +448,11 @@ function detectExhaustiveModules(template) {
     // Check for pCopyToClipboard directive
     if (/pCopyToClipboard/.test(template)) {
         modules.add('CopyButtonModule');
+    }
+
+    // Check for pIfConsent directive
+    if (/pIfConsent/.test(template)) {
+        modules.add('CookieConsentModule');
     }
 
     // Check for pTooltip directive
