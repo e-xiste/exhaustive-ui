@@ -22,7 +22,7 @@ import { check, copy } from '@exhaustive-ui/icons/round';
                     <span class="home-pill-action">See what's new</span>
                 </a>
                 <h1 id="hero-title" class="home-hero-title">Every component an Angular app needs</h1>
-                <p class="home-hero-lead">{{ count }} accessible components and directives for Angular, built on Signals, MIT licensed for good and maintained in the open.</p>
+                <p class="home-hero-lead">Exhaustive UI brings {{ count }} accessible components and directives to Angular, built on Signals, MIT licensed for good and maintained in the open.</p>
                 <div class="home-actions">
                     <a routerLink="/installation" class="home-btn home-btn-grad">Get started</a>
                     <a routerLink="/migration/primeng" class="home-btn">Migrate from PrimeNG</a>
