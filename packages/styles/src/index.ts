@@ -1,6 +1,9 @@
 // Accordion
 export * as AccordionStyle from '@exhaustive-ui/styles/accordion';
 
+// AnimatedNumber
+export * as AnimatedNumberStyle from '@exhaustive-ui/styles/animatednumber';
+
 // AutoComplete
 export * as AutoCompleteStyle from '@exhaustive-ui/styles/autocomplete';
 

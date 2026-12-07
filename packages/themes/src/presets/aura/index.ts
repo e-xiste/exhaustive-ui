@@ -2,6 +2,7 @@ import type { Preset } from '@exhaustive-ui/themes/types';
 import type { AuraBaseDesignTokens } from './base/index.d';
 
 import accordion from '@exhaustive-ui/themes/aura/accordion';
+import animatednumber from '@exhaustive-ui/themes/aura/animatednumber';
 import autocomplete from '@exhaustive-ui/themes/aura/autocomplete';
 import avatar from '@exhaustive-ui/themes/aura/avatar';
 import badge from '@exhaustive-ui/themes/aura/badge';
@@ -131,6 +132,7 @@ export default {
     ...base,
     components: {
         accordion,
+        animatednumber,
         autocomplete,
         avatar,
         badge,

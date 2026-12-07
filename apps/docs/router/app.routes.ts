@@ -37,6 +37,7 @@ export const routes: Routes = [
             },
             { path: 'passthrough', loadChildren: () => import('@/pages/passthrough/routes') },
             { path: 'accordion', loadChildren: () => import('@/pages/accordion/routes') },
+            { path: 'animatednumber', loadChildren: () => import('@/pages/animatednumber/routes') },
             { path: 'avatar', loadChildren: () => import('@/pages/avatar/routes') },
             { path: 'blockui', loadChildren: () => import('@/pages/blockui/routes') },
             { path: 'badge', loadChildren: () => import('@/pages/badge/routes') },

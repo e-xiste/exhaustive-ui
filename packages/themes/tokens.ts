@@ -11,6 +11,7 @@ export interface TokenMetaData {
 
 export interface Tokens {
     accordion: TokenMetaData;
+    animatednumber: TokenMetaData;
     autocomplete: TokenMetaData;
     avatar: TokenMetaData;
     badge: TokenMetaData;
@@ -349,6 +350,35 @@ export default {
                 token: 'accordion.content.padding',
                 variable: '--p-accordion-content-padding',
                 description: 'Padding of content'
+            }
+        ]
+    },
+    animatednumber: {
+        description: 'AnimatedNumber Design Tokens',
+        tokens: [
+            {
+                name: 'animatednumber.root.transitionDuration',
+                token: 'animatednumber.transition.duration',
+                variable: '--p-animatednumber-transition-duration',
+                description: 'Transition duration of root'
+            },
+            {
+                name: 'animatednumber.digit.maskSize',
+                token: 'animatednumber.digit.mask.size',
+                variable: '--p-animatednumber-digit-mask-size',
+                description: 'Mask size of digit'
+            },
+            {
+                name: 'animatednumber.up.color',
+                token: 'animatednumber.up.color',
+                variable: '--p-animatednumber-up-color',
+                description: 'Color of up'
+            },
+            {
+                name: 'animatednumber.down.color',
+                token: 'animatednumber.down.color',
+                variable: '--p-animatednumber-down-color',
+                description: 'Color of down'
             }
         ]
     },

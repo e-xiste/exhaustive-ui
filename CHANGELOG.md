@@ -4,6 +4,16 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **animatednumber:** new `AnimatedNumber` component (`p-animated-number`, also `p-animatednumber`), a number formatted with `Intl.NumberFormat` that animates its changes, with no dependency. `format` takes the `Intl.NumberFormat` options (currency, percent, unit, compact notation, fraction digits, `signDisplay`), `locale` defaults to the `LOCALE_ID` of the application, with `prefix` and `suffix`. `animation` `roll` slides each digit column to its new digit with CSS transforms, digits and symbols that appear or disappear grow and shrink so the width follows smoothly; `count` counts through rounded values in between while keeping the widest width; `none` shows the value at once. `duration`, `easing` (any CSS easing function) and `trend` (`auto`, `up`, `down`) for the direction of the roll; `animateOnVisible` waits until the number scrolls into view to animate from `from`; `trendColors` colors the number after an increase or a decrease; `onAnimationStart` and `onAnimationEnd` events. The animated digits are hidden from assistive technologies and a visually hidden text always holds the final value, announced through a polite live region with `announce`. The server renders the final value with tabular figures, and the animation is skipped when reduced motion is preferred. Theming through the new `animatednumber` design tokens in the four presets.
+
+### Documentation
+
+- **animatednumber:** documentation page with 8 sections, including KPI cards, currency and compact formats, a live counter and a stock price list, the API reference and the pass-through options.
+
 ## 22.18.0 (2026-12-04)
 
 ### Features

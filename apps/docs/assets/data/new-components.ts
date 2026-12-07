@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'animatednumber',
+        name: 'AnimatedNumber',
+        route: '/animatednumber',
+        since: '22.19',
+        summary: 'Numbers that roll digit by digit or count up to their new value, formatted with Intl for currencies, percents and compact figures, for KPI cards, prices and live counters.'
+    },
+    {
         id: 'imageeditor',
         name: 'ImageEditor',
         route: '/imageeditor',

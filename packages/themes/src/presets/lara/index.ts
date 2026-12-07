@@ -2,6 +2,7 @@ import type { Preset } from '@exhaustive-ui/themes/types';
 import type { LaraBaseDesignTokens } from './base/index.d';
 
 import accordion from '@exhaustive-ui/themes/lara/accordion';
+import animatednumber from '@exhaustive-ui/themes/lara/animatednumber';
 import autocomplete from '@exhaustive-ui/themes/lara/autocomplete';
 import avatar from '@exhaustive-ui/themes/lara/avatar';
 import badge from '@exhaustive-ui/themes/lara/badge';
@@ -130,6 +131,7 @@ export default {
     ...base,
     components: {
         accordion,
+        animatednumber,
         autocomplete,
         avatar,
         badge,

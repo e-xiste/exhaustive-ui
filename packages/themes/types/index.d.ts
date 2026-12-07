@@ -6,6 +6,7 @@
 import type { StyleOptions, ThemeOptions } from '@exhaustive-ui/styled';
 
 import type { AccordionDesignTokens } from './accordion';
+import type { AnimatedNumberDesignTokens } from './animatednumber';
 import type { AutoCompleteDesignTokens } from './autocomplete';
 import type { AvatarDesignTokens } from './avatar';
 import type { BadgeDesignTokens } from './badge';
@@ -169,6 +170,7 @@ export interface PaletteDesignToken {
 
 export interface ComponentsDesignTokens {
     accordion?: AccordionDesignTokens;
+    animatednumber?: AnimatedNumberDesignTokens;
     autocomplete?: AutoCompleteDesignTokens;
     avatar?: AvatarDesignTokens;
     badge?: BadgeDesignTokens;
