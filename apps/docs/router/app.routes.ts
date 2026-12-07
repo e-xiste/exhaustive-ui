@@ -49,6 +49,7 @@ export const routes: Routes = [
                 loadChildren: () => import('@/pages/datepicker/routes')
             },
             { path: 'daterangepicker', loadChildren: () => import('@/pages/daterangepicker/routes') },
+            { path: 'calendarheatmap', loadChildren: () => import('@/pages/calendarheatmap/routes') },
             { path: 'card', loadChildren: () => import('@/pages/card/routes') },
             {
                 path: 'cascadeselect',
@@ -148,6 +149,7 @@ export const routes: Routes = [
             { path: 'inputchips', loadChildren: () => import('@/pages/inputchips/routes') },
             { path: 'fluid', loadChildren: () => import('@/pages/fluid/routes') },
             { path: 'gauge', loadChildren: () => import('@/pages/gauge/routes') },
+            { path: 'heatmap', loadChildren: () => import('@/pages/heatmap/routes') },
             {
                 path: 'metergroup',
                 loadChildren: () => import('@/pages/metergroup/routes')

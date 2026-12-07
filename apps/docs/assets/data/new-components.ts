@@ -42,6 +42,18 @@ export const NEW_COMPONENTS: NewComponent[] = [
         route: '/treemap',
         since: '22.19',
         summary: 'Hierarchical data as nested rectangles with drill down, a breadcrumb, colors by group or by value with readable text on every tile, and keyboard navigation as a tree.'
+        id: 'heatmap',
+        name: 'Heatmap',
+        route: '/heatmap',
+        since: '22.19',
+        summary: 'A matrix of values colored on a sequential or diverging scale, in pure SVG, with a legend, values, tooltips and a keyboard navigable grid for screen readers.'
+    },
+    {
+        id: 'calendarheatmap',
+        name: 'CalendarHeatmap',
+        route: '/calendarheatmap',
+        since: '22.19',
+        summary: 'A year or a range of days in columns of weeks, like a contribution graph, colored from the primary palette, with localized labels, tooltips and keyboard navigation.'
     },
     {
         id: 'imageeditor',

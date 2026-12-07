@@ -19,6 +19,7 @@ export interface Tokens {
     blockui: TokenMetaData;
     breadcrumb: TokenMetaData;
     button: TokenMetaData;
+    calendarheatmap: TokenMetaData;
     card: TokenMetaData;
     carousel: TokenMetaData;
     cascadeselect: TokenMetaData;
@@ -56,6 +57,7 @@ export interface Tokens {
     formrenderer: TokenMetaData;
     galleria: TokenMetaData;
     gauge: TokenMetaData;
+    heatmap: TokenMetaData;
     iconfield: TokenMetaData;
     iftalabel: TokenMetaData;
     image: TokenMetaData;
@@ -2350,6 +2352,143 @@ export default {
                 token: 'button.link.active.color',
                 variable: '--p-button-link-active-color',
                 description: 'Active color of link'
+            }
+        ]
+    },
+    calendarheatmap: {
+        description: 'CalendarHeatmap Design Tokens',
+        tokens: [
+            {
+                name: 'calendarheatmap.root.gap',
+                token: 'calendarheatmap.gap',
+                variable: '--p-calendarheatmap-gap',
+                description: 'Gap between the calendar and the legend of root'
+            },
+            {
+                name: 'calendarheatmap.root.fontSize',
+                token: 'calendarheatmap.font.size',
+                variable: '--p-calendarheatmap-font-size',
+                description: 'Font size of the labels and the legend of root'
+            },
+            {
+                name: 'calendarheatmap.axis.color',
+                token: 'calendarheatmap.axis.color',
+                variable: '--p-calendarheatmap-axis-color',
+                description: 'Color of the month and day labels of axis'
+            },
+            {
+                name: 'calendarheatmap.day.borderRadius',
+                token: 'calendarheatmap.day.border.radius',
+                variable: '--p-calendarheatmap-day-border-radius',
+                description: 'Border radius of day'
+            },
+            {
+                name: 'calendarheatmap.day.emptyBackground',
+                token: 'calendarheatmap.day.empty.background',
+                variable: '--p-calendarheatmap-day-empty-background',
+                description: 'Background of a day without value'
+            },
+            {
+                name: 'calendarheatmap.day.emptyBorderColor',
+                token: 'calendarheatmap.day.empty.border.color',
+                variable: '--p-calendarheatmap-day-empty-border-color',
+                description: 'Border color of a day without value'
+            },
+            {
+                name: 'calendarheatmap.day.hoverBorderColor',
+                token: 'calendarheatmap.day.hover.border.color',
+                variable: '--p-calendarheatmap-day-hover-border-color',
+                description: 'Border color of a hovered day'
+            },
+            {
+                name: 'calendarheatmap.scale.lowColor',
+                token: 'calendarheatmap.scale.low.color',
+                variable: '--p-calendarheatmap-scale-low-color',
+                description: 'Color of the lowest level of scale'
+            },
+            {
+                name: 'calendarheatmap.scale.highColor',
+                token: 'calendarheatmap.scale.high.color',
+                variable: '--p-calendarheatmap-scale-high-color',
+                description: 'Color of the highest level of scale'
+            },
+            {
+                name: 'calendarheatmap.focusRing.width',
+                token: 'calendarheatmap.focus.ring.width',
+                variable: '--p-calendarheatmap-focus-ring-width',
+                description: 'Width of focus ring'
+            },
+            {
+                name: 'calendarheatmap.focusRing.color',
+                token: 'calendarheatmap.focus.ring.color',
+                variable: '--p-calendarheatmap-focus-ring-color',
+                description: 'Color of focus ring'
+            },
+            {
+                name: 'calendarheatmap.legend.gap',
+                token: 'calendarheatmap.legend.gap',
+                variable: '--p-calendarheatmap-legend-gap',
+                description: 'Gap of legend'
+            },
+            {
+                name: 'calendarheatmap.legend.color',
+                token: 'calendarheatmap.legend.color',
+                variable: '--p-calendarheatmap-legend-color',
+                description: 'Color of the texts of legend'
+            },
+            {
+                name: 'calendarheatmap.legend.swatchSize',
+                token: 'calendarheatmap.legend.swatch.size',
+                variable: '--p-calendarheatmap-legend-swatch-size',
+                description: 'Size of a swatch of legend'
+            },
+            {
+                name: 'calendarheatmap.tooltip.background',
+                token: 'calendarheatmap.tooltip.background',
+                variable: '--p-calendarheatmap-tooltip-background',
+                description: 'Background of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.color',
+                token: 'calendarheatmap.tooltip.color',
+                variable: '--p-calendarheatmap-tooltip-color',
+                description: 'Color of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.padding',
+                token: 'calendarheatmap.tooltip.padding',
+                variable: '--p-calendarheatmap-tooltip-padding',
+                description: 'Padding of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.borderRadius',
+                token: 'calendarheatmap.tooltip.border.radius',
+                variable: '--p-calendarheatmap-tooltip-border-radius',
+                description: 'Border radius of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.shadow',
+                token: 'calendarheatmap.tooltip.shadow',
+                variable: '--p-calendarheatmap-tooltip-shadow',
+                description: 'Shadow of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.fontSize',
+                token: 'calendarheatmap.tooltip.font.size',
+                variable: '--p-calendarheatmap-tooltip-font-size',
+                description: 'Font size of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.maxWidth',
+                token: 'calendarheatmap.tooltip.max.width',
+                variable: '--p-calendarheatmap-tooltip-max-width',
+                description: 'Max width of tooltip'
+            },
+            {
+                name: 'calendarheatmap.tooltip.gutter',
+                token: 'calendarheatmap.tooltip.gutter',
+                variable: '--p-calendarheatmap-tooltip-gutter',
+                description: 'Gutter of tooltip'
             }
         ]
     },
@@ -11229,6 +11368,203 @@ export default {
                 token: 'gauge.pointer.background',
                 variable: '--p-gauge-pointer-background',
                 description: 'Background of pointer'
+            }
+        ]
+    },
+    heatmap: {
+        description: 'Heatmap Design Tokens',
+        tokens: [
+            {
+                name: 'heatmap.root.gap',
+                token: 'heatmap.gap',
+                variable: '--p-heatmap-gap',
+                description: 'Gap between the grid and the legend of root'
+            },
+            {
+                name: 'heatmap.root.fontSize',
+                token: 'heatmap.font.size',
+                variable: '--p-heatmap-font-size',
+                description: 'Font size of the axis labels and the legend of root'
+            },
+            {
+                name: 'heatmap.axis.color',
+                token: 'heatmap.axis.color',
+                variable: '--p-heatmap-axis-color',
+                description: 'Color of the labels of axis'
+            },
+            {
+                name: 'heatmap.cell.borderRadius',
+                token: 'heatmap.cell.border.radius',
+                variable: '--p-heatmap-cell-border-radius',
+                description: 'Border radius of cell'
+            },
+            {
+                name: 'heatmap.cell.emptyBackground',
+                token: 'heatmap.cell.empty.background',
+                variable: '--p-heatmap-cell-empty-background',
+                description: 'Background of an empty cell'
+            },
+            {
+                name: 'heatmap.cell.emptyBorderColor',
+                token: 'heatmap.cell.empty.border.color',
+                variable: '--p-heatmap-cell-empty-border-color',
+                description: 'Border color of an empty cell'
+            },
+            {
+                name: 'heatmap.cell.hoverBorderColor',
+                token: 'heatmap.cell.hover.border.color',
+                variable: '--p-heatmap-cell-hover-border-color',
+                description: 'Border color of a hovered cell'
+            },
+            {
+                name: 'heatmap.cell.labelColor',
+                token: 'heatmap.cell.label.color',
+                variable: '--p-heatmap-cell-label-color',
+                description: 'Color of the value on the lightest levels of cell'
+            },
+            {
+                name: 'heatmap.cell.labelMediumColor',
+                token: 'heatmap.cell.label.medium.color',
+                variable: '--p-heatmap-cell-label-medium-color',
+                description: 'Color of the value on the medium levels of cell'
+            },
+            {
+                name: 'heatmap.cell.labelStrongColor',
+                token: 'heatmap.cell.label.strong.color',
+                variable: '--p-heatmap-cell-label-strong-color',
+                description: 'Color of the value on the strongest levels of cell'
+            },
+            {
+                name: 'heatmap.cell.labelFontSize',
+                token: 'heatmap.cell.label.font.size',
+                variable: '--p-heatmap-cell-label-font-size',
+                description: 'Font size of the value of cell'
+            },
+            {
+                name: 'heatmap.cell.labelFontWeight',
+                token: 'heatmap.cell.label.font.weight',
+                variable: '--p-heatmap-cell-label-font-weight',
+                description: 'Font weight of the value of cell'
+            },
+            {
+                name: 'heatmap.scale.lowColor',
+                token: 'heatmap.scale.low.color',
+                variable: '--p-heatmap-scale-low-color',
+                description: 'Color of the lowest level of a sequential scale'
+            },
+            {
+                name: 'heatmap.scale.highColor',
+                token: 'heatmap.scale.high.color',
+                variable: '--p-heatmap-scale-high-color',
+                description: 'Color of the highest level of a sequential scale'
+            },
+            {
+                name: 'heatmap.diverging.negativeColor',
+                token: 'heatmap.diverging.negative.color',
+                variable: '--p-heatmap-diverging-negative-color',
+                description: 'Color of the lowest level of a diverging scale'
+            },
+            {
+                name: 'heatmap.diverging.middleColor',
+                token: 'heatmap.diverging.middle.color',
+                variable: '--p-heatmap-diverging-middle-color',
+                description: 'Color of the middle of a diverging scale'
+            },
+            {
+                name: 'heatmap.diverging.positiveColor',
+                token: 'heatmap.diverging.positive.color',
+                variable: '--p-heatmap-diverging-positive-color',
+                description: 'Color of the highest level of a diverging scale'
+            },
+            {
+                name: 'heatmap.focusRing.width',
+                token: 'heatmap.focus.ring.width',
+                variable: '--p-heatmap-focus-ring-width',
+                description: 'Width of focus ring'
+            },
+            {
+                name: 'heatmap.focusRing.color',
+                token: 'heatmap.focus.ring.color',
+                variable: '--p-heatmap-focus-ring-color',
+                description: 'Color of focus ring'
+            },
+            {
+                name: 'heatmap.legend.gap',
+                token: 'heatmap.legend.gap',
+                variable: '--p-heatmap-legend-gap',
+                description: 'Gap of legend'
+            },
+            {
+                name: 'heatmap.legend.color',
+                token: 'heatmap.legend.color',
+                variable: '--p-heatmap-legend-color',
+                description: 'Color of the texts of legend'
+            },
+            {
+                name: 'heatmap.legend.swatchWidth',
+                token: 'heatmap.legend.swatch.width',
+                variable: '--p-heatmap-legend-swatch-width',
+                description: 'Width of a swatch of legend'
+            },
+            {
+                name: 'heatmap.legend.swatchHeight',
+                token: 'heatmap.legend.swatch.height',
+                variable: '--p-heatmap-legend-swatch-height',
+                description: 'Height of a swatch of legend'
+            },
+            {
+                name: 'heatmap.legend.swatchBorderRadius',
+                token: 'heatmap.legend.swatch.border.radius',
+                variable: '--p-heatmap-legend-swatch-border-radius',
+                description: 'Border radius of a swatch of legend'
+            },
+            {
+                name: 'heatmap.tooltip.background',
+                token: 'heatmap.tooltip.background',
+                variable: '--p-heatmap-tooltip-background',
+                description: 'Background of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.color',
+                token: 'heatmap.tooltip.color',
+                variable: '--p-heatmap-tooltip-color',
+                description: 'Color of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.padding',
+                token: 'heatmap.tooltip.padding',
+                variable: '--p-heatmap-tooltip-padding',
+                description: 'Padding of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.borderRadius',
+                token: 'heatmap.tooltip.border.radius',
+                variable: '--p-heatmap-tooltip-border-radius',
+                description: 'Border radius of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.shadow',
+                token: 'heatmap.tooltip.shadow',
+                variable: '--p-heatmap-tooltip-shadow',
+                description: 'Shadow of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.fontSize',
+                token: 'heatmap.tooltip.font.size',
+                variable: '--p-heatmap-tooltip-font-size',
+                description: 'Font size of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.maxWidth',
+                token: 'heatmap.tooltip.max.width',
+                variable: '--p-heatmap-tooltip-max-width',
+                description: 'Max width of tooltip'
+            },
+            {
+                name: 'heatmap.tooltip.gutter',
+                token: 'heatmap.tooltip.gutter',
+                variable: '--p-heatmap-tooltip-gutter',
+                description: 'Gutter of tooltip'
             }
         ]
     },
