@@ -222,6 +222,7 @@ const SELECTOR_TO_MODULE = {
     'p-toolbar': 'ToolbarModule',
     'p-tooltip': 'TooltipModule',
     'p-tree': 'TreeModule',
+    'p-treemap': 'TreemapModule',
     'p-tree-select': 'TreeSelectModule',
     'p-tree-table': 'TreeTableModule'
 };

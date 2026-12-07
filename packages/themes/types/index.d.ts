@@ -129,6 +129,7 @@ import type { ToolbarDesignTokens } from './toolbar';
 import type { TooltipDesignTokens } from './tooltip';
 import type { TourDesignTokens } from './tour';
 import type { TreeDesignTokens } from './tree';
+import type { TreemapDesignTokens } from './treemap';
 import type { TreeSelectDesignTokens } from './treeselect';
 import type { TreeTableDesignTokens } from './treetable';
 import type { VirtualScrollerDesignTokens } from './virtualscroller';
@@ -296,6 +297,7 @@ export interface ComponentsDesignTokens {
     tooltip?: TooltipDesignTokens;
     tour?: TourDesignTokens;
     tree?: TreeDesignTokens;
+    treemap?: TreemapDesignTokens;
     treeselect?: TreeSelectDesignTokens;
     treetable?: TreeTableDesignTokens;
     virtualscroller?: VirtualScrollerDesignTokens;

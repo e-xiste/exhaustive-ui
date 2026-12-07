@@ -126,6 +126,7 @@ import toolbar from '@exhaustive-ui/themes/lara/toolbar';
 import tooltip from '@exhaustive-ui/themes/lara/tooltip';
 import tour from '@exhaustive-ui/themes/lara/tour';
 import tree from '@exhaustive-ui/themes/lara/tree';
+import treemap from '@exhaustive-ui/themes/lara/treemap';
 import treeselect from '@exhaustive-ui/themes/lara/treeselect';
 import treetable from '@exhaustive-ui/themes/lara/treetable';
 import virtualscroller from '@exhaustive-ui/themes/lara/virtualscroller';
@@ -253,6 +254,7 @@ export default {
         togglebutton,
         toggleswitch,
         tree,
+        treemap,
         treeselect,
         treetable,
         toast,

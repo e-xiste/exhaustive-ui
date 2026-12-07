@@ -534,6 +534,10 @@
                         {
                             "name": "Sparkline",
                             "routerLink": "/sparkline"
+                        },
+                        {
+                            "name": "Treemap",
+                            "routerLink": "/treemap"
                         }
                     ]
                 },

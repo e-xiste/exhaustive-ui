@@ -127,6 +127,7 @@ import toolbar from '@exhaustive-ui/themes/aura/toolbar';
 import tooltip from '@exhaustive-ui/themes/aura/tooltip';
 import tour from '@exhaustive-ui/themes/aura/tour';
 import tree from '@exhaustive-ui/themes/aura/tree';
+import treemap from '@exhaustive-ui/themes/aura/treemap';
 import treeselect from '@exhaustive-ui/themes/aura/treeselect';
 import treetable from '@exhaustive-ui/themes/aura/treetable';
 import virtualscroller from '@exhaustive-ui/themes/aura/virtualscroller';
@@ -258,6 +259,7 @@ export default {
         tooltip,
         tour,
         tree,
+        treemap,
         treeselect,
         treetable,
         virtualscroller

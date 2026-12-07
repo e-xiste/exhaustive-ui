@@ -135,6 +135,7 @@ export interface Tokens {
     tooltip: TokenMetaData;
     tour: TokenMetaData;
     tree: TokenMetaData;
+    treemap: TokenMetaData;
     treeselect: TokenMetaData;
     treetable: TokenMetaData;
     virtualscroller: TokenMetaData;
@@ -25225,6 +25226,431 @@ export default {
                 token: 'tree.filter.margin',
                 variable: '--p-tree-filter-margin',
                 description: 'Margin of filter'
+            }
+        ]
+    },
+    treemap: {
+        description: 'Treemap Design Tokens',
+        tokens: [
+            {
+                name: 'treemap.root.height',
+                token: 'treemap.height',
+                variable: '--p-treemap-height',
+                description: 'Height of the tiles area, of root'
+            },
+            {
+                name: 'treemap.root.gap',
+                token: 'treemap.gap',
+                variable: '--p-treemap-gap',
+                description: 'Gap between the breadcrumb and the tiles, of root'
+            },
+            {
+                name: 'treemap.root.background',
+                token: 'treemap.background',
+                variable: '--p-treemap-background',
+                description: 'Background of root, visible between the tiles'
+            },
+            {
+                name: 'treemap.root.borderRadius',
+                token: 'treemap.border.radius',
+                variable: '--p-treemap-border-radius',
+                description: 'Border radius of root'
+            },
+            {
+                name: 'treemap.root.color',
+                token: 'treemap.color',
+                variable: '--p-treemap-color',
+                description: 'Color of root'
+            },
+            {
+                name: 'treemap.root.transitionDuration',
+                token: 'treemap.transition.duration',
+                variable: '--p-treemap-transition-duration',
+                description: 'Duration of the drill transitions, of root'
+            },
+            {
+                name: 'treemap.breadcrumb.gap',
+                token: 'treemap.breadcrumb.gap',
+                variable: '--p-treemap-breadcrumb-gap',
+                description: 'Gap between the items of breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.fontSize',
+                token: 'treemap.breadcrumb.font.size',
+                variable: '--p-treemap-breadcrumb-font-size',
+                description: 'Font size of breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.color',
+                token: 'treemap.breadcrumb.color',
+                variable: '--p-treemap-breadcrumb-color',
+                description: 'Color of the ancestors in breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.hoverColor',
+                token: 'treemap.breadcrumb.hover.color',
+                variable: '--p-treemap-breadcrumb-hover-color',
+                description: 'Hover color of the ancestors in breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.currentColor',
+                token: 'treemap.breadcrumb.current.color',
+                variable: '--p-treemap-breadcrumb-current-color',
+                description: 'Color of the current level in breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.currentFontWeight',
+                token: 'treemap.breadcrumb.current.font.weight',
+                variable: '--p-treemap-breadcrumb-current-font-weight',
+                description: 'Font weight of the current level in breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.separatorColor',
+                token: 'treemap.breadcrumb.separator.color',
+                variable: '--p-treemap-breadcrumb-separator-color',
+                description: 'Color of the separators of breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.padding',
+                token: 'treemap.breadcrumb.padding',
+                variable: '--p-treemap-breadcrumb-padding',
+                description: 'Padding of the buttons of breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.borderRadius',
+                token: 'treemap.breadcrumb.border.radius',
+                variable: '--p-treemap-breadcrumb-border-radius',
+                description: 'Border radius of the buttons of breadcrumb'
+            },
+            {
+                name: 'treemap.breadcrumb.focusRing.width',
+                token: 'treemap.breadcrumb.focus.ring.width',
+                variable: '--p-treemap-breadcrumb-focus-ring-width',
+                description: 'Focus ring width'
+            },
+            {
+                name: 'treemap.breadcrumb.focusRing.style',
+                token: 'treemap.breadcrumb.focus.ring.style',
+                variable: '--p-treemap-breadcrumb-focus-ring-style',
+                description: 'Focus ring style'
+            },
+            {
+                name: 'treemap.breadcrumb.focusRing.color',
+                token: 'treemap.breadcrumb.focus.ring.color',
+                variable: '--p-treemap-breadcrumb-focus-ring-color',
+                description: 'Focus ring color'
+            },
+            {
+                name: 'treemap.breadcrumb.focusRing.offset',
+                token: 'treemap.breadcrumb.focus.ring.offset',
+                variable: '--p-treemap-breadcrumb-focus-ring-offset',
+                description: 'Focus ring offset'
+            },
+            {
+                name: 'treemap.breadcrumb.focusRing.shadow',
+                token: 'treemap.breadcrumb.focus.ring.shadow',
+                variable: '--p-treemap-breadcrumb-focus-ring-shadow',
+                description: 'Focus ring shadow'
+            },
+            {
+                name: 'treemap.tile.borderColor',
+                token: 'treemap.tile.border.color',
+                variable: '--p-treemap-tile-border-color',
+                description: 'Border color of tile, that separates the tiles'
+            },
+            {
+                name: 'treemap.tile.borderWidth',
+                token: 'treemap.tile.border.width',
+                variable: '--p-treemap-tile-border-width',
+                description: 'Border width of tile'
+            },
+            {
+                name: 'treemap.tile.padding',
+                token: 'treemap.tile.padding',
+                variable: '--p-treemap-tile-padding',
+                description: 'Padding of tile'
+            },
+            {
+                name: 'treemap.tile.fontSize',
+                token: 'treemap.tile.font.size',
+                variable: '--p-treemap-tile-font-size',
+                description: 'Font size of the label of tile'
+            },
+            {
+                name: 'treemap.tile.fontWeight',
+                token: 'treemap.tile.font.weight',
+                variable: '--p-treemap-tile-font-weight',
+                description: 'Font weight of the label of tile'
+            },
+            {
+                name: 'treemap.tile.valueFontSize',
+                token: 'treemap.tile.value.font.size',
+                variable: '--p-treemap-tile-value-font-size',
+                description: 'Font size of the value of tile'
+            },
+            {
+                name: 'treemap.tile.valueFontWeight',
+                token: 'treemap.tile.value.font.weight',
+                variable: '--p-treemap-tile-value-font-weight',
+                description: 'Font weight of the value of tile'
+            },
+            {
+                name: 'treemap.tile.color',
+                token: 'treemap.tile.color',
+                variable: '--p-treemap-tile-color',
+                description: 'Text color of tile on a light background'
+            },
+            {
+                name: 'treemap.tile.invertedColor',
+                token: 'treemap.tile.inverted.color',
+                variable: '--p-treemap-tile-inverted-color',
+                description: 'Text color of tile on a dark background'
+            },
+            {
+                name: 'treemap.tile.focusWidth',
+                token: 'treemap.tile.focus.width',
+                variable: '--p-treemap-tile-focus-width',
+                description: 'Width of each of the two rings of a focused tile'
+            },
+            {
+                name: 'treemap.tile.selectedWidth',
+                token: 'treemap.tile.selected.width',
+                variable: '--p-treemap-tile-selected-width',
+                description: 'Width of the ring of a selected tile'
+            },
+            {
+                name: 'treemap.header.padding',
+                token: 'treemap.header.padding',
+                variable: '--p-treemap-header-padding',
+                description: 'Padding of header'
+            },
+            {
+                name: 'treemap.header.fontSize',
+                token: 'treemap.header.font.size',
+                variable: '--p-treemap-header-font-size',
+                description: 'Font size of header'
+            },
+            {
+                name: 'treemap.header.fontWeight',
+                token: 'treemap.header.font.weight',
+                variable: '--p-treemap-header-font-weight',
+                description: 'Font weight of header'
+            },
+            {
+                name: 'treemap.tooltip.padding',
+                token: 'treemap.tooltip.padding',
+                variable: '--p-treemap-tooltip-padding',
+                description: 'Padding of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.borderRadius',
+                token: 'treemap.tooltip.border.radius',
+                variable: '--p-treemap-tooltip-border-radius',
+                description: 'Border radius of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.shadow',
+                token: 'treemap.tooltip.shadow',
+                variable: '--p-treemap-tooltip-shadow',
+                description: 'Shadow of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.fontSize',
+                token: 'treemap.tooltip.font.size',
+                variable: '--p-treemap-tooltip-font-size',
+                description: 'Font size of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.maxWidth',
+                token: 'treemap.tooltip.max.width',
+                variable: '--p-treemap-tooltip-max-width',
+                description: 'Max width of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.background',
+                token: 'treemap.tooltip.background',
+                variable: '--p-treemap-tooltip-background',
+                description: 'Background of tooltip'
+            },
+            {
+                name: 'treemap.tooltip.color',
+                token: 'treemap.tooltip.color',
+                variable: '--p-treemap-tooltip-color',
+                description: 'Color of tooltip'
+            },
+            {
+                name: 'treemap.empty.color',
+                token: 'treemap.empty.color',
+                variable: '--p-treemap-empty-color',
+                description: 'Color of empty'
+            },
+            {
+                name: 'treemap.neutral.background',
+                token: 'treemap.neutral.background',
+                variable: '--p-treemap-neutral-background',
+                description: 'Background of the groups in value mode, of neutral'
+            },
+            {
+                name: 'treemap.neutral.color',
+                token: 'treemap.neutral.color',
+                variable: '--p-treemap-neutral-color',
+                description: 'Color of the groups in value mode, of neutral'
+            },
+            {
+                name: 'treemap.palette.color1.background',
+                token: 'treemap.palette.color1.background',
+                variable: '--p-treemap-palette-color1-background',
+                description: 'Background of the first color of palette'
+            },
+            {
+                name: 'treemap.palette.color1.color',
+                token: 'treemap.palette.color1.color',
+                variable: '--p-treemap-palette-color1-color',
+                description: 'Text color of the first color of palette'
+            },
+            {
+                name: 'treemap.palette.color2.background',
+                token: 'treemap.palette.color2.background',
+                variable: '--p-treemap-palette-color2-background',
+                description: 'Background of the second color of palette'
+            },
+            {
+                name: 'treemap.palette.color2.color',
+                token: 'treemap.palette.color2.color',
+                variable: '--p-treemap-palette-color2-color',
+                description: 'Text color of the second color of palette'
+            },
+            {
+                name: 'treemap.palette.color3.background',
+                token: 'treemap.palette.color3.background',
+                variable: '--p-treemap-palette-color3-background',
+                description: 'Background of the third color of palette'
+            },
+            {
+                name: 'treemap.palette.color3.color',
+                token: 'treemap.palette.color3.color',
+                variable: '--p-treemap-palette-color3-color',
+                description: 'Text color of the third color of palette'
+            },
+            {
+                name: 'treemap.palette.color4.background',
+                token: 'treemap.palette.color4.background',
+                variable: '--p-treemap-palette-color4-background',
+                description: 'Background of the fourth color of palette'
+            },
+            {
+                name: 'treemap.palette.color4.color',
+                token: 'treemap.palette.color4.color',
+                variable: '--p-treemap-palette-color4-color',
+                description: 'Text color of the fourth color of palette'
+            },
+            {
+                name: 'treemap.palette.color5.background',
+                token: 'treemap.palette.color5.background',
+                variable: '--p-treemap-palette-color5-background',
+                description: 'Background of the fifth color of palette'
+            },
+            {
+                name: 'treemap.palette.color5.color',
+                token: 'treemap.palette.color5.color',
+                variable: '--p-treemap-palette-color5-color',
+                description: 'Text color of the fifth color of palette'
+            },
+            {
+                name: 'treemap.palette.color6.background',
+                token: 'treemap.palette.color6.background',
+                variable: '--p-treemap-palette-color6-background',
+                description: 'Background of the sixth color of palette'
+            },
+            {
+                name: 'treemap.palette.color6.color',
+                token: 'treemap.palette.color6.color',
+                variable: '--p-treemap-palette-color6-color',
+                description: 'Text color of the sixth color of palette'
+            },
+            {
+                name: 'treemap.scale.step1.background',
+                token: 'treemap.scale.step1.background',
+                variable: '--p-treemap-scale-step1-background',
+                description: 'Background of the first step of scale'
+            },
+            {
+                name: 'treemap.scale.step1.color',
+                token: 'treemap.scale.step1.color',
+                variable: '--p-treemap-scale-step1-color',
+                description: 'Text color of the first step of scale'
+            },
+            {
+                name: 'treemap.scale.step2.background',
+                token: 'treemap.scale.step2.background',
+                variable: '--p-treemap-scale-step2-background',
+                description: 'Background of the second step of scale'
+            },
+            {
+                name: 'treemap.scale.step2.color',
+                token: 'treemap.scale.step2.color',
+                variable: '--p-treemap-scale-step2-color',
+                description: 'Text color of the second step of scale'
+            },
+            {
+                name: 'treemap.scale.step3.background',
+                token: 'treemap.scale.step3.background',
+                variable: '--p-treemap-scale-step3-background',
+                description: 'Background of the third step of scale'
+            },
+            {
+                name: 'treemap.scale.step3.color',
+                token: 'treemap.scale.step3.color',
+                variable: '--p-treemap-scale-step3-color',
+                description: 'Text color of the third step of scale'
+            },
+            {
+                name: 'treemap.scale.step4.background',
+                token: 'treemap.scale.step4.background',
+                variable: '--p-treemap-scale-step4-background',
+                description: 'Background of the fourth step of scale'
+            },
+            {
+                name: 'treemap.scale.step4.color',
+                token: 'treemap.scale.step4.color',
+                variable: '--p-treemap-scale-step4-color',
+                description: 'Text color of the fourth step of scale'
+            },
+            {
+                name: 'treemap.scale.step5.background',
+                token: 'treemap.scale.step5.background',
+                variable: '--p-treemap-scale-step5-background',
+                description: 'Background of the fifth step of scale'
+            },
+            {
+                name: 'treemap.scale.step5.color',
+                token: 'treemap.scale.step5.color',
+                variable: '--p-treemap-scale-step5-color',
+                description: 'Text color of the fifth step of scale'
+            },
+            {
+                name: 'treemap.scale.step6.background',
+                token: 'treemap.scale.step6.background',
+                variable: '--p-treemap-scale-step6-background',
+                description: 'Background of the sixth step of scale'
+            },
+            {
+                name: 'treemap.scale.step6.color',
+                token: 'treemap.scale.step6.color',
+                variable: '--p-treemap-scale-step6-color',
+                description: 'Text color of the sixth step of scale'
+            },
+            {
+                name: 'treemap.scale.step7.background',
+                token: 'treemap.scale.step7.background',
+                variable: '--p-treemap-scale-step7-background',
+                description: 'Background of the seventh step of scale'
+            },
+            {
+                name: 'treemap.scale.step7.color',
+                token: 'treemap.scale.step7.color',
+                variable: '--p-treemap-scale-step7-color',
+                description: 'Text color of the seventh step of scale'
             }
         ]
     },

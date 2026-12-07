@@ -81,6 +81,7 @@ const SYNONYMS: Record<string, string[]> = {
     filters: ['filter'],
     gfm: ['markdown'],
     gauge: ['meter', 'dial', 'speedometer'],
+    treemap: ['hierarchy', 'chart', 'squarified', 'drilldown'],
     dial: ['gauge', 'knob'],
     speedometer: ['gauge'],
     counter: ['animatednumber'],

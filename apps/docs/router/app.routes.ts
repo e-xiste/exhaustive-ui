@@ -317,6 +317,7 @@ export const routes: Routes = [
             { path: 'tooltip', loadChildren: () => import('@/pages/tooltip/routes') },
             { path: 'tour', loadChildren: () => import('@/pages/tour/routes') },
             { path: 'tree', loadChildren: () => import('@/pages/tree/routes') },
+            { path: 'treemap', loadChildren: () => import('@/pages/treemap/routes') },
             {
                 path: 'treeselect',
                 loadChildren: () => import('@/pages/treeselect/routes')
