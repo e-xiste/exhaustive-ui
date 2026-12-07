@@ -538,6 +538,8 @@
                         {
                             "name": "Treemap",
                             "routerLink": "/treemap"
+                        },
+                        {
                             "name": "Heatmap",
                             "routerLink": "/heatmap"
                         },

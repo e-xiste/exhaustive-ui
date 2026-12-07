@@ -42,6 +42,8 @@ export const NEW_COMPONENTS: NewComponent[] = [
         route: '/treemap',
         since: '22.19',
         summary: 'Hierarchical data as nested rectangles with drill down, a breadcrumb, colors by group or by value with readable text on every tile, and keyboard navigation as a tree.'
+    },
+    {
         id: 'heatmap',
         name: 'Heatmap',
         route: '/heatmap',
