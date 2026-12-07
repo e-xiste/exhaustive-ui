@@ -56,6 +56,8 @@ export const NEW_COMPONENTS: NewComponent[] = [
         route: '/calendarheatmap',
         since: '22.19',
         summary: 'A year or a range of days in columns of weeks, like a contribution graph, colored from the primary palette, with localized labels, tooltips and keyboard navigation.'
+    },
+    {
         id: 'mediaplayer',
         name: 'MediaPlayer',
         route: '/mediaplayer',
