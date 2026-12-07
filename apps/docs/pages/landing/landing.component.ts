@@ -67,7 +67,7 @@ export class LandingComponent implements OnInit {
         this.titleService.setTitle('ExhaustiveUI - Angular UI Component Library');
         this.metaService.updateTag({
             name: 'description',
-            content: 'Accessible Angular components and directives, built on Signals, MIT licensed for good and maintained in the open.'
+            content: 'Exhaustive UI: accessible Angular components and directives, built on Signals, MIT licensed for good and maintained in the open.'
         });
     }
 }
