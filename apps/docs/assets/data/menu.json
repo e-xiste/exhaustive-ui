@@ -21,7 +21,7 @@
                 },
                 {
                     "name": "Dashboard demo",
-                    "routerLink": "/demos/dashboard"
+                    "href": "/demos/dashboard"
                 }
             ]
         },

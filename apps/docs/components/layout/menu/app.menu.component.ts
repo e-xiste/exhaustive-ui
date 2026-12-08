@@ -11,7 +11,7 @@ import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { DomHandler } from '@exhaustive-ui/core/dom';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { StyleClass } from '@exhaustive-ui/core/styleclass';
-import { moon, palette, search, sun, tag } from '@exhaustive-ui/icons/round';
+import { externalLink, moon, palette, search, sun, tag } from '@exhaustive-ui/icons/round';
 
 /**
  * The menu next to the pages, which depends on the space of the page: the guides on the Docs pages, every component on the
@@ -70,7 +70,9 @@ import { moon, palette, search, sun, tag } from '@exhaustive-ui/icons/round';
                                 @if (link.routerLink) {
                                     <a [routerLink]="link.routerLink" routerLinkActive="router-link-active" [routerLinkActiveOptions]="exactOptions" ariaCurrentWhenActive="page">{{ link.name }}</a>
                                 } @else {
-                                    <a [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>
+                                    <a [href]="link.href" target="_blank" rel="noopener noreferrer"
+                                        >{{ link.name }}<svg pIcon [icon]="externalLink" class="layout-menu-external" aria-hidden="true"></svg><span class="sr-only"> (opens in a new tab)</span></a
+                                    >
                                 }
                             </li>
                         }
@@ -111,6 +113,8 @@ import { moon, palette, search, sun, tag } from '@exhaustive-ui/icons/round';
 })
 export class AppMenuComponent {
     readonly githubBrand = githubBrand;
+
+    readonly externalLink = externalLink;
     readonly moon = moon;
     readonly sun = sun;
     readonly palette = palette;
