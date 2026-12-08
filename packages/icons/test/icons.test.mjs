@@ -26,7 +26,7 @@ describe('data', () => {
 
     it('maps the renamed font icons to existing icons', () => {
         const aliases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/aliases.json'), 'utf8'));
-        for (const [from, { icon, solid }] of Object.entries(aliases.renamed)) {
+        for (const [from, { icon }] of Object.entries(aliases.renamed)) {
             assert.ok(!data.round[from], `${from} exists, it needs no alias`);
             assert.ok(data.round[icon], `${from} -> ${icon}: no such icon`);
         }
