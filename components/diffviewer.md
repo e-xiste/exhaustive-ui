@@ -499,10 +499,12 @@ Screen Reader The lines are rendered in a native table , inside a scrollable reg
 | diffviewer.empty.cell.background | --p-diffviewer-empty-cell-background | Background of the empty side of a split row |
 | diffviewer.added.background | --p-diffviewer-added-background | Background of the added lines |
 | diffviewer.added.line.number.background | --p-diffviewer-added-line-number-background | Background of the line numbers of the added lines |
+| diffviewer.added.line.number.color | --p-diffviewer-added-line-number-color | Color of the line numbers of the added lines |
 | diffviewer.added.inline.background | --p-diffviewer-added-inline-background | Background of the added words |
 | diffviewer.added.marker.color | --p-diffviewer-added-marker-color | Color of the + marker, the added count and the accepted status |
 | diffviewer.removed.background | --p-diffviewer-removed-background | Background of the removed lines |
 | diffviewer.removed.line.number.background | --p-diffviewer-removed-line-number-background | Background of the line numbers of the removed lines |
+| diffviewer.removed.line.number.color | --p-diffviewer-removed-line-number-color | Color of the line numbers of the removed lines |
 | diffviewer.removed.inline.background | --p-diffviewer-removed-inline-background | Background of the removed words |
 | diffviewer.removed.marker.color | --p-diffviewer-removed-marker-color | Color of the - marker, the removed count and the rejected status |
 | diffviewer.current.border.color | --p-diffviewer-current-border-color | Color of the bar next to the current change |

@@ -287,7 +287,7 @@ export class RatingSignalformsDemo {
 
 ## Accessibility
 
-Screen Reader Rating component internally uses radio buttons that are only visible to screen readers. The value to read for item is retrieved from the locale API via star and stars of the aria property.
+Screen Reader Rating component internally uses radio buttons that are only visible to screen readers. The value to read for item is retrieved from the locale API via star and stars of the aria property. The host element has a radiogroup role, named with ariaLabelledBy referring to a visible label, or with ariaLabel when there is no visible label.
 
 ## Rating
 
@@ -314,6 +314,8 @@ Rating is an extension to standard radio button element with theming.
 | iconOffClass | IconValue | - | Icon of an unselected star: a CSS class such as  `pi pi-heart` , or an icon of  `@exhaustive-ui/icons`  such as  `heart` , drawn inline as an svg. |
 | iconOffStyle | { [klass: string]: any } | - | Inline style of the off icon. |
 | autofocus | boolean | - | When present, it specifies that the component should automatically get focus on load. |
+| ariaLabel | string | - | Defines a string that labels the rating for accessibility. |
+| ariaLabelledBy | string | - | Establishes relationships between the rating and label(s) where its value should be one or more element IDs. |
 
 ### Emits
 

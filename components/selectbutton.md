@@ -399,7 +399,7 @@ export class SelectbuttonSignalformsDemo {
 
 ## Accessibility
 
-Screen Reader The container element that wraps the buttons has a group role whereas each button element uses button role and aria-pressed is updated depending on selection state. Value to describe an option is automatically set as its aria-label from the label of the option resolved with optionLabel so it is still suggested to define a label even the option display consists of presentational content like icons only.
+Screen Reader The container element that wraps the buttons has a group role whereas each button element uses button role and aria-pressed is updated depending on selection state. Value to describe an option is automatically set as its aria-label from the label of the option resolved with optionLabel so it is still suggested to define a label even the option display consists of presentational content like icons only. The group itself is named with ariaLabelledBy referring to a visible label, or with ariaLabel when there is no visible label.
 
 ## Select Button
 
@@ -427,6 +427,7 @@ SelectButton is used to choose single or multiple items from a list using button
 | multiple | boolean | - | When specified, allows selecting multiple values. |
 | allowEmpty | boolean | true | Whether selection can not be cleared. |
 | styleClass | string | - | Style class of the component. |
+| ariaLabel | string | - | Defines a string that labels the group of options for accessibility. |
 | ariaLabelledBy | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
 | dataKey | string | - | A property to uniquely identify a value in options. |
 | autofocus | boolean | - | When present, it specifies that the component should automatically get focus on load. |
