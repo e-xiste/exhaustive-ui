@@ -25,7 +25,7 @@ A community-maintained continuation of PrimeNG & Optimus UI, built to stay open.
 [![zoneless](https://img.shields.io/badge/zoneless-ready-black)](https://exhaustive-ui.com/installation)
 [![SSR](https://img.shields.io/badge/SSR-ready-black)](https://exhaustive-ui.com/installation)
 
-[Documentation](https://exhaustive-ui.com) · [Getting started](https://exhaustive-ui.com/installation) · [Migrate from PrimeNG](https://exhaustive-ui.com/migration/primeng) · [Roadmap](https://exhaustive-ui.com/roadmap) · [FAQ](https://exhaustive-ui.com/faq)
+[Documentation](https://exhaustive-ui.com) · [Live demo](https://exhaustive-ui.com/demos/dashboard/) · [Getting started](https://exhaustive-ui.com/installation) · [Migrate from PrimeNG](https://exhaustive-ui.com/migration/primeng) · [Roadmap](https://exhaustive-ui.com/roadmap) · [FAQ](https://exhaustive-ui.com/faq)
 
 </div>
 

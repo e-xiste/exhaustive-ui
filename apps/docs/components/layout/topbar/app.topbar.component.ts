@@ -11,7 +11,7 @@ import { RouterModule } from '@angular/router';
 import { DomHandler } from '@exhaustive-ui/core/dom';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { StyleClass } from '@exhaustive-ui/core/styleclass';
-import { bars, moon, palette, search, sun } from '@exhaustive-ui/icons/round';
+import { bars, externalLink, moon, palette, search, sun } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'app-topbar',
@@ -28,6 +28,7 @@ import { bars, moon, palette, search, sun } from '@exhaustive-ui/icons/round';
                     @for (link of spaceLinks; track link.space) {
                         <a [routerLink]="link.route" [class.active]="space() === link.space" [attr.aria-current]="space() === link.space ? (path() === link.route ? 'page' : 'true') : null">{{ link.label }}</a>
                     }
+                    <a href="/demos/dashboard" target="_blank" rel="noopener" class="layout-topbar-nav-external">Demo<svg pIcon [icon]="externalLink" aria-hidden="true"></svg><span class="sr-only"> (opens in a new tab)</span></a>
                 </nav>
 
                 <div class="topbar-items">
@@ -78,6 +79,8 @@ import { bars, moon, palette, search, sun } from '@exhaustive-ui/icons/round';
 })
 export class AppTopBarComponent {
     readonly githubBrand = githubBrand;
+
+    readonly externalLink = externalLink;
     readonly moon = moon;
     readonly sun = sun;
     readonly palette = palette;
