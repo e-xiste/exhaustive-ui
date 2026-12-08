@@ -4,6 +4,7 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
     { path: '', component: LandingComponent, pathMatch: 'full' },
+    { path: 'demos/dashboard', loadChildren: () => import('@/pages/demos/dashboard/routes') },
     {
         path: '',
         component: AppMainComponent,

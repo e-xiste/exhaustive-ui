@@ -126,8 +126,8 @@ describe('the Markdown pages', () => {
         const without = fs
             .readFileSync(path.join(ROOT, 'router/routes.txt'), 'utf8')
             .split('\n')
-            .filter((route) => route && route !== '/' && !routes.has(route.slice(1)));
-        // /components is an index of the component pages, which llms.txt already lists
+            .filter((route) => route && route !== '/' && !route.startsWith('/demos/') && !routes.has(route.slice(1)));
+        // /components is an index of the component pages, which llms.txt already lists; the /demos/ apps have no Markdown version
         assert.deepEqual(without, ['/bind', '/components', '/filterservice', '/playground', '/roadmap']);
     });
 
