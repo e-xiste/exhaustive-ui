@@ -43,20 +43,34 @@ interface MentionOption {
     detail: string;
 }
 
-/** Plain Markdown of the HTML of the reply editor, for the conversation. */
+/** Plain Markdown of the HTML of the reply editor, for the conversation, read from the parsed DOM so no markup survives. */
 function toMarkdown(html: string): string {
-    return html
-        .replace(/<li>\s*(?:<p>)?([\s\S]*?)(?:<\/p>)?\s*<\/li>/g, '- $1\n')
-        .replace(/<(strong|b)>([\s\S]*?)<\/\1>/g, '**$2**')
-        .replace(/<(em|i)>([\s\S]*?)<\/\1>/g, '*$2*')
-        .replace(/<\/(ul|ol)>/g, '\n')
-        .replace(/<br\s*\/?>/g, '\n')
-        .replace(/<\/p>/g, '\n\n')
-        .replace(/<[^>]+>/g, '')
-        .replace(/&nbsp;/g, ' ')
-        .replace(/&amp;/g, '&')
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
+    const body = new DOMParser().parseFromString(html, 'text/html').body;
+    const walk = (node: Node): string => {
+        if (node.nodeType === Node.TEXT_NODE) return (node.textContent ?? '').replace(/\u00a0/g, ' ');
+        if (node.nodeType !== Node.ELEMENT_NODE) return '';
+        const inner = Array.from(node.childNodes).map(walk).join('');
+        switch ((node as Element).tagName) {
+            case 'STRONG':
+            case 'B':
+                return `**${inner}**`;
+            case 'EM':
+            case 'I':
+                return `*${inner}*`;
+            case 'LI':
+                return `- ${inner.trim()}\n`;
+            case 'UL':
+            case 'OL':
+                return `${inner}\n`;
+            case 'BR':
+                return '\n';
+            case 'P':
+                return `${inner}\n\n`;
+            default:
+                return inner;
+        }
+    };
+    return walk(body)
         .replace(/\n{3,}/g, '\n\n')
         .trim();
 }

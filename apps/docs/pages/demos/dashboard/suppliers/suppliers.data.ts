@@ -162,7 +162,7 @@ export const SUPPLIER_LIST: Supplier[] = SUPPLIERS.map((name, s) => {
         id: `s${s + 1}`,
         name,
         initials: name
-            .replace('&', '')
+            .replaceAll('&', '')
             .split(' ')
             .filter(Boolean)
             .slice(0, 2)
