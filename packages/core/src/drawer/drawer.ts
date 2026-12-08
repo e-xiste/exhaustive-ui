@@ -61,7 +61,6 @@ const DRAWER_INSTANCE = new InjectionToken<Drawer>('DRAWER_INSTANCE');
                 [class]="cn(cx('root'), styleClass())"
                 [style]="style()"
                 role="complementary"
-                (keydown)="onKeyDown($event)"
                 pFocusTrap
                 [attr.data-p]="dataP()"
                 [attr.data-p-open]="visible()"
@@ -326,8 +325,12 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
 
     readonly templates = contentChildren(PrimeTemplate);
 
+    /**
+     * Closes the drawer on Escape when it is the topmost overlay.
+     * @deprecated Escape is handled by a document listener since 22.20: the panel no longer calls it.
+     */
     onKeyDown(event: KeyboardEvent) {
-        if (event.code === 'Escape') {
+        if (event.key === 'Escape' && this.isTopmostOverlay()) {
             this.hide(false);
         }
     }
@@ -477,14 +480,27 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
 
         this.documentEscapeListener.set(
             this.renderer.listen(documentTarget, 'keydown', (event) => {
-                if (event.which == 27) {
-                    const container = this.container();
-                    if (parseInt((container as HTMLDivElement)?.style.zIndex) === ZIndexUtils.get(container)) {
-                        this.close(event);
-                    }
+                if (event.key === 'Escape' && this.isTopmostOverlay()) {
+                    this.close(event);
                 }
             })
         );
+    }
+
+    /**
+     * Only the overlay with the highest z-index answers Escape, so a Dialog opened over the drawer
+     * closes alone. Without autoZIndex the drawer is not tracked and closes when no tracked overlay is open.
+     */
+    private isTopmostOverlay(): boolean {
+        const container = this.container();
+        if (!container) {
+            return false;
+        }
+
+        const zIndex = parseInt(container.style.zIndex, 10);
+        const currentZIndex = ZIndexUtils.getCurrent();
+
+        return this.autoZIndex() ? zIndex === currentZIndex : currentZIndex === 0;
     }
 
     unbindDocumentEscapeListener() {

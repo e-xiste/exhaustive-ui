@@ -8009,6 +8009,12 @@ export default {
                 description: 'Background of the line numbers of the added lines'
             },
             {
+                name: 'diffviewer.added.lineNumberColor',
+                token: 'diffviewer.added.line.number.color',
+                variable: '--p-diffviewer-added-line-number-color',
+                description: 'Color of the line numbers of the added lines'
+            },
+            {
                 name: 'diffviewer.added.inlineBackground',
                 token: 'diffviewer.added.inline.background',
                 variable: '--p-diffviewer-added-inline-background',
@@ -8031,6 +8037,12 @@ export default {
                 token: 'diffviewer.removed.line.number.background',
                 variable: '--p-diffviewer-removed-line-number-background',
                 description: 'Background of the line numbers of the removed lines'
+            },
+            {
+                name: 'diffviewer.removed.lineNumberColor',
+                token: 'diffviewer.removed.line.number.color',
+                variable: '--p-diffviewer-removed-line-number-color',
+                description: 'Color of the line numbers of the removed lines'
             },
             {
                 name: 'diffviewer.removed.inlineBackground',

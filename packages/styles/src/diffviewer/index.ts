@@ -233,6 +233,7 @@ export const style = /*css*/ `
 
     .p-diffviewer-line-number-added {
         background: dt('diffviewer.added.line.number.background');
+        color: dt('diffviewer.added.line.number.color');
     }
 
     .p-diffviewer-code-removed,
@@ -242,6 +243,7 @@ export const style = /*css*/ `
 
     .p-diffviewer-line-number-removed {
         background: dt('diffviewer.removed.line.number.background');
+        color: dt('diffviewer.removed.line.number.color');
     }
 
     .p-diffviewer-inline {

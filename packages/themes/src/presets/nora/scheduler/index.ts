@@ -88,7 +88,7 @@ export const more: SchedulerTokenSections.More = {
 };
 
 export const slot: SchedulerTokenSections.Slot = {
-    height: '1.5rem',
+    height: '1.75rem',
     hoverBackground: '{content.hover.background}'
 };
 
