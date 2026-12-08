@@ -1,5 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField, required } from '@angular/forms/signals';
 import { fakeAIAssistAdapter } from '@exhaustive-ui/core/aiassist';
@@ -181,9 +182,20 @@ describe('SmartPasteButton', () => {
         f.detectChanges();
     }
 
+    /**
+     * Waits for the fake adapter to answer. It streams its answer over several timers, so a fixed
+     * delay is not enough on a loaded machine: wait until no button of the fixture is busy anymore.
+     */
     const settle = async (f: ComponentFixture<any> = fixture, ms = 10) => {
+        const busy = () => f.debugElement.queryAll(By.directive(SmartPasteButton)).some((item) => (item.componentInstance as SmartPasteButton).busy());
+        const deadline = Date.now() + 2000;
+
         await wait(ms);
         await render(f);
+        while (busy() && Date.now() < deadline) {
+            await wait(10);
+            await render(f);
+        }
     };
 
     const button = (root: HTMLElement = fixture.nativeElement) => root.querySelector('button') as HTMLButtonElement;
