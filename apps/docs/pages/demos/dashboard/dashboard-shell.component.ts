@@ -71,7 +71,7 @@ interface NavGroup {
                             <kbd>Ctrl K</kbd>
                         </button>
                         <span class="dash-spacer"></span>
-                        <p-button label="New order" [rounded]="true" (onClick)="newOrder()">
+                        <p-button class="dash-new-order" label="New order" [rounded]="true" (onClick)="newOrder()">
                             <ng-template #icon><svg pIcon [icon]="plus" aria-hidden="true"></svg></ng-template>
                         </p-button>
                         <p-button [text]="true" severity="secondary" ariaLabel="Theme" pTooltip="Theme" tooltipPosition="bottom" (onClick)="themePanel.toggle($event)">
@@ -196,6 +196,7 @@ export class DashboardShell implements OnInit, OnDestroy {
     private readonly title = inject(Title);
     private readonly meta = inject(Meta);
     private subscription?: Subscription;
+    private lastPath = '';
     private fontLink?: HTMLLinkElement;
 
     readonly base = DASHBOARD_BASE;
@@ -319,7 +320,14 @@ export class DashboardShell implements OnInit, OnDestroy {
             this.fontLink.rel = 'stylesheet';
             this.fontLink.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
             this.document.head.appendChild(this.fontLink);
-            this.subscription = this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => this.mobileMenu.set(false));
+            this.subscription = this.router.events.pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd)).subscribe((event) => {
+                this.mobileMenu.set(false);
+                // Only the content area scrolls, so the router's own scroll reset does not reach it
+                const path = event.urlAfterRedirects.split(/[?#]/)[0];
+
+                if (path !== this.lastPath) this.document.getElementById('dash-content')?.scrollTo({ top: 0 });
+                this.lastPath = path;
+            });
         }
     }
 

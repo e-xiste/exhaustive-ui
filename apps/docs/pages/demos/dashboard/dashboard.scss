@@ -34,7 +34,8 @@
 .dash {
     position: relative;
     min-height: 100vh;
-    overflow: hidden;
+    // clip, not hidden: hidden would make .dash a scroll container and break the sticky sidebar and top bar
+    overflow: clip;
     background: var(--dash-bg);
     isolation: isolate;
 }
@@ -125,8 +126,9 @@
 .dash-frame {
     display: flex;
     gap: 18px;
-    align-items: flex-start;
-    min-height: 100vh;
+    // App shell: the frame is exactly one screen tall, only .dash-content scrolls
+    height: 100vh;
+    height: 100dvh;
     padding: 18px;
     box-sizing: border-box;
     background: var(--dash-frame);
@@ -162,13 +164,10 @@
 // Sidebar
 
 .dash-sidebar {
-    position: sticky;
-    top: 18px;
     flex: 0 0 228px;
     display: flex;
     flex-direction: column;
     padding: 14px 10px;
-    max-height: calc(100vh - 36px);
     overflow-y: auto;
 }
 
@@ -304,15 +303,15 @@
 .dash-main {
     flex: 1 1 auto;
     min-width: 0;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 18px;
 }
 
 .dash-topbar {
-    position: sticky;
-    top: 18px;
+    position: relative;
     z-index: 5;
+    flex: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -425,7 +424,16 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
+    flex: 1 1 auto;
     min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    // The bleed keeps the card shadows inside the scroll area and lets the content run to the screen edge
+    margin: 18px -18px -18px;
+    padding: 0 18px 18px;
+    // Content fades out a few pixels under the top edge instead of being cut flat
+    mask-image: linear-gradient(to bottom, transparent, #000 10px);
     outline: none;
 }
 
@@ -720,18 +728,31 @@
         padding: 10px;
     }
 
+    .dash-content {
+        margin: 10px -10px -10px;
+        padding: 0 10px 10px;
+    }
+
     .dash-grid {
         grid-template-columns: minmax(0, 1fr);
     }
 
     /* Hidden visually but kept as the accessible name of the icon button */
-    .dash-search span {
+    .dash-search span,
+    .dash-new-order .p-button-label {
         position: absolute;
         width: 1px;
         height: 1px;
         overflow: hidden;
         clip-path: inset(50%);
         white-space: nowrap;
+    }
+
+    .dash-new-order .p-button {
+        gap: 0;
+        width: 40px;
+        height: 40px;
+        padding: 0;
     }
 
     .dash-search {
