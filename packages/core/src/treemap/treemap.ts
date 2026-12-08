@@ -76,6 +76,8 @@ export interface TreemapTile {
     palette: number | null;
     scale: number | null;
     neutral: boolean;
+    /** How many steps the tile moves away from its text color, 0 to 3, to stand apart from its larger siblings. */
+    shade: number;
     background: string | null;
     tone: TreemapTextTone | null;
     selected: boolean;
@@ -147,7 +149,8 @@ interface TreemapTooltipState {
                         [style.top.%]="tile.top"
                         [style.width.%]="tile.width"
                         [style.height.%]="tile.height"
-                        [style.background]="tile.background"
+                        [style.--p-treemap-tile-fill]="tile.background"
+                        [style.--p-treemap-tile-shade]="tile.shade || null"
                         [attr.tabindex]="tile.key === activeKey() ? 0 : -1"
                         [attr.aria-level]="tile.level"
                         [attr.aria-setsize]="tile.setsize"
@@ -582,6 +585,8 @@ export class Treemap<T = any> extends BaseComponent<TreemapPassThrough> {
                 palette: !background && !byValue ? (tile.branch % PALETTE_SIZE) + 1 : null,
                 scale: !background && byValue && !header ? treemapScaleStep(this.colorValueOf(item), min, max, SCALE_STEPS) + 1 : null,
                 neutral: !background && byValue && header,
+                // The smaller leaves of a group move a step each away from their text color, up to three steps
+                shade: !background && !byValue && !header && tile.level > 1 ? Math.min(tile.posinset - 1, 3) : 0,
                 background,
                 tone,
                 selected: !!selected && selected === node,

@@ -26,8 +26,8 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 Every tile color comes with its own text color for a 4.5:1 contrast in light and dark mode: the palette and the scale skip the middle steps of the primary palette, and the text of a custom <i>color</i> is white or dark, whichever
-                contrasts more. Colors are never the only information, as labels, values and names carry it. In forced colors mode the tiles get system colors and borders, the focus and the selection the highlight color. The transitions are disabled
-                when the user prefers reduced motion.
+                contrasts more. The shading of the smaller leaves moves them away from their text color, so it only raises the contrast. Colors are never the only information, as labels, values and names carry it. In forced colors mode the tiles get
+                system colors and borders, the focus and the selection the highlight color. The transitions are disabled when the user prefers reduced motion.
             </p>
         </app-docsectiontext>
 

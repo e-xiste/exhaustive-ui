@@ -29,9 +29,10 @@ export const breadcrumb: TreemapTokenSections.Breadcrumb = {
 };
 
 export const tile: TreemapTokenSections.Tile = {
-    borderColor: '{content.background}',
-    borderWidth: '1px',
-    padding: '0.25rem 0.375rem',
+    borderColor: 'transparent',
+    borderWidth: '1.5px',
+    borderRadius: '{border.radius.md}',
+    padding: '0.5rem 0.625rem',
     fontSize: '0.8125rem',
     fontWeight: '600',
     valueFontSize: '0.75rem',
@@ -39,11 +40,14 @@ export const tile: TreemapTokenSections.Tile = {
     color: '{surface.950}',
     invertedColor: '#ffffff',
     focusWidth: '2px',
-    selectedWidth: '3px'
+    selectedWidth: '3px',
+    shadeStep: '5%',
+    hoverFilter: 'brightness(1.08)'
 };
 
 export const header: TreemapTokenSections.Header = {
-    padding: '0 0.375rem',
+    padding: '0 0.5rem',
+    color: '{text.color}',
     fontSize: '0.75rem',
     fontWeight: '600'
 };
@@ -60,7 +64,7 @@ export const empty: TreemapTokenSections.Empty = {
     color: '{text.muted.color}'
 };
 
-/* Every tile color comes with its own text color, chosen for a 4.5:1 contrast: white on the dark steps of the primary palette, a dark surface on the light ones. Steps 500 and 600 are skipped, as neither text reaches 4.5:1 on some palettes. */
+/* Every tile color comes with its own text color, chosen for a 4.5:1 contrast: white on the dark steps of the primary palette, a dark surface on the light ones. Steps 500 and 600 are skipped, as neither text reaches 4.5:1 on some palettes. The groups go from the darkest step to the lightest in light mode, the other way in dark mode, the largest group first. The smaller leaves move by at most three tile.shadeStep away from their text color, so their contrast only grows. */
 export const colorScheme: TreemapTokenSections.ColorScheme = {
     light: {
         neutral: {
@@ -69,15 +73,15 @@ export const colorScheme: TreemapTokenSections.ColorScheme = {
         },
         palette: {
             color1: {
-                background: '{primary.700}',
+                background: '{primary.900}',
                 color: '#ffffff'
             },
             color2: {
-                background: '{primary.300}',
-                color: '{surface.950}'
+                background: '{primary.800}',
+                color: '#ffffff'
             },
             color3: {
-                background: '{primary.900}',
+                background: '{primary.700}',
                 color: '#ffffff'
             },
             color4: {
@@ -85,8 +89,8 @@ export const colorScheme: TreemapTokenSections.ColorScheme = {
                 color: '{surface.950}'
             },
             color5: {
-                background: '{primary.800}',
-                color: '#ffffff'
+                background: '{primary.300}',
+                color: '{surface.950}'
             },
             color6: {
                 background: '{primary.200}',
@@ -122,6 +126,9 @@ export const colorScheme: TreemapTokenSections.ColorScheme = {
                 background: '{primary.900}',
                 color: '#ffffff'
             }
+        },
+        group: {
+            tint: '14%'
         },
         tooltip: {
             background: '{surface.900}',
@@ -135,28 +142,28 @@ export const colorScheme: TreemapTokenSections.ColorScheme = {
         },
         palette: {
             color1: {
-                background: '{primary.700}',
-                color: '#ffffff'
+                background: '{primary.200}',
+                color: '{surface.950}'
             },
             color2: {
                 background: '{primary.300}',
                 color: '{surface.950}'
             },
             color3: {
-                background: '{primary.900}',
-                color: '#ffffff'
-            },
-            color4: {
                 background: '{primary.400}',
                 color: '{surface.950}'
+            },
+            color4: {
+                background: '{primary.700}',
+                color: '#ffffff'
             },
             color5: {
                 background: '{primary.800}',
                 color: '#ffffff'
             },
             color6: {
-                background: '{primary.200}',
-                color: '{surface.950}'
+                background: '{primary.900}',
+                color: '#ffffff'
             }
         },
         scale: {
@@ -188,6 +195,9 @@ export const colorScheme: TreemapTokenSections.ColorScheme = {
                 background: '{primary.900}',
                 color: '#ffffff'
             }
+        },
+        group: {
+            tint: '24%'
         },
         tooltip: {
             background: '{surface.700}',
