@@ -1727,3 +1727,53 @@ describe('IconData icons', () => {
         expect(fixture.nativeElement.querySelector('svg[data-pc-section="onicon"]')).toBeNull();
     });
 });
+
+@Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [Rating],
+    template: `
+        <p-rating class="with-inputs" [ariaLabel]="label()" [ariaLabelledBy]="labelledBy()" />
+        <p-rating class="with-static" aria-label="Static label" aria-labelledby="static-id" />
+    `
+})
+class RatingAccessibleNameHost {
+    label = signal<string | undefined>('Product rating');
+    labelledBy = signal<string | undefined>('rating-title');
+}
+
+describe('Rating accessible name', () => {
+    let fixture: ComponentFixture<RatingAccessibleNameHost>;
+    const host = (selector: string) => fixture.nativeElement.querySelector(selector) as HTMLElement;
+
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [RatingAccessibleNameHost],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+        fixture = TestBed.createComponent(RatingAccessibleNameHost);
+        await fixture.whenStable();
+    });
+
+    it('should apply ariaLabel and ariaLabelledBy to the radiogroup', async () => {
+        const element = host('.with-inputs');
+
+        expect(element.getAttribute('role')).toBe('radiogroup');
+        expect(element.getAttribute('aria-label')).toBe('Product rating');
+        expect(element.getAttribute('aria-labelledby')).toBe('rating-title');
+
+        fixture.componentInstance.label.set('Updated');
+        fixture.componentInstance.labelledBy.set(undefined);
+        await fixture.whenStable();
+
+        expect(element.getAttribute('aria-label')).toBe('Updated');
+        expect(element.hasAttribute('aria-labelledby')).toBe(false);
+    });
+
+    it('should keep static aria attributes written on the host', () => {
+        const element = host('.with-static');
+
+        expect(element.getAttribute('aria-label')).toBe('Static label');
+        expect(element.getAttribute('aria-labelledby')).toBe('static-id');
+    });
+});

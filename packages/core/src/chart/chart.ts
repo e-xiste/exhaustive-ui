@@ -53,6 +53,7 @@ export class UIChart extends BaseComponent<ChartPassThrough> {
         afterNextRender(() => {
             this.initChart();
             this.initialized.set(true);
+            this.bindResizeObserver();
         });
     }
 
@@ -113,6 +114,10 @@ export class UIChart extends BaseComponent<ChartPassThrough> {
 
     _componentStyle = inject(ChartStyle);
 
+    private resizeObserver: ResizeObserver | null = null;
+
+    private resizeFrame: number | null = null;
+
     onCanvasClick(event: Event) {
         const chart = this.chart();
         if (chart) {
@@ -148,6 +153,47 @@ export class UIChart extends BaseComponent<ChartPassThrough> {
         }
     }
 
+    /**
+     * Chart.js observes the host too, but when the host height comes from the canvas itself it clamps
+     * a growing width to that stale height (e.g. a tile that widens when a grid stacks). Resizing
+     * without explicit dimensions makes Chart.js measure the host again and keep its aspect ratio.
+     */
+    private bindResizeObserver() {
+        if (!isPlatformBrowser(this.platformId) || typeof ResizeObserver === 'undefined' || this.resizeObserver) {
+            return;
+        }
+
+        this.zone.runOutsideAngular(() => {
+            this.resizeObserver = new ResizeObserver(() => {
+                if (this.resizeFrame !== null) {
+                    cancelAnimationFrame(this.resizeFrame);
+                }
+
+                this.resizeFrame = requestAnimationFrame(() => {
+                    this.resizeFrame = null;
+                    this.syncSize();
+                });
+            });
+            this.resizeObserver.observe(this.el.nativeElement);
+        });
+    }
+
+    private syncSize() {
+        const chart = this.chart();
+
+        if (!chart || !this.responsive() || this.height() || chart.options?.maintainAspectRatio === false) {
+            return;
+        }
+
+        const host = this.el.nativeElement as HTMLElement;
+        const style = getComputedStyle(host);
+        const available = host.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+
+        if (available > 0 && Math.abs(available - chart.width) >= 1) {
+            chart.resize();
+        }
+    }
+
     getCanvas() {
         return this.el.nativeElement.children[0];
     }
@@ -179,6 +225,14 @@ export class UIChart extends BaseComponent<ChartPassThrough> {
     }
 
     onDestroy() {
+        this.resizeObserver?.disconnect();
+        this.resizeObserver = null;
+
+        if (this.resizeFrame !== null) {
+            cancelAnimationFrame(this.resizeFrame);
+            this.resizeFrame = null;
+        }
+
         const chart = this.chart();
         if (chart) {
             chart.destroy();
