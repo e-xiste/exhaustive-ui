@@ -639,6 +639,7 @@ describe('QRCode', () => {
             let link: HTMLAnchorElement | undefined;
 
             click.mockImplementation(function (this: HTMLAnchorElement) {
+                // eslint-disable-next-line @typescript-eslint/no-this-alias -- keeps the anchor the spied click() ran on
                 link = this;
             });
             await component.download('ticket', 'svg');

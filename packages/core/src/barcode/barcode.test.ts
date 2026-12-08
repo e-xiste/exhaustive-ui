@@ -573,6 +573,7 @@ describe('Barcode', () => {
         it('downloads a file with the extension of its type', async () => {
             let link: HTMLAnchorElement | undefined;
             const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+                // eslint-disable-next-line @typescript-eslint/no-this-alias -- keeps the anchor the spied click() ran on
                 link = this;
             });
 

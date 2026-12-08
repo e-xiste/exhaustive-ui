@@ -1469,8 +1469,8 @@ describe('pBadge on a component with its own size input (optimus-ui#715)', () =>
         `
     })
     class AvatarSizeHost {
-        largeSize: 'large' = 'large';
-        normalSize: 'normal' = 'normal';
+        largeSize = 'large' as const;
+        normalSize = 'normal' as const;
     }
 
     it('leaves size to the component and keeps the badge at its own size', async () => {
