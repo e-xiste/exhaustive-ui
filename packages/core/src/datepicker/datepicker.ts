@@ -603,12 +603,12 @@ const DATEPICKER_INSTANCE = new InjectionToken<DatePicker>('DATEPICKER_INSTANCE'
                             </p-button>
                         </div>
                     }
-                    @if (hourFormat() == '12') {
+                    @if (hourFormat() === '12') {
                         <div [class]="cx('separator')" [pBind]="ptm('separatorContainer')">
                             <span [pBind]="ptm('separator')">{{ timeSeparator() }}</span>
                         </div>
                     }
-                    @if (hourFormat() == '12') {
+                    @if (hourFormat() === '12') {
                         <div [class]="cx('ampmPicker')" [pBind]="ptm('ampmPicker')">
                             <p-button
                                 text
@@ -2545,7 +2545,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
                     if (this.timeOnly()) {
                         return;
                     } else {
-                        if (element == headerElements?.children[headerElements?.children?.length! - 1]) {
+                        if (element == headerElements?.children[(headerElements?.children?.length ?? 0) - 1]) {
                             this.initFocusableCell();
                         }
                     }
@@ -3134,7 +3134,6 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     }
 
     convertTo24Hour(hours: number, pm: boolean) {
-        //@ts-ignore
         if (this.hourFormat() == '12') {
             if (hours === 12) {
                 return pm ? 12 : 0;
@@ -3174,31 +3173,26 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             minHoursExceeds12 = this.minDate()!.getHours() >= 12;
         }
 
-        switch (
-            true // intentional fall through
-        ) {
-            case isMinDate && minHoursExceeds12 && this.minDate()!.getHours() > convertedHour && convertedHour !== 12:
-                this.setCurrentHourPM(this.minDate()!.getHours());
-                returnTimeTriple[0] = this.currentHour() || 0;
-            case isMinDate && this.minDate()!.getHours() === convertedHour && this.minDate()!.getMinutes() > minute:
-                returnTimeTriple[1] = this.minDate()!.getMinutes();
-            case isMinDate && this.minDate()!.getHours() === convertedHour && this.minDate()!.getMinutes() === minute && this.minDate()!.getSeconds() > second:
-                returnTimeTriple[2] = this.minDate()!.getSeconds();
-                break;
-            case isMinDate && this.minDate()!.getHours() > convertedHour:
-                returnTimeTriple[0] = this.minDate()!.getHours();
-            case isMinDate && this.minDate()!.getHours() === convertedHour && this.minDate()!.getMinutes() > minute:
-                returnTimeTriple[1] = this.minDate()!.getMinutes();
-            case isMinDate && this.minDate()!.getHours() === convertedHour && this.minDate()!.getMinutes() === minute && this.minDate()!.getSeconds() > second:
-                returnTimeTriple[2] = this.minDate()!.getSeconds();
-                break;
-            case isMaxDate && this.maxDate()!.getHours() < convertedHour:
-                returnTimeTriple[0] = this.maxDate()!.getHours();
-            case isMaxDate && this.maxDate()!.getHours() === convertedHour && this.maxDate()!.getMinutes() < minute:
-                returnTimeTriple[1] = this.maxDate()!.getMinutes();
-            case isMaxDate && this.maxDate()!.getHours() === convertedHour && this.maxDate()!.getMinutes() === minute && this.maxDate()!.getSeconds() < second:
-                returnTimeTriple[2] = this.maxDate()!.getSeconds();
-                break;
+        const minDate = this.minDate()!;
+        const maxDate = this.maxDate()!;
+        // Clamp to the first field that crosses the bound, then pin the smaller fields to the bound too
+        if (isMinDate && minHoursExceeds12 && minDate.getHours() > convertedHour && convertedHour !== 12) {
+            this.setCurrentHourPM(minDate.getHours());
+            returnTimeTriple = [this.currentHour() || 0, minDate.getMinutes(), minDate.getSeconds()];
+        } else if (isMinDate && minDate.getHours() === convertedHour && minDate.getMinutes() > minute) {
+            returnTimeTriple[1] = minDate.getMinutes();
+            returnTimeTriple[2] = minDate.getSeconds();
+        } else if (isMinDate && minDate.getHours() === convertedHour && minDate.getMinutes() === minute && minDate.getSeconds() > second) {
+            returnTimeTriple[2] = minDate.getSeconds();
+        } else if (isMinDate && minDate.getHours() > convertedHour) {
+            returnTimeTriple = [minDate.getHours(), minDate.getMinutes(), minDate.getSeconds()];
+        } else if (isMaxDate && maxDate.getHours() < convertedHour) {
+            returnTimeTriple = [maxDate.getHours(), maxDate.getMinutes(), maxDate.getSeconds()];
+        } else if (isMaxDate && maxDate.getHours() === convertedHour && maxDate.getMinutes() < minute) {
+            returnTimeTriple[1] = maxDate.getMinutes();
+            returnTimeTriple[2] = maxDate.getSeconds();
+        } else if (isMaxDate && maxDate.getHours() === convertedHour && maxDate.getMinutes() === minute && maxDate.getSeconds() < second) {
+            returnTimeTriple[2] = maxDate.getSeconds();
         }
 
         return returnTimeTriple;
@@ -3997,14 +3991,12 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         if (doy > -1) {
             month = 1;
             day = doy;
-            do {
-                dim = this.getDaysCountInMonth(month - 1, year);
-                if (day <= dim) {
-                    break;
-                }
+            dim = this.getDaysCountInMonth(month - 1, year);
+            while (day > dim) {
                 month++;
                 day -= dim;
-            } while (true);
+                dim = this.getDaysCountInMonth(month - 1, year);
+            }
         }
 
         if (this.view() === 'year') {
