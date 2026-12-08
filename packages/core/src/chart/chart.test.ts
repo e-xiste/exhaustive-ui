@@ -44,11 +44,29 @@ class TestChartDimensionsComponent {
     ariaLabelledBy: string | undefined = 'sales-title';
 }
 
+@Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false,
+    selector: 'test-chart-container',
+    template: `<div class="box" style="display: grid; grid-template-columns: minmax(0, 1fr); width: 73px"><p-chart type="line" [data]="data" [options]="options"></p-chart></div>`
+})
+class TestChartContainerComponent {
+    data: any = basicData();
+    options: any = { animation: false };
+}
+
+const nextFrames = (count: number) =>
+    new Promise<void>((resolve) => {
+        let remaining = count;
+        const tick = () => (--remaining <= 0 ? resolve() : requestAnimationFrame(tick));
+        requestAnimationFrame(tick);
+    });
+
 describe('UIChart', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [ChartModule],
-            declarations: [TestBasicChartComponent, TestChartDimensionsComponent],
+            declarations: [TestBasicChartComponent, TestChartDimensionsComponent, TestChartContainerComponent],
             providers: [provideZonelessChangeDetection()]
         });
     });
@@ -543,6 +561,46 @@ describe('UIChart', () => {
 
             expect(serverChart.chart()).toBeUndefined();
             expect(() => serverFixture.destroy()).not.toThrow();
+        });
+    });
+
+    describe('Container resize', () => {
+        it('should follow its host when the container grows after the first render', async () => {
+            const fixture = TestBed.createComponent(TestChartContainerComponent);
+            document.body.appendChild(fixture.nativeElement);
+            fixture.detectChanges();
+            await fixture.whenStable();
+            await nextFrames(3);
+            const chart = fixture.debugElement.query(By.directive(UIChart)).componentInstance as UIChart;
+
+            const box = fixture.nativeElement.querySelector('.box') as HTMLElement;
+
+            expect(chart.chart().width).toBe(73);
+
+            box.style.width = '400px';
+            await nextFrames(6);
+
+            expect(chart.chart().width).toBe(400);
+            expect(chart.chart().height).toBe(200);
+
+            box.style.width = '200px';
+            await nextFrames(6);
+
+            expect(chart.chart().width).toBe(200);
+
+            fixture.destroy();
+            fixture.nativeElement.remove();
+        });
+
+        it('should disconnect the resize observer on destroy', async () => {
+            const disconnectSpy = vi.spyOn(ResizeObserver.prototype, 'disconnect');
+            const fixture = TestBed.createComponent(TestBasicChartComponent);
+            fixture.detectChanges();
+            await fixture.whenStable();
+
+            fixture.destroy();
+
+            expect(disconnectSpy).toHaveBeenCalled();
         });
     });
 
