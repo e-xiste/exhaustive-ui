@@ -1170,8 +1170,8 @@ export class InputMask extends BaseInput<InputMaskPassThrough> {
     }
 
     handleAndroidInput(e: Event) {
-        var curVal = this.inputViewChild()?.nativeElement.value;
-        var pos = this.caret() as Caret;
+        let curVal = this.inputViewChild()?.nativeElement.value;
+        let pos = this.caret() as Caret;
         const oldVal = this.oldVal();
         if (oldVal && oldVal.length && oldVal.length > curVal.length) {
             // a deletion or backspace happened
@@ -1287,7 +1287,7 @@ export class InputMask extends BaseInput<InputMaskPassThrough> {
             return;
         }
 
-        var k = e.which || e.keyCode,
+        let k = e.which || e.keyCode,
             pos = this.caret() as Caret,
             p: number,
             c: string,
@@ -1480,7 +1480,7 @@ export class InputMask extends BaseInput<InputMaskPassThrough> {
         }
 
         setTimeout(() => {
-            var pos = this.checkVal(true);
+            let pos = this.checkVal(true);
             this.caret(pos);
             this.updateModel(event);
             if (this.isCompleted()) {

@@ -68,7 +68,7 @@ export class BaseComponent<PT = any> implements Lifecycle {
      * @defaultValue undefined
      * @group Props
      */
-    dt = input<Object | undefined>();
+    dt = input<object | undefined>();
     /**
      * Indicates whether the component should be rendered without styles.
      * @defaultValue undefined

@@ -1857,7 +1857,7 @@ describe('CascadeSelect', () => {
                 ptFixture.componentRef.setInput('pt', {
                     root: ({ instance }) => {
                         return {
-                            class: !!instance?.options() ? 'HAS_OPTIONS' : ''
+                            class: instance?.options() ? 'HAS_OPTIONS' : ''
                         };
                     }
                 });

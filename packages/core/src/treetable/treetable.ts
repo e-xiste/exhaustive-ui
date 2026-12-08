@@ -173,7 +173,7 @@ export class TreeTableService {
                 <ng-container *ngTemplateOutlet="captionTemplate() || _captionTemplate()"></ng-container>
             </div>
         }
-        @if (paginator() && (paginatorPosition() === 'top' || paginatorPosition() == 'both')) {
+        @if (paginator() && (paginatorPosition() === 'top' || paginatorPosition() === 'both')) {
             <p-paginator
                 [pt]="ptm('pcPaginator')"
                 [rows]="rows()"
@@ -261,7 +261,7 @@ export class TreeTableService {
             </div>
         }
 
-        @if (paginator() && (paginatorPosition() === 'bottom' || paginatorPosition() == 'both')) {
+        @if (paginator() && (paginatorPosition() === 'bottom' || paginatorPosition() === 'both')) {
             <p-paginator
                 [pt]="ptm('pcPaginator')"
                 [rows]="rows()"

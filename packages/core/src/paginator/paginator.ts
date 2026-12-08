@@ -493,18 +493,18 @@ export class Paginator extends BaseComponent<PaginatorPassThrough> {
             end = Math.min(numberOfPages - 1, start + visiblePages - 1);
 
         //check when approaching to last page
-        var delta = this.pageLinkSize() - (end - start + 1);
+        let delta = this.pageLinkSize() - (end - start + 1);
         start = Math.max(0, start - delta);
 
         return [start, end];
     });
 
     changePage(p: number): void {
-        var pc = this.getPageCount();
+        let pc = this.getPageCount();
 
         if (p >= 0 && p < pc) {
             this._first.set(this._rows() * p);
-            var state = {
+            let state = {
                 page: p,
                 first: this._first(),
                 rows: this._rows(),
