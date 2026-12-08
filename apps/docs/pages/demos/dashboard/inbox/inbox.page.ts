@@ -43,36 +43,42 @@ interface MentionOption {
     detail: string;
 }
 
-/** Plain Markdown of the HTML of the reply editor, for the conversation, read from the parsed DOM so no markup survives. */
-function toMarkdown(html: string): string {
-    const body = new DOMParser().parseFromString(html, 'text/html').body;
-    const walk = (node: Node): string => {
-        if (node.nodeType === Node.TEXT_NODE) return (node.textContent ?? '').replace(/\u00a0/g, ' ');
-        if (node.nodeType !== Node.ELEMENT_NODE) return '';
-        const inner = Array.from(node.childNodes).map(walk).join('');
-        switch ((node as Element).tagName) {
-            case 'STRONG':
-            case 'B':
-                return `**${inner}**`;
-            case 'EM':
-            case 'I':
-                return `*${inner}*`;
-            case 'LI':
+/** A node of the editor document, as Tiptap gives it with getJSON(). */
+interface DocNode {
+    type?: string;
+    text?: string;
+    marks?: { type: string }[];
+    content?: DocNode[];
+}
+
+/** Plain Markdown of the reply editor document, built from its JSON so no markup is ever parsed. */
+function toMarkdown(node: DocNode | null | undefined): string {
+    const walk = (current: DocNode): string => {
+        if (current.type === 'text') {
+            const marks = new Set((current.marks ?? []).map((mark) => mark.type));
+            const text = current.text ?? '';
+            return marks.has('bold') ? `**${text}**` : marks.has('italic') ? `*${text}*` : text;
+        }
+        const inner = (current.content ?? []).map(walk).join('');
+        switch (current.type) {
+            case 'listItem':
                 return `- ${inner.trim()}\n`;
-            case 'UL':
-            case 'OL':
+            case 'bulletList':
+            case 'orderedList':
                 return `${inner}\n`;
-            case 'BR':
+            case 'hardBreak':
                 return '\n';
-            case 'P':
+            case 'paragraph':
                 return `${inner}\n\n`;
             default:
                 return inner;
         }
     };
-    return walk(body)
-        .replace(/\n{3,}/g, '\n\n')
-        .trim();
+    return node
+        ? walk(node)
+              .replace(/\n{3,}/g, '\n\n')
+              .trim()
+        : '';
 }
 
 @Component({
@@ -404,7 +410,16 @@ function toMarkdown(html: string): string {
                             <div class="ib-reply">
                                 <span class="ib-reply-label" id="ib-reply-label">Reply to {{ firstName(current.customer) }}</span>
                                 <div #replyBox>
-                                    <p-rich-text-editor [(ngModel)]="reply" [toolbar]="toolbar" ariaLabelledBy="ib-reply-label" placeholder="Write your reply, or start from a quick reply" minHeight="5.5rem" maxHeight="12rem" size="small" />
+                                    <p-rich-text-editor
+                                        [(ngModel)]="reply"
+                                        (onInit)="replyEditor = $event.editor"
+                                        [toolbar]="toolbar"
+                                        ariaLabelledBy="ib-reply-label"
+                                        placeholder="Write your reply, or start from a quick reply"
+                                        minHeight="5.5rem"
+                                        maxHeight="12rem"
+                                        size="small"
+                                    />
                                 </div>
                                 <div class="ib-reply-tools">
                                     <p-inline-ai-assist [for]="replyBox" [actions]="replyActions" size="small" variant="outlined" [labels]="{ trigger: 'Rewrite' }" />
@@ -700,8 +715,15 @@ export class InboxPage {
             .slice(0, 2);
     }
 
+    /** The Tiptap editor of the reply box, to read its document as JSON. */
+    replyEditor: { getJSON(): DocNode } | null = null;
+
     hasReply() {
-        return !!this.reply && toMarkdown(this.reply).length > 0;
+        return !!this.reply && this.replyMarkdown().length > 0;
+    }
+
+    private replyMarkdown() {
+        return toMarkdown(this.replyEditor?.getJSON());
     }
 
     select(id: string | null) {
@@ -770,7 +792,10 @@ export class InboxPage {
         if (!thread || !this.reply) {
             return;
         }
-        const text = toMarkdown(this.reply);
+        const text = this.replyMarkdown();
+        if (!text) {
+            return;
+        }
         const at = new Date().toISOString();
         this.update(thread.id, (current) => ({ messages: [...current.messages, { id: `${thread.id}-r${current.messages.length + 1}`, from: 'team', authorId: CURRENT_USER.id, at, text }] }));
         this.reply = null;
