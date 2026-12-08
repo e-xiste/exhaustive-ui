@@ -101,6 +101,9 @@ export const STATUS_SEVERITY: Record<OrderStatus, 'success' | 'info' | 'warn' | 
         :host ::ng-deep .ov-board .p-dashboardgrid-item {
             padding: 0;
             background: transparent;
+            border: 0;
+            border-radius: var(--dash-radius);
+            box-shadow: none;
             overflow: visible;
         }
         :host ::ng-deep .ov-board .p-dashboardgrid-item-content > .dash-card {
