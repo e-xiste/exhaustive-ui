@@ -4,6 +4,27 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## 22.20.0 (2026-12-08)
+
+### Features
+
+- **treemap:** a more refined default style. Tiles have rounded corners and are separated by a gap drawn with a transparent border, so no background shows through; the leaves of a group take one step of shade each, toward the opposite of their text color so the contrast only grows (up to three steps, `tile.shadeStep`), and an open group is tinted with its color (`group.tint`) behind a header in the text color. The palette uses deeper and lighter steps of the primary color with white or dark text, and a hover brightens the tile (`tile.hoverFilter`). The tile color is now set through the `--p-treemap-tile-fill` custom property instead of an inline background. New `tile.borderRadius`, `tile.shadeStep`, `tile.hoverFilter`, `header.color` and `group.tint` design tokens in the four presets.
+- **rating:** `ariaLabel` and `ariaLabelledBy` inputs; the host has the `radiogroup` role. An `aria-label` or `aria-labelledby` written on the element is kept when the inputs are not set.
+- **selectbutton:** `ariaLabel` input, next to `ariaLabelledBy`, with the same fallback to the attributes of the element.
+
+### Bug Fixes
+
+- **chart:** the chart follows the size of its host, also with a `height`: a `ResizeObserver` on the host resizes it when a layout such as a DashboardGrid reflows, where Chart.js kept the first width (browser only, disconnected on destroy).
+- **drawer:** Escape closes the drawer only when it is the topmost overlay, and no longer when it comes from a Dialog opened inside it. `onKeyDown()` is kept as a deprecated method.
+- **scheduler:** slots go from `1.5rem` to `1.75rem` in the four presets, so that a slot meets the 24px target size of WCAG 2.2 with a 14px root font.
+- **fileupload:** no `accept="undefined"` attribute when `accept` is not set.
+- **diffviewer:** the line numbers of added and removed rows have their own `added.lineNumberColor` and `removed.lineNumberColor` tokens and reach a 4.5:1 contrast in light and dark mode in every preset.
+
+### Documentation
+
+- **docs:** a [dashboard demo](https://exhaustive-ui.com/demos/dashboard/), an e-commerce back office built only with ExhaustiveUI components (overview on a DashboardGrid, orders, inventory, customers, returns, suppliers, planning, reports, inbox, files, an AI assistant and settings), linked as "Demo" from the header and the footer and opening in a new tab.
+- **docs:** every scrollable table of the docs can be reached with the keyboard.
+
 ## 22.19.0 (2026-12-07)
 
 ### Features
