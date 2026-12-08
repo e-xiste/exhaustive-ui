@@ -114,7 +114,8 @@ export class AppConfiguratorComponent implements OnInit {
     presets = Object.keys(presets);
 
     ngOnInit() {
-        if (isPlatformBrowser(this.platformId) && this.configService.restoredState) {
+        if (isPlatformBrowser(this.platformId) && (this.configService.restoredState || this.configService.themeChanged)) {
+            this.configService.themeChanged = false;
             this.onPresetChange(this.configService.appState().preset);
         }
     }

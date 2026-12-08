@@ -18,6 +18,10 @@
                 {
                     "name": "Configuration",
                     "routerLink": "/configuration"
+                },
+                {
+                    "name": "Dashboard demo",
+                    "routerLink": "/demos/dashboard"
                 }
             ]
         },

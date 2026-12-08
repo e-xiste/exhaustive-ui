@@ -31,6 +31,9 @@ export class AppConfigService {
     /** True when the theme preferences of a previous visit were restored from localStorage. */
     restoredState = false;
 
+    /** True when a page with its own theme, such as the dashboard demo, replaced the theme of the site: the configurator applies the choices of the visitor again. */
+    themeChanged = false;
+
     private readonly STORAGE_KEY = 'exhaustive-ui-docs-app-state';
 
     constructor() {
