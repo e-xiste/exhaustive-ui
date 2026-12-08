@@ -157,6 +157,7 @@ export class UIChart extends BaseComponent<ChartPassThrough> {
      * Chart.js observes the host too, but when the host height comes from the canvas itself it clamps
      * a growing width to that stale height (e.g. a tile that widens when a grid stacks). Resizing
      * without explicit dimensions makes Chart.js measure the host again and keep its aspect ratio.
+     * With a height, Chart.js' observer can also miss the reflow of a dashboard grid at a breakpoint.
      */
     private bindResizeObserver() {
         if (!isPlatformBrowser(this.platformId) || typeof ResizeObserver === 'undefined' || this.resizeObserver) {
@@ -181,7 +182,10 @@ export class UIChart extends BaseComponent<ChartPassThrough> {
     private syncSize() {
         const chart = this.chart();
 
-        if (!chart || !this.responsive() || this.height() || chart.options?.maintainAspectRatio === false) {
+        // Also with a height or maintainAspectRatio false: Chart.js' own observer misses some layout changes,
+        // such as the tiles of a dashboard grid reflowing at a breakpoint. Only the width is compared, so a
+        // chart whose height follows its content cannot loop.
+        if (!chart || !this.responsive()) {
             return;
         }
 

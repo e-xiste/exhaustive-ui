@@ -1,5 +1,5 @@
 import { DatePipe, isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, PLATFORM_ID, signal, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, PLATFORM_ID, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MessageService } from '@exhaustive-ui/core/api';
@@ -291,19 +291,7 @@ export const STATUS_SEVERITY: Record<OrderStatus, 'success' | 'info' | 'warn' | 
             </div>
         </div>
 
-        <p-dashboard-grid
-            class="ov-board"
-            [(layout)]="layout"
-            [(layouts)]="layouts"
-            [editable]="editing()"
-            [rowHeight]="40"
-            [gap]="18"
-            [breakpoints]="breakpoints"
-            [stackBelow]="640"
-            (onLayoutChange)="save()"
-            (onBreakpointChange)="resizeCharts()"
-            ariaLabel="Overview tiles"
-        >
+        <p-dashboard-grid class="ov-board" [(layout)]="layout" [(layouts)]="layouts" [editable]="editing()" [rowHeight]="40" [gap]="18" [breakpoints]="breakpoints" [stackBelow]="640" (onLayoutChange)="save()" ariaLabel="Overview tiles">
             <ng-template [pDashboardGridItem]="layout()" let-tile>
                 @switch (tile.id) {
                     @case ('sales') {
@@ -603,7 +591,6 @@ export class OverviewPage {
     private readonly configService = inject(AppConfigService);
     private readonly platformId = inject(PLATFORM_ID);
 
-    readonly charts = viewChildren(UIChart);
     readonly pencil = pencil;
     readonly refresh = refresh;
     readonly breakpoints: DashboardGridBreakpoint[] = [{ name: 'md', maxWidth: 1000, columns: 6 }];
@@ -617,12 +604,6 @@ export class OverviewPage {
         this.load();
     }
 
-    /** The charts measure their tile before the grid knows its width: draw them again once the grid has its columns. */
-    resizeCharts() {
-        if (!isPlatformBrowser(this.platformId)) return;
-        setTimeout(() => this.charts().forEach((chart) => chart.reinit()), 50);
-    }
-
     save() {
         const positions = this.layout().map(({ id, x, y, w, h }) => ({ id, x, y, w, h }));
         this.customized.set(true);
@@ -632,7 +613,6 @@ export class OverviewPage {
         } catch {
             this.status.set('The browser does not allow saving the layout');
         }
-        this.resizeCharts();
     }
 
     reset() {
@@ -646,7 +626,6 @@ export class OverviewPage {
             // nothing saved
         }
         this.status.set('Default layout restored');
-        this.resizeCharts();
     }
 
     private load() {

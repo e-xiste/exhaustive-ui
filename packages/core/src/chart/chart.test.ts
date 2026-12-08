@@ -55,6 +55,17 @@ class TestChartContainerComponent {
     options: any = { animation: false };
 }
 
+@Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false,
+    selector: 'test-chart-filled-container',
+    template: `<div class="box" style="position: relative; width: 400px; height: 200px"><p-chart type="bar" [data]="data" [options]="options" height="100%" style="position: absolute; inset: 0"></p-chart></div>`
+})
+class TestChartFilledContainerComponent {
+    data: any = basicData();
+    options: any = { animation: false };
+}
+
 const nextFrames = (count: number) =>
     new Promise<void>((resolve) => {
         let remaining = count;
@@ -66,7 +77,7 @@ describe('UIChart', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [ChartModule],
-            declarations: [TestBasicChartComponent, TestChartDimensionsComponent, TestChartContainerComponent],
+            declarations: [TestBasicChartComponent, TestChartDimensionsComponent, TestChartContainerComponent, TestChartFilledContainerComponent],
             providers: [provideZonelessChangeDetection()]
         });
     });
@@ -590,6 +601,38 @@ describe('UIChart', () => {
 
             fixture.destroy();
             fixture.nativeElement.remove();
+        });
+
+        it('should follow its host when it fills a container with a height of 100%, after a move in the page', async () => {
+            const fixture = TestBed.createComponent(TestChartFilledContainerComponent);
+            document.body.appendChild(fixture.nativeElement);
+            fixture.detectChanges();
+            await fixture.whenStable();
+            await nextFrames(3);
+            const chart = fixture.debugElement.query(By.directive(UIChart)).componentInstance as UIChart;
+            const box = fixture.nativeElement.querySelector('.box') as HTMLElement;
+
+            expect(chart.chart().width).toBe(400);
+
+            // A layout (a dashboard grid, a drag and drop) moves the chart to another place of the page
+            const parking = document.createElement('div');
+            document.body.appendChild(parking);
+            parking.appendChild(box);
+            await nextFrames(3);
+
+            box.style.width = '250px';
+            await nextFrames(6);
+
+            expect(chart.chart().width).toBe(250);
+
+            box.style.width = '320px';
+            await nextFrames(6);
+
+            expect(chart.chart().width).toBe(320);
+
+            fixture.destroy();
+            fixture.nativeElement.remove();
+            parking.remove();
         });
 
         it('should disconnect the resize observer on destroy', async () => {

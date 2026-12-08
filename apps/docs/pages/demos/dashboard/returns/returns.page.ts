@@ -343,7 +343,7 @@ const STATE_SEVERITY: Record<ReturnState, 'info' | 'secondary' | 'danger' | 'con
             </p>
             <div class="rt-experience">
                 <span [id]="'rt-exp-' + item.id">Customer care rating</span>
-                <p-rating [ngModel]="item.experience" [readonly]="true" [attr.aria-labelledby]="'rt-exp-' + item.id" />
+                <p-rating [ngModel]="item.experience" [readonly]="true" [ariaLabelledBy]="'rt-exp-' + item.id" />
             </div>
         </ng-template>
 

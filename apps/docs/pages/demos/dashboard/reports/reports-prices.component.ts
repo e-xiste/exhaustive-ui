@@ -18,10 +18,6 @@ import { PRICES_AFTER, PRICES_BEFORE } from './reports.data';
             gap: 10px;
             margin-top: 14px;
         }
-        /* the line numbers of the changed rows are too faint on the dark glass card */
-        :host-context(.p-dark) ::ng-deep .p-diffviewer-line-number {
-            color: var(--dash-ink);
-        }
         .rp-prices-diff {
             display: block;
             margin-top: 14px;

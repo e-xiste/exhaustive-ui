@@ -253,7 +253,6 @@ const withTime = (day: Date, time: Date) => new Date(day.getFullYear(), day.getM
                     [dayEndHour]="21"
                     [scrollToHour]="7"
                     scrollHeight="32rem"
-                    style="--p-scheduler-slot-height: 26px"
                     [editable]="true"
                     [nowIndicator]="false"
                     ariaLabel="Planning of the shop"
