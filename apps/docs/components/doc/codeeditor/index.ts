@@ -1,4 +1,4 @@
-import sdk from '@stackblitz/sdk';
+import sdk, { type OpenOptions, type Project } from '@stackblitz/sdk';
 import { Props, getAngularApp } from './templates';
 
 const useCodeSandbox = (props: Props) => {
@@ -23,28 +23,27 @@ const useCodeSandbox = (props: Props) => {
         body: JSON.stringify({ files: files, sourceFileName: 'components/layout/app.component.ts' })
     })
         .then((response) => response.json())
-        .then((data) => typeof window !== undefined && window.open(`https://codesandbox.io/s/${data.sandbox_id}`, '_blank'));
+        .then((data) => typeof window !== 'undefined' && window.open(`https://codesandbox.io/s/${data.sandbox_id}`, '_blank'));
 };
 
 const useStackBlitz = (props: Props) => {
     const { files, title } = getAngularApp(props);
 
-    let _files = {};
+    let _files: Project['files'] = {};
 
     Object.entries(files).forEach(([k, v]) => (_files[`${k}`] = typeof v.content === 'object' ? JSON.stringify(v.content, null, 2) : v.content));
 
-    const project = {
+    const project: Project = {
         title: title,
         template: 'node',
         description: 'ExhaustiveUI is an open source UI library for Angular featuring a rich set of 130+ components, various theme alternatives such as Material, Bootstrap, Tailwind.',
         files: _files
     };
 
-    const options = {
+    const options: OpenOptions = {
         newWindow: true,
         openFile: `src/app/${props.selector}.ts`
     };
-    // @ts-ignore
     sdk.openProject(project, options);
 };
 
