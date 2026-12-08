@@ -417,7 +417,7 @@ AnimatedNumber displays a number formatted with Intl.NumberFormat and animates i
 | from | number | - | Value from which the first animation starts, when the component appears or scrolls into view with  `animateOnVisible`  (0 by default with it). Without it, the first value is displayed at once. |
 | trendColors | boolean | false | Colors the number with the up color after an increase and the down color after a decrease, such as a stock price. |
 | announce | boolean | false | Whether screen readers announce the new value when it changes, through a polite live region. Off by default: a value that changes often would be noisy. |
-| dt | Object | undefined | Defines scoped design tokens of the component. |
+| dt | object | undefined | Defines scoped design tokens of the component. |
 | unstyled | boolean | undefined | Indicates whether the component should be rendered without styles. |
 | pt | AnimatedNumberPassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |

@@ -54,7 +54,7 @@ export class MessageSeverityDemo {
 The icon of a message is specified with the icon property.
 
 ```typescript
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { MessageModule } from '@exhaustive-ui/core/message';
 import { send } from '@exhaustive-ui/icons/round';
@@ -74,10 +74,8 @@ import { send } from '@exhaustive-ui/icons/round';
     standalone: true,
     imports: [MessageModule, AvatarModule]
 })
-export class MessageIconDemo implements OnInit {
+export class MessageIconDemo {
     send = send;
-
-    ngOnInit() {}
 }
 ```
 
@@ -317,7 +315,7 @@ Message groups a collection of contents in tabs.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| dt | Object | undefined | Defines scoped design tokens of the component. |
+| dt | object | undefined | Defines scoped design tokens of the component. |
 | unstyled | boolean | undefined | Indicates whether the component should be rendered without styles. |
 | pt | MessagePassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |

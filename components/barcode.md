@@ -207,7 +207,7 @@ Barcode draws a linear barcode as SVG: Code 128, EAN-13, EAN-8, UPC-A, UPC-E, Co
 | ariaLabel | string | - | Accessible name of the barcode. Defaults to the  `barcode`  label followed by the format and the value, for example "Barcode EAN-13: 4006381333931". |
 | ariaLabelledBy | string | - | Id of the element that labels the barcode. |
 | labels | Partial<BarcodeLabels> | - | Texts of the component. Missing keys keep their default. |
-| dt | Object | undefined | Defines scoped design tokens of the component. |
+| dt | object | undefined | Defines scoped design tokens of the component. |
 | unstyled | boolean | undefined | Indicates whether the component should be rendered without styles. |
 | pt | BarcodePassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |

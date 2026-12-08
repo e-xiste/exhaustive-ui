@@ -1930,7 +1930,10 @@ export class TableRowexpansionDemo implements OnInit {
     }
 
     expandAll() {
-        this.expandedRows = this.products.reduce((acc, p) => (acc[p.id] = true) && acc, {});
+        this.expandedRows = this.products.reduce((acc, p) => {
+            acc[p.id] = true;
+            return acc;
+        }, {});
     }
 
     collapseAll() {
@@ -4572,8 +4575,8 @@ export class TableProductsDemo implements OnInit {
 
     createId(): string {
         let id = '';
-        var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-        for (var i = 0; i < 5; i++) {
+        let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        for (let i = 0; i < 5; i++) {
             id += chars.charAt(Math.floor(Math.random() * chars.length));
         }
         return id;
@@ -4635,7 +4638,7 @@ Table displays data in tabular format.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| dt | Object | undefined | Defines scoped design tokens of the component. |
+| dt | object | undefined | Defines scoped design tokens of the component. |
 | unstyled | boolean | undefined | Indicates whether the component should be rendered without styles. |
 | pt | TablePassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |

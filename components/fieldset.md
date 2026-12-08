@@ -99,7 +99,7 @@ Fieldset is a grouping component with the optional content toggle feature.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| dt | Object | undefined | Defines scoped design tokens of the component. |
+| dt | object | undefined | Defines scoped design tokens of the component. |
 | unstyled | boolean | undefined | Indicates whether the component should be rendered without styles. |
 | pt | FieldsetPassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |

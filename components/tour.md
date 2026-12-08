@@ -357,7 +357,7 @@ Tour guides the user through the interface, one step at a time: a spotlight high
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| dt | Object | undefined | Defines scoped design tokens of the component. |
+| dt | object | undefined | Defines scoped design tokens of the component. |
 | unstyled | boolean | undefined | Indicates whether the component should be rendered without styles. |
 | pt | TourPassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |

@@ -205,7 +205,7 @@ Heatmap shows a value per cell of a matrix of x and y categories with a color sc
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| dt | Object | undefined | Defines scoped design tokens of the component. |
+| dt | object | undefined | Defines scoped design tokens of the component. |
 | unstyled | boolean | undefined | Indicates whether the component should be rendered without styles. |
 | pt | HeatmapPassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
