@@ -12,6 +12,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 The container element that wraps the buttons has a <i>group</i> role whereas each button element uses <i>button</i> role and <i>aria-pressed</i> is updated depending on selection state. Value to describe an option is automatically set
                 as its <i>aria-label</i> from the label of the option resolved with <i>optionLabel</i> so it is still suggested to define a label even the option display consists of presentational content like icons only.
             </p>
+            <p>The group itself is named with <i>ariaLabelledBy</i> referring to a visible label, or with <i>ariaLabel</i> when there is no visible label.</p>
         </app-docsectiontext>
 
         <h3>Keyboard Support</h3>
