@@ -1460,7 +1460,7 @@ describe('TreeTable', () => {
                 ];
 
                 for (const prop of booleanProps) {
-                    if (component.hasOwnProperty(prop)) {
+                    if (Object.hasOwn(component, prop)) {
                         component[prop] = true;
                         fixture.changeDetectorRef.markForCheck();
                         await fixture.whenStable();
@@ -1488,7 +1488,7 @@ describe('TreeTable', () => {
                 ];
 
                 for (const { prop, value } of numberProps) {
-                    if (component.hasOwnProperty(prop)) {
+                    if (Object.hasOwn(component, prop)) {
                         component[prop] = value;
                         fixture.changeDetectorRef.markForCheck();
                         await fixture.whenStable();
@@ -1516,7 +1516,7 @@ describe('TreeTable', () => {
                 ];
 
                 for (const { prop, value } of stringProps) {
-                    if (component.hasOwnProperty(prop)) {
+                    if (Object.hasOwn(component, prop)) {
                         component[prop] = value;
                         fixture.changeDetectorRef.markForCheck();
                         await fixture.whenStable();
@@ -2236,7 +2236,7 @@ describe('TreeTable', () => {
                     let testedCount = 0;
                     // Test each boolean property dynamically
                     for (const prop of booleanProperties) {
-                        if (dynamicTreetable.hasOwnProperty(prop)) {
+                        if (Object.hasOwn(dynamicTreetable, prop)) {
                             // Test direct property assignment
                             dynamicComponent[prop] = true;
                             dynamicFixture.changeDetectorRef.markForCheck();
@@ -2287,7 +2287,7 @@ describe('TreeTable', () => {
 
                     // Test pageLinks
                     [3, 5, 7, 10].forEach((links) => {
-                        if (dynamicTreetable.hasOwnProperty('pageLinks')) {
+                        if (Object.hasOwn(dynamicTreetable, 'pageLinks')) {
                             dynamicComponent.pageLinks = links;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             dynamicFixture.detectChanges();
@@ -2297,7 +2297,7 @@ describe('TreeTable', () => {
 
                     // Test filterDelay
                     [100, 300, 500, 1000].forEach((delay) => {
-                        if (dynamicTreetable.hasOwnProperty('filterDelay')) {
+                        if (Object.hasOwn(dynamicTreetable, 'filterDelay')) {
                             dynamicComponent.filterDelay = delay;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             dynamicFixture.detectChanges();
@@ -2307,7 +2307,7 @@ describe('TreeTable', () => {
 
                     // Test virtualScrollDelay
                     [50, 100, 150, 300].forEach((delay) => {
-                        if (dynamicTreetable.hasOwnProperty('virtualScrollDelay')) {
+                        if (Object.hasOwn(dynamicTreetable, 'virtualScrollDelay')) {
                             dynamicComponent.virtualScrollDelay = delay;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             dynamicFixture.detectChanges();
@@ -2321,7 +2321,7 @@ describe('TreeTable', () => {
                 if (dynamicTreetable) {
                     // Test tableStyleClass
                     ['table-class', 'responsive-table', ''].forEach((tableClass) => {
-                        if (dynamicTreetable.hasOwnProperty('tableStyleClass')) {
+                        if (Object.hasOwn(dynamicTreetable, 'tableStyleClass')) {
                             dynamicComponent.tableStyleClass = tableClass;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             dynamicFixture.detectChanges();
@@ -2355,7 +2355,7 @@ describe('TreeTable', () => {
 
                     // Test columnResizeMode
                     ['fit', 'expand'].forEach((mode) => {
-                        if (dynamicTreetable.hasOwnProperty('columnResizeMode')) {
+                        if (Object.hasOwn(dynamicTreetable, 'columnResizeMode')) {
                             dynamicComponent.columnResizeMode = mode;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             dynamicFixture.detectChanges();
@@ -2365,7 +2365,7 @@ describe('TreeTable', () => {
 
                     // Test contextMenuSelectionMode
                     ['separate', 'joint'].forEach((mode) => {
-                        if (dynamicTreetable.hasOwnProperty('contextMenuSelectionMode')) {
+                        if (Object.hasOwn(dynamicTreetable, 'contextMenuSelectionMode')) {
                             dynamicComponent.contextMenuSelectionMode = mode;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             dynamicFixture.detectChanges();
@@ -2405,7 +2405,7 @@ describe('TreeTable', () => {
                     const styleObjects = [{ width: '100%' }, { width: '800px', height: '400px' }, { width: '100%', height: 'auto', border: '1px solid #ccc' }, null];
 
                     for (const style of styleObjects) {
-                        if (dynamicTreetable.hasOwnProperty('tableStyle')) {
+                        if (Object.hasOwn(dynamicTreetable, 'tableStyle')) {
                             dynamicComponent.tableStyle = style;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             await dynamicFixture.whenStable();
@@ -2419,7 +2419,7 @@ describe('TreeTable', () => {
                     const rowOptions = [[5, 10, 20], [10, 25, 50, 100], [5, 10, 25, 50, 'All'], []];
 
                     for (const options of rowOptions) {
-                        if (dynamicTreetable.hasOwnProperty('rowsPerPageOptions')) {
+                        if (Object.hasOwn(dynamicTreetable, 'rowsPerPageOptions')) {
                             dynamicComponent.rowsPerPageOptions = options;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             await dynamicFixture.whenStable();
@@ -2433,7 +2433,7 @@ describe('TreeTable', () => {
                     const filterFieldSets = [['name'], ['name', 'type'], ['name', 'type', 'size'], []];
 
                     for (const fields of filterFieldSets) {
-                        if (dynamicTreetable.hasOwnProperty('globalFilterFields')) {
+                        if (Object.hasOwn(dynamicTreetable, 'globalFilterFields')) {
                             dynamicComponent.globalFilterFields = fields;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             await dynamicFixture.whenStable();
@@ -2454,7 +2454,7 @@ describe('TreeTable', () => {
                     ];
 
                     for (const filters of filterObjects) {
-                        if (dynamicTreetable.hasOwnProperty('filters')) {
+                        if (Object.hasOwn(dynamicTreetable, 'filters')) {
                             dynamicComponent.filters = filters;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             await dynamicFixture.whenStable();
@@ -2490,7 +2490,7 @@ describe('TreeTable', () => {
                     dynamicFixture.detectChanges();
                     await dynamicFixture.whenStable();
 
-                    if (dynamicTreetable.hasOwnProperty('selection')) {
+                    if (Object.hasOwn(dynamicTreetable, 'selection')) {
                         dynamicComponent.selection = testData[0];
                         dynamicFixture.changeDetectorRef.markForCheck();
                         await dynamicFixture.whenStable();
@@ -2513,7 +2513,7 @@ describe('TreeTable', () => {
                     dynamicFixture.detectChanges();
                     await dynamicFixture.whenStable();
 
-                    if (dynamicTreetable.hasOwnProperty('selection')) {
+                    if (Object.hasOwn(dynamicTreetable, 'selection')) {
                         dynamicComponent.selection = [testData[0]];
                         dynamicFixture.changeDetectorRef.markForCheck();
                         await dynamicFixture.whenStable();
@@ -2540,7 +2540,7 @@ describe('TreeTable', () => {
                     const selectionKeySets = [{}, { '1': true }, { '1': true, '2': false }, { '1': true, '2': true, '3': false }];
 
                     for (const keys of selectionKeySets) {
-                        if (dynamicTreetable.hasOwnProperty('selectionKeys')) {
+                        if (Object.hasOwn(dynamicTreetable, 'selectionKeys')) {
                             dynamicComponent.selectionKeys = keys;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             await dynamicFixture.whenStable();
@@ -2560,7 +2560,7 @@ describe('TreeTable', () => {
                     // Test sortField
                     const sortFields = ['name', 'size', 'type', null];
                     for (const field of sortFields) {
-                        if (dynamicTreetable.hasOwnProperty('sortField')) {
+                        if (Object.hasOwn(dynamicTreetable, 'sortField')) {
                             dynamicComponent.sortField = field;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             await dynamicFixture.whenStable();
@@ -2573,7 +2573,7 @@ describe('TreeTable', () => {
                     // Test sortOrder
                     const sortOrders = [1, -1, 0];
                     for (const order of sortOrders) {
-                        if (dynamicTreetable.hasOwnProperty('sortOrder')) {
+                        if (Object.hasOwn(dynamicTreetable, 'sortOrder')) {
                             dynamicComponent.sortOrder = order;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             await dynamicFixture.whenStable();
@@ -2599,7 +2599,7 @@ describe('TreeTable', () => {
                     ];
 
                     for (const sortMeta of multiSortSets) {
-                        if (dynamicTreetable.hasOwnProperty('multiSortMeta')) {
+                        if (Object.hasOwn(dynamicTreetable, 'multiSortMeta')) {
                             dynamicComponent.multiSortMeta = sortMeta;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             await dynamicFixture.whenStable();
@@ -2611,7 +2611,7 @@ describe('TreeTable', () => {
 
                     // Test defaultSortOrder
                     [-1, 1].forEach((order) => {
-                        if (dynamicTreetable.hasOwnProperty('defaultSortOrder')) {
+                        if (Object.hasOwn(dynamicTreetable, 'defaultSortOrder')) {
                             dynamicComponent.defaultSortOrder = order;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             dynamicFixture.detectChanges();
@@ -2626,7 +2626,7 @@ describe('TreeTable', () => {
                     // Test virtualScrollItemSize
                     const itemSizes = [30, 40, 50, 60, 100];
                     for (const size of itemSizes) {
-                        if (dynamicTreetable.hasOwnProperty('virtualScrollItemSize')) {
+                        if (Object.hasOwn(dynamicTreetable, 'virtualScrollItemSize')) {
                             dynamicComponent.virtualScrollItemSize = size;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             await dynamicFixture.whenStable();
@@ -2640,7 +2640,7 @@ describe('TreeTable', () => {
                     const scrollOptions = [null, { itemSize: 40 }, { itemSize: 50, numToleratedItems: 5 }, { itemSize: 60, numToleratedItems: 10, showSpacer: true }];
 
                     for (const options of scrollOptions) {
-                        if (dynamicTreetable.hasOwnProperty('virtualScrollOptions')) {
+                        if (Object.hasOwn(dynamicTreetable, 'virtualScrollOptions')) {
                             dynamicComponent.virtualScrollOptions = options as any;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             await dynamicFixture.whenStable();
@@ -2653,7 +2653,7 @@ describe('TreeTable', () => {
                     // Test scrollHeight
                     const heights = ['200px', '400px', '100vh', 'auto'];
                     for (const height of heights) {
-                        if (dynamicTreetable.hasOwnProperty('scrollHeight')) {
+                        if (Object.hasOwn(dynamicTreetable, 'scrollHeight')) {
                             dynamicComponent.scrollHeight = height;
                             dynamicFixture.changeDetectorRef.markForCheck();
                             await dynamicFixture.whenStable();
@@ -3482,7 +3482,7 @@ class TestBasicTreeTableComponent {
                 <tr [ttRow]="rowNode">
                     @for (col of columns; track col; let i = $index) {
                         <td [ttEditableColumn]="rowData" [ttEditableColumnField]="col.field">
-                            @if (i == 0) {
+                            @if (i === 0) {
                                 <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
                             }
                             {{ rowData[col.field] }}

@@ -576,6 +576,7 @@ describe('xlsx', () => {
             const revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
             let clicked: HTMLAnchorElement | undefined;
             const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+                // eslint-disable-next-line @typescript-eslint/no-this-alias -- keeps the anchor the spied click() ran on
                 clicked = this;
             });
 

@@ -172,7 +172,7 @@ export class TableService {
                 <ng-container *ngTemplateOutlet="captionTemplate() || _captionTemplate()"></ng-container>
             </div>
         }
-        @if (paginator() && (paginatorPosition() === 'top' || paginatorPosition() == 'both')) {
+        @if (paginator() && (paginatorPosition() === 'top' || paginatorPosition() === 'both')) {
             <p-paginator
                 [rows]="rows()"
                 [first]="first()"
@@ -336,7 +336,7 @@ export class TableService {
             </ng-template>
         </div>
 
-        @if (paginator() && (paginatorPosition() === 'bottom' || paginatorPosition() == 'both')) {
+        @if (paginator() && (paginatorPosition() === 'bottom' || paginatorPosition() === 'both')) {
             <p-paginator
                 [rows]="rows()"
                 [first]="first()"
@@ -2380,7 +2380,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                     let localFiltered = false;
 
                     for (let prop in this._filters()) {
-                        if (this._filters().hasOwnProperty(prop) && prop !== 'global') {
+                        if (Object.prototype.hasOwnProperty.call(this._filters(), prop) && prop !== 'global') {
                             localFiltered = true;
                             let filterField = prop;
                             let filterMeta = this._filters()[filterField];
@@ -2478,7 +2478,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
     hasFilter() {
         let empty = true;
         for (let prop in this._filters()) {
-            if (this._filters().hasOwnProperty(prop)) {
+            if (Object.prototype.hasOwnProperty.call(this._filters(), prop)) {
                 empty = false;
                 break;
             }
@@ -2951,10 +2951,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             let dropHeaderOffset = DomHandler.getOffset(dropHeader);
 
             if (this.draggedColumn() != dropHeader) {
-                let dragIndex = DomHandler.indexWithinGroup(this.draggedColumn(), 'preorderablecolumn');
-                let dropIndex = DomHandler.indexWithinGroup(dropHeader, 'preorderablecolumn');
                 let targetLeft = dropHeaderOffset.left - containerOffset.left;
-                let targetTop = containerOffset.top - dropHeaderOffset.top;
                 let columnCenter = dropHeaderOffset.left + dropHeader.offsetWidth / 2;
                 // in RTL the next column is on the left: the left half drops after, the right half before
                 const isRTL = getComputedStyle(this.el?.nativeElement ?? document.documentElement).direction === 'rtl';
@@ -3830,7 +3827,7 @@ export class TableBody extends BaseComponent {
     }
 
     shouldRenderRowspan(value: any, rowData: any, i: number) {
-        let currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dataTable?.groupRowsBy()!);
+        let currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dataTable?.groupRowsBy() || '');
         let prevRowData = value[i - 1];
         if (prevRowData) {
             let previousRowFieldData = ObjectUtils.resolveFieldData(prevRowData, this.dataTable?.groupRowsBy() || '');
@@ -3841,7 +3838,7 @@ export class TableBody extends BaseComponent {
     }
 
     calculateRowGroupSize(value: any, rowData: any, index: number) {
-        let currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dataTable?.groupRowsBy()!);
+        let currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dataTable?.groupRowsBy() || '');
         let nextRowFieldData = currentRowFieldData;
         let groupRowSpan = 0;
 
@@ -4271,7 +4268,7 @@ export class SortableColumn extends BaseComponent {
     }
 
     isFilterElement(element: HTMLElement) {
-        return this.isFilterElementIconOrButton(element) || this.isFilterElementIconOrButton(element?.parentElement?.parentElement!);
+        return this.isFilterElementIconOrButton(element) || this.isFilterElementIconOrButton(element?.parentElement?.parentElement as HTMLElement);
     }
 
     private isFilterElementIconOrButton(element: HTMLElement) {
@@ -6900,8 +6897,8 @@ export class ColumnFilter extends BaseComponent {
         let item = <HTMLLIElement>event.target;
 
         switch (event.key) {
-            case 'ArrowDown':
-                var nextItem = this.findNextItem(item);
+            case 'ArrowDown': {
+                const nextItem = this.findNextItem(item);
                 if (nextItem) {
                     item.removeAttribute('tabindex');
                     nextItem.tabIndex = '0';
@@ -6910,9 +6907,10 @@ export class ColumnFilter extends BaseComponent {
 
                 event.preventDefault();
                 break;
+            }
 
-            case 'ArrowUp':
-                var prevItem = this.findPrevItem(item);
+            case 'ArrowUp': {
+                const prevItem = this.findPrevItem(item);
                 if (prevItem) {
                     item.removeAttribute('tabindex');
                     prevItem.tabIndex = '0';
@@ -6921,6 +6919,7 @@ export class ColumnFilter extends BaseComponent {
 
                 event.preventDefault();
                 break;
+            }
         }
     }
 

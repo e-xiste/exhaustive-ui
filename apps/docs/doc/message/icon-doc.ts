@@ -1,6 +1,6 @@
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { AvatarModule } from '@exhaustive-ui/core/avatar';
 import { MessageModule } from '@exhaustive-ui/core/message';
 import { send } from '@exhaustive-ui/icons/round';
@@ -25,8 +25,6 @@ import { send } from '@exhaustive-ui/icons/round';
         <app-code></app-code>
     `
 })
-export class IconDoc implements OnInit {
+export class IconDoc {
     send = send;
-
-    ngOnInit() {}
 }

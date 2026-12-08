@@ -527,7 +527,7 @@ function getComponentMetadata(componentName) {
     if (apiDocsMatch) {
         try {
             apiComponents = JSON.parse(apiDocsMatch[1].replace(/'/g, '"'));
-        } catch (e) {
+        } catch {
             // Try extracting manually
             const apiMatches = apiDocsMatch[1].matchAll(/['"]([^'"]+)['"]/g);
             for (const m of apiMatches) {
@@ -810,16 +810,6 @@ function getTokensFromApi(componentName) {
     }
 
     return tokens.length > 0 ? tokens : null;
-}
-
-/**
- * Get all related components from API doc
- */
-function getRelatedComponents(apiDocs, componentName) {
-    const apiDoc = apiDocs[componentName.toLowerCase()];
-    if (!apiDoc || !apiDoc.components) return [];
-
-    return Object.keys(apiDoc.components);
 }
 
 /**

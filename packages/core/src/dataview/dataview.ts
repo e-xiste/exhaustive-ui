@@ -79,7 +79,7 @@ const DATAVIEW_INSTANCE = new InjectionToken<DataView>('DATAVIEW_INSTANCE');
                 <ng-container *ngTemplateOutlet="headerTemplate()"></ng-container>
             </div>
         }
-        @if (paginator() && (paginatorPosition() === 'top' || paginatorPosition() == 'both')) {
+        @if (paginator() && (paginatorPosition() === 'top' || paginatorPosition() === 'both')) {
             <p-paginator
                 [rows]="_rows()"
                 [first]="_first()"
@@ -134,7 +134,7 @@ const DATAVIEW_INSTANCE = new InjectionToken<DataView>('DATAVIEW_INSTANCE');
                 </div>
             }
         </div>
-        @if (paginator() && (paginatorPosition() === 'bottom' || paginatorPosition() == 'both')) {
+        @if (paginator() && (paginatorPosition() === 'bottom' || paginatorPosition() === 'both')) {
             <p-paginator
                 [rows]="_rows()"
                 [first]="_first()"

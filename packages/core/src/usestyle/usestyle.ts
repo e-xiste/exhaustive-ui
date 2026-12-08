@@ -15,11 +15,10 @@ export class UseStyle {
     private shadowRoots = new Map<ShadowRoot, number>();
 
     use(css, options: any = {}) {
-        let isLoaded = false;
         let cssRef = css;
         let styleRef: HTMLStyleElement | null = null;
 
-        const { immediate = true, manual = false, name = `style_${++_id}`, id = undefined, media = undefined, nonce = undefined, first = false, props = {} } = options;
+        const { name = `style_${++_id}`, id = undefined, media = undefined, nonce = undefined, first = false } = options;
 
         if (!this.document) return;
         styleRef = (this.document.querySelector(`style[data-exhaustive-style-id="${name}"]`) || (id && this.document.getElementById(id)) || this.document.createElement('style')) as HTMLStyleElement;

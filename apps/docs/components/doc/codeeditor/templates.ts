@@ -1,3 +1,4 @@
+import DocsPackage from '@/package.json';
 import { Code, ExtFile, RouteFile } from '@/domain/code';
 import { services } from './services';
 
@@ -10,7 +11,7 @@ export interface Props {
     routeFiles?: RouteFile[];
     selector?: string;
 }
-const version = require('@/package.json').version;
+const version = DocsPackage.version;
 
 const dependencies = {
     '@angular/cdk': '^22.0.0',

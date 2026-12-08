@@ -244,7 +244,6 @@ export class ScrollPanel extends BaseComponent<ScrollPanelPassThrough> {
                 }
 
                 case 'ArrowLeft':
-
                 case 'ArrowRight': {
                     event.preventDefault();
                     break;
@@ -269,7 +268,6 @@ export class ScrollPanel extends BaseComponent<ScrollPanelPassThrough> {
                 }
 
                 case 'ArrowDown':
-
                 case 'ArrowUp': {
                     event.preventDefault();
                     break;

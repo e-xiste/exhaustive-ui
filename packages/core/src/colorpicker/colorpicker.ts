@@ -466,10 +466,10 @@ export class ColorPicker extends BaseEditableHolder<ColorPickerPassThrough> {
     }
 
     validateHEX(hex: string) {
-        var len = 6 - hex.length;
+        let len = 6 - hex.length;
         if (len > 0) {
-            var o: any = [];
-            for (var i = 0; i < len; i++) {
+            let o: any = [];
+            for (let i = 0; i < len; i++) {
                 o.push('0');
             }
             o.push(hex);
@@ -491,14 +491,14 @@ export class ColorPicker extends BaseEditableHolder<ColorPickerPassThrough> {
     }
 
     RGBtoHSB(rgb: { r: number; g: number; b: number }) {
-        var hsb = {
+        let hsb = {
             h: 0,
             s: 0,
             b: 0
         };
-        var min = Math.min(rgb.r, rgb.g, rgb.b);
-        var max = Math.max(rgb.r, rgb.g, rgb.b);
-        var delta = max - min;
+        let min = Math.min(rgb.r, rgb.g, rgb.b);
+        let max = Math.max(rgb.r, rgb.g, rgb.b);
+        let delta = max - min;
         hsb.b = max;
         hsb.s = max != 0 ? (255 * delta) / max : 0;
         if (hsb.s != 0) {
@@ -522,7 +522,7 @@ export class ColorPicker extends BaseEditableHolder<ColorPickerPassThrough> {
     }
 
     HSBtoRGB(hsb: { h: number; s: number; b: number }) {
-        var rgb = {
+        let rgb = {
             r: 0,
             g: 0,
             b: 0
@@ -575,9 +575,9 @@ export class ColorPicker extends BaseEditableHolder<ColorPickerPassThrough> {
     }
 
     RGBtoHEX(rgb: { r: number; g: number; b: number }) {
-        var hex = [rgb.r.toString(16), rgb.g.toString(16), rgb.b.toString(16)];
+        let hex = [rgb.r.toString(16), rgb.g.toString(16), rgb.b.toString(16)];
 
-        for (var key in hex) {
+        for (let key in hex) {
             if (hex[key].length == 1) {
                 hex[key] = '0' + hex[key];
             }

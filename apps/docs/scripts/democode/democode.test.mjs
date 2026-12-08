@@ -86,8 +86,8 @@ describe('demo component', () => {
     });
 
     it('turns constructor injection into inject() and keeps the constructor body', () => {
-        assert.match(ts, /private productService = inject\(ProductService\);\n    private fb = inject\(FormBuilder\);/);
-        assert.match(ts, /constructor\(\) \{\n        this\.form = this\.fb\.group/);
+        assert.match(ts, /private productService = inject\(ProductService\);\n {4}private fb = inject\(FormBuilder\);/);
+        assert.match(ts, /constructor\(\) \{\n {8}this\.form = this\.fb\.group/);
         assert.doesNotMatch(ts, /markForCheck|private cd\b/);
     });
 
@@ -98,7 +98,7 @@ describe('demo component', () => {
 
     it('runs the deferred loading on init, renames the class and provides the services', () => {
         assert.match(ts, /export class SampleDemo implements OnInit \{/);
-        assert.match(ts, /ngOnInit\(\) \{\n        this\.refresh\(\);/);
+        assert.match(ts, /ngOnInit\(\) \{\n {8}this\.refresh\(\);/);
         assert.match(ts, /providers: \[ProductService\]/);
         assert.deepEqual(demo.services, ['ProductService']);
     });

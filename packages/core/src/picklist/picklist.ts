@@ -6,7 +6,6 @@ import {
     Component,
     computed,
     effect,
-    ElementRef,
     inject,
     InjectionToken,
     input,
@@ -1425,7 +1424,7 @@ export class PickList extends BaseComponent {
                     this.source()?.push(this.target()?.splice(findIndexInList(selectedItem, this.target()), 1)[0]);
 
                     if (this.visibleOptionsTarget?.includes(selectedItem)) {
-                        this.visibleOptionsTarget.splice(findIndexInList(selectedItem, this.visibleOptionsTarget), 1)[0];
+                        this.visibleOptionsTarget.splice(findIndexInList(selectedItem, this.visibleOptionsTarget), 1);
                     }
                 }
             }
@@ -1781,7 +1780,6 @@ export class PickList extends BaseComponent {
         if (this.styleElement) {
             this.renderer.removeChild(this.document.head, this.styleElement);
             this.styleElement = null;
-            ``;
         }
     }
 

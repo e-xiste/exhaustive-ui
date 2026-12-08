@@ -22,7 +22,6 @@ export default function preBuild() {
 
                     // Custom properties (--*) are free names, only the standard ones are checked for typos
                     if (!prop.startsWith('--') && !knownProperties.includes(prop)) {
-                        // eslint-disable-next-line no-console
                         console.error(`❌ Invalid CSS prop: \x1b[41m ${prop} \x1b[0m (value: "${value}") [line ${decl.source.start.line}](${file})\n`);
                         hasError = true;
                     }
@@ -30,7 +29,6 @@ export default function preBuild() {
 
                 if (hasError) process.exit(1);
             } catch (e) {
-                // eslint-disable-next-line no-console
                 console.error(`❌ Invalid CSS in ${file}: ${e.message}\n`);
                 process.exit(1);
             }

@@ -47,7 +47,7 @@ export const SLIDER_VALUE_ACCESSOR: any = {
     selector: 'p-slider',
     imports: [CommonModule, AutoFocus, SharedModule, BindModule],
     template: `
-        @if (range() && orientation() == 'horizontal') {
+        @if (range() && orientation() === 'horizontal') {
             <span
                 [class]="cx('range')"
                 [ngStyle]="{
@@ -60,7 +60,7 @@ export const SLIDER_VALUE_ACCESSOR: any = {
                 [pBind]="ptm('range')"
             ></span>
         }
-        @if (range() && orientation() == 'vertical') {
+        @if (range() && orientation() === 'vertical') {
             <span
                 [class]="cx('range')"
                 [ngStyle]="{
@@ -73,10 +73,10 @@ export const SLIDER_VALUE_ACCESSOR: any = {
                 [pBind]="ptm('range')"
             ></span>
         }
-        @if (!range() && orientation() == 'vertical') {
+        @if (!range() && orientation() === 'vertical') {
             <span [class]="cx('range')" [attr.data-pc-section]="'range'" [style]="sx('range')" [ngStyle]="{ height: handleValue() + '%' }" [pBind]="ptm('range')"></span>
         }
-        @if (!range() && orientation() == 'horizontal') {
+        @if (!range() && orientation() === 'horizontal') {
             <span [class]="cx('range')" [attr.data-pc-section]="'range'" [style]="sx('range')" [ngStyle]="{ width: handleValue() + '%' }" [pBind]="ptm('range')"></span>
         }
         @if (!range()) {
@@ -85,8 +85,8 @@ export const SLIDER_VALUE_ACCESSOR: any = {
                 [class]="cx('handle')"
                 [style.transition]="dragging() ? 'none' : null"
                 [ngStyle]="{
-                    'inset-inline-start': orientation() == 'horizontal' ? handleValue() + '%' : null,
-                    bottom: orientation() == 'vertical' ? handleValue() + '%' : null
+                    'inset-inline-start': orientation() === 'horizontal' ? handleValue() + '%' : null,
+                    bottom: orientation() === 'vertical' ? handleValue() + '%' : null
                 }"
                 [style]="sx('handle')"
                 (touchstart)="onDragStart($event)"
@@ -113,7 +113,7 @@ export const SLIDER_VALUE_ACCESSOR: any = {
             <span
                 #sliderHandleStart
                 [style.transition]="dragging() ? 'none' : null"
-                [class]="cn(cx('handle'), handleIndex() == 0 && 'p-slider-handle-active')"
+                [class]="cn(cx('handle'), handleIndex() === 0 && 'p-slider-handle-active')"
                 [style]="sx('handle')"
                 [ngStyle]="{ 'inset-inline-start': rangeStartLeft(), bottom: rangeStartBottom() }"
                 (keydown)="onKeyDown($event, 0)"
@@ -140,7 +140,7 @@ export const SLIDER_VALUE_ACCESSOR: any = {
             <span
                 #sliderHandleEnd
                 [style.transition]="dragging() ? 'none' : null"
-                [class]="cn(cx('handle'), handleIndex() == 1 && 'p-slider-handle-active')"
+                [class]="cn(cx('handle'), handleIndex() === 1 && 'p-slider-handle-active')"
                 [ngStyle]="{ 'inset-inline-start': rangeEndLeft(), bottom: rangeEndBottom() }"
                 [style]="sx('handle')"
                 (keydown)="onKeyDown($event, 1)"
@@ -339,7 +339,7 @@ export class Slider extends BaseEditableHolder<SliderPassThrough> {
 
         this.el.nativeElement.setAttribute('data-p-sliding', true);
 
-        var touchobj = event.changedTouches[0];
+        let touchobj = event.changedTouches[0];
         this.startHandleValue.set(this.range() ? this.handleValues()[index as number] : this.handleValue());
         this.dragging.set(true);
         if (this.range() && this.handleValues() && this.handleValues()[0] === this.max()) {
@@ -369,7 +369,7 @@ export class Slider extends BaseEditableHolder<SliderPassThrough> {
             return;
         }
 
-        var touchobj = event.changedTouches[0],
+        let touchobj = event.changedTouches[0],
             handleValue = 0;
 
         if (this.orientation() === 'horizontal') {

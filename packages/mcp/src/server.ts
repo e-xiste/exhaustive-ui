@@ -26,7 +26,7 @@ import {
     versionTool,
     type ToolContext
 } from './tools';
-import type { Catalog, ComponentEntry } from './types';
+import type { ComponentEntry } from './types';
 
 export const SERVER_NAME = '@exhaustive-ui/mcp';
 

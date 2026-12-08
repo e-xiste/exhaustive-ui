@@ -465,7 +465,6 @@ export class Galleria extends BaseComponent<GalleriaPassThrough> {
     }
 
     enableModality() {
-        //@ts-ignore
         blockBodyScroll();
         const mask = this.mask();
         if (mask) {
@@ -474,7 +473,6 @@ export class Galleria extends BaseComponent<GalleriaPassThrough> {
     }
 
     disableModality() {
-        //@ts-ignore
         unblockBodyScroll();
         const mask = this.mask();
         if (mask) {
