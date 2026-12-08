@@ -12,6 +12,7 @@ import { RouterModule } from '@angular/router';
         <footer class="layout-footer">
             <span>ExhaustiveUI, MIT licensed. Not affiliated with PrimeTek.</span>
             <nav aria-label="Project">
+                <a href="/demos/dashboard" target="_blank" rel="noopener">Demo<span class="sr-only"> (opens in a new tab)</span></a>
                 <a routerLink="/roadmap">Roadmap</a>
                 <a [href]="changelogUrl" target="_blank" rel="noopener noreferrer">Changelog</a>
                 <a routerLink="/contribution">Contribution</a>

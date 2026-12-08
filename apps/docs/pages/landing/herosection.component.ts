@@ -4,7 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, PLATFORM_ID, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
-import { check, copy } from '@exhaustive-ui/icons/round';
+import { check, copy, externalLink } from '@exhaustive-ui/icons/round';
 
 @Component({
     selector: 'hero-section',
@@ -25,7 +25,9 @@ import { check, copy } from '@exhaustive-ui/icons/round';
                 <p class="home-hero-lead">Exhaustive UI brings {{ count }} accessible components and directives to Angular, built on Signals, MIT licensed for good and maintained in the open.</p>
                 <div class="home-actions">
                     <a routerLink="/installation" class="home-btn home-btn-grad">Get started</a>
-                    <a routerLink="/demos/dashboard" class="home-btn">See a dashboard demo</a>
+                    <a href="/demos/dashboard" target="_blank" rel="noopener" class="home-btn"
+                        >See a dashboard demo<svg pIcon [icon]="externalLink" class="home-btn-external" aria-hidden="true"></svg><span class="sr-only"> (opens in a new tab)</span></a
+                    >
                     <a routerLink="/migration/primeng" class="home-btn">Migrate from PrimeNG</a>
                 </div>
                 <div class="home-install">
@@ -45,6 +47,8 @@ export class HeroSectionComponent {
     private timer?: ReturnType<typeof setTimeout>;
 
     readonly check = check;
+
+    readonly externalLink = externalLink;
     readonly copy = copy;
 
     /** The minor version of the docs, "22.13" for 22.13.2. */

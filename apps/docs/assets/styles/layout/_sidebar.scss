@@ -133,3 +133,10 @@
 .landing-menu {
     display: none;
 }
+
+.layout-menu-external {
+    flex: none;
+    margin-inline-end: auto;
+    font-size: 10px;
+    color: var(--site-muted);
+}
