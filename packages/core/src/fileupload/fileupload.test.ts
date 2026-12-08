@@ -685,6 +685,32 @@ describe('FileUpload', () => {
         });
     });
 
+    describe('accept attribute', () => {
+        const fileInputs = () => Array.from(fixture.nativeElement.querySelectorAll('input[type="file"]')) as HTMLInputElement[];
+
+        for (const mode of ['advanced', 'basic'] as const) {
+            it(`should not render accept when it is not set in ${mode} mode`, async () => {
+                fixture.componentRef.setInput('mode', mode);
+                fixture.componentRef.setInput('accept', undefined);
+                fixture.changeDetectorRef.markForCheck();
+                await fixture.whenStable();
+
+                expect(fileInputs().length).toBeGreaterThan(0);
+                fileInputs().forEach((input) => expect(input.hasAttribute('accept')).toBe(false));
+            });
+
+            it(`should render accept when it is set in ${mode} mode`, async () => {
+                fixture.componentRef.setInput('mode', mode);
+                fixture.componentRef.setInput('accept', 'image/*');
+                fixture.changeDetectorRef.markForCheck();
+                await fixture.whenStable();
+
+                expect(fileInputs().length).toBeGreaterThan(0);
+                fileInputs().forEach((input) => expect(input.getAttribute('accept')).toBe('image/*'));
+            });
+        }
+    });
+
     describe('Getters and Computed Properties', () => {
         it('should return correct button labels', () => {
             fixture.componentRef.setInput('chooseLabel', 'Custom Choose');

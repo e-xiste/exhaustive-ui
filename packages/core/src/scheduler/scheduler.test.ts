@@ -1040,3 +1040,16 @@ describe('Scheduler utils', () => {
         expect(textColorFor([30, 58, 138])).toBe('#ffffff');
     });
 });
+
+describe('Scheduler slot target size', () => {
+    it('should keep a time slot at least 24px tall at a 14px root font in every preset (WCAG 2.5.8)', async () => {
+        const presets = await Promise.all([import('@exhaustive-ui/themes/aura'), import('@exhaustive-ui/themes/lara'), import('@exhaustive-ui/themes/nora'), import('@exhaustive-ui/themes/material')]);
+
+        for (const preset of presets) {
+            const height: string = (preset.default as any).components.scheduler.slot.height;
+
+            expect(height).toMatch(/rem$/);
+            expect(parseFloat(height) * 14).toBeGreaterThanOrEqual(24);
+        }
+    });
+});

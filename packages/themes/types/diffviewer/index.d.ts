@@ -356,6 +356,12 @@ export declare namespace DiffViewerTokenSections {
          */
         lineNumberBackground?: string;
         /**
+         * Color of the line numbers of the added lines
+         *
+         * @designToken diffviewer.added.line.number.color
+         */
+        lineNumberColor?: string;
+        /**
          * Background of the added words
          *
          * @designToken diffviewer.added.inline.background
@@ -382,6 +388,12 @@ export declare namespace DiffViewerTokenSections {
          * @designToken diffviewer.removed.line.number.background
          */
         lineNumberBackground?: string;
+        /**
+         * Color of the line numbers of the removed lines
+         *
+         * @designToken diffviewer.removed.line.number.color
+         */
+        lineNumberColor?: string;
         /**
          * Background of the removed words
          *
