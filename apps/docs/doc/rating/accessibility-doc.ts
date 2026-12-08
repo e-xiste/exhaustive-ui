@@ -13,6 +13,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <i>aria</i>
                 property.
             </p>
+            <p>The host element has a <i>radiogroup</i> role, named with <i>ariaLabelledBy</i> referring to a visible label, or with <i>ariaLabel</i> when there is no visible label.</p>
         </app-docsectiontext>
 
         <h3>Keyboard Support</h3>

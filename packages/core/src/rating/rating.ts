@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, forwardRef, inject, input, NgModule, numberAttribute, signal, TemplateRef, ViewEncapsulation, contentChild, contentChildren, output } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, forwardRef, HostAttributeToken, inject, input, NgModule, numberAttribute, signal, TemplateRef, ViewEncapsulation, contentChild, contentChildren, output } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { focus, getFirstFocusableElement, uuid } from '@exhaustive-ui/utils';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
@@ -88,6 +88,9 @@ export const RATING_VALUE_ACCESSOR: any = {
     encapsulation: ViewEncapsulation.None,
     host: {
         '[class]': "cx('root')",
+        role: 'radiogroup',
+        '[attr.aria-label]': 'ariaLabel() ?? hostAriaLabel',
+        '[attr.aria-labelledby]': 'ariaLabelledBy() ?? hostAriaLabelledBy',
         '[attr.data-p]': 'dataP()'
     },
     hostDirectives: [Bind]
@@ -141,6 +144,23 @@ export class Rating extends BaseEditableHolder<RatingPassThrough> {
      * @group Props
      */
     readonly autofocus = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });
+    /**
+     * Defines a string that labels the rating for accessibility.
+     * @group Props
+     */
+    readonly ariaLabel = input<string | undefined>();
+    /**
+     * Establishes relationships between the rating and label(s) where its value should be one or more element IDs.
+     * @group Props
+     */
+    readonly ariaLabelledBy = input<string | undefined>();
+
+    /**
+     * A static aria-label or aria-labelledby attribute written on the host, kept when the matching input is not set.
+     */
+    protected readonly hostAriaLabel = inject(new HostAttributeToken('aria-label'), { optional: true }) ?? undefined;
+
+    protected readonly hostAriaLabelledBy = inject(new HostAttributeToken('aria-labelledby'), { optional: true }) ?? undefined;
     /**
      * Emitted on value change.
      * @param {RatingRateEvent} value - Custom rate event.
