@@ -35,7 +35,7 @@ import { Component } from '@angular/core';
 
         <h3>Keyboard Support</h3>
         <p>Only one tile is in the tab sequence: the last focused one, else the selected one, else the largest.</p>
-        <div class="doc-tablewrapper">
+        <div class="doc-tablewrapper" tabindex="0">
             <table class="doc-table">
                 <thead>
                     <tr>
