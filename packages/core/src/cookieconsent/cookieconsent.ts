@@ -27,7 +27,7 @@ import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { FocusTrap } from '@exhaustive-ui/core/focustrap';
 import { ChevronRightIcon, TimesIcon } from '@exhaustive-ui/core/icons';
 import { ToggleSwitch } from '@exhaustive-ui/core/toggleswitch';
-import type { CookieConsentCategory, CookieConsentChangeEvent, CookieConsentLabels, CookieConsentLayout, CookieConsentMessageTemplateContext, CookieConsentPassThrough, CookieConsentPosition } from '@exhaustive-ui/core/types/cookieconsent';
+import type { CookieConsentChangeEvent, CookieConsentLabels, CookieConsentLayout, CookieConsentMessageTemplateContext, CookieConsentPassThrough, CookieConsentPosition } from '@exhaustive-ui/core/types/cookieconsent';
 import { uuid } from '@exhaustive-ui/utils';
 import { CookieConsentService } from './cookieconsentservice';
 import { IfConsent } from './ifconsent';

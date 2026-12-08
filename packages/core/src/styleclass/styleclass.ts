@@ -239,7 +239,7 @@ export class StyleClass implements OnDestroy {
             this.zone.runOutsideAngular(() => {
                 this.documentKeydownListener.set(
                     this.renderer.listen(this.el.nativeElement.ownerDocument, 'keydown', (event) => {
-                        const { key, keyCode, which, type } = event;
+                        const { key, keyCode, which } = event;
                         if (!this.isVisible() || getComputedStyle(this.target() as HTMLElement).getPropertyValue('position') === 'static') this.unbindDocumentKeydownListener();
                         if (this.isVisible() && key === 'Escape' && keyCode === 27 && which === 27) this.leave();
                     })

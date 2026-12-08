@@ -10,7 +10,6 @@ import type { ButtonSeverity } from '@exhaustive-ui/core/types/button';
 import type {
     SpeechToTextButtonIconTemplateContext,
     SpeechToTextButtonLabels,
-    SpeechToTextButtonPassThrough,
     SpeechToTextEndEvent,
     SpeechToTextErrorCode,
     SpeechToTextErrorEvent,

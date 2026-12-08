@@ -895,7 +895,6 @@ export class OrderList extends BaseComponent<OrderListPassThrough> {
             if (this.styleElement()) {
                 this.renderer.removeChild(this.document, this.styleElement());
                 this.styleElement.set(null);
-                ``;
             }
         }
     }

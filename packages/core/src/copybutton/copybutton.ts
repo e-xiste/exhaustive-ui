@@ -8,7 +8,7 @@ import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Button } from '@exhaustive-ui/core/button';
 import { Tooltip } from '@exhaustive-ui/core/tooltip';
 import type { ButtonSeverity } from '@exhaustive-ui/core/types/button';
-import type { CopyButtonCopyEvent, CopyButtonErrorEvent, CopyButtonIconTemplateContext, CopyButtonLabels, CopyButtonPassThrough, CopyButtonState, CopyButtonTarget, CopyButtonValue } from '@exhaustive-ui/core/types/copybutton';
+import type { CopyButtonCopyEvent, CopyButtonErrorEvent, CopyButtonIconTemplateContext, CopyButtonLabels, CopyButtonState, CopyButtonTarget, CopyButtonValue } from '@exhaustive-ui/core/types/copybutton';
 import { resolveCopyTarget, resolveCopyValue, textOfElement, writeToClipboard } from './clipboard';
 import { CopyButtonStyle } from './style/copybuttonstyle';
 

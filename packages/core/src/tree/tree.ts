@@ -662,7 +662,7 @@ export class UITreeNode extends BaseComponent<TreePassThrough> {
             if (nodeElement?.parentElement?.nextElementSibling) {
                 this.focusRowChange(nodeElement, nodeElement.parentElement.nextElementSibling);
             } else {
-                let nextSiblingAncestor = this.findNextSiblingOfAncestor(nodeElement?.parentElement!);
+                let nextSiblingAncestor = this.findNextSiblingOfAncestor(nodeElement?.parentElement);
 
                 if (nextSiblingAncestor) {
                     this.focusRowChange(nodeElement, nextSiblingAncestor);
@@ -700,7 +700,7 @@ export class UITreeNode extends BaseComponent<TreePassThrough> {
             return;
         }
 
-        let parentNodeElement = this.getParentNodeElement(nodeElement?.parentElement!);
+        let parentNodeElement = this.getParentNodeElement(nodeElement?.parentElement as HTMLElement);
 
         if (parentNodeElement) {
             this.focusRowChange(event.currentTarget, parentNodeElement);

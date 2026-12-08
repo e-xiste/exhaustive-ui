@@ -837,7 +837,7 @@ export interface Leftover {
     reason: string;
 }
 
-const PI_TOKEN_RE = /(?<![\w$.\/-])pi-([a-z0-9]+(?:-[a-z0-9]+)*)?/g;
+const PI_TOKEN_RE = /(?<![\w$./-])pi-([a-z0-9]+(?:-[a-z0-9]+)*)?/g;
 const CONSTANT_RE = /\b(?:OpenngIcons|PrimeIcons)\.([A-Z0-9_]+)/;
 const INPUTS_HINT = 'rewritten by --inputs (needs @exhaustive-ui/core >= 22.13)';
 

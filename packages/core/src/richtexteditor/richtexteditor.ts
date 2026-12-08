@@ -1072,6 +1072,7 @@ export class RichTextEditor extends BaseEditableHolder<RichTextEditorPassThrough
         }
         const [{ Editor, Extension }, { StarterKit }, { TextAlign }, { Plugin, PluginKey }, { Decoration, DecorationSet }] = modules;
 
+        // eslint-disable-next-line @typescript-eslint/no-this-alias -- the TipTap callbacks below get their own `this`
         const component = this;
         const countOf = (doc: any) => doc.textBetween(0, doc.content.size, undefined, ' ').length;
 

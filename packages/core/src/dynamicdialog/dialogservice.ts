@@ -105,7 +105,7 @@ export class DialogService {
             return true;
         }
         let permission = true;
-        for (const [key, value] of this.dialogComponentRefMap) {
+        for (const value of this.dialogComponentRefMap.values()) {
             if (value.instance.childComponentType() === componentType) {
                 permission = false;
                 break;

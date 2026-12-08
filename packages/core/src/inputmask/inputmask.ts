@@ -1093,7 +1093,6 @@ export class InputMask extends BaseInput<InputMaskPassThrough> {
     }
 
     isCompleted(): boolean {
-        let completed: boolean;
         for (let i = this.firstNonMaskPos() as number; i <= (this.lastRequiredNonMaskPos() as number); i++) {
             if (this.tests()[i] && (this.buffer() as string[])[i] === this.getPlaceholder(i)) {
                 return false;
