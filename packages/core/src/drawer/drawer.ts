@@ -325,6 +325,16 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
 
     readonly templates = contentChildren(PrimeTemplate);
 
+    /**
+     * Closes the drawer on Escape when it is the topmost overlay.
+     * @deprecated Escape is handled by a document listener since 22.20: the panel no longer calls it.
+     */
+    onKeyDown(event: KeyboardEvent) {
+        if (event.key === 'Escape' && this.isTopmostOverlay()) {
+            this.hide(false);
+        }
+    }
+
     show() {
         const container = this.container();
         container?.setAttribute(this.$attrSelector, '');
