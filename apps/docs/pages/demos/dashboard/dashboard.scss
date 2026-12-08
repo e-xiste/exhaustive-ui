@@ -429,6 +429,14 @@
     outline: none;
 }
 
+// The routed page: its header and blocks are spaced like the rest of the frame
+.dash-content > :not(router-outlet) {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
 // Shared building blocks for the pages
 
 .dash-page-head {

@@ -1,5 +1,5 @@
-import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { DatePipe, isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, PLATFORM_ID, signal, viewChildren } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MessageService } from '@exhaustive-ui/core/api';
@@ -9,6 +9,7 @@ import { Badge } from '@exhaustive-ui/core/badge';
 import { Button } from '@exhaustive-ui/core/button';
 import { CalendarHeatmap } from '@exhaustive-ui/core/calendarheatmap';
 import { UIChart } from '@exhaustive-ui/core/chart';
+import { DashboardGridModule } from '@exhaustive-ui/core/dashboardgrid';
 import { Gauge } from '@exhaustive-ui/core/gauge';
 import { Heatmap } from '@exhaustive-ui/core/heatmap';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
@@ -21,14 +22,41 @@ import { Sparkline } from '@exhaustive-ui/core/sparkline';
 import { TableModule } from '@exhaustive-ui/core/table';
 import { Tag } from '@exhaustive-ui/core/tag';
 import { Timeline } from '@exhaustive-ui/core/timeline';
+import { ToggleButton } from '@exhaustive-ui/core/togglebutton';
 import { Treemap, TreemapNode } from '@exhaustive-ui/core/treemap';
-import { arrowRight, sparkles } from '@exhaustive-ui/icons/round';
+import { DashboardGridBreakpoint, DashboardGridItem, DashboardGridItemPosition } from '@exhaustive-ui/core/types/dashboardgrid';
+import { arrowRight, pencil, refresh, sparkles } from '@exhaustive-ui/icons/round';
 import { AppConfigService } from '@/service/appconfigservice';
 import { DASHBOARD_BASE } from '../dashboard-shell.component';
 import { ACTIVITY, Approval, APPROVALS, BUSY_HOURS, CITIES, DAILY_REVENUE, euro, KPIS, ORDERS, ORDERS_PER_DAY, OrderStatus, SALES_BY_CATEGORY, SALES_BY_CHANNEL } from '../data/dashboard-data';
 
 type Metric = 'revenue' | 'orders' | 'basket';
 type Interval = 'day' | 'week';
+
+const STORAGE_KEY = 'exhaustive-ui-dashboard-demo-overview';
+
+/** The default place and the minimum size of each tile, on 12 columns of 40px rows. */
+const TILES: { id: string; label: string; x: number; y: number; w: number; h: number; minW: number; minH: number }[] = [
+    { id: 'sales', label: 'Sales', x: 0, y: 0, w: 4, h: 6, minW: 3, minH: 6 },
+    { id: 'fulfilment', label: 'Fulfilment', x: 4, y: 0, w: 4, h: 6, minW: 3, minH: 6 },
+    { id: 'stock', label: 'Stock health', x: 8, y: 0, w: 4, h: 6, minW: 3, minH: 6 },
+    { id: 'revenue', label: 'Revenue', x: 0, y: 6, w: 8, h: 11, minW: 5, minH: 9 },
+    { id: 'approvals', label: 'Waiting for your approval', x: 8, y: 6, w: 4, h: 11, minW: 3, minH: 6 },
+    { id: 'map', label: 'Orders by city', x: 0, y: 17, w: 8, h: 8, minW: 4, minH: 7 },
+    { id: 'goal', label: 'December goal', x: 8, y: 17, w: 4, h: 8, minW: 3, minH: 6 },
+    { id: 'orders', label: 'Recent orders', x: 0, y: 25, w: 8, h: 7, minW: 5, minH: 6 },
+    { id: 'activity', label: 'Activity', x: 8, y: 25, w: 4, h: 7, minW: 3, minH: 6 },
+    { id: 'categories', label: 'Sales by category', x: 0, y: 32, w: 4, h: 6, minW: 3, minH: 6 },
+    { id: 'hours', label: 'Busy hours', x: 4, y: 32, w: 8, h: 6, minW: 6, minH: 6 },
+    { id: 'calendar', label: 'Orders per day in 2026', x: 0, y: 38, w: 12, h: 5, minW: 8, minH: 5 }
+];
+
+const tile = (position: DashboardGridItemPosition): DashboardGridItem => {
+    const info = TILES.find((item) => item.id === position.id)!;
+    return { id: position.id, x: position.x, y: position.y, w: position.w, h: position.h, label: info.label, minW: info.minW, minH: info.minH };
+};
+
+const DEFAULT_LAYOUT = (): DashboardGridItem[] => TILES.map(tile);
 
 export const STATUS_SEVERITY: Record<OrderStatus, 'success' | 'info' | 'warn' | 'danger' | 'secondary' | 'contrast'> = {
     Paid: 'info',
@@ -43,8 +71,71 @@ export const STATUS_SEVERITY: Record<OrderStatus, 'success' | 'info' | 'warn' | 
     selector: 'dashboard-overview-page',
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [DatePipe, FormsModule, RouterLink, AnimatedNumber, Avatar, Badge, Button, CalendarHeatmap, UIChart, Gauge, Heatmap, SvgIcon, UIMap, MeterGroup, ProgressBar, ProgressCircle, SelectButton, Sparkline, TableModule, Tag, Timeline, Treemap],
+    imports: [
+        DatePipe,
+        FormsModule,
+        RouterLink,
+        AnimatedNumber,
+        Avatar,
+        Badge,
+        Button,
+        CalendarHeatmap,
+        UIChart,
+        DashboardGridModule,
+        Gauge,
+        Heatmap,
+        SvgIcon,
+        UIMap,
+        MeterGroup,
+        ProgressBar,
+        ProgressCircle,
+        SelectButton,
+        Sparkline,
+        TableModule,
+        Tag,
+        Timeline,
+        ToggleButton,
+        Treemap
+    ],
     styles: `
+        :host ::ng-deep .ov-board .p-dashboardgrid-item {
+            padding: 0;
+            background: transparent;
+            overflow: visible;
+        }
+        :host ::ng-deep .ov-board .p-dashboardgrid-item-content > .dash-card {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: auto;
+        }
+        :host ::ng-deep .ov-board .dash-card > .dash-link:last-child {
+            margin-top: auto;
+            padding-top: 12px;
+        }
+        :host ::ng-deep .ov-board.p-dashboardgrid-editable .dash-card {
+            border-style: dashed;
+            border-color: var(--dash-line-strong);
+        }
+        .ov-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .ov-map {
+            position: relative;
+            flex: 1 1 auto;
+            min-height: 12rem;
+            margin-top: 12px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .ov-map p-map {
+            position: absolute;
+            inset: 0;
+        }
         .ov-kpi {
             display: flex;
             flex-direction: column;
@@ -188,295 +279,387 @@ export const STATUS_SEVERITY: Record<OrderStatus, 'success' | 'info' | 'warn' | 
                 <h1>Overview</h1>
                 <p>Last 30 days, compared with the 30 days before.</p>
             </div>
+            <div class="ov-tools">
+                <span class="sr-only" aria-live="polite">{{ status() }}</span>
+                <p-toggle-button [ngModel]="editing()" (ngModelChange)="editing.set($event)" onLabel="Done" offLabel="Edit layout" [onIcon]="pencil" [offIcon]="pencil" size="small" />
+                @if (customized()) {
+                    <p-button label="Reset" [icon]="refresh" size="small" severity="secondary" [text]="true" (onClick)="reset()" />
+                }
+            </div>
         </div>
 
-        <section class="dash-grid" aria-label="Key figures">
-            <article class="dash-card dash-card-blue ov-kpi">
-                <div class="ov-sales-head">
-                    <div>
-                        <h2 class="dash-card-title">Sales</h2>
-                        <p class="dash-card-subtitle">Web shop, marketplaces and the Paris showroom</p>
-                    </div>
-                </div>
-                <div class="ov-kpi-value">
-                    <p-animated-number class="dash-big" [value]="kpis.revenue" [format]="euroFormat" locale="en-IE" [animateOnVisible]="true" />
-                    <p-sparkline [data]="revenueSeries" width="7rem" height="2.25rem" color="#ffffff" [strokeWidth]="2" ariaLabel="Revenue over the last 30 days" />
-                </div>
-                <div class="dash-stats">
-                    <div>
-                        <div class="dash-muted">Orders</div>
-                        <p-animated-number class="dash-stat-value" [value]="kpis.orders" locale="en-IE" [animateOnVisible]="true" />
-                    </div>
-                    <div>
-                        <div class="dash-muted">Basket</div>
-                        <div class="dash-stat-value">{{ euro(kpis.basket) }}</div>
-                    </div>
-                    <div>
-                        <div class="dash-muted">Growth</div>
-                        <div class="dash-stat-value">+{{ kpis.growth }}%</div>
-                    </div>
-                </div>
-                <a class="dash-link" [routerLink]="base + '/reports'">Open sales <svg pIcon [icon]="arrowRight" aria-hidden="true"></svg></a>
-            </article>
-
-            <article class="dash-card ov-kpi">
-                <h2 class="dash-card-title">Fulfilment</h2>
-                <p class="dash-card-subtitle">Parcels to pick, pack and hand to carriers today</p>
-                <div class="ov-steps">
-                    @for (step of steps; track step.label) {
-                        <div class="ov-step">
-                            <span class="dash-strong" [id]="'ov-step-' + $index">{{ step.label }}</span>
-                            <p-progress-bar [value]="(step.value / kpis.toPrepare) * 100" [showValue]="false" [style]="{ height: '7px' }" [ariaLabelledBy]="'ov-step-' + $index" />
-                            <span class="dash-muted">{{ step.value }}/{{ kpis.toPrepare }}</span>
-                        </div>
-                    }
-                </div>
-                <div class="dash-stats">
-                    <div>
-                        <div class="dash-muted">On time</div>
-                        <div class="dash-stat-value">{{ kpis.onTime }}%</div>
-                    </div>
-                    <div>
-                        <div class="dash-muted">Late</div>
-                        <div class="dash-stat-value dash-warn-text">{{ kpis.late }}</div>
-                    </div>
-                    <div>
-                        <div class="dash-muted">Lost</div>
-                        <div class="dash-stat-value dash-danger-text">{{ kpis.lost }}</div>
-                    </div>
-                </div>
-                <a class="dash-link" [routerLink]="base + '/orders'">Open orders <svg pIcon [icon]="arrowRight" aria-hidden="true"></svg></a>
-            </article>
-
-            <article class="dash-card ov-kpi">
-                <h2 class="dash-card-title">Stock health</h2>
-                <p class="dash-card-subtitle">The Dune vase runs out first. Reorder suggested.</p>
-                <div class="ov-gauge">
-                    <p-gauge type="arc" [value]="kpis.stockCoverage" [startAngle]="-110" [endAngle]="110" [thickness]="12" size="8.5rem" color="var(--dash-data)" label="Coverage" ariaLabel="Stock coverage" [valueFormatter]="percent" />
-                    <div>
-                        <div>
-                            <span class="dash-strong">{{ kpis.coverDays }} days</span> <span class="dash-muted">of cover</span>
-                        </div>
-                        <div>
-                            <span class="dash-strong">{{ kpis.lowStock }}</span> <span class="dash-muted">items below threshold</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="dash-stats">
-                    <div>
-                        <div class="dash-muted">SKUs</div>
-                        <div class="dash-stat-value">{{ kpis.skus }}</div>
-                    </div>
-                    <div>
-                        <div class="dash-muted">Low</div>
-                        <div class="dash-stat-value dash-warn-text">{{ kpis.lowStock }}</div>
-                    </div>
-                    <div>
-                        <div class="dash-muted">Out</div>
-                        <div class="dash-stat-value dash-danger-text">{{ kpis.outOfStock }}</div>
-                    </div>
-                </div>
-                <a class="dash-link" [routerLink]="base + '/inventory'">Open inventory <svg pIcon [icon]="arrowRight" aria-hidden="true"></svg></a>
-            </article>
-        </section>
-
-        <section class="dash-grid">
-            <article class="dash-card dash-span-2 ov-revenue" aria-labelledby="ov-revenue-title">
-                <div class="dash-card-head">
-                    <div>
-                        <h2 class="dash-card-title" id="ov-revenue-title">Revenue</h2>
-                        <p class="dash-card-subtitle">Hover a day for the details.</p>
-                        <div class="ov-kpi-value" style="justify-content:flex-start;margin-top:8px">
-                            <span class="dash-big" style="font-size:28px">{{ headline() }}</span>
-                            <p-tag [value]="'+' + kpis.growth + '%'" severity="info" [rounded]="true" />
-                            <span class="dash-muted ov-share">vs {{ euro(kpis.previousRevenue) }}</span>
-                        </div>
-                    </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-                        <p-select-button [options]="metrics" [(ngModel)]="metric" optionLabel="label" optionValue="value" [allowEmpty]="false" size="small" ariaLabelledBy="ov-revenue-title" />
-                        <p-select-button [options]="intervals" [(ngModel)]="interval" optionLabel="label" optionValue="value" [allowEmpty]="false" size="small" ariaLabelledBy="ov-revenue-title" />
-                    </div>
-                </div>
-                <div class="ov-legend" aria-hidden="true">
-                    <span><span class="ov-swatch" style="background:var(--dash-data)"></span>This period</span>
-                    <span><span class="ov-swatch" style="background:var(--dash-data-2)"></span>Previous</span>
-                    @if (metric() === 'revenue') {
-                        <span><span class="ov-swatch" style="background:var(--dash-primary)"></span>Target €3,000</span>
-                    }
-                </div>
-                <div class="ov-chart">
-                    <p-chart type="line" [data]="chartData()" [options]="chartOptions()" height="100%" [ariaLabel]="'Chart of the ' + metric() + ' per ' + interval()" />
-                </div>
-                <div class="dash-stats">
-                    @for (channel of channels; track channel.channel) {
-                        <div class="ov-channel">
-                            <div class="dash-muted" [id]="'ov-channel-' + $index">{{ channel.channel }}</div>
-                            <div>
-                                <span class="dash-strong">{{ euro(channel.revenue) }}</span> <span class="dash-muted ov-share">{{ channel.share }}%</span>
+        <p-dashboard-grid
+            class="ov-board"
+            [(layout)]="layout"
+            [(layouts)]="layouts"
+            [editable]="editing()"
+            [rowHeight]="40"
+            [gap]="18"
+            [breakpoints]="breakpoints"
+            [stackBelow]="640"
+            (onLayoutChange)="save()"
+            (onBreakpointChange)="resizeCharts()"
+            ariaLabel="Overview tiles"
+        >
+            <ng-template [pDashboardGridItem]="layout()" let-tile>
+                @switch (tile.id) {
+                    @case ('sales') {
+                        <article class="dash-card dash-card-blue ov-kpi">
+                            <div class="ov-sales-head">
+                                <div>
+                                    <h2 class="dash-card-title">Sales</h2>
+                                    <p class="dash-card-subtitle">Web shop, marketplaces and the Paris showroom</p>
+                                </div>
                             </div>
-                            <p-progress-bar [value]="channel.share" [showValue]="false" [style]="{ height: '5px' }" [ariaLabelledBy]="'ov-channel-' + $index" />
-                        </div>
+                            <div class="ov-kpi-value">
+                                <p-animated-number class="dash-big" [value]="kpis.revenue" [format]="euroFormat" locale="en-IE" [animateOnVisible]="true" />
+                                <p-sparkline [data]="revenueSeries" width="7rem" height="2.25rem" color="#ffffff" [strokeWidth]="2" ariaLabel="Revenue over the last 30 days" />
+                            </div>
+                            <div class="dash-stats">
+                                <div>
+                                    <div class="dash-muted">Orders</div>
+                                    <p-animated-number class="dash-stat-value" [value]="kpis.orders" locale="en-IE" [animateOnVisible]="true" />
+                                </div>
+                                <div>
+                                    <div class="dash-muted">Basket</div>
+                                    <div class="dash-stat-value">{{ euro(kpis.basket) }}</div>
+                                </div>
+                                <div>
+                                    <div class="dash-muted">Growth</div>
+                                    <div class="dash-stat-value">+{{ kpis.growth }}%</div>
+                                </div>
+                            </div>
+                            <a class="dash-link" [routerLink]="base + '/reports'">Open sales <svg pIcon [icon]="arrowRight" aria-hidden="true"></svg></a>
+                        </article>
                     }
-                </div>
-            </article>
-
-            <article class="dash-card" aria-labelledby="ov-approvals-title">
-                <div class="dash-card-head">
-                    <div>
-                        <h2 class="dash-card-title" id="ov-approvals-title">Waiting for your approval</h2>
-                        <p class="dash-card-subtitle">The AI assistant suggests, you decide</p>
-                    </div>
-                    @if (approvals().length) {
-                        <p-badge [value]="approvals().length" class="dash-ai-badge" />
+                    @case ('fulfilment') {
+                        <article class="dash-card ov-kpi">
+                            <h2 class="dash-card-title">Fulfilment</h2>
+                            <p class="dash-card-subtitle">Parcels to pick, pack and hand to carriers today</p>
+                            <div class="ov-steps">
+                                @for (step of steps; track step.label) {
+                                    <div class="ov-step">
+                                        <span class="dash-strong" [id]="'ov-step-' + $index">{{ step.label }}</span>
+                                        <p-progress-bar [value]="(step.value / kpis.toPrepare) * 100" [showValue]="false" [style]="{ height: '7px' }" [ariaLabelledBy]="'ov-step-' + $index" />
+                                        <span class="dash-muted">{{ step.value }}/{{ kpis.toPrepare }}</span>
+                                    </div>
+                                }
+                            </div>
+                            <div class="dash-stats">
+                                <div>
+                                    <div class="dash-muted">On time</div>
+                                    <div class="dash-stat-value">{{ kpis.onTime }}%</div>
+                                </div>
+                                <div>
+                                    <div class="dash-muted">Late</div>
+                                    <div class="dash-stat-value dash-warn-text">{{ kpis.late }}</div>
+                                </div>
+                                <div>
+                                    <div class="dash-muted">Lost</div>
+                                    <div class="dash-stat-value dash-danger-text">{{ kpis.lost }}</div>
+                                </div>
+                            </div>
+                            <a class="dash-link" [routerLink]="base + '/orders'">Open orders <svg pIcon [icon]="arrowRight" aria-hidden="true"></svg></a>
+                        </article>
                     }
-                </div>
-                @for (item of approvals(); track item.id) {
-                    <div class="ov-approval">
-                        <div class="ov-approval-head">
-                            <span class="dash-strong">{{ item.title }}</span>
-                            <span class="dash-muted">{{ item.when }}</span>
-                        </div>
-                        <div class="dash-muted ov-mono">{{ item.reference }}</div>
-                        <p>
-                            <span class="dash-strong dash-ai-text"><svg pIcon [icon]="sparkles" aria-hidden="true" style="display:inline-block;width:.85rem;height:.85rem;vertical-align:-1px"></svg> Assistant:</span> {{ item.body }}
-                        </p>
-                        <div class="ov-approval-actions">
-                            <p-button [label]="item.action" size="small" [rounded]="true" (onClick)="approve(item)" />
-                            <p-button label="Dismiss" size="small" [rounded]="true" severity="secondary" [outlined]="true" (onClick)="dismiss(item)" />
-                        </div>
-                    </div>
-                } @empty {
-                    <p class="ov-empty">All caught up. New suggestions appear here.</p>
+                    @case ('stock') {
+                        <article class="dash-card ov-kpi">
+                            <h2 class="dash-card-title">Stock health</h2>
+                            <p class="dash-card-subtitle">The Dune vase runs out first. Reorder suggested.</p>
+                            <div class="ov-gauge">
+                                <p-gauge type="arc" [value]="kpis.stockCoverage" [startAngle]="-110" [endAngle]="110" [thickness]="12" size="8.5rem" color="var(--dash-data)" label="Coverage" ariaLabel="Stock coverage" [valueFormatter]="percent" />
+                                <div>
+                                    <div>
+                                        <span class="dash-strong">{{ kpis.coverDays }} days</span> <span class="dash-muted">of cover</span>
+                                    </div>
+                                    <div>
+                                        <span class="dash-strong">{{ kpis.lowStock }}</span> <span class="dash-muted">items below threshold</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dash-stats">
+                                <div>
+                                    <div class="dash-muted">SKUs</div>
+                                    <div class="dash-stat-value">{{ kpis.skus }}</div>
+                                </div>
+                                <div>
+                                    <div class="dash-muted">Low</div>
+                                    <div class="dash-stat-value dash-warn-text">{{ kpis.lowStock }}</div>
+                                </div>
+                                <div>
+                                    <div class="dash-muted">Out</div>
+                                    <div class="dash-stat-value dash-danger-text">{{ kpis.outOfStock }}</div>
+                                </div>
+                            </div>
+                            <a class="dash-link" [routerLink]="base + '/inventory'">Open inventory <svg pIcon [icon]="arrowRight" aria-hidden="true"></svg></a>
+                        </article>
+                    }
+                    @case ('revenue') {
+                        <article class="dash-card ov-revenue" aria-labelledby="ov-revenue-title">
+                            <div class="dash-card-head">
+                                <div>
+                                    <h2 class="dash-card-title" id="ov-revenue-title">Revenue</h2>
+                                    <p class="dash-card-subtitle">Hover a day for the details.</p>
+                                    <div class="ov-kpi-value" style="justify-content:flex-start;margin-top:8px">
+                                        <span class="dash-big" style="font-size:28px">{{ headline() }}</span>
+                                        <p-tag [value]="'+' + kpis.growth + '%'" severity="info" [rounded]="true" />
+                                        <span class="dash-muted ov-share">vs {{ euro(kpis.previousRevenue) }}</span>
+                                    </div>
+                                </div>
+                                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                                    <p-select-button [options]="metrics" [(ngModel)]="metric" optionLabel="label" optionValue="value" [allowEmpty]="false" size="small" ariaLabelledBy="ov-revenue-title" />
+                                    <p-select-button [options]="intervals" [(ngModel)]="interval" optionLabel="label" optionValue="value" [allowEmpty]="false" size="small" ariaLabelledBy="ov-revenue-title" />
+                                </div>
+                            </div>
+                            <div class="ov-legend" aria-hidden="true">
+                                <span><span class="ov-swatch" style="background:var(--dash-data)"></span>This period</span>
+                                <span><span class="ov-swatch" style="background:var(--dash-data-2)"></span>Previous</span>
+                                @if (metric() === 'revenue') {
+                                    <span><span class="ov-swatch" style="background:var(--dash-primary)"></span>Target €3,000</span>
+                                }
+                            </div>
+                            <div class="ov-chart">
+                                <p-chart type="line" [data]="chartData()" [options]="chartOptions()" height="100%" [ariaLabel]="'Chart of the ' + metric() + ' per ' + interval()" />
+                            </div>
+                            <div class="dash-stats">
+                                @for (channel of channels; track channel.channel) {
+                                    <div class="ov-channel">
+                                        <div class="dash-muted" [id]="'ov-channel-' + $index">{{ channel.channel }}</div>
+                                        <div>
+                                            <span class="dash-strong">{{ euro(channel.revenue) }}</span> <span class="dash-muted ov-share">{{ channel.share }}%</span>
+                                        </div>
+                                        <p-progress-bar [value]="channel.share" [showValue]="false" [style]="{ height: '5px' }" [ariaLabelledBy]="'ov-channel-' + $index" />
+                                    </div>
+                                }
+                            </div>
+                        </article>
+                    }
+                    @case ('approvals') {
+                        <article class="dash-card" aria-labelledby="ov-approvals-title">
+                            <div class="dash-card-head">
+                                <div>
+                                    <h2 class="dash-card-title" id="ov-approvals-title">Waiting for your approval</h2>
+                                    <p class="dash-card-subtitle">The AI assistant suggests, you decide</p>
+                                </div>
+                                @if (approvals().length) {
+                                    <p-badge [value]="approvals().length" class="dash-ai-badge" />
+                                }
+                            </div>
+                            @for (item of approvals(); track item.id) {
+                                <div class="ov-approval">
+                                    <div class="ov-approval-head">
+                                        <span class="dash-strong">{{ item.title }}</span>
+                                        <span class="dash-muted">{{ item.when }}</span>
+                                    </div>
+                                    <div class="dash-muted ov-mono">{{ item.reference }}</div>
+                                    <p>
+                                        <span class="dash-strong dash-ai-text"><svg pIcon [icon]="sparkles" aria-hidden="true" style="display:inline-block;width:.85rem;height:.85rem;vertical-align:-1px"></svg> Assistant:</span> {{ item.body }}
+                                    </p>
+                                    <div class="ov-approval-actions">
+                                        <p-button [label]="item.action" size="small" [rounded]="true" (onClick)="approve(item)" />
+                                        <p-button label="Dismiss" size="small" [rounded]="true" severity="secondary" [outlined]="true" (onClick)="dismiss(item)" />
+                                    </div>
+                                </div>
+                            } @empty {
+                                <p class="ov-empty">All caught up. New suggestions appear here.</p>
+                            }
+                            <a class="dash-link" [routerLink]="base + '/assistant'">Open the assistant <svg pIcon [icon]="arrowRight" aria-hidden="true"></svg></a>
+                        </article>
+                    }
+                    @case ('map') {
+                        <article class="dash-card" aria-labelledby="ov-map-title">
+                            <div class="dash-card-head">
+                                <div>
+                                    <h2 class="dash-card-title" id="ov-map-title">Orders by city</h2>
+                                    <p class="dash-card-subtitle">Where the parcels of the last 30 days went. Select a pin for its orders.</p>
+                                </div>
+                                <p-tag value="Carrier strike in Marseille" severity="warn" [rounded]="true" />
+                            </div>
+                            <div class="ov-map">
+                                <p-map [center]="{ lat: 46.6, lng: 2.4 }" [zoom]="5" [markers]="markers" height="100%" ariaLabel="Map of the orders by city in France" [list]="true" />
+                            </div>
+                            <div class="dash-stats">
+                                <div>
+                                    <div class="dash-muted">Cities</div>
+                                    <div class="dash-stat-value">{{ markers.length }}</div>
+                                </div>
+                                <div>
+                                    <div class="dash-muted">Top city</div>
+                                    <div class="dash-stat-value">Paris</div>
+                                </div>
+                                <div>
+                                    <div class="dash-muted">Delayed zones</div>
+                                    <div class="dash-stat-value dash-danger-text">1</div>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                    @case ('goal') {
+                        <article class="dash-card" aria-labelledby="ov-goal-title">
+                            <div class="dash-card-head">
+                                <div>
+                                    <h2 class="dash-card-title" id="ov-goal-title">December goal</h2>
+                                    <p class="dash-card-subtitle">Revenue target for the month</p>
+                                </div>
+                                <p-tag value="On course" severity="info" [rounded]="true" />
+                            </div>
+                            <div class="ov-goal">
+                                <p-progress-circle [value]="goalShare" style="--p-progresscircle-size: 7rem" [strokeWidth]="10" unit="%" ariaLabel="Share of the December goal" />
+                                <dl>
+                                    <dt>Booked</dt>
+                                    <dd>{{ euro(kpis.booked) }}</dd>
+                                    <dt>Target</dt>
+                                    <dd>{{ euro(kpis.goal) }}</dd>
+                                    <dt>Days left</dt>
+                                    <dd>{{ kpis.daysLeft }}</dd>
+                                    <dt>Needed per day</dt>
+                                    <dd class="dash-data-text">{{ euro(perDay) }}</dd>
+                                </dl>
+                            </div>
+                            <h3 class="dash-card-title" style="margin-top:18px">By category</h3>
+                            <p-meter-group [value]="categoryMeters" ariaLabel="Revenue by category" style="margin-top:10px" />
+                        </article>
+                    }
+                    @case ('orders') {
+                        <article class="dash-card" aria-labelledby="ov-orders-title">
+                            <div class="dash-card-head">
+                                <div>
+                                    <h2 class="dash-card-title" id="ov-orders-title">Recent orders</h2>
+                                    <p class="dash-card-subtitle">{{ kpis.toPrepare }} to prepare today</p>
+                                </div>
+                                <a class="dash-link" style="margin:0" [routerLink]="base + '/orders'">All orders <svg pIcon [icon]="arrowRight" aria-hidden="true"></svg></a>
+                            </div>
+                            <p-table [value]="recentOrders" [tableStyle]="{ 'min-width': '40rem' }" class="mt-2" size="small">
+                                <ng-template #header>
+                                    <tr>
+                                        <th scope="col">Order</th>
+                                        <th scope="col">Customer</th>
+                                        <th scope="col">Items</th>
+                                        <th scope="col">Date</th>
+                                        <th scope="col" style="text-align:right">Total</th>
+                                        <th scope="col">Status</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template #body let-order>
+                                    <tr>
+                                        <td>
+                                            <a class="ov-mono" [routerLink]="base + '/orders'" [queryParams]="{ order: order.id }">{{ order.id }}</a>
+                                        </td>
+                                        <td>
+                                            <span class="ov-customer"><p-avatar [label]="initials(order.customer)" shape="circle" size="normal" [ariaLabel]="order.customer" />{{ order.customer }}</span>
+                                        </td>
+                                        <td>{{ order.lines[0].name }}{{ order.lines.length > 1 ? ' +' + (order.lines.length - 1) : '' }}</td>
+                                        <td>{{ order.date | date: 'MMM d, HH:mm' }}</td>
+                                        <td style="text-align:right;font-weight:700">{{ euro(order.total, 2) }}</td>
+                                        <td><p-tag [value]="order.status" [severity]="severity(order.status)" [rounded]="true" /></td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                        </article>
+                    }
+                    @case ('activity') {
+                        <article class="dash-card" aria-labelledby="ov-activity-title">
+                            <h2 class="dash-card-title" id="ov-activity-title">Activity</h2>
+                            <p class="dash-card-subtitle">What happened in the shop</p>
+                            <p-timeline [value]="activity" align="left" class="dash-timeline" style="margin-top:12px">
+                                <ng-template #content let-event>
+                                    <div>{{ event.title }}</div>
+                                    <div class="ov-timeline-time">{{ event.time }}</div>
+                                </ng-template>
+                            </p-timeline>
+                        </article>
+                    }
+                    @case ('categories') {
+                        <article class="dash-card" aria-labelledby="ov-categories-title">
+                            <h2 class="dash-card-title" id="ov-categories-title">Sales by category</h2>
+                            <p class="dash-card-subtitle">Size is revenue. Select a category to see its products.</p>
+                            <p-treemap [value]="treemap" height="15rem" ariaLabel="Revenue by category and product" [valueFormatter]="euroShort" style="margin-top:12px;display:block" />
+                        </article>
+                    }
+                    @case ('hours') {
+                        <article class="dash-card" aria-labelledby="ov-hours-title">
+                            <h2 class="dash-card-title" id="ov-hours-title">Busy hours</h2>
+                            <p class="dash-card-subtitle">Orders per hour and day of the week, to plan the team</p>
+                            <p-heatmap [data]="busy.values" [xLabels]="busy.hours" [yLabels]="busy.days" [cellHeight]="26" ariaLabel="Orders by day and hour" [valueFormatter]="ordersFormat" style="margin-top:12px;display:block" />
+                        </article>
+                    }
+                    @case ('calendar') {
+                        <article class="dash-card" aria-labelledby="ov-calendar-title">
+                            <h2 class="dash-card-title" id="ov-calendar-title">Orders per day in 2026</h2>
+                            <p class="dash-card-subtitle">Darker means busier. The season starts in November.</p>
+                            <p-calendar-heatmap [data]="ordersPerDay" [year]="2026" ariaLabel="Orders per day in 2026" [valueFormatter]="ordersFormat" style="margin-top:12px;display:block" />
+                        </article>
+                    }
                 }
-                <a class="dash-link" [routerLink]="base + '/assistant'">Open the assistant <svg pIcon [icon]="arrowRight" aria-hidden="true"></svg></a>
-            </article>
-        </section>
-
-        <section class="dash-grid">
-            <article class="dash-card dash-span-2" aria-labelledby="ov-map-title">
-                <div class="dash-card-head">
-                    <div>
-                        <h2 class="dash-card-title" id="ov-map-title">Orders by city</h2>
-                        <p class="dash-card-subtitle">Where the parcels of the last 30 days went. Select a pin for its orders.</p>
-                    </div>
-                    <p-tag value="Carrier strike in Marseille" severity="warn" [rounded]="true" />
-                </div>
-                <div style="margin-top:12px;border-radius:16px;overflow:hidden">
-                    <p-map [center]="{ lat: 46.6, lng: 2.4 }" [zoom]="5" [markers]="markers" height="18rem" ariaLabel="Map of the orders by city in France" [list]="true" />
-                </div>
-                <div class="dash-stats">
-                    <div>
-                        <div class="dash-muted">Cities</div>
-                        <div class="dash-stat-value">{{ markers.length }}</div>
-                    </div>
-                    <div>
-                        <div class="dash-muted">Top city</div>
-                        <div class="dash-stat-value">Paris</div>
-                    </div>
-                    <div>
-                        <div class="dash-muted">Delayed zones</div>
-                        <div class="dash-stat-value dash-danger-text">1</div>
-                    </div>
-                </div>
-            </article>
-
-            <article class="dash-card" aria-labelledby="ov-goal-title">
-                <div class="dash-card-head">
-                    <div>
-                        <h2 class="dash-card-title" id="ov-goal-title">December goal</h2>
-                        <p class="dash-card-subtitle">Revenue target for the month</p>
-                    </div>
-                    <p-tag value="On course" severity="info" [rounded]="true" />
-                </div>
-                <div class="ov-goal">
-                    <p-progress-circle [value]="goalShare" style="--p-progresscircle-size: 7rem" [strokeWidth]="10" unit="%" ariaLabel="Share of the December goal" />
-                    <dl>
-                        <dt>Booked</dt>
-                        <dd>{{ euro(kpis.booked) }}</dd>
-                        <dt>Target</dt>
-                        <dd>{{ euro(kpis.goal) }}</dd>
-                        <dt>Days left</dt>
-                        <dd>{{ kpis.daysLeft }}</dd>
-                        <dt>Needed per day</dt>
-                        <dd class="dash-data-text">{{ euro(perDay) }}</dd>
-                    </dl>
-                </div>
-                <h3 class="dash-card-title" style="margin-top:18px">By category</h3>
-                <p-meter-group [value]="categoryMeters" ariaLabel="Revenue by category" style="margin-top:10px" />
-            </article>
-        </section>
-
-        <section class="dash-grid">
-            <article class="dash-card dash-span-2" aria-labelledby="ov-orders-title">
-                <div class="dash-card-head">
-                    <div>
-                        <h2 class="dash-card-title" id="ov-orders-title">Recent orders</h2>
-                        <p class="dash-card-subtitle">{{ kpis.toPrepare }} to prepare today</p>
-                    </div>
-                    <a class="dash-link" style="margin:0" [routerLink]="base + '/orders'">All orders <svg pIcon [icon]="arrowRight" aria-hidden="true"></svg></a>
-                </div>
-                <p-table [value]="recentOrders" [tableStyle]="{ 'min-width': '40rem' }" class="mt-2" size="small">
-                    <ng-template #header>
-                        <tr>
-                            <th scope="col">Order</th>
-                            <th scope="col">Customer</th>
-                            <th scope="col">Items</th>
-                            <th scope="col">Date</th>
-                            <th scope="col" style="text-align:right">Total</th>
-                            <th scope="col">Status</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template #body let-order>
-                        <tr>
-                            <td>
-                                <a class="ov-mono" [routerLink]="base + '/orders'" [queryParams]="{ order: order.id }">{{ order.id }}</a>
-                            </td>
-                            <td>
-                                <span class="ov-customer"><p-avatar [label]="initials(order.customer)" shape="circle" size="normal" [ariaLabel]="order.customer" />{{ order.customer }}</span>
-                            </td>
-                            <td>{{ order.lines[0].name }}{{ order.lines.length > 1 ? ' +' + (order.lines.length - 1) : '' }}</td>
-                            <td>{{ order.date | date: 'MMM d, HH:mm' }}</td>
-                            <td style="text-align:right;font-weight:700">{{ euro(order.total, 2) }}</td>
-                            <td><p-tag [value]="order.status" [severity]="severity(order.status)" [rounded]="true" /></td>
-                        </tr>
-                    </ng-template>
-                </p-table>
-            </article>
-
-            <article class="dash-card" aria-labelledby="ov-activity-title">
-                <h2 class="dash-card-title" id="ov-activity-title">Activity</h2>
-                <p class="dash-card-subtitle">What happened in the shop</p>
-                <p-timeline [value]="activity" align="left" class="dash-timeline" style="margin-top:12px">
-                    <ng-template #content let-event>
-                        <div>{{ event.title }}</div>
-                        <div class="ov-timeline-time">{{ event.time }}</div>
-                    </ng-template>
-                </p-timeline>
-            </article>
-        </section>
-
-        <section class="dash-grid">
-            <article class="dash-card" aria-labelledby="ov-categories-title">
-                <h2 class="dash-card-title" id="ov-categories-title">Sales by category</h2>
-                <p class="dash-card-subtitle">Size is revenue. Select a category to see its products.</p>
-                <p-treemap [value]="treemap" height="16rem" ariaLabel="Revenue by category and product" [valueFormatter]="euroShort" style="margin-top:12px;display:block" />
-            </article>
-            <article class="dash-card dash-span-2" aria-labelledby="ov-hours-title">
-                <h2 class="dash-card-title" id="ov-hours-title">Busy hours</h2>
-                <p class="dash-card-subtitle">Orders per hour and day of the week, to plan the team</p>
-                <p-heatmap [data]="busy.values" [xLabels]="busy.hours" [yLabels]="busy.days" [cellHeight]="26" ariaLabel="Orders by day and hour" [valueFormatter]="ordersFormat" style="margin-top:12px;display:block" />
-            </article>
-            <article class="dash-card dash-span-3" aria-labelledby="ov-calendar-title">
-                <h2 class="dash-card-title" id="ov-calendar-title">Orders per day in 2026</h2>
-                <p class="dash-card-subtitle">Darker means busier. The season starts in November.</p>
-                <p-calendar-heatmap [data]="ordersPerDay" [year]="2026" ariaLabel="Orders per day in 2026" [valueFormatter]="ordersFormat" style="margin-top:12px;display:block" />
-            </article>
-        </section>
+            </ng-template>
+        </p-dashboard-grid>
     `
 })
 export class OverviewPage {
     private readonly messages = inject(MessageService);
     private readonly configService = inject(AppConfigService);
+    private readonly platformId = inject(PLATFORM_ID);
+
+    readonly charts = viewChildren(UIChart);
+    readonly pencil = pencil;
+    readonly refresh = refresh;
+    readonly breakpoints: DashboardGridBreakpoint[] = [{ name: 'md', maxWidth: 1000, columns: 6 }];
+    readonly editing = signal(false);
+    readonly status = signal('');
+    readonly layout = signal<DashboardGridItem[]>(DEFAULT_LAYOUT());
+    readonly layouts = signal<Record<string, DashboardGridItemPosition[]>>({});
+    readonly customized = signal(false);
+
+    constructor() {
+        this.load();
+    }
+
+    /** The charts measure their tile before the grid knows its width: draw them again once the grid has its columns. */
+    resizeCharts() {
+        if (!isPlatformBrowser(this.platformId)) return;
+        setTimeout(() => this.charts().forEach((chart) => chart.reinit()), 50);
+    }
+
+    save() {
+        const positions = this.layout().map(({ id, x, y, w, h }) => ({ id, x, y, w, h }));
+        this.customized.set(true);
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ layout: positions, layouts: this.layouts() }));
+            this.status.set('Layout saved');
+        } catch {
+            this.status.set('The browser does not allow saving the layout');
+        }
+        this.resizeCharts();
+    }
+
+    reset() {
+        this.layout.set(DEFAULT_LAYOUT());
+        this.layouts.set({});
+        this.customized.set(false);
+        this.editing.set(false);
+        try {
+            localStorage.removeItem(STORAGE_KEY);
+        } catch {
+            // nothing saved
+        }
+        this.status.set('Default layout restored');
+        this.resizeCharts();
+    }
+
+    private load() {
+        if (!isPlatformBrowser(this.platformId)) return;
+        try {
+            const saved: { layout?: DashboardGridItemPosition[]; layouts?: Record<string, DashboardGridItemPosition[]> } | null = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
+            const known = saved?.layout?.filter((position) => TILES.some((item) => item.id === position.id));
+            if (known?.length === TILES.length) {
+                this.layout.set(known.map(tile));
+                this.layouts.set(saved?.layouts ?? {});
+                this.customized.set(true);
+            }
+        } catch {
+            // keep the default layout
+        }
+    }
 
     readonly base = DASHBOARD_BASE;
     readonly kpis = KPIS;

@@ -85,7 +85,6 @@ interface ChecklistStep {
             color: var(--dash-primary);
         }
         .st-tabs {
-            margin-top: 18px;
             padding: 6px 8px 8px;
         }
         .st-panel {
