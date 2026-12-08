@@ -273,7 +273,7 @@ export class TreemapBudgetDemo {
 
 ## Color by Value
 
-By default, each group at the top takes a step of the primary palette and its descendants share it. colorMode set to value colors the leaves on a primary scale from the lowest to the highest colorValue , else value , and keeps the groups neutral. Here the area is the revenue of a store and the color its number of orders per day. Every color comes with its own text color for a 4.5:1 contrast, in light and dark mode.
+By default, each group at the top takes a step of the primary palette, from the darkest for the largest group to the lightest, and its descendants share it: an open group shows a light tint of it behind its children, and the smaller leaves move a little away from their text color so that neighbours stay apart. colorMode set to value colors the leaves on a primary scale from the lowest to the highest colorValue , else value , and keeps the groups neutral. Here the area is the revenue of a store and the color its number of orders per day. Every color comes with its own text color for a 4.5:1 contrast, in light and dark mode.
 
 ```typescript
 import { Component } from '@angular/core';
@@ -435,7 +435,7 @@ export class TreemapMarketDemo {
 
 ## Accessibility
 
-Screen Reader Treemap follows the WAI-ARIA tree view pattern, as a treemap is a hierarchy: the tiles area has the tree role, named by ariaLabel , ariaLabelledBy or the treemap text of labels , and each tile is a treeitem with aria-level , aria-posinset and aria-setsize , so that a screen reader announces "level 2, 1 of 3". A group is expanded when its children are displayed and collapsed when they are deeper than maxDepth or the tile is too small for them. A grid was not chosen: the tiles have no rows and columns. The accessible name of a tile is its label, its formatted size and its share of its parent, for example "Photos, 120 GB, 40% of Home"; tileAriaLabel replaces it and must start with the text the tile displays, so that speech recognition users can name it. aria-selected is set when selectionMode is single. A drill down or up is announced in a polite live region, for example "Photos, 3 items", and the breadcrumb is a navigation landmark whose current level has aria-current . A visually hidden nested list repeats the whole hierarchy under the current level with the size and the share of every node, for screen reader users who prefer to read rather than navigate the tree. The tooltip is hidden from assistive technologies as it repeats the accessible name. Every tile color comes with its own text color for a 4.5:1 contrast in light and dark mode: the palette and the scale skip the middle steps of the primary palette, and the text of a custom color is white or dark, whichever contrasts more. Colors are never the only information, as labels, values and names carry it. In forced colors mode the tiles get system colors and borders, the focus and the selection the highlight color. The transitions are disabled when the user prefers reduced motion.
+Screen Reader Treemap follows the WAI-ARIA tree view pattern, as a treemap is a hierarchy: the tiles area has the tree role, named by ariaLabel , ariaLabelledBy or the treemap text of labels , and each tile is a treeitem with aria-level , aria-posinset and aria-setsize , so that a screen reader announces "level 2, 1 of 3". A group is expanded when its children are displayed and collapsed when they are deeper than maxDepth or the tile is too small for them. A grid was not chosen: the tiles have no rows and columns. The accessible name of a tile is its label, its formatted size and its share of its parent, for example "Photos, 120 GB, 40% of Home"; tileAriaLabel replaces it and must start with the text the tile displays, so that speech recognition users can name it. aria-selected is set when selectionMode is single. A drill down or up is announced in a polite live region, for example "Photos, 3 items", and the breadcrumb is a navigation landmark whose current level has aria-current . A visually hidden nested list repeats the whole hierarchy under the current level with the size and the share of every node, for screen reader users who prefer to read rather than navigate the tree. The tooltip is hidden from assistive technologies as it repeats the accessible name. Every tile color comes with its own text color for a 4.5:1 contrast in light and dark mode: the palette and the scale skip the middle steps of the primary palette, and the text of a custom color is white or dark, whichever contrasts more. The shading of the smaller leaves moves them away from their text color, so it only raises the contrast. Colors are never the only information, as labels, values and names carry it. In forced colors mode the tiles get system colors and borders, the focus and the selection the highlight color. The transitions are disabled when the user prefers reduced motion.
 
 ## Treemap
 
@@ -564,6 +564,7 @@ Treemap displays a hierarchy as nested rectangles whose areas are proportional t
 | treemap.breadcrumb.focus.ring.shadow | --p-treemap-breadcrumb-focus-ring-shadow | Focus ring shadow |
 | treemap.tile.border.color | --p-treemap-tile-border-color | Border color of tile, that separates the tiles |
 | treemap.tile.border.width | --p-treemap-tile-border-width | Border width of tile |
+| treemap.tile.border.radius | --p-treemap-tile-border-radius | Border radius of tile |
 | treemap.tile.padding | --p-treemap-tile-padding | Padding of tile |
 | treemap.tile.font.size | --p-treemap-tile-font-size | Font size of the label of tile |
 | treemap.tile.font.weight | --p-treemap-tile-font-weight | Font weight of the label of tile |
@@ -573,7 +574,10 @@ Treemap displays a hierarchy as nested rectangles whose areas are proportional t
 | treemap.tile.inverted.color | --p-treemap-tile-inverted-color | Text color of tile on a dark background |
 | treemap.tile.focus.width | --p-treemap-tile-focus-width | Width of each of the two rings of a focused tile |
 | treemap.tile.selected.width | --p-treemap-tile-selected-width | Width of the ring of a selected tile |
+| treemap.tile.shade.step | --p-treemap-tile-shade-step | How far each smaller leaf of a group moves away from its text color, as a percentage mixed in, up to three steps |
+| treemap.tile.hover.filter | --p-treemap-tile-hover-filter | Filter of a hovered tile |
 | treemap.header.padding | --p-treemap-header-padding | Padding of header |
+| treemap.header.color | --p-treemap-header-color | Text color of the header of an open group |
 | treemap.header.font.size | --p-treemap-header-font-size | Font size of header |
 | treemap.header.font.weight | --p-treemap-header-font-weight | Font weight of header |
 | treemap.tooltip.padding | --p-treemap-tooltip-padding | Padding of tooltip |
@@ -584,6 +588,7 @@ Treemap displays a hierarchy as nested rectangles whose areas are proportional t
 | treemap.tooltip.background | --p-treemap-tooltip-background | Background of tooltip |
 | treemap.tooltip.color | --p-treemap-tooltip-color | Color of tooltip |
 | treemap.empty.color | --p-treemap-empty-color | Color of empty |
+| treemap.group.tint | --p-treemap-group-tint | Share of the group color in the background of an open group, mixed with the background of the treemap |
 | treemap.neutral.background | --p-treemap-neutral-background | Background of the groups in value mode, of neutral |
 | treemap.neutral.color | --p-treemap-neutral-color | Color of the groups in value mode, of neutral |
 | treemap.palette.color1.background | --p-treemap-palette-color1-background | Background of the first color of palette |
