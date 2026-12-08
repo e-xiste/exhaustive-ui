@@ -10,8 +10,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     template: `
         <app-docsectiontext>
             <p>
-                By default, each group at the top takes a step of the primary palette and its descendants share it. <i>colorMode</i> set to value colors the leaves on a primary scale from the lowest to the highest <i>colorValue</i>, else
-                <i>value</i>, and keeps the groups neutral. Here the area is the revenue of a store and the color its number of orders per day. Every color comes with its own text color for a 4.5:1 contrast, in light and dark mode.
+                By default, each group at the top takes a step of the primary palette, from the darkest for the largest group to the lightest, and its descendants share it: an open group shows a light tint of it behind its children, and the smaller
+                leaves move a little away from their text color so that neighbours stay apart. <i>colorMode</i> set to value colors the leaves on a primary scale from the lowest to the highest <i>colorValue</i>, else <i>value</i>, and keeps the
+                groups neutral. Here the area is the revenue of a store and the color its number of orders per day. Every color comes with its own text color for a 4.5:1 contrast, in light and dark mode.
             </p>
         </app-docsectiontext>
         <div class="card">

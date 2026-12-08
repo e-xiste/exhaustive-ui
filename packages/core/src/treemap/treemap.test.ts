@@ -524,6 +524,22 @@ describe('Treemap', () => {
             expect(byLabel('Size').classList).toContain('p-treemap-tile-scale-7');
         });
 
+        it('shades the smaller leaves of a group a step each, up to three', async () => {
+            await set({
+                value: [
+                    {
+                        label: 'Group',
+                        children: [50, 40, 30, 20, 10].map((value) => ({ label: 'Leaf ' + value, value }))
+                    },
+                    { label: 'Alone', value: 10 }
+                ]
+            });
+            const shades = tiles().map((tile) => tile.style.getPropertyValue('--p-treemap-tile-shade'));
+
+            // The group, its five leaves from the largest, then the top level leaf
+            expect(shades).toEqual(['', '', '1', '2', '3', '3', '']);
+        });
+
         it('applies custom colors with a contrasting text', async () => {
             await set({
                 value: [
@@ -540,11 +556,12 @@ describe('Treemap', () => {
             });
             const [dark, light, child, own] = [tiles()[0], tiles()[1], tiles()[2], tiles()[3]];
 
-            expect(dark.style.background).toBe('rgb(30, 58, 138)');
+            expect(dark.style.getPropertyValue('--p-treemap-tile-fill')).toBe('#1e3a8a');
             expect(dark.classList).toContain('p-treemap-tile-light');
             expect(dark.className).not.toContain('palette');
             expect(light.classList).toContain('p-treemap-tile-dark');
-            expect(child.style.background).toBe('rgb(253, 230, 138)');
+            expect(child.style.getPropertyValue('--p-treemap-tile-fill')).toBe('#fde68a');
+            expect(child.style.getPropertyValue('--p-treemap-tile-shade')).toBe('');
             expect(child.classList).toContain('p-treemap-tile-dark');
             expect(own.classList).toContain('p-treemap-tile-light');
         });

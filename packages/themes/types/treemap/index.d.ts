@@ -154,6 +154,12 @@ export declare namespace TreemapTokenSections {
          */
         borderWidth?: string;
         /**
+         * Border radius of tile
+         *
+         * @designToken treemap.tile.border.radius
+         */
+        borderRadius?: string;
+        /**
          * Padding of tile
          *
          * @designToken treemap.tile.padding
@@ -207,6 +213,18 @@ export declare namespace TreemapTokenSections {
          * @designToken treemap.tile.selected.width
          */
         selectedWidth?: string;
+        /**
+         * How far each smaller leaf of a group moves away from its text color, as a percentage mixed in, up to three steps
+         *
+         * @designToken treemap.tile.shade.step
+         */
+        shadeStep?: string;
+        /**
+         * Filter of a hovered tile
+         *
+         * @designToken treemap.tile.hover.filter
+         */
+        hoverFilter?: string;
     }
 
     interface Header {
@@ -216,6 +234,12 @@ export declare namespace TreemapTokenSections {
          * @designToken treemap.header.padding
          */
         padding?: string;
+        /**
+         * Text color of the header of an open group
+         *
+         * @designToken treemap.header.color
+         */
+        color?: string;
         /**
          * Font size of header
          *
@@ -282,6 +306,15 @@ export declare namespace TreemapTokenSections {
          * @designToken treemap.empty.color
          */
         color?: string;
+    }
+
+    interface Group {
+        /**
+         * Share of the group color in the background of an open group, mixed with the background of the treemap
+         *
+         * @designToken treemap.group.tint
+         */
+        tint?: string;
     }
 
     interface Neutral {
@@ -531,6 +564,10 @@ export interface TreemapDesignTokens extends DesignTokens<TreemapDesignTokens> {
      * Used to pass tokens of the empty section
      */
     empty?: TreemapTokenSections.Empty;
+    /**
+     * Used to pass tokens of the group section
+     */
+    group?: TreemapTokenSections.Group;
     /**
      * Used to pass tokens of the neutral section
      */

@@ -26259,6 +26259,12 @@ export default {
                 description: 'Border width of tile'
             },
             {
+                name: 'treemap.tile.borderRadius',
+                token: 'treemap.tile.border.radius',
+                variable: '--p-treemap-tile-border-radius',
+                description: 'Border radius of tile'
+            },
+            {
                 name: 'treemap.tile.padding',
                 token: 'treemap.tile.padding',
                 variable: '--p-treemap-tile-padding',
@@ -26313,10 +26319,28 @@ export default {
                 description: 'Width of the ring of a selected tile'
             },
             {
+                name: 'treemap.tile.shadeStep',
+                token: 'treemap.tile.shade.step',
+                variable: '--p-treemap-tile-shade-step',
+                description: 'How far each smaller leaf of a group moves away from its text color, as a percentage mixed in, up to three steps'
+            },
+            {
+                name: 'treemap.tile.hoverFilter',
+                token: 'treemap.tile.hover.filter',
+                variable: '--p-treemap-tile-hover-filter',
+                description: 'Filter of a hovered tile'
+            },
+            {
                 name: 'treemap.header.padding',
                 token: 'treemap.header.padding',
                 variable: '--p-treemap-header-padding',
                 description: 'Padding of header'
+            },
+            {
+                name: 'treemap.header.color',
+                token: 'treemap.header.color',
+                variable: '--p-treemap-header-color',
+                description: 'Text color of the header of an open group'
             },
             {
                 name: 'treemap.header.fontSize',
@@ -26377,6 +26401,12 @@ export default {
                 token: 'treemap.empty.color',
                 variable: '--p-treemap-empty-color',
                 description: 'Color of empty'
+            },
+            {
+                name: 'treemap.group.tint',
+                token: 'treemap.group.tint',
+                variable: '--p-treemap-group-tint',
+                description: 'Share of the group color in the background of an open group, mixed with the background of the treemap'
             },
             {
                 name: 'treemap.neutral.background',

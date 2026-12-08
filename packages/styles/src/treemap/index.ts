@@ -70,13 +70,28 @@ export const style = /*css*/ `
         background: dt('treemap.background');
     }
 
+    /*
+     * The transparent border draws the gap between tiles: the fill stops at the padding box.
+     * --p-treemap-tile-fill is the color of the tile, --p-treemap-tile-shade moves the smaller leaves
+     * of a group a little away from their text color, so that neighbours of one color stay apart.
+     */
     .p-treemap-tile {
         position: absolute;
         box-sizing: border-box;
         overflow: hidden;
         border: dt('treemap.tile.border.width') solid dt('treemap.tile.border.color');
+        border-radius: dt('treemap.tile.border.radius');
+        background-color: var(--p-treemap-tile-fill, transparent);
+        /* Mixed with the opposite of the text color: the contrast of the text can only grow */
+        background-color: color-mix(
+            in srgb,
+            var(--p-treemap-tile-fill, transparent),
+            rgb(from currentColor calc(255 - r) calc(255 - g) calc(255 - b)) calc(var(--p-treemap-tile-shade, 0) * dt('treemap.tile.shade.step'))
+        );
+        background-clip: padding-box;
         cursor: pointer;
         outline: 0 none;
+        transition: filter 0.15s;
     }
 
     .p-treemap-tile-light {
@@ -88,78 +103,88 @@ export const style = /*css*/ `
     }
 
     .p-treemap-tile-neutral {
-        background: dt('treemap.neutral.background');
+        --p-treemap-tile-fill: dt('treemap.neutral.background');
         color: dt('treemap.neutral.color');
     }
 
     .p-treemap-tile-palette-1 {
-        background: dt('treemap.palette.color1.background');
+        --p-treemap-tile-fill: dt('treemap.palette.color1.background');
         color: dt('treemap.palette.color1.color');
     }
 
     .p-treemap-tile-palette-2 {
-        background: dt('treemap.palette.color2.background');
+        --p-treemap-tile-fill: dt('treemap.palette.color2.background');
         color: dt('treemap.palette.color2.color');
     }
 
     .p-treemap-tile-palette-3 {
-        background: dt('treemap.palette.color3.background');
+        --p-treemap-tile-fill: dt('treemap.palette.color3.background');
         color: dt('treemap.palette.color3.color');
     }
 
     .p-treemap-tile-palette-4 {
-        background: dt('treemap.palette.color4.background');
+        --p-treemap-tile-fill: dt('treemap.palette.color4.background');
         color: dt('treemap.palette.color4.color');
     }
 
     .p-treemap-tile-palette-5 {
-        background: dt('treemap.palette.color5.background');
+        --p-treemap-tile-fill: dt('treemap.palette.color5.background');
         color: dt('treemap.palette.color5.color');
     }
 
     .p-treemap-tile-palette-6 {
-        background: dt('treemap.palette.color6.background');
+        --p-treemap-tile-fill: dt('treemap.palette.color6.background');
         color: dt('treemap.palette.color6.color');
     }
 
     .p-treemap-tile-scale-1 {
-        background: dt('treemap.scale.step1.background');
+        --p-treemap-tile-fill: dt('treemap.scale.step1.background');
         color: dt('treemap.scale.step1.color');
     }
 
     .p-treemap-tile-scale-2 {
-        background: dt('treemap.scale.step2.background');
+        --p-treemap-tile-fill: dt('treemap.scale.step2.background');
         color: dt('treemap.scale.step2.color');
     }
 
     .p-treemap-tile-scale-3 {
-        background: dt('treemap.scale.step3.background');
+        --p-treemap-tile-fill: dt('treemap.scale.step3.background');
         color: dt('treemap.scale.step3.color');
     }
 
     .p-treemap-tile-scale-4 {
-        background: dt('treemap.scale.step4.background');
+        --p-treemap-tile-fill: dt('treemap.scale.step4.background');
         color: dt('treemap.scale.step4.color');
     }
 
     .p-treemap-tile-scale-5 {
-        background: dt('treemap.scale.step5.background');
+        --p-treemap-tile-fill: dt('treemap.scale.step5.background');
         color: dt('treemap.scale.step5.color');
     }
 
     .p-treemap-tile-scale-6 {
-        background: dt('treemap.scale.step6.background');
+        --p-treemap-tile-fill: dt('treemap.scale.step6.background');
         color: dt('treemap.scale.step6.color');
     }
 
     .p-treemap-tile-scale-7 {
-        background: dt('treemap.scale.step7.background');
+        --p-treemap-tile-fill: dt('treemap.scale.step7.background');
         color: dt('treemap.scale.step7.color');
     }
 
-    .p-treemap-tile:not(.p-treemap-tile-expanded):hover,
+    /* An open group is a light tint of its color, with the text color of the page */
+    .p-treemap-tile.p-treemap-tile-expanded {
+        background-color: color-mix(in srgb, var(--p-treemap-tile-fill, transparent) dt('treemap.group.tint'), dt('treemap.background'));
+        color: dt('treemap.header.color');
+    }
+
+    .p-treemap-tile:not(.p-treemap-tile-expanded):hover {
+        filter: dt('treemap.tile.hover.filter');
+    }
+
     .p-treemap-tile-expanded:hover > .p-treemap-header {
-        box-shadow: inset 0 0 0 1px currentColor;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
     }
 
     .p-treemap-tile-selected {
@@ -284,6 +309,10 @@ export const style = /*css*/ `
         .p-treemap-transitioning .p-treemap-tile-enter {
             transition: none;
             animation: none;
+        }
+
+        .p-treemap-tile {
+            transition: none;
         }
     }
 
