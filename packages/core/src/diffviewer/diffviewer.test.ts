@@ -2,6 +2,11 @@ import { Component, provideZonelessChangeDetection, signal } from '@angular/core
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import type { DiffInlineMode, DiffViewerHighlighter, DiffViewerHunkEvent, DiffViewerLabels, DiffViewerPassThrough, DiffViewerView } from '@exhaustive-ui/core/types/diffviewer';
 import { DIFF_VIEWER_DEFAULT_LABELS, DiffViewer, splitHighlightedLines } from './diffviewer';
+import { provideExhaustive } from '@exhaustive-ui/core/config';
+import Aura from '@exhaustive-ui/themes/aura';
+import Lara from '@exhaustive-ui/themes/lara';
+import Material from '@exhaustive-ui/themes/material';
+import Nora from '@exhaustive-ui/themes/nora';
 
 const flush = () => new Promise((resolve) => setTimeout(resolve));
 
@@ -773,4 +778,81 @@ describe('DiffViewer', () => {
             expect(el.querySelector('[data-diff-row="line"]')).not.toBeNull();
         });
     });
+});
+
+@Component({
+    standalone: true,
+    imports: [DiffViewer],
+    template: `<p-diff-viewer [oldValue]="oldValue" [newValue]="newValue" view="split" />`
+})
+class ContrastHost {
+    oldValue = 'one\ntwo\nthree';
+    newValue = 'one\nTWO\nthree';
+}
+
+describe('DiffViewer line number contrast', () => {
+    const presets = { Aura, Lara, Nora, Material };
+
+    // composites the colors in order on a 1x1 canvas, so the browser resolves color-mix and alpha
+    const composite = (...colors: string[]) => {
+        const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+        context.canvas.width = context.canvas.height = 1;
+        for (const color of colors) {
+            context.fillStyle = color;
+            context.fillRect(0, 0, 1, 1);
+        }
+        return Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3));
+    };
+    const luminance = (rgb: number[]) => {
+        const [r, g, b] = rgb.map((value) => {
+            const channel = value / 255;
+            return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrast = (a: number[], b: number[]) => {
+        const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+        return (high + 0.05) / (low + 0.05);
+    };
+
+    afterEach(() => {
+        document.documentElement.classList.remove('dv-dark');
+    });
+
+    for (const [name, preset] of Object.entries(presets)) {
+        for (const mode of ['light', 'dark']) {
+            it(`should keep changed line numbers at 4.5:1 in ${name} ${mode}`, async () => {
+                TestBed.resetTestingModule();
+                TestBed.configureTestingModule({
+                    imports: [ContrastHost],
+                    providers: [provideZonelessChangeDetection(), provideExhaustive({ theme: { preset, options: { darkModeSelector: '.dv-dark' } } })]
+                });
+                document.documentElement.classList.toggle('dv-dark', mode === 'dark');
+                const fixture = TestBed.createComponent(ContrastHost);
+                fixture.detectChanges();
+                await fixture.whenStable();
+                await flush();
+
+                const root = fixture.nativeElement.querySelector('.p-diffviewer') as HTMLElement;
+                const rootBackground = getComputedStyle(root).backgroundColor;
+                // the diff can sit on the page or on a lighter translucent card, test both ends
+                const pageBackgrounds = mode === 'dark' ? ['#000000', '#27272a'] : ['#ffffff'];
+
+                for (const type of ['added', 'removed']) {
+                    const cell = root.querySelector(`.p-diffviewer-line-number-${type}`) as HTMLElement;
+                    expect(cell).not.toBeNull();
+                    const style = getComputedStyle(cell);
+
+                    for (const page of [rootBackground, ...pageBackgrounds]) {
+                        const background = composite(page, style.backgroundColor);
+                        const text = composite(page, style.backgroundColor, style.color);
+
+                        expect(contrast(text, background), `${type} over ${page}`).toBeGreaterThanOrEqual(4.5);
+                    }
+                }
+
+                fixture.destroy();
+            });
+        }
+    }
 });

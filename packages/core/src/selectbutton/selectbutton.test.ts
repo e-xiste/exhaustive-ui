@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection } from '@angular/core';
+import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, NgModel, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -1532,5 +1532,55 @@ describe('SelectButton inside p-fluid (optimus-ui#364, optimus-ui#505)', () => {
         expect(fluid.classList.contains('p-selectbutton-fluid')).toBe(true);
         expect(fluid.querySelector('p-togglebutton')!.classList.contains('p-togglebutton-fluid')).toBe(true);
         expect(notFluid.classList.contains('p-selectbutton-fluid')).toBe(false);
+    });
+});
+
+@Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [SelectButton],
+    template: `
+        <p-selectbutton class="with-inputs" [ariaLabel]="label()" [ariaLabelledBy]="labelledBy()" />
+        <p-selectbutton class="with-static" aria-label="Static label" aria-labelledby="static-id" />
+    `
+})
+class SelectButtonAccessibleNameHost {
+    label = signal<string | undefined>('Product rating');
+    labelledBy = signal<string | undefined>('rating-title');
+}
+
+describe('SelectButton accessible name', () => {
+    let fixture: ComponentFixture<SelectButtonAccessibleNameHost>;
+    const host = (selector: string) => fixture.nativeElement.querySelector(selector) as HTMLElement;
+
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [SelectButtonAccessibleNameHost],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+        fixture = TestBed.createComponent(SelectButtonAccessibleNameHost);
+        await fixture.whenStable();
+    });
+
+    it('should apply ariaLabel and ariaLabelledBy to the group', async () => {
+        const element = host('.with-inputs');
+
+        expect(element.getAttribute('role')).toBe('group');
+        expect(element.getAttribute('aria-label')).toBe('Product rating');
+        expect(element.getAttribute('aria-labelledby')).toBe('rating-title');
+
+        fixture.componentInstance.label.set('Updated');
+        fixture.componentInstance.labelledBy.set(undefined);
+        await fixture.whenStable();
+
+        expect(element.getAttribute('aria-label')).toBe('Updated');
+        expect(element.hasAttribute('aria-labelledby')).toBe(false);
+    });
+
+    it('should keep static aria attributes written on the host', () => {
+        const element = host('.with-static');
+
+        expect(element.getAttribute('aria-label')).toBe('Static label');
+        expect(element.getAttribute('aria-labelledby')).toBe('static-id');
     });
 });
