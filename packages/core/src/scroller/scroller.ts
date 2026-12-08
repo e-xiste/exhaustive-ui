@@ -622,7 +622,7 @@ export class Scroller extends BaseComponent<VirtualScrollerPassThrough> {
             // before the spacer is rendered at its full size the browser clamps the scroll: retry after the next renders
             this.pendingScrollToIndex = this.isSpacerRendered() ? null : { index, behavior };
             const first = this.first();
-            const { scrollTop = 0, scrollLeft = 0 } = this.elementViewChild()?.nativeElement;
+            const { scrollTop = 0, scrollLeft = 0 } = this.elementViewChild()?.nativeElement ?? {};
             const { numToleratedItems } = this.calculateNumItems();
             const contentPos = this.getContentPosition();
             const itemSize = this._itemSize();
@@ -1139,8 +1139,7 @@ export class Scroller extends BaseComponent<VirtualScrollerPassThrough> {
 
     handleEvents(name: string, params: any) {
         const options = this.options();
-        //@ts-ignore
-        return options && (<any>options)[name] ? (<any>options)[name](params) : this[name].emit(params);
+        return options && (<any>options)[name] ? (<any>options)[name](params) : (this as any)[name].emit(params);
     }
 
     private resolveOption(key: string, value: any) {
