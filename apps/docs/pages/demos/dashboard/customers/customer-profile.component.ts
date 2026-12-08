@@ -383,7 +383,7 @@ export const TIER_SEVERITY: Record<Customer['tier'], 'info' | 'secondary' | 'con
                             <li>
                                 <div class="cp-review-head">
                                     <span class="dash-strong">{{ review.product }}</span>
-                                    <p-rating [ngModel]="review.rating" [readonly]="true" /><span class="cp-visually-hidden">{{ review.rating }} stars out of 5</span>
+                                    <p-rating [ngModel]="review.rating" [readonly]="true" [ariaLabel]="review.rating + ' stars out of 5'" />
                                 </div>
                                 <div class="cp-time">{{ review.date | date: 'MMM d, y' }}</div>
                                 <p>{{ review.text }}</p>

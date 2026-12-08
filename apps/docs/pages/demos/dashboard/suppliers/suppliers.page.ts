@@ -281,7 +281,7 @@ interface ContactForm {
                                 </div>
                                 <div style="display:flex;align-items:center;gap:8px">
                                     <span class="dash-muted" [id]="'sup-quality-' + s.id">Quality</span>
-                                    <p-rating [ngModel]="s.quality" [readonly]="true" [attr.aria-labelledby]="'sup-quality-' + s.id" />
+                                    <p-rating [ngModel]="s.quality" [readonly]="true" [ariaLabelledBy]="'sup-quality-' + s.id" />
                                     <span class="dash-muted">{{ s.quality }}/5</span>
                                 </div>
                                 <div class="sup-figures">

@@ -1,5 +1,5 @@
 import { DecimalPipe, isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, PLATFORM_ID, signal, viewChild, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, PLATFORM_ID, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MenuItem, MessageService } from '@exhaustive-ui/core/api';
 import { AnimatedNumber } from '@exhaustive-ui/core/animatednumber';
@@ -173,20 +173,7 @@ const tile = (position: DashboardGridItemPosition): DashboardGridItem<{ type: Ti
             <span class="rp-status dash-muted" aria-live="polite">{{ status() }}</span>
         </div>
 
-        <p-dashboard-grid
-            #grid
-            class="rp-board"
-            [(layout)]="layout"
-            [(layouts)]="layouts"
-            [editable]="editing()"
-            [rowHeight]="64"
-            [gap]="18"
-            [breakpoints]="breakpoints"
-            [stackBelow]="640"
-            (onLayoutChange)="save($event)"
-            (onBreakpointChange)="resizeCharts()"
-            ariaLabel="Report board"
-        >
+        <p-dashboard-grid #grid class="rp-board" [(layout)]="layout" [(layouts)]="layouts" [editable]="editing()" [rowHeight]="64" [gap]="18" [breakpoints]="breakpoints" [stackBelow]="640" (onLayoutChange)="save($event)" ariaLabel="Report board">
             <ng-template [pDashboardGridItem]="layout()" let-tile>
                 <div class="rp-tile-head">
                     <div>
@@ -288,7 +275,7 @@ const tile = (position: DashboardGridItemPosition): DashboardGridItem<{ type: Ti
                                         </td>
                                         <td>
                                             <span style="display:inline-flex;align-items:center;gap:6px">
-                                                <p-rating [ngModel]="Math.round(product.rating)" [readonly]="true" />
+                                                <p-rating [ngModel]="Math.round(product.rating)" [readonly]="true" [ariaLabel]="'Rated ' + product.rating + ' out of 5'" />
                                                 <span class="dash-muted">{{ product.rating }}</span>
                                             </span>
                                         </td>
@@ -352,7 +339,6 @@ export class ReportsBoard {
     readonly compareLastYear = input(false);
 
     readonly grid = viewChild.required<DashboardGrid>('grid');
-    readonly charts = viewChildren(UIChart);
 
     readonly euro = euro;
     readonly Math = Math;
@@ -384,12 +370,6 @@ export class ReportsBoard {
 
     constructor() {
         this.load();
-    }
-
-    /** The charts measure their tile before the grid knows its width: draw them again once the grid has its columns. */
-    resizeCharts() {
-        if (!isPlatformBrowser(this.platformId)) return;
-        setTimeout(() => this.charts().forEach((chart) => chart.reinit()), 50);
     }
 
     subtitle(type: TileType) {
