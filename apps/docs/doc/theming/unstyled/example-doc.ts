@@ -7,11 +7,6 @@ import { RouterModule } from '@angular/router';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { search } from '@exhaustive-ui/icons/round';
 
-interface City {
-    name: string;
-    code: string;
-}
-
 @Component({
     selector: 'example-doc',
     standalone: true,

@@ -16,7 +16,6 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { execSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -237,7 +236,7 @@ function validatePackageJson(packageJson) {
 }
 
 // Test a single demo
-function testSingleDemo(demo, selector, verbose = true) {
+function testSingleDemo(demo, selector) {
     const errors = [];
 
     // Generate project
@@ -313,7 +312,7 @@ async function runE2ETest() {
                 process.stdout.write(`\r  Progress: ${i + 1}/${totalDemos} demos tested...`);
             }
 
-            const result = testSingleDemo(demo, selector, false);
+            const result = testSingleDemo(demo, selector);
 
             if (result.passed) {
                 passed++;
@@ -363,7 +362,7 @@ async function runE2ETest() {
 
     // Generate project
     log('\n1. Generating StackBlitz project files...', 'cyan');
-    const result = testSingleDemo(demo, TEST_SELECTOR, true);
+    const result = testSingleDemo(demo, TEST_SELECTOR);
     const project = result.project;
 
     let allPassed = result.passed;

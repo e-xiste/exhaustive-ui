@@ -47,8 +47,9 @@ export class AppConfigService {
 
         effect(() => {
             const isDarkMode = this.darkMode();
-            const currentPrimaryPalette = this.primaryPalette();
-            const currentSurfacePalette = this.surfacePalette();
+            // read so the effect also runs again when a palette changes
+            this.primaryPalette();
+            this.surfacePalette();
 
             this.toggleDarkMode(isDarkMode);
             this.onTransitionEnd();

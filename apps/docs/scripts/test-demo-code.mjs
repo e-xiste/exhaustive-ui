@@ -140,7 +140,6 @@ function testStackBlitzFileGeneration(demos) {
             allPassed &= logTest('theme-switcher added to template', modified.includes('<theme-switcher />'));
 
             // Test: ExhaustiveUI module imports removed
-            const hasNoDirectModuleImport = !modified.includes("from '@exhaustive-ui/core/select';") || modified.includes('ImportsModule');
             allPassed &= logTest('ExhaustiveUI direct imports removed', !modified.match(/import\s+\{[^}]*Module[^}]*\}\s+from\s+'@exhaustive-ui\/core\//));
         }
 
@@ -167,7 +166,7 @@ function testAdditionalFilesInclusion(demos) {
 
     // Find demos with services
     const demosWithServices = Object.entries(demos)
-        .filter(([_, demo]) => demo.metadata?.services?.length > 0)
+        .filter(([, demo]) => demo.metadata?.services?.length > 0)
         .slice(0, 3);
 
     for (const [selector, demo] of demosWithServices) {
@@ -187,7 +186,7 @@ function testAdditionalFilesInclusion(demos) {
 
     // Find demos with extFiles
     const demosWithExtFiles = Object.entries(demos)
-        .filter(([_, demo]) => demo.metadata?.extFiles?.length > 0)
+        .filter(([, demo]) => demo.metadata?.extFiles?.length > 0)
         .slice(0, 3);
 
     for (const [selector, demo] of demosWithExtFiles) {
@@ -206,7 +205,7 @@ function testAdditionalFilesInclusion(demos) {
 
     // Find demos with SCSS
     const demosWithScss = Object.entries(demos)
-        .filter(([_, demo]) => demo.code?.scss)
+        .filter(([, demo]) => demo.code?.scss)
         .slice(0, 3);
 
     for (const [selector, demo] of demosWithScss) {
@@ -216,7 +215,7 @@ function testAdditionalFilesInclusion(demos) {
 
     // Find demos with data
     const demosWithData = Object.entries(demos)
-        .filter(([_, demo]) => demo.code?.data)
+        .filter(([, demo]) => demo.code?.data)
         .slice(0, 3);
 
     for (const [selector, demo] of demosWithData) {
@@ -260,7 +259,6 @@ function testStackBlitzProjectStructure(demos) {
     }
 
     const selector = testDemo.selector || 'select-basic-demo';
-    const code = testDemo.code;
 
     log(`\n  Simulating StackBlitz project for: ${selector}`, 'blue');
 
