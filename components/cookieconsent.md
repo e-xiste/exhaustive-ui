@@ -286,7 +286,7 @@ googleConsentMode maps the consent types of the Google consent mode v2, ad_stora
 
 ## Translation
 
-The texts come from the labels input, then the cookieConsent key of the translation set with provideExhaustive or setTranslation , then the English defaults: title , message , policyLink , acceptAll , rejectAll , customize , preferencesTitle , preferencesMessage , save , close , alwaysActive , the four column headers of the services table, reopen and saved , the sentence announced to screen readers. The labels and descriptions of the categories are your own data: translate them in the configuration. The message template replaces the message with any content.
+The texts come from the labels input, then the cookieConsent key of the translation set with provideExhaustive or setTranslation , then the English defaults: title , message , policyLink , acceptAll , rejectAll , customize , preferencesTitle , preferencesMessage , save , close , alwaysActive , the four column headers of the services table, reopen , saved , the sentence announced to screen readers, and necessaryCategory , the name of a required category without label. For the whole application, set them once, for example provideExhaustive({{ '{' }} translation: {{ '{' }} cookieConsent: {{ '{' }} acceptAll: 'Tout accepter' {{ '}' }} {{ '}' }} {{ '}' }}) ; a later setTranslation updates the texts in place. The labels and descriptions of the categories are your own data: translate them in the configuration. The message template replaces the message with any content.
 
 ```typescript
 import { Component, inject } from '@angular/core';
@@ -340,7 +340,8 @@ export class CookieconsentTranslationDemo {
         servicePurpose: 'Finalité',
         serviceDuration: 'Durée',
         reopen: 'Préférences de cookies',
-        saved: 'Vos choix de cookies ont été enregistrés.'
+        saved: 'Vos choix de cookies ont été enregistrés.',
+        necessaryCategory: 'Strictement nécessaires'
     };
 }
 ```

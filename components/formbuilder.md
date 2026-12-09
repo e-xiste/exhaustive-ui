@@ -45,7 +45,7 @@ export class FormbuilderBasicDemo {
 
 ## Builder Customization
 
-types limits the palette to the allowed field types, in their order. palette replaces it with your own items: a type , a label and defaults merged into the new field, so a preset such as a country list or a consent checkbox is one click away. validatorNames lists the custom validators the properties panel offers, and validators and loaders give their functions to the previews. showPreview and showJson hide the views of the toolbar, breakpoint sets the width under which the panels become tabs, and every text is replaced or translated with labels or the formBuilder key of the locale texts.
+types limits the palette to the allowed field types, in their order. palette replaces it with your own items: a type , a label and defaults merged into the new field, so a preset such as a country list or a consent checkbox is one click away. validatorNames lists the custom validators the properties panel offers, and validators and loaders give their functions to the previews. showPreview and showJson hide the views of the toolbar, breakpoint sets the width under which the panels become tabs, and every text is replaced or translated with labels or the formBuilder key of the locale texts, the names of the field types included: provideExhaustive({{ '{' }} translation: {{ '{' }} formBuilder: {{ '{' }} palette: 'Champs', types: {{ '{' }} text: 'Texte' {{ '}' }} {{ '}' }} {{ '}' }} {{ '}' }}) .
 
 ```typescript
 import { Component, signal } from '@angular/core';

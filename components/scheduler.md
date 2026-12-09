@@ -236,7 +236,7 @@ export class SchedulerTemplateDemo {
 
 ## Locale
 
-Dates and times are formatted with Intl.DateTimeFormat in the locale , which defaults to the LOCALE_ID of the application; hour12 forces a 12 or 24-hour clock. firstDayOfWeek , from 0 for Sunday to 6 for Saturday, defaults to the firstDayOfWeek of the translation configuration, and the Today button to its today text. Every other text, the view names and the screen reader messages included, can be replaced through labels . Like any JavaScript date, the dates are read and displayed in the time zone of the browser: convert the dates of another time zone before passing them. The time grid follows the clock, so on the days of a daylight saving time change the events stay on their hour lines, and a day is always one calendar day when navigating or moving an event. The translation configuration sets the first day of the week and the Today text for every Scheduler, DatePicker included.
+Dates and times are formatted with Intl.DateTimeFormat in the locale , which defaults to the LOCALE_ID of the application; hour12 forces a 12 or 24-hour clock. firstDayOfWeek , from 0 for Sunday to 6 for Saturday, defaults to the firstDayOfWeek of the translation configuration, and the Today button to its today text. Every other text, the view names and the screen reader messages included, can be replaced through labels , or for every Scheduler through the scheduler section of the translation, which the labels input overrides. The messages with a number of events are ICU plural messages, such as {{ '{' }}count, plural, one {{ '{' }}# événement{{ '}' }} other {{ '{' }}# événements{{ '}' }}{{ '}' }} , chosen with the plural rules of the locale. Like any JavaScript date, the dates are read and displayed in the time zone of the browser: convert the dates of another time zone before passing them. The time grid follows the clock, so on the days of a daylight saving time change the events stay on their hour lines, and a day is always one calendar day when navigating or moving an event. The translation configuration sets the first day of the week and the Today text for every Scheduler, DatePicker included, and the scheduler section the texts of every Scheduler.
 
 ```typescript
 import { Component } from '@angular/core';
@@ -263,8 +263,10 @@ export class SchedulerLocaleDemo {
         agenda: 'Agenda',
         allDay: 'Toute la journée',
         more: '+{0} autres',
-        moreAriaLabel: '{0} autres événements le {1}',
-        eventCount: '{0} événements',
+        moreAriaLabel: '{count, plural, one {# autre événement} other {# autres événements}} le {1}',
+        earlierAriaLabel: '{count, plural, one {# événement} other {# événements}} avant {1} le {2}',
+        laterAriaLabel: '{count, plural, one {# événement} other {# événements}} après {1} le {2}',
+        eventCount: '{count, plural, one {# événement} other {# événements}}',
         noEvents: 'Aucun événement sur cette période',
         weekOf: 'Semaine du {0}',
         moved: '{0} déplacé au {1}',
@@ -322,7 +324,7 @@ Scheduler is an event calendar with month, week, day and agenda views. Events ar
 | narrowView | SchedulerView | 'agenda' | View shown instead of the month and week views on narrow screens, null to keep the view. |
 | breakpoint | string | '640px' | Width under which the screen counts as narrow, a CSS length. |
 | showHeader | boolean | true | Whether the header toolbar is displayed. |
-| labels | Partial<SchedulerLabels> | - | Texts of the component, merged with the defaults. The today text defaults to the today key of the translation configuration. |
+| labels | Partial<SchedulerLabels> | - | Texts of the component, merged with the  `scheduler`  section of the translation and the defaults. The today text then defaults to the today key of the translation configuration. |
 | ariaLabel | string | - | Accessible label of the component, which then becomes a region landmark. |
 
 ### Emits

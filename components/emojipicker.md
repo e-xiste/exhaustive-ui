@@ -210,7 +210,7 @@ export class EmojipickerFrequentDemo {
 
 ## Locale
 
-The names of the emojis, their keywords, their shortcodes and the names of the categories follow locale , or the locale of provideEmojiPicker , or the LOCALE_ID of the application. The search ignores case and accents, and finds names, keywords and shortcodes with or without colons, such as :tada: , which work in every language. The texts of the picker itself, such as the placeholder, the announcements and the names of the skin tones, come from labels or from the emojiPicker key of the translation, with {{ '{' }}0{{ '}' }} for the number of results.
+The names of the emojis, their keywords, their shortcodes and the names of the categories follow locale , or the locale of provideEmojiPicker , or the LOCALE_ID of the application. The search ignores case and accents, and finds names, keywords and shortcodes with or without colons, such as :tada: , which work in every language. The texts of the picker itself, such as the placeholder, the announcements and the names of the skin tones, come from labels or from the emojiPicker key of the translation. The number of results is an ICU plural message, such as {{ '{' }}count, plural, one {{ '{' }}# emoji found{{ '}' }} other {{ '{' }}# emojis found{{ '}' }}{{ '}' }} , chosen with the plural rules of the locale.
 
 ```typescript
 import { Component, computed, signal } from '@angular/core';
@@ -249,8 +249,7 @@ export class EmojipickerLocaleDemo {
             skinTone: 'Couleur de peau',
             loading: 'Chargement des émojis…',
             empty: 'Aucun émoji trouvé',
-            results: '{0} émojis trouvés',
-            result: '1 émoji trouvé',
+            results: '{count, plural, one {# émoji trouvé} other {# émojis trouvés}}',
             preview: 'Choisissez un émoji…',
             frequent: 'Utilisés fréquemment',
             searchResults: 'Résultats de la recherche',
@@ -265,8 +264,7 @@ export class EmojipickerLocaleDemo {
             skinTone: 'Hautfarbe',
             loading: 'Emojis werden geladen…',
             empty: 'Kein Emoji gefunden',
-            results: '{0} Emojis gefunden',
-            result: '1 Emoji gefunden',
+            results: '{count, plural, one {# Emoji gefunden} other {# Emojis gefunden}}',
             preview: 'Emoji auswählen…',
             frequent: 'Häufig verwendet',
             searchResults: 'Suchergebnisse',
@@ -281,8 +279,7 @@ export class EmojipickerLocaleDemo {
             skinTone: '肌の色',
             loading: '絵文字を読み込み中…',
             empty: '絵文字が見つかりません',
-            results: '{0} 件の絵文字',
-            result: '1 件の絵文字',
+            results: '{count, plural, other {# 件の絵文字}}',
             preview: '絵文字を選択…',
             frequent: 'よく使う絵文字',
             searchResults: '検索結果',
@@ -384,7 +381,7 @@ export class EmojipickerTemplateDemo {
 
 ## Accessibility
 
-Screen Reader The picker is a group named "Emoji picker", or ariaLabel . The emojis form a grid that follows the grid pattern of the WAI-ARIA Authoring Practices: each category is a rowgroup named after it, each emoji a gridcell named after the emoji and its skin tone, such as "waving hand: medium skin tone", and the grid gives its number of rows and columns, so the position stays known while only the visible rows are drawn. The emoji characters, the headings and the preview are hidden from assistive technologies, which read the names instead. The search field is named "Search emojis" and controls the grid; once the typing pauses, a polite live region announces the number of results, or that nothing was found. The category tabs form a tablist , the tab of the category in view being selected. The skin tone button tells whether the tones are shown, and the tones form a radiogroup named after each tone. Every text comes from labels or the emojiPicker translation, and the names of the emojis and categories from the dataset of the locale.
+Screen Reader The picker is a group named "Emoji picker", or ariaLabel . The emojis form a grid that follows the grid pattern of the WAI-ARIA Authoring Practices: each category is a rowgroup named after it, each emoji a gridcell named after the emoji and its skin tone, such as "waving hand: medium skin tone", and the grid gives its number of rows and columns, so the position stays known while only the visible rows are drawn. The emoji characters, the headings and the preview are hidden from assistive technologies, which read the names instead. The search field is named "Search emojis" and controls the grid; once the typing pauses, a polite live region announces the number of results, or that nothing was found. The category tabs form a tablist , the tab of the category in view being selected. The skin tone button tells whether the tones are shown, and the tones form a radiogroup named after each tone. Every text comes from labels or the emojiPicker translation, such as provideExhaustive({{ '{' }} translation: {{ '{' }} emojiPicker: {{ '{' }} search: 'Rechercher un émoji' {{ '}' }} {{ '}' }} {{ '}' }}) , and the names of the emojis and categories from the dataset of the locale.
 
 ## Emoji Picker
 

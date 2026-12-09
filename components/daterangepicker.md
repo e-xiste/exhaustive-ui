@@ -234,7 +234,7 @@ export class DaterangepickerTemplateDemo {
 
 ## Labels and Locale
 
-The texts of the component, the names of the presets and the announcements included, are merged from the labels input with the English defaults. The names of the days and of the months, the date format and the first day of the week come from the locale of the configuration, set with setTranslation ; dateFormat , firstDayOfWeek and rangeSeparator override them for one component.
+The texts of the component, the names of the presets and the announcements included, are merged from the labels input with the English defaults. The names of the days and of the months, the date format and the first day of the week come from the locale of the configuration, set with setTranslation ; dateFormat , firstDayOfWeek and rangeSeparator override them for one component. To translate every DateRangePicker of the application, set the dateRangePicker section of the translation, such as provideExhaustive({{ '{' }} translation: {{ '{' }} dateRangePicker: {{ '{' }} presetsLabel: 'Périodes', custom: 'Personnalisée' {{ '}' }} {{ '}' }} {{ '}' }}) : the labels input wins over it, and it wins over the datePresets section shared with DatePicker. A later setTranslation updates the texts at once.
 
 ```typescript
 import { Component } from '@angular/core';
@@ -619,7 +619,7 @@ DateRangePicker selects a range of dates: two months side by side, a list of pre
 | appendTo | any | - | Target element to attach the panel to,  `'body'`  or  `'self'` . |
 | overlayOptions | OverlayOptions | - | Options of the overlay of the panel. |
 | panelStyleClass | string | - | Style class of the panel. |
-| labels | Partial<DateRangePickerLabels> | - | Texts of the component, merged with the English defaults. |
+| labels | Partial<DateRangePickerLabels> | - | Texts of the component, merged with the  `dateRangePicker`  section of the translation, the  `datePresets`  section and the English defaults. |
 | range | WritableSignal<DateRange> | signal<DateRange | null>(null) | The selected range, null when there is none. |
 | presetOptions | Signal<DateRangePickerPresetOption[]> | - | The presets of the list, with their ranges computed for the current day. |
 | activePresetKey | Signal<string> | - | Key of the preset that matches the selected range,  `custom`  when none matches, null without a range. |
