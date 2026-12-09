@@ -25,10 +25,10 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ConfirmationService, MenuItem, SharedModule, TranslationKeys, TreeNode } from '@exhaustive-ui/core/api';
+import { ConfirmationService, MenuItem, SharedModule, TreeNode } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseComponent } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Breadcrumb } from '@exhaustive-ui/core/breadcrumb';
 import { Button } from '@exhaustive-ui/core/button';
@@ -287,7 +287,7 @@ type Capabilities = Record<'createFolder' | 'rename' | 'delete' | 'move' | 'copy
         <div [class]="cx('statusBar')" [pBind]="ptm('statusBar')">
             <span [class]="cx('status')">{{ statusText() }}</span>
             @if (clipboard(); as clip) {
-                <span [class]="cx('status')">{{ clip.mode === 'cut' ? labelOf('cut') : labelOf('copy') }}: {{ clip.items.length }}</span>
+                <span [class]="cx('status')">{{ clipboardText(clip.mode, clip.items.length) }}</span>
             }
             @if (uploads().length) {
                 <ul [class]="cx('uploads')" [attr.aria-label]="labelOf('uploads')" [pBind]="ptm('uploads')">
@@ -538,7 +538,7 @@ type Capabilities = Record<'createFolder' | 'rename' | 'delete' | 'move' | 'copy
                                 }
                             </dl>
                         } @else {
-                            <p [class]="cx('previewEmpty')">{{ selection().length > 1 ? format(labelOf('multipleSelection'), selection().length) : labelOf('noSelection') }}</p>
+                            <p [class]="cx('previewEmpty')">{{ selection().length > 1 ? countMessage('multipleSelection', selection().length) : labelOf('noSelection') }}</p>
                         }
                     </aside>
                 }
@@ -936,12 +936,13 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
 
     readonly menuItems = signal<MenuItem[]>([]);
 
-    readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    readonly translation = injectTranslation();
 
-    readonly mergedLabels = computed<FileManagerLabels>(() => {
-        const translated = Object.fromEntries(Object.entries(((this.translation() as any)?.fileManager ?? {}) as Record<string, unknown>).filter(([, value]) => typeof value === 'string' && value));
-        return { ...FILEMANAGER_DEFAULT_LABELS, ...translated, ...(this.labels() ?? {}) } as FileManagerLabels;
-    });
+    /** The texts: `labels`, then the `fileManager` section of the translation, then the English defaults. */
+    readonly mergedLabels = injectLabels<FileManagerLabels>('fileManager', FILEMANAGER_DEFAULT_LABELS, this.labels);
+
+    /** Locale of the plural messages: `locale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    readonly pluralLocale = injectLocale(this.locale);
 
     readonly activeProvider = computed<FileManagerProvider | null>(() => this.provider() ?? this.injectedProvider ?? null);
 
@@ -1049,7 +1050,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
         const selected = this.selection();
         if (!selected.length) return text;
         const size = selected.reduce((total, item) => total + (item.type === 'file' ? (item.size ?? 0) : 0), 0);
-        return `${text} · ${this.format(this.labelOf('selectedCount'), selected.length, this.formatSize(size))}`;
+        return `${text} · ${this.countMessage('selectedCount', selected.length, { 1: this.formatSize(size), size: this.formatSize(size) })}`;
     });
 
     readonly toolbarContext = computed<FileManagerToolbarTemplateContext>(() => ({ $implicit: this.selection(), path: this.currentPath() }));
@@ -1152,6 +1153,14 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
         return fileManagerFormat(text, ...values);
     }
 
+    /**
+     * A text with a number of entries, an ICU plural message such as `{count, plural, one {# item} other {# items}}`.
+     * `{0}` is also the number, and the other values are given by name and by position, for the texts written with `{0}` and `{1}`.
+     */
+    countMessage(key: keyof FileManagerLabels, count: number, values: Record<string, string | number> = {}): string {
+        return formatMessage(this.labelOf(key), { 0: count, count, ...values }, this.pluralLocale());
+    }
+
     /** Name of the breadcrumb, after the name of the FileManager so that several FileManagers on a page have distinct landmarks. */
     readonly breadcrumbLabel = computed(() => this.format(this.labelOf('breadcrumbLabel'), this.ariaLabel() || this.labelOf('ariaLabel')));
 
@@ -1171,13 +1180,22 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
         };
     });
 
+    /** Status of the clipboard, such as `Cut: 3`. */
+    clipboardText(mode: 'cut' | 'copy', count: number): string {
+        const action = this.labelOf(mode);
+        return this.countMessage('clipboardStatus', count, { 0: action, 1: count, action });
+    }
+
     /** A number of entries, such as `1 item` or `3 items`. */
     countText(count: number): string {
-        return count === 1 ? this.labelOf('itemCountOne') : this.format(this.labelOf('itemCount'), count);
+        const text = this.labelOf('itemCount');
+        // A text written before the plural messages, such as `{0} items`, keeps the `itemCountOne` text for one entry.
+        if (count === 1 && !/,\s*plural\s*,/.test(text) && this.labelOf('itemCountOne')) return this.labelOf('itemCountOne');
+        return this.countMessage('itemCount', count);
     }
 
     formatSize(bytes: number | undefined): string {
-        const units = this.config.getTranslation(TranslationKeys.FILE_SIZE_TYPES) as string[] | undefined;
+        const units = this.translation().fileSizeTypes;
         return fileManagerFormatSize(bytes ?? 0, units?.length ? units : undefined, this.locale());
     }
 
@@ -1484,7 +1502,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
             this.searchResults.set(results ?? []);
             this.selection.set([]);
             this.focusedPath.set(null);
-            this.announce(this.format(this.labelOf('searchResults'), (results ?? []).length, query.trim()));
+            this.announce(this.countMessage('searchResults', (results ?? []).length, { 1: query.trim(), query: query.trim() }));
         } catch (error) {
             if (token === this.searchToken) this.fail('search', error);
         } finally {
@@ -2269,7 +2287,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
         this.confirmationService.confirm({
             key: this.confirmKey,
             header: this.labelOf('deleteHeader'),
-            message: targets.length === 1 ? this.format(this.labelOf('deleteMessageOne'), targets[0].name) : this.format(this.labelOf('deleteMessage'), targets.length),
+            message: targets.length === 1 ? this.format(this.labelOf('deleteMessageOne'), targets[0].name) : this.countMessage('deleteMessage', targets.length),
             acceptLabel: this.labelOf('delete'),
             rejectLabel: this.labelOf('cancel'),
             acceptButtonProps: { severity: 'danger' },
@@ -2295,7 +2313,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
             this.selection.set(this.selection().filter((item) => !deleted.has(item.path)));
             if (this.clipboard()) this.clipboard.set(null);
             this.onDelete.emit({ items });
-            this.announce(items.length === 1 ? this.format(this.labelOf('deletedOne'), items[0].name) : this.format(this.labelOf('deleted'), items.length));
+            this.announce(items.length === 1 ? this.format(this.labelOf('deletedOne'), items[0].name) : this.countMessage('deleted', items.length));
             const remaining = this.viewItems().filter((item) => !deleted.has(item.path));
             this.pendingFocus = { path: remaining[Math.min(first, remaining.length - 1)]?.path, index: first };
             this.refreshTreePaths(items.filter((item) => item.type === 'folder').map((item) => fileManagerParentPath(item.path)));
@@ -2314,7 +2332,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
         const writable = items.filter((item) => !item.readonly);
         if (!this.can().move || !writable.length) return;
         this.clipboard.set({ mode: 'cut', items: writable });
-        this.announce(this.format(this.labelOf('cutDone'), this.countText(writable.length)));
+        this.announce(this.countMessage('cutDone', writable.length, { 0: this.countText(writable.length), items: this.countText(writable.length) }));
     }
 
     /**
@@ -2324,7 +2342,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
     copy(items: FileManagerItem[] = this.selection()): void {
         if (!this.can().copy || !items.length) return;
         this.clipboard.set({ mode: 'copy', items: [...items] });
-        this.announce(this.format(this.labelOf('copyDone'), this.countText(items.length)));
+        this.announce(this.countMessage('copyDone', items.length, { 0: this.countText(items.length), items: this.countText(items.length) }));
     }
 
     /**
@@ -2371,7 +2389,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
             const folder = target === '/' ? this.labelOf('root') : fileManagerBaseName(target);
             const one = mode === 'move' ? 'movedOne' : 'copiedOne';
             const many = mode === 'move' ? 'moved' : 'copied';
-            this.announce(items.length === 1 ? this.format(this.labelOf(one), items[0].name, folder) : this.format(this.labelOf(many), items.length, folder));
+            this.announce(items.length === 1 ? this.format(this.labelOf(one), items[0].name, folder) : this.countMessage(many, items.length, { 1: folder, folder }));
             if (mode === 'move') {
                 const moved = new Set(items.map((item) => item.path));
                 this.selection.set(this.selection().filter((item) => !moved.has(item.path)));
@@ -2419,7 +2437,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
         const target = fileManagerNormalizePath(targetPath);
         if (!this.before(this.onBeforeUpload, { files, targetPath: target })) return;
         const folder = target === '/' ? this.labelOf('root') : fileManagerBaseName(target);
-        this.announce(this.format(this.labelOf('uploadStarted'), files.length, folder));
+        this.announce(this.countMessage('uploadStarted', files.length, { 1: folder, folder }));
         const results = await Promise.all(files.map((file) => this.uploadOne(provider, file, target)));
         if (this.destroyed) return;
         if (results.some(Boolean)) {

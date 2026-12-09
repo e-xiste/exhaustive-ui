@@ -13,7 +13,6 @@ import {
     inject,
     input,
     linkedSignal,
-    LOCALE_ID,
     model,
     NgModule,
     numberAttribute,
@@ -24,9 +23,9 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { SpinnerIcon } from '@exhaustive-ui/core/icons';
 import type {
@@ -69,12 +68,9 @@ export const MEDIAPLAYER_DEFAULT_LABELS: MediaPlayerLabels = {
     seek: 'Seek',
     timeOf: '{0} of {1}',
     unknownDuration: 'Duration unknown',
-    hour: '{0} hour',
-    hours: '{0} hours',
-    minute: '{0} minute',
-    minutes: '{0} minutes',
-    second: '{0} second',
-    seconds: '{0} seconds',
+    hours: '{count, plural, one {# hour} other {# hours}}',
+    minutes: '{count, plural, one {# minute} other {# minutes}}',
+    seconds: '{count, plural, one {# second} other {# seconds}}',
     playbackSpeed: 'Playback speed {0}',
     normalSpeed: 'Normal',
     speedChanged: 'Speed {0}',
@@ -93,7 +89,8 @@ export const MEDIAPLAYER_DEFAULT_LABELS: MediaPlayerLabels = {
     paused: 'Paused',
     ended: 'Ended',
     seeked: 'Position {0}',
-    error: 'The media cannot be played.'
+    error: 'The media cannot be played.',
+    noSource: 'No source could be played.'
 };
 
 /** Paths of the icons, in a 24 × 24 box. `fill` paths are filled, the others are stroked. */
@@ -464,7 +461,12 @@ export class MediaPlayer extends BaseComponent<MediaPlayerPassThrough> implement
 
     _componentStyle = inject(MediaPlayerStyle);
 
-    private readonly locale = inject(LOCALE_ID);
+    /** Locale of the plurals and numbers: the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    private readonly localeSignal = injectLocale();
+
+    private get locale(): string {
+        return this.localeSignal();
+    }
 
     readonly icons = ICONS;
 
@@ -794,8 +796,6 @@ export class MediaPlayer extends BaseComponent<MediaPlayerPassThrough> implement
 
     private readonly rtl = signal(false);
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
-
     private hideTimer: ReturnType<typeof setTimeout> | null = null;
 
     private announceToggle = false;
@@ -809,11 +809,8 @@ export class MediaPlayer extends BaseComponent<MediaPlayerPassThrough> implement
     /** Values last written to the media element. */
     private applied = { volume: 1, muted: false, rate: 1 };
 
-    readonly mergedLabels = computed<MediaPlayerLabels>(() => ({
-        ...MEDIAPLAYER_DEFAULT_LABELS,
-        ...(((this.translation() as { mediaPlayer?: Partial<MediaPlayerLabels> } | undefined)?.mediaPlayer ?? {}) as Partial<MediaPlayerLabels>),
-        ...(this.labels() ?? {})
-    }));
+    /** The texts: `labels`, then the `mediaPlayer` section of the translation, then the English defaults. */
+    readonly mergedLabels = injectLabels<MediaPlayerLabels>('mediaPlayer', MEDIAPLAYER_DEFAULT_LABELS, this.labels);
 
     /**
      * Index in `tracks` of the captions or subtitles that are on, null when they are off. Starts with the first default track.
@@ -1291,7 +1288,7 @@ export class MediaPlayer extends BaseComponent<MediaPlayerPassThrough> implement
     /******************** Template helpers ********************/
 
     labelOf(key: keyof MediaPlayerLabels): string {
-        return this.mergedLabels()[key];
+        return this.mergedLabels()[key] ?? '';
     }
 
     clock(seconds: number): string {
@@ -1457,7 +1454,7 @@ export class MediaPlayer extends BaseComponent<MediaPlayerPassThrough> implement
 
     onSourceError(event: Event, last: boolean) {
         /* With source elements, the media element fires no error: the last source failing means none could be played. */
-        if (last) this.reportError(4, 'No source could be played.', event);
+        if (last) this.reportError(4, this.labelOf('noSource'), event);
     }
 
     onTrackLoad(index: number) {

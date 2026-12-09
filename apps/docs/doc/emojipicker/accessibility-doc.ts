@@ -17,8 +17,8 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 The search field is named "Search emojis" and controls the grid; once the typing pauses, a polite live region announces the number of results, or that nothing was found. The category tabs form a <i>tablist</i>, the tab of the category
-                in view being selected. The skin tone button tells whether the tones are shown, and the tones form a <i>radiogroup</i> named after each tone. Every text comes from <i>labels</i> or the <i>emojiPicker</i>
-                translation, and the names of the emojis and categories from the dataset of the locale.
+                in view being selected. The skin tone button tells whether the tones are shown, and the tones form a <i>radiogroup</i> named after each tone. Every text comes from <i>labels</i> or the <i>emojiPicker</i> translation, such as
+                <i>provideExhaustive({{ '{' }} translation: {{ '{' }} emojiPicker: {{ '{' }} search: 'Rechercher un émoji' {{ '}' }} {{ '}' }} {{ '}' }})</i>, and the names of the emojis and categories from the dataset of the locale.
             </p>
         </app-docsectiontext>
 
@@ -150,6 +150,6 @@ export class AccessibilityDoc {
     code: Code = {
         html: `<p-emoji-picker ariaLabel="Add a reaction" />
 
-<p-emoji-picker [labels]="{ search: 'Rechercher un émoji', results: '{0} émojis trouvés' }" />`
+<p-emoji-picker [labels]="{ search: 'Rechercher un émoji', results: '{count, plural, one {# émoji trouvé} other {# émojis trouvés}}' }" />`
     };
 }
