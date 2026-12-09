@@ -1,6 +1,7 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { CommandPaletteFilter, CommandPaletteItem, CommandPalettePageChangeEvent, CommandPaletteSearchEvent, CommandPaletteSelectEvent } from '@exhaustive-ui/core/types/commandpalette';
 import { CommandPalette, commandPaletteFuzzyMatch } from './commandpalette';
 
@@ -738,6 +739,86 @@ describe('CommandPalette', () => {
             expect(el.querySelector('.p-commandpalette-footer')).toBeNull();
             await type('qqq', inline, el);
             expect(el.querySelector('.p-commandpalette-empty-message')?.textContent?.trim()).toBe('Aucun résultat');
+        });
+    });
+
+    describe('Translation', () => {
+        const status = () => (document.querySelector('[role="status"]') as HTMLElement).textContent?.trim();
+        const footer = () => document.querySelector('.p-commandpalette-footer')?.textContent ?? '';
+
+        it('should use the commandPalette section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ commandPalette: { placeholder: 'Rechercher une commande', listLabel: 'Liste des commandes' } });
+            await open();
+            expect(input().placeholder).toBe('Rechercher une commande');
+            expect(document.querySelector('[role="listbox"]')?.getAttribute('aria-label')).toBe('Liste des commandes');
+            config.setTranslation({ commandPalette: { placeholder: 'Tapez une commande' } });
+            await settle();
+            expect(input().placeholder).toBe('Tapez une commande');
+            expect(document.querySelector('[role="listbox"]')?.getAttribute('aria-label')).toBe('Liste des commandes');
+        });
+
+        it('should prefer the labels input to the translation, and the section to emptySearchMessage', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ emptySearchMessage: 'Rien', commandPalette: { inputLabel: 'Chercher' } });
+            const f = TestBed.createComponent(InlineHost);
+            f.componentInstance.labels.set({ inputLabel: 'Commandes' });
+            await settle(f);
+            const el = f.nativeElement as HTMLElement;
+            expect(input(el).getAttribute('aria-label')).toBe('Commandes');
+            await type('qqq', f, el);
+            expect(el.querySelector('.p-commandpalette-empty-message')?.textContent?.trim()).toBe('Rien');
+            config.setTranslation({ commandPalette: { emptyMessage: 'Aucun résultat' } });
+            await settle(f);
+            expect(el.querySelector('.p-commandpalette-empty-message')?.textContent?.trim()).toBe('Aucun résultat');
+            f.destroy();
+        });
+
+        it('should pick the plural form of the number of results', async () => {
+            await open();
+            await type('help');
+            expect(status()).toBe('1 result');
+            await type('file');
+            expect(status()).toBe('2 results');
+        });
+
+        it('should pick the plural form of the locale', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.locale.set('pl');
+            config.setTranslation({ commandPalette: { resultsMessage: '{count, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}' } });
+            await open();
+            expect(status()).toBe('6 wyników');
+            await type('help');
+            expect(status()).toBe('1 wynik');
+            await type('file');
+            expect(status()).toBe('2 wyniki');
+        });
+
+        it('should keep the positional placeholder of a results message', async () => {
+            const f = TestBed.createComponent(InlineHost);
+            f.componentInstance.labels.set({ resultsMessage: '{0} résultats' });
+            await settle(f);
+            expect((f.nativeElement as HTMLElement).querySelector('[role="status"]')?.textContent?.trim()).toBe('6 résultats');
+            f.destroy();
+        });
+
+        it('should translate every text of the footer, the breadcrumb and the title', async () => {
+            TestBed.inject(Exhaustive).setTranslation({
+                commandPalette: { title: 'Palette', navigateHint: 'naviguer', selectHint: 'choisir', closeHint: 'fermer', backHint: 'revenir', escapeKey: 'échap', root: 'Accueil', breadcrumb: 'Fil', pageMessage: 'Page {0}' }
+            });
+            await open();
+            expect(document.getElementById(palette.titleId)?.textContent).toBe('Palette');
+            expect(footer()).toContain('naviguer');
+            expect(footer()).toContain('choisir');
+            expect(footer()).toContain('échap fermer');
+            expect(footer()).not.toContain('esc');
+            await type('theme');
+            await press('Enter');
+            await settle();
+            expect(footer()).toContain('revenir');
+            expect(document.querySelector('nav')?.getAttribute('aria-label')).toBe('Fil');
+            expect(document.querySelector('nav')?.textContent).toContain('Accueil');
+            expect(status()).toContain('Page Change Theme');
         });
     });
 

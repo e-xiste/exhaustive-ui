@@ -441,13 +441,15 @@ export interface ChatLabels {
      */
     historyLoading: string;
     /**
-     * Announced once older messages are loaded. {count} number of messages.
+     * Announced once older messages are loaded. `{count}` number of messages, as an ICU plural message:
+     * `{count, plural, one {# older message loaded} other {# older messages loaded}}`.
      */
     historyLoaded: string;
     /**
-     * Announced once one older message is loaded.
+     * Announced once one older message is loaded, instead of historyLoaded.
+     * @deprecated Use the `one` branch of the plural message of historyLoaded.
      */
-    historyLoadedOne: string;
+    historyLoadedOne?: string;
     /**
      * Announced when the start of the conversation is reached.
      */

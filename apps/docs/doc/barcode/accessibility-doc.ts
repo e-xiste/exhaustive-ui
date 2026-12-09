@@ -20,6 +20,10 @@ import { Component } from '@angular/core';
                 from assistive technologies. Every text can be translated through <i>labels</i>.
             </p>
             <p>The bars stay black on white in dark mode, the contrast scanners need; the error state follows the color scheme.</p>
+            <p>
+                The texts can also be set for the whole application in the <i>barcode</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                <i>provideExhaustive(&#123; translation: &#123; barcode: &#123; barcode: 'Code-barres' &#125; &#125; &#125;)</i>.
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>

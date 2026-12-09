@@ -11,7 +11,7 @@ import { RadioButton } from '@exhaustive-ui/core/radiobutton';
 import { Select } from '@exhaustive-ui/core/select';
 import { Textarea } from '@exhaustive-ui/core/textarea';
 import { ToggleSwitch } from '@exhaustive-ui/core/toggleswitch';
-import type { FormFieldVariant } from '@exhaustive-ui/core/types/formfield';
+import type { FormFieldLabels, FormFieldVariant } from '@exhaustive-ui/core/types/formfield';
 import { Theme } from '@exhaustive-ui/styled';
 import Aura from '@exhaustive-ui/themes/aura';
 import { UIFormField, FormFieldControl, FormFieldError, FormFieldHint, FormFieldModule, provideFormFieldVariant } from './formfield';
@@ -259,6 +259,23 @@ class ProvidedHost {
 })
 class CounterHost {
     note = 'abc';
+}
+
+@Component({
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [UIFormField, InputText],
+    template: `
+        <p-form-field label="One" [counter]="true" [labels]="labels()">
+            <input pInputText id="one" maxlength="1" />
+        </p-form-field>
+        <p-form-field label="Ten" [counter]="true" [labels]="labels()" requiredIndicator="optional">
+            <input pInputText id="ten" maxlength="10" />
+        </p-form-field>
+    `
+})
+class TranslatedCounterHost {
+    labels = signal<Partial<FormFieldLabels> | undefined>(undefined);
 }
 
 @Component({
@@ -1035,6 +1052,77 @@ describe('FormField', () => {
             await settle(fixture);
             await transition();
             expect(getComputedStyle(label).color).not.toBe(normal);
+        });
+    });
+
+    describe('Translation', () => {
+        let fixture: ComponentFixture<TranslatedCounterHost>;
+        const limit = (id: string) =>
+            (fixture.nativeElement as HTMLElement)
+                .querySelector(`#${id}`)!
+                .getAttribute('aria-describedby')!
+                .split(' ')
+                .map((token) => document.getElementById(token)?.textContent?.trim());
+        const optional = () => (fixture.nativeElement as HTMLElement).querySelector('.p-formfield-optional')?.textContent!.trim();
+
+        beforeEach(async () => {
+            fixture = await create(TranslatedCounterHost);
+            await settle(fixture);
+        });
+
+        it('uses the formField section of the translation and follows its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            expect(optional()).toBe('(optional)');
+            config.setTranslation({ formField: { optional: 'facultatif' } });
+            await settle(fixture);
+            expect(optional()).toBe('(facultatif)');
+            config.setTranslation({ formField: { optional: 'optionnel', characterLimit: 'Jusqu’à {max} caractères' } });
+            await settle(fixture);
+            expect(optional()).toBe('(optionnel)');
+            expect(limit('ten')).toContain('Jusqu’à 10 caractères');
+        });
+
+        it('prefers the section to the field keys of aria, and the labels input to both', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ aria: { fieldOptional: 'facultatif', characterLimit: 'Max {max}' }, formField: { optional: 'optionnel' } });
+            await settle(fixture);
+            expect(optional()).toBe('(optionnel)');
+            expect(limit('ten')).toContain('Max 10');
+            fixture.componentInstance.labels.set({ optional: 'libre' });
+            await settle(fixture);
+            expect(optional()).toBe('(libre)');
+        });
+
+        it('picks the plural form of the limit in English', () => {
+            expect(limit('one')).toContain('Up to 1 character');
+            expect(limit('ten')).toContain('Up to 10 characters');
+        });
+
+        it('picks the plural form of the limit for the locale', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.locale.set('pl');
+            config.setTranslation({ formField: { characterLimit: '{max, plural, one {Maksymalnie # znak} few {Maksymalnie # znaki} many {Maksymalnie # znaków} other {Maksymalnie # znaku}}' } });
+            await settle(fixture);
+            expect(limit('one')).toContain('Maksymalnie 1 znak');
+            expect(limit('ten')).toContain('Maksymalnie 10 znaków');
+        });
+
+        it('announces the characters remaining and over with their plural form', async () => {
+            const input = q<HTMLInputElement>(fixture, '#one');
+            const live = () => (fixture.nativeElement as HTMLElement).querySelector('.p-formfield-content > [aria-live=polite]')!.textContent!.trim();
+            type(input, '');
+            await wait(1100);
+            await settle(fixture);
+            expect(live()).toBe('1 character remaining');
+            type(input, 'abc');
+            await wait(1100);
+            await settle(fixture);
+            expect(live()).toBe('2 characters too many');
+            fixture.componentInstance.labels.set({ charactersOver: '{over, plural, one {# caractère en trop} other {# caractères en trop}}' });
+            type(input, 'ab');
+            await wait(1100);
+            await settle(fixture);
+            expect(live()).toBe('1 caractère en trop');
         });
     });
 

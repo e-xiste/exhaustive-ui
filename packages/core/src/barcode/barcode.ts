@@ -1,6 +1,7 @@
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, effect, inject, input, NgModule, numberAttribute, output, TemplateRef, untracked, ViewEncapsulation } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
+import { injectLabels } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { ExclamationTriangleIcon } from '@exhaustive-ui/core/icons';
@@ -186,7 +187,7 @@ export class Barcode extends BaseComponent<BarcodePassThrough> {
      */
     readonly ariaLabelledBy = input<string | undefined>();
     /**
-     * Texts of the component. Missing keys keep their default.
+     * Texts of the component. They win over the `barcode` section of the translation; missing keys keep the translated or default text.
      * @group Props
      */
     readonly labels = input<Partial<BarcodeLabels> | undefined>();
@@ -247,7 +248,10 @@ export class Barcode extends BaseComponent<BarcodePassThrough> {
             : null;
     });
 
-    readonly mergedLabels = computed<BarcodeLabels>(() => ({ ...BARCODE_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * The texts in use: the `labels` input, then the `barcode` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<BarcodeLabels>('barcode', BARCODE_DEFAULT_LABELS, this.labels);
 
     readonly formatName = computed(() => BARCODE_FORMAT_NAMES[this.format()] ?? String(this.format()));
 

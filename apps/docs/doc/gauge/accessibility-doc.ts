@@ -23,6 +23,10 @@ import { Component } from '@angular/core';
                 The gauge does not announce its changes, as a live value would interrupt the user all the time. When reaching a range matters, a critical level for example, announce it with a message or a toast. The transitions of the arc, the needle
                 and the pointer are disabled when the user prefers reduced motion.
             </p>
+            <p>
+                The texts can also be set for the whole application in the <i>gauge</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                <i>provideExhaustive(&#123; translation: &#123; gauge: &#123; noValue: 'Aucune valeur' &#125; &#125; &#125;)</i>.
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>

@@ -700,6 +700,58 @@ describe('Tour', () => {
         });
     });
 
+    describe('translation', () => {
+        it('uses the tour section of the translation and follows its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ tour: { next: 'Suivant', prev: 'Retour', counter: '{0} sur {1}', stepMessage: 'Étape {0} sur {1} : {2}' } });
+            await start(1);
+            expect(nextButton().textContent!.trim()).toBe('Suivant');
+            expect(prevButton()!.textContent!.trim()).toBe('Retour');
+            expect(card()!.querySelector('.p-tour-counter [aria-hidden]')!.textContent).toBe('2 sur 3');
+            expect(root()!.querySelector('[aria-live]')!.textContent).toBe('Étape 2 sur 3 : Second step');
+            config.setTranslation({ tour: { next: 'Continuer', done: 'Terminer' } });
+            await settle();
+            expect(nextButton().textContent!.trim()).toBe('Continuer');
+            expect(prevButton()!.textContent!.trim()).toBe('Retour');
+            host.tour().next();
+            await settle();
+            expect(nextButton().textContent!.trim()).toBe('Terminer');
+        });
+
+        it('prefers the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ tour: { next: 'Suivant', close: 'Fermer' } });
+            host.labels.set({ next: 'Weiter' });
+            await fixture.whenStable();
+            await start();
+            expect(nextButton().textContent!.trim()).toBe('Weiter');
+            expect(closeButton().getAttribute('aria-label')).toBe('Fermer');
+        });
+
+        it('prefers the tour section to the aria close text, and follows the aria close text', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ aria: { close: 'Schließen' } });
+            await start();
+            expect(closeButton().getAttribute('aria-label')).toBe('Schließen');
+            config.setTranslation({ aria: { close: 'Zumachen' } });
+            await settle();
+            expect(closeButton().getAttribute('aria-label')).toBe('Zumachen');
+            config.setTranslation({ tour: { close: 'Fermer la visite' } });
+            await settle();
+            expect(closeButton().getAttribute('aria-label')).toBe('Fermer la visite');
+            host.labels.set({ close: 'Quitter' });
+            await settle();
+            expect(closeButton().getAttribute('aria-label')).toBe('Quitter');
+        });
+
+        it('takes the label of a step without title from the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ tour: { stepLabel: 'Étape {0} sur {1}' } });
+            host.steps.set([{ content: 'No title' }]);
+            await fixture.whenStable();
+            await start();
+            expect(card()!.getAttribute('aria-label')).toBe('Étape 1 sur 1');
+        });
+    });
+
     describe('pass through and unstyled', () => {
         it('passes attributes to the card', async () => {
             const tourFixture = TestBed.createComponent(Tour);

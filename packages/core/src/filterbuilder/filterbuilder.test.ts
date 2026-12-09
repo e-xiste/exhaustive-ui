@@ -2,6 +2,7 @@ import { Component, provideZonelessChangeDetection, signal } from '@angular/core
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { FilterBuilderExpression, FilterBuilderField } from '@exhaustive-ui/core/types/filterbuilder';
 import { FilterBuilder, FilterBuilderEditor } from './filterbuilder';
 import {
@@ -802,6 +803,56 @@ describe('FilterBuilder', () => {
             expect(button('Ajouter une règle au groupe 1').textContent).toContain('Ajouter');
             expect(host.querySelector('.p-filterbuilder-connector')!.textContent!.trim()).toBe('ET');
             expect(rules()[0].querySelectorAll('p-select')[1].textContent).toContain('contient');
+        });
+
+        it('should use the filterBuilder section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ filterBuilder: { emptyMessage: 'Aucun filtre.', groupLabel: 'Groupe {0}', operators: { contains: 'contient' } } });
+            await render();
+            expect(host.querySelector('.p-filterbuilder-empty-message')!.textContent!.trim()).toBe('Aucun filtre.');
+            expect(groups()[0].getAttribute('aria-label')).toBe('Groupe 1');
+            config.setTranslation({ filterBuilder: { emptyMessage: 'Pas encore de filtre.' } });
+            await render();
+            expect(host.querySelector('.p-filterbuilder-empty-message')!.textContent!.trim()).toBe('Pas encore de filtre.');
+            expect(groups()[0].getAttribute('aria-label')).toBe('Groupe 1');
+            await write({ logic: 'and', filters: [{ field: 'name', operator: 'contains', value: 'a' }] });
+            expect(rules()[0].querySelectorAll('p-select')[1].textContent).toContain('contient');
+            expect(component.mergedLabels().operators.startsWith).toBe('starts with');
+        });
+
+        it('should prefer the labels input to the translation, key by key in the nested groups', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ filterBuilder: { and: 'ET', operators: { contains: 'contient', isEmpty: 'est vide' } } });
+            fixture.componentRef.setInput('labels', { and: 'UND', operators: { contains: 'enthält' } });
+            await write({
+                logic: 'and',
+                filters: [
+                    { field: 'name', operator: 'contains', value: 'a' },
+                    { field: 'name', operator: 'isEmpty' }
+                ]
+            });
+            expect(host.querySelector('.p-filterbuilder-connector')!.textContent!.trim()).toBe('UND');
+            expect(rules()[0].querySelectorAll('p-select')[1].textContent).toContain('enthält');
+            expect(rules()[1].querySelectorAll('p-select')[1].textContent).toContain('est vide');
+        });
+
+        it('should take every text from the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({
+                filterBuilder: {
+                    fieldPlaceholder: 'Champ',
+                    operatorPlaceholder: 'Opérateur',
+                    valuePlaceholder: 'Valeur',
+                    yes: 'Oui',
+                    no: 'Non',
+                    ruleAddedMessage: 'Règle {0} ajoutée au groupe {1}',
+                    multiselectOperators: { in: 'contient l’un de' }
+                }
+            });
+            await render();
+            await click('Add rule to group 1');
+            expect(live()).toBe('Règle 1 ajoutée au groupe 1');
+            expect(rules()[0].querySelector('p-select')!.textContent).toContain('Champ');
+            const labels = component.mergedLabels();
+            expect([labels.operatorPlaceholder, labels.valuePlaceholder, labels.yes, labels.no, labels.multiselectOperators.in, labels.multiselectOperators.notIn]).toEqual(['Opérateur', 'Valeur', 'Oui', 'Non', 'contient l’un de', 'has none of']);
         });
 
         it('should use the operators of a type or a field', async () => {

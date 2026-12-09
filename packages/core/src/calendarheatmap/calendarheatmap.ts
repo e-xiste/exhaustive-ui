@@ -4,7 +4,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
-import { createHeatmapScale, fillText, heatmapGridMove, heatmapLegend, heatmapLevel, heatmapLevelColor, heatmapNumberFormat, heatmapSteps, heatmapTextWidth, optionalNumber } from '@exhaustive-ui/core/heatmap';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
+import { createHeatmapScale, heatmapGridMove, heatmapLegend, heatmapLevel, heatmapLevelColor, heatmapNumberFormat, heatmapSteps, heatmapTextWidth, optionalNumber } from '@exhaustive-ui/core/heatmap';
 import type {
     CalendarHeatmapDateInput,
     CalendarHeatmapDatum,
@@ -20,16 +21,16 @@ import { uuid } from '@exhaustive-ui/utils';
 import { CalendarHeatmapStyle } from './style/calendarheatmapstyle';
 
 /**
- * Default texts of CalendarHeatmap. `{name}` placeholders are replaced by the values.
+ * Default texts of CalendarHeatmap. `{name}` placeholders are replaced by the values, and ICU plural messages choose the form for the count.
  * @group Constants
  */
 export const CALENDARHEATMAP_DEFAULT_LABELS: CalendarHeatmapLabels = {
     day: '{date}: {value}',
     empty: 'no data',
-    summary: '{count} days from {start} to {end}',
+    summary: '{count, plural, one {# day} other {# days}} from {start} to {end}',
     active: '{count} with data, total {total}',
     highest: 'highest {value} on {date}',
-    scale: '{steps} color levels, darker for higher values',
+    scale: '{steps, plural, one {# color level} other {# color levels}}, darker for higher values',
     less: 'Less',
     more: 'More'
 };
@@ -347,7 +348,7 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
      */
     readonly ariaLabelledBy = input<string | undefined>();
     /**
-     * Texts of the component. Missing keys keep their default.
+     * Texts of the component. They win over the `calendarHeatmap` section of the translation; missing keys keep the translated or default text.
      * @group Props
      */
     readonly labels = input<Partial<CalendarHeatmapLabels> | undefined>();
@@ -398,7 +399,13 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
 
     readonly tooltipPosition = signal({ left: 0, top: 0 });
 
-    readonly mergedLabels = computed<CalendarHeatmapLabels>(() => ({ ...CALENDARHEATMAP_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * The texts in use: the `labels` input, then the `calendarHeatmap` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<CalendarHeatmapLabels>('calendarHeatmap', CALENDARHEATMAP_DEFAULT_LABELS, this.labels);
+
+    /** Locale of the plural forms of the texts: the `locale` input, then the locale of the configuration, then `LOCALE_ID`. */
+    private readonly textLocale = injectLocale(this.locale);
 
     readonly weekStart = computed(() => {
         this.translation();
@@ -531,7 +538,7 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
                 formattedDate,
                 level,
                 color: heatmapLevelColor(level, scale, colors),
-                name: fillText(labels.day, { date: formattedDate, value: formattedValue })
+                name: formatMessage(labels.day, { date: formattedDate, value: formattedValue }, this.textLocale())
             });
         }
 
@@ -610,11 +617,12 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
 
     readonly summaryText = computed(() => {
         const labels = this.mergedLabels();
+        const locale = this.textLocale();
         const { start, end } = this.range();
         const { days } = this.calendar();
         const format = this.format();
         const formatDate = this.formatDate();
-        const parts = [fillText(labels.summary, { count: days.length, start: formatDate(start), end: formatDate(end) })];
+        const parts = [formatMessage(labels.summary, { count: days.length, start: formatDate(start), end: formatDate(end) }, locale)];
         let count = 0;
         let total = 0;
         let highest: { value: number; date: Date } | null = null;
@@ -626,9 +634,9 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
             if (!highest || day.value > highest.value) highest = { value: day.value, date: day.date };
         }
 
-        parts.push(fillText(labels.active, { count, total: format(total) }));
-        if (highest) parts.push(fillText(labels.highest, { value: format(highest.value), date: formatDate(highest.date) }));
-        parts.push(fillText(labels.scale, { steps: this.colorScale().steps }));
+        parts.push(formatMessage(labels.active, { count, total: format(total) }, locale));
+        if (highest) parts.push(formatMessage(labels.highest, { value: format(highest.value), date: formatDate(highest.date) }, locale));
+        parts.push(formatMessage(labels.scale, { steps: this.colorScale().steps }, locale));
 
         return parts.join(', ');
     });

@@ -2,7 +2,8 @@ import { NgTemplateOutlet } from '@angular/common';
 import { HttpClient, HttpEventType, HttpHeaders } from '@angular/common/http';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, ElementRef, forwardRef, inject, input, NgModule, numberAttribute, output, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { SharedModule } from '@exhaustive-ui/core/api';
+import { formatMessage, injectLabels, injectLocale, injectTranslation, MessageParams } from '@exhaustive-ui/core/config';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
@@ -57,10 +58,10 @@ export const FILEINPUT_DEFAULT_LABELS: FileInputLabels = {
     typeError: 'This file type is not accepted',
     maxFileSizeError: 'Too large: {0}, maximum {1}',
     minFileSizeError: 'Too small: {0}, minimum {1}',
-    maxFilesError: 'Limit of {0} files reached',
+    maxFilesError: '{count, plural, one {Limit of # file reached} other {Limit of # files reached}}',
     maxTotalSizeError: 'Exceeds the total limit of {0}',
     uploadError: 'Upload failed',
-    addedMessage: '{0} file(s) added',
+    addedMessage: '{count, plural, one {# file added} other {# files added}}',
     rejectedMessage: '{0} rejected',
     uploadedMessage: '{0} uploaded',
     failedMessage: 'Upload of {0} failed',
@@ -69,8 +70,6 @@ export const FILEINPUT_DEFAULT_LABELS: FileInputLabels = {
 };
 
 let fileInputItemId = 0;
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.replace(`{${index}}`, String(value)), text);
 
 /**
  * FileInput selects files by drag and drop, paste or the file picker, validates each file and uploads it with its own progress. It works with template-driven forms, reactive forms and Signal Forms.
@@ -453,7 +452,7 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
      */
     readonly hint = input<string | undefined>();
     /**
-     * Texts of the component, merged with the English defaults.
+     * Texts of the component, merged with the `fileInput` section of the translation and the English defaults.
      * @group Props
      */
     readonly labels = input<Partial<FileInputLabels> | undefined>();
@@ -578,7 +577,14 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
 
     readonly isMultiple = computed(() => this.variant() !== 'avatar' && this.multiple());
 
-    readonly mergedLabels = computed<FileInputLabels>(() => ({ ...FILEINPUT_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    private readonly translation = injectTranslation();
+
+    private readonly locale = injectLocale();
+
+    /**
+     * Texts of the component: the labels input, then the `fileInput` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<FileInputLabels>('fileInput', FILEINPUT_DEFAULT_LABELS, this.labels);
 
     readonly existingItems = computed<FileInputItem[]>(() => {
         const removed = this.removedExisting();
@@ -628,7 +634,7 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
         const count = items.filter((item) => item.status === 'uploaded').length;
         return {
             percent: total ? Math.round((done / total) * 100) : 0,
-            text: format(this.labelOf('summary'), count, items.length, this.formatSize(done), this.formatSize(total))
+            text: this.format('summary', [count, items.length, this.formatSize(done), this.formatSize(total)])
         };
     });
 
@@ -692,7 +698,7 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
             this.emitValue();
             this.pump();
         }
-        this.announce(format(this.labelOf('removedMessage'), item.name));
+        this.announce(this.format('removedMessage', [item.name]));
         this.restoreFocus();
     }
 
@@ -737,18 +743,31 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
         return this.mergedLabels()[key];
     }
 
+    /** A text of the component with its placeholders filled, and its plurals chosen, for the locale. */
+    format(key: keyof FileInputLabels, params: MessageParams): string {
+        return formatMessage(this.labelOf(key), params, this.locale());
+    }
+
     /**
      * Formats a size in bytes with decimal units, so that 5000000 reads 5 MB.
      */
     formatSize(bytes: number): string {
-        const units: string[] = this.config.getTranslation(TranslationKeys.FILE_SIZE_TYPES) ?? ['B', 'KB', 'MB', 'GB', 'TB'];
+        const units: readonly string[] = this.translation().fileSizeTypes ?? ['B', 'KB', 'MB', 'GB', 'TB'];
         if (!bytes) {
             return `0 ${units[0]}`;
         }
         const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1000)), units.length - 1);
         const value = bytes / Math.pow(1000, index);
-        const formatted = new Intl.NumberFormat(undefined, { maximumFractionDigits: index < 2 ? 0 : 1 }).format(value);
+        const formatted = this.numberFormat(index < 2 ? 0 : 1).format(value);
         return `${formatted} ${units[index]}`;
+    }
+
+    private numberFormat(maximumFractionDigits: number): Intl.NumberFormat {
+        try {
+            return new Intl.NumberFormat(this.locale(), { maximumFractionDigits });
+        } catch {
+            return new Intl.NumberFormat(undefined, { maximumFractionDigits });
+        }
     }
 
     extensionOf(item: FileInputItem): string {
@@ -932,7 +951,7 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
 
         this.items.update((items) => [...items, ...added]);
         const rejected = added.filter((item) => item.status === 'invalid').length;
-        this.announce(format(this.labelOf('addedMessage'), added.length) + (rejected ? ', ' + format(this.labelOf('rejectedMessage'), rejected) : ''));
+        this.announce(this.format('addedMessage', { 0: added.length, count: added.length }) + (rejected ? ', ' + this.format('rejectedMessage', { 0: rejected, count: rejected }) : ''));
         this.onSelect.emit({ originalEvent: event, items: added });
         this.emitValue();
         this.onModelTouched();
@@ -955,13 +974,13 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
     private errorMessage(code: FileInputErrorCode, file: File): string {
         switch (code) {
             case 'maxFileSize':
-                return format(this.labelOf('maxFileSizeError'), this.formatSize(file.size), this.formatSize(this.maxFileSize()!));
+                return this.format('maxFileSizeError', [this.formatSize(file.size), this.formatSize(this.maxFileSize()!)]);
             case 'minFileSize':
-                return format(this.labelOf('minFileSizeError'), this.formatSize(file.size), this.formatSize(this.minFileSize()!));
+                return this.format('minFileSizeError', [this.formatSize(file.size), this.formatSize(this.minFileSize()!)]);
             case 'maxFiles':
-                return format(this.labelOf('maxFilesError'), this.maxFiles()!);
+                return this.format('maxFilesError', { 0: this.maxFiles()!, count: this.maxFiles()! });
             case 'maxTotalSize':
-                return format(this.labelOf('maxTotalSizeError'), this.formatSize(this.maxTotalSize()!));
+                return this.format('maxTotalSizeError', [this.formatSize(this.maxTotalSize()!)]);
             case 'upload':
                 return this.labelOf('uploadError');
             default:
@@ -1092,7 +1111,7 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
         if (item) {
             this.batch?.uploaded.push(item);
             this.onUpload.emit({ item, response });
-            this.announce(format(this.labelOf('uploadedMessage'), item.name));
+            this.announce(this.format('uploadedMessage', [item.name]));
         }
         this.afterUpload();
     }
@@ -1103,7 +1122,7 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
         if (item) {
             this.batch?.failed.push(item);
             this.onError.emit({ item, error });
-            this.announce(format(this.labelOf('failedMessage'), item.name));
+            this.announce(this.format('failedMessage', [item.name]));
         }
         this.afterUpload();
     }

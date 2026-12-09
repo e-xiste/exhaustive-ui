@@ -176,12 +176,12 @@ export interface CalendarHeatmapLabels {
      */
     empty: string;
     /**
-     * Summary of the calendar, from `{count}`, `{start}` and `{end}`.
-     * @defaultValue '{count} days from {start} to {end}'
+     * Summary of the calendar, from `{count}`, the number of days, `{start}` and `{end}`. An ICU message: `{count, plural, one {...} other {...}}` chooses the form for the count, `#` is the count.
+     * @defaultValue '{count, plural, one {# day} other {# days}} from {start} to {end}'
      */
     summary: string;
     /**
-     * Part of the summary with the number of days that have a value, `{count}`, and their `{total}`.
+     * Part of the summary with the number of days that have a value, `{count}`, and their `{total}`. Accepts an ICU plural message on `count`.
      * @defaultValue '{count} with data, total {total}'
      */
     active: string;
@@ -191,8 +191,8 @@ export interface CalendarHeatmapLabels {
      */
     highest: string;
     /**
-     * Part of the summary that explains the scale, from `{steps}`.
-     * @defaultValue '{steps} color levels, darker for higher values'
+     * Part of the summary that explains the scale, from `{steps}`, the number of colors. An ICU message: `{steps, plural, one {...} other {...}}` chooses the form for the number, `#` is the number.
+     * @defaultValue '{steps, plural, one {# color level} other {# color levels}}, darker for higher values'
      */
     scale: string;
     /**

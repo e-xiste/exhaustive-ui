@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, PLATFORM_ID, provideZonelessChangeD
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { InfiniteScrollEvent, InfiniteScrollLabels } from '@exhaustive-ui/core/types/infinitescroll';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import { INFINITESCROLL_DEFAULT_LABELS, InfiniteScroll, InfiniteScrollModule } from './infinitescroll';
 
 // generous: the whole suite shares one browser, where frames, and so the IntersectionObserver callbacks, can come late
@@ -427,7 +428,7 @@ describe('InfiniteScroll', () => {
             expect(liveRegion().textContent).toBe(INFINITESCROLL_DEFAULT_LABELS.loading);
             component.loading.set(false);
             fixture.detectChanges();
-            await waitFor(() => liveRegion().textContent === INFINITESCROLL_DEFAULT_LABELS.loadedOne);
+            await waitFor(() => liveRegion().textContent === '1 item loaded');
         });
 
         it('should announce the end of the list', async () => {
@@ -455,6 +456,76 @@ describe('InfiniteScroll', () => {
             component.append(3);
             fixture.detectChanges();
             await waitFor(() => liveRegion().textContent === '3 éléments chargés');
+        });
+
+        describe('translation', () => {
+            const loadAndAppend = async (count: number) => {
+                component.infinite().loadMore();
+                component.append(count);
+                fixture.detectChanges();
+            };
+
+            const manualList = () =>
+                create((c) => {
+                    c.manual.set(true);
+                    c.auto.set(false);
+                });
+
+            it('should use the infiniteScroll section of the translation and follow its changes', async () => {
+                const config = TestBed.inject(Exhaustive);
+                config.setTranslation({ infiniteScroll: { loading: 'Chargement de la suite' } });
+                await manualList();
+                await pause(50);
+                config.setTranslation({ infiniteScroll: { loading: 'Chargement en cours' } });
+                component.infinite().loadMore();
+                await waitFor(() => liveRegion().textContent === 'Chargement en cours');
+            });
+
+            it('should prefer the labels input to the translation', async () => {
+                TestBed.inject(Exhaustive).setTranslation({ infiniteScroll: { loading: 'Chargement de la suite' } });
+                await create((c) => {
+                    c.labels.set({ loading: 'Chargement' });
+                    c.manual.set(true);
+                    c.auto.set(false);
+                });
+                await pause(50);
+                component.infinite().loadMore();
+                await waitFor(() => liveRegion().textContent === 'Chargement');
+            });
+
+            it('should pick the plural form of the number of new items in English', async () => {
+                await manualList();
+                await pause(50);
+                await loadAndAppend(1);
+                await waitFor(() => liveRegion().textContent === '1 item loaded');
+                await loadAndAppend(2);
+                await waitFor(() => liveRegion().textContent === '2 items loaded');
+            });
+
+            it('should pick the plural form of the locale', async () => {
+                const config = TestBed.inject(Exhaustive);
+                config.locale.set('pl');
+                config.setTranslation({ infiniteScroll: { loaded: '{count, plural, one {Wczytano # element} few {Wczytano # elementy} many {Wczytano # elementów} other {Wczytano # elementu}}' } });
+                await manualList();
+                await pause(50);
+                await loadAndAppend(1);
+                await waitFor(() => liveRegion().textContent === 'Wczytano 1 element');
+                await loadAndAppend(2);
+                await waitFor(() => liveRegion().textContent === 'Wczytano 2 elementy');
+                await loadAndAppend(5);
+                await waitFor(() => liveRegion().textContent === 'Wczytano 5 elementów');
+            });
+
+            it('should keep the loadedOne text when it is given', async () => {
+                await create((c) => {
+                    c.labels.set({ loadedOne: 'Un élément chargé' });
+                    c.manual.set(true);
+                    c.auto.set(false);
+                });
+                await pause(50);
+                await loadAndAppend(1);
+                await waitFor(() => liveRegion().textContent === 'Un élément chargé');
+            });
         });
 
         it('should not announce when announce is false', async () => {

@@ -8,9 +8,9 @@ import type { FormFieldErrorItem, FormFieldErrorContext, FormFieldLabels, FormFi
 export const FORMFIELD_DEFAULT_LABELS: FormFieldLabels = {
     required: 'required',
     optional: 'optional',
-    characterLimit: 'Up to {max} characters',
-    charactersRemaining: '{remaining} characters remaining',
-    charactersOver: '{over} characters too many'
+    characterLimit: '{max, plural, one {Up to # character} other {Up to # characters}}',
+    charactersRemaining: '{remaining, plural, one {# character remaining} other {# characters remaining}}',
+    charactersOver: '{over, plural, one {# character too many} other {# characters too many}}'
 };
 
 /**

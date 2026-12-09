@@ -1,6 +1,7 @@
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, ElementRef, inject, input, LOCALE_ID, NgModule, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
+import { injectLabels } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import type { GaugeCenterTemplateContext, GaugeLabels, GaugeOrientation, GaugePassThrough, GaugeRange, GaugeResolvedRange, GaugeRole, GaugeScale, GaugeType } from '@exhaustive-ui/core/types/gauge';
@@ -464,7 +465,7 @@ export class Gauge extends BaseComponent<GaugePassThrough> {
      */
     readonly ariaValueText = input<string | undefined>();
     /**
-     * Texts of the component. Missing keys keep their default.
+     * Texts of the component. They win over the `gauge` section of the translation; missing keys keep the translated or default text.
      * @group Props
      */
     readonly labels = input<Partial<GaugeLabels> | undefined>();
@@ -498,7 +499,10 @@ export class Gauge extends BaseComponent<GaugePassThrough> {
 
     readonly bodyViewChild = viewChild<ElementRef<HTMLDivElement>>('body');
 
-    readonly mergedLabels = computed<GaugeLabels>(() => ({ ...GAUGE_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * The texts in use: the `labels` input, then the `gauge` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<GaugeLabels>('gauge', GAUGE_DEFAULT_LABELS, this.labels);
 
     /** Minimum and maximum, swapped when they are given in the wrong order. */
     readonly bounds = computed(() => {

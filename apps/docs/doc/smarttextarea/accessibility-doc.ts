@@ -16,7 +16,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>
                 While a suggestion is shown, the accept key accepts it instead of its usual action, so <i>Tab</i> moves the focus out of the field only when there is no suggestion; choose <i>ArrowRight</i> with <i>acceptKey</i> to keep <i>Tab</i> for
                 the focus. No suggestion is asked during an IME composition, nor in a read-only or disabled field, and <i>suggestions</i> turns them off. The ghost text has a 4.5:1 contrast or more in both color schemes, and the texts are translated
-                with <i>labels</i>, and the <i>smartTextareaHint</i>, <i>aiSuggestion</i> and <i>aiSuggestionAccepted</i> keys of the <i>aria</i> translation.
+                with <i>labels</i>, or for the whole application with the <i>smartTextarea</i> section of the translation, such as
+                <i>provideExhaustive(&#123; translation: &#123; smartTextarea: &#123; accepted: 'Suggestion acceptée' &#125; &#125; &#125;)</i>; the <i>smartTextareaHint</i>, <i>aiSuggestion</i> and <i>aiSuggestionAccepted</i> keys of the
+                <i>aria</i> translation still apply when the section does not set them.
             </p>
         </app-docsectiontext>
 

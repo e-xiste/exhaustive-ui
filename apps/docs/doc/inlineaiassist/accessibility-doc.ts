@@ -20,7 +20,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
             <p>
                 Closing the assistant gives the focus back to the field with the same selection, and after a replacement the new text is selected. The replacement is a native edit of the field, so <i>Ctrl+Z</i> undoes it. The texts are translated
-                with <i>labels</i>, and the <i>aiAssist</i>, <i>aiAssistant</i> and <i>aiPrompt</i> keys of the <i>aria</i> translation.
+                with <i>labels</i>, or for the whole application with the <i>inlineAiAssist</i> section of the translation, such as
+                <i>provideExhaustive(&#123; translation: &#123; inlineAiAssist: &#123; trigger: 'Demander à l’IA', improve: 'Améliorer le texte' &#125; &#125; &#125;)</i>; the <i>aiAssist</i>, <i>aiAssistant</i> and <i>aiPrompt</i> keys of the
+                <i>aria</i> translation still apply when the section does not set them.
             </p>
         </app-docsectiontext>
 

@@ -2,7 +2,7 @@ import { Component, provideZonelessChangeDetection, signal } from '@angular/core
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField, maxLength, minLength } from '@angular/forms/signals';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import { IconField } from '@exhaustive-ui/core/iconfield';
 import { InputIcon } from '@exhaustive-ui/core/inputicon';
 import { FloatLabel } from '@exhaustive-ui/core/floatlabel';
@@ -341,6 +341,70 @@ describe('InputChips', () => {
             component.add('z');
             await render();
             expect(labels()).toEqual(['x', 'y', 'z']);
+        });
+    });
+
+    describe('Translation', () => {
+        const list = () => host.querySelector('[role=listbox]') as HTMLElement;
+        const hint = () => host.querySelector('.p-hidden-accessible[id]')!.textContent!.trim();
+
+        it('should use the inputChips section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ inputChips: { listLabel: 'Valeurs' } });
+            await setValue(['a']);
+            expect(list().getAttribute('aria-label')).toBe('Valeurs');
+            config.setTranslation({ inputChips: { listLabel: 'Étiquettes', removeHint: 'Appuyez sur Suppr pour retirer' } });
+            await render();
+            expect(list().getAttribute('aria-label')).toBe('Étiquettes');
+            expect(hint()).toBe('Appuyez sur Suppr pour retirer');
+        });
+
+        it('should prefer the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ inputChips: { listLabel: 'Valeurs', removeHint: 'Suppr pour retirer' } });
+            fixture.componentRef.setInput('labels', { listLabel: 'Mots-clés' });
+            await setValue(['a']);
+            expect(list().getAttribute('aria-label')).toBe('Mots-clés');
+            expect(hint()).toBe('Suppr pour retirer');
+        });
+
+        it('should pick the plural form of the messages in English', async () => {
+            fixture.componentRef.setInput('separator', ',');
+            fixture.componentRef.setInput('maxChipLength', 1);
+            await render();
+            await paste('a,b');
+            expect(live()).toBe('2 values added');
+            await enter('cd');
+            expect(live()).toBe('Too long, 1 character maximum');
+        });
+
+        it('should pick the plural form of the locale', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.locale.set('pl');
+            config.setTranslation({
+                inputChips: {
+                    addedManyMessage: '{count, plural, one {Dodano # wartość} few {Dodano # wartości} many {Dodano # wartości} other {Dodano # wartości}}',
+                    maxChipLengthMessage: '{count, plural, one {Maksymalnie # znak} few {Maksymalnie # znaki} many {Maksymalnie # znaków} other {Maksymalnie # znaku}}'
+                }
+            });
+            fixture.componentRef.setInput('maxChipLength', 5);
+            await render();
+            await enter('abcdefg');
+            expect(live()).toBe('Maksymalnie 5 znaków');
+            fixture.componentRef.setInput('maxChipLength', 2);
+            await render();
+            await enter('abcdefg');
+            expect(live()).toBe('Maksymalnie 2 znaki');
+        });
+
+        it('should keep the positional placeholder of the plural messages working', async () => {
+            fixture.componentRef.setInput('labels', { addedManyMessage: '{0} valeurs ajoutées', maxChipLengthMessage: 'Trop long, {0} caractères maximum' });
+            fixture.componentRef.setInput('separator', ',');
+            fixture.componentRef.setInput('maxChipLength', 3);
+            await render();
+            await paste('a,b,c');
+            expect(live()).toBe('3 valeurs ajoutées');
+            await enter('abcd');
+            expect(live()).toBe('Trop long, 3 caractères maximum');
         });
     });
 
