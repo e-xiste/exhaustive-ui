@@ -22,7 +22,15 @@
     ],
     "bn": [
         "formBuilder.dateFormatHint",
-        "formBuilder.json"
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "richTextEditor.boldGlyph",
+        "richTextEditor.italicGlyph",
+        "richTextEditor.linkUrl",
+        "richTextEditor.strikeGlyph",
+        "richTextEditor.underlineGlyph",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
     ],
     "bs": [
         "aria.filterLabel",
@@ -289,6 +297,17 @@
         "richTextEditor.strikeGlyph",
         "richTextEditor.underlineGlyph"
     ],
+    "fa": [
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "phoneInput.noCountry",
+        "richTextEditor.boldGlyph",
+        "richTextEditor.italicGlyph",
+        "richTextEditor.strikeGlyph",
+        "richTextEditor.underlineGlyph",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
     "fi": [
         "formBuilder.json",
         "jsonViewer.tree",
@@ -518,10 +537,42 @@
         "smartTextarea.tabKey"
     ],
     "lt": [
-        "formBuilder.json"
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
     ],
     "lv": [
-        "formBuilder.json"
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
+    "ms": [
+        "editor.monospace",
+        "editor.sansSerif",
+        "editor.serif",
+        "fileManager.folder",
+        "formBuilder.importJson",
+        "formBuilder.json",
+        "formBuilder.labelProp",
+        "formBuilder.minimumProp",
+        "formBuilder.paneLabel",
+        "imageEditor.fontMonospace",
+        "imageEditor.fontSansSerif",
+        "imageEditor.fontSerif",
+        "imageEditor.pen",
+        "imageEditor.sepia",
+        "jsonViewer.tree",
+        "richTextEditor.linkUrl",
+        "scheduler.agenda",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey",
+        "stampDesigner.fontSans",
+        "stampDesigner.fontSerif",
+        "stampDesigner.fontSlab"
     ],
     "nb-NO": [
         "chat.send",
@@ -719,6 +770,16 @@
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
+    "sq": [
+        "editor.normal",
+        "formBuilder.json",
+        "formBuilder.types.email",
+        "imageEditor.sepia",
+        "jsonViewer.tree",
+        "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
     "sr-RS": [
         "commandPalette.escapeKey",
         "formBuilder.json",
@@ -777,6 +838,14 @@
         "stampDesigner.oval"
     ],
     "uk": [
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
+    "ur": [
+        "formBuilder.dateFormatHint",
         "formBuilder.json",
         "jsonViewer.tree",
         "richTextEditor.linkUrl",
