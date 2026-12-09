@@ -100,14 +100,6 @@ export const SCHEDULER_DEFAULT_LABELS: SchedulerLabels = {
     editableHint: 'Alt and arrow keys move the event, Alt Shift and up or down arrow resize it'
 };
 
-function isEnglish(locale: string): boolean {
-    try {
-        return new Intl.Locale(locale).language === 'en';
-    } catch {
-        return locale.toLowerCase().startsWith('en');
-    }
-}
-
 /** A visible day. */
 export interface SchedulerDay {
     key: string;
@@ -801,8 +793,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     private readonly dateNames = injectDateNames(this.locale);
 
     readonly weekStart = computed(() => {
-        // English locales keep the first day of the translation, Sunday by default, as they keep its English names.
-        const value = this.firstDayOfWeek() ?? (isEnglish(this.messageLocale()) ? (this.translation()?.firstDayOfWeek ?? 0) : this.dateNames().firstDayOfWeek);
+        const value = this.firstDayOfWeek() ?? this.dateNames().firstDayOfWeek;
         return ((Math.trunc(value) % 7) + 7) % 7;
     });
 
