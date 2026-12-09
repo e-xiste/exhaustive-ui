@@ -1,5 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { GaugeCenterTemplateContext, GaugeRange } from '@exhaustive-ui/core/types/gauge';
 import { Gauge } from './gauge';
 import { activeRange, arcExtremeAngles, arcPath, fractionOf, niceStep, polar, resolveRanges, scaleTicks } from './gauge.utils';
@@ -195,6 +196,30 @@ describe('Gauge', () => {
             expect(host.hasAttribute('aria-valuenow')).toBe(false);
             expect(host.getAttribute('aria-valuetext')).toBe('No value');
             expect(valuePath()!.getAttribute('visibility')).toBe('hidden');
+        });
+    });
+
+    describe('Translation', () => {
+        it('uses the gauge section of the translation and follows its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            config.setTranslation({ gauge: { gauge: 'Jauge', noValue: 'Aucune valeur' } });
+            await set({ value: null });
+            expect(host.getAttribute('aria-label')).toBe('Jauge');
+            expect(host.getAttribute('aria-valuetext')).toBe('Aucune valeur');
+            expect(valueText()).toBe('Aucune valeur');
+
+            config.setTranslation({ gauge: { gauge: 'Messuhr', noValue: 'Kein Wert' } });
+            await fixture.whenStable();
+            expect(host.getAttribute('aria-label')).toBe('Messuhr');
+            expect(host.getAttribute('aria-valuetext')).toBe('Kein Wert');
+        });
+
+        it('prefers the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ gauge: { gauge: 'Jauge', noValue: 'Aucune valeur' } });
+            await set({ labels: { gauge: 'Compteur' }, value: null });
+            expect(host.getAttribute('aria-label')).toBe('Compteur');
+            expect(host.getAttribute('aria-valuetext')).toBe('Aucune valeur');
         });
     });
 
