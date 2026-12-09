@@ -283,6 +283,10 @@ export type ExhaustiveConfigType = {
     overlayOptions?: OverlayOptions;
     translation?: Translation;
     /**
+     * BCP 47 locale used to format numbers, dates, lists and plurals when a component is not given its own, such as `fr-FR`. Defaults to the `LOCALE_ID` of the application.
+     */
+    locale?: string;
+    /**
      * @experimental
      * This property is not yet implemented. It will be available in a future release.
      */
