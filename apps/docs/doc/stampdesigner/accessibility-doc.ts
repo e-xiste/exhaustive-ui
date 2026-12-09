@@ -18,7 +18,7 @@ import { Component } from '@angular/core';
                 The designer is a group named "Stamp designer", or by <i>ariaLabel</i> or <i>ariaLabelledBy</i>, made of fieldsets with a legend. Every field has a visible label: the text fields and lists through <i>for</i>, the select buttons,
                 sliders and ink colors through <i>aria-labelledby</i>. The ink colors follow the radio group pattern, each named by its color. Every centre line is labelled "Line 1", "Line 2"..., and its buttons "Move line 2 up", "Move line 2 down"
                 and "Remove line 2"; a polite live region announces the lines added, removed and moved, the template applied and the file downloaded, and the focus stays on the moved line. The preview is the <i>p-stamp</i> image, whose name follows
-                the texts. Every text can be translated with <i>labels</i>.
+                the texts. Every text can be translated with <i>labels</i>, or for the whole application with the <i>stampDesigner</i> section of the translation given to <i>provideExhaustive</i> or <i>setTranslation</i>, which Stamp reads too.
             </p>
         </app-docsectiontext>
 
@@ -95,6 +95,11 @@ export class AccessibilityDoc {
         html: `<h2 id="stamp-title">Company stamp</h2>
 <p-stamp-designer ariaLabelledBy="stamp-title" [labels]="{ topText: 'Texte du haut', addLine: 'Ajouter une ligne', line: 'Ligne {0}' }" />
 
-<p-stamp [value]="paid" ariaLabel="Paid on 2 December 2026" />`
+<p-stamp [value]="paid" ariaLabel="Paid on 2 December 2026" />`,
+        typescript: `provideExhaustive({
+    translation: {
+        stampDesigner: { designer: 'Éditeur de tampon', stamp: 'Tampon', stampName: '{0} : {1}', addLine: 'Ajouter une ligne' }
+    }
+});`
     };
 }

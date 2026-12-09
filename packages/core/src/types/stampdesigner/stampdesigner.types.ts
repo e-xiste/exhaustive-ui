@@ -374,6 +374,11 @@ export interface StampDesignerLabels {
      */
     stamp: string;
     /**
+     * Accessible name of a stamp that has texts. `{0}` is the `stamp` text, `{1}` the texts of the stamp separated by commas.
+     * Default: "{0}: {1}".
+     */
+    stampName: string;
+    /**
      * Default: "Empty stamp".
      */
     emptyStamp: string;
@@ -549,6 +554,30 @@ export interface StampDesignerLabels {
      * Default: "Font".
      */
     font: string;
+    /**
+     * Name of the `sans` font. Default: "Sans serif".
+     */
+    fontSans: string;
+    /**
+     * Name of the `serif` font. Default: "Serif".
+     */
+    fontSerif: string;
+    /**
+     * Name of the `mono` font. Default: "Typewriter".
+     */
+    fontMono: string;
+    /**
+     * Name of the `rounded` font. Default: "Wide".
+     */
+    fontRounded: string;
+    /**
+     * Name of the `condensed` font. Default: "Condensed".
+     */
+    fontCondensed: string;
+    /**
+     * Name of the `slab` font. Default: "Slab".
+     */
+    fontSlab: string;
     /**
      * Default: "Text size".
      */
