@@ -174,6 +174,28 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+## Right-to-left
+
+Components follow the direction of the page. For Arabic, Hebrew, Persian or Urdu, set `dir="rtl"` on the `html` element, or on any container to render only a part of the page right-to-left. There is nothing to configure in
+ExhaustiveUI: components read the direction from the computed style, so changing `dir` at runtime takes effect at once.
+
+In a right-to-left context:
+
+- layouts mirror: paddings, margins, overlays anchored to the start, the side submenus open on, table gridlines and the like use logical CSS properties;
+- directional icons point the other way: submenu and tree chevrons, previous and next buttons, paginator and picklist arrows;
+- the horizontal arrow keys swap, as WAI-ARIA asks: ArrowLeft moves to the next tab, menu item, step or day, opens a submenu or expands a tree node, and increases a slider; ArrowRight does the reverse;
+- user text placed next to library text, such as the label of a meter, is isolated so that its own direction does not reorder the punctuation around it.
+
+Options that name a physical side keep it: a Drawer or Dock with `position="left"` stays on the left, as do `tooltipPosition`, the Galleria `indicatorsPosition` and the Timeline `align`. Canvases (Map, Diagram,
+ImageCropper) do not mirror either, and their arrow keys move a shape in the direction of the arrow.
+
+Custom components can use the same helpers as the library to handle the arrow keys:
+
+Contributors: the component styles use logical properties (`inset-inline-start`, `margin-inline-end`, `padding-inline-start`, `border-inline-end`, `border-start-start-radius`, `text-align: start`...).
+`pnpm rtl:check`, run by the CI, fails on a physical declaration (`left`, `margin-right`, `text-align: left`, a four-value `padding` whose left and right differ...) in packages/styles/src and the component
+style folders, unless the side is really physical and the line says why with an allow comment. On the docs dev server, add `?dir=rtl` to a page URL to render it right-to-left, and `pnpm rtl:screenshots` captures a set of
+pages in that mode.
+
 ## Translation
 
 A translation is specified using the translation property during initialization.
