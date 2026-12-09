@@ -21,11 +21,11 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { ScrollerOptions, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { Dialog } from '@exhaustive-ui/core/dialog';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { ChevronRightIcon, SearchIcon, SpinnerIcon } from '@exhaustive-ui/core/icons';
@@ -61,12 +61,13 @@ export const COMMANDPALETTE_DEFAULT_LABELS: CommandPaletteLabels = {
     breadcrumb: 'Pages',
     emptyMessage: 'No results found',
     loadingMessage: 'Loading…',
-    resultsMessage: '{0} results',
+    resultsMessage: '{count, plural, one {# result} other {# results}}',
     pageMessage: '{0} page',
     navigateHint: 'to navigate',
     selectHint: 'to select',
     closeHint: 'to close',
-    backHint: 'to go back'
+    backHint: 'to go back',
+    escapeKey: 'esc'
 };
 
 /**
@@ -216,6 +217,9 @@ const KEY_NAMES: Record<string, [string, string]> = {
     arrowright: ['→', '→']
 };
 
+/** The entries of an object whose value is defined. */
+const definedEntries = <T extends object>(value: T | null | undefined): Partial<T> => Object.fromEntries(Object.entries(value ?? {}).filter(([, entry]) => entry !== undefined)) as Partial<T>;
+
 /** Splits a shortcut such as `mod+shift+p` or `ctrl++` into its keys. */
 const splitShortcut = (shortcut: string): string[] => {
     const value = shortcut.trim();
@@ -249,8 +253,6 @@ const parseShortcut = (shortcut: string): ParsedShortcut | null => {
         shift: parts.includes('shift')
     };
 };
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.replaceAll(`{${index}}`, String(value)), text);
 
 /** An option shown in the list. */
 export interface CommandPaletteOption {
@@ -452,7 +454,9 @@ const itemKey = (item: CommandPaletteItem) => item.id ?? item.label ?? '';
                             <span [class]="cx('hint')"><kbd [class]="cx('kbd')">⌫</kbd> {{ label('backHint') }}</span>
                         }
                         @if (!inline()) {
-                            <span [class]="cx('hint')"><kbd [class]="cx('kbd')">esc</kbd> {{ label('closeHint') }}</span>
+                            <span [class]="cx('hint')"
+                                ><kbd [class]="cx('kbd')">{{ label('escapeKey') }}</kbd> {{ label('closeHint') }}</span
+                            >
                         }
                     </div>
                 }
@@ -682,7 +686,7 @@ export class CommandPalette extends BaseComponent<CommandPalettePassThrough> {
      */
     readonly showHints = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
-     * Texts of the palette, merged with the default ones.
+     * Texts of the palette, merged with the `commandPalette` section of the translation and the default ones.
      * @group Props
      */
     readonly labels = input<Partial<CommandPaletteLabels> | undefined>();
@@ -868,7 +872,9 @@ export class CommandPalette extends BaseComponent<CommandPalettePassThrough> {
     /** Last pointer position, to tell a real mouse move from one caused by the list moving under a still pointer. */
     private pointer: [number, number] | null = null;
 
-    readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    readonly translation = injectTranslation();
+
+    private readonly locale = injectLocale();
 
     readonly _id = uuid('pn_id_');
 
@@ -876,13 +882,13 @@ export class CommandPalette extends BaseComponent<CommandPalettePassThrough> {
 
     readonly listId = `${this._id}_list`;
 
-    readonly mergedLabels = computed<CommandPaletteLabels>(() => {
+    /**
+     * Texts of the palette: the labels input, then the `commandPalette` section of the translation, then the emptySearchMessage of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<CommandPaletteLabels>('commandPalette', COMMANDPALETTE_DEFAULT_LABELS, () => {
         const translation = this.translation();
-        return {
-            ...COMMANDPALETTE_DEFAULT_LABELS,
-            ...(translation?.emptySearchMessage ? { emptyMessage: translation.emptySearchMessage } : {}),
-            ...(this.labels() ?? {})
-        };
+        const legacy: Partial<CommandPaletteLabels> = translation.emptySearchMessage && translation.commandPalette?.['emptyMessage'] === undefined ? { emptyMessage: translation.emptySearchMessage } : {};
+        return { ...legacy, ...definedEntries(this.labels()) };
     });
 
     /** The item whose page is open, null on the root page. */
@@ -1011,9 +1017,9 @@ export class CommandPalette extends BaseComponent<CommandPalettePassThrough> {
             return '';
         }
         const count = this.options().length;
-        const results = count ? format(this.label('resultsMessage'), count) : this.loading() ? this.label('loadingMessage') : this.label('emptyMessage');
+        const results = count ? formatMessage(this.label('resultsMessage'), { 0: count, count }, this.locale()) : this.loading() ? this.label('loadingMessage') : this.label('emptyMessage');
         const page = this.page();
-        return page && !this.query() ? `${format(this.label('pageMessage'), page.label ?? '')}, ${results}` : results;
+        return page && !this.query() ? `${formatMessage(this.label('pageMessage'), [page.label ?? ''], this.locale())}, ${results}` : results;
     });
 
     readonly panelContext = computed<CommandPalettePanelTemplateContext>(() => ({
