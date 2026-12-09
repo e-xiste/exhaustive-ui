@@ -11,8 +11,9 @@ export const COOKIE_CONSENT_DEFAULT_KEY = 'p-cookie-consent';
 
 const DAY = 24 * 60 * 60 * 1000;
 
+/** Without configuration, a single required category; its name comes from the `necessaryCategory` text of CookieConsent. */
 const DEFAULT_CONFIG: CookieConsentConfig = {
-    categories: [{ id: 'necessary', label: 'Strictly necessary', required: true }]
+    categories: [{ id: 'necessary', label: '', required: true }]
 };
 
 /**

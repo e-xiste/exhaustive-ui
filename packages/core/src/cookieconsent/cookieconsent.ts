@@ -19,15 +19,16 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { injectLabels } from '@exhaustive-ui/core/config';
 import { FocusTrap } from '@exhaustive-ui/core/focustrap';
 import { ChevronRightIcon, TimesIcon } from '@exhaustive-ui/core/icons';
 import { ToggleSwitch } from '@exhaustive-ui/core/toggleswitch';
-import type { CookieConsentChangeEvent, CookieConsentLabels, CookieConsentLayout, CookieConsentMessageTemplateContext, CookieConsentPassThrough, CookieConsentPosition } from '@exhaustive-ui/core/types/cookieconsent';
+import type { CookieConsentCategory, CookieConsentChangeEvent, CookieConsentLabels, CookieConsentLayout, CookieConsentMessageTemplateContext, CookieConsentPassThrough, CookieConsentPosition } from '@exhaustive-ui/core/types/cookieconsent';
 import { uuid } from '@exhaustive-ui/utils';
 import { CookieConsentService } from './cookieconsentservice';
 import { IfConsent } from './ifconsent';
@@ -54,7 +55,8 @@ export const COOKIECONSENT_DEFAULT_LABELS: CookieConsentLabels = {
     servicePurpose: 'Purpose',
     serviceDuration: 'Duration',
     reopen: 'Cookie preferences',
-    saved: 'Your cookie choices have been saved.'
+    saved: 'Your cookie choices have been saved.',
+    necessaryCategory: 'Strictly necessary'
 };
 
 /**
@@ -144,7 +146,7 @@ export const COOKIECONSENT_DEFAULT_LABELS: CookieConsentLabels = {
                                             [pBind]="ptm('categoryToggle')"
                                         >
                                             <svg data-p-icon="chevron-right" [class]="cx('categoryToggleIcon')" aria-hidden="true" />
-                                            <span [id]="id + '_cat_' + i + '_label'">{{ category.label }}</span>
+                                            <span [id]="id + '_cat_' + i + '_label'">{{ categoryLabel(category) }}</span>
                                         </button>
                                         @if (category.required) {
                                             <span [class]="cx('categoryRequired')" [pBind]="ptm('categoryRequired')">{{ mergedLabels().alwaysActive }}</span>
@@ -168,7 +170,7 @@ export const COOKIECONSENT_DEFAULT_LABELS: CookieConsentLabels = {
                                                 <table [class]="cx('servicesTable')" [pBind]="ptm('servicesTable')">
                                                     <caption class="p-hidden-accessible">
                                                         {{
-                                                            category.label
+                                                            categoryLabel(category)
                                                         }}
                                                     </caption>
                                                     <thead>
@@ -322,13 +324,8 @@ export class CookieConsent extends BaseComponent<CookieConsentPassThrough> {
 
     readonly announcement = signal('');
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
-
-    readonly mergedLabels = computed<CookieConsentLabels>(() => ({
-        ...COOKIECONSENT_DEFAULT_LABELS,
-        ...((this.translation() as { cookieConsent?: Partial<CookieConsentLabels> } | undefined)?.cookieConsent ?? {}),
-        ...(this.labels() ?? {})
-    }));
+    /** Texts in use: the `labels` input, then the `cookieConsent` section of the translation, then the English defaults. */
+    readonly mergedLabels = injectLabels<CookieConsentLabels>('cookieConsent', COOKIECONSENT_DEFAULT_LABELS, this.labels);
 
     readonly messageContext = computed<CookieConsentMessageTemplateContext>(() => ({ $implicit: this.categories(), labels: this.mergedLabels() }));
 
@@ -474,6 +471,11 @@ export class CookieConsent extends BaseComponent<CookieConsentPassThrough> {
             if (target && target.isConnected && !this.el.nativeElement.contains(target)) target.focus();
             else this.reopenViewChild()?.nativeElement.focus();
         });
+    }
+
+    /** Name of a category: its own label, or the translated name of the default strictly necessary category. */
+    categoryLabel(category: CookieConsentCategory): string {
+        return category.label || (category.required ? this.mergedLabels().necessaryCategory : category.id);
     }
 
     private announce(): void {
