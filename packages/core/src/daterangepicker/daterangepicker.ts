@@ -22,8 +22,9 @@ import {
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { getFocusableElements, uuid } from '@exhaustive-ui/utils';
-import { OverlayOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { OverlayOptions, SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { DateAdapter, injectDateNames } from '@exhaustive-ui/core/date';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { injectLabels, injectTranslation } from '@exhaustive-ui/core/config';
@@ -41,7 +42,7 @@ import type {
     DateRangePreset,
     DateRangePresetKey
 } from '@exhaustive-ui/core/types/daterangepicker';
-import { DatePicker, dateRangeFrom, datePresetOptions } from '@exhaustive-ui/core/datepicker';
+import { DatePicker, DatePickerDates, dateRangeFrom, datePresetOptions, provideWallClockDateAdapter } from '@exhaustive-ui/core/datepicker';
 import { DATE_RANGE_DEFAULT_PRESETS, dateRangeEquals, dateRangeFormatDate, dateRangeFormatTime, DateRangePickerNames, dateRangeParseDate, dateRangeParseTime, dateRangeSplit, dateRangeStartOfDay } from './daterangepicker.utils';
 import { DateRangePickerStyle } from './style/daterangepickerstyle';
 
@@ -242,11 +243,12 @@ const toTabindex = (value: unknown): number | undefined => {
                             inline
                             selectionMode="range"
                             [numberOfMonths]="numberOfMonths()"
-                            [minDate]="minDate()"
-                            [maxDate]="maxDate()"
-                            [disabledDates]="disabledDates()"
+                            [minDate]="$minDate()"
+                            [maxDate]="$maxDate()"
+                            [disabledDates]="$disabledDates()"
                             [disabledDays]="disabledDays()"
                             [firstDayOfWeek]="$firstDayOfWeek()"
+                            [locale]="locale()"
                             [showWeek]="showWeek()"
                             [showOtherMonths]="false"
                             [showTime]="showTime()"
@@ -268,6 +270,8 @@ const toTabindex = (value: unknown): number | undefined => {
         <span class="p-hidden-accessible" aria-live="polite" aria-atomic="true">{{ announcement() }}</span>
     `,
     providers: [DATERANGEPICKER_VALUE_ACCESSOR, DateRangePickerStyle, { provide: PARENT_INSTANCE, useExisting: DateRangePicker }],
+    // The calendars work on the wall clock dates of the display zone, which this component reads and writes through the DateAdapter
+    viewProviders: [provideWallClockDateAdapter()],
     changeDetection: ChangeDetectionStrategy.OnPush,
     encapsulation: ViewEncapsulation.None,
     host: {
@@ -285,6 +289,9 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
     bindDirectiveInstance = inject(Bind, { self: true });
 
     _componentStyle = inject(DateRangePickerStyle);
+
+    /** Reads the values of the model and of the date inputs, and writes the picked ranges, through the DateAdapter of the application. */
+    readonly dates = new DatePickerDates(inject(DateAdapter, { skipSelf: true }));
 
     constructor() {
         super();
@@ -322,30 +329,37 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
      */
     readonly numberOfMonths = input<number, unknown>(2, { transform: numberAttribute });
     /**
-     * The first day that can be selected.
+     * The first day that can be selected: a `Date`, an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter.
      * @group Props
      */
-    readonly minDate = input<Date | null | undefined>();
+    readonly minDate = input<Date | string | unknown | null | undefined>();
     /**
-     * The last day that can be selected.
+     * The last day that can be selected: a `Date`, an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter.
      * @group Props
      */
-    readonly maxDate = input<Date | null | undefined>();
+    readonly maxDate = input<Date | string | unknown | null | undefined>();
     /**
-     * Days that cannot be selected.
+     * Days that cannot be selected. Each one is a `Date`, an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter.
      * @group Props
      */
-    readonly disabledDates = input<Date[] | undefined>();
+    readonly disabledDates = input<(Date | string | unknown)[] | undefined>();
     /**
      * Days of the week that cannot be selected, 0 for Sunday to 6 for Saturday.
      * @group Props
      */
     readonly disabledDays = input<number[] | undefined>();
     /**
-     * First day of the week, 0 for Sunday to 6 for Saturday. Defaults to the `firstDayOfWeek` of the locale; the week presets follow it.
+     * First day of the week, 0 for Sunday to 6 for Saturday. Defaults to the `firstDayOfWeek` of the translation when the application sets it, otherwise
+     * to the first day of the week of the locale; the week presets follow it.
      * @group Props
      */
     readonly firstDayOfWeek = input<number | undefined, unknown>(undefined, { transform: toTabindex });
+    /**
+     * Locale of the names of the months and the days and of the first day of the week, when the translation does not set them. Defaults to the
+     * locale of the application.
+     * @group Props
+     */
+    readonly locale = input<string | undefined>();
     /**
      * Format of the dates in the input, with the DatePicker tokens such as `dd/mm/yy`. Defaults to the `dateFormat` of the locale.
      * @group Props
@@ -568,7 +582,22 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
     readonly typedText = signal<string | null>(null);
 
     /** The current day, read again each time the panel opens, for the relative presets. */
-    readonly today = signal(new Date());
+    readonly today = signal(this.dates.now());
+
+    /** Names of the months and the days and first day of the week: from the translation when the application sets them, from the locale otherwise. */
+    readonly dateNames = injectDateNames(() => this.locale());
+
+    /** The minDate input as a wall clock date of the display zone. */
+    readonly $minDate = computed(() => this.dates.read(this.minDate()));
+
+    /** The maxDate input as a wall clock date of the display zone. */
+    readonly $maxDate = computed(() => this.dates.read(this.maxDate()));
+
+    /** The disabledDates input as wall clock dates of the display zone. */
+    readonly $disabledDates = computed<Date[] | undefined>(() => {
+        const dates = this.disabledDates();
+        return dates ? (dates.map((date) => this.dates.read(date)).filter((date) => !!date) as Date[]) : undefined;
+    });
 
     private readonly translation = injectTranslation();
 
@@ -582,13 +611,8 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
     });
 
     readonly names = computed<DateRangePickerNames>(() => {
-        this.translation();
-        return {
-            dayNames: this.config.getTranslation(TranslationKeys.DAY_NAMES),
-            dayNamesShort: this.config.getTranslation(TranslationKeys.DAY_NAMES_SHORT),
-            monthNames: this.config.getTranslation(TranslationKeys.MONTH_NAMES),
-            monthNamesShort: this.config.getTranslation(TranslationKeys.MONTH_NAMES_SHORT)
-        };
+        const { dayNames, dayNamesShort, monthNames, monthNamesShort } = this.dateNames();
+        return { dayNames, dayNamesShort, monthNames, monthNamesShort };
     });
 
     readonly $dateFormat = computed(() => {
@@ -597,8 +621,7 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
     });
 
     readonly $firstDayOfWeek = computed<number>(() => {
-        this.translation();
-        const value = this.firstDayOfWeek() ?? this.config.getTranslation(TranslationKeys.FIRST_DAY_OF_WEEK);
+        const value = this.firstDayOfWeek() ?? this.dateNames().firstDayOfWeek;
         return Number.isInteger(Number(value)) ? ((Number(value) % 7) + 7) % 7 : 0;
     });
 
@@ -612,7 +635,14 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
         const presets = this.presets() ?? DATE_RANGE_DEFAULT_PRESETS;
         if (!presets.length) return [];
         const labels = this.mergedLabels();
-        const options: DateRangePickerPresetOption[] = datePresetOptions(presets, { labels, today: this.today(), firstDayOfWeek: this.$firstDayOfWeek(), minDate: this.minDate(), maxDate: this.maxDate() });
+        const options: DateRangePickerPresetOption[] = datePresetOptions(presets, {
+            labels,
+            today: this.today(),
+            firstDayOfWeek: this.$firstDayOfWeek(),
+            minDate: this.$minDate(),
+            maxDate: this.$maxDate(),
+            readDate: (value) => this.dates.read(value)
+        });
         if (options.length && this.showCustomPreset()) {
             options.push({ key: CUSTOM_KEY, label: labels.custom, range: null, disabled: false, custom: true });
         }
@@ -669,7 +699,7 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
         if (this.inline() || this.$disabled()) return;
         if (!this.overlayVisible()) {
             this.focusOnEnter = focusPanel;
-            this.today.set(new Date());
+            this.today.set(this.dates.now());
             this.draft.set(this.range() ? [...this.range()!] : null);
             this.focusedPresetIndex.set(this.initialPresetIndex());
             this.overlayVisible.set(true);
@@ -816,7 +846,7 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
             this.draft.set(range);
             this.syncCalendar(range);
             this.updateValue(range);
-            this.onRangeSelect.emit({ originalEvent: event, value: range, source: 'input', preset: this.presetOf(range) });
+            this.onRangeSelect.emit({ originalEvent: event, value: this.dates.writeValue(range), source: 'input', preset: this.presetOf(range) });
         }
     }
 
@@ -915,7 +945,7 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
             const range: DateRange = [start, end];
             this.updateValue(range);
             this.announce(format(this.labelOf('rangeSelectedMessage'), this.speak(start), this.speak(end)));
-            this.onRangeSelect.emit({ value: range, source: 'calendar', preset: this.presetOf(range) });
+            this.onRangeSelect.emit({ value: this.dates.writeValue(range), source: 'calendar', preset: this.presetOf(range) });
             if (this.hideOnRangeSelect() && !this.showTime()) {
                 this.hide(true);
             }
@@ -927,7 +957,8 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
     /******************** Forms ********************/
 
     writeControlValue(value: any, setModelValue: (value: any) => void): void {
-        const range = dateRangeFrom(value);
+        // the range holds wall clock dates of the display zone, read from the values of the model by the DateAdapter
+        const range = dateRangeFrom(value, (date) => this.dates.read(date));
         this.range.set(range);
         this.typedText.set(null);
         this.draft.set(range);
@@ -967,14 +998,15 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
         this.syncCalendar(range);
         this.updateValue(range);
         this.announce(format(this.labelOf('presetSelectedMessage'), this.speak(range[0]), this.speak(range[1]), preset.label));
-        this.onRangeSelect.emit({ originalEvent: event, value: range, source: 'preset', preset });
+        this.onRangeSelect.emit({ originalEvent: event, value: this.dates.writeValue(range), source: 'preset', preset });
         if (this.hideOnRangeSelect()) this.hide(true);
     }
 
     private updateValue(range: DateRange | null) {
         this.range.set(range);
-        this.writeModelValue(range);
-        this.onModelChange(range);
+        const modelValue = range ? this.dates.writeValue(range) : null;
+        this.writeModelValue(modelValue);
+        this.onModelChange(modelValue);
     }
 
     private presetOf(range: DateRange): DateRangePickerPresetOption | undefined {
@@ -1053,12 +1085,12 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
 
     private isSelectable(date: Date): boolean {
         const day = dateRangeStartOfDay(date).getTime();
-        const min = this.minDate();
-        const max = this.maxDate();
+        const min = this.$minDate();
+        const max = this.$maxDate();
         if (min && day < dateRangeStartOfDay(min).getTime()) return false;
         if (max && day > dateRangeStartOfDay(max).getTime()) return false;
         if (this.disabledDays()?.includes(date.getDay())) return false;
-        return !this.disabledDates()?.some((disabled) => dateRangeStartOfDay(disabled).getTime() === day);
+        return !this.$disabledDates()?.some((disabled) => dateRangeStartOfDay(disabled).getTime() === day);
     }
 
     private formatDateTime(date: Date): string {

@@ -51,15 +51,23 @@ export function provideFormFieldMessages(messages: FormFieldMessages | (() => Fo
 }
 
 /**
- * Replaces the `{name}` placeholders of a text. Dates are formatted for the locale of the browser.
+ * Formats the dates of the messages, such as the one of a `mindate` error.
  */
-export function interpolate(text: string, params: Record<string, unknown>): string {
+export type FormFieldDateFormatter = (date: Date) => string;
+
+/**
+ * Replaces the `{name}` placeholders of a text. Dates are formatted by `formatDate`, by default for the locale of the browser.
+ */
+export function interpolate(text: string, params: Record<string, unknown>, formatDate?: FormFieldDateFormatter): string {
     return text.replace(/\{(\w+)\}/g, (match, name: string) => {
         if (!(name in params) || params[name] === undefined || params[name] === null) {
             return match;
         }
         const value = params[name];
-        return value instanceof Date ? value.toLocaleDateString() : value instanceof RegExp ? value.source : String(value);
+        if (value instanceof Date) {
+            return formatDate ? formatDate(value) : value.toLocaleDateString();
+        }
+        return value instanceof RegExp ? value.source : String(value);
     });
 }
 
@@ -76,9 +84,9 @@ export function lookupMessage(messages: Record<string, FormFieldMessage> | null 
 /**
  * Turns a message into a text.
  */
-export function renderMessage(message: FormFieldMessage, context: FormFieldErrorContext): string {
+export function renderMessage(message: FormFieldMessage, context: FormFieldErrorContext, formatDate?: FormFieldDateFormatter): string {
     const text = typeof message === 'function' ? message(context) : message;
-    return interpolate(text ?? '', { label: context.label, ...context.params });
+    return interpolate(text ?? '', { label: context.label, ...context.params }, formatDate);
 }
 
 /** Properties of a Signal Forms error that are not parameters. */
@@ -141,14 +149,19 @@ export function readSignalErrors(errors: readonly { kind: string; message?: stri
 /**
  * Resolves the message of an error, by order of precedence: the `errorMessages` of the field, the text given by the validator, the provided messages, the translation, the English defaults.
  */
-export function resolveError(raw: RawFormFieldError, sources: { field?: FormFieldMessages | null; provided?: FormFieldMessages | null; translation?: Record<string, string> | null }, label: string | undefined): FormFieldErrorItem {
+export function resolveError(
+    raw: RawFormFieldError,
+    sources: { field?: FormFieldMessages | null; provided?: FormFieldMessages | null; translation?: Record<string, string> | null },
+    label: string | undefined,
+    formatDate?: FormFieldDateFormatter
+): FormFieldErrorItem {
     const context: FormFieldErrorContext = { key: raw.key, params: raw.params, label };
     const fieldMessage = lookupMessage(sources.field, raw.key);
     let message: string;
     if (fieldMessage !== undefined) {
-        message = renderMessage(fieldMessage, context);
+        message = renderMessage(fieldMessage, context, formatDate);
     } else if (raw.message) {
-        message = interpolate(raw.message, { label, ...raw.params });
+        message = interpolate(raw.message, { label, ...raw.params }, formatDate);
     } else {
         const fallback =
             lookupMessage(sources.provided, raw.key) ??
@@ -157,7 +170,7 @@ export function resolveError(raw: RawFormFieldError, sources: { field?: FormFiel
             lookupMessage(sources.provided, 'invalid') ??
             lookupMessage(sources.translation, 'invalid') ??
             FORMFIELD_DEFAULT_MESSAGES['invalid'];
-        message = renderMessage(fallback, context);
+        message = renderMessage(fallback, context, formatDate);
     }
     return { key: raw.key, message, params: raw.params };
 }

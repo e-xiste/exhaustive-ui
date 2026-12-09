@@ -27,6 +27,7 @@ import { FormField as SignalFormField } from '@angular/forms/signals';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { BaseStyle } from '@exhaustive-ui/core/base';
+import { DateAdapter } from '@exhaustive-ui/core/date';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { FloatLabelStyle } from '@exhaustive-ui/core/floatlabel';
@@ -48,7 +49,7 @@ import type {
 } from '@exhaustive-ui/core/types/formfield';
 import { uuid } from '@exhaustive-ui/utils';
 import { Subscription } from 'rxjs';
-import { FORM_FIELD_MESSAGES, FORMFIELD_DEFAULT_LABELS, RawFormFieldError, readControlErrors, readSignalErrors, resolveError } from './messages';
+import { FORM_FIELD_MESSAGES, FORMFIELD_DEFAULT_LABELS, FormFieldDateFormatter, RawFormFieldError, readControlErrors, readSignalErrors, resolveError } from './messages';
 import { FormFieldStyle } from './style/formfieldstyle';
 
 /**
@@ -325,6 +326,14 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
     private readonly translation = injectTranslation();
 
     private readonly locale = injectLocale();
+
+    private readonly dateAdapter = inject(DateAdapter);
+
+    /** Formats the dates of the error messages, such as the minimum date of a `mindate` error, in the display zone of the DateAdapter and the locale. */
+    private readonly formatDate: FormFieldDateFormatter = (date) => {
+        const value = this.dateAdapter.deserialize(date);
+        return value === null ? date.toLocaleDateString() : this.dateAdapter.format(value, { year: 'numeric', month: 'numeric', day: 'numeric' }, this.locale());
+    };
 
     constructor() {
         super();
@@ -666,7 +675,7 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
         if (this.showControlErrors()) {
             const sources = { field: this.errorMessages(), provided: this.providedMessages, translation: this.translation()?.formErrors };
             for (const raw of this.controlStatus().errors) {
-                list.push(resolveError(raw, sources, label));
+                list.push(resolveError(raw, sources, label, this.formatDate));
             }
         }
         return this.showAllErrors() ? list : list.slice(0, 1);

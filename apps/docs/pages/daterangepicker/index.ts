@@ -18,6 +18,7 @@ import { SizesDoc } from '@/doc/daterangepicker/sizes-doc';
 import { TemplateDoc } from '@/doc/daterangepicker/template-doc';
 import { TemplateDrivenFormsDoc } from '@/doc/daterangepicker/templatedrivenforms-doc';
 import { TimeDoc } from '@/doc/daterangepicker/time-doc';
+import { TimeZonesDoc } from '@/doc/daterangepicker/timezones-doc';
 import { PTComponent } from '@/doc/daterangepicker/pt/PTComponent';
 import { Component } from '@angular/core';
 import { AppDoc } from '@/components/doc/app.doc';
@@ -49,6 +50,7 @@ export class DateRangePickerDemo {
         { id: 'inline', label: 'Inline', component: InlineDoc },
         { id: 'template', label: 'Template', component: TemplateDoc },
         { id: 'labels', label: 'Labels and Locale', component: LabelsDoc },
+        { id: 'timezones', label: 'Dates and time zones', component: TimeZonesDoc },
         { id: 'clear', label: 'Clear', component: ClearDoc },
         { id: 'sizes', label: 'Sizes', component: SizesDoc },
         { id: 'filled', label: 'Filled', component: FilledDoc },

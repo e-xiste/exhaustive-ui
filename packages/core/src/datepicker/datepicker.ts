@@ -28,9 +28,10 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MotionEvent, MotionOptions } from '@exhaustive-ui/motion';
 import { absolutePosition, addClass, addStyle, appendChild, find, findSingle, getFocusableElements, getIndex, getOuterWidth, hasClass, isDate, isNotEmpty, isTouchDevice, relativePosition, setAttribute, uuid } from '@exhaustive-ui/utils';
-import { DatePresetsTranslation, OverlayService, PrimeTemplate, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { DatePresetsTranslation, OverlayService, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { DateAdapter, injectDateNames } from '@exhaustive-ui/core/date';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Button } from '@exhaustive-ui/core/button';
@@ -64,6 +65,7 @@ import {
 } from '@exhaustive-ui/core/types/datepicker';
 import { ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { Subscription } from 'rxjs';
+import { DatePickerDates } from './datepicker.dates';
 import { DATE_PRESETS_DEFAULT_TRANSLATION, dateRangeEquals, datePresetOptions, dateRangeSplit } from './datepicker.presets';
 import { DatePickerStyle } from './style/datepickerstyle';
 
@@ -937,20 +939,20 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
      */
     tabindex = input<number | undefined, unknown>(undefined, { transform: numberAttribute });
     /**
-     * The minimum selectable date.
+     * The minimum selectable date: a `Date`, an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter.
      * @group Props
      */
-    minDate = input<Date | undefined | null>();
+    minDate = input<Date | string | unknown | undefined | null>();
     /**
-     * The maximum selectable date.
+     * The maximum selectable date: a `Date`, an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter.
      * @group Props
      */
-    maxDate = input<Date | undefined | null>();
+    maxDate = input<Date | string | unknown | undefined | null>();
     /**
-     * Array with dates that should be disabled (not selectable).
+     * Array with dates that should be disabled (not selectable). Each one is a `Date`, an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter.
      * @group Props
      */
-    disabledDates = input<Date[]>();
+    disabledDates = input<(Date | string | unknown)[]>();
     /**
      * Array with weekday numbers that should be disabled (not selectable).
      * @group Props
@@ -972,7 +974,8 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
      */
     numberOfMonths = input<number>(1);
     /**
-     * Defines the first of the week for various date calculations.
+     * Defines the first of the week for various date calculations, 0 for Sunday to 6 for Saturday. Defaults to the `firstDayOfWeek` of the translation
+     * when the application sets it, otherwise to the first day of the week of the locale.
      * @group Props
      */
     firstDayOfWeek = input<number>();
@@ -982,10 +985,16 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
      */
     view = input<DatePickerTypeView>('date');
     /**
-     * Set the date to highlight on first opening if the field is blank.
+     * Set the date to highlight on first opening if the field is blank: a `Date`, an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter.
      * @group Props
      */
-    defaultDate = input<Date | null>();
+    defaultDate = input<Date | string | unknown | null>();
+    /**
+     * Locale of the names of the months and the days and of the first day of the week, when the translation does not set them. Defaults to the
+     * locale of the application.
+     * @group Props
+     */
+    locale = input<string | undefined>();
     /**
      * Target element to attach the overlay, valid values are "body" or a local ng-template variable of another element (note: use binding with brackets for template variables, e.g. [appendTo]="mydiv" for a div element having #mydiv as variable name).
      * @defaultValue 'self'
@@ -1029,10 +1038,11 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     readonly onClose = output<HTMLElement>();
     /**
      * Callback to invoke on date select.
-     * @param {Date} date - date value.
+     * @param {Date} date - date value: a `Date` with the default DateAdapter, otherwise the value type of the DateAdapter (an array in the time picker
+     * of the range and multiple modes).
      * @group Emits
      */
-    readonly onSelect = output<Date>();
+    readonly onSelect = output<any>();
     /**
      * Callback to invoke when input field cleared.
      * @group Emits
@@ -1046,10 +1056,10 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     readonly onInput = output<any>();
     /**
      * Callback to invoke when today button is clicked.
-     * @param {Date} date - today as a date instance.
+     * @param {Date} date - today as a date instance with the default DateAdapter, otherwise the value type of the DateAdapter.
      * @group Emits
      */
-    readonly onTodayClick = output<Date>();
+    readonly onTodayClick = output<any>();
     /**
      * Callback to invoke when clear button is clicked.
      * @param {Event} event - browser event.
@@ -1092,6 +1102,27 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     contentViewChild = viewChild<ElementRef>('contentWrapper');
 
     _componentStyle = inject(DatePickerStyle);
+
+    /** Reads the values of the model and of the date inputs, and writes the picked dates, through the DateAdapter. */
+    readonly dates = new DatePickerDates(inject(DateAdapter));
+
+    /** Names of the months and the days and first day of the week: from the translation when the application sets them, from the locale otherwise. */
+    readonly dateNames = injectDateNames(() => this.locale());
+
+    /** The minDate input as a wall clock date of the display zone. */
+    readonly $minDate = computed(() => this.dates.read(this.minDate()));
+
+    /** The maxDate input as a wall clock date of the display zone. */
+    readonly $maxDate = computed(() => this.dates.read(this.maxDate()));
+
+    /** The disabledDates input as wall clock dates of the display zone. */
+    readonly $disabledDates = computed<Date[] | undefined>(() => {
+        const dates = this.disabledDates();
+        return dates ? (dates.map((date) => this.dates.read(date)).filter((date) => !!date) as Date[]) : undefined;
+    });
+
+    /** The defaultDate input as a wall clock date of the display zone. */
+    readonly $defaultDate = computed(() => this.dates.read(this.defaultDate()));
 
     value = signal<any>(undefined);
 
@@ -1363,7 +1394,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     private readonly presetTranslationChange = toSignal(this.config.translationObserver, { initialValue: null });
 
     /** The current day of the relative presets, read again each time the panel opens. */
-    readonly presetToday = signal(new Date());
+    readonly presetToday = signal(this.dates.now());
 
     readonly presetListFocused = signal(false);
 
@@ -1382,13 +1413,14 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         const presets = this.presets();
         if (!presets?.length || !this.isRangeSelection()) return [];
         this.presetTranslationChange();
-        const firstDayOfWeek = Number(this.firstDayOfWeek() || this.config.getTranslation(TranslationKeys.FIRST_DAY_OF_WEEK) || 0);
+        const firstDayOfWeek = Number(this.getFirstDateOfWeek() || 0);
         return datePresetOptions(presets, {
             labels: this.presetLabels(),
             today: this.presetToday(),
             firstDayOfWeek: Number.isInteger(firstDayOfWeek) ? firstDayOfWeek : 0,
-            minDate: this.minDate(),
-            maxDate: this.maxDate()
+            minDate: this.$minDate(),
+            maxDate: this.$maxDate(),
+            readDate: (value) => this.dates.read(value)
         });
     });
 
@@ -1515,8 +1547,8 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         const message = this.presetLabel('presetSelectedMessage').split('{0}').join(speak(range[0])).split('{1}').join(speak(range[1])).split('{2}').join(preset.label);
         // A repeated message is changed slightly so that screen readers read it again.
         this.presetAnnouncement.set(message === this.presetAnnouncement() ? message + ' ' : message);
-        this.onSelect.emit(range[1]);
-        this.onPresetSelect.emit({ originalEvent: event, preset, value: range });
+        this.onSelect.emit(this.dates.write(range[1]));
+        this.onPresetSelect.emit({ originalEvent: event, preset, value: this.dates.writeValue(range) });
         if (!this.inline() && this.hideOnDateTimeSelect()) {
             this.hideOverlay();
             if (this.mask()) this.disableModality();
@@ -1575,9 +1607,9 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
 
         let restrictionsBound = false;
         effect(() => {
-            this.minDate();
-            this.maxDate();
-            this.disabledDates();
+            this.$minDate();
+            this.$maxDate();
+            this.$disabledDates();
             this.disabledDays();
 
             if (restrictionsBound) {
@@ -1597,7 +1629,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             if (showTimeBound || showTime !== undefined) {
                 untracked(() => {
                     if (this.currentHour() === undefined) {
-                        this.initTime(this.value() || new Date());
+                        this.initTime(this.value() || this.dates.now());
                     }
                     this.updateInputfield();
                 });
@@ -1629,13 +1661,29 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             firstDayOfWeekBound = true;
         });
 
+        // the names and the first day of the week follow the locale and the translation
+        let dateNamesBound = false;
+        effect(() => {
+            this.dateNames();
+
+            if (dateNamesBound) {
+                untracked(() => {
+                    this.createWeekDays();
+                    if (this.currentMonth() != null && this.currentYear()) {
+                        this.createMonths(this.currentMonth(), this.currentYear());
+                    }
+                });
+            }
+            dateNamesBound = true;
+        });
+
         let defaultDateBound = false;
         effect(() => {
-            const defaultDate = this.defaultDate();
+            const defaultDate = this.$defaultDate();
 
             if (defaultDateBound) {
                 untracked(() => {
-                    const date = defaultDate || new Date();
+                    const date = defaultDate || this.dates.now();
                     this.currentMonth.set(date.getMonth());
                     this.currentYear.set(date.getFullYear());
                     this.initTime(date);
@@ -1684,7 +1732,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     }
 
     onInit() {
-        const date = this.defaultDate() || new Date();
+        const date = this.$defaultDate() || this.dates.now();
         this.createResponsiveStyle();
         this.currentMonth.set(date.getMonth());
         this.currentYear.set(date.getFullYear());
@@ -1723,7 +1771,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     createWeekDays() {
         const weekDays: string[] = [];
         let dayIndex = this.getFirstDateOfWeek();
-        let dayLabels = this.getTranslation(TranslationKeys.DAY_NAMES_MIN);
+        let dayLabels = this.dateNames().dayNamesMin;
         for (let i = 0; i < 7; i++) {
             weekDays.push(dayLabels[dayIndex]);
             dayIndex = dayIndex == 6 ? 0 : ++dayIndex;
@@ -1734,7 +1782,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     monthPickerValues() {
         let monthPickerValues: any[] = [];
         for (let i = 0; i <= 11; i++) {
-            monthPickerValues.push(this.config.getTranslation('monthNamesShort')[i]);
+            monthPickerValues.push(this.dateNames().monthNamesShort[i]);
         }
 
         return monthPickerValues;
@@ -1785,7 +1833,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         let daysLength = this.getDaysCountInMonth(month, year);
         let prevMonthDaysLength = this.getDaysCountInPrevMonth(month, year);
         let dayNo = 1;
-        let today = new Date();
+        let today = this.dates.now();
         let weekNumbers = [];
         let monthRows = Math.ceil((daysLength + firstDay) / 7);
 
@@ -2161,15 +2209,15 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             date.setSeconds(<number>this.currentSecond());
         }
 
-        if (this.minDate() && this.minDate()! > date) {
-            date = this.minDate()!;
+        if (this.$minDate() && this.$minDate()! > date) {
+            date = this.$minDate()!;
             this.setCurrentHourPM(date.getHours());
             this.currentMinute.set(date.getMinutes());
             this.currentSecond.set(date.getSeconds());
         }
 
-        if (this.maxDate() && this.maxDate()! < date) {
-            date = this.maxDate()!;
+        if (this.$maxDate() && this.$maxDate()! < date) {
+            date = this.$maxDate()!;
             this.setCurrentHourPM(date.getHours());
             this.currentMinute.set(date.getMinutes());
             this.currentSecond.set(date.getSeconds());
@@ -2197,15 +2245,17 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             }
         }
 
-        this.onSelect.emit(date);
+        this.onSelect.emit(this.dates.write(date));
     }
 
     updateModel(value: any) {
         this.value.set(value);
 
         if (this.dataType() == 'date') {
-            this.writeModelValue(this.value());
-            this.onModelChange(this.value());
+            // the internal value holds wall clock dates of the display zone: the model gets the values of the DateAdapter
+            const modelValue = this.dates.writeValue(this.value());
+            this.writeModelValue(modelValue);
+            this.onModelChange(modelValue);
         } else if (this.dataType() == 'string') {
             if (this.isSingleSelection()) {
                 this.onModelChange(this.formatDateTime(this.value()));
@@ -2398,35 +2448,35 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             return false;
         }
 
-        if (this.minDate()) {
-            if (this.minDate()!.getFullYear() > year) {
+        if (this.$minDate()) {
+            if (this.$minDate()!.getFullYear() > year) {
                 validMin = false;
-            } else if (this.minDate()!.getFullYear() === year && this.currentView() != 'year') {
-                if (this.minDate()!.getMonth() > month) {
+            } else if (this.$minDate()!.getFullYear() === year && this.currentView() != 'year') {
+                if (this.$minDate()!.getMonth() > month) {
                     validMin = false;
-                } else if (this.minDate()!.getMonth() === month) {
-                    if (this.minDate()!.getDate() > day) {
+                } else if (this.$minDate()!.getMonth() === month) {
+                    if (this.$minDate()!.getDate() > day) {
                         validMin = false;
                     }
                 }
             }
         }
 
-        if (this.maxDate()) {
-            if (this.maxDate()!.getFullYear() < year) {
+        if (this.$maxDate()) {
+            if (this.$maxDate()!.getFullYear() < year) {
                 validMax = false;
-            } else if (this.maxDate()!.getFullYear() === year) {
-                if (this.maxDate()!.getMonth() < month) {
+            } else if (this.$maxDate()!.getFullYear() === year) {
+                if (this.$maxDate()!.getMonth() < month) {
                     validMax = false;
-                } else if (this.maxDate()!.getMonth() === month) {
-                    if (this.maxDate()!.getDate() < day) {
+                } else if (this.$maxDate()!.getMonth() === month) {
+                    if (this.$maxDate()!.getDate() < day) {
                         validMax = false;
                     }
                 }
             }
         }
 
-        if (this.disabledDates()) {
+        if (this.$disabledDates()) {
             validDate = !this.isDateDisabled(day, month, year);
         }
 
@@ -2438,8 +2488,8 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     }
 
     isDateDisabled(day: number, month: number, year: number): boolean {
-        if (this.disabledDates()) {
-            for (let disabledDate of this.disabledDates()!) {
+        if (this.$disabledDates()) {
+            for (let disabledDate of this.$disabledDates()!) {
                 if (disabledDate.getFullYear() === year && disabledDate.getMonth() === month && disabledDate.getDate() === day) {
                     return true;
                 }
@@ -2511,7 +2561,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     }
 
     getMonthName(index: number) {
-        return this.config.getTranslation('monthNames')[index];
+        return this.dateNames().monthNames[index];
     }
 
     getYear(month: any) {
@@ -3155,7 +3205,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
 
         if (isMultiValue) {
             if (!this.value()) {
-                this.value.set([new Date(), new Date()]);
+                this.value.set([this.dates.now(), this.dates.now()]);
             }
             if (isRange) {
                 value = this.value()[1] || this.value()[0];
@@ -3165,16 +3215,16 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             }
         }
         // without a value, updateTime builds the new value on today's date
-        const valueDateString = (value && isDate(value) ? value : new Date()).toDateString();
-        let isMinDate = this.minDate() && valueDateString && this.minDate()!.toDateString() === valueDateString;
-        let isMaxDate = this.maxDate() && valueDateString && this.maxDate()!.toDateString() === valueDateString;
+        const valueDateString = (value && isDate(value) ? value : this.dates.now()).toDateString();
+        let isMinDate = this.$minDate() && valueDateString && this.$minDate()!.toDateString() === valueDateString;
+        let isMaxDate = this.$maxDate() && valueDateString && this.$maxDate()!.toDateString() === valueDateString;
 
         if (isMinDate) {
-            minHoursExceeds12 = this.minDate()!.getHours() >= 12;
+            minHoursExceeds12 = this.$minDate()!.getHours() >= 12;
         }
 
-        const minDate = this.minDate()!;
-        const maxDate = this.maxDate()!;
+        const minDate = this.$minDate()!;
+        const maxDate = this.$maxDate()!;
         // Clamp to the first field that crosses the bound, then pin the smaller fields to the bound too
         if (isMinDate && minHoursExceeds12 && minDate.getHours() > convertedHour && convertedHour !== 12) {
             this.setCurrentHourPM(minDate.getHours());
@@ -3221,8 +3271,8 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     toggleAMPMIfNotMinDate(newPM: boolean) {
         let value = this.value();
         const valueDateString = value && isDate(value) ? value.toDateString() : null;
-        let isMinDate = this.minDate() && valueDateString && this.minDate()!.toDateString() === valueDateString;
-        if (isMinDate && this.minDate()!.getHours() >= 12) {
+        let isMinDate = this.$minDate() && valueDateString && this.$minDate()!.toDateString() === valueDateString;
+        if (isMinDate && this.$minDate()!.getHours() >= 12) {
             this.pm.set(true);
         } else {
             this.pm.set(newPM);
@@ -3355,8 +3405,8 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             value = this.value()[this.value().length - 1];
         }
         // without a value, the time applies to the day the panel shows on opening: defaultDate when given, today otherwise
-        const defaultDate = this.defaultDate();
-        value = value && isDate(value) ? new Date(value.getTime()) : defaultDate && isDate(defaultDate) ? new Date(defaultDate.getTime()) : new Date();
+        const defaultDate = this.$defaultDate();
+        value = value && isDate(value) ? new Date(value.getTime()) : defaultDate && isDate(defaultDate) ? new Date(defaultDate.getTime()) : this.dates.now();
 
         if (this.hourFormat() == '12') {
             if (this.currentHour() === 12) value.setHours(this.pm() ? 12 : 0);
@@ -3377,7 +3427,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         }
 
         this.updateModel(value);
-        this.onSelect.emit(value);
+        this.onSelect.emit(this.dates.writeValue(value));
         this.updateInputfield();
     }
 
@@ -3401,7 +3451,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             let value: any = this.parseValueFromString(val);
             if (this.isValidSelection(value)) {
                 // a typed minDate/maxDate day is selectable but parses at 00:00: keep it within the bounds, as selectDate does
-                const constrain = (date: Date) => (this.minDate() && this.minDate()! > date ? new Date(this.minDate()!) : this.maxDate() && this.maxDate()! < date ? new Date(this.maxDate()!) : date);
+                const constrain = (date: Date) => (this.$minDate() && this.$minDate()! > date ? new Date(this.$minDate()!) : this.$maxDate() && this.$maxDate()! < date ? new Date(this.$maxDate()!) : date);
                 value = Array.isArray(value) ? value.map((date) => date && constrain(date)) : constrain(value);
                 this.updateModel(value);
                 this.updateUI();
@@ -3461,7 +3511,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         let parts: string[] = text.split(' ');
 
         if (this.timeOnly()) {
-            date = new Date();
+            date = this.dates.now();
             this.populateTime(date, parts[0], parts[1]);
         } else {
             const dateFormat = this.getDateFormat();
@@ -3501,7 +3551,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             propValue = propValue.length === 2 ? propValue[1] : propValue[0];
         }
 
-        let val = this.defaultDate() && this.isValidDate(this.defaultDate()) && !this.value() ? this.defaultDate() : propValue && this.isValidDate(propValue) ? propValue : new Date();
+        let val = this.$defaultDate() && this.isValidDate(this.$defaultDate()) && !this.value() ? this.$defaultDate() : propValue && this.isValidDate(propValue) ? propValue : this.dates.now();
 
         this.currentMonth.set(val.getMonth());
         this.currentYear.set(val.getFullYear());
@@ -3516,7 +3566,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
 
     showOverlay() {
         if (!this.overlayVisible()) {
-            this.presetToday.set(new Date());
+            this.presetToday.set(this.dates.now());
             this.focusedPresetIndex.set(-1);
             this.updateUI();
 
@@ -3701,7 +3751,9 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     }
 
     getFirstDateOfWeek() {
-        return this.firstDayOfWeek() || this.getTranslation(TranslationKeys.FIRST_DAY_OF_WEEK);
+        // the input wins when it is set, otherwise the translation of the application, otherwise the locale
+        const own = this.firstDayOfWeek() as unknown;
+        return own !== undefined && own !== null && own !== '' ? (own as number) : this.dateNames().firstDayOfWeek;
     }
 
     // Ported from jquery-ui datepicker formatDate
@@ -3747,7 +3799,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
                             formattedDate += formatNumber('d', date.getDate(), 2);
                             break;
                         case 'D':
-                            formattedDate += formatName('D', date.getDay(), this.getTranslation(TranslationKeys.DAY_NAMES_SHORT), this.getTranslation(TranslationKeys.DAY_NAMES));
+                            formattedDate += formatName('D', date.getDay(), this.dateNames().dayNamesShort, this.dateNames().dayNames);
                             break;
                         case 'o':
                             formattedDate += formatNumber('o', Math.round((new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime() - new Date(date.getFullYear(), 0, 0).getTime()) / 86400000), 3);
@@ -3756,7 +3808,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
                             formattedDate += formatNumber('m', date.getMonth() + 1, 2);
                             break;
                         case 'M':
-                            formattedDate += formatName('M', date.getMonth(), this.getTranslation(TranslationKeys.MONTH_NAMES_SHORT), this.getTranslation(TranslationKeys.MONTH_NAMES));
+                            formattedDate += formatName('M', date.getMonth(), this.dateNames().monthNamesShort, this.dateNames().monthNames);
                             break;
                         case 'y':
                             formattedDate += lookAhead('y') ? date.getFullYear() : (date.getFullYear() % 100 < 10 ? '0' : '') + (date.getFullYear() % 100);
@@ -3859,7 +3911,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             dim,
             extra,
             iValue = 0,
-            shortYearCutoff = typeof this.shortYearCutoff() !== 'string' ? this.shortYearCutoff() : (new Date().getFullYear() % 100) + parseInt(this.shortYearCutoff(), 10),
+            shortYearCutoff = typeof this.shortYearCutoff() !== 'string' ? this.shortYearCutoff() : (this.dates.now().getFullYear() % 100) + parseInt(this.shortYearCutoff(), 10),
             year = -1,
             month = -1,
             day = -1,
@@ -3936,7 +3988,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
                         day = getNumber('d');
                         break;
                     case 'D':
-                        getName('D', this.getTranslation(TranslationKeys.DAY_NAMES_SHORT), this.getTranslation(TranslationKeys.DAY_NAMES));
+                        getName('D', this.dateNames().dayNamesShort, this.dateNames().dayNames);
                         break;
                     case 'o':
                         doy = getNumber('o');
@@ -3945,7 +3997,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
                         month = getNumber('m');
                         break;
                     case 'M':
-                        month = getName('M', this.getTranslation(TranslationKeys.MONTH_NAMES_SHORT), this.getTranslation(TranslationKeys.MONTH_NAMES));
+                        month = getName('M', this.dateNames().monthNamesShort, this.dateNames().monthNames);
                         break;
                     case 'y':
                         year = getNumber('y');
@@ -3983,9 +4035,9 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         }
 
         if (year === -1) {
-            year = new Date().getFullYear();
+            year = this.dates.now().getFullYear();
         } else if (year < 100) {
-            year += new Date().getFullYear() - (new Date().getFullYear() % 100) + (year <= shortYearCutoff ? 0 : -100);
+            year += this.dates.now().getFullYear() - (this.dates.now().getFullYear() % 100) + (year <= shortYearCutoff ? 0 : -100);
         }
 
         if (doy > -1) {
@@ -4027,11 +4079,11 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         if (this.keepInvalid()) {
             return true; // If we are keeping invalid dates, we don't need to check for time constraints
         }
-        return (!this.minDate() || selectedDate >= this.minDate()!) && (!this.maxDate() || selectedDate <= this.maxDate()!);
+        return (!this.$minDate() || selectedDate >= this.$minDate()!) && (!this.$maxDate() || selectedDate <= this.$maxDate()!);
     }
 
     onTodayButtonClick(event: any) {
-        const date: Date = new Date();
+        const date: Date = this.dates.now();
         const dateMeta = {
             day: date.getDate(),
             month: date.getMonth(),
@@ -4050,7 +4102,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
 
         this.createMonths(date.getMonth(), date.getFullYear());
         this.onDateSelect(event, dateMeta);
-        this.onTodayClick.emit(date);
+        this.onTodayClick.emit(this.dates.write(date));
     }
 
     onClearButtonClick(event: any) {
@@ -4209,7 +4261,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
      * Writes the value to the control.
      */
     writeControlValue(value: any): void {
-        this.value.set(value);
+        this.value.set(this.readModelValue(value));
         if (this.value() && typeof this.value() === 'string') {
             try {
                 this.value.set(this.parseValueFromString(this.value()));
@@ -4222,6 +4274,26 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
 
         this.updateInputfield();
         this.updateUI();
+    }
+
+    /**
+     * A value of the model as the internal value: wall clock dates of the display zone. With `dataType: 'date'`, the dates and the ISO 8601 texts are read
+     * by the DateAdapter; other texts are parsed with the date format afterwards, and the `string` data type keeps its texts.
+     */
+    private readModelValue(value: any): any {
+        if (this.dataType() === 'string' || value === null || value === undefined || value === '') return value;
+        const read = (item: any) => {
+            if (item === null || item === undefined || (this.dates.native && item instanceof Date)) return item;
+            if (typeof item === 'string') {
+                const date = this.dates.adapter.deserialize(item);
+                return date === null ? item : this.dates.adapter.toWallClockDate(date);
+            }
+            return this.dates.read(item) ?? item;
+        };
+        if (!Array.isArray(value)) return read(value);
+        const items = value.map(read);
+        // a list of dates kept as they are stays the same array
+        return items.every((item, index) => item === value[index]) ? value : items;
     }
 
     onDestroy() {

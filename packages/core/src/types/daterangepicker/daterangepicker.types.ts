@@ -213,9 +213,9 @@ export interface DateRangePickerSelectEvent {
      */
     originalEvent?: Event;
     /**
-     * The selected range.
+     * The selected range, as written to the model: `Date` objects with the default DateAdapter, otherwise the value type of the DateAdapter.
      */
-    value: DateRange;
+    value: DateRange | any;
     /**
      * Where the range comes from.
      */

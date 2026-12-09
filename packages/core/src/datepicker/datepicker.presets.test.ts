@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import type { DatePickerPresetSelectEvent, DateRangePreset, DateRangePresetKey } from '@exhaustive-ui/core/types/datepicker';
 import { DatePicker } from './datepicker';
 import { dateRangeClamp, dateRangeEquals, dateRangeFrom, datePresetOptions, dateRangePresetRange, dateRangeSplit } from './datepicker.presets';
@@ -439,5 +441,52 @@ describe('DatePicker range typing', () => {
         await type('2026-04-02');
         expect(fixture.componentInstance.value).toEqual([new Date(2026, 3, 2)]);
         fixture.destroy();
+    });
+});
+
+describe('DatePicker presets with a DateAdapter', () => {
+    let fixture: ComponentFixture<PresetsHost>;
+
+    const option = (key: string) => document.querySelector(`.p-datepicker-preset[data-key="${key}"]`) as HTMLLIElement;
+
+    async function pick(providers: any[], key: string) {
+        TestBed.configureTestingModule({ imports: [PresetsHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations(), ...providers] });
+        fixture = TestBed.createComponent(PresetsHost);
+        fixture.componentInstance.presets.set(['today', 'last7Days', { key: 'fixed', label: 'Fixed', range: ['2026-01-01', '2026-01-31'] }]);
+        await settle(fixture);
+        option(key).click();
+        await settle(fixture);
+        return fixture.componentInstance;
+    }
+
+    beforeEach(() => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date('2026-12-09T23:30:00Z'));
+    });
+
+    afterEach(() => {
+        fixture?.destroy();
+        vi.useRealTimers();
+    });
+
+    it('computes today and the last 7 days in the zone of the Luxon adapter', async () => {
+        let host = await pick([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], 'today');
+        expect(host.value).toEqual(['2026-12-09T23:00:00.000Z', '2026-12-09T23:00:00.000Z']);
+        expect(host.presetEvents[0].value).toEqual(['2026-12-09T23:00:00.000Z', '2026-12-09T23:00:00.000Z']);
+        fixture.destroy();
+        TestBed.resetTestingModule();
+
+        host = await pick([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], 'last7Days');
+        expect(host.value).toEqual(['2026-12-03T23:00:00.000Z', '2026-12-09T23:00:00.000Z']);
+    });
+
+    it('computes today in UTC with the native UTC adapter', async () => {
+        const host = await pick([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })], 'today');
+        expect(host.value).toEqual(['2026-12-09T00:00:00.000Z', '2026-12-09T00:00:00.000Z']);
+    });
+
+    it('reads the dates of custom presets with the adapter', async () => {
+        const host = await pick([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], 'fixed');
+        expect(host.value).toEqual(['2025-12-31T23:00:00.000Z', '2026-01-30T23:00:00.000Z']);
     });
 });

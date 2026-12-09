@@ -10,7 +10,9 @@ import type { DatePickerMonthChangeEvent, DatePickerYearChangeEvent } from '@exh
 import { DatePicker } from './datepicker';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { SharedModule } from '@exhaustive-ui/core/api';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import Aura from '@exhaustive-ui/themes/aura';
 import { provideServerRendering, renderApplication } from '@angular/platform-server';
 import { FloatLabel } from '@exhaustive-ui/core/floatlabel';
@@ -3480,5 +3482,261 @@ describe('IconData icons', () => {
         expect(span.classList.contains('pi-check')).toBe(true);
 
         expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
+    });
+});
+
+describe('DatePicker with a DateAdapter', () => {
+    @Component({
+        changeDetection: ChangeDetectionStrategy.OnPush,
+        imports: [DatePicker, ReactiveFormsModule],
+        template: `<p-datepicker
+            [formControl]="control"
+            [inline]="inline()"
+            [showTime]="showTime()"
+            [showButtonBar]="true"
+            [selectionMode]="selectionMode()"
+            [dataType]="dataType()"
+            [minDate]="minDate()"
+            [maxDate]="maxDate()"
+            [disabledDates]="disabledDates()"
+            [defaultDate]="defaultDate()"
+            [locale]="locale()"
+            [firstDayOfWeek]="firstDayOfWeek()"
+            (onSelect)="selected.push($event)"
+            (onTodayClick)="todayClicks.push($event)"
+        />`
+    })
+    class AdapterHost {
+        control = new FormControl<any>(null);
+        inline = signal(true);
+        showTime = signal(false);
+        selectionMode = signal<'single' | 'multiple' | 'range'>('single');
+        dataType = signal('date');
+        minDate = signal<unknown>(undefined);
+        maxDate = signal<unknown>(undefined);
+        disabledDates = signal<unknown[] | undefined>(undefined);
+        defaultDate = signal<unknown>(null);
+        locale = signal<string | undefined>(undefined);
+        firstDayOfWeek = signal<number | undefined>(undefined);
+        selected: unknown[] = [];
+        todayClicks: unknown[] = [];
+    }
+
+    const PARIS = provideLuxonDateAdapter({ zone: 'Europe/Paris' });
+    const UTC_ISO = provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' });
+
+    async function create(providers: unknown[], init: (host: AdapterHost) => void = () => {}, value?: unknown) {
+        TestBed.configureTestingModule({ imports: [AdapterHost], providers: [provideZonelessChangeDetection(), provideNoopAnimations(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(AdapterHost);
+        init(fixture.componentInstance);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        if (value !== undefined) {
+            fixture.componentInstance.control.setValue(value);
+            fixture.detectChanges();
+            await fixture.whenStable();
+        }
+        return fixture;
+    }
+
+    const picker = (fixture: ComponentFixture<AdapterHost>) => fixture.debugElement.query(By.directive(DatePicker)).componentInstance as DatePicker;
+    const inputText = (fixture: ComponentFixture<AdapterHost>) => picker(fixture).inputFieldValue();
+    const days = (fixture: ComponentFixture<AdapterHost>) => Array.from(fixture.nativeElement.querySelectorAll('td.p-datepicker-day-cell:not(.p-datepicker-other-month)')) as HTMLElement[];
+    const dayCell = (fixture: ComponentFixture<AdapterHost>, day: number) => days(fixture).find((cell) => parseInt(cell.textContent!.trim(), 10) === day)!;
+    const isDisabled = (fixture: ComponentFixture<AdapterHost>, day: number) => dayCell(fixture, day).querySelector('span')!.classList.contains('p-disabled');
+    const selectedDays = (fixture: ComponentFixture<AdapterHost>) =>
+        days(fixture)
+            .filter((cell) => cell.querySelector('span.p-datepicker-day-selected, span.p-datepicker-day-selected-range'))
+            .map((cell) => parseInt(cell.textContent!.trim(), 10));
+    const weekDays = (fixture: ComponentFixture<AdapterHost>) => Array.from(fixture.nativeElement.querySelectorAll('.p-datepicker-weekday')).map((day: any) => day.textContent.trim());
+    const monthTitle = (fixture: ComponentFixture<AdapterHost>) => fixture.nativeElement.querySelector('.p-datepicker-select-month').textContent.trim();
+    async function clickDay(fixture: ComponentFixture<AdapterHost>, day: number) {
+        dayCell(fixture, day).querySelector('span')!.click();
+        fixture.detectChanges();
+        await fixture.whenStable();
+    }
+
+    afterEach(() => vi.useRealTimers());
+
+    it('keeps the Date values of the model with the default adapter', async () => {
+        const value = new Date(2026, 11, 9, 10, 30);
+        const fixture = await create([], () => {}, value);
+        expect(picker(fixture).value()).toBe(value);
+        expect(inputText(fixture)).toBe('12/09/2026');
+
+        await clickDay(fixture, 15);
+        expect(fixture.componentInstance.control.value).toEqual(new Date(2026, 11, 15));
+        expect(fixture.componentInstance.selected[0]).toEqual(new Date(2026, 11, 15));
+    });
+
+    it('shows the dates in the zone of the Luxon adapter and writes back ISO instants in UTC', async () => {
+        const fixture = await create([PARIS], () => {}, '2026-12-09T23:00:00Z');
+        expect(inputText(fixture)).toBe('12/10/2026');
+        expect(selectedDays(fixture)).toEqual([10]);
+
+        await clickDay(fixture, 15);
+        expect(fixture.componentInstance.control.value).toBe('2026-12-14T23:00:00.000Z');
+        expect(fixture.componentInstance.selected).toEqual(['2026-12-14T23:00:00.000Z']);
+    });
+
+    it('shows the dates in another zone than the one of the device', async () => {
+        const fixture = await create([provideLuxonDateAdapter({ zone: 'Asia/Tokyo' })], (host) => host.showTime.set(true), '2026-12-09T15:30:00Z');
+        expect(inputText(fixture)).toBe('12/10/2026 00:30');
+
+        await clickDay(fixture, 11);
+        expect(fixture.componentInstance.control.value).toBe('2026-12-10T15:30:00.000Z');
+    });
+
+    it('shows the dates in UTC with the native adapter and writes ISO texts', async () => {
+        const fixture = await create([UTC_ISO], (host) => host.showTime.set(true), '2026-12-09T23:00:00Z');
+        expect(inputText(fixture)).toBe('12/09/2026 23:00');
+        expect(selectedDays(fixture)).toEqual([9]);
+
+        await clickDay(fixture, 15);
+        expect(fixture.componentInstance.control.value).toBe('2026-12-15T23:00:00.000Z');
+    });
+
+    it('reads the Date values of the model with the native UTC adapter', async () => {
+        const fixture = await create([UTC_ISO], () => {}, new Date('2026-12-09T23:00:00Z'));
+        expect(inputText(fixture)).toBe('12/09/2026');
+    });
+
+    it('reads typed dates in the display zone', async () => {
+        const fixture = await create([PARIS], (host) => host.inline.set(false));
+        const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+        input.value = '12/10/2026';
+        input.dispatchEvent(new Event('input'));
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(fixture.componentInstance.control.value).toBe('2026-12-09T23:00:00.000Z');
+    });
+
+    it('applies minDate, maxDate and disabledDates in the zone of the Luxon adapter', async () => {
+        const fixture = await create([PARIS], (host) => {
+            host.defaultDate.set('2026-12-01');
+            host.minDate.set('2026-12-09T23:00:00Z');
+            host.maxDate.set('2026-12-19T23:00:00Z');
+            host.disabledDates.set(['2026-12-11T23:00:00Z']);
+        });
+        expect(isDisabled(fixture, 9)).toBe(true);
+        expect(isDisabled(fixture, 10)).toBe(false);
+        expect(isDisabled(fixture, 12)).toBe(true);
+        expect(isDisabled(fixture, 13)).toBe(false);
+        expect(isDisabled(fixture, 20)).toBe(false);
+        expect(isDisabled(fixture, 21)).toBe(true);
+    });
+
+    it('applies minDate and disabledDates in UTC with the native UTC adapter', async () => {
+        const fixture = await create([UTC_ISO], (host) => {
+            host.defaultDate.set('2026-12-01');
+            host.minDate.set('2026-12-09T23:00:00Z');
+            host.disabledDates.set([new Date('2026-12-11T23:00:00Z')]);
+        });
+        expect(isDisabled(fixture, 8)).toBe(true);
+        expect(isDisabled(fixture, 9)).toBe(false);
+        expect(isDisabled(fixture, 11)).toBe(true);
+        expect(isDisabled(fixture, 12)).toBe(false);
+    });
+
+    it('highlights today and picks it in the display zone', async () => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date('2026-12-09T23:30:00Z'));
+        const paris = await create([PARIS]);
+        expect(paris.nativeElement.querySelector('td.p-datepicker-today')?.textContent.trim()).toBe('10');
+        (paris.nativeElement.querySelector('.p-datepicker-today-button') as HTMLButtonElement).click();
+        paris.detectChanges();
+        await paris.whenStable();
+        expect(paris.componentInstance.control.value).toBe('2026-12-09T23:00:00.000Z');
+        expect(paris.componentInstance.todayClicks).toEqual(['2026-12-09T23:30:00.000Z']);
+        TestBed.resetTestingModule();
+
+        const utc = await create([UTC_ISO]);
+        expect(utc.nativeElement.querySelector('td.p-datepicker-today')?.textContent.trim()).toBe('9');
+    });
+
+    it('reads and writes ranges in the display zone', async () => {
+        const fixture = await create([PARIS], (host) => host.selectionMode.set('range'), ['2026-12-09T23:00:00Z', '2026-12-11T23:00:00Z']);
+        expect(inputText(fixture)).toBe('12/10/2026 - 12/12/2026');
+        expect(selectedDays(fixture)).toEqual([10, 11, 12]);
+
+        await clickDay(fixture, 14);
+        await clickDay(fixture, 16);
+        expect(fixture.componentInstance.control.value).toEqual(['2026-12-13T23:00:00.000Z', '2026-12-15T23:00:00.000Z']);
+    });
+
+    it('reads and writes multiple dates in the display zone', async () => {
+        const fixture = await create(
+            [UTC_ISO],
+            (host) => {
+                host.selectionMode.set('multiple');
+                host.defaultDate.set('2026-12-01');
+            },
+            ['2026-12-01T23:00:00Z']
+        );
+        expect(selectedDays(fixture)).toEqual([1]);
+        await clickDay(fixture, 3);
+        expect(fixture.componentInstance.control.value).toEqual(['2026-12-01T23:00:00.000Z', '2026-12-03T00:00:00.000Z']);
+    });
+
+    it('keeps the texts of the string data type', async () => {
+        const fixture = await create([PARIS], (host) => host.dataType.set('string'), '12/10/2026');
+        expect(inputText(fixture)).toBe('12/10/2026');
+        await clickDay(fixture, 15);
+        expect(fixture.componentInstance.control.value).toBe('12/15/2026');
+    });
+
+    it('keeps the time of day across the change to summer time in Paris', async () => {
+        const fixture = await create([PARIS], (host) => host.showTime.set(true), '2026-03-29T00:30:00Z');
+        expect(inputText(fixture)).toBe('03/29/2026 01:30');
+
+        fixture.componentInstance.control.setValue('2026-03-29T01:30:00Z');
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(inputText(fixture)).toBe('03/29/2026 03:30');
+
+        await clickDay(fixture, 28);
+        expect(fixture.componentInstance.control.value).toBe('2026-03-28T02:30:00.000Z');
+        await clickDay(fixture, 30);
+        expect(fixture.componentInstance.control.value).toBe('2026-03-30T01:30:00.000Z');
+    });
+
+    it('keeps the English names and Sunday first without a locale', async () => {
+        const fixture = await create([], (host) => host.defaultDate.set(new Date(2026, 11, 1)));
+        expect(weekDays(fixture)).toEqual(['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']);
+        expect(monthTitle(fixture)).toBe('December');
+    });
+
+    it('takes the names and the first day of the week from Intl for fr-FR without a translation', async () => {
+        const fixture = await create([provideExhaustive({ locale: 'fr-FR' })], (host) => host.defaultDate.set(new Date(2026, 11, 1)));
+        expect(weekDays(fixture)).toEqual(['L', 'M', 'M', 'J', 'V', 'S', 'D']);
+        expect(monthTitle(fixture)).toBe('décembre');
+        // December 1, 2026 is a Tuesday: the second cell of the first week
+        expect(fixture.nativeElement.querySelectorAll('tbody tr')[0].querySelectorAll('td')[1].textContent.trim()).toBe('1');
+    });
+
+    it('takes the names and the first day of the week from the translation when it is set, and the input wins', async () => {
+        const fixture = await create([provideExhaustive({ locale: 'fr-FR' })], (host) => host.defaultDate.set(new Date(2026, 11, 1)));
+        TestBed.inject(Exhaustive).setTranslation({
+            dayNamesMin: ['Di', 'Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa'],
+            firstDayOfWeek: 0,
+            monthNames: ['Janv.', 'Févr.', 'Mars', 'Avr.', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.']
+        });
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(weekDays(fixture)).toEqual(['Di', 'Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa']);
+        expect(monthTitle(fixture)).toBe('Déc.');
+
+        fixture.componentInstance.firstDayOfWeek.set(1);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(weekDays(fixture)[0]).toBe('Lu');
+    });
+
+    it('takes the names from its own locale input', async () => {
+        const fixture = await create([], (host) => {
+            host.locale.set('de-DE');
+            host.defaultDate.set(new Date(2026, 2, 1));
+        });
+        expect(monthTitle(fixture)).toBe('März');
     });
 });
