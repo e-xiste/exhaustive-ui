@@ -2,6 +2,8 @@ import { Component, provideZonelessChangeDetection, signal } from '@angular/core
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Exhaustive } from '@exhaustive-ui/core/config';
+import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import { InfiniteScroll } from '@exhaustive-ui/core/infinitescroll';
 import type { ChatAttachment, ChatCopyEvent, ChatEditEvent, ChatFeedbackEvent, ChatLoadHistoryEvent, ChatMessage, ChatMessageEvent, ChatSendEvent } from '@exhaustive-ui/core/types/chat';
 import { Chat, CHAT_DEFAULT_LABELS, chatPlainText } from './chat';
@@ -980,5 +982,33 @@ describe('Chat templates', () => {
         action.click();
         await render();
         expect(fixture.componentInstance.draft()).toBe('abc@');
+    });
+});
+
+describe('Chat dates and time zones', () => {
+    async function timeOf(providers: any[], createdAt: unknown, dateFormat = 'yyyy-MM-dd HH:mm') {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [Chat], providers: [provideZonelessChangeDetection(), ...providers] }).compileComponents();
+        const fixture = TestBed.createComponent(Chat);
+        fixture.componentRef.setInput('messages', [{ id: 1, role: 'assistant', content: 'a', createdAt }]);
+        fixture.componentRef.setInput('dateFormat', dateFormat);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const time = (fixture.nativeElement as HTMLElement).querySelector('time')!;
+        return { text: time.textContent!.trim(), datetime: time.getAttribute('datetime') };
+    }
+
+    it('shows the time in the zone of the device with the default adapter', async () => {
+        expect(await timeOf([], new Date(2026, 11, 9, 23, 0))).toEqual({ text: '2026-12-09 23:00', datetime: new Date(2026, 11, 9, 23, 0).toISOString() });
+    });
+
+    it('shows the time in Paris with the Luxon adapter', async () => {
+        expect(await timeOf([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], '2026-12-09T23:00:00Z')).toEqual({ text: '2026-12-10 00:00', datetime: '2026-12-09T23:00:00.000Z' });
+        // On the day Paris moves to summer time, 01:30 UTC is 03:30 in Paris
+        expect((await timeOf([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], '2026-03-29T01:30:00Z')).text).toBe('2026-03-29 03:30');
+    });
+
+    it('shows the time in UTC with the native adapter in UTC', async () => {
+        expect(await timeOf([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })], '2026-12-09T23:00:00Z')).toEqual({ text: '2026-12-09 23:00', datetime: '2026-12-09T23:00:00.000Z' });
     });
 });

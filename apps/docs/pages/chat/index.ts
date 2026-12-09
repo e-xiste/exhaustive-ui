@@ -1,3 +1,4 @@
+import { DatesDoc } from '@/doc/chat/dates-doc';
 import { AccessibilityDoc } from '@/doc/chat/accessibility-doc';
 import { ActionsDoc } from '@/doc/chat/actions-doc';
 import { AttachmentsDoc } from '@/doc/chat/attachments-doc';
@@ -37,6 +38,7 @@ export class ChatDemo {
         { id: 'history', label: 'History', component: HistoryDoc },
         { id: 'template', label: 'Template', component: TemplateDoc },
         { id: 'integration', label: 'Integration', component: IntegrationDoc },
+        { id: 'dates', label: 'Dates and Time Zones', component: DatesDoc },
         { id: 'accessibility', label: 'Accessibility', component: AccessibilityDoc }
     ];
 }

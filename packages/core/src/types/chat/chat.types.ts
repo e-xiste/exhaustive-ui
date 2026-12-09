@@ -267,9 +267,9 @@ export interface ChatMessage {
      */
     status?: ChatMessageStatus;
     /**
-     * Date of the message.
+     * Date of the message: a Date, an ISO 8601 text, a timestamp or the value type of the DateAdapter. Its time is shown in the display zone of the adapter.
      */
-    createdAt?: Date | string | number;
+    createdAt?: Date | string | number | unknown;
     /**
      * Files attached to the message.
      */
