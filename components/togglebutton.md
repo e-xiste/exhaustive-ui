@@ -346,8 +346,8 @@ ToggleButton is used to select a boolean value using a button.
 | $invalid | Signal<boolean> | - | The invalid state shown by the component:  `invalid` , once the field is touched when  `touched`  is set; undefined when  `invalid`  is unset. |
 | disabled | boolean | false | When present, it specifies that the component should have disabled state style. |
 | name | string | undefined | When present, it specifies that the name of the input. |
-| onLabel | string | 'Yes' | Label for the on state. |
-| offLabel | string | 'No' | Label for the off state. |
+| onLabel | string | 'Yes' | Label for the on state. Defaults to the  `aria.toggleOn`  translation; bind an empty string or null for no label. |
+| offLabel | string | 'No' | Label for the off state. Defaults to the  `aria.toggleOff`  translation; bind an empty string or null for no label. |
 | onIcon | IconValue | - | Icon for the on state: a CSS class such as  `pi pi-check` , or an icon of  `@exhaustive-ui/icons`  such as  `check` , drawn inline as an svg. |
 | offIcon | IconValue | - | Icon for the off state: a CSS class such as  `pi pi-times` , or an icon of  `@exhaustive-ui/icons`  such as  `x` , drawn inline as an svg. |
 | ariaLabel | string | - | Defines a string that labels the input for accessibility. |

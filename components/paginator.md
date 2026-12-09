@@ -226,7 +226,7 @@ Paginator is a generic component to display content in paged format.
 | templateLeft | TemplateRef<PaginatorTemplateContext> | - | Template instance to inject into the left side of the paginator. |
 | templateRight | TemplateRef<PaginatorTemplateContext> | - | Template instance to inject into the right side of the paginator. |
 | dropdownScrollHeight | string | '200px' | Dropdown height of the viewport in pixels, a scrollbar is defined if height of list exceeds this value. |
-| currentPageReportTemplate | string | '{currentPage} of {totalPages}' | Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords} |
+| currentPageReportTemplate | string | '{currentPage} of {totalPages}' | Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}; ICU plurals such as  `{totalRecords, plural, one {# record} other {# records}}`  are supported. Defaults to the  `currentPageReportTemplate`  translation. |
 | showCurrentPageReport | boolean | - | Whether to display current page report. |
 | showFirstLastIcon | boolean | true | When enabled, icons are displayed on paginator to go first and last page. |
 | totalRecords | number | 0 | Number of total records. |

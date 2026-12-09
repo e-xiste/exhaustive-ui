@@ -336,12 +336,12 @@ FileUpload is an advanced uploader with dragdrop support, multi file uploads, au
 | auto | boolean | - | When enabled, upload begins automatically after selection is completed. |
 | withCredentials | boolean | - | Cross-site Access-Control requests should be made using credentials such as cookies, authorization headers or TLS client certificates. |
 | maxFileSize | number | - | Maximum file size allowed in bytes. |
-| invalidFileSizeMessageSummary | string | '{0}: Invalid file size, ' | Summary message of the invalid file size. |
-| invalidFileSizeMessageDetail | string | 'maximum upload size is {0}.' | Detail message of the invalid file size. |
-| invalidFileTypeMessageSummary | string | '{0}: Invalid file type, ' | Summary message of the invalid file type. |
-| invalidFileTypeMessageDetail | string | 'allowed file types: {0}.' | Detail message of the invalid file type. |
-| invalidFileLimitMessageDetail | string | 'limit is {0} at most.' | Detail message of the invalid file type. |
-| invalidFileLimitMessageSummary | string | 'Maximum number of files exceeded, ' | Summary message of the invalid file type. |
+| invalidFileSizeMessageSummary | string | '{0}: Invalid file size, ' | Summary message of the invalid file size.  `{0}`  is the name of the file. Defaults to the  `invalidFileSizeMessageSummary`  translation. |
+| invalidFileSizeMessageDetail | string | 'maximum upload size is {0}.' | Detail message of the invalid file size.  `{0}`  is the maximum size. Defaults to the  `invalidFileSizeMessageDetail`  translation. |
+| invalidFileTypeMessageSummary | string | '{0}: Invalid file type, ' | Summary message of the invalid file type.  `{0}`  is the name of the file. Defaults to the  `invalidFileTypeMessageSummary`  translation. |
+| invalidFileTypeMessageDetail | string | 'allowed file types: {0}.' | Detail message of the invalid file type.  `{0}`  is the list of the accepted types. Defaults to the  `invalidFileTypeMessageDetail`  translation. |
+| invalidFileLimitMessageDetail | string | 'limit is {0} at most.' | Detail message of the exceeded file limit.  `{0}`  and  `{count}`  are the maximum number of files (ICU plurals supported). Defaults to the  `invalidFileLimitMessageDetail`  translation. |
+| invalidFileLimitMessageSummary | string | 'Maximum number of files exceeded, ' | Summary message of the exceeded file limit.  `{0}`  and  `{count}`  are the maximum number of files (ICU plurals supported). Defaults to the  `invalidFileLimitMessageSummary`  translation. |
 | style | { [klass: string]: any } | - | Inline style of the element. |
 | styleClass | string | - | Class of the element. |
 | previewWidth | number | 50 | Width of the image thumbnail in pixels. |

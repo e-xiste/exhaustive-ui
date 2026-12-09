@@ -2704,7 +2704,7 @@ TreeTable is used to display hierarchical data in tabular format.
 | paginatorPosition | "top" \| "bottom" \| "both" | 'bottom' | Position of the paginator. |
 | paginatorStyleClass | string | - | Custom style class for paginator |
 | paginatorDropdownAppendTo | any | - | Target element to attach the paginator dropdown overlay, valid values are "body" or a local ng-template variable of another element (note: use binding with brackets for template variables, e.g. [appendTo]="mydiv" for a div element having #mydiv as variable name). |
-| currentPageReportTemplate | string | '{currentPage} of {totalPages}' | Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords} |
+| currentPageReportTemplate | string | '{currentPage} of {totalPages}' | Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}; ICU plurals such as  `{totalRecords, plural, one {# record} other {# records}}`  are supported. Defaults to the  `currentPageReportTemplate`  translation. |
 | showCurrentPageReport | boolean | - | Whether to display current page report. |
 | showJumpToPageDropdown | boolean | - | Whether to display a dropdown to navigate to any page. |
 | showFirstLastIcon | boolean | true | When enabled, icons are displayed on paginator to go first and last page. |

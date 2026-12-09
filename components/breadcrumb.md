@@ -122,7 +122,7 @@ Breadcrumb provides contextual information about page hierarchy.
 | styleClass | string | - | Style class of the component. |
 | home | MenuItem | - | MenuItem configuration for the home icon. |
 | homeAriaLabel | string | - | Defines a string that labels the home icon for accessibility. Defaults to the  `aria.home`  translation when the home item has no visible label. |
-| ariaLabel | string | 'Breadcrumb' | Defines a string that labels the nav landmark for accessibility. Give each breadcrumb on a page a distinct label. |
+| ariaLabel | string | 'Breadcrumb' | Defines a string that labels the nav landmark for accessibility. Give each breadcrumb on a page a distinct label. Defaults to the  `aria.breadcrumb`  translation. |
 
 ### Emits
 

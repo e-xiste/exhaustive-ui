@@ -724,7 +724,7 @@ ListBox is used to select one or more values from a list of items.
 | id | string | - | Unique identifier of the component. |
 | searchMessage | string | '{0} results are available' | Text to display when the search is active. Defaults to global value in i18n translation configuration. |
 | emptySelectionMessage | string | 'No selected item' | Text to display when filtering does not return any results. Defaults to global value in i18n translation configuration. |
-| selectionMessage | string | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to global value in i18n translation configuration. |
+| selectionMessage | string | '{count, plural, one {# item selected} other {# items selected}}' | Text to be displayed in hidden accessible field when options are selected. Defaults to global value in i18n translation configuration.  `{0}`  and  `{count}`  are the number of selected options, and ICU plurals such as  `{count, plural, one {# item selected} other {# items selected}}`  are supported. |
 | autoOptionFocus | boolean | true | Whether to focus on the first visible or selected element when the overlay panel is shown. |
 | ariaLabel | string | - | Defines a string that labels the input for accessibility. |
 | ariaLabelledBy | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |

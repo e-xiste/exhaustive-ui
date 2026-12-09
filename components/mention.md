@@ -624,8 +624,8 @@ Mention suggests users, tags or commands while a trigger such as @ or # is typed
 | autoHighlight | boolean | true | Whether the first suggestion is highlighted, so that Enter or Tab inserts it right away. |
 | showEmptyMessage | boolean | true | Whether the panel opens with the empty message when there is no suggestion. When false, it only opens with suggestions. |
 | emptyMessage | string | - | Text shown when there is no suggestion. Defaults to the emptySearchMessage of the translation. |
-| searchMessage | string | - | Text announced to screen readers when suggestions are shown,  `{0}`  being their number. Defaults to the searchMessage of the translation. |
-| loadingMessage | string | 'Loading...' | Text shown and announced while loading. |
+| searchMessage | string | - | Text announced to screen readers when suggestions are shown,  `{0}`  and  `{count}`  being their number (ICU plurals supported). Defaults to the searchMessage of the translation. |
+| loadingMessage | string | 'Loading...' | Text shown and announced while loading. Defaults to the aria.loading translation. |
 | scrollHeight | string | '200px' | Maximum height of the suggestion list. |
 | virtualScroll | boolean | false | Whether the suggestion list is rendered with a virtual scroll, for long lists. Requires virtualScrollItemSize. |
 | virtualScrollItemSize | number | - | Height of a suggestion in pixels, for the virtual scroll. |
