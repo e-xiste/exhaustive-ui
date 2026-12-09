@@ -1,3 +1,4 @@
+import { RouterModule } from '@angular/router';
 import { Customer, Representative } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
@@ -19,13 +20,17 @@ import { SvgIcon } from '@exhaustive-ui/core/icon';
 @Component({
     selector: 'filterbasic-doc',
     standalone: true,
-    imports: [SvgIcon, CommonModule, FormsModule, TableModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, AppDocSectionText, AppCode, DeferredDemo],
+    imports: [SvgIcon, CommonModule, FormsModule, TableModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, RouterModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>
                 Data filtering is enabled by defining the <i>filters</i> property, an object of <i>FilterMetadata</i> keyed by field. Each column to filter also requires a <i>p-column-filter</i> element. Built-in filter element is an input field and
                 using the <i>filter</i> template of <i>p-column-filter</i>, it is possible to customize the filtering with your own UI.
             </p>
             <p>The optional global filtering searches the data against a single value that is bound to the <i>global</i> key of the <i>filters</i> object. The fields to search against is defined with the <i>globalFilterFields</i>.</p>
+            <p>
+                Text filters and sorting follow the <i>filterLocale</i> of the table, then the <i>locale</i> of <i>provideExhaustive</i>, then the <i>LOCALE_ID</i>: texts are sorted in the order of the locale, with numbers compared by value, and
+                <i>provideExhaustive({{ '{' }} filterIgnoreAccents: true {{ '}' }})</i> makes the filters ignore every accent. See the <a routerLink="/configuration" fragment="filter-locale">configuration</a>.
+            </p>
         </app-docsectiontext>
         <p-deferred-demo (load)="loadDemoData()">
             <div class="card">
