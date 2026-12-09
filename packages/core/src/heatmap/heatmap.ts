@@ -1,24 +1,25 @@
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, ElementRef, inject, input, LOCALE_ID, NgModule, output, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import type { HeatmapAxisPosition, HeatmapCell, HeatmapCellClickEvent, HeatmapData, HeatmapDatum, HeatmapLabels, HeatmapLevelColor, HeatmapPassThrough, HeatmapScaleType, HeatmapTooltipTemplateContext } from '@exhaustive-ui/core/types/heatmap';
 import { uuid } from '@exhaustive-ui/utils';
-import { createHeatmapScale, fillText, heatmapGridMove, heatmapLegend, heatmapLevel, heatmapLevelColor, heatmapNumberFormat, heatmapSteps, heatmapTextWidth, optionalNumber } from './heatmapscale';
+import { createHeatmapScale, heatmapGridMove, heatmapLegend, heatmapLevel, heatmapLevelColor, heatmapNumberFormat, heatmapSteps, heatmapTextWidth, optionalNumber } from './heatmapscale';
 import { HeatmapStyle } from './style/heatmapstyle';
 
 /**
- * Default texts of Heatmap. `{name}` placeholders are replaced by the values.
+ * Default texts of Heatmap. `{name}` placeholders are replaced by the values, and ICU plural messages choose the form for the count.
  * @group Constants
  */
 export const HEATMAP_DEFAULT_LABELS: HeatmapLabels = {
     cell: '{y}, {x}: {value}',
     empty: 'no data',
-    summary: '{rows} rows by {columns} columns, values from {min} to {max}',
-    emptyCount: '{count} empty cells',
-    sequential: '{steps} color levels, darker for higher values',
-    diverging: '{steps} color levels, two colors below and above {center}',
+    summary: '{rows, plural, one {# row} other {# rows}} by {columns, plural, one {# column} other {# columns}}, values from {min} to {max}',
+    emptyCount: '{count, plural, one {# empty cell} other {# empty cells}}',
+    sequential: '{steps, plural, one {# color level} other {# color levels}}, darker for higher values',
+    diverging: '{steps, plural, one {# color level} other {# color levels}}, two colors below and above {center}',
     noData: 'No data'
 };
 
@@ -386,7 +387,7 @@ export class Heatmap extends BaseComponent<HeatmapPassThrough> {
      */
     readonly ariaLabelledBy = input<string | undefined>();
     /**
-     * Texts of the component. Missing keys keep their default.
+     * Texts of the component. They win over the `heatmap` section of the translation; missing keys keep the translated or default text.
      * @group Props
      */
     readonly labels = input<Partial<HeatmapLabels> | undefined>();
@@ -435,7 +436,13 @@ export class Heatmap extends BaseComponent<HeatmapPassThrough> {
 
     readonly tooltipPosition = signal({ left: 0, top: 0 });
 
-    readonly mergedLabels = computed<HeatmapLabels>(() => ({ ...HEATMAP_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * The texts in use: the `labels` input, then the `heatmap` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<HeatmapLabels>('heatmap', HEATMAP_DEFAULT_LABELS, this.labels);
+
+    /** Locale of the plural forms of the texts: the `locale` input, then the locale of the configuration, then `LOCALE_ID`. */
+    private readonly textLocale = injectLocale(this.locale);
 
     readonly matrix = computed(() => normalizeHeatmapData(this.data(), this.xLabels(), this.yLabels()));
 
@@ -488,7 +495,7 @@ export class Heatmap extends BaseComponent<HeatmapPassThrough> {
                     formattedValue,
                     level,
                     color: heatmapLevelColor(level, scale, colors),
-                    name: fillText(labels.cell, { x: xLabels[x], y: yLabels[y], value: formattedValue })
+                    name: formatMessage(labels.cell, { x: xLabels[x], y: yLabels[y], value: formattedValue }, this.textLocale())
                 };
             })
         );
@@ -547,11 +554,12 @@ export class Heatmap extends BaseComponent<HeatmapPassThrough> {
         if (!values.length) return labels.noData;
         const format = this.format();
         const scale = this.colorScale();
-        const parts = [fillText(labels.summary, { rows: yLabels.length, columns: xLabels.length, min: format(Math.min(...values)), max: format(Math.max(...values)) })];
+        const locale = this.textLocale();
+        const parts = [formatMessage(labels.summary, { rows: yLabels.length, columns: xLabels.length, min: format(Math.min(...values)), max: format(Math.max(...values)) }, locale)];
         const empty = xLabels.length * yLabels.length - values.length;
 
-        if (empty > 0) parts.push(fillText(labels.emptyCount, { count: empty }));
-        parts.push(scale.type === 'diverging' ? fillText(labels.diverging, { steps: scale.steps, center: format(scale.center) }) : fillText(labels.sequential, { steps: scale.steps }));
+        if (empty > 0) parts.push(formatMessage(labels.emptyCount, { count: empty }, locale));
+        parts.push(scale.type === 'diverging' ? formatMessage(labels.diverging, { steps: scale.steps, center: format(scale.center) }, locale) : formatMessage(labels.sequential, { steps: scale.steps }, locale));
 
         return parts.join(', ');
     });

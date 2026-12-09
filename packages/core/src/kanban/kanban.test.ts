@@ -1,5 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { KanbanCardMoveEvent, KanbanColumn, KanbanColumnReorderEvent } from '@exhaustive-ui/core/types/kanban';
 import { Kanban } from './kanban';
 
@@ -196,6 +197,82 @@ describe('Kanban', () => {
             key(cards(0)[0], ' ');
             await render();
             expect(live()).toBe('Pris Task A');
+        });
+    });
+
+    describe('Translation', () => {
+        const countText = (index: number) => host.querySelectorAll('.p-kanban-column-count')[index].querySelector('.p-hidden-accessible')!.textContent;
+
+        it('should use the kanban section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            config.setTranslation({ kanban: { empty: 'Aucune carte', cardRoleDescription: 'carte déplaçable', addCard: 'Ajouter' } });
+            await render();
+            expect(columnEls()[2].querySelector('.p-kanban-empty')!.textContent!.trim()).toBe('Aucune carte');
+            expect(cards(0)[0].getAttribute('aria-roledescription')).toBe('carte déplaçable');
+
+            config.setTranslation({ kanban: { cardRoleDescription: 'verschiebbare Karte' } });
+            await render();
+            expect(cards(0)[0].getAttribute('aria-roledescription')).toBe('verschiebbare Karte');
+        });
+
+        it('should prefer the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ kanban: { empty: 'Aucune carte', pickedUp: 'Pris {0}' } });
+            fixture.componentRef.setInput('labels', { empty: 'Vide' });
+            await render();
+            expect(columnEls()[2].querySelector('.p-kanban-empty')!.textContent!.trim()).toBe('Vide');
+            key(cards(0)[0], ' ');
+            await render();
+            expect(live()).toBe('Pris Task A');
+        });
+
+        it('should keep the English role description of the cards by default', () => {
+            expect(cards(0)[0].getAttribute('aria-roledescription')).toBe('draggable card');
+        });
+
+        it('should choose the plural forms of the counts for the numbers and the locale', async () => {
+            const config = TestBed.inject(Exhaustive);
+            const columns = board();
+
+            columns[1] = { ...columns[1], limit: 1 };
+            fixture.componentRef.setInput('columns', columns);
+            await render();
+            expect(countText(0)).toBe('3 cards');
+            expect(countText(3)).toBe('1 card');
+            expect(countText(1)).toBe('1 of 1 card');
+
+            config.locale.set('fr');
+            config.setTranslation({ kanban: { count: '{count, plural, one {# carte} other {# cartes}}', countLimit: '{count} sur {limit, plural, one {# carte} other {# cartes}}' } });
+            await render();
+            expect(countText(2)).toBe('0 carte');
+            expect(countText(3)).toBe('1 carte');
+            expect(countText(0)).toBe('3 cartes');
+            expect(countText(1)).toBe('1 sur 1 carte');
+
+            config.setTranslation({ kanban: { count: '{0} éléments', countLimit: '{0} / {1}' } });
+            await render();
+            expect(countText(0)).toBe('3 éléments');
+            expect(countText(1)).toBe('1 / 1');
+        });
+
+        it('should pluralize the refusal of a full column', async () => {
+            const columns = board();
+
+            columns[1] = { ...columns[1], limit: 1 };
+            fixture.componentRef.setInput('columns', columns);
+            await render();
+            key(cards(0)[0], ' ');
+            key(cards(0)[0], 'ArrowRight');
+            await render();
+            expect(live()).toBe('In progress is full, 1 of 1 card');
+
+            TestBed.inject(Exhaustive).setTranslation({ kanban: { limitReached: '{0} est pleine ({1}/{2})' } });
+            key(cards(0)[0], 'Escape');
+            await render();
+            key(cards(0)[0], ' ');
+            key(cards(0)[0], 'ArrowRight');
+            await render();
+            expect(live()).toBe('In progress est pleine (1/1)');
         });
     });
 

@@ -29,6 +29,11 @@ import { Component } from '@angular/core';
                 contrasts more. The shading of the smaller leaves moves them away from their text color, so it only raises the contrast. Colors are never the only information, as labels, values and names carry it. In forced colors mode the tiles get
                 system colors and borders, the focus and the selection the highlight color. The transitions are disabled when the user prefers reduced motion.
             </p>
+            <p>
+                The texts can also be set for the whole application in the <i>treemap</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                <i>provideExhaustive(&#123; translation: &#123; treemap: &#123; root: 'Tout' &#125; &#125; &#125;)</i>. The texts with a number are ICU messages that choose the plural form of the locale, such as
+                <i>&#123;count, plural, one &#123;# élément&#125; other &#123;# éléments&#125;&#125;</i>.
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>

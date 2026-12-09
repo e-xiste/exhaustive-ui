@@ -20,6 +20,11 @@ import { Component } from '@angular/core';
                 "Cancelled, Task A returned to To do, position 2 of 5". A refused move is announced with its reason, such as "Review is full, 1 of 1 cards", and so is a full column a card is dragged over with the pointer. The column drag handles, the
                 collapse buttons and the add card buttons name their column, for example "Add card to Done". Name the board with <i>ariaLabel</i> or <i>ariaLabelledBy</i>, and translate every text with <i>labels</i>.
             </p>
+            <p>
+                The texts can also be set for the whole application in the <i>kanban</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                <i>provideExhaustive(&#123; translation: &#123; kanban: &#123; empty: 'Aucune carte' &#125; &#125; &#125;)</i>. The texts with a number are ICU messages that choose the plural form of the locale, such as
+                <i>&#123;count, plural, one &#123;# carte&#125; other &#123;# cartes&#125;&#125;</i>.
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>
