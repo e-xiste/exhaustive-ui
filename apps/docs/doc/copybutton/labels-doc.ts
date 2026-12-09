@@ -11,8 +11,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     template: `
         <app-docsectiontext>
             <p>
-                The texts, <i>copy</i>, <i>copied</i> and <i>failed</i>, are shown and announced. Translate them for one button with <i>labels</i>, or for the whole application with the <i>copy</i>, <i>copied</i> and <i>copyFailed</i> keys of the
-                <i>aria</i> translation. Missing keys keep their English default.
+                The texts, <i>copy</i>, <i>copied</i> and <i>failed</i>, are shown and announced. Translate them for one button with <i>labels</i>, or for the whole application with the <i>copyButton</i> section of the translation, which follows
+                <i>setTranslation</i>. The older <i>copy</i>, <i>copied</i> and <i>copyFailed</i> keys of the <i>aria</i> translation still apply where the section leaves a text unset. Missing keys keep their English default.
             </p>
         </app-docsectiontext>
         <div class="card flex flex-wrap items-center justify-center gap-3">
@@ -27,7 +27,7 @@ export class LabelsDoc {
     config: Code = {
         typescript: `provideExhaustive({
     translation: {
-        aria: { copy: 'Copier', copied: 'Copié', copyFailed: 'Échec de la copie' }
+        copyButton: { copy: 'Copier', copied: 'Copié', failed: 'Échec de la copie' }
     }
 });`
     };
