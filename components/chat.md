@@ -441,7 +441,7 @@ Chat does not talk to a model itself: wire send , stop and retry to your backend
 
 ## Dates and Time Zones
 
-The createdAt of a message can be a Date , an ISO 8601 text, a timestamp or a value of the DateAdapter ; its time is formatted with dateFormat on the wall clock of the adapter's display zone. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a message created at 2026-12-09T23:00:00Z shows 00:00, and its datetime attribute keeps the UTC instant.
+The createdAt of a message can be a Date , an ISO 8601 text, a timestamp or a value of the DateAdapter ; its time is formatted with dateFormat on the wall clock of the adapter's display zone. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a message created at 2026-12-09T23:00:00Z shows 00:00, and its datetime attribute keeps the UTC instant. The Internationalization guide describes the date adapters, the time zones and a complete recipe for dates stored in UTC.
 
 ## Accessibility
 

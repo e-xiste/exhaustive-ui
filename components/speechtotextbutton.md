@@ -318,10 +318,11 @@ export class SpeechtotextbuttonProviderDemo {
 
 ## Labels
 
-The texts of the button, start and stop , the unsupported reason, the listening and stopped announcements and the error messages ( notAllowed , noSpeech , network , audioCapture , languageNotSupported , unknown ) are translated for one button with labels , and for the whole application with the speechToTextButton section of the translation. The older startDictation , stopDictation , dictationUnsupported , dictationStarted and dictationStopped keys of the aria translation still apply below that section. Missing keys keep their English default.
+The texts of the button, start and stop , the unsupported reason, the listening and stopped announcements and the error messages ( notAllowed , noSpeech , network , audioCapture , languageNotSupported , unknown ) are translated for one button with labels , and for the whole application with the speechToTextButton section of the translation . The older startDictation , stopDictation , dictationUnsupported , dictationStarted and dictationStopped keys of the aria translation still apply below that section. Missing keys keep their English default.
 
 ```typescript
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SpeechToTextButtonModule } from '@exhaustive-ui/core/speechtotextbutton';
 
 @Component({
@@ -332,7 +333,7 @@ import { SpeechToTextButtonModule } from '@exhaustive-ui/core/speechtotextbutton
         </div>
     `,
     standalone: true,
-    imports: [SpeechToTextButtonModule]
+    imports: [SpeechToTextButtonModule, RouterLink]
 })
 export class SpeechtotextbuttonLabelsDemo {
 }
@@ -340,7 +341,7 @@ export class SpeechtotextbuttonLabelsDemo {
 
 ## Accessibility
 
-Screen Reader SpeechToTextButton is a native button that works as a toggle: aria-pressed is true while it listens. Its visible text, "Start dictation" then "Stop dictation", is its accessible name; with iconOnly , the same text becomes its aria-label . ariaLabel gives a more precise name while idle, such as "Dictate the message"; when the text is visible, it has to contain it, so that voice control users can say what they see. The icons are hidden from assistive technologies. A polite live region announces "Listening" when the dictation starts, "Dictation stopped" when it ends and a readable message on an error, such as "Microphone access was denied", without moving the focus. Announcing the text itself is left to the field it is written into. When speech recognition is not supported, the button is disabled and its accessible name ends with the reason. The texts are translated with labels or the speechToTextButton section of the translation. The pulsing ring around the button while listening is not the only sign of the state, which the stop icon, the text and aria-pressed also give; when the user prefers reduced motion, the ring stays still. The error icon of text and outlined buttons has a 3:1 contrast or more in both color schemes.
+Screen Reader SpeechToTextButton is a native button that works as a toggle: aria-pressed is true while it listens. Its visible text, "Start dictation" then "Stop dictation", is its accessible name; with iconOnly , the same text becomes its aria-label . ariaLabel gives a more precise name while idle, such as "Dictate the message"; when the text is visible, it has to contain it, so that voice control users can say what they see. The icons are hidden from assistive technologies. A polite live region announces "Listening" when the dictation starts, "Dictation stopped" when it ends and a readable message on an error, such as "Microphone access was denied", without moving the focus. Announcing the text itself is left to the field it is written into. When speech recognition is not supported, the button is disabled and its accessible name ends with the reason. The texts are translated with labels or the speechToTextButton section of the translation . The pulsing ring around the button while listening is not the only sign of the state, which the stop icon, the text and aria-pressed also give; when the user prefers reduced motion, the ring stays still. The error icon of text and outlined buttons has a 3:1 contrast or more in both color schemes.
 
 ## Speech To Text Button
 

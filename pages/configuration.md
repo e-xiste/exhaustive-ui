@@ -160,6 +160,8 @@ accents of the Latin letters only, as they always did, and the typeahead of the 
 
 Numbers are formatted in the same locale, and file sizes with the units of the locale (`1,5 Mo` in French) unless the locale is English or the translation sets `fileSizeTypes`.
 
+See [Numbers, sorting and search](https://exhaustive-ui.com/guides/i18n) in the Internationalization guide for the details.
+
 ```typescript
 import { ApplicationConfig } from '@angular/core';
 import { provideExhaustive } from '@exhaustive-ui/core/config';
@@ -174,103 +176,23 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-## Right-to-left
-
-Components follow the direction of the page. For Arabic, Hebrew, Persian or Urdu, set `dir="rtl"` on the `html` element, or on any container to render only a part of the page right-to-left. There is nothing to configure in
-ExhaustiveUI: components read the direction from the computed style, so changing `dir` at runtime takes effect at once.
-
-In a right-to-left context:
-
-- layouts mirror: paddings, margins, overlays anchored to the start, the side submenus open on, table gridlines and the like use logical CSS properties;
-- directional icons point the other way: submenu and tree chevrons, previous and next buttons, paginator and picklist arrows;
-- the horizontal arrow keys swap, as WAI-ARIA asks: ArrowLeft moves to the next tab, menu item, step or day, opens a submenu or expands a tree node, and increases a slider; ArrowRight does the reverse;
-- user text placed next to library text, such as the label of a meter, is isolated so that its own direction does not reorder the punctuation around it.
-
-Options that name a physical side keep it: a Drawer or Dock with `position="left"` stays on the left, as do `tooltipPosition`, the Galleria `indicatorsPosition` and the Timeline `align`. Canvases (Map, Diagram,
-ImageCropper) do not mirror either, and their arrow keys move a shape in the direction of the arrow.
-
-Custom components can use the same helpers as the library to handle the arrow keys:
-
-Contributors: the component styles use logical properties (`inset-inline-start`, `margin-inline-end`, `padding-inline-start`, `border-inline-end`, `border-start-start-radius`, `text-align: start`...).
-`pnpm rtl:check`, run by the CI, fails on a physical declaration (`left`, `margin-right`, `text-align: left`, a four-value `padding` whose left and right differ...) in packages/styles/src and the component
-style folders, unless the side is really physical and the line says why with an allow comment. On the docs dev server, add `?dir=rtl` to a page URL to render it right-to-left, and `pnpm rtl:screenshots` captures a set of
-pages in that mode.
-
 ## Translation
 
-A translation is specified using the translation property during initialization.
+The `translation` property sets the texts of the components, merged into the English defaults, and `locale` the locale of numbers, dates, plurals and sorting. The `@exhaustive-ui/locale` package has the translations
+of 62 languages.
 
 ```typescript
-provideExhaustive({
-    translation: {
-        accept: 'Aceptar',
-        reject: 'Rechazar',
-        //translations
-    }
-})
-```
-
-The names of the keyboard keys written in shortcut hints, such as `Ctrl+K` in CommandPalette or InlineAIAssist, are shared by every component in the `keyNames` group: `ctrl`, `alt`, `shift`, `meta`,
-`enter`, `escape`, `backspace`, `delete`, `tab`, `space`, `home`, `end`, `pageUp`, `pageDown` and the four arrows. On Apple devices the modifiers are written as the symbols ⌘ ⌃ ⌥ ⇧,
-which are not translated.
-
-```typescript
-provideExhaustive({
-    translation: {
-        keyNames: { ctrl: 'Strg', shift: 'Umschalt', space: 'Leertaste', escape: 'Esc' }
-    }
-})
-```
-
-## Runtime
-
-The translations can be changed dynamically at runtime, here is an example with ngx-translate.
-
-```typescript
-import { Component, OnInit } from '@angular/core';
-import { Exhaustive } from '@exhaustive-ui/core/config';
-import { TranslateService } from '@ngx-translate/core';
-
-@Component({
-    selector: 'app-root',
-    templateUrl: './app.component.html'
-})
-export class AppComponent implements OnInit {
-
-    constructor(private config: Exhaustive, private translateService: TranslateService) {}
-
-    ngOnInit() {
-        this.translateService.setDefaultLang('en');
-    }
-
-    translate(lang: string) {
-        this.translateService.use(lang);
-        this.translateService.get('exhaustive').subscribe(res => this.config.setTranslation(res));
-    }
-}
-```
-
-## Repository
-
-Ready to use settings for locales are available as the `@exhaustive-ui/locale` package, maintained in the
-[ExhaustiveUI](https://github.com/e-xiste/exhaustive-ui/tree/main/packages/locale) repository. We'd appreciate if you could contribute translations to the repository and share them
-with the rest of the community.
-
-```typescript
-import { de } from '@exhaustive-ui/locale/js/de.js';
+import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { fr } from '@exhaustive-ui/locale/js/fr.js';
 
 provideExhaustive({
-    translation: de
+    translation: fr,
+    locale: 'fr-FR'
 })
 ```
 
-## Coverage
-
-Every locale of `@exhaustive-ui/locale` translates all the texts of the components: the English source, `en.json`, is generated from the defaults of the code, and a test fails as soon as a locale misses a key, changes a
-placeholder or lacks a plural form of its language. The review status tells which translations a native speaker has checked.
-
-Native speakers are welcome to review a language: open a pull request on the
-[locale package](https://github.com/e-xiste/exhaustive-ui/tree/main/packages/locale) with your corrections, and you will be credited in the changelog.
+The [Internationalization guide](https://exhaustive-ui.com/guides/i18n) covers the rest: changing the language at runtime, the texts of each component, plurals, dates and time zones, numbers and sorting, right-to-left languages and the
+review status of each language.
 
 ## API
 

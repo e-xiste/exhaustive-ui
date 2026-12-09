@@ -254,10 +254,11 @@ export class FileinputSizesDemo {
 
 ## Labels
 
-Every text of the component, error messages and screen reader announcements included, can be replaced through labels . Missing keys keep their English default. Placeholders such as {{ '{0}' }} receive the values. Sizes use the fileSizeTypes units of the locale. Counts use ICU plural messages, such as {{ pluralExample }} . To translate every FileInput of the application, set the fileInput section of the translation, as in {{ translationExample }} ; labels wins over it.
+Every text of the component, error messages and screen reader announcements included, can be replaced through labels . Missing keys keep their English default. Placeholders such as {{ '{0}' }} receive the values. Sizes use the fileSizeTypes units of the locale. Counts use ICU plural messages, such as {{ pluralExample }} . To translate every FileInput of the application, set the fileInput section of the translation , as in {{ translationExample }} ; labels wins over it.
 
 ```typescript
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { FileInputLabels, FileInputModule } from '@exhaustive-ui/core/fileinput';
 
 @Component({
@@ -267,7 +268,7 @@ import { FileInputLabels, FileInputModule } from '@exhaustive-ui/core/fileinput'
         </div>
     `,
     standalone: true,
-    imports: [FileInputModule]
+    imports: [FileInputModule, RouterLink]
 })
 export class FileinputLabelsDemo {
     pluralExample = '{count, plural, one {# file added} other {# files added}}';

@@ -241,7 +241,7 @@ p-table has an exportExcel(options) method built on this utility: it exports the
 
 ## Dates and Time Zones
 
-Excel dates have no time zone: a cell holds a date and a time of day. Pass the application's DateAdapter as dateAdapter to write the date and time of its display zone; the cells can then also hold the adapter's values, such as a Luxon DateTime . With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , 2026-12-09T23:00:00Z is written as December 10, 2026 00:00. Without it, the dates are written with the clock of the device. Table.exportExcel passes the adapter of the application.
+Excel dates have no time zone: a cell holds a date and a time of day. Pass the application's DateAdapter as dateAdapter to write the date and time of its display zone; the cells can then also hold the adapter's values, such as a Luxon DateTime . With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , 2026-12-09T23:00:00Z is written as December 10, 2026 00:00. Without it, the dates are written with the clock of the device. Table.exportExcel passes the adapter of the application. The Internationalization guide describes the date adapters, the time zones and a complete recipe for dates stored in UTC.
 
 ## Security
 

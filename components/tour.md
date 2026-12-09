@@ -303,10 +303,11 @@ export class TourSpotlightDemo {
 
 ## Labels
 
-Every text of the component, screen reader announcements included, can be replaced through labels . Missing keys keep their English default; the close button uses the aria.close text of the locale. Placeholders such as {{ '{0}' }} receive the values. showCounter and showDots hide the counter and the dots. To translate every Tour of the application, set the tour section of the translation, as in {{ translationExample }} ; labels wins over it.
+Every text of the component, screen reader announcements included, can be replaced through labels . Missing keys keep their English default; the close button uses the aria.close text of the locale. Placeholders such as {{ '{0}' }} receive the values. showCounter and showDots hide the counter and the dots. To translate every Tour of the application, set the tour section of the translation , as in {{ translationExample }} ; labels wins over it.
 
 ```typescript
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { TourLabels, TourModule, TourStep } from '@exhaustive-ui/core/tour';
 import { play, shareAlt } from '@exhaustive-ui/icons/round';
@@ -320,7 +321,7 @@ import { play, shareAlt } from '@exhaustive-ui/icons/round';
         </div>
     `,
     standalone: true,
-    imports: [TourModule, ButtonModule]
+    imports: [TourModule, ButtonModule, RouterLink]
 })
 export class TourLabelsDemo {
     translationExample = "provideExhaustive({ translation: { tour: { next: 'Suivant', prev: 'Retour' } } })";

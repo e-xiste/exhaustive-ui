@@ -616,7 +616,7 @@ export class FilterbuilderSignalformsDemo {
 
 ## Dates and Time Zones
 
-The date values of the rules are read and written through the DateAdapter of the application. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a rule holding 2026-12-09T23:00:00Z shows December 10, and a date picked in the editor is written to the expression as the ISO instant in UTC the adapter serializes. Pass the adapter to the utilities as dateAdapter so that filterBuilderToPredicate compares the calendar days and filterBuilderToText formats them in the same zone.
+The date values of the rules are read and written through the DateAdapter of the application. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a rule holding 2026-12-09T23:00:00Z shows December 10, and a date picked in the editor is written to the expression as the ISO instant in UTC the adapter serializes. Pass the adapter to the utilities as dateAdapter so that filterBuilderToPredicate compares the calendar days and filterBuilderToText formats them in the same zone. The Internationalization guide describes the date adapters, the time zones and a complete recipe for dates stored in UTC.
 
 ## Accessibility
 

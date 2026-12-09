@@ -422,7 +422,7 @@ export class FormrendererFormsDemo {
 
 ## Dates and Time Zones
 
-The date , daterange and time fields read their values, defaults, minimum and maximum through the DateAdapter of the application, and the form value holds what the adapter serializes. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a value of 2026-12-09T23:00:00Z shows December 10 and passes a minimum of 2026-12-10 , a default of 2026-12-24 becomes 2026-12-23T23:00:00.000Z , and the conditions compare the dates by calendar day in Paris.
+The date , daterange and time fields read their values, defaults, minimum and maximum through the DateAdapter of the application, and the form value holds what the adapter serializes. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a value of 2026-12-09T23:00:00Z shows December 10 and passes a minimum of 2026-12-10 , a default of 2026-12-24 becomes 2026-12-23T23:00:00.000Z , and the conditions compare the dates by calendar day in Paris. The Internationalization guide describes the date adapters, the time zones and a complete recipe for dates stored in UTC.
 
 ## Accessibility
 

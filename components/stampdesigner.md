@@ -472,7 +472,7 @@ export class StampdesignerSignalformsDemo {
 
 ## Dates and Time Zones
 
-The date of the stamp is a calendar day, formatted with the dateFormat patterns of the stamp. A yyyy-MM-dd text has no time zone and is stamped as it is; a date with a time (a Date , an ISO instant or a value of the DateAdapter ) is stamped with its day in the adapter's display zone, and today and the picked days are read in that zone too. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a date of 2026-12-09T23:00:00Z is stamped 10/12/2026; a picked day is written as 2026-12-10 .
+The date of the stamp is a calendar day, formatted with the dateFormat patterns of the stamp. A yyyy-MM-dd text has no time zone and is stamped as it is; a date with a time (a Date , an ISO instant or a value of the DateAdapter ) is stamped with its day in the adapter's display zone, and today and the picked days are read in that zone too. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a date of 2026-12-09T23:00:00Z is stamped 10/12/2026; a picked day is written as 2026-12-10 . The Internationalization guide describes the date adapters, the time zones and a complete recipe for dates stored in UTC.
 
 ## Accessibility
 

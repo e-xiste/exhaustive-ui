@@ -290,6 +290,7 @@ The texts come from the labels input, then the cookieConsent key of the translat
 
 ```typescript
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { CookieConsentLabels, CookieConsentModule, CookieConsentService, provideCookieConsent } from '@exhaustive-ui/core/cookieconsent';
 
@@ -310,7 +311,7 @@ import { CookieConsentLabels, CookieConsentModule, CookieConsentService, provide
         </div>
     `,
     standalone: true,
-    imports: [CookieConsentModule, ButtonModule],
+    imports: [CookieConsentModule, ButtonModule, RouterLink],
     providers: [provideCookieConsent({
             storage: 'memory',
             categories: [

@@ -236,10 +236,11 @@ export class SchedulerTemplateDemo {
 
 ## Locale
 
-Dates and times are formatted with Intl.DateTimeFormat in the locale , which defaults to the LOCALE_ID of the application; hour12 forces a 12 or 24-hour clock. firstDayOfWeek , from 0 for Sunday to 6 for Saturday, defaults to the firstDayOfWeek of the translation configuration when it is set, otherwise to the first day of the week of the locale (Sunday for English locales), and the Today button to the today text of the translation. Every other text, the view names and the screen reader messages included, can be replaced through labels , or for every Scheduler through the scheduler section of the translation, which the labels input overrides. The messages with a number of events are ICU plural messages, such as {{ '{' }}count, plural, one {{ '{' }}# événement{{ '}' }} other {{ '{' }}# événements{{ '}' }}{{ '}' }} , chosen with the plural rules of the locale. The dates are displayed in the time zone of the browser by default; see Dates and time zones to show them in another zone. The time grid follows the clock, so on the days of a daylight saving time change the events stay on their hour lines, and a day is always one calendar day when navigating or moving an event. The translation configuration sets the first day of the week and the Today text for every Scheduler, DatePicker included, and the scheduler section the texts of every Scheduler.
+Dates and times are formatted with Intl.DateTimeFormat in the locale , which defaults to the LOCALE_ID of the application; hour12 forces a 12 or 24-hour clock. firstDayOfWeek , from 0 for Sunday to 6 for Saturday, defaults to the firstDayOfWeek of the translation configuration when it is set, otherwise to the first day of the week of the locale (Sunday for English locales), and the Today button to the today text of the translation. Every other text, the view names and the screen reader messages included, can be replaced through labels , or for every Scheduler through the scheduler section of the translation , which the labels input overrides. The messages with a number of events are ICU plural messages, such as {{ '{' }}count, plural, one {{ '{' }}# événement{{ '}' }} other {{ '{' }}# événements{{ '}' }}{{ '}' }} , chosen with the plural rules of the locale. The dates are displayed in the time zone of the browser by default; see Dates and time zones to show them in another zone. The time grid follows the clock, so on the days of a daylight saving time change the events stay on their hour lines, and a day is always one calendar day when navigating or moving an event. The translation configuration sets the first day of the week and the Today text for every Scheduler, DatePicker included, and the scheduler section the texts of every Scheduler.
 
 ```typescript
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SchedulerEvent, SchedulerLabels, SchedulerModule } from '@exhaustive-ui/core/scheduler';
 
 @Component({
@@ -249,7 +250,7 @@ import { SchedulerEvent, SchedulerLabels, SchedulerModule } from '@exhaustive-ui
         </div>
     `,
     standalone: true,
-    imports: [SchedulerModule]
+    imports: [SchedulerModule, RouterLink]
 })
 export class SchedulerLocaleDemo {
     labels: Partial<SchedulerLabels> = {
@@ -289,7 +290,7 @@ export class SchedulerLocaleDemo {
 
 ## Dates and time zones
 
-The dates are read and written through the DateAdapter of the application. The start and end of the events and the date input accept a Date , an ISO 8601 text or a value of the adapter, and are shown on the wall clock of its display zone, "today" and the current time line included. The outputs and the date written back carry what the adapter serializes: with the Luxon adapter in Paris, an event at 2026-12-09T08:00:00Z sits on the 09:00 line, and moving it half an hour later emits start: '2026-12-09T08:30:00.000Z' . On the days of a daylight saving time change, events stay on their hour lines.
+The dates are read and written through the DateAdapter of the application. The start and end of the events and the date input accept a Date , an ISO 8601 text or a value of the adapter, and are shown on the wall clock of its display zone, "today" and the current time line included. The outputs and the date written back carry what the adapter serializes: with the Luxon adapter in Paris, an event at 2026-12-09T08:00:00Z sits on the 09:00 line, and moving it half an hour later emits start: '2026-12-09T08:30:00.000Z' . On the days of a daylight saving time change, events stay on their hour lines. The Internationalization guide describes the date adapters, the time zones and a complete recipe for dates stored in UTC.
 
 ## Accessibility
 

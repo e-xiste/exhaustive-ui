@@ -4629,7 +4629,7 @@ export class TableProductsDemo implements OnInit {
 
 ## Dates and Time Zones
 
-The date match modes of the column filters ( dateIs , dateIsNot , dateBefore , dateAfter ) compare calendar days in the display zone of the DateAdapter , and read Date objects, ISO 8601 texts and the values of the adapter in the rows and in the filter. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a row holding 2026-12-09T23:00:00Z matches a dateIs filter on December 10. The FilterService used on its own reads the same values but compares the days in the zone of the device.
+The date match modes of the column filters ( dateIs , dateIsNot , dateBefore , dateAfter ) compare calendar days in the display zone of the DateAdapter , and read Date objects, ISO 8601 texts and the values of the adapter in the rows and in the filter. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a row holding 2026-12-09T23:00:00Z matches a dateIs filter on December 10. The FilterService used on its own reads the same values but compares the days in the zone of the device. The Internationalization guide describes the date adapters, the time zones and a complete recipe for dates stored in UTC.
 
 ## Accessibility
 

@@ -385,7 +385,7 @@ export class JsonviewerThemingDemo {
 
 ## Dates and Time Zones
 
-By default, a Date (or a value of the DateAdapter , such as a Luxon DateTime ) is shown as its ISO 8601 instant in UTC, and texts stay texts. Set dateFormat to Intl.DateTimeFormat options to format the dates in the locale and the adapter's display zone; the ISO 8601 texts are then shown as dates too. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , "2026-12-09T23:00:00Z" shows as Dec 10, 2026, 12:00 AM.
+By default, a Date (or a value of the DateAdapter , such as a Luxon DateTime ) is shown as its ISO 8601 instant in UTC, and texts stay texts. Set dateFormat to Intl.DateTimeFormat options to format the dates in the locale and the adapter's display zone; the ISO 8601 texts are then shown as dates too. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , "2026-12-09T23:00:00Z" shows as Dec 10, 2026, 12:00 AM. The Internationalization guide describes the date adapters, the time zones and a complete recipe for dates stored in UTC.
 
 ## Accessibility
 

@@ -78,7 +78,7 @@ Locale for different languages and formats is defined globally, refer to the Exh
 
 ## Dates and time zones
 
-DatePicker reads and writes its dates through the DateAdapter of the application. By default, the model holds Date objects shown in the zone of the device. With provideLuxonDateAdapter from @exhaustive-ui/core/date/luxon (it needs the luxon package), the dates are shown and typed in the given zone and the model receives ISO instants in UTC. The model can hold a Date , an ISO 8601 text or a Luxon DateTime , and so can minDate , maxDate , disabledDates and defaultDate . Today, the presets and the limits follow the zone. With dataType="string" , the model keeps the text of the input. The names of the months and the days and the first day of the week come from the locale, unless the translation sets them or the firstDayOfWeek input is set.
+DatePicker reads and writes its dates through the DateAdapter of the application. By default, the model holds Date objects shown in the zone of the device. With provideLuxonDateAdapter from @exhaustive-ui/core/date/luxon (it needs the luxon package), the dates are shown and typed in the given zone and the model receives ISO instants in UTC. The model can hold a Date , an ISO 8601 text or a Luxon DateTime , and so can minDate , maxDate , disabledDates and defaultDate . Today, the presets and the limits follow the zone. With dataType="string" , the model keeps the text of the input. The names of the months and the days and the first day of the week come from the locale, unless the translation sets them or the firstDayOfWeek input is set. The Internationalization guide describes the date adapters, the time zones and a complete recipe for dates stored in UTC.
 
 ## Icon
 

@@ -234,10 +234,11 @@ export class DaterangepickerTemplateDemo {
 
 ## Labels and Locale
 
-The texts of the component, the names of the presets and the announcements included, are merged from the labels input with the English defaults. The names of the days and of the months, the date format and the first day of the week come from the locale of the configuration, set with setTranslation ; dateFormat , firstDayOfWeek and rangeSeparator override them for one component. To translate every DateRangePicker of the application, set the dateRangePicker section of the translation, such as provideExhaustive({{ '{' }} translation: {{ '{' }} dateRangePicker: {{ '{' }} presetsLabel: 'Périodes', custom: 'Personnalisée' {{ '}' }} {{ '}' }} {{ '}' }}) : the labels input wins over it, and it wins over the datePresets section shared with DatePicker. A later setTranslation updates the texts at once.
+The texts of the component, the names of the presets and the announcements included, are merged from the labels input with the English defaults. The names of the days and of the months, the date format and the first day of the week come from the locale of the configuration, set with setTranslation ; dateFormat , firstDayOfWeek and rangeSeparator override them for one component. To translate every DateRangePicker of the application, set the dateRangePicker section of the translation , such as provideExhaustive({{ '{' }} translation: {{ '{' }} dateRangePicker: {{ '{' }} presetsLabel: 'Périodes', custom: 'Personnalisée' {{ '}' }} {{ '}' }} {{ '}' }}) : the labels input wins over it, and it wins over the datePresets section shared with DatePicker. A later setTranslation updates the texts at once.
 
 ```typescript
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DateRangePickerModule, type DateRangePickerLabels } from '@exhaustive-ui/core/daterangepicker';
 
@@ -248,7 +249,7 @@ import { DateRangePickerModule, type DateRangePickerLabels } from '@exhaustive-u
         </div>
     `,
     standalone: true,
-    imports: [FormsModule, DateRangePickerModule]
+    imports: [FormsModule, DateRangePickerModule, RouterLink]
 })
 export class DaterangepickerLabelsDemo {
     range: Date[] | null = null;
@@ -273,7 +274,7 @@ export class DaterangepickerLabelsDemo {
 
 ## Dates and time zones
 
-DateRangePicker reads and writes its range through the DateAdapter of the application. By default, the model holds two Date objects shown in the zone of the device. With provideLuxonDateAdapter from @exhaustive-ui/core/date/luxon , the range is shown and typed in the given zone and the model receives ISO instants in UTC. The presets, such as today and last7Days , and the minDate , maxDate and disabledDates inputs follow the zone.
+DateRangePicker reads and writes its range through the DateAdapter of the application. By default, the model holds two Date objects shown in the zone of the device. With provideLuxonDateAdapter from @exhaustive-ui/core/date/luxon , the range is shown and typed in the given zone and the model receives ISO instants in UTC. The presets, such as today and last7Days , and the minDate , maxDate and disabledDates inputs follow the zone. The Internationalization guide describes the date adapters, the time zones and a complete recipe for dates stored in UTC.
 
 ## Clear
 

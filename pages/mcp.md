@@ -25,7 +25,7 @@ Eight tools, all read-only: the server reads the documentation and never changes
 | `search` | Searches the component docs, the guides, the API members (inputs, outputs, templates, pass-through keys, CSS classes, design tokens) and the code examples. |
 | `get_component` | Reads a component: its card (import, tag, key inputs, outputs, every template with its context, one example), selectors, import path, sections and examples, and on request its full API, example code or whole document. Takes up to 10 components at once. |
 | `get_example` | Returns one complete code example of a component, a standalone Angular component with its template and imports, by section or feature. |
-| `get_guide` | Reads a guide by name or route (installation, configuration, styled mode, Tailwind CSS, accessibility...), whole or one section. |
+| `get_guide` | Reads a guide by name or route (installation, configuration, styled mode, Tailwind CSS, accessibility, internationalization...), whole or one section. |
 | `get_setup` | Returns the setup steps for an environment: Angular CLI, configuration, styled or unstyled mode, Tailwind CSS, icons, custom icons, pass-through. |
 | `validate_usage` | Checks a template or component source against the compiled API: unknown inputs and outputs, invalid literal values, unsupported two-way bindings, deprecated inputs, inputs removed or renamed in v22, wrong selectors and PrimeNG imports. |
 | `version` | Returns the server version, the documented library version, where the docs were read from (live site, cache or offline snapshot) and the registered tools, resources and prompts. |
