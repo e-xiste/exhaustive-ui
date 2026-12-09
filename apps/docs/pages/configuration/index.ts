@@ -10,6 +10,7 @@ import { RuntimeDoc } from '@/doc/configuration/locale/runtimedoc';
 import { TranslationDoc } from '@/doc/configuration/locale/translationdoc';
 import { ProviderDoc } from '@/doc/configuration/provider-doc';
 import { RippleDoc } from '@/doc/configuration/ripple-doc';
+import { RtlDoc } from '@/doc/configuration/rtl-doc';
 import { OverlayAppendToDoc } from '@/doc/configuration/overlayappendto-doc';
 import { ThemeDoc } from '@/doc/configuration/theme-doc';
 import { ZIndexDoc } from '@/doc/configuration/zindex-doc';
@@ -79,6 +80,11 @@ export class ConfigurationDemo {
             id: 'filter-locale',
             label: 'Filter Locale',
             component: FilterLocaleDoc
+        },
+        {
+            id: 'rtl',
+            label: 'Right-to-left',
+            component: RtlDoc
         },
         {
             id: 'locale',

@@ -91,7 +91,7 @@ import {
 } from '@exhaustive-ui/core/types/treetable';
 import { Subject, Subscription } from 'rxjs';
 import { TreeTableStyle } from './style/treetablestyle';
-import { compareText } from '@exhaustive-ui/core/utils';
+import { compareText, logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 const TREETABLE_INSTANCE = new InjectionToken<TreeTable>('TREETABLE_INSTANCE');
 
@@ -4111,7 +4111,7 @@ export class TTRow extends BaseComponent {
             return;
         }
 
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowDown':
                 this.onArrowDownKey(event);
                 break;
@@ -4313,10 +4313,10 @@ export class TTRow extends BaseComponent {
         >
             @if (!tt.togglerIconTemplate() && !tt._togglerIconTemplate()) {
                 @if (rowNode().node.expanded) {
-                    <svg data-p-icon="chevron-down" [pBind]="ptm('nodetoggleicon')" [attr.aria-hidden]="true" />
+                    <svg data-p-icon="chevron-down" [class]="cx('nodeToggleIcon')" [pBind]="ptm('nodetoggleicon')" [attr.aria-hidden]="true" />
                 }
                 @if (!rowNode().node.expanded) {
-                    <svg data-p-icon="chevron-right" [pBind]="ptm('nodetoggleicon')" [attr.aria-hidden]="true" />
+                    <svg data-p-icon="chevron-right" [class]="cx('nodeToggleIcon')" [pBind]="ptm('nodetoggleicon')" [attr.aria-hidden]="true" />
                 }
             }
             <ng-template *ngTemplateOutlet="tt.togglerIconTemplate() || tt._togglerIconTemplate(); context: { $implicit: rowNode().node.expanded }"></ng-template>

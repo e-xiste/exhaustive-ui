@@ -13,7 +13,7 @@ const style = /*css*/ `
 
     .p-buttongroup p-button:not(:last-child) .p-button,
     .p-buttongroup p-button:not(:last-child) .p-button:hover {
-        border-right: 0 none;
+        border-inline-end: 0 none;
     }
 
     .p-buttongroup p-button:not(:first-of-type):not(:last-of-type) .p-button {

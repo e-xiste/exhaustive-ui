@@ -10,6 +10,7 @@ import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { InputOtpChangeEvent, InputOtpInputTemplateContext, InputOtpPassThrough } from '@exhaustive-ui/core/types/inputotp';
 import { InputOtpStyle } from './style/inputotpstyle';
+import { logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 export const INPUT_OTP_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
@@ -301,7 +302,7 @@ export class InputOtp extends BaseEditableHolder<InputOtpPassThrough> {
             return;
         }
 
-        switch (event.key) {
+        switch (logicalArrowKey(event.key, event.target as Element)) {
             case 'ArrowLeft':
                 this.moveToPrev(event);
                 event.preventDefault();

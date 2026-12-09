@@ -11,6 +11,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { DockItemTemplateContext, DockPassThrough } from '@exhaustive-ui/core/types/dock';
 import { DockStyle } from './style/dockstyle';
+import { logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 /**
  * Dock is a navigation component consisting of menuitems.
@@ -279,7 +280,7 @@ export class Dock extends BaseComponent<DockPassThrough> {
     }
 
     onListKeyDown(event) {
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowDown': {
                 if (this.position() === 'left' || this.position() === 'right') this.onArrowDownKey();
                 event.preventDefault();

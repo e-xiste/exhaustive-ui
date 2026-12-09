@@ -66,15 +66,14 @@ export const style = /*css*/ `
 
     .p-tieredmenu-submenu-icon {
         color: dt('tieredmenu.submenu.icon.color');
-        margin-left: auto;
+        margin-inline-start: auto;
         font-size: dt('tieredmenu.submenu.icon.size');
         width: dt('tieredmenu.submenu.icon.size');
         height: dt('tieredmenu.submenu.icon.size');
     }
 
     .p-tieredmenu-submenu-icon:dir(rtl) {
-        margin-left: 0;
-        margin-right: auto;
+        scale: -1 1;
     }
 
     .p-tieredmenu-item.p-focus > .p-tieredmenu-item-content {
@@ -131,11 +130,6 @@ export const style = /*css*/ `
         border: 0 none;
         padding-inline-start: dt('tieredmenu.submenu.mobile.indent');
         padding-inline-end: 0;
-    }
-
-    .p-tieredmenu-mobile .p-tieredmenu-submenu:dir(rtl) {
-        padding-inline-start: 0;
-        padding-inline-end: dt('tieredmenu.submenu.mobile.indent');
     }
 
     .p-tieredmenu-mobile .p-tieredmenu-submenu-icon {

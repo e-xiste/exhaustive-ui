@@ -310,10 +310,10 @@ export const style = /*css*/ `
         content: '';
         position: absolute;
         bottom: 2px;
-        left: 50%;
+        left: 50%; /* rtl-physical: centred with the negative margin */
         width: 1.25rem;
         height: 2px;
-        margin-left: -0.625rem;
+        margin-left: -0.625rem; /* rtl-physical: centres the grip */
         border-radius: 1px;
         background: currentColor;
         opacity: 0;

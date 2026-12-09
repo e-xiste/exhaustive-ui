@@ -8,6 +8,7 @@ import { BaseComponent } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { StepsStyle } from './style/stepsstyle';
+import { logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 /**
  * Steps components is an indicator for the steps in a wizard workflow.
@@ -167,7 +168,7 @@ export class Steps extends BaseComponent {
     }
 
     onItemKeydown(event: KeyboardEvent, item: MenuItem, i: number) {
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowRight': {
                 this.navigateToNextItem(event.target);
                 event.preventDefault();

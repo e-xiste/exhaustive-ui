@@ -23,7 +23,7 @@ const css = /*css*/ `
 
 .p-overflow-hidden {
     overflow: hidden;
-    padding-right: dt('scrollbar.width');
+    padding-inline-end: dt('scrollbar.width');
 }
 `;
 

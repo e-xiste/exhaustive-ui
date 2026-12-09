@@ -34,7 +34,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import { MegaMenuItemTemplateContext, MegaMenuPassThrough } from '@exhaustive-ui/core/types/megamenu';
-import { ZIndexUtils } from '@exhaustive-ui/core/utils';
+import { ZIndexUtils, logicalArrowKey } from '@exhaustive-ui/core/utils';
 import { MegaMenuStyle } from './style/megamenustyle';
 
 const MEGAMENU_INSTANCE = new InjectionToken<MegaMenu>('MEGAMENU_INSTANCE');
@@ -903,7 +903,7 @@ export class MegaMenu extends BaseComponent<MegaMenuPassThrough> {
     onKeyDown(event: KeyboardEvent) {
         const metaKey = event.metaKey || event.ctrlKey;
 
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowDown':
                 this.onArrowDownKey(event);
                 break;

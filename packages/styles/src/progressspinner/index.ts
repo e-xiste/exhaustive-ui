@@ -18,10 +18,7 @@ export const style = /*css*/ `
         transform-origin: center center;
         width: 100%;
         position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        right: 0;
+        inset: 0;
         margin: auto;
         animation: p-progressspinner-rotate 2s linear infinite;
     }

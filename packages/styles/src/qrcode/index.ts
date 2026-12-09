@@ -30,7 +30,7 @@ export const style = /*css*/ `
     .p-qrcode-icon {
         position: absolute;
         top: 50%;
-        left: 50%;
+        left: 50%; /* rtl-physical: centred with translate(-50%) */
         display: flex;
         align-items: center;
         justify-content: center;

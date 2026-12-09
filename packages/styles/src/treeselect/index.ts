@@ -109,7 +109,7 @@ export const style = /*css*/ `
     .p-treeselect-overlay {
         position: absolute;
         top: 0;
-        left: 0;
+        left: 0; /* rtl-physical: placed by JS in page coordinates */
         background: dt('treeselect.overlay.background');
         color: dt('treeselect.overlay.color');
         border: 1px solid dt('treeselect.overlay.border.color');

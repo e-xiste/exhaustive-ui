@@ -3,6 +3,7 @@ export const style = /*css*/ `
         display: flex;
         flex-grow: 1;
         flex-direction: column;
+        /* align="left|right|alternate" are physical sides: the layout keeps a left-to-right order */
         direction: ltr;
         list-style: none;
         margin: 0;
@@ -10,11 +11,11 @@ export const style = /*css*/ `
     }
 
     .p-timeline-left .p-timeline-event-opposite {
-        text-align: right;
+        text-align: right; /* rtl-physical: align="left|right|alternate" */
     }
 
     .p-timeline-left .p-timeline-event-content {
-        text-align: left;
+        text-align: left; /* rtl-physical: align="left|right|alternate" */
     }
 
     .p-timeline-right .p-timeline-event {
@@ -22,11 +23,11 @@ export const style = /*css*/ `
     }
 
     .p-timeline-right .p-timeline-event-opposite {
-        text-align: left;
+        text-align: left; /* rtl-physical: align="left|right|alternate" */
     }
 
     .p-timeline-right .p-timeline-event-content {
-        text-align: right;
+        text-align: right; /* rtl-physical: align="left|right|alternate" */
     }
 
     .p-timeline-vertical.p-timeline-alternate .p-timeline-event:nth-child(even) {
@@ -34,19 +35,25 @@ export const style = /*css*/ `
     }
 
     .p-timeline-vertical.p-timeline-alternate .p-timeline-event:nth-child(odd) .p-timeline-event-opposite {
-        text-align: right;
+        text-align: right; /* rtl-physical: align="left|right|alternate" */
     }
 
     .p-timeline-vertical.p-timeline-alternate .p-timeline-event:nth-child(odd) .p-timeline-event-content {
-        text-align: left;
+        text-align: left; /* rtl-physical: align="left|right|alternate" */
     }
 
     .p-timeline-vertical.p-timeline-alternate .p-timeline-event:nth-child(even) .p-timeline-event-opposite {
-        text-align: left;
+        text-align: left; /* rtl-physical: align="left|right|alternate" */
     }
 
     .p-timeline-vertical.p-timeline-alternate .p-timeline-event:nth-child(even) .p-timeline-event-content {
-        text-align: right;
+        text-align: right; /* rtl-physical: align="left|right|alternate" */
+    }
+
+    /* the texts keep the reading direction of the page */
+    .p-timeline-event-opposite:dir(rtl),
+    .p-timeline-event-content:dir(rtl) {
+        direction: rtl;
     }
 
     .p-timeline-vertical .p-timeline-event-opposite,

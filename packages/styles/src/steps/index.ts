@@ -30,7 +30,7 @@ export const style = /*css*/ `
         border-top: 2px solid dt('steps.separator.background');
         width: 100%;
         top: 50%;
-        left: 0;
+        inset-inline-start: 0;
         display: block;
         position: absolute;
         margin-top: calc(-1rem + 1px);
@@ -39,6 +39,10 @@ export const style = /*css*/ `
     .p-steps-item:first-child::before {
         width: calc(50% + 1rem);
         transform: translateX(100%);
+    }
+
+    .p-steps-item:first-child:dir(rtl)::before {
+        transform: translateX(-100%);
     }
 
     .p-steps-item:last-child::before {

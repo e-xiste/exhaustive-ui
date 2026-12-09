@@ -107,7 +107,7 @@ export const style = /*css*/ `
     .p-select-overlay {
         position: absolute;
         top: 0;
-        left: 0;
+        left: 0; /* rtl-physical: placed by JS in page coordinates */
         background: dt('select.overlay.background');
         color: dt('select.overlay.color');
         border: 1px solid dt('select.overlay.border.color');

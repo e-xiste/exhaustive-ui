@@ -53,6 +53,12 @@ jobs:
               run: |
                   pnpm run lint
 
+            # Physical CSS (left, margin-right, text-align: left...) breaks right-to-left layouts:
+            # styles use logical properties, or a /* rtl-physical: reason */ comment
+            - name: RTL styles
+              run: |
+                  pnpm run rtl:check
+
             - name: Security Audit
               run: |
                   pnpm run security:check

@@ -34,6 +34,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { PanelMenuItemTemplateContext, PanelMenuPassThrough } from '@exhaustive-ui/core/types/panelmenu';
 import { PanelMenuStyle } from './style/panelmenustyle';
 import { injectTextMatcher } from '@exhaustive-ui/core/config';
+import { logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 const PANELMENU_INSTANCE = new InjectionToken<PanelMenu>('PANELMENU_INSTANCE');
 const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INSTANCE');
@@ -635,7 +636,7 @@ export class PanelMenuList extends BaseComponent {
     onKeyDown(event) {
         const metaKey = event.metaKey || event.ctrlKey;
 
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowDown':
                 this.onArrowDownKey(event);
                 break;

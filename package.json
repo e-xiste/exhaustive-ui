@@ -37,6 +37,8 @@
         "i18n:audit": "node scripts/i18n-audit/static.mjs && node scripts/i18n-audit/locales.mjs",
         "i18n:audit:runtime": "node scripts/i18n-audit/runtime.mjs",
         "i18n:audit:report": "node scripts/i18n-audit/report.mjs",
+        "rtl:check": "node --test scripts/check-rtl-css.test.mjs && node scripts/check-rtl-css.mjs",
+        "rtl:screenshots": "node scripts/rtl-screenshots.mjs",
         "lint": "eslint . --cache --cache-location node_modules/.cache/eslint/",
         "lint:fix": "eslint . --fix",
         "test:unit": "pnpm run build:exhaustive-ui && pnpm run test:icons && pnpm --filter @exhaustive-ui/core test:unit",

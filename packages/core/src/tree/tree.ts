@@ -61,6 +61,7 @@ import {
 import { Subscription } from 'rxjs';
 import { TreeStyle } from './style/treestyle';
 import { injectLocale, injectTextMatcher } from '@exhaustive-ui/core/config';
+import { logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 const TREE_INSTANCE = new InjectionToken<Tree>('TREE_INSTANCE');
 
@@ -599,7 +600,7 @@ export class UITreeNode extends BaseComponent<TreePassThrough> {
             return;
         }
 
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             //down arrow
             case 'ArrowDown':
                 this.onArrowDown(event);

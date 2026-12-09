@@ -39,7 +39,7 @@ export const style = /*css*/ `
         padding: 12px 15px;
         tab-size: 4;
         -moz-tab-size: 4;
-        text-align: left;
+        text-align: start;
         white-space: pre-wrap;
         word-wrap: break-word;
     }
@@ -100,7 +100,7 @@ export const style = /*css*/ `
     .ql-editor li:not(.ql-direction-rtl)::before {
         margin-inline-start: -1.5rem;
         margin-inline-end: 0.3rem;
-        text-align: right;
+        text-align: end;
     }
     .ql-editor li.ql-direction-rtl::before {
         margin-inline-start: 0.3rem;
@@ -214,7 +214,7 @@ export const style = /*css*/ `
     .ql-editor li:not(.ql-direction-rtl) > .ql-ui::before {
         margin-inline-start: -1.5rem;
         margin-inline-end: 0.3rem;
-        text-align: right;
+        text-align: end;
     }
     .ql-editor li.ql-direction-rtl > .ql-ui::before {
         margin-inline-start: 0.3rem;
@@ -305,7 +305,7 @@ export const style = /*css*/ `
         margin: 0 auto;
     }
     .ql-editor .ql-video.ql-align-right {
-        margin: 0 0 0 auto;
+        margin: 0 0 0 auto; /* rtl-physical: the user chose right alignment */
     }
     .ql-editor .ql-bg-black {
         background: #000;
@@ -381,7 +381,7 @@ export const style = /*css*/ `
         text-align: justify;
     }
     .ql-editor .ql-align-right {
-        text-align: right;
+        text-align: right; /* rtl-physical: the user chose right alignment */
     }
     .ql-editor.ql-blank::before {
         color: dt('form.field.placeholder.color');
@@ -404,7 +404,7 @@ export const style = /*css*/ `
         border: none;
         cursor: pointer;
         display: inline-block;
-        float: left;
+        float: inline-start;
         height: 24px;
         padding-block: 3px;
         padding-inline: 5px;
@@ -412,7 +412,7 @@ export const style = /*css*/ `
     }
     .ql-snow.ql-toolbar button svg,
     .ql-snow .ql-toolbar button svg {
-        float: left;
+        float: inline-start;
         height: 100%;
     }
     .ql-snow.ql-toolbar button:active:hover,
@@ -642,7 +642,7 @@ export const style = /*css*/ `
     .ql-snow .ql-picker {
         color: #444;
         display: inline-block;
-        float: left;
+        float: inline-start;
         inset-inline-start: 0;
         font-size: 14px;
         font-weight: 500;
@@ -719,7 +719,7 @@ export const style = /*css*/ `
     }
     .ql-snow .ql-color-picker .ql-picker-item {
         border: 1px solid transparent;
-        float: left;
+        float: inline-start;
         height: 16px;
         margin: 2px;
         padding: 0;
