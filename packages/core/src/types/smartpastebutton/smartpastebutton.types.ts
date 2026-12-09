@@ -91,10 +91,16 @@ export interface SmartPasteButtonLabels {
     stop: string;
     /** Announcement when the request starts. */
     loading: string;
-    /** Announcement of the filled fields. `{0}` is their number, `{1}` their labels. */
+    /**
+     * Announcement of the filled fields. `{count}` (or `{0}`) is their number, `{fields}` (or `{1}`) their labels, as an ICU plural message:
+     * `{count, plural, one {# field filled: {fields}} other {# fields filled: {fields}}}`.
+     */
     filled: string;
-    /** Announcement of one filled field. `{0}` is its label. */
-    filledOne: string;
+    /**
+     * Announcement of one filled field, instead of filled. `{0}` is its label.
+     * @deprecated Use the `one` branch of the plural message of filled.
+     */
+    filledOne?: string;
     /** Announcement when no field could be filled. */
     filledNone: string;
     /** Announcement when the request is stopped. */
