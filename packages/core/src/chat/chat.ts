@@ -21,7 +21,8 @@ import {
     ViewEncapsulation,
     inject
 } from '@angular/core';
-import { SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { SharedModule } from '@exhaustive-ui/core/api';
+import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { InfiniteScroll } from '@exhaustive-ui/core/infinitescroll';
@@ -88,12 +89,9 @@ export const CHAT_DEFAULT_LABELS: ChatLabels = {
     errorAnnouncement: '{0}: {1}',
     counter: '{0} / {1}',
     historyLoading: 'Loading older messages',
-    historyLoaded: '{count} older messages loaded',
-    historyLoadedOne: '1 older message loaded',
+    historyLoaded: '{count, plural, one {# older message loaded} other {# older messages loaded}}',
     historyEnd: 'Start of the conversation'
 };
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.replace(`{${index}}`, String(value)), text);
 
 /**
  * Distance in pixels from the end of the conversation under which it is considered read to the end.
@@ -713,7 +711,7 @@ export class Chat extends BaseComponent<ChatPassThrough> {
      */
     readonly announceMessages = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
-     * Texts of the component, merged with the default ones.
+     * Texts of the component, merged with the `chat` section of the translation and the default ones.
      * @group Props
      */
     readonly labels = input<Partial<ChatLabels> | null | undefined>();
@@ -821,12 +819,16 @@ export class Chat extends BaseComponent<ChatPassThrough> {
 
     readonly isGenerating = computed(() => this.generating() || this.messageList().some((message) => message.status === 'streaming'));
 
-    readonly mergedLabels = computed<ChatLabels>(() => ({ ...CHAT_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    private readonly translation = injectTranslation();
+
+    private readonly locale = injectLocale();
+
+    readonly mergedLabels = injectLabels<ChatLabels>('chat', CHAT_DEFAULT_LABELS, this.labels);
 
     readonly historyLabels = computed<InfiniteScrollLabels>(() => ({
         loading: this.labelOf('historyLoading'),
         loaded: this.labelOf('historyLoaded'),
-        loadedOne: this.labelOf('historyLoadedOne'),
+        loadedOne: this.mergedLabels().historyLoadedOne,
         end: this.labelOf('historyEnd')
     }));
 
@@ -845,7 +847,7 @@ export class Chat extends BaseComponent<ChatPassThrough> {
 
     readonly lastUserIndex = computed(() => this.lastIndexOf('user'));
 
-    readonly counterText = computed(() => format(this.labelOf('counter'), this.draft().length, this.maxLength() ?? 0));
+    readonly counterText = computed(() => this.format('counter', [this.draft().length, this.maxLength() ?? 0]));
 
     /**
      * Whether the conversation is scrolled to its end. New content keeps it there.
@@ -892,8 +894,13 @@ export class Chat extends BaseComponent<ChatPassThrough> {
 
     /******************** Template helpers ********************/
 
-    labelOf(key: keyof ChatLabels): string {
+    labelOf(key: Exclude<keyof ChatLabels, 'historyLoadedOne'>): string {
         return this.mergedLabels()[key];
+    }
+
+    /** A text of the component with its placeholders filled for the locale. */
+    format(key: Exclude<keyof ChatLabels, 'historyLoadedOne'>, params: (string | number)[]): string {
+        return formatMessage(this.labelOf(key), params, this.locale());
     }
 
     idOf(message: ChatMessage, part: string): string {
@@ -934,7 +941,7 @@ export class Chat extends BaseComponent<ChatPassThrough> {
     }
 
     sizeOf(bytes: number): string {
-        const units: string[] = this.config.getTranslation(TranslationKeys.FILE_SIZE_TYPES) ?? ['B', 'KB', 'MB', 'GB', 'TB'];
+        const units: readonly string[] = this.translation().fileSizeTypes ?? ['B', 'KB', 'MB', 'GB', 'TB'];
         if (bytes < 1024) {
             return `${bytes} ${units[0]}`;
         }
@@ -943,7 +950,7 @@ export class Chat extends BaseComponent<ChatPassThrough> {
     }
 
     removeLabel(attachment: ChatAttachment): string {
-        return format(this.labelOf('removeAttachment'), attachment.name);
+        return this.format('removeAttachment', [attachment.name]);
     }
 
     messageContext(message: ChatMessage, index: number, last: boolean): ChatMessageTemplateContext {
@@ -1302,7 +1309,7 @@ export class Chat extends BaseComponent<ChatPassThrough> {
             return;
         }
         const author = this.authorOf(message);
-        const text = message.status === 'error' ? format(this.labelOf('errorAnnouncement'), author, message.error || this.labelOf('error')) : format(this.labelOf('announcement'), author, chatPlainText(message.content));
+        const text = message.status === 'error' ? this.format('errorAnnouncement', [author, message.error || this.labelOf('error')]) : this.format('announcement', [author, chatPlainText(message.content)]);
         const key = ++this.logKey;
         this.logEntries.update((entries) => [...entries, { key, text }].slice(-LOG_SIZE));
     }
