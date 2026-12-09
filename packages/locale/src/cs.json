@@ -246,12 +246,32 @@
       "yearToDate": "Od začátku roku",
       "presetSelectedMessage": "{2}: {0} až {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Mezerník",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Toto pole je povinné.",
       "requiredtrue": "Toto pole je povinné.",
       "email": "Zadejte platnou e-mailovou adresu.",
-      "minlength": "Zadejte alespoň tento počet znaků: {requiredLength}.",
-      "maxlength": "Zadejte nejvýše tento počet znaků: {requiredLength}.",
+      "minlength": "{requiredLength, plural, one {Zadejte alespoň # znak.} few {Zadejte alespoň # znaky.} many {Zadejte alespoň # znaku.} other {Zadejte alespoň # znaků.}}",
+      "maxlength": "{requiredLength, plural, one {Zadejte nejvýše # znak.} few {Zadejte nejvýše # znaky.} many {Zadejte nejvýše # znaku.} other {Zadejte nejvýše # znaků.}}",
       "min": "Zadejte hodnotu {min} nebo vyšší.",
       "max": "Zadejte hodnotu {max} nebo nižší.",
       "mindate": "Zadejte datum {minDate} nebo pozdější.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Vlevo",
       "alignCenter": "Na střed",
       "alignRight": "Vpravo",
-      "alignJustify": "Do bloku"
+      "alignJustify": "Do bloku",
+      "headingLevel": "Nadpis {level}",
+      "small": "Malé",
+      "large": "Velké",
+      "huge": "Obrovské",
+      "visitUrl": "Navštívit URL:",
+      "edit": "Upravit",
+      "remove": "Odstranit",
+      "save": "Uložit",
+      "enterLink": "Zadejte odkaz:",
+      "enterFormula": "Zadejte vzorec:",
+      "enterVideo": "Zadejte video:"
     }
   }
 }

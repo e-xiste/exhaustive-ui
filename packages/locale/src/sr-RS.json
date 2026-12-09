@@ -246,12 +246,32 @@
       "yearToDate": "Од почетка године",
       "presetSelectedMessage": "{2}: од {0} до {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Размак",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Ово поље је обавезно.",
       "requiredtrue": "Ово поље је обавезно.",
       "email": "Унесите исправну адресу е-поште.",
-      "minlength": "Унесите најмање {requiredLength} знакова.",
-      "maxlength": "Унесите највише {requiredLength} знакова.",
+      "minlength": "{requiredLength, plural, one {Унесите најмање # знак.} few {Унесите најмање # знака.} other {Унесите најмање # знакова.}}",
+      "maxlength": "{requiredLength, plural, one {Унесите највише # знак.} few {Унесите највише # знака.} other {Унесите највише # знакова.}}",
       "min": "Унесите вредност {min} или већу.",
       "max": "Унесите вредност {max} или мању.",
       "mindate": "Унесите датум {minDate} или каснији.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Лево",
       "alignCenter": "Центрирано",
       "alignRight": "Десно",
-      "alignJustify": "Обострано"
+      "alignJustify": "Обострано",
+      "headingLevel": "Наслов {level}",
+      "small": "Мала",
+      "large": "Велика",
+      "huge": "Огромна",
+      "visitUrl": "Посети URL:",
+      "edit": "Уреди",
+      "remove": "Уклони",
+      "save": "Сачувај",
+      "enterLink": "Унесите везу:",
+      "enterFormula": "Унесите формулу:",
+      "enterVideo": "Унесите видео:"
     }
   }
 }

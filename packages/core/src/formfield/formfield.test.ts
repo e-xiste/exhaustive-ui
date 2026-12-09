@@ -833,6 +833,20 @@ describe('FormField', () => {
             expect(resolveError({ key: 'weird', params: {} }, { provided: { invalid: 'Bad {label}.' } }, 'X').message).toBe('Bad X.');
             expect(resolveError({ key: 'minLength', params: { requiredLength: 2 } }, { provided: { minlength: 'Min {requiredLength}' } }, undefined).message).toBe('Min 2');
         });
+
+        it('chooses the plural form of the length messages for the count and the locale, and keeps plain placeholders working', () => {
+            expect(resolveError({ key: 'minlength', params: { requiredLength: 1, actualLength: 0 } }, {}, undefined).message).toBe('Enter at least 1 character.');
+            expect(resolveError({ key: 'minlength', params: { requiredLength: 3, actualLength: 0 } }, {}, undefined).message).toBe('Enter at least 3 characters.');
+            expect(resolveError({ key: 'maxLength', params: { requiredLength: 1 } }, {}, undefined).message).toBe('Enter no more than 1 character.');
+            expect(resolveError({ key: 'maxlength', params: { requiredLength: 1000 } }, {}, undefined).message).toBe('Enter no more than 1,000 characters.');
+            const translation = { minlength: '{requiredLength, plural, one {Au moins # caractère.} other {Au moins # caractères.}}', maxlength: 'Pas plus de {requiredLength} caractères.' };
+            expect(resolveError({ key: 'minlength', params: { requiredLength: 1 } }, { translation }, undefined, undefined, 'fr').message).toBe('Au moins 1 caractère.');
+            expect(resolveError({ key: 'minlength', params: { requiredLength: 2 } }, { translation }, undefined, undefined, 'fr').message).toBe('Au moins 2 caractères.');
+            expect(resolveError({ key: 'maxlength', params: { requiredLength: 2 } }, { translation }, undefined, undefined, 'fr').message).toBe('Pas plus de 2 caractères.');
+            const russian = { minlength: '{requiredLength, plural, one {Не менее # символа.} few {Не менее # символов.} many {Не менее # символов.} other {Не менее # символа.}}' };
+            expect(resolveError({ key: 'minlength', params: { requiredLength: 21 } }, { translation: russian }, undefined, undefined, 'ru').message).toBe('Не менее 21 символа.');
+            expect(resolveError({ key: 'minlength', params: { requiredLength: 5 } }, { translation: russian }, undefined, undefined, 'ru').message).toBe('Не менее 5 символов.');
+        });
     });
 
     describe('Label variants', () => {

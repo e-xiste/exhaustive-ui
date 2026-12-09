@@ -246,12 +246,32 @@
       "yearToDate": "من بداية السنة حتى اليوم",
       "presetSelectedMessage": "{2}: من {0} إلى {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "مسافة",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "هذا الحقل مطلوب.",
       "requiredtrue": "هذا الحقل مطلوب.",
       "email": "أدخل عنوان بريد إلكتروني صالحًا.",
-      "minlength": "أدخل {requiredLength} حرفًا على الأقل.",
-      "maxlength": "أدخل {requiredLength} حرفًا على الأكثر.",
+      "minlength": "{requiredLength, plural, zero {أدخل # حرف على الأقل.} one {أدخل حرفًا واحدًا على الأقل.} two {أدخل حرفين على الأقل.} few {أدخل # أحرف على الأقل.} many {أدخل # حرفًا على الأقل.} other {أدخل # حرف على الأقل.}}",
+      "maxlength": "{requiredLength, plural, zero {أدخل # حرف على الأكثر.} one {أدخل حرفًا واحدًا على الأكثر.} two {أدخل حرفين على الأكثر.} few {أدخل # أحرف على الأكثر.} many {أدخل # حرفًا على الأكثر.} other {أدخل # حرف على الأكثر.}}",
       "min": "أدخل قيمة تساوي {min} أو أكبر.",
       "max": "أدخل قيمة تساوي {max} أو أقل.",
       "mindate": "أدخل تاريخًا يوافق {minDate} أو بعده.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "يسار",
       "alignCenter": "وسط",
       "alignRight": "يمين",
-      "alignJustify": "ضبط"
+      "alignJustify": "ضبط",
+      "headingLevel": "عنوان {level}",
+      "small": "صغير",
+      "large": "كبير",
+      "huge": "ضخم",
+      "visitUrl": "زيارة عنوان URL:",
+      "edit": "تعديل",
+      "remove": "إزالة",
+      "save": "حفظ",
+      "enterLink": "أدخل الرابط:",
+      "enterFormula": "أدخل الصيغة:",
+      "enterVideo": "أدخل الفيديو:"
     }
   }
 }

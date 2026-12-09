@@ -246,12 +246,32 @@
       "yearToDate": "De la începutul anului",
       "presetSelectedMessage": "{2}: {0} – {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Spațiu",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Acest câmp este obligatoriu.",
       "requiredtrue": "Acest câmp este obligatoriu.",
       "email": "Introduceți o adresă de e-mail validă.",
-      "minlength": "Introduceți cel puțin {requiredLength} caractere.",
-      "maxlength": "Introduceți cel mult {requiredLength} caractere.",
+      "minlength": "{requiredLength, plural, one {Introduceți cel puțin # caracter.} few {Introduceți cel puțin # caractere.} other {Introduceți cel puțin # de caractere.}}",
+      "maxlength": "{requiredLength, plural, one {Introduceți cel mult # caracter.} few {Introduceți cel mult # caractere.} other {Introduceți cel mult # de caractere.}}",
       "min": "Introduceți o valoare de cel puțin {min}.",
       "max": "Introduceți o valoare de cel mult {max}.",
       "mindate": "Introduceți o dată începând cu {minDate}.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Stânga",
       "alignCenter": "Centru",
       "alignRight": "Dreapta",
-      "alignJustify": "Stânga-dreapta"
+      "alignJustify": "Stânga-dreapta",
+      "headingLevel": "Titlu {level}",
+      "small": "Mic",
+      "large": "Mare",
+      "huge": "Foarte mare",
+      "visitUrl": "Vizitează URL-ul:",
+      "edit": "Editează",
+      "remove": "Elimină",
+      "save": "Salvează",
+      "enterLink": "Introduceți linkul:",
+      "enterFormula": "Introduceți formula:",
+      "enterVideo": "Introduceți videoclipul:"
     }
   }
 }

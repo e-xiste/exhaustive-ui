@@ -246,12 +246,32 @@
       "yearToDate": "Жыл басынан бері",
       "presetSelectedMessage": "{2}: {0} – {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Бос орын",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Бұл өрісті толтыру міндетті.",
       "requiredtrue": "Бұл өрісті толтыру міндетті.",
       "email": "Жарамды электрондық пошта мекенжайын енгізіңіз.",
-      "minlength": "Кемінде {requiredLength} таңба енгізіңіз.",
-      "maxlength": "Ең көбі {requiredLength} таңба енгізіңіз.",
+      "minlength": "{requiredLength, plural, one {Кемінде # таңба енгізіңіз.} other {Кемінде # таңба енгізіңіз.}}",
+      "maxlength": "{requiredLength, plural, one {Ең көбі # таңба енгізіңіз.} other {Ең көбі # таңба енгізіңіз.}}",
       "min": "{min} немесе одан үлкен мән енгізіңіз.",
       "max": "{max} немесе одан кіші мән енгізіңіз.",
       "mindate": "{minDate} күні немесе одан кейінгі күнді енгізіңіз.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Сол жақ",
       "alignCenter": "Орта",
       "alignRight": "Оң жақ",
-      "alignJustify": "Ені бойынша"
+      "alignJustify": "Ені бойынша",
+      "headingLevel": "Тақырып {level}",
+      "small": "Кіші",
+      "large": "Үлкен",
+      "huge": "Өте үлкен",
+      "visitUrl": "URL мекенжайына өту:",
+      "edit": "Өңдеу",
+      "remove": "Жою",
+      "save": "Сақтау",
+      "enterLink": "Сілтемені енгізіңіз:",
+      "enterFormula": "Формуланы енгізіңіз:",
+      "enterVideo": "Бейнені енгізіңіз:"
     }
   }
 }

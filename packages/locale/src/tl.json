@@ -246,12 +246,32 @@
       "yearToDate": "Taon hanggang ngayon",
       "presetSelectedMessage": "{2}: {0} hanggang {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Space",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Kinakailangan ang field na ito.",
       "requiredtrue": "Kinakailangan ang field na ito.",
       "email": "Maglagay ng wastong email address.",
-      "minlength": "Maglagay ng hindi bababa sa {requiredLength} character.",
-      "maxlength": "Maglagay ng hindi hihigit sa {requiredLength} character.",
+      "minlength": "{requiredLength, plural, one {Maglagay ng hindi bababa sa # character.} other {Maglagay ng hindi bababa sa # character.}}",
+      "maxlength": "{requiredLength, plural, one {Maglagay ng hindi hihigit sa # character.} other {Maglagay ng hindi hihigit sa # character.}}",
       "min": "Maglagay ng halaga na {min} o higit pa.",
       "max": "Maglagay ng halaga na {max} o mas mababa.",
       "mindate": "Maglagay ng petsa sa o pagkatapos ng {minDate}.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Kaliwa",
       "alignCenter": "Gitna",
       "alignRight": "Kanan",
-      "alignJustify": "I-justify"
+      "alignJustify": "I-justify",
+      "headingLevel": "Pamagat {level}",
+      "small": "Maliit",
+      "large": "Malaki",
+      "huge": "Napakalaki",
+      "visitUrl": "Bisitahin ang URL:",
+      "edit": "I-edit",
+      "remove": "Alisin",
+      "save": "I-save",
+      "enterLink": "Ilagay ang link:",
+      "enterFormula": "Ilagay ang formula:",
+      "enterVideo": "Ilagay ang video:"
     }
   }
 }

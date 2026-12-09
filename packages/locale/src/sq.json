@@ -246,12 +246,32 @@
       "yearToDate": "Nga fillimi i vitit",
       "presetSelectedMessage": "{2}: nga {0} deri më {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Hapësirë",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Kjo fushë është e detyrueshme.",
       "requiredtrue": "Kjo fushë është e detyrueshme.",
       "email": "Shkruaj një adresë email të vlefshme.",
-      "minlength": "Shkruaj të paktën {requiredLength} karaktere.",
-      "maxlength": "Shkruaj jo më shumë se {requiredLength} karaktere.",
+      "minlength": "{requiredLength, plural, one {Shkruaj të paktën # karakter.} other {Shkruaj të paktën # karaktere.}}",
+      "maxlength": "{requiredLength, plural, one {Shkruaj jo më shumë se # karakter.} other {Shkruaj jo më shumë se # karaktere.}}",
       "min": "Shkruaj një vlerë {min} ose më të madhe.",
       "max": "Shkruaj një vlerë {max} ose më të vogël.",
       "mindate": "Shkruaj një datë më {minDate} ose më vonë.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Majtas",
       "alignCenter": "Në qendër",
       "alignRight": "Djathtas",
-      "alignJustify": "Në të dyja anët"
+      "alignJustify": "Në të dyja anët",
+      "headingLevel": "Titull {level}",
+      "small": "I vogël",
+      "large": "I madh",
+      "huge": "Shumë i madh",
+      "visitUrl": "Vizito URL-në:",
+      "edit": "Ndrysho",
+      "remove": "Hiq",
+      "save": "Ruaj",
+      "enterLink": "Shkruaj lidhjen:",
+      "enterFormula": "Shkruaj formulën:",
+      "enterVideo": "Shkruaj videon:"
     }
   }
 }

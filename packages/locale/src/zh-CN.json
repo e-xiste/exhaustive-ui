@@ -246,12 +246,32 @@
       "yearToDate": "今年至今",
       "presetSelectedMessage": "{2}：{0} 至 {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "空格",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "此字段为必填项。",
       "requiredtrue": "此字段为必填项。",
       "email": "请输入有效的电子邮件地址。",
-      "minlength": "请至少输入 {requiredLength} 个字符。",
-      "maxlength": "请输入不超过 {requiredLength} 个字符。",
+      "minlength": "{requiredLength, plural, other {请至少输入 # 个字符。}}",
+      "maxlength": "{requiredLength, plural, other {请输入不超过 # 个字符。}}",
       "min": "请输入大于或等于 {min} 的值。",
       "max": "请输入小于或等于 {max} 的值。",
       "mindate": "请输入 {minDate} 或之后的日期。",
@@ -1409,7 +1429,18 @@
       "alignLeft": "左对齐",
       "alignCenter": "居中",
       "alignRight": "右对齐",
-      "alignJustify": "两端对齐"
+      "alignJustify": "两端对齐",
+      "headingLevel": "标题 {level}",
+      "small": "小",
+      "large": "大",
+      "huge": "特大",
+      "visitUrl": "访问网址：",
+      "edit": "编辑",
+      "remove": "删除",
+      "save": "保存",
+      "enterLink": "请输入链接：",
+      "enterFormula": "请输入公式：",
+      "enterVideo": "请输入视频："
     }
   }
 }

@@ -24,7 +24,7 @@ import { AI_ASSIST_ADAPTER, fieldCaretRect, formatAIAssistText, replaceFieldText
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
-import { injectLabels, injectTextMatcher, injectTranslation } from '@exhaustive-ui/core/config';
+import { injectKeyNames, injectLabels, injectTextMatcher, injectTranslation, keyName } from '@exhaustive-ui/core/config';
 import { Button, ButtonDirective, ButtonLabel } from '@exhaustive-ui/core/button';
 import type { AIAssistAdapter, AIAssistCompleteFn, AIAssistStatus } from '@exhaustive-ui/core/types/aiassist';
 import type {
@@ -566,6 +566,11 @@ export class InlineAIAssist extends BaseComponent<InlineAIAssistPassThrough> {
 
     readonly activeOptionId = computed(() => (this.options().length ? this.optionId(Math.min(this.focusedIndex(), this.options().length - 1)) : undefined));
 
+    /**
+     * Names of the keyboard keys of the shortcut, from the `keyNames` group of the translation. The symbols of Apple devices are not translated.
+     */
+    readonly keyNames = injectKeyNames();
+
     readonly isApple = computed(() => {
         const navigator = this.document?.defaultView?.navigator as any;
         return isPlatformBrowser(this.platformId) && /Mac|iPhone|iPad|iPod/i.test(navigator?.userAgentData?.platform || navigator?.platform || navigator?.userAgent || '');
@@ -580,12 +585,13 @@ export class InlineAIAssist extends BaseComponent<InlineAIAssistPassThrough> {
             return '';
         }
         const apple = this.isApple();
+        const names = this.keyNames();
         const parts: string[] = [];
-        if (keys.ctrl) parts.push(apple ? '⌃' : 'Ctrl');
-        if (keys.alt) parts.push(apple ? '⌥' : 'Alt');
-        if (keys.shift) parts.push(apple ? '⇧' : 'Shift');
-        if (keys.meta) parts.push(apple ? '⌘' : 'Meta');
-        parts.push(keys.key.length === 1 ? keys.key.toUpperCase() : keys.key);
+        if (keys.ctrl) parts.push(apple ? '⌃' : names.ctrl);
+        if (keys.alt) parts.push(apple ? '⌥' : names.alt);
+        if (keys.shift) parts.push(apple ? '⇧' : names.shift);
+        if (keys.meta) parts.push(apple ? '⌘' : names.meta);
+        parts.push(keyName(keys.key, names) ?? (keys.key.length === 1 ? keys.key.toUpperCase() : keys.key));
         return parts.join(apple ? '' : '+');
     });
 
@@ -724,7 +730,7 @@ export class InlineAIAssist extends BaseComponent<InlineAIAssistPassThrough> {
         this.visible.set(false);
         this.unlistenWindow();
         this.write(snapshot, text);
-        this.say(formatAIAssistText(this.labelOf('replaced'), this.isApple() ? '⌘Z' : 'Ctrl+Z'));
+        this.say(formatAIAssistText(this.labelOf('replaced'), this.isApple() ? '⌘Z' : `${this.keyNames().ctrl}+Z`));
         this.onAccept.emit({ action, original: snapshot.text, text });
         this.onClose.emit();
         this.status.set('idle');

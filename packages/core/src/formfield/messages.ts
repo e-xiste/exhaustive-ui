@@ -1,4 +1,5 @@
 import { InjectionToken, Provider } from '@angular/core';
+import { formatMessage } from '@exhaustive-ui/core/config';
 import type { FormFieldErrorItem, FormFieldErrorContext, FormFieldLabels, FormFieldMessage, FormFieldMessages } from '@exhaustive-ui/core/types/formfield';
 
 /**
@@ -15,14 +16,15 @@ export const FORMFIELD_DEFAULT_LABELS: FormFieldLabels = {
 
 /**
  * Default English messages of the validation errors of Angular forms, Reactive, template-driven and Signal Forms. `invalid` is used for unknown keys.
+ * The messages are ICU messages: `{requiredLength, plural, one {...} other {...}}` picks the form for the count, and plain `{param}` placeholders still work.
  * @group Constants
  */
 export const FORMFIELD_DEFAULT_MESSAGES: Readonly<Record<string, string>> = {
     required: 'This field is required.',
     requiredtrue: 'This field is required.',
     email: 'Enter a valid email address.',
-    minlength: 'Enter at least {requiredLength} characters.',
-    maxlength: 'Enter no more than {requiredLength} characters.',
+    minlength: '{requiredLength, plural, one {Enter at least # character.} other {Enter at least # characters.}}',
+    maxlength: '{requiredLength, plural, one {Enter no more than # character.} other {Enter no more than # characters.}}',
     min: 'Enter a value of {min} or more.',
     max: 'Enter a value of {max} or less.',
     mindate: 'Enter a date on or after {minDate}.',
@@ -56,19 +58,15 @@ export function provideFormFieldMessages(messages: FormFieldMessages | (() => Fo
 export type FormFieldDateFormatter = (date: Date) => string;
 
 /**
- * Replaces the `{name}` placeholders of a text. Dates are formatted by `formatDate`, by default for the locale of the browser.
+ * Fills the placeholders of a text with `formatMessage`: `{name}` placeholders, and ICU plurals such as `{requiredLength, plural, one {# character} other {# characters}}` chosen for the locale.
+ * Dates are formatted by `formatDate`, by default for the locale of the browser, and patterns are written as their source.
  */
-export function interpolate(text: string, params: Record<string, unknown>, formatDate?: FormFieldDateFormatter): string {
-    return text.replace(/\{(\w+)\}/g, (match, name: string) => {
-        if (!(name in params) || params[name] === undefined || params[name] === null) {
-            return match;
-        }
-        const value = params[name];
-        if (value instanceof Date) {
-            return formatDate ? formatDate(value) : value.toLocaleDateString();
-        }
-        return value instanceof RegExp ? value.source : String(value);
-    });
+export function interpolate(text: string, params: Record<string, unknown>, formatDate?: FormFieldDateFormatter, locale = 'en'): string {
+    const values: Record<string, unknown> = {};
+    for (const [name, value] of Object.entries(params)) {
+        values[name] = value instanceof Date ? (formatDate ? formatDate(value) : value.toLocaleDateString()) : value instanceof RegExp ? value.source : value;
+    }
+    return formatMessage(text, values, locale);
 }
 
 /**
@@ -84,9 +82,9 @@ export function lookupMessage(messages: Record<string, FormFieldMessage> | null 
 /**
  * Turns a message into a text.
  */
-export function renderMessage(message: FormFieldMessage, context: FormFieldErrorContext, formatDate?: FormFieldDateFormatter): string {
+export function renderMessage(message: FormFieldMessage, context: FormFieldErrorContext, formatDate?: FormFieldDateFormatter, locale?: string): string {
     const text = typeof message === 'function' ? message(context) : message;
-    return interpolate(text ?? '', { label: context.label, ...context.params }, formatDate);
+    return interpolate(text ?? '', { label: context.label, ...context.params }, formatDate, locale);
 }
 
 /** Properties of a Signal Forms error that are not parameters. */
@@ -147,21 +145,22 @@ export function readSignalErrors(errors: readonly { kind: string; message?: stri
 }
 
 /**
- * Resolves the message of an error, by order of precedence: the `errorMessages` of the field, the text given by the validator, the provided messages, the translation, the English defaults.
+ * Resolves the message of an error, with the plural rules of the locale, by order of precedence: the `errorMessages` of the field, the text given by the validator, the provided messages, the translation, the English defaults.
  */
 export function resolveError(
     raw: RawFormFieldError,
     sources: { field?: FormFieldMessages | null; provided?: FormFieldMessages | null; translation?: Record<string, string> | null },
     label: string | undefined,
-    formatDate?: FormFieldDateFormatter
+    formatDate?: FormFieldDateFormatter,
+    locale?: string
 ): FormFieldErrorItem {
     const context: FormFieldErrorContext = { key: raw.key, params: raw.params, label };
     const fieldMessage = lookupMessage(sources.field, raw.key);
     let message: string;
     if (fieldMessage !== undefined) {
-        message = renderMessage(fieldMessage, context, formatDate);
+        message = renderMessage(fieldMessage, context, formatDate, locale);
     } else if (raw.message) {
-        message = interpolate(raw.message, { label, ...raw.params }, formatDate);
+        message = interpolate(raw.message, { label, ...raw.params }, formatDate, locale);
     } else {
         const fallback =
             lookupMessage(sources.provided, raw.key) ??
@@ -170,7 +169,7 @@ export function resolveError(
             lookupMessage(sources.provided, 'invalid') ??
             lookupMessage(sources.translation, 'invalid') ??
             FORMFIELD_DEFAULT_MESSAGES['invalid'];
-        message = renderMessage(fallback, context, formatDate);
+        message = renderMessage(fallback, context, formatDate, locale);
     }
     return { key: raw.key, message, params: raw.params };
 }

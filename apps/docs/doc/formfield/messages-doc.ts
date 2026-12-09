@@ -24,6 +24,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <i>&#123;label&#125;</i>, or a function; give a factory to <i>provideFormFieldMessages</i> to read a translation service.
             </p>
             <p>
+                Texts are ICU messages formatted for the locale: the English defaults of <i>minlength</i> and <i>maxlength</i> are plurals such as
+                <i>&#123;requiredLength, plural, one &#123;Enter at least # character.&#125; other &#123;Enter at least # characters.&#125;&#125;</i>, and a plain <i>&#123;requiredLength&#125;</i> placeholder still works.
+            </p>
+            <p>
                 For markup, an <i>ng-template</i> with <i>pFormFieldError</i> and a key renders that error, with its parameters as context. The <i>error</i> input shows an error of your own, such as an answer of the server, whatever the state of the
                 control.
             </p>

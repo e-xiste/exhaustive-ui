@@ -246,12 +246,32 @@
       "yearToDate": "С начала года",
       "presetSelectedMessage": "{2}: с {0} по {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Пробел",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Это поле обязательно.",
       "requiredtrue": "Это поле обязательно.",
       "email": "Введите действительный адрес электронной почты.",
-      "minlength": "Введите не менее {requiredLength} символов.",
-      "maxlength": "Введите не более {requiredLength} символов.",
+      "minlength": "{requiredLength, plural, one {Введите не менее # символа.} few {Введите не менее # символов.} many {Введите не менее # символов.} other {Введите не менее # символа.}}",
+      "maxlength": "{requiredLength, plural, one {Введите не более # символа.} few {Введите не более # символов.} many {Введите не более # символов.} other {Введите не более # символа.}}",
       "min": "Введите значение не меньше {min}.",
       "max": "Введите значение не больше {max}.",
       "mindate": "Введите дату не ранее {minDate}.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "По левому краю",
       "alignCenter": "По центру",
       "alignRight": "По правому краю",
-      "alignJustify": "По ширине"
+      "alignJustify": "По ширине",
+      "headingLevel": "Заголовок {level}",
+      "small": "Маленький",
+      "large": "Большой",
+      "huge": "Огромный",
+      "visitUrl": "Открыть URL:",
+      "edit": "Изменить",
+      "remove": "Удалить",
+      "save": "Сохранить",
+      "enterLink": "Введите ссылку:",
+      "enterFormula": "Введите формулу:",
+      "enterVideo": "Введите ссылку на видео:"
     }
   }
 }

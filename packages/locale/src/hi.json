@@ -246,12 +246,32 @@
       "yearToDate": "वर्ष की शुरुआत से आज तक",
       "presetSelectedMessage": "{2}: {0} से {1} तक"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Space",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "यह फ़ील्ड आवश्यक है।",
       "requiredtrue": "यह फ़ील्ड आवश्यक है।",
       "email": "मान्य ईमेल पता दर्ज करें।",
-      "minlength": "कम से कम {requiredLength} वर्ण दर्ज करें।",
-      "maxlength": "{requiredLength} से अधिक वर्ण दर्ज न करें।",
+      "minlength": "{requiredLength, plural, one {कम से कम # वर्ण दर्ज करें।} other {कम से कम # वर्ण दर्ज करें।}}",
+      "maxlength": "{requiredLength, plural, one {# से अधिक वर्ण दर्ज न करें।} other {# से अधिक वर्ण दर्ज न करें।}}",
       "min": "{min} या उससे अधिक मान दर्ज करें।",
       "max": "{max} या उससे कम मान दर्ज करें।",
       "mindate": "{minDate} या उसके बाद की दिनांक दर्ज करें।",
@@ -1409,7 +1429,18 @@
       "alignLeft": "बाएँ",
       "alignCenter": "केंद्र",
       "alignRight": "दाएँ",
-      "alignJustify": "दोनों ओर संरेखित"
+      "alignJustify": "दोनों ओर संरेखित",
+      "headingLevel": "शीर्षक {level}",
+      "small": "छोटा",
+      "large": "बड़ा",
+      "huge": "बहुत बड़ा",
+      "visitUrl": "URL पर जाएँ:",
+      "edit": "संपादित करें",
+      "remove": "हटाएँ",
+      "save": "सहेजें",
+      "enterLink": "लिंक दर्ज करें:",
+      "enterFormula": "सूत्र दर्ज करें:",
+      "enterVideo": "वीडियो दर्ज करें:"
     }
   }
 }

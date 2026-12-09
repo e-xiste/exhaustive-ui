@@ -246,12 +246,32 @@
       "yearToDate": "Það sem af er ári",
       "presetSelectedMessage": "{2}: {0} til {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Bilslá",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Þetta svæði er nauðsynlegt.",
       "requiredtrue": "Þetta svæði er nauðsynlegt.",
       "email": "Sláðu inn gilt netfang.",
-      "minlength": "Sláðu inn að minnsta kosti {requiredLength} stafi.",
-      "maxlength": "Sláðu inn í mesta lagi {requiredLength} stafi.",
+      "minlength": "{requiredLength, plural, one {Sláðu inn að minnsta kosti # staf.} other {Sláðu inn að minnsta kosti # stafi.}}",
+      "maxlength": "{requiredLength, plural, one {Sláðu inn í mesta lagi # staf.} other {Sláðu inn í mesta lagi # stafi.}}",
       "min": "Sláðu inn gildi sem er {min} eða hærra.",
       "max": "Sláðu inn gildi sem er {max} eða lægra.",
       "mindate": "Sláðu inn dagsetningu sem er {minDate} eða síðar.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Vinstri",
       "alignCenter": "Miðja",
       "alignRight": "Hægri",
-      "alignJustify": "Jafnað báðum megin"
+      "alignJustify": "Jafnað báðum megin",
+      "headingLevel": "Fyrirsögn {level}",
+      "small": "Lítið",
+      "large": "Stórt",
+      "huge": "Risastórt",
+      "visitUrl": "Opna vefslóð:",
+      "edit": "Breyta",
+      "remove": "Fjarlægja",
+      "save": "Vista",
+      "enterLink": "Sláðu inn tengil:",
+      "enterFormula": "Sláðu inn formúlu:",
+      "enterVideo": "Sláðu inn myndskeið:"
     }
   }
 }

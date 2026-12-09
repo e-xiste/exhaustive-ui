@@ -246,12 +246,32 @@
       "yearToDate": "Yil boshidan bugungacha",
       "presetSelectedMessage": "{2}: {0} – {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Boʻshliq",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Bu maydonni toʻldirish shart.",
       "requiredtrue": "Bu maydonni toʻldirish shart.",
       "email": "Toʻgʻri elektron pochta manzilini kiriting.",
-      "minlength": "Kamida {requiredLength} ta belgi kiriting.",
-      "maxlength": "Koʻpi bilan {requiredLength} ta belgi kiriting.",
+      "minlength": "{requiredLength, plural, one {Kamida # ta belgi kiriting.} other {Kamida # ta belgi kiriting.}}",
+      "maxlength": "{requiredLength, plural, one {Koʻpi bilan # ta belgi kiriting.} other {Koʻpi bilan # ta belgi kiriting.}}",
       "min": "{min} yoki undan katta qiymat kiriting.",
       "max": "{max} yoki undan kichik qiymat kiriting.",
       "mindate": "{minDate} yoki undan keyingi sanani kiriting.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Chapga",
       "alignCenter": "Markazga",
       "alignRight": "Oʻngga",
-      "alignJustify": "Kenglik boʻyicha"
+      "alignJustify": "Kenglik boʻyicha",
+      "headingLevel": "Sarlavha {level}",
+      "small": "Kichik",
+      "large": "Katta",
+      "huge": "Juda katta",
+      "visitUrl": "URL manziliga oʻtish:",
+      "edit": "Tahrirlash",
+      "remove": "Olib tashlash",
+      "save": "Saqlash",
+      "enterLink": "Havolani kiriting:",
+      "enterFormula": "Formulani kiriting:",
+      "enterVideo": "Videoni kiriting:"
     }
   }
 }
