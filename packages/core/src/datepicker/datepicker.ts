@@ -1118,7 +1118,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     /** The disabledDates input as wall clock dates of the display zone. */
     readonly $disabledDates = computed<Date[] | undefined>(() => {
         const dates = this.disabledDates();
-        return dates ? (dates.map((date) => this.dates.read(date)).filter((date) => !!date) as Date[]) : dates;
+        return dates ? (dates.map((date) => this.dates.read(date)).filter((date) => !!date) as Date[]) : undefined;
     });
 
     /** The defaultDate input as a wall clock date of the display zone. */

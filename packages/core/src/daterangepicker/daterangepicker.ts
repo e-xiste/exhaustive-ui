@@ -596,7 +596,7 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
     /** The disabledDates input as wall clock dates of the display zone. */
     readonly $disabledDates = computed<Date[] | undefined>(() => {
         const dates = this.disabledDates();
-        return dates ? (dates.map((date) => this.dates.read(date)).filter((date) => !!date) as Date[]) : dates;
+        return dates ? (dates.map((date) => this.dates.read(date)).filter((date) => !!date) as Date[]) : undefined;
     });
 
     private readonly translation = injectTranslation();
