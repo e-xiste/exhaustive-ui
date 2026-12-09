@@ -5,6 +5,8 @@ import { form, FormField as SignalFormField, maxLength, minLength, required, sub
 import { Base } from '@exhaustive-ui/core/base';
 import { Checkbox } from '@exhaustive-ui/core/checkbox';
 import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { Listbox } from '@exhaustive-ui/core/listbox';
 import { RadioButton } from '@exhaustive-ui/core/radiobutton';
@@ -1164,5 +1166,38 @@ describe('FormField', () => {
             await settle(fixture);
             expect(live.textContent!.trim()).toBe('4 characters remaining');
         });
+    });
+});
+
+@Component({
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [UIFormField, InputText, ReactiveFormsModule],
+    template: `
+        <p-form-field label="Start" showErrors="always">
+            <input pInputText [formControl]="control" />
+        </p-form-field>
+    `
+})
+class DateErrorHost {
+    control = new FormControl('', () => ({ mindate: { minDate: new Date('2026-12-09T23:00:00Z') } }));
+}
+
+describe('FormField date messages', () => {
+    const message = async (providers: unknown[]) => {
+        const fixture = await create(DateErrorHost, providers);
+        return q(fixture, '.p-formfield-error').textContent!.trim();
+    };
+
+    it('formats the dates of the messages with the DateAdapter, in its zone and the locale of the application', async () => {
+        expect(await message([provideLuxonDateAdapter({ zone: 'Europe/Paris' })])).toBe('Enter a date on or after 12/10/2026.');
+        TestBed.resetTestingModule();
+        expect(await message([provideNativeDateAdapter({ zone: 'utc' })])).toBe('Enter a date on or after 12/9/2026.');
+        TestBed.resetTestingModule();
+        expect(await message([provideNativeDateAdapter({ zone: 'utc' }), provideExhaustive({ locale: 'fr-FR' })])).toBe('Enter a date on or after 09/12/2026.');
+    });
+
+    it('formats the dates with a formatter given to interpolate', () => {
+        expect(interpolate('{d}', { d: new Date(Date.UTC(2026, 11, 9, 23)) }, (date) => date.toISOString())).toBe('2026-12-09T23:00:00.000Z');
     });
 });
