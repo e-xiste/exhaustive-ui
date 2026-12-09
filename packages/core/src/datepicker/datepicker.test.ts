@@ -3318,6 +3318,8 @@ describe('DatePicker themed layout', () => {
         input.click();
         input.focus();
         await fixture.whenStable();
+        // the panel is rendered two animation frames after it opens: a fixed delay alone can run out on a busy runner
+        await vi.waitFor(() => expect(document.querySelector('.p-datepicker-panel')?.getBoundingClientRect().height).toBeGreaterThan(0));
         await new Promise((resolve) => setTimeout(resolve, 300));
         const label = group.querySelector('label') as HTMLElement;
         const labelRect = label.getBoundingClientRect();
@@ -3353,6 +3355,8 @@ describe('DatePicker themed layout', () => {
         input.click();
         input.focus();
         await fixture.whenStable();
+        // the panel is rendered two animation frames after it opens: a fixed delay alone can run out on a busy runner
+        await vi.waitFor(() => expect(document.querySelector('.p-datepicker-panel')?.getBoundingClientRect().height).toBeGreaterThan(0));
         await new Promise((resolve) => setTimeout(resolve, 300));
 
         const panel = document.querySelector('.p-datepicker-panel') as HTMLElement;
