@@ -267,7 +267,7 @@ export class CopybuttonFeedbackDemo {
 
 ## Labels
 
-The texts, copy , copied and failed , are shown and announced. Translate them for one button with labels , or for the whole application with the copy , copied and copyFailed keys of the aria translation. Missing keys keep their English default.
+The texts, copy , copied and failed , are shown and announced. Translate them for one button with labels , or for the whole application with the copyButton section of the translation, which follows setTranslation . The older copy , copied and copyFailed keys of the aria translation still apply where the section leaves a text unset. Missing keys keep their English default.
 
 ```typescript
 import { Component } from '@angular/core';
@@ -289,7 +289,7 @@ export class CopybuttonLabelsDemo {
 
 ## Accessibility
 
-Screen Reader CopyButton is a native button . Its visible text, "Copy", is its accessible name; with iconOnly , the same text becomes its aria-label . ariaLabel gives a more precise name, such as "Copy the API key"; when the text is visible, it has to contain it, so that voice control users can say what they see. The icons are hidden from assistive technologies. The result is announced by a polite live region, "Copied" or "Copy failed", without moving the focus: the button keeps it, even when the fallback has to select a hidden text area to copy. During the feedback, the visible text and the name of an icon only button become the result too. The pCopyToClipboard directive announces through the live announcer of the Angular CDK, and gives the button role and a place in the tab order to an element that has none, such as a code sample; give it an aria-label that starts with its visible text, or with "Copy" followed by it. The texts are translated with labels or the aria translation. The check and cross icons of text and outlined buttons are green and red with a 3:1 contrast or more in both color schemes, never the only sign of the result; their animation is disabled when the user prefers reduced motion.
+Screen Reader CopyButton is a native button . Its visible text, "Copy", is its accessible name; with iconOnly , the same text becomes its aria-label . ariaLabel gives a more precise name, such as "Copy the API key"; when the text is visible, it has to contain it, so that voice control users can say what they see. The icons are hidden from assistive technologies. The result is announced by a polite live region, "Copied" or "Copy failed", without moving the focus: the button keeps it, even when the fallback has to select a hidden text area to copy. During the feedback, the visible text and the name of an icon only button become the result too. The pCopyToClipboard directive announces through the live announcer of the Angular CDK, and gives the button role and a place in the tab order to an element that has none, such as a code sample; give it an aria-label that starts with its visible text, or with "Copy" followed by it. The texts are translated with labels or the copyButton section of the translation. The check and cross icons of text and outlined buttons are green and red with a 3:1 contrast or more in both color schemes, never the only sign of the result; their animation is disabled when the user prefers reduced motion.
 
 ## Copy Button
 

@@ -397,11 +397,14 @@ export class MarkdownTemplateDemo {
 
 ## Accessibility
 
-Screen Reader Markdown renders native elements: headings h1 to h6 , paragraphs, ul and ol lists, blockquotes, table with th scope="col" header cells, img with the alt text of the Markdown, and pre and code for code. Keep the heading levels of the document in line with the page, for example by starting the Markdown at level 2. A task list item has a disabled checkbox, checked or not, labelled by the text of the item with aria-labelledby . An image with an unsafe URL is replaced by its alt text, and a link with an unsafe URL by its text. A wide table sits in a scrollable container with the group role, named "Table", that can be focused to scroll it with the keyboard; a code block can be focused for the same reason. The copy button of a code block shows Copy and is named "Copy ts code" or "Copy code", which starts with its visible text; once the code is copied it shows and is named Copied , and a polite live region announces "Code copied to the clipboard". The link next to a heading is named "Link to section" followed by the heading, and its visible # is hidden from screen readers. Links to other sites keep their text, and linkTarget should come with a visible hint when it opens a new tab, which the link template can add. While streaming is on, the root has aria-busy="true" and the caret is hidden from screen readers. The text is not announced token by token: announce the complete answer, or a short status such as "Answer ready", in a live region of the application once streaming ends. Translate every text with labels .
+Screen Reader Markdown renders native elements: headings h1 to h6 , paragraphs, ul and ol lists, blockquotes, table with th scope="col" header cells, img with the alt text of the Markdown, and pre and code for code. Keep the heading levels of the document in line with the page, for example by starting the Markdown at level 2. A task list item has a disabled checkbox, checked or not, labelled by the text of the item with aria-labelledby . An image with an unsafe URL is replaced by its alt text, and a link with an unsafe URL by its text. A wide table sits in a scrollable container with the group role, named "Table", that can be focused to scroll it with the keyboard; a code block can be focused for the same reason. The copy button of a code block shows Copy and is named "Copy ts code" or "Copy code", which starts with its visible text; once the code is copied it shows and is named Copied , and a polite live region announces "Code copied to the clipboard". The link next to a heading is named "Link to section" followed by the heading, and its visible # is hidden from screen readers. Links to other sites keep their text, and linkTarget should come with a visible hint when it opens a new tab, which the link template can add. While streaming is on, the root has aria-busy="true" and the caret is hidden from screen readers. The text is not announced token by token: announce the complete answer, or a short status such as "Answer ready", in a live region of the application once streaming ends. Translate every text with labels , or for the whole application with the markdown section of the translation given to provideExhaustive or setTranslation .
 
 ```typescript
 <p-markdown [value]="answer()" [streaming]="streaming()" />
 <span class="sr-only" aria-live="polite">{{ streaming() ? '' : 'Answer ready' }}</span>
+
+// app.config.ts
+provideExhaustive({ translation: { markdown: { copy: 'Copier', copied: 'Copié', table: 'Tableau' } } });
 ```
 
 ## Markdown
@@ -431,7 +434,7 @@ Markdown renders GitHub flavoured Markdown, from a static text or an AI answer s
 | highlight | boolean | true | Whether code blocks are highlighted, with the highlighter input or the one given with provideMarkdownHighlighter. |
 | highlighter | MarkdownHighlighter | - | Highlights the code blocks, called in the browser only. Use  `highlightJs(() => import('highlight.js/lib/common'))`  to load highlight.js on the first code block. |
 | codeTemplateLanguages | string[] | - | Languages of the code blocks rendered with the code template, such as  `['mermaid']` . When not set, the code template renders every code block. |
-| labels | Partial<MarkdownLabels> | - | Texts of the component, merged with the default ones. |
+| labels | Partial<MarkdownLabels> | - | Texts of the component, merged with the  `markdown`  section of the translation and the default ones. |
 
 ### Emits
 

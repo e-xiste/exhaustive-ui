@@ -244,7 +244,15 @@ export class EditorSignalformsDemo {
 
 ## Accessibility
 
-Quill performs generally well in terms of accessibility. The elements in the toolbar can be tabbed and have the necessary ARIA roles/attributes for screen readers. One known limitation is the lack of arrow key support for dropdowns in the toolbar that may be overcome with a custom toolbar. The buttons and dropdowns of the default toolbar are named by the bold , italic , underline , heading , font , textColor , backgroundColor , textAlign , orderedList , unorderedList , insertLink , insertImage , insertCodeBlock and removeStyles keys of the aria property of the locale API. In a custom toolbar, an aria-label on a select names the dropdown button that Quill draws in its place.
+Quill performs generally well in terms of accessibility. The elements in the toolbar can be tabbed and have the necessary ARIA roles/attributes for screen readers. One known limitation is the lack of arrow key support for dropdowns in the toolbar that may be overcome with a custom toolbar. The buttons, dropdowns and options of the default toolbar take their texts from the labels input, then from the editor section of the translation , which follows setTranslation , with the keys of EditorLabels : bold , heading , heading1 , normal , sansSerif , alignCenter and so on. The older keys of the aria property, such as aria.bold , still apply where the section leaves a text unset. In a custom toolbar, an aria-label on a select names the dropdown button that Quill draws in its place.
+
+```typescript
+provideExhaustive({
+    translation: {
+        editor: { bold: 'Gras', heading1: 'Titre', heading2: 'Sous-titre', normal: 'Normal', alignCenter: 'Centré' }
+    }
+});
+```
 
 ## Editor
 
@@ -266,6 +274,7 @@ Editor groups a collection of contents in tabs.
 | name | string | undefined | When present, it specifies that the name of the input. |
 | style | { [klass: string]: any } | - | Inline style of the container. |
 | placeholder | string | - | Placeholder text to show when editor is empty. |
+| labels | Partial<EditorLabels> | - | Texts of the default toolbar, merged with the  `editor`  section of the translation and the English defaults. |
 | formats | string[] | - | Whitelist of formats to display, see [here](https://quilljs.com/docs/formats/) for available options. |
 | modules | object | - | Modules configuration of Editor, see [here](https://quilljs.com/docs/modules/) for available options. |
 | bounds | string \| HTMLElement | - | DOM Element or a CSS selector for a DOM Element, within which the editor’s p elements (i.e. tooltips, etc.) should be confined. Currently, it only considers left and right boundaries. |

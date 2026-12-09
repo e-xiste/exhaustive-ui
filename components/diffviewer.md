@@ -391,7 +391,19 @@ The diff is exported as plain functions, without Angular, to compare texts in a 
 
 ## Accessibility
 
-Screen Reader The lines are rendered in a native table , inside a scrollable region with the region role that can be focused to scroll it with the keyboard. The region is named "Changes", or "Changes between" the two titles when both are set, or by ariaLabel , and described by the list of its keyboard shortcuts. In the split view, the two column headers carry the titles with scope="colgroup" . Changes are never conveyed by color only: every removed line has a visible − marker and every added line a + , hidden from screen readers and replaced by the words "Removed" and "Added". Inside a modified line, removed words are struck through and added words underlined on top of their background, and the highlights become outlines in forced colors mode. The statistics are read as "Lines added: 3, lines removed: 1". The buttons of a collapsed region are named by what they do: "Show 46 unchanged lines" as visible text, "Show 20 more lines at the top" and "Show 20 more lines at the bottom" for the arrow buttons. A polite live region announces the lines shown, the change reached, such as "Change 2 of 5: 3 added, 1 removed", and the decisions of the review mode, such as "Change 2 accepted". In review mode the header row of each change is a group named by its position, and its Accept and Reject buttons are toggle buttons with aria-pressed , next to a visible status. Translate every text with labels .
+Screen Reader The lines are rendered in a native table , inside a scrollable region with the region role that can be focused to scroll it with the keyboard. The region is named "Changes", or "Changes between" the two titles when both are set, or by ariaLabel , and described by the list of its keyboard shortcuts. In the split view, the two column headers carry the titles with scope="colgroup" . Changes are never conveyed by color only: every removed line has a visible − marker and every added line a + , hidden from screen readers and replaced by the words "Removed" and "Added". Inside a modified line, removed words are struck through and added words underlined on top of their background, and the highlights become outlines in forced colors mode. The statistics are read as "Lines added: 3, lines removed: 1". The buttons of a collapsed region are named by what they do: "Show 46 unchanged lines" as visible text, "Show 20 more lines at the top" and "Show 20 more lines at the bottom" for the arrow buttons. A polite live region announces the lines shown, the change reached, such as "Change 2 of 5: 3 added, 1 removed", and the decisions of the review mode, such as "Change 2 accepted". In review mode the header row of each change is a group named by its position, and its Accept and Reject buttons are toggle buttons with aria-pressed , next to a visible status. Translate every text with labels , or for the whole application with the diffViewer section of the translation given to provideExhaustive or setTranslation . The counts, such as changeCount and expandAll , are ICU plural messages.
+
+```typescript
+provideExhaustive({
+    translation: {
+        diffViewer: {
+            changeCount: '{count, plural, one {# modification} other {# modifications}}',
+            expandAll: '{count, plural, one {Afficher # ligne identique} other {Afficher # lignes identiques}}',
+            noChanges: 'Aucune différence'
+        }
+    }
+});
+```
 
 ## Pass Through Options
 

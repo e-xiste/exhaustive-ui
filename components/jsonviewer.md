@@ -385,7 +385,15 @@ export class JsonviewerThemingDemo {
 
 ## Accessibility
 
-Screen Reader The value is shown with the tree view pattern : an element with the tree role, labelled by the tree label, ariaLabel or ariaLabelledBy , and a treeitem for each visible node, with aria-level , aria-posinset and aria-setsize , and aria-expanded on the objects, arrays and groups that can open. Each node is named by its key and its value, such as email: "ada@example.com" , or the size of an object or an array, and aria-keyshortcuts tells the copy shortcuts. The tree is a single tab stop: the focused node has tabindex="0" and the others -1 . The copy and show more buttons stay out of the tab sequence, reached with the mouse, a screen reader or the keyboard shortcuts, and have their own accessible name. A polite live region announces the copies, a failed copy, and the number of matches once the search text settles. The search input is labelled by its placeholder, controls the tree with aria-controls and is described by the number of matches. Every text comes from the labels input: the tree name, the search filter , matchCount , matchesAnnouncement and noMatches (the emptySearchMessage of the translation configuration by default), the copyValue and copyPath names, the announcements, the summaries keys , oneKey , items and oneItem , the range of a group and the parse error texts.
+Screen Reader The value is shown with the tree view pattern : an element with the tree role, labelled by the tree label, ariaLabel or ariaLabelledBy , and a treeitem for each visible node, with aria-level , aria-posinset and aria-setsize , and aria-expanded on the objects, arrays and groups that can open. Each node is named by its key and its value, such as email: "ada@example.com" , or the size of an object or an array, and aria-keyshortcuts tells the copy shortcuts. The tree is a single tab stop: the focused node has tabindex="0" and the others -1 . The copy and show more buttons stay out of the tab sequence, reached with the mouse, a screen reader or the keyboard shortcuts, and have their own accessible name. A polite live region announces the copies, a failed copy, and the number of matches once the search text settles. The search input is labelled by its placeholder, controls the tree with aria-controls and is described by the number of matches. Every text comes from the labels input: the tree name, the search filter , matchCount , matchesAnnouncement and noMatches (the emptySearchMessage of the translation configuration by default), the copyValue and copyPath names, the announcements, the summaries keys and items , which are ICU plural messages, the range of a group and the parse error texts. For the whole application, set them in the jsonViewer section of the translation given to provideExhaustive or setTranslation .
+
+```typescript
+provideExhaustive({
+    translation: {
+        jsonViewer: { tree: 'Réponse', keys: '{count, plural, one {# clé} other {# clés}}', noMatches: 'Aucun résultat' }
+    }
+});
+```
 
 ## Pass Through Options
 

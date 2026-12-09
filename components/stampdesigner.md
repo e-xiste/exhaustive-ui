@@ -472,7 +472,15 @@ export class StampdesignerSignalformsDemo {
 
 ## Accessibility
 
-Screen Reader p-stamp is an image named with its texts in reading order, "Stamp: ACME SAS, PAID, on 02/12/2026, ACCOUNTS", or by ariaLabel ; the SVG inside is hidden. A stamp that only decorates a page takes decorative , which hides it from assistive technologies. The designer is a group named "Stamp designer", or by ariaLabel or ariaLabelledBy , made of fieldsets with a legend. Every field has a visible label: the text fields and lists through for , the select buttons, sliders and ink colors through aria-labelledby . The ink colors follow the radio group pattern, each named by its color. Every centre line is labelled "Line 1", "Line 2"..., and its buttons "Move line 2 up", "Move line 2 down" and "Remove line 2"; a polite live region announces the lines added, removed and moved, the template applied and the file downloaded, and the focus stays on the moved line. The preview is the p-stamp image, whose name follows the texts. Every text can be translated with labels .
+Screen Reader p-stamp is an image named with its texts in reading order, "Stamp: ACME SAS, PAID, on 02/12/2026, ACCOUNTS", or by ariaLabel ; the SVG inside is hidden. A stamp that only decorates a page takes decorative , which hides it from assistive technologies. The designer is a group named "Stamp designer", or by ariaLabel or ariaLabelledBy , made of fieldsets with a legend. Every field has a visible label: the text fields and lists through for , the select buttons, sliders and ink colors through aria-labelledby . The ink colors follow the radio group pattern, each named by its color. Every centre line is labelled "Line 1", "Line 2"..., and its buttons "Move line 2 up", "Move line 2 down" and "Remove line 2"; a polite live region announces the lines added, removed and moved, the template applied and the file downloaded, and the focus stays on the moved line. The preview is the p-stamp image, whose name follows the texts. Every text can be translated with labels , or for the whole application with the stampDesigner section of the translation given to provideExhaustive or setTranslation , which Stamp reads too.
+
+```typescript
+provideExhaustive({
+    translation: {
+        stampDesigner: { designer: 'Éditeur de tampon', stamp: 'Tampon', stampName: '{0} : {1}', addLine: 'Ajouter une ligne' }
+    }
+});
+```
 
 ## Pass Through Options
 
