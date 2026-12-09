@@ -219,6 +219,14 @@ export class Exhaustive extends ThemeProvider {
      */
     readonly translations = this.translationState.asReadonly();
 
+    private readonly providedKeysState = signal<ReadonlySet<string>>(new Set());
+
+    /**
+     * Top-level keys of the translation that the application set with `provideExhaustive` or `setTranslation`, as opposed to the English defaults.
+     * Lets a component take what the defaults do not say, such as the names of the days, from the locale instead.
+     */
+    readonly providedTranslationKeys = this.providedKeysState.asReadonly();
+
     /**
      * Locale used to format numbers, dates, lists and plurals when a component is not given its own. Falls back to the `LOCALE_ID` of the application.
      */
@@ -234,6 +242,9 @@ export class Exhaustive extends ThemeProvider {
      */
     setTranslation(value: Translation) {
         this.translation = mergeTranslation(this.translation, value);
+        const provided = new Set(this.providedKeysState());
+        Object.entries(value ?? {}).forEach(([key, entry]) => entry !== undefined && provided.add(key));
+        this.providedKeysState.set(provided);
         this.translationState.set(this.translation);
         this.translationSource.next(this.translation);
     }
