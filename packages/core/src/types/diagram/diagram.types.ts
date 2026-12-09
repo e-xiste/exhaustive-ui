@@ -563,7 +563,8 @@ export interface DiagramLabels {
      */
     moved: string;
     /**
-     * Announced when several selected nodes are moved together. {0} number of nodes.
+     * Announced when several selected nodes are moved together, from `{count}` (or `{0}`), the number of nodes. An ICU message: `{count, plural, one {...} other {...}}` chooses the form for the count, `#` is the count.
+     * @defaultValue 'Moved {count, plural, one {# node} other {# nodes}}'
      */
     movedMany: string;
     /**
