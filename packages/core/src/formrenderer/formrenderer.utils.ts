@@ -1,6 +1,6 @@
 import { InjectionToken, Provider } from '@angular/core';
 import { filterBuilderCount, filterBuilderIsGroup, filterBuilderToPredicate } from '@exhaustive-ui/core/filterbuilder';
-import type { FilterBuilderField, FilterBuilderFieldType, FilterBuilderFilter } from '@exhaustive-ui/core/types/filterbuilder';
+import type { FilterBuilderField, FilterBuilderFieldType, FilterBuilderFilter, FilterBuilderOptions } from '@exhaustive-ui/core/types/filterbuilder';
 import type {
     FormRendererLabels,
     FormRendererLoaderFn,
@@ -242,11 +242,12 @@ export function formSchemaHasCondition(condition: FormSchemaCondition | null | u
 
 /**
  * Evaluates a condition on a scope, the form value merged with the values of the group or item of the field. A condition with no complete rule gives `fallback`.
+ * @param options - Options of the predicate, such as the `dateAdapter` that compares the dates by calendar day in its display zone.
  * @group Utilities
  */
-export function formSchemaEvaluate(condition: FormSchemaCondition | null | undefined, scope: FormRendererValue, fields?: FilterBuilderField[] | null, fallback = true): boolean {
+export function formSchemaEvaluate(condition: FormSchemaCondition | null | undefined, scope: FormRendererValue, fields?: FilterBuilderField[] | null, fallback = true, options?: FilterBuilderOptions): boolean {
     if (!formSchemaHasCondition(condition)) return fallback;
-    return filterBuilderToPredicate(condition, fields)(scope);
+    return filterBuilderToPredicate(condition, fields, options)(scope);
 }
 
 /**

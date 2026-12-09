@@ -1,3 +1,4 @@
+import { DatesDoc } from '@/doc/formrenderer/dates-doc';
 import { AccessibilityDoc } from '@/doc/formrenderer/accessibility-doc';
 import { BasicDoc } from '@/doc/formrenderer/basic-doc';
 import { ConditionsDoc } from '@/doc/formrenderer/conditions-doc';
@@ -35,6 +36,7 @@ export class FormRendererDemo {
         { id: 'layout', label: 'Layout and Steps', component: LayoutDoc },
         { id: 'customfields', label: 'Custom Fields', component: CustomFieldsDoc },
         { id: 'forms', label: 'Forms Integration', component: FormsDoc },
+        { id: 'dates', label: 'Dates and Time Zones', component: DatesDoc },
         { id: 'accessibility', label: 'Accessibility', component: AccessibilityDoc }
     ];
 }
