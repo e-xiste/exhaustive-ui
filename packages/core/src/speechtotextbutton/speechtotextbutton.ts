@@ -1,8 +1,8 @@
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, Directive, effect, ElementRef, inject, input, model, NgModule, numberAttribute, output, signal, TemplateRef, untracked, ViewEncapsulation } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLabels, injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Button } from '@exhaustive-ui/core/button';
 import { Tooltip } from '@exhaustive-ui/core/tooltip';
@@ -33,6 +33,7 @@ export const SPEECHTOTEXTBUTTON_DEFAULT_LABELS: SpeechToTextButtonLabels = {
     start: 'Start dictation',
     stop: 'Stop dictation',
     unsupported: 'Dictation is not supported in this browser',
+    unavailable: '{0} ({1})',
     listening: 'Listening',
     stopped: 'Dictation stopped',
     notAllowed: 'Microphone access was denied',
@@ -193,7 +194,7 @@ export class SpeechToTextButton extends BaseComponent {
 
     private readonly defaultProvider = inject(SPEECH_TO_TEXT_PROVIDER);
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    private readonly translation = injectTranslation();
 
     constructor() {
         super();
@@ -331,7 +332,7 @@ export class SpeechToTextButton extends BaseComponent {
      */
     readonly announce = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
-     * Texts of the component, merged with the translation and the defaults.
+     * Texts of the component, merged with the `speechToTextButton` section of the translation and the defaults.
      * @group Props
      */
     readonly labels = input<Partial<SpeechToTextButtonLabels> | null | undefined>();
@@ -408,17 +409,26 @@ export class SpeechToTextButton extends BaseComponent {
 
     readonly announcement = signal('');
 
-    readonly mergedLabels = computed<SpeechToTextButtonLabels>(() => {
-        const aria = this.translation()?.aria;
-        return {
-            ...SPEECHTOTEXTBUTTON_DEFAULT_LABELS,
-            ...(aria?.startDictation ? { start: aria.startDictation } : {}),
-            ...(aria?.stopDictation ? { stop: aria.stopDictation } : {}),
-            ...(aria?.dictationUnsupported ? { unsupported: aria.dictationUnsupported } : {}),
-            ...(aria?.dictationStarted ? { listening: aria.dictationStarted } : {}),
-            ...(aria?.dictationStopped ? { stopped: aria.dictationStopped } : {}),
-            ...(this.labels() ?? {})
-        };
+    /**
+     * Texts of the component: the labels input, then the `speechToTextButton` section of the translation, then the dictation keys of `aria` in the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<SpeechToTextButtonLabels>('speechToTextButton', SPEECHTOTEXTBUTTON_DEFAULT_LABELS, () => {
+        const translation = this.translation();
+        const aria = translation.aria;
+        const section = translation.speechToTextButton ?? {};
+        const legacy: Partial<SpeechToTextButtonLabels> = { start: aria?.startDictation, stop: aria?.stopDictation, unsupported: aria?.dictationUnsupported, listening: aria?.dictationStarted, stopped: aria?.dictationStopped };
+        const own: Partial<SpeechToTextButtonLabels> = {};
+        for (const [key, value] of Object.entries(legacy) as [keyof SpeechToTextButtonLabels, string | undefined][]) {
+            if (value && section[key] === undefined) {
+                own[key] = value;
+            }
+        }
+        for (const [key, value] of Object.entries(this.labels() ?? {}) as [keyof SpeechToTextButtonLabels, string | undefined][]) {
+            if (value !== undefined) {
+                own[key] = value;
+            }
+        }
+        return own;
     });
 
     /**
@@ -435,7 +445,7 @@ export class SpeechToTextButton extends BaseComponent {
     readonly accessibleName = computed<string | undefined>(() => {
         const labels = this.mergedLabels();
         if (!this.isSupported()) {
-            return this.iconOnly() ? labels.unsupported : `${this.currentLabel()} (${labels.unsupported})`;
+            return this.iconOnly() ? labels.unsupported : formatMessage(labels.unavailable, [this.currentLabel(), labels.unsupported]);
         }
         const listening = this.state() === 'listening';
         if (this.iconOnly()) {

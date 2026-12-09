@@ -91,15 +91,15 @@ export interface InputChipsLabels {
     removeHint: string;
     /** Announced when a chip is added; {0} is the chip. */
     addedMessage: string;
-    /** Announced when several chips are added at once; {0} is their number. */
+    /** Announced when several chips are added at once; `{count}` (or `{0}`) is their number, as an ICU plural message: `{count, plural, one {# value added} other {# values added}}`. */
     addedManyMessage: string;
     /** Announced when a chip is removed; {0} is the chip. */
     removedMessage: string;
     /** Announced when a value is already a chip; {0} is the value. */
     duplicateMessage: string;
-    /** Announced when the maximum number of chips is reached; {0} is the maximum. */
+    /** Announced when the maximum number of chips is reached; `{0}` (or `{count}`) is the maximum. */
     maxMessage: string;
-    /** Announced when a value is too long; {0} is the maximum length. */
+    /** Announced when a value is too long; `{count}` (or `{0}`) is the maximum length, as an ICU plural message: `{count, plural, one {Too long, # character maximum} other {Too long, # characters maximum}}`. */
     maxChipLengthMessage: string;
     /** Announced when the validate function rejects a value; {0} is the value. */
     invalidMessage: string;

@@ -4,6 +4,7 @@ import { By } from '@angular/platform-browser';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField, required } from '@angular/forms/signals';
 import { fakeAIAssistAdapter } from '@exhaustive-ui/core/aiassist';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { AIAssistAdapter, AIAssistRequest, AIAssistSmartPasteRequest } from '@exhaustive-ui/core/types/aiassist';
 import type { SmartPasteFillEvent } from '@exhaustive-ui/core/types/smartpastebutton';
 import { Observable } from 'rxjs';
@@ -438,6 +439,103 @@ describe('SmartPasteButton', () => {
             expect(signal!.aborted).toBe(true);
             expect(button().textContent).toContain('Smart paste');
             expect(live()).toBe('Smart paste stopped');
+        });
+    });
+
+    describe('Translation', () => {
+        const fillWith = async (answer: object) => {
+            host.adapter.set(answering(answer));
+            await render();
+            host.button().fill('Some text');
+            await settle();
+        };
+
+        it('should use the smartPasteButton section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ smartPasteButton: { label: 'Collage intelligent' } });
+            await render();
+            expect(button().textContent).toContain('Collage intelligent');
+            config.setTranslation({ smartPasteButton: { label: 'Coller et remplir' } });
+            await render();
+            expect(button().textContent).toContain('Coller et remplir');
+        });
+
+        it('should prefer the section to the legacy aria texts, and the labels input to both', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ aria: { smartPaste: 'Coller' } });
+            await render();
+            expect(button().textContent).toContain('Coller');
+            config.setTranslation({ smartPasteButton: { label: 'Collage intelligent' } });
+            await render();
+            expect(button().textContent).toContain('Collage intelligent');
+            const f = TestBed.createComponent(SmartPasteButton);
+            f.componentRef.setInput('labels', { label: 'Remplir' });
+            await render(f);
+            expect(button(f.nativeElement).textContent).toContain('Remplir');
+            f.destroy();
+        });
+
+        it('should announce the filled fields with the plural form of their number', async () => {
+            await fillWith({ name: 'Ada' });
+            expect(live()).toBe('1 field filled: Full name');
+            host.group.reset();
+            await fillWith({ name: 'Ada', email: 'ada@example.com' });
+            expect(live()).toBe('2 fields filled: Full name, Email address');
+        });
+
+        it('should announce the filled fields with the plural rules of the locale', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.locale.set('fr');
+            config.setTranslation({ smartPasteButton: { filled: '{count, plural, one {# champ rempli : {fields}} other {# champs remplis : {fields}}}' } });
+            await fillWith({ name: 'Ada' });
+            expect(live()).toBe('1 champ rempli : Full name');
+            host.group.reset();
+            await fillWith({ name: 'Ada', email: 'ada@example.com' });
+            expect(live()).toBe('2 champs remplis : Full name, Email address');
+        });
+
+        it('should keep the positional placeholders and the filledOne text', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ aria: { smartPasteFilled: '{0} champs remplis : {1}' } });
+            await fillWith({ name: 'Ada', email: 'ada@example.com' });
+            expect(live()).toBe('2 champs remplis : Full name, Email address');
+            const f = TestBed.createComponent(SmartPasteButton);
+            f.componentRef.setInput('labels', { filledOne: 'Un champ : {0}' });
+            await render(f);
+            expect((f.componentInstance as any).filledMessage(['Nom'])).toBe('Un champ : Nom');
+            f.destroy();
+        });
+
+        it('should show the dates in the locale of the configuration, then in the lang of the document', async () => {
+            const date = new Date(2024, 0, 31);
+            const display = () => (host.button() as any).display(date) as string;
+            const lang = document.documentElement.lang;
+            try {
+                document.documentElement.lang = 'de';
+                expect(display()).toBe(date.toLocaleDateString('de'));
+                TestBed.inject(Exhaustive).locale.set('fr');
+                expect(display()).toBe(date.toLocaleDateString('fr'));
+            } finally {
+                document.documentElement.lang = lang;
+            }
+        });
+
+        it('should translate the dialog, the yes and no values and the replacement text', async () => {
+            TestBed.inject(Exhaustive).setTranslation({
+                smartPasteButton: { pasteTitle: 'Collez le texte', pasteDescription: 'Collez-le ici.', pasteInput: 'Texte à lire', fill: 'Remplir', cancel: 'Annuler', yes: 'Oui', no: 'Non', replaces: '{0} (au lieu de {1})' }
+            });
+            await render();
+            const component = host.button() as any;
+            expect(component.display(true)).toBe('Oui');
+            expect(component.display(false)).toBe('Non');
+            expect(component.labelOf('replaces')).toBe('{0} (au lieu de {1})');
+            component.dialogMode.set('paste');
+            await render();
+            const text = dialog().textContent!;
+            expect(text).toContain('Collez le texte');
+            expect(text).toContain('Collez-le ici.');
+            expect(text).toContain('Remplir');
+            expect(text).toContain('Annuler');
+            expect(dialog().querySelector('textarea')!.getAttribute('aria-label')).toBe('Texte à lire');
         });
     });
 

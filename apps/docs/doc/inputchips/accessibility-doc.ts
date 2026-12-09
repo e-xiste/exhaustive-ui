@@ -15,7 +15,11 @@ import { Component } from '@angular/core';
                 list get the same name (the list falls back to the <i>listLabel</i> text). Each chip reports its position in the list, and the list is described by the keys that remove a chip. The remove icon is hidden from screen readers, since the
                 keyboard removes the focused chip. A polite live region announces the chips added and removed, duplicates, rejected values and the <i>max</i> limit.
             </p>
-            <p>All these texts can be replaced, or translated, with the <i>labels</i> input.</p>
+            <p>
+                All these texts can be replaced, or translated, with the <i>labels</i> input, or for the whole application with the <i>inputChips</i> section of the translation, such as
+                <i>provideExhaustive(&#123; translation: &#123; inputChips: &#123; listLabel: 'Valeurs' &#125; &#125; &#125;)</i>. The messages with a number are ICU plural messages, such as
+                <i>&#123;count, plural, one &#123;# value added&#125; other &#123;# values added&#125;&#125;</i>.
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>

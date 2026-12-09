@@ -339,7 +339,10 @@ export interface CommandPaletteLabels {
     emptyMessage: string;
     /** Shown and announced while loading without results. */
     loadingMessage: string;
-    /** Announced when results are shown, `{0}` being their number. Defaults to the searchMessage of the translation. */
+    /**
+     * Announced when results are shown. `{count}` (or `{0}`) is their number, as an ICU plural message:
+     * `{count, plural, one {# result} other {# results}}`.
+     */
     resultsMessage: string;
     /** Announced when a page opens, `{0}` being its label. */
     pageMessage: string;
@@ -351,6 +354,8 @@ export interface CommandPaletteLabels {
     closeHint: string;
     /** Footer hint of the backspace key on a nested page. */
     backHint: string;
+    /** Footer key cap of the escape key, shown before the closeHint. */
+    escapeKey: string;
 }
 
 /**

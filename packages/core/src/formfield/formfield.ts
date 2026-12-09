@@ -22,10 +22,10 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormGroupDirective, NgControl, NgForm, Validators } from '@angular/forms';
 import { FormField as SignalFormField } from '@angular/forms/signals';
 import { SharedModule } from '@exhaustive-ui/core/api';
+import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { BaseStyle } from '@exhaustive-ui/core/base';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
@@ -48,7 +48,7 @@ import type {
 } from '@exhaustive-ui/core/types/formfield';
 import { uuid } from '@exhaustive-ui/utils';
 import { Subscription } from 'rxjs';
-import { FORM_FIELD_MESSAGES, FORMFIELD_DEFAULT_LABELS, interpolate, RawFormFieldError, readControlErrors, readSignalErrors, resolveError } from './messages';
+import { FORM_FIELD_MESSAGES, FORMFIELD_DEFAULT_LABELS, RawFormFieldError, readControlErrors, readSignalErrors, resolveError } from './messages';
 import { FormFieldStyle } from './style/formfieldstyle';
 
 /**
@@ -322,7 +322,9 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
 
     private readonly formDirective: FormGroupDirective | NgForm | null = inject(FormGroupDirective, { optional: true }) ?? inject(NgForm, { optional: true });
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    private readonly translation = injectTranslation();
+
+    private readonly locale = injectLocale();
 
     constructor() {
         super();
@@ -442,7 +444,7 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
      */
     readonly inputId = input<string | undefined>();
     /**
-     * Texts of the component, merged with the translation and the defaults.
+     * Texts of the component, merged with the `formField` section of the translation and the defaults.
      * @group Props
      */
     readonly labels = input<Partial<FormFieldLabels> | null | undefined>();
@@ -554,17 +556,32 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
 
     /******************** Derived state ********************/
 
-    readonly mergedLabels = computed<FormFieldLabels>(() => {
-        const aria = this.translation()?.aria;
-        return {
-            ...FORMFIELD_DEFAULT_LABELS,
-            ...(aria?.fieldRequired ? { required: aria.fieldRequired } : {}),
-            ...(aria?.fieldOptional ? { optional: aria.fieldOptional } : {}),
-            ...(aria?.characterLimit ? { characterLimit: aria.characterLimit } : {}),
-            ...(aria?.charactersRemaining ? { charactersRemaining: aria.charactersRemaining } : {}),
-            ...(aria?.charactersOver ? { charactersOver: aria.charactersOver } : {}),
-            ...(this.labels() ?? {})
+    /**
+     * Texts of the component: the labels input, then the `formField` section of the translation, then the field keys of `aria` in the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<FormFieldLabels>('formField', FORMFIELD_DEFAULT_LABELS, () => {
+        const translation = this.translation();
+        const aria = translation.aria;
+        const section = translation.formField ?? {};
+        const legacy: Partial<FormFieldLabels> = {
+            required: aria?.fieldRequired,
+            optional: aria?.fieldOptional,
+            characterLimit: aria?.characterLimit,
+            charactersRemaining: aria?.charactersRemaining,
+            charactersOver: aria?.charactersOver
         };
+        const own: Partial<FormFieldLabels> = {};
+        for (const [key, value] of Object.entries(legacy) as [keyof FormFieldLabels, string | undefined][]) {
+            if (value && section[key] === undefined) {
+                own[key] = value;
+            }
+        }
+        for (const [key, value] of Object.entries(this.labels() ?? {}) as [keyof FormFieldLabels, string | undefined][]) {
+            if (value !== undefined) {
+                own[key] = value;
+            }
+        }
+        return own;
     });
 
     readonly hasLabel = computed(() => !!this.label() || !!this.labelTemplate());
@@ -671,7 +688,7 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
 
     readonly showCounter = computed(() => this.counter() && this.groupRole() === null);
 
-    readonly characterLimitText = computed(() => interpolate(this.mergedLabels().characterLimit, { max: this.$maxLength() }));
+    readonly characterLimitText = computed(() => formatMessage(this.mergedLabels().characterLimit, { max: this.$maxLength() }, this.locale()));
 
     /**
      * Ids of the elements that describe the control: the hints, the errors when shown, the character limit.
@@ -755,7 +772,7 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
         this.announceTimer = setTimeout(() => {
             const remaining = max - this.valueLength();
             const labels = this.mergedLabels();
-            const text = remaining >= 0 ? interpolate(labels.charactersRemaining, { remaining }) : interpolate(labels.charactersOver, { over: -remaining });
+            const text = remaining >= 0 ? formatMessage(labels.charactersRemaining, { remaining }, this.locale()) : formatMessage(labels.charactersOver, { over: -remaining }, this.locale());
             // a trailing space alternates so that the same message is announced again
             this.announceToggle = !this.announceToggle;
             this.announcement.set(text + (this.announceToggle ? '' : ' '));

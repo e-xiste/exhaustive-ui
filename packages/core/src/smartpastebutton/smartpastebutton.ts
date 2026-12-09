@@ -1,12 +1,12 @@
 import { isPlatformBrowser } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, Directive, ElementRef, inject, Injectable, input, NgModule, numberAttribute, OnDestroy, output, signal, viewChild, ViewEncapsulation } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, ControlContainer, FormArray, FormGroup, FormGroupDirective, NgControl, NgForm, NgModel, Validators } from '@angular/forms';
 import { FormField as SignalFormField } from '@angular/forms/signals';
 import { AI_ASSIST_ADAPTER, formatAIAssistText, parseAIAssistJson, runAIAssist, toAIAssistAdapter } from '@exhaustive-ui/core/aiassist';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { Button, ButtonDirective, ButtonLabel } from '@exhaustive-ui/core/button';
 import type { ButtonSeverity } from '@exhaustive-ui/core/types/button';
 import type { AIAssistAdapter, AIAssistCompleteFn, AIAssistField, AIAssistFieldOption, AIAssistFieldType, AIAssistStatus } from '@exhaustive-ui/core/types/aiassist';
@@ -14,6 +14,9 @@ import type { SmartPasteButtonLabels, SmartPasteButtonPassThrough, SmartPasteCha
 import type { Subscription } from 'rxjs';
 import { coerceFieldValue, humanizeName, SMART_PASTE_INVALID, isEmptyValue, labelOfElement, normalizeOptions, optionsOfElement, smartPasteInstructions, toIsoDate, typeOfElement, typeOfValue } from './smartpaste.utils';
 import { SmartPasteButtonStyle } from './style/smartpastebuttonstyle';
+
+/** The entries of an object whose value is defined. */
+const definedEntries = <T extends object>(value: T | null | undefined): Partial<T> => Object.fromEntries(Object.entries(value ?? {}).filter(([, entry]) => entry !== undefined)) as Partial<T>;
 
 /**
  * Default texts of SmartPasteButton.
@@ -23,8 +26,7 @@ export const SMARTPASTEBUTTON_DEFAULT_LABELS: SmartPasteButtonLabels = {
     label: 'Smart paste',
     stop: 'Stop',
     loading: 'Filling the form from the clipboard',
-    filled: '{0} fields filled: {1}',
-    filledOne: '1 field filled: {0}',
+    filled: '{count, plural, one {# field filled: {fields}} other {# fields filled: {fields}}}',
     filledNone: 'No field could be filled from this text',
     stopped: 'Smart paste stopped',
     error: 'The form could not be filled.',
@@ -267,7 +269,10 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
 
     private readonly registry = inject(SmartPasteFieldRegistry);
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    private readonly translation = injectTranslation();
+
+    /** The locale of the dates and the plurals: the locale of provideExhaustive, then the lang of the document, then the LOCALE_ID of the application. */
+    private readonly locale = injectLocale(() => (this.config.locale() ? undefined : this.document.documentElement?.lang));
 
     readonly icons = ICONS;
 
@@ -369,7 +374,7 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
      */
     readonly announce = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
-     * Texts of the component, merged with the translation and the defaults.
+     * Texts of the component, merged with the `smartPasteButton` section of the translation and the defaults.
      * @group Props
      */
     readonly labels = input<Partial<SmartPasteButtonLabels> | null | undefined>();
@@ -419,14 +424,17 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
 
     readonly activeAdapter = computed(() => toAIAssistAdapter(this.adapter()) ?? this.globalAdapter);
 
-    readonly mergedLabels = computed<SmartPasteButtonLabels>(() => {
-        const aria = this.translation()?.aria;
-        return {
-            ...SMARTPASTEBUTTON_DEFAULT_LABELS,
-            ...(aria?.smartPaste ? { label: aria.smartPaste } : {}),
-            ...(aria?.smartPasteFilled ? { filled: aria.smartPasteFilled } : {}),
-            ...(this.labels() ?? {})
-        };
+    /**
+     * Texts of the component: the labels input, then the `smartPasteButton` section of the translation, then the smartPaste and smartPasteFilled texts of its aria section, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<SmartPasteButtonLabels>('smartPasteButton', SMARTPASTEBUTTON_DEFAULT_LABELS, () => {
+        const translation = this.translation();
+        const section = translation.smartPasteButton ?? {};
+        const aria = translation.aria;
+        const legacy: Partial<SmartPasteButtonLabels> = {};
+        if (aria?.smartPaste && section['label'] === undefined) legacy.label = aria.smartPaste;
+        if (aria?.smartPasteFilled && section['filled'] === undefined) legacy.filled = aria.smartPasteFilled;
+        return { ...legacy, ...definedEntries(this.labels()) };
     });
 
     readonly dataP = computed(() => this.cn({ [this.status()]: this.status() !== 'idle', 'icon-only': this.iconOnly() }));
@@ -447,8 +455,22 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
 
     private announceToggle = false;
 
-    labelOf(key: keyof SmartPasteButtonLabels): string {
+    labelOf(key: Exclude<keyof SmartPasteButtonLabels, 'filledOne'>): string {
         return this.mergedLabels()[key];
+    }
+
+    /** The announcement of the filled fields, with the plural form of their number. */
+    private filledMessage(labels: string[]): string {
+        const count = labels.length;
+        const { filledNone, filledOne, filled } = this.mergedLabels();
+        if (count === 0) {
+            return filledNone;
+        }
+        if (count === 1 && filledOne) {
+            return formatMessage(filledOne, [labels[0]], this.locale());
+        }
+        const fields = labels.join(', ');
+        return formatMessage(filled, { 0: count, 1: fields, count, fields }, this.locale());
     }
 
     /******************** Public API ********************/
@@ -714,7 +736,7 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
             }
         }
         const labels = changes.map((change) => change.label);
-        this.say(changes.length === 0 ? this.labelOf('filledNone') : changes.length === 1 ? formatAIAssistText(this.labelOf('filledOne'), labels[0]) : formatAIAssistText(this.labelOf('filled'), changes.length, labels.join(', ')));
+        this.say(this.filledMessage(labels));
         this.onFill.emit({ text, changes, skipped });
         this.cd.markForCheck();
     }
@@ -756,7 +778,7 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
         if (option) return option.label;
         if (value === true) return this.labelOf('yes');
         if (value === false) return this.labelOf('no');
-        if (value instanceof Date) return value.toLocaleDateString(this.document.documentElement?.lang || undefined);
+        if (value instanceof Date) return value.toLocaleDateString(this.locale());
         if (Array.isArray(value)) return value.map((item) => this.display(item, options)).join(', ');
         return value === null || value === undefined ? '' : String(value);
     }

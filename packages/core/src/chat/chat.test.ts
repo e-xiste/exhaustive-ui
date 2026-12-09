@@ -1,6 +1,7 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import { InfiniteScroll } from '@exhaustive-ui/core/infinitescroll';
 import type { ChatAttachment, ChatCopyEvent, ChatEditEvent, ChatFeedbackEvent, ChatLoadHistoryEvent, ChatMessage, ChatMessageEvent, ChatSendEvent } from '@exhaustive-ui/core/types/chat';
 import { Chat, CHAT_DEFAULT_LABELS, chatPlainText } from './chat';
@@ -816,6 +817,74 @@ describe('Chat', () => {
             expect(articles()[0].querySelector('.p-hidden-accessible')!.textContent).toBe('Vous');
             expect(articles()[1].querySelector('.p-chat-author')!.textContent!.trim()).toBe('Assistant IA');
             expect(host.querySelector('.p-chat-counter')!.textContent!.trim()).toBe('0 sur 50');
+        });
+    });
+
+    describe('Translation', () => {
+        const historyDirective = () => fixture.debugElement.query(By.directive(InfiniteScroll)).injector.get(InfiniteScroll);
+        // the text given to the live region, read without waiting for it against the loads the directive announces on its own
+        const historyAnnouncement = async (count: number) => {
+            const directive = historyDirective() as any;
+            const say = vi.spyOn(directive, 'say').mockImplementation(() => undefined);
+            directive.announceLoaded(count);
+            const text = say.mock.calls.length ? say.mock.calls[0][0] : '';
+            say.mockRestore();
+            return text;
+        };
+
+        it('should use the chat section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ chat: { send: 'Envoyer', input: 'Votre message' } });
+            await set({ messages: conversation() });
+            expect(sendButton().getAttribute('aria-label')).toBe('Envoyer');
+            expect(input().getAttribute('aria-label')).toBe('Votre message');
+            config.setTranslation({ chat: { send: 'Expédier' } });
+            await render();
+            expect(sendButton().getAttribute('aria-label')).toBe('Expédier');
+            expect(input().getAttribute('aria-label')).toBe('Votre message');
+        });
+
+        it('should prefer the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ chat: { send: 'Envoyer', copy: 'Copier' } });
+            await set({ messages: conversation(), labels: { send: 'Go' } });
+            expect(sendButton().getAttribute('aria-label')).toBe('Go');
+            expect(articles()[1].querySelector('.p-chat-action')!.getAttribute('aria-label')).toBe('Copier');
+        });
+
+        it('should follow the file size units of the translation', async () => {
+            const config = TestBed.inject(Exhaustive);
+            await set({ messages: [{ id: 1, role: 'user', content: 'See', attachments: [{ id: 'a', name: 'report.pdf', size: 2048 }] }] });
+            expect(host.querySelector('.p-chat-attachment-size')!.textContent).toBe('2 KB');
+            config.setTranslation({ fileSizeTypes: ['o', 'Ko', 'Mo', 'Go', 'To'] });
+            await render();
+            expect(host.querySelector('.p-chat-attachment-size')!.textContent).toBe('2 Ko');
+        });
+
+        it('should announce the older messages with the plural form of the count', async () => {
+            await set({ messages: conversation(), hasMoreHistory: true });
+            expect(await historyAnnouncement(1)).toBe('1 older message loaded');
+            expect(await historyAnnouncement(2)).toBe('2 older messages loaded');
+        });
+
+        it('should announce the older messages with the plural rules of the locale', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.locale.set('fr');
+            config.setTranslation({ chat: { historyLoaded: '{count, plural, one {# ancien message chargé} other {# anciens messages chargés}}' } });
+            await set({ messages: conversation(), hasMoreHistory: true });
+            expect(await historyAnnouncement(0)).toBe('');
+            expect(await historyAnnouncement(1)).toBe('1 ancien message chargé');
+            expect(await historyAnnouncement(1500)).toBe('1\u202f500 anciens messages chargés');
+        });
+
+        it('should keep the historyLoadedOne text when it is given', async () => {
+            await set({ messages: conversation(), hasMoreHistory: true, labels: { historyLoadedOne: 'Un ancien message' } });
+            expect(await historyAnnouncement(1)).toBe('Un ancien message');
+            expect(await historyAnnouncement(3)).toBe('3 older messages loaded');
+        });
+
+        it('should fill the positional placeholders of the texts', async () => {
+            await set({ maxLength: 20, labels: { counter: '{0} sur {1}' } });
+            expect(host.querySelector('.p-chat-counter')!.textContent!.trim()).toBe('0 sur 20');
         });
     });
 
