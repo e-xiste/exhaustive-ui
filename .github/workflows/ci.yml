@@ -59,6 +59,11 @@ jobs:
               run: |
                   pnpm run rtl:check
 
+            # Every user-visible string of the library is translatable, or justified in scripts/i18n-audit/allowlist.json
+            - name: i18n Hardcoded Strings
+              run: |
+                  pnpm run i18n:audit:check
+
             - name: Security Audit
               run: |
                   pnpm run security:check
