@@ -3,6 +3,7 @@ import { BasicDoc } from '@/doc/calendarheatmap/basic-doc';
 import { DayClickDoc } from '@/doc/calendarheatmap/dayclick-doc';
 import { ImportDoc } from '@/doc/calendarheatmap/import-doc';
 import { RangeDoc } from '@/doc/calendarheatmap/range-doc';
+import { TimeZoneDoc } from '@/doc/calendarheatmap/timezone-doc';
 import { PTComponent } from '@/doc/calendarheatmap/pt/PTComponent';
 import { Component } from '@angular/core';
 import { AppDoc } from '@/components/doc/app.doc';
@@ -27,6 +28,7 @@ export class CalendarHeatmapDemo {
         { id: 'basic', label: 'Basic', component: BasicDoc },
         { id: 'range', label: 'Custom Range', component: RangeDoc },
         { id: 'dayclick', label: 'Day Click and Template', component: DayClickDoc },
+        { id: 'timezone', label: 'Dates and time zones', component: TimeZoneDoc },
         { id: 'accessibility', label: 'Accessibility', component: AccessibilityDoc }
     ];
 }

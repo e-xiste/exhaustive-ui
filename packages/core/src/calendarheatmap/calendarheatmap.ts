@@ -1,10 +1,10 @@
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, ElementRef, inject, input, LOCALE_ID, NgModule, output, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
+import { DateAdapter, injectDateNames } from '@exhaustive-ui/core/date';
 import { createHeatmapScale, heatmapGridMove, heatmapLegend, heatmapLevel, heatmapLevelColor, heatmapNumberFormat, heatmapSteps, heatmapTextWidth, optionalNumber } from '@exhaustive-ui/core/heatmap';
 import type {
     CalendarHeatmapDateInput,
@@ -35,10 +35,6 @@ export const CALENDARHEATMAP_DEFAULT_LABELS: CalendarHeatmapLabels = {
     more: 'More'
 };
 
-const DEFAULT_DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
-const DEFAULT_MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
 const DEFAULT_DATE_FORMAT: Intl.DateTimeFormatOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
 
 /** Font size of the labels in pixels, used to lay them out without measuring them. */
@@ -65,7 +61,7 @@ const positiveNumber = (fallback: number) => (value: unknown) => {
 };
 
 /** A local day at midnight, or null for an invalid date. ISO `YYYY-MM-DD` strings are read as local days, not UTC. */
-export function toLocalDay(value: CalendarHeatmapDateInput | null | undefined): Date | null {
+export function toLocalDay(value: Date | string | number | null | undefined): Date | null {
     if (value == null || value === '') return null;
     let date: Date;
 
@@ -220,7 +216,7 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
 
     private readonly appLocale = inject(LOCALE_ID);
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    private readonly dateAdapter = inject(DateAdapter);
 
     constructor() {
         super();
@@ -239,7 +235,8 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
     /******************** Inputs ********************/
 
     /**
-     * Values of the days, `{ date, value }`. Dates are `Date` objects, `YYYY-MM-DD` strings read as local days, or timestamps; values on the same day are added up.
+     * Values of the days, `{ date, value }`. Dates are `Date` objects, ISO 8601 texts (`YYYY-MM-DD` is a day of the display zone), timestamps or values of the
+     * DateAdapter; each one falls on its calendar day in the display zone of the DateAdapter, and values on the same day are added up.
      * @defaultValue []
      * @group Props
      */
@@ -260,7 +257,8 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
      */
     readonly end = input<CalendarHeatmapDateInput | null | undefined>();
     /**
-     * First day of the week, from 0 for Sunday to 6 for Saturday. Defaults to the `firstDayOfWeek` of the translation.
+     * First day of the week, from 0 for Sunday to 6 for Saturday. Defaults to the `firstDayOfWeek` of the translation when the application set it, otherwise
+     * to the first day of the week of the locale.
      * @group Props
      */
     readonly firstDayOfWeek = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
@@ -333,7 +331,8 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
      */
     readonly dateFormat = input<Intl.DateTimeFormatOptions | undefined>();
     /**
-     * Locale of the dates and the numbers. Defaults to the application's `LOCALE_ID`. The month and day labels come from the translation.
+     * Locale of the dates, the numbers and the names of the months and days. Defaults to the locale of the configuration, then the application's
+     * `LOCALE_ID`. Names set by the translation win over the names of the locale.
      * @group Props
      */
     readonly locale = input<string | undefined>();
@@ -407,40 +406,37 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
     /** Locale of the plural forms of the texts: the `locale` input, then the locale of the configuration, then `LOCALE_ID`. */
     private readonly textLocale = injectLocale(this.locale);
 
+    /** Names of the months and days and first day of the week: from the translation when the application set them, otherwise from the locale. */
+    private readonly dateNames = injectDateNames(this.locale);
+
     readonly weekStart = computed(() => {
-        this.translation();
-        const value = this.firstDayOfWeek() ?? Number(this.config.getTranslation(TranslationKeys.FIRST_DAY_OF_WEEK) ?? 0);
+        const value = this.firstDayOfWeek() ?? Number(this.dateNames().firstDayOfWeek ?? 0);
 
         return Number.isInteger(value) && value >= 0 && value <= 6 ? value : 0;
     });
 
-    /** Short day names from the translation, in the order of the rows. */
+    /** Short day names, in the order of the rows. */
     readonly dayNames = computed(() => {
-        this.translation();
-        const names: string[] = this.config.getTranslation(TranslationKeys.DAY_NAMES_SHORT) ?? DEFAULT_DAY_NAMES;
+        const names = this.dateNames().dayNamesShort;
         const start = this.weekStart();
 
-        return Array.from({ length: 7 }, (_, i) => names[(start + i) % 7] ?? DEFAULT_DAY_NAMES[(start + i) % 7]);
+        return Array.from({ length: 7 }, (_, i) => names[(start + i) % 7] ?? '');
     });
 
-    private readonly monthNames = computed<string[]>(() => {
-        this.translation();
+    private readonly monthNames = computed<string[]>(() => this.dateNames().monthNamesShort);
 
-        return this.config.getTranslation(TranslationKeys.MONTH_NAMES_SHORT) ?? DEFAULT_MONTH_NAMES;
-    });
-
-    /** First and last day shown. */
+    /** First and last day shown, as days of the display zone. */
     readonly range = computed(() => {
         const year = this.year();
-        let start = toLocalDay(this.start());
-        let end = toLocalDay(this.end());
+        let start = this.toDay(this.start());
+        let end = this.toDay(this.end());
 
         if (!start && !end && year !== undefined) {
             start = new Date(year, 0, 1);
             end = new Date(year, 11, 31);
         }
 
-        if (!end) end = start ? addDays(start, 364) : toLocalDay(new Date())!;
+        if (!end) end = start ? addDays(start, 364) : this.toDay(this.dateAdapter.now())!;
         if (!start) start = addDays(end, -364);
         if (start > end) [start, end] = [end, start];
 
@@ -452,7 +448,7 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
         const map = new Map<string, number>();
 
         for (const item of this.data() ?? []) {
-            const date = toLocalDay(item?.date);
+            const date = this.toDay(item?.date);
             const value = item?.value == null || (item.value as unknown) === '' ? NaN : Number(item.value);
 
             if (!date || !Number.isFinite(value)) continue;
@@ -471,14 +467,15 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
         const offset = (start.getDay() - weekStart + 7) % 7;
         const count = daysBetween(start, end) + 1;
         const values = this.valuesByDay();
-        const days: { date: Date; key: string; week: number; row: number; value: number | null }[] = [];
+        const adapter = this.dateAdapter;
+        const days: { date: Date; dateValue: unknown; key: string; week: number; row: number; value: number | null }[] = [];
 
         for (let i = 0; i < count; i++) {
             const date = addDays(start, i);
             const key = dayKey(date);
             const index = offset + i;
 
-            days.push({ date, key, week: Math.floor(index / 7), row: index % 7, value: values.has(key) ? values.get(key)! : null });
+            days.push({ date, dateValue: adapter.serialize(adapter.fromWallClockDate(date)), key, week: Math.floor(index / 7), row: index % 7, value: values.has(key) ? values.get(key)! : null });
         }
 
         return { days, offset, weeks: Math.ceil((offset + count) / 7) };
@@ -588,7 +585,7 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
 
             const x = this.rtl() ? layout.x(week) + layout.cell : layout.x(week);
 
-            labels.push({ key: day.key, label: names[day.date.getMonth()] ?? DEFAULT_MONTH_NAMES[day.date.getMonth()], x, week });
+            labels.push({ key: day.key, label: names[day.date.getMonth()] ?? '', x, week });
         }
 
         return labels.filter((label) => label.week < this.calendar().weeks);
@@ -766,9 +763,23 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
     }
 
     private publicDay(day: CalendarHeatmapRenderedDay): CalendarHeatmapDay {
-        const { date, key, value, formattedValue, formattedDate, level, week, row } = day;
+        const { date, dateValue, key, value, formattedValue, formattedDate, level, week, row } = day;
 
-        return { date, key, value, formattedValue, formattedDate, level, week, row };
+        return { date, dateValue, key, value, formattedValue, formattedDate, level, week, row };
+    }
+
+    /**
+     * A day of the display zone at midnight, as a `Date` whose local fields show it, or null for an invalid date. Reads the values through the DateAdapter,
+     * and other texts as `new Date` does.
+     */
+    private toDay(value: unknown): Date | null {
+        const adapter = this.dateAdapter;
+        const read = adapter.deserialize(value) ?? (typeof value === 'string' && value.trim() ? adapter.deserialize(new Date(value)) : null);
+
+        if (!read) return null;
+        const wall = adapter.toWallClockDate(read);
+
+        return new Date(wall.getFullYear(), wall.getMonth(), wall.getDate());
     }
 
     private dayElement(target: EventTarget | null): Element | null {

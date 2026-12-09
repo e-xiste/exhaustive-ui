@@ -76,10 +76,11 @@ export interface CalendarHeatmapPassThroughOptions<I = unknown> {
 export type CalendarHeatmapPassThrough<I = unknown> = PassThrough<I, CalendarHeatmapPassThroughOptions<I>>;
 
 /**
- * A date as a `Date`, an ISO `YYYY-MM-DD` string read as a local day, or a timestamp.
+ * A date: a `Date`, an ISO 8601 text (`YYYY-MM-DD` is a day of the display zone), a timestamp, or the value type of the DateAdapter (such as a Luxon
+ * `DateTime`). It falls on its calendar day in the display zone of the DateAdapter.
  * @group Types
  */
-export type CalendarHeatmapDateInput = Date | string | number;
+export type CalendarHeatmapDateInput = Date | string | number | unknown;
 
 /**
  * A value on a day. Values on the same day are added up.
@@ -111,9 +112,14 @@ export type CalendarHeatmapDayLabels = 'alternate' | 'all' | 'none';
  */
 export interface CalendarHeatmapDay {
     /**
-     * The day, at midnight local time.
+     * The day at midnight, as a `Date` whose local fields (getFullYear, getMonth, getDate) show the day of the display zone of the DateAdapter.
      */
     date: Date;
+    /**
+     * The day at midnight in the display zone, as the DateAdapter writes it: a `Date` with the default adapter, an ISO 8601 text in UTC with the Luxon
+     * adapter.
+     */
+    dateValue: unknown;
     /**
      * The day as `YYYY-MM-DD`.
      */

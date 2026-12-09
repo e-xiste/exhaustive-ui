@@ -1,6 +1,8 @@
 import { Component, PLATFORM_ID, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Exhaustive } from '@exhaustive-ui/core/config';
+import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import type { CalendarHeatmapDatum, CalendarHeatmapDayClickEvent } from '@exhaustive-ui/core/types/calendarheatmap';
 import { CalendarHeatmap, dayKey, toLocalDay } from './calendarheatmap';
 
@@ -505,5 +507,90 @@ describe('CalendarHeatmap on the server', () => {
         expect(element.querySelectorAll('[role="gridcell"]').length).toBe(28);
         expect(fixture.componentInstance.measuredWidth()).toBeNull();
         expect(element.querySelector('[data-p-day="2026-02-14"]')!.getAttribute('aria-label')).toBe('Saturday, February 14, 2026: 3');
+    });
+});
+
+describe('CalendarHeatmap with a DateAdapter', () => {
+    async function create(providers: unknown[], inputs: Record<string, unknown>) {
+        await TestBed.configureTestingModule({
+            imports: [CalendarHeatmap],
+            providers: [provideZonelessChangeDetection(), ...(providers as never[])]
+        }).compileComponents();
+        const fixture = TestBed.createComponent(CalendarHeatmap);
+
+        for (const [name, value] of Object.entries(inputs)) fixture.componentRef.setInput(name, value);
+        await fixture.whenStable();
+
+        return { fixture, element: fixture.nativeElement as HTMLElement };
+    }
+    const value = (element: HTMLElement, key: string) => element.querySelector(`[data-p-day="${key}"]`)!.getAttribute('aria-label');
+    const DATA = [
+        { date: '2026-12-09T23:30:00Z', value: 4 },
+        { date: '2026-12-09T12:00:00Z', value: 1 }
+    ];
+
+    afterEach(() => vi.useRealTimers());
+
+    it('buckets the values by calendar day in the zone of the Luxon adapter', async () => {
+        const { element } = await create([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], { data: DATA, start: '2026-12-01', end: '2026-12-31' });
+
+        expect(value(element, '2026-12-10')).toBe('Thursday, December 10, 2026: 4');
+        expect(value(element, '2026-12-09')).toBe('Wednesday, December 9, 2026: 1');
+    });
+
+    it('buckets the values by calendar day in UTC with the native adapter', async () => {
+        const { element } = await create([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })], { data: DATA, start: '2026-12-01', end: '2026-12-31' });
+
+        expect(value(element, '2026-12-09')).toBe('Wednesday, December 9, 2026: 5');
+        expect(value(element, '2026-12-10')).toBe('Thursday, December 10, 2026: no data');
+    });
+
+    it('reads the range in the display zone and ends on today of that zone', async () => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date('2026-12-09T23:30:00Z'));
+        const paris = await create([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], {});
+
+        expect(paris.fixture.componentInstance.calendar().days.at(-1)!.key).toBe('2026-12-10');
+        TestBed.resetTestingModule();
+        const utc = await create([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })], { start: '2026-12-09T23:00:00Z', end: '2026-12-11T01:00:00+02:00' });
+
+        expect(utc.fixture.componentInstance.calendar().days.map((day) => day.key)).toEqual(['2026-12-09', '2026-12-10']);
+    });
+
+    it('gives the day to dayClick as the adapter writes it', async () => {
+        const { fixture, element } = await create([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], { data: DATA, start: '2026-12-01', end: '2026-12-31' });
+        const events: CalendarHeatmapDayClickEvent[] = [];
+
+        fixture.componentInstance.dayClick.subscribe((event) => events.push(event));
+        element.querySelector('[data-p-day="2026-12-10"] rect')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        expect(events[0].day.key).toBe('2026-12-10');
+        expect(events[0].day.dateValue).toBe('2026-12-09T23:00:00.000Z');
+        expect([events[0].day.date.getFullYear(), events[0].day.date.getMonth(), events[0].day.date.getDate()]).toEqual([2026, 11, 10]);
+    });
+
+    it('gives a Date to dayClick with the default adapter', async () => {
+        const { fixture, element } = await create([], { start: '2026-03-01', end: '2026-03-07' });
+        const events: CalendarHeatmapDayClickEvent[] = [];
+
+        fixture.componentInstance.dayClick.subscribe((event) => events.push(event));
+        element.querySelector('[data-p-day="2026-03-02"] rect')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        expect(events[0].day.dateValue).toEqual(new Date(2026, 2, 2));
+    });
+
+    it('takes the names and the first day of the week from Intl for fr-FR without a translation', async () => {
+        const { element } = await create([], { locale: 'fr-FR', year: 2026 });
+
+        expect(element.querySelector('[role="rowheader"]')!.textContent?.trim()).toBe('lun.');
+        expect(element.querySelector('.p-calendarheatmap-month-label')!.textContent?.trim()).toBe('janv.');
+        expect(value(element, '2026-01-01')).toBe('jeudi 1 janvier 2026: no data');
+    });
+
+    it('prefers the names of the translation to the names of the locale', async () => {
+        const { fixture, element } = await create([], { locale: 'fr-FR', year: 2026 });
+
+        TestBed.inject(Exhaustive).setTranslation({ dayNamesShort: ['Di', 'Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa'], monthNamesShort: ['Jv', 'Fv', 'Mr', 'Av', 'Mi', 'Jn', 'Jl', 'At', 'Sp', 'Oc', 'Nv', 'Dc'] });
+        await fixture.whenStable();
+        expect(element.querySelector('[role="rowheader"]')!.textContent?.trim()).toBe('Lu');
+        expect(element.querySelector('.p-calendarheatmap-month-label')!.textContent?.trim()).toBe('Jv');
     });
 });
