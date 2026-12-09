@@ -76,6 +76,10 @@ export class DatepickerMaskDemo {
 
 Locale for different languages and formats is defined globally, refer to the ExhaustiveUI Locale configuration for more information.
 
+## Dates and time zones
+
+DatePicker reads and writes its dates through the DateAdapter of the application. By default, the model holds Date objects shown in the zone of the device. With provideLuxonDateAdapter from @exhaustive-ui/core/date/luxon (it needs the luxon package), the dates are shown and typed in the given zone and the model receives ISO instants in UTC. The model can hold a Date , an ISO 8601 text or a Luxon DateTime , and so can minDate , maxDate , disabledDates and defaultDate . Today, the presets and the limits follow the zone. With dataType="string" , the model keeps the text of the input. The names of the months and the days and the first day of the week come from the locale, unless the translation sets them or the firstDayOfWeek input is set.
+
 ## Icon
 
 An additional icon is displayed next to the input field when showIcon is present.
@@ -981,16 +985,17 @@ DatePicker is a form component to work with dates.
 | timeSeparator | string | ':' | Separator of time selector. |
 | focusTrap | boolean | true | When enabled, can only focus on elements inside the datepicker. |
 | tabindex | number | - | Index of the element in tabbing order. |
-| minDate | Date | - | The minimum selectable date. |
-| maxDate | Date | - | The maximum selectable date. |
-| disabledDates | Date[] | - | Array with dates that should be disabled (not selectable). |
+| minDate | unknown | - | The minimum selectable date: a  `Date` , an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter. |
+| maxDate | unknown | - | The maximum selectable date: a  `Date` , an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter. |
+| disabledDates | unknown[] | - | Array with dates that should be disabled (not selectable). Each one is a  `Date` , an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter. |
 | disabledDays | number[] | - | Array with weekday numbers that should be disabled (not selectable). |
 | showTime | boolean | - | Whether to display timepicker. |
 | responsiveOptions | DatePickerResponsiveOptions[] | - | An array of options for responsive design. |
 | numberOfMonths | number | 1 | Number of months to display. |
-| firstDayOfWeek | number | - | Defines the first of the week for various date calculations. |
+| firstDayOfWeek | number | - | Defines the first of the week for various date calculations, 0 for Sunday to 6 for Saturday. Defaults to the  `firstDayOfWeek`  of the translation when the application sets it, otherwise to the first day of the week of the locale. |
 | view | DatePickerTypeView | 'date' | Type of view to display, valid values are "date" for datepicker and "month" for month picker. |
-| defaultDate | Date | - | Set the date to highlight on first opening if the field is blank. |
+| defaultDate | unknown | - | Set the date to highlight on first opening if the field is blank: a  `Date` , an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter. |
+| locale | string | - | Locale of the names of the months and the days and of the first day of the week, when the translation does not set them. Defaults to the locale of the application. |
 | appendTo | any | 'self' | Target element to attach the overlay, valid values are "body" or a local ng-template variable of another element (note: use binding with brackets for template variables, e.g. [appendTo]="mydiv" for a div element having #mydiv as variable name). |
 | motionOptions | MotionOptions | - | The motion options. |
 | presets | (DateRangePresetKey \| DateRangePreset)[] | - | Presets listed next to the calendar when selectionMode is  `range` : keys of built-in presets such as  `today` ,  `last7Days`  or  `lastMonth` , and custom presets with a label and a range. Ignored in the single and multiple selection modes and with timeOnly. Below the calendar on screens narrower than 768px. |
@@ -1004,10 +1009,10 @@ DatePicker is a form component to work with dates.
 | onFocus | event: Event | Callback to invoke on focus of input field. |
 | onBlur | event: Event | Callback to invoke on blur of input field. |
 | onClose | value: HTMLElement | Callback to invoke when date panel closed. |
-| onSelect | value: Date | Callback to invoke on date select. |
+| onSelect | value: any | Callback to invoke on date select. |
 | onClear | value: any | Callback to invoke when input field cleared. |
 | onInput | value: any | Callback to invoke when input field is being typed. |
-| onTodayClick | value: Date | Callback to invoke when today button is clicked. |
+| onTodayClick | value: any | Callback to invoke when today button is clicked. |
 | onClearClick | value: any | Callback to invoke when clear button is clicked. |
 | onMonthChange | event: DatePickerMonthChangeEvent | Callback to invoke when a month is changed using the navigators. |
 | onYearChange | event: DatePickerYearChangeEvent | Callback to invoke when a year is changed using the navigators. |

@@ -271,6 +271,10 @@ export class DaterangepickerLabelsDemo {
 }
 ```
 
+## Dates and time zones
+
+DateRangePicker reads and writes its range through the DateAdapter of the application. By default, the model holds two Date objects shown in the zone of the device. With provideLuxonDateAdapter from @exhaustive-ui/core/date/luxon , the range is shown and typed in the given zone and the model receives ISO instants in UTC. The presets, such as today and last7Days , and the minDate , maxDate and disabledDates inputs follow the zone.
+
 ## Clear
 
 With showClear , a button clears the range when there is one. Emptying the input does the same.
@@ -594,11 +598,12 @@ DateRangePicker selects a range of dates: two months side by side, a list of pre
 | presets | (DateRangePresetKey \| DateRangePreset)[] | ['today', 'last7Days', 'thisWeek', 'thisMonth', 'lastMonth', 'thisYear'] | Presets listed next to the calendars: keys of built-in presets and custom presets with a label and a range. An empty array hides the list. |
 | showCustomPreset | boolean | true | Whether the list ends with a custom range item, active when the range matches no preset, that moves the focus to the calendars. |
 | numberOfMonths | number | 2 | Number of months displayed side by side; a single month is displayed on screens narrower than 768px. |
-| minDate | Date | - | The first day that can be selected. |
-| maxDate | Date | - | The last day that can be selected. |
-| disabledDates | Date[] | - | Days that cannot be selected. |
+| minDate | unknown | - | The first day that can be selected: a  `Date` , an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter. |
+| maxDate | unknown | - | The last day that can be selected: a  `Date` , an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter. |
+| disabledDates | unknown[] | - | Days that cannot be selected. Each one is a  `Date` , an ISO 8601 text, or the value type of the DateAdapter, read in the display zone of the adapter. |
 | disabledDays | number[] | - | Days of the week that cannot be selected, 0 for Sunday to 6 for Saturday. |
-| firstDayOfWeek | number | - | First day of the week, 0 for Sunday to 6 for Saturday. Defaults to the  `firstDayOfWeek`  of the locale; the week presets follow it. |
+| firstDayOfWeek | number | - | First day of the week, 0 for Sunday to 6 for Saturday. Defaults to the  `firstDayOfWeek`  of the translation when the application sets it, otherwise to the first day of the week of the locale; the week presets follow it. |
+| locale | string | - | Locale of the names of the months and the days and of the first day of the week, when the translation does not set them. Defaults to the locale of the application. |
 | dateFormat | string | - | Format of the dates in the input, with the DatePicker tokens such as  `dd/mm/yy` . Defaults to the  `dateFormat`  of the locale. |
 | rangeSeparator | string | ' – ' | Text between the two dates in the input. Typing an en dash, an em dash, a hyphen between spaces or  `to`  also works. |
 | showTime | boolean | false | Whether the calendars have a time picker; the input then shows the times as well. |
