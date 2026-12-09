@@ -1,0 +1,250 @@
+{
+    "ar": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ar-TN": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "bg": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "bn": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "bs": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ca": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ckb": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "cs": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "da": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "de": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "de-AT": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "de-CH": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "el": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "en": {
+        "status": "reviewed-by-maintainer",
+        "notes": "Source of truth, generated from the English defaults of the code by pnpm i18n:locale:en."
+    },
+    "en-AU": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "en-CA": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "en-GB": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "es": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "et": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "fa": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "fi": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "fr": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "gl": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "he": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "hi": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "hr": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ht": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "hu": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "id": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "is": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "it": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ja": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "kk": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "km": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ko": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ku": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ky": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "lt": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "lv": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ms": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "my": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "nb-NO": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "nl": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "pl": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "pt": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "pt-BR": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ro": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ru": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "sk": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "sl": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "sq": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "sr-RS": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "sv": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "th": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "tl": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "tr": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "uk": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "ur": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "uz": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "vi": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "zh-CN": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    },
+    "zh-TW": {
+        "status": "translated-needs-native-review",
+        "notes": ""
+    }
+}
