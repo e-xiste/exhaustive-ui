@@ -4,6 +4,7 @@ import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angu
 import { form, FormField, required } from '@angular/forms/signals';
 import { Extension } from '@tiptap/core';
 import type { Editor } from '@tiptap/core';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import { style } from '@exhaustive-ui/styles/richtexteditor';
 import { normalizeRichTextEditorLink, RICHTEXTEDITOR_DEFAULT_TOOLBAR, RichTextEditor } from './richtexteditor';
 
@@ -789,6 +790,112 @@ describe('RichTextEditor', () => {
             editor.commands.insertContent('hello');
             await render();
             expect(host.querySelector('.p-richtexteditor-count')!.textContent!.trim()).toBe('5 characters');
+        });
+
+        it('chooses the plural form of the count and of the limit announcement', async () => {
+            fixture.componentRef.setInput('showCount', true);
+            const editor = await ready();
+            editor.commands.insertContent('a');
+            await render();
+            const count = () => host.querySelector('.p-richtexteditor-count')!.textContent!.trim();
+            expect(count()).toBe('1 character');
+            editor.commands.insertContent('b');
+            await render();
+            expect(count()).toBe('2 characters');
+
+            fixture.componentRef.setInput('locale', 'fr');
+            fixture.componentRef.setInput('labels', { countNoLimit: '{count, plural, one {# caractère} other {# caractères}}' });
+            editor.commands.setContent('<p></p>');
+            await render();
+            expect(count()).toBe('0 caractère');
+            editor.commands.insertContent('abc');
+            await render();
+            expect(count()).toBe('3 caractères');
+        });
+
+        it('announces the limit with the translated plural message', async () => {
+            fixture.componentRef.setInput('maxLength', 1);
+            fixture.componentRef.setInput('locale', 'pl');
+            fixture.componentRef.setInput('labels', { limitReached: 'Limit {count, plural, one {# znaku} few {# znaków} many {# znaków} other {# znaku}}' });
+            const editor = await ready();
+            editor.commands.insertContent('a');
+            editor.commands.insertContent('b');
+            await waitFor(() => host.querySelector('[aria-live="polite"]')!.textContent!.includes('Limit 1 znaku'));
+        });
+
+        it('keeps the positional placeholder of an older count message', async () => {
+            fixture.componentRef.setInput('showCount', true);
+            fixture.componentRef.setInput('labels', { countNoLimit: '{0} chars' });
+            const editor = await ready();
+            editor.commands.insertContent('hey');
+            await render();
+            expect(host.querySelector('.p-richtexteditor-count')!.textContent!.trim()).toBe('3 chars');
+        });
+    });
+
+    describe('Translation', () => {
+        it('reads the richTextEditor section of the translation and follows setTranslation', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ richTextEditor: { toolbar: 'Mise en forme', bold: 'Gras', boldGlyph: 'G' } });
+            fixture.componentRef.setInput('showCount', true);
+            await ready();
+            expect(host.querySelector('[role="toolbar"]')!.getAttribute('aria-label')).toBe('Mise en forme');
+            expect(button('bold').getAttribute('aria-label')).toBe('Gras');
+            expect(button('bold').textContent!.trim()).toBe('G');
+
+            config.setTranslation({ richTextEditor: { bold: 'Fett', countNoLimit: '{count, plural, one {# Zeichen} other {# Zeichen}}' } });
+            await render();
+            expect(button('bold').getAttribute('aria-label')).toBe('Fett');
+            expect(button('bold').getAttribute('title')).toMatch(/^Fett \(/);
+            expect(host.querySelector('[role="toolbar"]')!.getAttribute('aria-label')).toBe('Mise en forme');
+            expect(host.querySelector('.p-richtexteditor-count')!.textContent!.trim()).toBe('0 Zeichen');
+        });
+
+        it('prefers the labels input to the translation section', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ richTextEditor: { bold: 'Gras', italic: 'Italique' } });
+            fixture.componentRef.setInput('labels', { bold: 'Bold!' });
+            await ready();
+            expect(button('bold').getAttribute('aria-label')).toBe('Bold!');
+            expect(button('italic').getAttribute('aria-label')).toBe('Italique');
+        });
+
+        it('lets every text be overridden', async () => {
+            const labels = {
+                toolbar: 'T',
+                bold: 'b1',
+                italic: 'i1',
+                underline: 'u1',
+                strike: 's1',
+                heading1: 'h1',
+                bulletList: 'ul',
+                link: 'ln',
+                undo: 'un',
+                boldGlyph: 'G',
+                italicGlyph: 'It',
+                underlineGlyph: 'So',
+                strikeGlyph: 'Ba',
+                linkUrl: 'Adresse',
+                linkApply: 'Appliquer',
+                linkRemove: 'Retirer',
+                linkCancel: 'Annuler',
+                linkInvalid: 'Adresse invalide',
+                count: '{count} sur {max}'
+            };
+            fixture.componentRef.setInput('labels', labels);
+            fixture.componentRef.setInput('toolbar', ['bold', 'italic', 'underline', 'strike', 'heading1', 'bulletList', 'link', 'undo']);
+            fixture.componentRef.setInput('maxLength', 10);
+            fixture.componentRef.setInput('showCount', true);
+            await ready();
+            expect(host.querySelector('[role="toolbar"]')!.getAttribute('aria-label')).toBe('T');
+            expect(['bold', 'italic', 'underline', 'strike', 'heading1', 'bulletList', 'link', 'undo'].map((name) => button(name).getAttribute('aria-label'))).toEqual(['b1', 'i1', 'u1', 's1', 'h1', 'ul', 'ln', 'un']);
+            expect(['bold', 'italic', 'underline', 'strike'].map((name) => button(name).textContent!.trim())).toEqual(['G', 'It', 'So', 'Ba']);
+            expect(host.querySelector('.p-richtexteditor-count')!.textContent!.trim()).toBe('0 sur 10');
+            button('link').click();
+            await render();
+            const text = host.textContent!;
+            expect(text).toContain('Adresse');
+            expect(text).toContain('Annuler');
+            expect(text).toContain('Appliquer');
         });
     });
 
