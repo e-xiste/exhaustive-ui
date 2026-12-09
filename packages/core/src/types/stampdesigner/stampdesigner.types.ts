@@ -182,7 +182,8 @@ export interface StampConfig {
      */
     emphasizeFirstLine?: boolean;
     /**
-     * Date shown under the centre lines, as an ISO date (yyyy-MM-dd) or a Date. No date line when it is empty.
+     * Date shown under the centre lines, as an ISO date (yyyy-MM-dd) or a Date. No date line when it is empty. In StampDesigner, a date with a time (a Date, an ISO
+     * instant or a value of the DateAdapter) is stamped with its calendar day in the display zone of the DateAdapter.
      */
     date?: string | Date | null;
     /**

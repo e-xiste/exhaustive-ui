@@ -1,3 +1,4 @@
+import { DatesDoc } from '@/doc/stampdesigner/dates-doc';
 import { AccessibilityDoc } from '@/doc/stampdesigner/accessibility-doc';
 import { BasicDoc } from '@/doc/stampdesigner/basic-doc';
 import { ExportDoc } from '@/doc/stampdesigner/export-doc';
@@ -47,6 +48,7 @@ export class StampDesignerDemo {
                 { id: 'signalforms', label: 'Signal Forms', component: SignalFormsDoc }
             ]
         },
+        { id: 'dates', label: 'Dates and Time Zones', component: DatesDoc },
         { id: 'accessibility', label: 'Accessibility', component: AccessibilityDoc }
     ];
 }
