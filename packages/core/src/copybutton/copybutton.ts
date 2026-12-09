@@ -1,10 +1,10 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, Directive, inject, input, NgModule, numberAttribute, output, signal, TemplateRef, ViewEncapsulation } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { injectLabels, injectTranslation } from '@exhaustive-ui/core/config';
 import { Button } from '@exhaustive-ui/core/button';
 import { Tooltip } from '@exhaustive-ui/core/tooltip';
 import type { ButtonSeverity } from '@exhaustive-ui/core/types/button';
@@ -42,11 +42,15 @@ async function copySources(document: Document, sources: CopySources): Promise<{ 
     return sources.html === null ? { text } : { text, html: await sources.html };
 }
 
+function stripUndefined<T extends object>(value: T | null | undefined): Partial<T> {
+    return Object.fromEntries(Object.entries(value ?? {}).filter(([, entry]) => entry !== undefined)) as Partial<T>;
+}
+
 /**
  * Shared state of the button and the directive: labels from the translation and the input, feedback timer and announcements.
  */
 abstract class CopyBase extends BaseComponent {
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    private readonly translation = injectTranslation();
 
     readonly state = signal<CopyButtonState>('idle');
 
@@ -60,14 +64,18 @@ abstract class CopyBase extends BaseComponent {
 
     abstract readonly announces: () => boolean;
 
-    readonly mergedLabels = computed<CopyButtonLabels>(() => {
-        const aria = this.translation()?.aria;
+    /**
+     * Texts of the component: the labels input, then the `copyButton` section of the translation, then the older `aria.copy`, `aria.copied` and `aria.copyFailed` keys, then English.
+     */
+    readonly mergedLabels = injectLabels<CopyButtonLabels>('copyButton', COPYBUTTON_DEFAULT_LABELS, () => {
+        const section = (this.translation().copyButton ?? {}) as Partial<CopyButtonLabels>;
+        const aria = this.translation().aria;
+        // The older flat keys apply only where the section leaves a text unset, and the labels input wins over both.
         return {
-            ...COPYBUTTON_DEFAULT_LABELS,
-            ...(aria?.copy ? { copy: aria.copy } : {}),
-            ...(aria?.copied ? { copied: aria.copied } : {}),
-            ...(aria?.copyFailed ? { failed: aria.copyFailed } : {}),
-            ...(this.customLabels() ?? {})
+            copy: section.copy === undefined ? aria?.copy : undefined,
+            copied: section.copied === undefined ? aria?.copied : undefined,
+            failed: section.failed === undefined ? aria?.copyFailed : undefined,
+            ...stripUndefined(this.customLabels())
         };
     });
 

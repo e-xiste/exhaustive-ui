@@ -1,6 +1,7 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PdfViewer, PdfViewerModule, pdfViewerFindMatches, pdfViewerNormalize, providePdfViewer } from './pdfviewer';
+import { Exhaustive } from '@exhaustive-ui/core/config';
+import { PDFVIEWER_DEFAULT_LABELS, PdfViewer, PdfViewerModule, pdfViewerFindMatches, pdfViewerNormalize, providePdfViewer } from './pdfviewer';
 import { PdfViewerError, PdfViewerLoadEvent, PdfViewerPasswordEvent, PdfViewerSearchEvent, PdfViewerSource, PdfViewerToolbarItem, PdfViewerZoom } from '@exhaustive-ui/core/types/pdfviewer';
 
 // built by apps/docs/scripts/build-pdf-samples.mjs --base64: 3 pages, a link to page 3 and a link to a web page; the protected one opens with "exhaustive"
@@ -554,6 +555,82 @@ describe('PdfViewer', () => {
             fixture.componentRef.setInput('password', 'exhaustive');
             await open(bytes(PROTECTED));
             expect(viewer.numPages()).toBe(3);
+        });
+    });
+
+    describe('translation', () => {
+        const live = () => host.querySelector('[aria-live="polite"]')!.textContent!.trim();
+        const searchFor = async (query: string) => {
+            const events: PdfViewerSearchEvent[] = [];
+            viewer.onSearch.subscribe((event) => events.push(event));
+            viewer.openSearch();
+            await settle();
+            const input = host.querySelector<HTMLInputElement>('.p-pdfviewer-search-input')!;
+            input.value = query;
+            input.dispatchEvent(new Event('input'));
+            key(input, { key: 'Enter' });
+            await until(() => events.length === 1);
+            await settle();
+            return events[0].total;
+        };
+
+        beforeEach(async () => {
+            await create();
+            await open();
+        });
+
+        it('reads the pdfViewer section of the translation and follows setTranslation', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ pdfViewer: { nextPage: 'Page suivante', toolbar: 'Outils du document' } });
+            await settle();
+            expect(toolbarButton('Page suivante')).toBeTruthy();
+            expect(host.querySelector('.p-pdfviewer-toolbar')!.getAttribute('aria-label')).toBe('Outils du document');
+
+            config.setTranslation({ pdfViewer: { nextPage: 'Nächste Seite' } });
+            await settle();
+            expect(toolbarButton('Nächste Seite')).toBeTruthy();
+            expect(host.querySelector('.p-pdfviewer-toolbar')!.getAttribute('aria-label')).toBe('Outils du document');
+        });
+
+        it('prefers the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ pdfViewer: { nextPage: 'Page suivante', previousPage: 'Page précédente' } });
+            fixture.componentRef.setInput('labels', { nextPage: 'Seite vor' });
+            await settle();
+            expect(toolbarButton('Seite vor')).toBeTruthy();
+            expect(toolbarButton('Page précédente')).toBeTruthy();
+        });
+
+        it('announces the number of matches with the plural rules', async () => {
+            await drawn();
+            expect(await searchFor('kitchen')).toBe(1);
+            expect(live()).toBe('1 match');
+        });
+
+        it('chooses the plural form of the locale and keeps the {0} placeholder working', async () => {
+            await drawn();
+            TestBed.inject(Exhaustive).locale.set('pl');
+            fixture.componentRef.setInput('labels', {
+                loaded: '{count, plural, one {# strona} few {# strony} many {# stron} other {# strony}}',
+                matchesAnnouncement: 'Treffer: {0}'
+            });
+            fixture.componentRef.setInput('src', new Uint8Array(bytes(SAMPLE)));
+            await until(() => live() === '3 strony');
+
+            const total = await searchFor('boat');
+            expect(live()).toBe(`Treffer: ${total}`);
+        });
+
+        it('lets every text be overridden', () => {
+            const keys = Object.keys(PDFVIEWER_DEFAULT_LABELS);
+            const labels = Object.fromEntries(keys.map((name) => [name, `x-${name}`]));
+            fixture.componentRef.setInput('labels', labels);
+            fixture.detectChanges();
+            for (const name of keys) {
+                expect(viewer.labelOf(name as keyof typeof PDFVIEWER_DEFAULT_LABELS)).toBe(`x-${name}`);
+            }
+            for (const control of Array.from(host.querySelectorAll('.p-pdfviewer-toolbar [aria-label]'))) {
+                expect(control.getAttribute('aria-label')!.startsWith('x-')).toBe(true);
+            }
         });
     });
 

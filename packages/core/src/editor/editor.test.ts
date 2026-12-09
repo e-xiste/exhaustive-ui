@@ -5,10 +5,10 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
-import type { EditorBlurEvent, EditorChangeEvent, EditorFocusEvent, EditorInitEvent, EditorSelectionChangeEvent, EditorTextChangeEvent } from '@exhaustive-ui/core/types/editor';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
+import type { EditorBlurEvent, EditorChangeEvent, EditorFocusEvent, EditorInitEvent, EditorLabels, EditorSelectionChangeEvent, EditorTextChangeEvent } from '@exhaustive-ui/core/types/editor';
 import { Dialog } from '@exhaustive-ui/core/dialog';
-import { Editor } from './editor';
+import { Editor, EDITOR_DEFAULT_LABELS } from './editor';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { style as editorCss } from '@exhaustive-ui/styles/editor';
 // Test Components for different scenarios
@@ -1526,5 +1526,100 @@ describe('Editor default toolbar names', () => {
         expect(pickerName(host, 'header')).toBe('Titre');
         expect(host.querySelector('button.ql-italic')!.getAttribute('aria-label')).toBe('Italic');
         expect(pickerName(host, 'font')).toBe('Font');
+    });
+});
+
+@Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [Editor],
+    template: `<p-editor [style]="{ height: '100px' }" [labels]="labels()" />`
+})
+class EditorLabelsHostComponent {
+    labels = signal<Partial<EditorLabels> | undefined>(undefined);
+}
+
+describe('Editor translation', () => {
+    let fixture: ComponentFixture<EditorLabelsHostComponent>;
+    let host: HTMLElement;
+
+    const render = async (translation?: any) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({
+            imports: [EditorLabelsHostComponent],
+            providers: [provideZonelessChangeDetection(), ...(translation ? [provideExhaustive({ translation })] : [])]
+        });
+        fixture = TestBed.createComponent(EditorLabelsHostComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        host = fixture.nativeElement as HTMLElement;
+        await vi.waitFor(() => expect(host.querySelectorAll('.ql-picker-label').length).toBe(5));
+    };
+    const settle = async () => {
+        fixture.detectChanges();
+        await fixture.whenStable();
+    };
+    const pickerName = (format: string) => host.querySelector(`.ql-picker.ql-${format} .ql-picker-label`)!.getAttribute('aria-label');
+    const items = (format: string, attribute: string) => Array.from(host.querySelectorAll(`.ql-picker.ql-${format} .ql-picker-item`)).map((item) => item.getAttribute(attribute));
+
+    it('should show the English option texts by default', async () => {
+        await render();
+        expect(items('header', 'data-label')).toEqual(['Heading', 'Subheading', 'Normal']);
+        expect(items('font', 'data-label')).toEqual(['Sans Serif', 'Serif', 'Monospace']);
+        expect(items('align', 'aria-label')).toEqual(['Left', 'Center', 'Right', 'Justify']);
+        expect(host.querySelector('.ql-picker.ql-header .ql-picker-label')!.getAttribute('data-label')).toBe('Normal');
+    });
+
+    it('should read the editor section of the translation and follow setTranslation', async () => {
+        await render({ editor: { bold: 'Gras', heading1: 'Titre', normal: 'Normal (fr)', alignCenter: 'Centré' } });
+        expect(host.querySelector('button.ql-bold')!.getAttribute('aria-label')).toBe('Gras');
+        expect(items('header', 'data-label')).toEqual(['Titre', 'Subheading', 'Normal (fr)']);
+        expect(items('align', 'aria-label')).toEqual(['Left', 'Centré', 'Right', 'Justify']);
+
+        TestBed.inject(Exhaustive).setTranslation({ editor: { bold: 'Fett', heading: 'Überschrift', heading2: 'Untertitel', normal: 'Standard', serif: 'Serifen' } });
+        await settle();
+        expect(host.querySelector('button.ql-bold')!.getAttribute('aria-label')).toBe('Fett');
+        expect(pickerName('header')).toBe('Überschrift');
+        expect(items('header', 'data-label')).toEqual(['Titre', 'Untertitel', 'Standard']);
+        expect(items('header', 'aria-label')).toEqual(['Titre', 'Untertitel', 'Standard']);
+        expect(host.querySelector('.ql-picker.ql-header .ql-picker-label')!.getAttribute('data-label')).toBe('Standard');
+        expect(items('font', 'data-label')).toEqual(['Sans Serif', 'Serifen', 'Monospace']);
+    });
+
+    it('should prefer the editor section to the older aria keys, and the labels input to both', async () => {
+        await render({ aria: { bold: 'Aria bold', italic: 'Aria italic' }, editor: { bold: 'Section bold', underline: 'Section underline' } });
+        expect(host.querySelector('button.ql-bold')!.getAttribute('aria-label')).toBe('Section bold');
+        expect(host.querySelector('button.ql-italic')!.getAttribute('aria-label')).toBe('Aria italic');
+
+        fixture.componentInstance.labels.set({ underline: 'Own underline', bold: undefined, sansSerif: 'Sans' });
+        await settle();
+        expect(host.querySelector('button.ql-underline')!.getAttribute('aria-label')).toBe('Own underline');
+        expect(host.querySelector('button.ql-bold')!.getAttribute('aria-label')).toBe('Section bold');
+        expect(items('font', 'data-label')[0]).toBe('Sans');
+        expect(host.querySelector('.ql-picker.ql-font .ql-picker-label')!.getAttribute('data-label')).toBe('Sans');
+    });
+
+    it('should let every text of the default toolbar be overridden', async () => {
+        await render();
+        const labels = Object.fromEntries(Object.keys(EDITOR_DEFAULT_LABELS).map((key) => [key, `x-${key}`])) as unknown as EditorLabels;
+        fixture.componentInstance.labels.set(labels);
+        await settle();
+        const buttons: Record<string, string> = {
+            'button.ql-bold': 'bold',
+            'button.ql-italic': 'italic',
+            'button.ql-underline': 'underline',
+            'button.ql-list[value="ordered"]': 'orderedList',
+            'button.ql-list[value="bullet"]': 'unorderedList',
+            'button.ql-link': 'insertLink',
+            'button.ql-image': 'insertImage',
+            'button.ql-code-block': 'insertCodeBlock',
+            'button.ql-clean': 'removeStyles'
+        };
+        Object.entries(buttons).forEach(([selector, key]) => expect(host.querySelector(selector)!.getAttribute('aria-label')).toBe(`x-${key}`));
+        expect(['header', 'font', 'color', 'background', 'align'].map(pickerName)).toEqual(['x-heading', 'x-font', 'x-textColor', 'x-backgroundColor', 'x-textAlign']);
+        expect(items('header', 'data-label')).toEqual(['x-heading1', 'x-heading2', 'x-normal']);
+        expect(items('font', 'data-label')).toEqual(['x-sansSerif', 'x-serif', 'x-monospace']);
+        expect(items('align', 'aria-label')).toEqual(['x-alignLeft', 'x-alignCenter', 'x-alignRight', 'x-alignJustify']);
+        const options = Array.from(host.querySelectorAll('select option')).map((option) => option.textContent!.trim());
+        expect(options.filter((text) => Object.values(EDITOR_DEFAULT_LABELS).includes(text))).toEqual([]);
     });
 });

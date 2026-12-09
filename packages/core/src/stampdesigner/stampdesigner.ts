@@ -6,6 +6,7 @@ import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { ButtonDirective } from '@exhaustive-ui/core/button';
+import { injectLabels } from '@exhaustive-ui/core/config';
 import { ColorPicker } from '@exhaustive-ui/core/colorpicker';
 import { DatePicker } from '@exhaustive-ui/core/datepicker';
 import { Fluid } from '@exhaustive-ui/core/fluid';
@@ -292,7 +293,7 @@ type LineAction = 'up' | 'down' | 'remove';
                         <label [class]="cx('label')" [attr.for]="id('font')" [pBind]="ptm('label')">{{ labelOf('font') }}</label>
                         <p-select
                             [inputId]="id('font')"
-                            [options]="fontOptions"
+                            [options]="fontOptions()"
                             optionLabel="label"
                             optionValue="value"
                             [ngModel]="value().fontFamily"
@@ -564,7 +565,7 @@ export class StampDesigner extends BaseEditableHolder<StampDesignerPassThrough> 
      */
     readonly fluid = input(undefined, { transform: booleanAttribute });
     /**
-     * Texts of the component, merged with the English defaults.
+     * Texts of the component, merged with the `stampDesigner` section of the translation and the English defaults.
      * @group Props
      */
     readonly labels = input<Partial<StampDesignerLabels> | undefined>();
@@ -624,9 +625,15 @@ export class StampDesigner extends BaseEditableHolder<StampDesignerPassThrough> 
 
     readonly lineActions: LineAction[] = ['up', 'down', 'remove'];
 
-    readonly fontOptions = Object.entries(STAMP_FONTS).map(([value, font]) => ({ value, label: font.label }));
+    /**
+     * Texts of the component: the labels input, then the `stampDesigner` section of the translation, then English.
+     */
+    readonly mergedLabels = injectLabels<StampDesignerLabels>('stampDesigner', STAMPDESIGNER_DEFAULT_LABELS, this.labels);
 
-    readonly mergedLabels = computed<StampDesignerLabels>(() => ({ ...STAMPDESIGNER_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    readonly fontOptions = computed(() => {
+        const labels = this.mergedLabels() as unknown as Record<string, string | undefined>;
+        return Object.entries(STAMP_FONTS).map(([value, font]) => ({ value, label: labels[`font${value.charAt(0).toUpperCase()}${value.slice(1)}`] ?? font.label }));
+    });
 
     readonly shapeOptions = computed(() => (['round', 'oval', 'rectangle'] as const).map((value) => ({ value, label: this.labelOf(value) })));
 

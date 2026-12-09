@@ -23,7 +23,7 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 While <i>streaming</i> is on, the root has <i>aria-busy="true"</i> and the caret is hidden from screen readers. The text is not announced token by token: announce the complete answer, or a short status such as "Answer ready", in a
-                live region of the application once streaming ends. Translate every text with <i>labels</i>.
+                live region of the application once streaming ends. Translate every text with <i>labels</i>, or for the whole application with the <i>markdown</i> section of the translation given to <i>provideExhaustive</i> or <i>setTranslation</i>.
             </p>
         </app-docsectiontext>
 
@@ -63,6 +63,9 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         typescript: `<p-markdown [value]="answer()" [streaming]="streaming()" />
-<span class="sr-only" aria-live="polite">{{ streaming() ? '' : 'Answer ready' }}</span>`
+<span class="sr-only" aria-live="polite">{{ streaming() ? '' : 'Answer ready' }}</span>
+
+// app.config.ts
+provideExhaustive({ translation: { markdown: { copy: 'Copier', copied: 'Copié', table: 'Tableau' } } });`
     };
 }

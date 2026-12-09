@@ -17,8 +17,9 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 A polite live region announces the result of every key: "Crop area at 25% from the left and 40% from the top", "Zoom 150%", "Rotation 90 degrees" or "Crop area 640 by 480 pixels". The loading message is a status, and the error message
-                an alert. Every text can be translated with <i>labels</i>. The arrow keys and the coordinates are physical directions, also in right-to-left layouts, since the image itself is not mirrored. Zoom and rotation changes made with the
-                keyboard or the methods are animated, except when the user prefers reduced motion.
+                an alert. Every text can be translated with <i>labels</i>, or for the whole application with the <i>imageCropper</i> section of the translation, such as
+                <i>provideExhaustive(&#123; translation: &#123; imageCropper: &#123; empty: 'Aucune image' &#125; &#125; &#125;)</i>; the rotation and size messages are ICU plurals. The arrow keys and the coordinates are physical directions, also in
+                right-to-left layouts, since the image itself is not mirrored. Zoom and rotation changes made with the keyboard or the methods are animated, except when the user prefers reduced motion.
             </p>
         </app-docsectiontext>
 

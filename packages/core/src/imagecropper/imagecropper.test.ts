@@ -1,7 +1,8 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import type { ImageCropperCrop, ImageCropperCropCompleteEvent } from '@exhaustive-ui/core/types/imagecropper';
-import { ImageCropper } from './imagecropper';
+import { Exhaustive } from '@exhaustive-ui/core/config';
+import { IMAGECROPPER_DEFAULT_LABELS, ImageCropper } from './imagecropper';
 
 const flush = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -773,6 +774,78 @@ describe('ImageCropper', () => {
             fixture.detectChanges();
             expect(host.querySelector('[aria-live]')!.textContent).not.toBe(first);
             expect(live()).toBe('Zoom 300%');
+        });
+    });
+
+    describe('Translation', () => {
+        it('should read the imageCropper section of the translation and follow setTranslation', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ imageCropper: { empty: 'Aucune image', roleDescription: 'recadreur' } });
+            await render();
+            expect(host.querySelector('.p-imagecropper-empty')!.textContent).toContain('Aucune image');
+
+            config.setTranslation({ imageCropper: { empty: 'Kein Bild' } });
+            await render();
+            expect(host.querySelector('.p-imagecropper-empty')!.textContent).toContain('Kein Bild');
+            await load();
+            expect(cropArea().getAttribute('aria-roledescription')).toBe('recadreur');
+        });
+
+        it('should prefer the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ imageCropper: { cropArea: 'Zone', empty: 'Aucune image' } });
+            fixture.componentRef.setInput('labels', { cropArea: 'Bereich' });
+            await render();
+            expect(host.querySelector('.p-imagecropper-empty')!.textContent).toContain('Aucune image');
+            await load();
+            expect(cropArea().getAttribute('aria-label')).toBe('Bereich');
+        });
+
+        it('should announce the rotation and the size with the English plural rules', async () => {
+            fixture.componentRef.setInput('aspectRatio', 'free');
+            await load();
+            key(cropArea(), '}');
+            expect(live()).toBe('Rotation 1 degree');
+            key(cropArea(), '}');
+            expect(live()).toBe('Rotation 2 degrees');
+            key(cropArea(), '{');
+            key(cropArea(), '{');
+            await render();
+            key(cropArea(), 'ArrowLeft', { altKey: true });
+            await render();
+            expect(live()).toMatch(/^Crop area \d+ by \d+ pixels$/);
+        });
+
+        it('should choose the plural form of the locale and keep the positional placeholders working', async () => {
+            TestBed.inject(Exhaustive).locale.set('pl');
+            fixture.componentRef.setInput('aspectRatio', 'free');
+            fixture.componentRef.setInput('labels', { rotation: 'Obrót {count, plural, one {# stopień} few {# stopnie} many {# stopni} other {# stopnia}}', size: '{0} × {1} px' });
+            await load();
+            key(cropArea(), '}');
+            expect(live()).toBe('Obrót 1 stopień');
+            key(cropArea(), '}');
+            expect(live()).toBe('Obrót 2 stopnie');
+            key(cropArea(), '}');
+            key(cropArea(), '}');
+            key(cropArea(), '}');
+            expect(live()).toBe('Obrót 5 stopni');
+            key(cropArea(), 'ArrowLeft', { altKey: true });
+            await render();
+            expect(live()).toMatch(/^\d+ × \d+ px$/);
+        });
+
+        it('should let every text be overridden', async () => {
+            const labels = Object.fromEntries(Object.keys(IMAGECROPPER_DEFAULT_LABELS).map((name) => [name, `x-${name}`]));
+            fixture.componentRef.setInput('labels', labels);
+            await render();
+            expect(host.querySelector('.p-imagecropper-empty')!.textContent!.trim()).toBe('x-empty');
+            for (const name of Object.keys(IMAGECROPPER_DEFAULT_LABELS)) {
+                expect(component.labelOf(name as keyof typeof IMAGECROPPER_DEFAULT_LABELS)).toBe(`x-${name}`);
+            }
+            fixture.componentRef.setInput('aspectRatio', 'free');
+            await load();
+            expect(cropArea().getAttribute('aria-label')).toBe('x-cropArea');
+            expect(cropArea().getAttribute('aria-roledescription')).toBe('x-roleDescription');
+            expect(host.querySelector('#' + component.uid + '_instructions')!.textContent).toBe('x-instructions x-resizeInstructions');
         });
     });
 
