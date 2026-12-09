@@ -21,13 +21,12 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormArray, FormControl, FormGroup, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseComponent } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { Button } from '@exhaustive-ui/core/button';
 import { Checkbox } from '@exhaustive-ui/core/checkbox';
 import { ColorPicker } from '@exhaustive-ui/core/colorpicker';
@@ -667,7 +666,7 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
 
     private readonly formFieldMessages = inject(FORM_FIELD_MESSAGES, { optional: true });
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    private readonly translation = injectTranslation();
 
     constructor() {
         super();
@@ -914,7 +913,11 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
 
     private announceToggle = false;
 
-    readonly mergedLabels = computed<FormRendererLabels>(() => ({ ...FORMRENDERER_DEFAULT_LABELS, ...((this.translation() as any)?.formRenderer ?? {}), ...(this.labels() ?? {}) }));
+    /** Texts in use: the `labels` input, then the `formRenderer` section of the translation, then the English defaults. */
+    readonly mergedLabels = injectLabels<FormRendererLabels>('formRenderer', FORMRENDERER_DEFAULT_LABELS, this.labels);
+
+    /** Locale of the plural rules of the messages: the `locale` of `provideExhaustive`, then the `LOCALE_ID`. */
+    private readonly messageLocale = injectLocale();
 
     readonly steps = computed<FormSchemaStep[]>(() => formSchemaSteps(this.schema()));
 
@@ -1011,6 +1014,11 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
 
     format(text: string, ...values: unknown[]): string {
         return formRendererFormat(text, ...values);
+    }
+
+    /** The announcement of an invalid submit, with the plural form of the locale; `{0}` still works in older translations. */
+    errorsMessage(count: number): string {
+        return formatMessage(this.mergedLabels().errorsMessage, { 0: count, count }, this.messageLocale());
     }
 
     kindOf(field: FormSchemaField): 'group' | 'array' | 'control' {
@@ -1440,8 +1448,7 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
     private firstError(control: AbstractControl, field: FormSchemaField | undefined): { key: string; message: string } | null {
         const raw = readControlErrors(control.errors)[0];
         if (!raw) return null;
-        const translation = this.translation() as any;
-        const item = resolveError(raw, { field: field ? this.messagesOf(field) : null, provided: this.formFieldMessages, translation: translation?.formErrors }, field?.label || field?.key);
+        const item = resolveError(raw, { field: field ? this.messagesOf(field) : null, provided: this.formFieldMessages, translation: this.translation().formErrors }, field?.label || field?.key);
         return { key: item.key, message: item.message };
     }
 
@@ -1509,7 +1516,7 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
         const errors = this.collectErrors(null);
         if (errors.length || group.invalid) {
             this.summaryShown.set(true);
-            this.announce(formRendererFormat(this.mergedLabels().errorsMessage, errors.length));
+            this.announce(this.errorsMessage(errors.length));
             if (errors.length) this.focusField(errors[0].path);
             this.onInvalidSubmit.emit({ errors, form: group });
             return false;
@@ -1565,7 +1572,7 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
         this.attemptedSteps.update((steps) => new Set([...steps, index]));
         this.summaryShown.set(true);
         if (this.activeStep() !== index) this.setStep(index, false);
-        this.announce(formRendererFormat(this.mergedLabels().errorsMessage, errors.length));
+        this.announce(this.errorsMessage(errors.length));
         this.focusField(errors[0].path);
         this.statusTick.update((tick) => tick + 1);
         return false;

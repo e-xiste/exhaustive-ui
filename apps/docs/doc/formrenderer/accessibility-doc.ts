@@ -14,7 +14,10 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 When a submit fails, an error summary with the <i>alert</i> role lists the errors as links to their fields, and the focus moves to the first invalid field. Steps are a Stepper whose current step is announced; moving to another step,
-                adding or removing an item and resetting the form are announced by a polite live region. Every text is translated with the <i>formRenderer</i> key of the locale texts or replaced with the <i>labels</i> input.
+                adding or removing an item and resetting the form are announced by a polite live region. Every text is translated with the <i>formRenderer</i> key of the locale texts or replaced with the <i>labels</i> input, such as
+                <i>provideExhaustive({{ '{' }} translation: {{ '{' }} formRenderer: {{ '{' }} submit: 'Envoyer' {{ '}' }} {{ '}' }} {{ '}' }})</i>; <i>errorsMessage</i> is a plural message,
+                <i>{{ '{' }}count, plural, one {{ '{' }}# champ à corriger{{ '}' }} other {{ '{' }}# champs à corriger{{ '}' }}{{ '}' }}</i
+                >.
             </p>
         </app-docsectiontext>
         <h3>Keyboard Support</h3>

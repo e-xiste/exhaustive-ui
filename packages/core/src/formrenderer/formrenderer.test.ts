@@ -1,7 +1,7 @@
 import { Component, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import type { FormRendererInvalidSubmitEvent, FormRendererLoaderFn, FormRendererSubmitEvent, FormRendererValue, FormSchema } from '@exhaustive-ui/core/types/formrenderer';
 import { FormRenderer, FormRendererField } from './formrenderer';
 import { formSchemaConditionFields, formSchemaDefaultValue, formSchemaEvaluate, formSchemaFields, formSchemaSteps, formSchemaValidate, provideFormRendererLoaders, provideFormRendererValidators } from './formrenderer.utils';
@@ -28,6 +28,7 @@ const SCHEMA: FormSchema = {
         [showReset]="true"
         [pt]="pt()"
         [unstyled]="unstyled()"
+        [labels]="labels()"
         (onSubmit)="submitted = $event"
         (onInvalidSubmit)="invalid = $event"
         (onReset)="resets = resets + 1"
@@ -42,6 +43,7 @@ class BasicHost {
     variant = signal<any>(undefined);
     pt = signal<any>(undefined);
     unstyled = signal<boolean | undefined>(undefined);
+    labels = signal<any>(undefined);
     submitted: FormRendererSubmitEvent | null = null;
     invalid: FormRendererInvalidSubmitEvent | null = null;
     resets = 0;
@@ -489,6 +491,53 @@ describe('FormRenderer', () => {
             config.translation = previous;
             config.setTranslation({});
         }
+    });
+
+    it('should update the texts live when the translation changes after start, below the labels input', async () => {
+        const config = TestBed.inject(Exhaustive);
+        const previous = config.translation;
+        try {
+            expect(button(el, 'Submit')).toBeTruthy();
+            config.setTranslation({ formRenderer: { submit: 'Envoyer', reset: 'Effacer' } });
+            await settle(fixture);
+            expect(button(el, 'Envoyer')).toBeTruthy();
+            expect(button(el, 'Effacer')).toBeTruthy();
+
+            host.labels.set({ submit: 'Valider' });
+            await settle(fixture);
+            expect(button(el, 'Valider')).toBeTruthy();
+            expect(button(el, 'Effacer')).toBeTruthy();
+        } finally {
+            config.setTranslation(previous);
+        }
+    });
+
+    it('should announce the number of errors with the plural form of the count', async () => {
+        const live = () => el.querySelector('[aria-live="polite"].p-hidden-accessible')?.textContent?.trim();
+        type(input(el, 'name'), 'Ada');
+        await settle(fixture);
+        host.renderer().submit();
+        await settle(fixture);
+        expect(live()).toBe('1 field needs your attention.');
+
+        const renderer = host.renderer();
+        expect(renderer.errorsMessage(2)).toBe('2 fields need your attention.');
+        // an older translation with {0} keeps working
+        host.labels.set({ errorsMessage: '{0} champs à corriger.' });
+        await settle(fixture);
+        expect(renderer.errorsMessage(3)).toBe('3 champs à corriger.');
+    });
+
+    it('should choose the plural form with the rules of the locale', () => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [BasicHost], providers: [provideZonelessChangeDetection(), provideExhaustive({ locale: 'pl' })] });
+        const f = TestBed.createComponent(BasicHost);
+        f.componentInstance.labels.set({ errorsMessage: '{count, plural, one {# pole wymaga uwagi.} few {# pola wymagają uwagi.} many {# pól wymaga uwagi.} other {# pola wymaga uwagi.}}' });
+        f.detectChanges();
+        const renderer = f.componentInstance.renderer();
+        expect(renderer.errorsMessage(1)).toBe('1 pole wymaga uwagi.');
+        expect(renderer.errorsMessage(3)).toBe('3 pola wymagają uwagi.');
+        expect(renderer.errorsMessage(5)).toBe('5 pól wymaga uwagi.');
     });
 });
 
