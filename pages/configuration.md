@@ -210,6 +210,18 @@ provideExhaustive({
 })
 ```
 
+The names of the keyboard keys written in shortcut hints, such as `Ctrl+K` in CommandPalette or InlineAIAssist, are shared by every component in the `keyNames` group: `ctrl`, `alt`, `shift`, `meta`,
+`enter`, `escape`, `backspace`, `delete`, `tab`, `space`, `home`, `end`, `pageUp`, `pageDown` and the four arrows. On Apple devices the modifiers are written as the symbols ⌘ ⌃ ⌥ ⇧,
+which are not translated.
+
+```typescript
+provideExhaustive({
+    translation: {
+        keyNames: { ctrl: 'Strg', shift: 'Umschalt', space: 'Leertaste', escape: 'Esc' }
+    }
+})
+```
+
 ## Runtime
 
 The translations can be changed dynamically at runtime, here is an example with ngx-translate.
