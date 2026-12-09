@@ -23,7 +23,9 @@ import { Component } from '@angular/core';
             <p>
                 Adding, duplicating and removing a rule or a group is announced by a polite live region, such as <i>Rule 3 added to group 1</i>. The focus then moves to the field of the new rule, or after a removal to the next item, the previous one,
                 or the <i>Add rule</i> button of the group when it is empty, so it is never lost. An incomplete rule that the focus left gets <i>aria-invalid</i> on its missing controls and a message linked with <i>aria-describedby</i>. Every text
-                can be replaced, or translated, with the <i>labels</i> input, where <i>{{ '{' }}0{{ '}' }}</i> and <i>{{ '{' }}1{{ '}' }}</i> are the numbers of the rule and of the group.
+                can be replaced, or translated, with the <i>labels</i> input, where <i>{{ '{' }}0{{ '}' }}</i> and <i>{{ '{' }}1{{ '}' }}</i> are the numbers of the rule and of the group. The <i>filterBuilder</i> section of the translation translates
+                every FilterBuilder of the application, operators included, as in <i>{{ translationExample }}</i
+                >; <i>labels</i> wins over it.
             </p>
         </app-docsectiontext>
 
@@ -62,6 +64,8 @@ import { Component } from '@angular/core';
     </div>`
 })
 export class AccessibilityDoc {
+    translationExample = "provideExhaustive({ translation: { filterBuilder: { and: 'ET', operators: { contains: 'contient' } } } })";
+
     code: Code = {
         html: `<span id="filter-label">Products to export</span>
 <p-filter-builder [(ngModel)]="filter" [fields]="fields" ariaLabelledBy="filter-label" />
