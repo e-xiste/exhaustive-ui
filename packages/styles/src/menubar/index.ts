@@ -71,15 +71,10 @@ export const style = /*css*/ `
 
     .p-menubar-submenu-icon {
         color: dt('menubar.submenu.icon.color');
-        margin-left: auto;
+        margin-inline-start: auto;
         font-size: dt('menubar.submenu.icon.size');
         width: dt('menubar.submenu.icon.size');
         height: dt('menubar.submenu.icon.size');
-    }
-
-    .p-menubar-submenu .p-menubar-submenu-icon:dir(rtl) {
-        margin-left: 0;
-        margin-right: auto;
     }
 
     .p-menubar-item.p-focus > .p-menubar-item-content {
@@ -146,18 +141,13 @@ export const style = /*css*/ `
 
     .p-menubar-submenu > .p-menubar-item-active > .p-menubar-submenu {
         display: block;
-        left: 100%;
+        inset-inline-start: 100%;
         top: 0;
     }
 
     .p-menubar-end {
-        margin-left: auto;
+        margin-inline-start: auto;
         align-self: center;
-    }
-
-    .p-menubar-end:dir(rtl) {
-        margin-left: 0;
-        margin-right: auto;
     }
 
     .p-menubar-button {
@@ -204,7 +194,7 @@ export const style = /*css*/ `
         width: 100%;
         flex-direction: column;
         top: 100%;
-        left: 0;
+        inset-inline-start: 0;
         z-index: 1;
         padding: dt('menubar.submenu.padding');
         background: dt('menubar.submenu.background');
@@ -212,11 +202,6 @@ export const style = /*css*/ `
         box-shadow: dt('menubar.submenu.shadow');
         border-radius: dt('menubar.submenu.border.radius');
         gap: dt('menubar.submenu.gap');
-    }
-
-    .p-menubar-mobile .p-menubar-root-list:dir(rtl) {
-        left: auto;
-        right: 0;
     }
 
     .p-menubar-mobile .p-menubar-root-list > .p-menubar-item > .p-menubar-item-content > .p-menubar-item-link {
@@ -237,14 +222,8 @@ export const style = /*css*/ `
     }
 
     .p-menubar-mobile .p-menubar-root-list > .p-menubar-item > .p-menubar-item-content .p-menubar-submenu-icon {
-        margin-left: auto;
+        margin-inline-start: auto;
         transition: transform 0.2s;
-    }
-
-    .p-menubar-mobile .p-menubar-root-list > .p-menubar-item > .p-menubar-item-content .p-menubar-submenu-icon:dir(rtl),
-    .p-menubar-mobile .p-menubar-submenu-icon:dir(rtl) {
-        margin-left: 0;
-        margin-right: auto;
     }
 
     .p-menubar-mobile .p-menubar-root-list > .p-menubar-item-active > .p-menubar-item-content .p-menubar-submenu-icon {

@@ -36,7 +36,7 @@ export const style = /*css*/ `
     .p-imagecropper-image {
         position: absolute;
         top: 50%;
-        left: 50%;
+        left: 50%; /* rtl-physical: image geometry does not mirror */
         max-width: none;
         max-height: none;
         transform-origin: center;
@@ -52,7 +52,7 @@ export const style = /*css*/ `
     .p-imagecropper-crop-area {
         position: absolute;
         top: 50%;
-        left: 50%;
+        left: 50%; /* rtl-physical: centred with translate(-50%) */
         transform: translate(-50%, -50%);
         box-sizing: border-box;
         border: dt('imagecropper.crop.area.border.width') solid dt('imagecropper.crop.area.border.color');
@@ -95,17 +95,16 @@ export const style = /*css*/ `
 
     .p-imagecropper-grid-line[data-p-line='h1'],
     .p-imagecropper-grid-line[data-p-line='h2'] {
-        left: 0;
-        right: 0;
+        inset-inline: 0;
         height: dt('imagecropper.grid.width');
     }
 
     .p-imagecropper-grid-line[data-p-line='v1'] {
-        left: 33.333%;
+        left: 33.333%; /* rtl-physical: rule-of-thirds grid of the image */
     }
 
     .p-imagecropper-grid-line[data-p-line='v2'] {
-        left: 66.667%;
+        left: 66.667%; /* rtl-physical: rule-of-thirds grid of the image */
     }
 
     .p-imagecropper-grid-line[data-p-line='h1'] {
@@ -137,7 +136,7 @@ export const style = /*css*/ `
 
     .p-imagecropper-handle[data-p-handle='n'],
     .p-imagecropper-handle[data-p-handle='s'] {
-        left: 50%;
+        left: 50%; /* rtl-physical: compass handles (n, e, s, w) of the image */
         cursor: ns-resize;
     }
 
@@ -162,13 +161,13 @@ export const style = /*css*/ `
     .p-imagecropper-handle[data-p-handle='w'],
     .p-imagecropper-handle[data-p-handle='nw'],
     .p-imagecropper-handle[data-p-handle='sw'] {
-        left: 0;
+        left: 0; /* rtl-physical: compass handles (n, e, s, w) of the image */
     }
 
     .p-imagecropper-handle[data-p-handle='e'],
     .p-imagecropper-handle[data-p-handle='ne'],
     .p-imagecropper-handle[data-p-handle='se'] {
-        left: 100%;
+        left: 100%; /* rtl-physical: compass handles (n, e, s, w) of the image */
     }
 
     .p-imagecropper-handle[data-p-handle='ne'],

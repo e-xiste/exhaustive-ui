@@ -5,7 +5,7 @@ export const style = /*css*/ `
         height: 100%;
         position: relative;
         z-index: 1;
-        float: left;
+        float: inline-start;
     }
 
     .p-scrollpanel-content {

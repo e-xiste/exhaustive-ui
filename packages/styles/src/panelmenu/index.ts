@@ -95,13 +95,10 @@ export const style = /*css*/ `
 
     .p-panelmenu-submenu {
         margin: 0;
-        padding: 0 0 0 dt('panelmenu.submenu.indent');
+        padding: 0;
+        padding-inline-start: dt('panelmenu.submenu.indent');
         outline: 0;
         list-style: none;
-    }
-
-    .p-panelmenu-submenu:dir(rtl) {
-        padding: 0 dt('panelmenu.submenu.indent') 0 0;
     }
 
     .p-panelmenu-item-link {

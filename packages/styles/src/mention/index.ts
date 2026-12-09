@@ -25,7 +25,7 @@ export const style = /*css*/ `
     .p-mention-overlay {
         position: absolute;
         top: 0;
-        left: 0;
+        left: 0; /* rtl-physical: placed by JS in page coordinates */
         background: dt('mention.overlay.background');
         color: dt('mention.overlay.color');
         border: 1px solid dt('mention.overlay.border.color');

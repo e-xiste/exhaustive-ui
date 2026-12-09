@@ -46,7 +46,7 @@ export const style = /*css*/ `
         height: 100vh !important;
         max-height: 100%;
         top: 0px !important;
-        left: 0px !important;
+        left: 0px !important; /* rtl-physical: resets the physical left of position="left" */
         border-width: 1px;
     }
 
@@ -88,13 +88,13 @@ export const style = /*css*/ `
     .p-drawer-left .p-drawer {
         width: 20rem;
         height: 100%;
-        border-inline-end-width: 1px;
+        border-right-width: 1px; /* rtl-physical: position="left" is a physical side */
     }
 
     .p-drawer-right .p-drawer {
         width: 20rem;
         height: 100%;
-        border-inline-start-width: 1px;
+        border-left-width: 1px; /* rtl-physical: position="right" is a physical side */
     }
 
     .p-drawer-top .p-drawer {

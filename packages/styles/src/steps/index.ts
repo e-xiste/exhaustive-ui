@@ -30,7 +30,7 @@ export const style = /*css*/ `
         border-top: 2px solid dt('steps.separator.background');
         width: 100%;
         top: 50%;
-        left: 0;
+        inset-inline-start: 0;
         display: block;
         position: absolute;
         margin-top: calc(-1rem + 1px);

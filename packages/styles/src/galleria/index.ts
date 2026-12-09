@@ -68,23 +68,19 @@ export const style = /*css*/ `
 
     .p-galleria-prev-button {
         border-radius: dt('galleria.nav.button.prev.border.radius');
-        left: 0;
+        inset-inline-start: 0;
     }
 
     .p-galleria-next-button {
         border-radius: dt('galleria.nav.button.next.border.radius');
-        right: 0;
+        inset-inline-end: 0;
     }
 
     .p-galleria-prev-button:dir(rtl) {
-        left: auto;
-        right: 0;
         transform: rotate(180deg);
     }
 
     .p-galleria-next-button:dir(rtl) {
-        right: auto;
-        left: 0;
         transform: rotate(180deg);
     }
 
@@ -114,7 +110,7 @@ export const style = /*css*/ `
     .p-galleria-caption {
         position: absolute;
         bottom: 0;
-        left: 0;
+        inset-inline-start: 0;
         width: 100%;
         background: dt('galleria.caption.background');
         color: dt('galleria.caption.color');
@@ -350,13 +346,13 @@ export const style = /*css*/ `
 
     .p-galleria-inset-indicators.p-galleria-indicators-top .p-galleria-indicator-list {
         top: 0;
-        left: 0;
+        inset-inline-start: 0;
         width: 100%;
         align-items: flex-start;
     }
 
     .p-galleria-inset-indicators.p-galleria-indicators-right .p-galleria-indicator-list {
-        right: 0;
+        right: 0; /* rtl-physical: indicatorsPosition="right" is a physical side */
         top: 0;
         height: 100%;
         align-items: flex-end;
@@ -364,13 +360,13 @@ export const style = /*css*/ `
 
     .p-galleria-inset-indicators.p-galleria-indicators-bottom .p-galleria-indicator-list {
         bottom: 0;
-        left: 0;
+        inset-inline-start: 0;
         width: 100%;
         align-items: flex-end;
     }
 
     .p-galleria-inset-indicators.p-galleria-indicators-left .p-galleria-indicator-list {
-        left: 0;
+        left: 0; /* rtl-physical: indicatorsPosition="left" is a physical side */
         top: 0;
         height: 100%;
         align-items: flex-start;
@@ -379,7 +375,7 @@ export const style = /*css*/ `
     .p-galleria-mask {
         position: fixed;
         top: 0;
-        left: 0;
+        inset-inline-start: 0;
         width: 100%;
         height: 100%;
         display: flex;
@@ -390,7 +386,7 @@ export const style = /*css*/ `
     .p-galleria-close-button {
         position: absolute !important;
         top: 0;
-        right: 0;
+        inset-inline-end: 0;
         display: flex;
         justify-content: center;
         align-items: center;

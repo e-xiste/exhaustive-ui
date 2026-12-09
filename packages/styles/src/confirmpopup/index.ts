@@ -3,7 +3,7 @@ export const style = /*css*/ `
         position: absolute;
         margin-top: dt('confirmpopup.gutter');
         top: 0;
-        left: 0;
+        left: 0; /* rtl-physical: placed by JS in page coordinates */
         background: dt('confirmpopup.background');
         color: dt('confirmpopup.color');
         border: 1px solid dt('confirmpopup.border.color');
@@ -49,7 +49,7 @@ export const style = /*css*/ `
     .p-confirmpopup:after,
     .p-confirmpopup:before {
         bottom: 100%;
-        left: calc(dt('confirmpopup.arrow.offset') + dt('confirmpopup.arrow.left'));
+        left: calc(dt('confirmpopup.arrow.offset') + dt('confirmpopup.arrow.left')); /* rtl-physical: arrow offset measured by JS from the physical left */
         content: ' ';
         height: 0;
         width: 0;
@@ -59,7 +59,7 @@ export const style = /*css*/ `
 
     .p-confirmpopup:after {
         border-width: calc(dt('confirmpopup.gutter') - 2px);
-        margin-left: calc(-1 * (dt('confirmpopup.gutter') - 2px));
+        margin-left: calc(-1 * (dt('confirmpopup.gutter') - 2px)); /* rtl-physical: centres the arrow on its offset */
         border-style: solid;
         border-color: transparent;
         border-bottom-color: dt('confirmpopup.background');
@@ -67,7 +67,7 @@ export const style = /*css*/ `
 
     .p-confirmpopup:before {
         border-width: dt('confirmpopup.gutter');
-        margin-left: calc(-1 * dt('confirmpopup.gutter'));
+        margin-left: calc(-1 * dt('confirmpopup.gutter')); /* rtl-physical: centres the arrow on its offset */
         border-style: solid;
         border-color: transparent;
         border-bottom-color: dt('confirmpopup.border.color');

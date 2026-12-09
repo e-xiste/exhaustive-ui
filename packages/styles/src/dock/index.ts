@@ -53,19 +53,19 @@ export const style = /*css*/ `
     }
 
     .p-dock-top {
-        left: 0;
+        inset-inline-start: 0;
         top: 0;
         width: 100%;
     }
 
     .p-dock-bottom {
-        left: 0;
+        inset-inline-start: 0;
         bottom: 0;
         width: 100%;
     }
 
     .p-dock-right {
-        right: 0;
+        right: 0; /* rtl-physical: position="right" is a physical side */
         top: 0;
         height: 100%;
     }
@@ -75,7 +75,7 @@ export const style = /*css*/ `
     }
 
     .p-dock-left {
-        left: 0;
+        left: 0; /* rtl-physical: position="left" is a physical side */
         top: 0;
         height: 100%;
     }

@@ -35,25 +35,25 @@ export const style = /*css*/ `
 
     .p-tooltip-right .p-tooltip-arrow {
         margin-top: calc(-1 * dt('tooltip.gutter'));
-        border-width: dt('tooltip.gutter') dt('tooltip.gutter') dt('tooltip.gutter') 0;
-        border-right-color: dt('tooltip.background');
+        border-width: dt('tooltip.gutter') dt('tooltip.gutter') dt('tooltip.gutter') 0; /* rtl-physical: tooltipPosition="right" */
+        border-right-color: dt('tooltip.background'); /* rtl-physical: tooltipPosition="right" */
     }
 
     .p-tooltip-left .p-tooltip-arrow {
         margin-top: calc(-1 * dt('tooltip.gutter'));
-        border-width: dt('tooltip.gutter') 0 dt('tooltip.gutter') dt('tooltip.gutter');
-        border-left-color: dt('tooltip.background');
+        border-width: dt('tooltip.gutter') 0 dt('tooltip.gutter') dt('tooltip.gutter'); /* rtl-physical: tooltipPosition="left" */
+        border-left-color: dt('tooltip.background'); /* rtl-physical: tooltipPosition="left" */
     }
 
     .p-tooltip-top .p-tooltip-arrow {
-        margin-left: calc(-1 * dt('tooltip.gutter'));
+        margin-left: calc(-1 * dt('tooltip.gutter')); /* rtl-physical: centres the arrow on the left set by JS */
         border-width: dt('tooltip.gutter') dt('tooltip.gutter') 0 dt('tooltip.gutter');
         border-top-color: dt('tooltip.background');
         border-bottom-color: dt('tooltip.background');
     }
 
     .p-tooltip-bottom .p-tooltip-arrow {
-        margin-left: calc(-1 * dt('tooltip.gutter'));
+        margin-left: calc(-1 * dt('tooltip.gutter')); /* rtl-physical: centres the arrow on the left set by JS */
         border-width: 0 dt('tooltip.gutter') dt('tooltip.gutter') dt('tooltip.gutter');
         border-top-color: dt('tooltip.background');
         border-bottom-color: dt('tooltip.background');

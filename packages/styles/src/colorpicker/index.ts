@@ -40,7 +40,7 @@ export const style = /*css*/ `
         height: 166px;
         position: absolute;
         top: 0;
-        left: 0;
+        left: 0; /* rtl-physical: placed by JS in page coordinates */
     }
 
     .p-colorpicker-panel-inline {
@@ -69,13 +69,13 @@ export const style = /*css*/ `
     .p-colorpicker-color-handle {
         position: absolute;
         inset-block-start: 0px;
-        inset-inline-start: 150px;
+        left: 150px; /* rtl-physical: the handle left is set in px by JS over a left-to-right gradient */
         border-radius: 100%;
         width: 10px;
         height: 10px;
         border-width: 1px;
         border-style: solid;
-        margin: -5px 0 0 -5px;
+        margin: -5px 0 0 -5px; /* rtl-physical: centres the handle on its left/top point */
         cursor: pointer;
         opacity: 0.85;
         border-color: dt('colorpicker.handle.color');

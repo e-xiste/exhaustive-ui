@@ -12,23 +12,23 @@ ${drawer_style}
 
 .p-drawer-left {
     top: 0;
-    left: 0;
+    left: 0; /* rtl-physical: position="left" is a physical side */
     width: 20rem;
     height: 100%;
-    border-inline-end-width: 1px;
+    border-right-width: 1px; /* rtl-physical: position="left" is a physical side */
 }
 
 .p-drawer-right {
     top: 0;
-    right: 0;
+    right: 0; /* rtl-physical: position="right" is a physical side */
     width: 20rem;
     height: 100%;
-    border-inline-start-width: 1px;
+    border-left-width: 1px; /* rtl-physical: position="right" is a physical side */
 }
 
 .p-drawer-top {
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     height: 10rem;
     border-block-end-width: 1px;
@@ -36,7 +36,7 @@ ${drawer_style}
 
 .p-drawer-bottom {
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     height: 10rem;
     border-block-start-width: 1px;
@@ -46,7 +46,7 @@ ${drawer_style}
     width: 100%;
     height: 100%;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     -webkit-transition: none;
     transition: none;
 }
