@@ -3,7 +3,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField, required } from '@angular/forms/signals';
 import type { SignaturePadChangeEvent, SignaturePadData, SignaturePadStroke, SignaturePadStrokeEvent } from '@exhaustive-ui/core/types/signaturepad';
-import { SignaturePad, signaturePadStrokeWidths } from './signaturepad';
+import { Exhaustive } from '@exhaustive-ui/core/config';
+import { SIGNATUREPAD_DEFAULT_LABELS, SignaturePad, signaturePadStrokeWidths } from './signaturepad';
 
 const flush = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -226,6 +227,48 @@ describe('SignaturePad', () => {
             await hostFixture.whenStable();
             expect(hostFixture.nativeElement.querySelector('.custom-placeholder').textContent).toBe('Sign in draw');
             hostFixture.destroy();
+        });
+    });
+
+    describe('Translation', () => {
+        it('should read the signaturePad section of the translation and follow setTranslation', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ signaturePad: { placeholder: 'Signez ici', toolbar: 'Actions de signature' } });
+            await render();
+            expect(host.querySelector('.p-signaturepad-placeholder')!.textContent!.trim()).toBe('Signez ici');
+            expect(host.querySelector('[role="toolbar"]')!.getAttribute('aria-label')).toBe('Actions de signature');
+
+            config.setTranslation({ signaturePad: { placeholder: 'Hier unterschreiben', empty: 'leer' } });
+            await render();
+            expect(host.querySelector('.p-signaturepad-placeholder')!.textContent!.trim()).toBe('Hier unterschreiben');
+            expect(pad().getAttribute('aria-label')).toBe('Signature pad, leer');
+            expect(host.querySelector('[role="toolbar"]')!.getAttribute('aria-label')).toBe('Actions de signature');
+        });
+
+        it('should prefer the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ signaturePad: { undo: 'Annuler', redo: 'Rétablir' } });
+            fixture.componentRef.setInput('labels', { undo: 'Rückgängig' });
+            await render();
+            expect(button('undo').getAttribute('aria-label')).toBe('Rückgängig');
+            expect(button('redo').getAttribute('aria-label')).toBe('Rétablir');
+        });
+
+        it('should let every text be overridden', async () => {
+            const names = Object.keys(SIGNATUREPAD_DEFAULT_LABELS) as (keyof typeof SIGNATUREPAD_DEFAULT_LABELS)[];
+            fixture.componentRef.setInput('labels', Object.fromEntries(names.map((name) => [name, `x-${name}`])));
+            await render();
+            for (const name of names) {
+                expect(component.labelOf(name)).toBe(`x-${name}`);
+            }
+            expect(host.getAttribute('aria-label')).toBe('x-signature');
+            expect(pad().getAttribute('aria-label')).toBe('x-pad, x-empty');
+            expect(host.querySelector('[role="tablist"]')!.getAttribute('aria-label')).toBe('x-modes');
+            expect(tab('draw').textContent!.trim()).toBe('x-draw');
+            expect(tab('type').textContent!.trim()).toBe('x-type');
+            expect(host.querySelector('.p-signaturepad-placeholder')!.textContent!.trim()).toBe('x-placeholder');
+            expect(host.querySelector('[role="toolbar"]')!.getAttribute('aria-label')).toBe('x-toolbar');
+            expect(button('clear').textContent!.trim()).toBe('x-clear');
+            expect(document.getElementById(pad().getAttribute('aria-describedby')!)!.textContent).toBe('x-instructions');
         });
     });
 
