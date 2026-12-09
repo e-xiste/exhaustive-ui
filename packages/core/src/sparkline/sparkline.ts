@@ -1,6 +1,7 @@
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, ElementRef, inject, input, LOCALE_ID, NgModule, output, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import type {
@@ -46,19 +47,19 @@ import {
 import { SparklineStyle } from './style/sparklinestyle';
 
 /**
- * Default texts of Sparkline. `{name}` placeholders are replaced by the values.
+ * Default texts of Sparkline. `{name}` placeholders are replaced by the values, and ICU plural messages choose the form for the count.
  * @group Constants
  */
 export const SPARKLINE_DEFAULT_LABELS: SparklineLabels = {
     empty: 'No data',
     single: '1 value, {value}',
-    range: '{count} values from {min} to {max}',
+    range: '{count, plural, one {# value} other {# values}} from {min} to {max}',
     last: 'last {last}',
     up: 'up {change} from first',
     down: 'down {change} from first',
     unchanged: 'unchanged from first',
     reference: 'reference {reference}',
-    winloss: '{count} results, {wins} wins, {losses} losses',
+    winloss: '{count, plural, one {# result} other {# results}}, {wins, plural, one {# win} other {# wins}}, {losses, plural, one {# loss} other {# losses}}',
     bullet: 'value {value}',
     target: 'target {target}',
     point: '{label}: {value}',
@@ -84,10 +85,6 @@ const referenceValue = (value: unknown): SparklineReference | undefined => {
 
     return optionalNumber(value);
 };
-
-function fill(text: string, values: Record<string, string | number>): string {
-    return text.replace(/\{(\w+)\}/g, (match, key) => (key in values ? String(values[key]) : match));
-}
 
 interface SparklineMarker {
     kind: 'all' | 'min' | 'max' | 'last';
@@ -351,7 +348,7 @@ export class Sparkline extends BaseComponent<SparklinePassThrough> {
      */
     readonly locale = input<string | undefined>();
     /**
-     * Texts of the component. Missing keys keep their default.
+     * Texts of the component. They win over the `sparkline` section of the translation; missing keys keep the translated or default text.
      * @group Props
      */
     readonly labels = input<Partial<SparklineLabels> | undefined>();
@@ -560,7 +557,13 @@ export class Sparkline extends BaseComponent<SparklinePassThrough> {
     /** Whether there are points to move between. */
     readonly navigable = computed(() => this.type() !== 'bullet' && this.defined().length > 1);
 
-    readonly mergedLabels = computed<SparklineLabels>(() => ({ ...SPARKLINE_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * The texts in use: the `labels` input, then the `sparkline` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<SparklineLabels>('sparkline', SPARKLINE_DEFAULT_LABELS, this.labels);
+
+    /** Locale of the plural forms of the texts: the `locale` input, then the locale of the configuration, then `LOCALE_ID`. */
+    private readonly textLocale = injectLocale(this.locale);
 
     private readonly numberFormat = computed(() => {
         try {
@@ -614,24 +617,24 @@ export class Sparkline extends BaseComponent<SparklinePassThrough> {
 
         if (!stats.count) return labels.empty;
 
-        if (type === 'winloss') return fill(labels.winloss, { count: stats.count, wins: stats.positives, losses: stats.negatives });
+        if (type === 'winloss') return this.fill(labels.winloss, { count: stats.count, wins: stats.positives, losses: stats.negatives });
 
         if (type === 'bullet') {
-            const parts = [fill(labels.bullet, { value: format(stats.last!) })];
+            const parts = [this.fill(labels.bullet, { value: format(stats.last!) })];
 
-            if (reference !== null) parts.push(fill(labels.target, { target: format(reference) }));
+            if (reference !== null) parts.push(this.fill(labels.target, { target: format(reference) }));
 
             return parts.join(', ');
         }
 
-        if (stats.count === 1) return fill(labels.single, { value: format(stats.first!) });
+        if (stats.count === 1) return this.fill(labels.single, { value: format(stats.first!) });
 
-        const parts = [fill(labels.range, { count: stats.count, min: format(stats.min!), max: format(stats.max!) }), fill(labels.last, { last: format(stats.last!) })];
+        const parts = [this.fill(labels.range, { count: stats.count, min: format(stats.min!), max: format(stats.max!) }), this.fill(labels.last, { last: format(stats.last!) })];
 
         if (stats.first === stats.last) parts.push(labels.unchanged);
-        else if (stats.change !== null) parts.push(fill(stats.change > 0 ? labels.up : labels.down, { change: this.percentFormat().format(Math.abs(stats.change) / 100) }));
+        else if (stats.change !== null) parts.push(this.fill(stats.change > 0 ? labels.up : labels.down, { change: this.percentFormat().format(Math.abs(stats.change) / 100) }));
 
-        if (reference !== null) parts.push(fill(labels.reference, { reference: format(reference) }));
+        if (reference !== null) parts.push(this.fill(labels.reference, { reference: format(reference) }));
 
         return parts.join(', ');
     });
@@ -724,6 +727,11 @@ export class Sparkline extends BaseComponent<SparklinePassThrough> {
         return this.mergedLabels()[key];
     }
 
+    /** Fills the placeholders of a text, with the plural rules of the locale. */
+    private fill(text: string, values: Record<string, string | number>): string {
+        return formatMessage(text, values, this.textLocale());
+    }
+
     /** All the points with a value, formatted. */
     points(): SparklinePoint[] {
         const { values } = this.series();
@@ -748,7 +756,7 @@ export class Sparkline extends BaseComponent<SparklinePassThrough> {
 
     /** Text of a point: its label and its value. */
     pointText(point: SparklinePoint): string {
-        return point.label ? fill(this.labelOf('point'), { label: point.label, value: point.formattedValue }) : point.formattedValue;
+        return point.label ? this.fill(this.labelOf('point'), { label: point.label, value: point.formattedValue }) : point.formattedValue;
     }
 
     /******************** Interaction ********************/
@@ -844,7 +852,7 @@ export class Sparkline extends BaseComponent<SparklinePassThrough> {
         let position = 0;
 
         for (let i = 0; i <= index; i++) if (values[i] !== null) position++;
-        this.announcement.set(`${this.pointText(point)}, ${fill(this.labelOf('position'), { position, count: this.defined().length })}`);
+        this.announcement.set(`${this.pointText(point)}, ${this.fill(this.labelOf('position'), { position, count: this.defined().length })}`);
     }
 
     private lastDefined(): number {

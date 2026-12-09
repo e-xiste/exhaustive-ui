@@ -148,7 +148,8 @@ export interface KanbanLabels {
      */
     cancelled: string;
     /**
-     * Announced when a column refuses a card because of its limit. {0} column, {1} number of cards, {2} limit.
+     * Announced when a column refuses a card because of its limit: `{column}` (or `{0}`) the column, `{count}` (`{1}`) the number of cards, `{limit}` (`{2}`) the limit. An ICU message: `{limit, plural, one {...} other {...}}` chooses the form for the number, `#` is the number.
+     * @defaultValue '{column} is full, {count} of {limit, plural, one {# card} other {# cards}}'
      */
     limitReached: string;
     /**
@@ -196,17 +197,24 @@ export interface KanbanLabels {
      */
     empty: string;
     /**
-     * Count read by screen readers. {0} number of cards.
+     * Count read by screen readers: `{count}` (or `{0}`) the number of cards. An ICU message: `{count, plural, one {...} other {...}}` chooses the form for the count, `#` is the count.
+     * @defaultValue '{count, plural, one {# card} other {# cards}}'
      */
     count: string;
     /**
-     * Count with a limit read by screen readers. {0} number of cards, {1} limit.
+     * Count with a limit read by screen readers: `{count}` (or `{0}`) the number of cards, `{limit}` (`{1}`) the limit. An ICU message: `{limit, plural, one {...} other {...}}` chooses the form for the number, `#` is the number.
+     * @defaultValue '{count} of {limit, plural, one {# card} other {# cards}}'
      */
     countLimit: string;
     /**
      * Added to the count when a column holds more cards than its limit.
      */
     overLimit: string;
+    /**
+     * Role description of a card, read by screen readers in place of its role.
+     * @defaultValue 'draggable card'
+     */
+    cardRoleDescription: string;
 }
 
 /**

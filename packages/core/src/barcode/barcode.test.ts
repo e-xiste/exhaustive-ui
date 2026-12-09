@@ -1,5 +1,6 @@
 import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { BarcodeErrorEvent, BarcodeFormat } from '@exhaustive-ui/core/types/barcode';
 import { Barcode } from './barcode';
 import { BarcodeEncodeError, code128Values, code39CheckCharacter, encodeBarcode, expandUPCE, gs1CheckDigit } from './barcodeencode';
@@ -504,6 +505,51 @@ describe('Barcode', () => {
 
         it('is not focusable', () => {
             expect(svg()!.hasAttribute('tabindex')).toBe(false);
+        });
+    });
+
+    describe('Translation', () => {
+        it('uses the barcode section of the translation and follows its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            config.setTranslation({ barcode: { barcode: 'Code-barres' } });
+            await fixture.whenStable();
+            expect(svg()!.getAttribute('aria-label')).toBe('Code-barres EAN-13: 4006381333931');
+
+            config.setTranslation({ barcode: { barcode: 'Strichcode' } });
+            await fixture.whenStable();
+            expect(svg()!.getAttribute('aria-label')).toBe('Strichcode EAN-13: 4006381333931');
+        });
+
+        it('prefers the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ barcode: { barcode: 'Code-barres', invalid: 'Valeur invalide' } });
+            fixture.componentRef.setInput('labels', { barcode: 'Product' });
+            await fixture.whenStable();
+            expect(svg()!.getAttribute('aria-label')).toBe('Product EAN-13: 4006381333931');
+
+            fixture.componentRef.setInput('value', '4006381333932');
+            await fixture.whenStable();
+            expect(host.textContent).toContain('Valeur invalide');
+        });
+
+        it('translates every text of the error state', async () => {
+            TestBed.inject(Exhaustive).setTranslation({
+                barcode: { invalid: 'Valeur invalide', invalidCharacter: 'Caractère', invalidLength: 'Longueur', invalidCheckDigit: 'Clé', invalidFormat: 'Format' }
+            });
+            const cases: [string, string, string][] = [
+                ['4006381333932', 'ean13', 'Clé'],
+                ['400638133393', 'ean8', 'Longueur'],
+                ['40063813339A', 'ean13', 'Caractère'],
+                ['123', 'nope', 'Format']
+            ];
+
+            for (const [value, format, reason] of cases) {
+                fixture.componentRef.setInput('value', value);
+                fixture.componentRef.setInput('format', format);
+                await fixture.whenStable();
+                expect(host.textContent).toContain('Valeur invalide');
+                expect(host.textContent).toContain(reason);
+            }
         });
     });
 

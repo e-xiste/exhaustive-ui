@@ -21,6 +21,10 @@ import { Component } from '@angular/core';
                 assistive technologies. Every text can be translated through <i>labels</i>.
             </p>
             <p>The code keeps dark modules on a light background in dark mode, the contrast scanners need; the overlay follows the color scheme. Its fade in is disabled when the user prefers reduced motion.</p>
+            <p>
+                The texts can also be set for the whole application in the <i>qrCode</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                <i>provideExhaustive(&#123; translation: &#123; qrCode: &#123; refresh: 'Actualiser' &#125; &#125; &#125;)</i>.
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>

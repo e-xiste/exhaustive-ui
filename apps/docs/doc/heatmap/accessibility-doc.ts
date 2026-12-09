@@ -20,6 +20,11 @@ import { Component } from '@angular/core';
                 cue: the value is in the name of every cell and in the tooltip, and <i>showValues</i> displays it. Axis labels and values keep a 4.5:1 contrast in the light and dark color schemes, and in forced colors mode the cells get a border and
                 the focused one the highlight color.
             </p>
+            <p>
+                The texts can also be set for the whole application in the <i>heatmap</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                <i>provideExhaustive(&#123; translation: &#123; heatmap: &#123; empty: 'aucune donnée' &#125; &#125; &#125;)</i>. The texts with a number are ICU messages that choose the plural form of the locale, such as
+                <i>&#123;count, plural, one &#123;# cellule vide&#125; other &#123;# cellules vides&#125;&#125;</i>.
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>

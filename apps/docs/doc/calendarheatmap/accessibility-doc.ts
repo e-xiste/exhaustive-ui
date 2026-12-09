@@ -20,6 +20,11 @@ import { Component } from '@angular/core';
                 2026, 5 color levels, darker for higher values". The dates follow <i>locale</i> and <i>dateFormat</i>, the names of the months and days and the first day of the week come from the translation, and every text can be translated through
                 <i>labels</i>. Colors are never the only cue: the value of a day is in its name and in the tooltip, which is hidden from assistive technologies. In forced colors mode the days get a border and the focused one the highlight color.
             </p>
+            <p>
+                The texts can also be set for the whole application in the <i>calendarHeatmap</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                <i>provideExhaustive(&#123; translation: &#123; calendarHeatmap: &#123; less: 'Moins', more: 'Plus' &#125; &#125; &#125;)</i>. The texts with a number are ICU messages that choose the plural form of the locale, such as
+                <i>&#123;count, plural, one &#123;# jour&#125; other &#123;# jours&#125;&#125;</i>.
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>

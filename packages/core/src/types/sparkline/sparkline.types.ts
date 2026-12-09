@@ -218,7 +218,10 @@ export interface SparklineLabels {
     empty: string;
     /** Summary of one value: `{value}`. */
     single: string;
-    /** Range of the values: `{count}`, `{min}`, `{max}`. */
+    /**
+     * Range of the values: `{count}`, `{min}`, `{max}`. An ICU message: `{count, plural, one {...} other {...}}` chooses the form for the count, `#` is the count.
+     * @defaultValue '{count, plural, one {# value} other {# values}} from {min} to {max}'
+     */
     range: string;
     /** Last value: `{last}`. */
     last: string;
@@ -230,7 +233,10 @@ export interface SparklineLabels {
     unchanged: string;
     /** Reference line: `{reference}`. */
     reference: string;
-    /** Summary of a win-loss chart: `{count}`, `{wins}`, `{losses}`. */
+    /**
+     * Summary of a win-loss chart: `{count}`, `{wins}`, `{losses}`. An ICU message: each number can choose its plural form, `#` is the number.
+     * @defaultValue '{count, plural, one {# result} other {# results}}, {wins, plural, one {# win} other {# wins}}, {losses, plural, one {# loss} other {# losses}}'
+     */
     winloss: string;
     /** Summary of a bullet chart: `{value}`. */
     bullet: string;

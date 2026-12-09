@@ -1,5 +1,6 @@
 import { Component, PLATFORM_ID, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { SparklinePointChangeEvent, SparklineSummary } from '@exhaustive-ui/core/types/sparkline';
 import { Sparkline } from './sparkline';
 import { areaPath, barPaths, bulletRanges, indexAt, lineCoordinates, linePath, median, normalizeSparklineData, scaleY, segments, sparklineDomain, winLossPaths } from './sparklinegeometry';
@@ -234,7 +235,7 @@ describe('Sparkline', () => {
             expect(part('path.p-sparkline-bars')!.getAttribute('d')!.match(/M/g)!.length).toBe(3);
             expect(part('path.p-sparkline-bars-negative')!.getAttribute('d')!.match(/M/g)!.length).toBe(1);
             expect(part('line.p-sparkline-baseline')!.getAttribute('y1')).toBe('50');
-            expect(svg().getAttribute('aria-label')).toBe('5 results, 3 wins, 1 losses');
+            expect(svg().getAttribute('aria-label')).toBe('5 results, 3 wins, 1 loss');
         });
 
         it('renders a bullet chart with ranges, value and target', async () => {
@@ -439,6 +440,88 @@ describe('Sparkline', () => {
 
         it('has no live region when not focusable', () => {
             expect(host.querySelector('[aria-live]')).toBeNull();
+        });
+    });
+
+    describe('Translation', () => {
+        const name = () => svg().getAttribute('aria-label');
+
+        it('uses the sparkline section of the translation and follows its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            config.setTranslation({ sparkline: { range: '{count} valeurs de {min} à {max}', last: 'dernière {last}', up: 'en hausse de {change}' } });
+            await fixture.whenStable();
+            expect(name()).toBe('6 valeurs de 3 à 18, dernière 15, en hausse de 25%');
+
+            config.setTranslation({ sparkline: { up: 'plus {change}' } });
+            await fixture.whenStable();
+            expect(name()).toBe('6 valeurs de 3 à 18, dernière 15, plus 25%');
+        });
+
+        it('prefers the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ sparkline: { last: 'dernière {last}', up: 'en hausse de {change}' } });
+            await set({ labels: { up: 'monte de {change}' } });
+            expect(name()).toBe('6 values from 3 to 18, dernière 15, monte de 25%');
+        });
+
+        it('chooses the plural forms for the counts and the locale', async () => {
+            await set({ type: 'winloss', data: [1, -1] });
+            expect(name()).toBe('2 results, 1 win, 1 loss');
+            await set({ data: [1, 1, -1, -1, 0] });
+            expect(name()).toBe('5 results, 2 wins, 2 losses');
+
+            await set({
+                locale: 'fr',
+                labels: { winloss: '{count, plural, one {# résultat} other {# résultats}}, {wins, plural, one {# victoire} other {# victoires}}, {losses, plural, one {# défaite} other {# défaites}}' }
+            });
+            expect(name()).toBe('5 résultats, 2 victoires, 2 défaites');
+            await set({ data: [0, 1] });
+            expect(name()).toBe('2 résultats, 1 victoire, 0 défaite');
+
+            await set({ type: 'line', data: [1, 2], labels: { range: '{count, plural, one {# wartość} few {# wartości} many {# wartości} other {# wartości}} od {min} do {max}' }, locale: 'pl' });
+            expect(name()).toMatch(/^2 wartości od 1 do 2/);
+        });
+
+        it('translates every text of the summary, the tooltip and the announcement', async () => {
+            TestBed.inject(Exhaustive).setTranslation({
+                sparkline: {
+                    empty: 'Vide',
+                    single: 'une valeur, {value}',
+                    down: 'baisse {change}',
+                    unchanged: 'stable',
+                    reference: 'référence {reference}',
+                    bullet: 'valeur {value}',
+                    target: 'cible {target}',
+                    point: '{label} = {value}',
+                    position: '{position} sur {count}'
+                }
+            });
+            await set({ data: [] });
+            expect(name()).toBe('Vide');
+            await set({ data: [4] });
+            expect(name()).toBe('une valeur, 4');
+            await set({ data: [10, 5] });
+            expect(name()).toContain('baisse 50%');
+            await set({ data: [5, 1, 5], referenceLine: 3 });
+            expect(name()).toContain(', stable, référence 3');
+            await set({ type: 'bullet', data: [40, 70], referenceLine: 80 });
+            expect(name()).toBe('valeur 70, cible 80');
+
+            await set({
+                type: 'line',
+                referenceLine: undefined,
+                focusable: true,
+                tooltip: true,
+                data: [
+                    { value: 3, label: 'Jan' },
+                    { value: 6, label: 'Feb' }
+                ]
+            });
+            svg().focus();
+            await fixture.whenStable();
+            expect(host.querySelector('.p-sparkline-tooltip')!.textContent!.trim()).toBe('Feb = 6');
+            await key('Home');
+            expect(host.querySelector('[aria-live="polite"]')!.textContent!.trim()).toBe('Jan = 3, 1 sur 2');
         });
     });
 

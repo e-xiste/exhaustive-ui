@@ -24,6 +24,7 @@ import {
 } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import type {
     DashboardGridBreakpoint,
@@ -49,18 +50,16 @@ import { DashboardGridStyle } from './style/dashboardgridstyle';
  */
 export const DASHBOARDGRID_DEFAULT_LABELS: DashboardGridLabels = {
     instructions: 'Press Space or Enter to pick up the tile. While it is picked up, the arrow keys move it, Shift with the arrow keys resizes it, Space or Enter drops it and Escape cancels.',
-    pickedUp: 'Picked up {0}, column {1}, row {2}, {3} columns wide and {4} rows high',
+    pickedUp: 'Picked up {label}, column {column}, row {row}, {width, plural, one {# column} other {# columns}} wide and {height, plural, one {# row} other {# rows}} high',
     moved: 'Moved {0} to column {1}, row {2}',
-    resized: 'Resized {0} to {1} columns wide and {2} rows high',
-    dropped: 'Dropped {0} at column {1}, row {2}, {3} columns wide and {4} rows high',
+    resized: 'Resized {label} to {width, plural, one {# column} other {# columns}} wide and {height, plural, one {# row} other {# rows}} high',
+    dropped: 'Dropped {label} at column {column}, row {row}, {width, plural, one {# column} other {# columns}} wide and {height, plural, one {# row} other {# rows}} high',
     cancelled: 'Cancelled, {0} returned to column {1}, row {2}',
     blocked: '{0} can not move further in that direction',
     sizeLimit: '{0} can not be resized further',
     added: 'Added {0} at column {1}, row {2}',
     removed: 'Removed {0}'
 };
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.replace(`{${index}}`, String(value)), text);
 
 type Item = DashboardGridItem<any>;
 
@@ -471,7 +470,7 @@ export class DashboardGrid<T = any> extends BaseComponent<DashboardGridPassThrou
      */
     readonly itemLabel = input<string | ((item: DashboardGridItem<T>) => string)>('label');
     /**
-     * Texts of the component, merged with the English defaults.
+     * Texts of the component. They win over the `dashboardGrid` section of the translation; missing keys keep the translated or default text.
      * @group Props
      */
     readonly labels = input<Partial<DashboardGridLabels> | undefined>();
@@ -562,7 +561,13 @@ export class DashboardGrid<T = any> extends BaseComponent<DashboardGridPassThrou
 
     readonly uid = uuid('pn_id_');
 
-    readonly mergedLabels = computed<DashboardGridLabels>(() => ({ ...DASHBOARDGRID_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * The texts in use: the `labels` input, then the `dashboardGrid` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<DashboardGridLabels>('dashboardGrid', DASHBOARDGRID_DEFAULT_LABELS, this.labels);
+
+    /** Locale of the plural forms of the texts: the locale of the configuration, then `LOCALE_ID`. */
+    private readonly textLocale = injectLocale();
 
     readonly activeBreakpoint = computed<DashboardGridBreakpoint | null>(() => {
         const width = this.width();
@@ -688,6 +693,11 @@ export class DashboardGrid<T = any> extends BaseComponent<DashboardGridPassThrou
         return this.mergedLabels()[key];
     }
 
+    /** Fills a text with named values, also given by position as `{0}`, `{1}`... in their order, with the plural rules of the locale. */
+    private message(key: keyof DashboardGridLabels, values: Record<string, string | number>): string {
+        return formatMessage(this.labelOf(key), { ...Object.values(values), ...values }, this.textLocale());
+    }
+
     labelOfItem(item: DashboardGridItem<T>): string {
         const field = this.itemLabel();
         const value = typeof field === 'function' ? field(item) : resolveFieldData(item, field);
@@ -794,7 +804,7 @@ export class DashboardGrid<T = any> extends BaseComponent<DashboardGridPassThrou
         }
         const shown = this.viewById().get(added.id) ?? added;
         this.emitChange('add', added);
-        this.announce(format(this.labelOf('added'), this.labelOfItem(added), shown.x + 1, shown.y + 1));
+        this.announce(this.message('added', { label: this.labelOfItem(added), column: shown.x + 1, row: shown.y + 1 }));
         return added;
     }
 
@@ -823,7 +833,7 @@ export class DashboardGrid<T = any> extends BaseComponent<DashboardGridPassThrou
             this.layouts.set(next);
         }
         this.emitChange('remove', item);
-        this.announce(format(this.labelOf('removed'), this.labelOfItem(item)));
+        this.announce(this.message('removed', { label: this.labelOfItem(item) }));
         return true;
     }
 
@@ -1070,7 +1080,7 @@ export class DashboardGrid<T = any> extends BaseComponent<DashboardGridPassThrou
         this.preview.set(origin);
         this.activeId.set(item.id);
         this.mode.set('keyboard');
-        this.announce(format(this.labelOf('pickedUp'), this.labelOfItem(item), current.x + 1, current.y + 1, current.w, current.h));
+        this.announce(this.message('pickedUp', { label: this.labelOfItem(item), column: current.x + 1, row: current.y + 1, width: current.w, height: current.h }));
         this.onDragStart.emit({ item: this.publicItem(current), originalEvent: event });
     }
 
@@ -1102,11 +1112,11 @@ export class DashboardGrid<T = any> extends BaseComponent<DashboardGridPassThrou
         }
         const moved = result?.find((other) => other.id === item.id);
         if (!result || !moved || (moved.x === current.x && moved.y === current.y)) {
-            this.announce(format(this.labelOf('blocked'), this.labelOfItem(item)));
+            this.announce(this.message('blocked', { label: this.labelOfItem(item) }));
             return;
         }
         this.preview.set(result);
-        this.announce(format(this.labelOf('moved'), this.labelOfItem(item), moved.x + 1, moved.y + 1));
+        this.announce(this.message('moved', { label: this.labelOfItem(item), column: moved.x + 1, row: moved.y + 1 }));
     }
 
     private keyboardResize(item: DashboardGridItem<T>, key: string) {
@@ -1121,11 +1131,11 @@ export class DashboardGrid<T = any> extends BaseComponent<DashboardGridPassThrou
         const result = this.canResize(item) && fits ? resizeTile(origin, item.id, rect, columns, this.compact()) : null;
         const resized = result?.find((other) => other.id === item.id);
         if (!result || !resized || (resized.w === current.w && resized.h === current.h)) {
-            this.announce(format(this.labelOf('sizeLimit'), this.labelOfItem(item)));
+            this.announce(this.message('sizeLimit', { label: this.labelOfItem(item) }));
             return;
         }
         this.preview.set(result);
-        this.announce(format(this.labelOf('resized'), this.labelOfItem(item), resized.w, resized.h));
+        this.announce(this.message('resized', { label: this.labelOfItem(item), width: resized.w, height: resized.h }));
     }
 
     private drop(event: Event) {
@@ -1145,7 +1155,7 @@ export class DashboardGrid<T = any> extends BaseComponent<DashboardGridPassThrou
             this.focusAfterRender(id);
         }
         const item = this.publicItem(this.committed().find((other) => other.id === id) ?? after);
-        this.announce(format(this.labelOf('dropped'), this.labelOfItem(item), after.x + 1, after.y + 1, after.w, after.h));
+        this.announce(this.message('dropped', { label: this.labelOfItem(item), column: after.x + 1, row: after.y + 1, width: after.w, height: after.h }));
         this.onDragEnd.emit({ item, originalEvent: event });
     }
 
@@ -1165,7 +1175,7 @@ export class DashboardGrid<T = any> extends BaseComponent<DashboardGridPassThrou
         const before = origin?.find((other) => other.id === id);
         if (!before) return;
         if (announce) {
-            this.announce(format(this.labelOf('cancelled'), this.labelOfItem(before), before.x + 1, before.y + 1));
+            this.announce(this.message('cancelled', { label: this.labelOfItem(before), column: before.x + 1, row: before.y + 1 }));
         }
         this.onDragEnd.emit({ item: this.publicItem(before), originalEvent: event });
     }

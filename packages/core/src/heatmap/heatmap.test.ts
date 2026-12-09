@@ -1,5 +1,6 @@
 import { Component, PLATFORM_ID, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { HeatmapCellClickEvent, HeatmapScale } from '@exhaustive-ui/core/types/heatmap';
 import { Heatmap, normalizeHeatmapData } from './heatmap';
 import { createHeatmapScale, heatmapGridMove, heatmapLegend, heatmapLevel, heatmapLevelColor, heatmapLuminance, heatmapSteps, heatmapTextColor, heatmapTone } from './heatmapscale';
@@ -378,12 +379,12 @@ describe('Heatmap', () => {
             const summary = host.querySelector(`#${grid().getAttribute('aria-describedby')}`)!;
 
             expect(summary.classList).toContain('p-hidden-accessible');
-            expect(summary.textContent).toBe('3 rows by 4 columns, values from 0 to 100, 1 empty cells, 5 color levels, darker for higher values');
+            expect(summary.textContent).toBe('3 rows by 4 columns, values from 0 to 100, 1 empty cell, 5 color levels, darker for higher values');
         });
 
         it('describes a diverging scale', async () => {
             await set({ data: [[-1, 1]], xLabels: ['a', 'b'], yLabels: ['r'], scale: 'diverging' });
-            expect(host.querySelector('.p-hidden-accessible')!.textContent).toBe('1 rows by 2 columns, values from -1 to 1, 7 color levels, two colors below and above 0');
+            expect(host.querySelector('.p-hidden-accessible')!.textContent).toBe('1 row by 2 columns, values from -1 to 1, 7 color levels, two colors below and above 0');
         });
 
         it('says when there is no data', async () => {
@@ -408,6 +409,80 @@ describe('Heatmap', () => {
 
         it('has a single cell in the tab order', () => {
             expect(cells().filter((element) => element.getAttribute('tabindex') === '0')).toEqual([cell(0, 0)]);
+        });
+    });
+
+    describe('Translation', () => {
+        const summary = () => host.querySelector('.p-hidden-accessible')!.textContent;
+
+        it('uses the heatmap section of the translation and follows its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            config.setTranslation({ heatmap: { cell: '{x} {y} = {value}', empty: 'vide' } });
+            await fixture.whenStable();
+            expect(cell(1, 1).getAttribute('aria-label')).toBe('10h Tue = vide');
+
+            config.setTranslation({ heatmap: { empty: 'leer' } });
+            await fixture.whenStable();
+            expect(cell(1, 1).getAttribute('aria-label')).toBe('10h Tue = leer');
+        });
+
+        it('prefers the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ heatmap: { cell: '{x} {y} = {value}', empty: 'vide' } });
+            await set({ labels: { empty: 'nothing' } });
+            expect(cell(1, 1).getAttribute('aria-label')).toBe('10h Tue = nothing');
+        });
+
+        it('chooses the plural forms of the summary for the count and the locale', async () => {
+            await set({
+                data: [
+                    [1, null],
+                    [2, null]
+                ],
+                xLabels: ['a', 'b'],
+                yLabels: ['r', 's'],
+                steps: 2
+            });
+            expect(summary()).toBe('2 rows by 2 columns, values from 1 to 2, 2 empty cells, 2 color levels, darker for higher values');
+
+            await set({ data: [[1, null]], xLabels: ['a', 'b'], yLabels: ['r'], steps: 1 });
+            expect(summary()).toBe('1 row by 2 columns, values from 1 to 1, 1 empty cell, 1 color level, darker for higher values');
+
+            await set({
+                locale: 'pl',
+                labels: {
+                    summary: '{rows, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}',
+                    emptyCount: '{count, plural, one {# pusta} few {# puste} many {# pustych} other {# pustej}}',
+                    sequential: '{steps, plural, one {# poziom} few {# poziomy} many {# poziomów} other {# poziomu}}'
+                }
+            });
+            expect(summary()).toBe('1 wiersz, 1 pusta, 1 poziom');
+
+            await set({
+                data: [
+                    [1, null, null],
+                    [1, null, null],
+                    [1, null, null]
+                ],
+                xLabels: ['a', 'b', 'c'],
+                yLabels: ['r', 's', 't'],
+                steps: 5
+            });
+            expect(summary()).toBe('3 wiersze, 6 pustych, 5 poziomów');
+        });
+
+        it('translates every text of the summary', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            config.setTranslation({ heatmap: { summary: 'S {rows} {columns} {min} {max}', emptyCount: 'E {count}', sequential: 'Q {steps}', diverging: 'D {steps} {center}', noData: 'Rien' } });
+            await fixture.whenStable();
+            expect(summary()).toBe('S 3 4 0 100, E 1, Q 5');
+
+            await set({ scale: 'diverging' });
+            expect(summary()).toMatch(/, D 7 \d+$/);
+
+            await set({ data: [] });
+            expect(summary()).toBe('Rien');
         });
     });
 
