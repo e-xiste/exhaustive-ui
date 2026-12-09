@@ -688,6 +688,31 @@ describe('Map', () => {
             }
         });
 
+        it('takes the texts from the map section of the translation and follows its changes', async () => {
+            await create();
+            await ready();
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ map: { map: 'Carte', zoomIn: 'Zoomer', list: 'Lieux sur la carte', listToggle: 'Lieux ({0})' } });
+            await render();
+            expect(container().getAttribute('aria-label')).toBe('Carte');
+            expect(host.querySelector('.p-map-list-toggle')!.textContent!.trim()).toBe('Lieux (3)');
+            expect(host.querySelector('.p-map-list')!.getAttribute('aria-label')).toBe('Lieux sur la carte');
+            expect(host.querySelector('.leaflet-control-zoom-in')!.getAttribute('aria-label')).toBe('Zoomer');
+            config.setTranslation({ map: { map: 'Mapa' } });
+            await render();
+            expect(container().getAttribute('aria-label')).toBe('Mapa');
+        });
+
+        it('prefers the map section over the flat aria texts, and the labels input over both', async () => {
+            await create([], (h) => h.labels.set({ zoomOut: 'Dézoomer' }));
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ aria: { ...config.translation.aria, zoomIn: 'Agrandir', zoomOut: 'Réduire' }, map: { zoomIn: 'Zoomer', zoomOut: 'Moins' } });
+            await ready();
+            await render();
+            expect(host.querySelector('.leaflet-control-zoom-in')!.getAttribute('aria-label')).toBe('Zoomer');
+            expect(host.querySelector('.leaflet-control-zoom-out')!.getAttribute('aria-label')).toBe('Dézoomer');
+        });
+
         it('exports the default labels', () => {
             expect(MAP_DEFAULT_LABELS.map).toBe('Map');
             expect(MAP_DEFAULT_LABELS.scrollHintMac).toContain('⌘');
