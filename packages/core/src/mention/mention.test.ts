@@ -845,7 +845,7 @@ describe('Mention translation', () => {
         await fixture.whenStable();
         const mention = fixture.componentInstance;
         mention.overlayVisible.set(true);
-        expect(mention.liveMessage()).toBe('Search results are available (3)');
+        expect(mention.liveMessage()).toBe('3 results are available');
 
         const config = TestBed.inject(Exhaustive);
         config.locale.set('fr');

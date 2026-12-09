@@ -68,7 +68,8 @@
         "build:package": "pnpm run build:prebuild && node ./scripts/genimports.mjs && tsc && pnpm run build:postbuild",
         "build:prebuild": "node ./scripts/prebuild.mjs",
         "build:postbuild": "node ./scripts/postbuild.mjs",
-        "dev:link": "pnpm link --global && npm link"
+        "dev:link": "pnpm link --global && npm link",
+        "test": "node --test test/*.test.mjs"
     },
     "devDependencies": {
         "typescript": "catalog:angular22"

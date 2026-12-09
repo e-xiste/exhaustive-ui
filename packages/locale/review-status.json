@@ -1,0 +1,250 @@
+{
+    "ar": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+    },
+    "ar-TN": {
+        "status": "translated-needs-native-review",
+        "notes": "Derived from ar (Modern Standard Arabic) with its regional date settings; needs a native review."
+    },
+    "bg": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "bn": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "bs": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "ca": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "ckb": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "cs": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "da": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "de": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+    },
+    "de-AT": {
+        "status": "translated-needs-native-review",
+        "notes": "Derived from de with Austrian month names (Jänner); needs a native review."
+    },
+    "de-CH": {
+        "status": "translated-needs-native-review",
+        "notes": "Derived from de with Swiss spelling (ss for ß) and «» quotes; needs a native review."
+    },
+    "el": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "en": {
+        "status": "reviewed-by-maintainer",
+        "notes": "English source of truth, generated from the defaults of the code by pnpm i18n:locale:en."
+    },
+    "en-AU": {
+        "status": "translated-needs-native-review",
+        "notes": "Derived from en.json with Australian spelling (colour, centre, cancelled, -ise)."
+    },
+    "en-CA": {
+        "status": "translated-needs-native-review",
+        "notes": "Derived from en.json with Canadian spelling (colour, centre, cancelled)."
+    },
+    "en-GB": {
+        "status": "translated-needs-native-review",
+        "notes": "Derived from en.json with British spelling (colour, centre, cancelled, -ise)."
+    },
+    "es": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+    },
+    "et": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "fa": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "fi": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "fr": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully translated, French typography; the maintainer will review it."
+    },
+    "gl": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "he": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "hi": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "hr": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "ht": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "hu": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "id": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "is": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "it": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+    },
+    "ja": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+    },
+    "kk": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "km": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "ko": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+    },
+    "ku": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation in Arabic script, like the historical file, so close to ckb (Sorani); the ku code usually means Kurmanji in Latin script: needs a native decision and review."
+    },
+    "ky": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "lt": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "lv": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "ms": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "my": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "nb-NO": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "nl": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+    },
+    "pl": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+    },
+    "pt": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+    },
+    "pt-BR": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+    },
+    "ro": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "ru": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "sk": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "sl": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "sq": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "sr-RS": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "sv": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "th": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "tl": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "tr": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "uk": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "ur": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "uz": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "vi": {
+        "status": "translated-needs-native-review",
+        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+    },
+    "zh-CN": {
+        "status": "translated-needs-native-review",
+        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+    },
+    "zh-TW": {
+        "status": "translated-needs-native-review",
+        "notes": "Traditional Chinese with Taiwan terminology, translated from the English source; needs a native review."
+    }
+}
