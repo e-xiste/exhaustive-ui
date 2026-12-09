@@ -6,6 +6,13 @@
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
+    "ar-TN": [
+        "formBuilder.dateFormatHint",
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
     "bs": [
         "aria.filterLabel",
         "commandPalette.escapeKey",
@@ -250,6 +257,17 @@
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
+    "ky": [
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "richTextEditor.boldGlyph",
+        "richTextEditor.italicGlyph",
+        "richTextEditor.linkUrl",
+        "richTextEditor.strikeGlyph",
+        "richTextEditor.underlineGlyph",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
     "nl": [
         "aria.filterLabel",
         "commandPalette.recent",
@@ -289,6 +307,22 @@
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
         "treemap.view"
+    ],
+    "pl": [
+        "chat.system",
+        "diagram.diagram",
+        "fileManager.folder",
+        "filterBuilder.operatorPlaceholder",
+        "formBuilder.json",
+        "formBuilder.minimumProp",
+        "formBuilder.paneLabel",
+        "imageEditor.sepia",
+        "jsonViewer.tree",
+        "richTextEditor.link",
+        "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey",
+        "stampDesigner.separator"
     ],
     "pt": [
         "commandPalette.escapeKey",
@@ -349,5 +383,15 @@
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
+    ],
+    "zh-CN": [
+        "formBuilder.dateFormatHint",
+        "formBuilder.json",
+        "jsonViewer.tree"
+    ],
+    "zh-TW": [
+        "formBuilder.dateFormatHint",
+        "formBuilder.json",
+        "jsonViewer.tree"
     ]
 }
