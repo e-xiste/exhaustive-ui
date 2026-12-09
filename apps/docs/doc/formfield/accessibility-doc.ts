@@ -37,9 +37,10 @@ import { Component } from '@angular/core';
                 <li>The visible character counter is hidden; the limit is read with the control, and the characters remaining are announced once the user pauses typing.</li>
             </ul>
             <p>
-                The texts are translated with the <i>labels</i> input or the <i>fieldRequired</i>, <i>fieldOptional</i>, <i>characterLimit</i>, <i>charactersRemaining</i> and <i>charactersOver</i> keys of the <i>aria</i> translation; the error
-                messages with <i>formErrors</i>, <i>provideFormFieldMessages</i> or <i>errorMessages</i>. When the control is not the one FormField finds, the first field of the content, mark it with <i>pFormFieldControl</i>; a control of your own
-                can provide <i>FORM_FIELD_CONTROL</i> to give its focusable element.
+                The texts are translated with the <i>labels</i> input or the <i>formField</i> section of the translation, such as <i>provideExhaustive(&#123; translation: &#123; formField: &#123; optional: 'facultatif' &#125; &#125; &#125;)</i> (the
+                older <i>fieldRequired</i>, <i>fieldOptional</i>, <i>characterLimit</i>, <i>charactersRemaining</i> and <i>charactersOver</i> keys of the <i>aria</i> translation still apply below it); the counter texts are ICU plural messages, such
+                as <i>&#123;remaining, plural, one &#123;# character remaining&#125; other &#123;# characters remaining&#125;&#125;</i>; the error messages with <i>formErrors</i>, <i>provideFormFieldMessages</i> or <i>errorMessages</i>. When the
+                control is not the one FormField finds, the first field of the content, mark it with <i>pFormFieldControl</i>; a control of your own can provide <i>FORM_FIELD_CONTROL</i> to give its focusable element.
             </p>
         </app-docsectiontext>
 

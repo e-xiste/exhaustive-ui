@@ -160,11 +160,11 @@ export interface FormFieldLabels {
     required: string;
     /** Text after the label of a field that is not required, with `requiredIndicator="optional"`. */
     optional: string;
-    /** Description of the character limit read with the field, `{max}` is the limit. */
+    /** Description of the character limit read with the field, `{max}` is the limit, as an ICU plural message: `{max, plural, one {Up to # character} other {Up to # characters}}`. */
     characterLimit: string;
-    /** Announcement after typing, `{remaining}` is the number of characters left. */
+    /** Announcement after typing, `{remaining}` is the number of characters left, as an ICU plural message: `{remaining, plural, one {# character remaining} other {# characters remaining}}`. */
     charactersRemaining: string;
-    /** Announcement after typing beyond the limit, `{over}` is the number of characters too many. */
+    /** Announcement after typing beyond the limit, `{over}` is the number of characters too many, as an ICU plural message: `{over, plural, one {# character too many} other {# characters too many}}`. */
     charactersOver: string;
 }
 
