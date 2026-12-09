@@ -91,7 +91,7 @@ import {
 } from '@exhaustive-ui/core/types/treetable';
 import { Subject, Subscription } from 'rxjs';
 import { TreeTableStyle } from './style/treetablestyle';
-import { compareText } from '@exhaustive-ui/core/utils';
+import { compareText, logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 const TREETABLE_INSTANCE = new InjectionToken<TreeTable>('TREETABLE_INSTANCE');
 
@@ -4111,7 +4111,7 @@ export class TTRow extends BaseComponent {
             return;
         }
 
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowDown':
                 this.onArrowDownKey(event);
                 break;

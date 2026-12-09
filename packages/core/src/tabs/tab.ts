@@ -9,6 +9,7 @@ import { TabPassThrough } from '@exhaustive-ui/core/types/tabs';
 import { TabStyle } from './style/tabstyle';
 import { TabList } from './tablist';
 import { Tabs } from './tabs';
+import { logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 const TAB_INSTANCE = new InjectionToken<Tab>('TAB_INSTANCE');
 
@@ -103,7 +104,7 @@ export class Tab extends BaseComponent<TabPassThrough> {
     }
 
     @HostListener('keydown', ['$event']) onKeyDown(event: KeyboardEvent) {
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.currentTarget as Element)) {
             case 'ArrowRight':
                 this.onArrowRightKey(event);
                 break;

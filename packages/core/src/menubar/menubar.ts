@@ -34,7 +34,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import { MenubarItemTemplateContext, MenubarPassThrough } from '@exhaustive-ui/core/types/menubar';
-import { ZIndexUtils } from '@exhaustive-ui/core/utils';
+import { isRtl, logicalArrowKey, ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { interval, Subject, Subscription } from 'rxjs';
 import { debounce, filter } from 'rxjs/operators';
 import { MenuBarStyle } from './style/menubarstyle';
@@ -612,9 +612,11 @@ export class Menubar extends BaseComponent<MenubarPassThrough> {
             if (processedItem.level === 0) {
                 // a dropdown of the bar opens below its item: shift it left when it runs out of the viewport
                 sublist.style.left = '';
-                const overflow = sublist.getBoundingClientRect().right - getViewport().width;
+                const rect = sublist.getBoundingClientRect();
+                // in RTL the dropdown grows to the left: shift it right when it runs out of the viewport there
+                const overflow = isRtl(sublist) ? rect.left : getViewport().width - rect.right;
 
-                overflow > 0 && (sublist.style.left = sublist.offsetLeft - overflow + 'px');
+                overflow < 0 && (sublist.style.left = sublist.offsetLeft + (isRtl(sublist) ? -overflow : overflow) + 'px');
             } else {
                 nestedPosition(sublist, processedItem.level);
             }
@@ -937,7 +939,7 @@ export class Menubar extends BaseComponent<MenubarPassThrough> {
     onKeyDown(event: KeyboardEvent) {
         const metaKey = event.metaKey || event.ctrlKey;
 
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowDown':
                 this.onArrowDownKey(event);
                 break;

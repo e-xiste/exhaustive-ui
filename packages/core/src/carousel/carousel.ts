@@ -29,6 +29,7 @@ import { ButtonModule, ButtonProps } from '@exhaustive-ui/core/button';
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from '@exhaustive-ui/core/icons';
 import { CarouselItemTemplateContext, CarouselPageEvent, CarouselResponsiveOptions } from '@exhaustive-ui/core/types/carousel';
 import { CarouselStyle } from './style/carouselstyle';
+import { logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 /**
  * Carousel is a content slider featuring various customization options.
@@ -719,7 +720,7 @@ export class Carousel extends BaseComponent {
     }
 
     onIndicatorKeydown(event: KeyboardEvent) {
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowRight':
                 this.onRightKey();
                 break;

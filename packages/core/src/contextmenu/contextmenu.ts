@@ -52,7 +52,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import { ContextMenuItemTemplateContext, ContextMenuPassThrough, ContextMenuSubmenuIconTemplateContext } from '@exhaustive-ui/core/types/contextmenu';
-import { ZIndexUtils } from '@exhaustive-ui/core/utils';
+import { isRtl, logicalArrowKey, ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { ContextMenuStyle } from './style/contextmenustyle';
 import { injectTextMatcher } from '@exhaustive-ui/core/config';
 
@@ -435,7 +435,12 @@ export class ContextMenuSub extends BaseComponent<ContextMenuPassThrough> {
 
         sublist.style.top = overflowBottom > 0 ? -1 * Math.min(overflowBottom, Math.max(parentItemTop, 0)) + 'px' : '0px';
 
-        if (parseInt(containerOffset.left, 10) + itemOuterWidth + sublistWidth > viewport.width) {
+        const containerLeft = parseInt(containerOffset.left, 10);
+        const fitsRight = containerLeft + itemOuterWidth + sublistWidth <= viewport.width;
+        const fitsLeft = containerLeft - sublistWidth >= 0;
+
+        // a submenu opens toward the inline end (the left in RTL) unless it runs out of the viewport there
+        if (isRtl(sublist) ? fitsLeft || !fitsRight : !fitsRight) {
             sublist.style.left = -1 * sublistWidth + 'px';
         } else {
             sublist.style.left = itemOuterWidth + 'px';
@@ -892,7 +897,7 @@ export class ContextMenu extends BaseComponent<ContextMenuPassThrough> {
     onKeyDown(event: KeyboardEvent) {
         const metaKey = event.metaKey || event.ctrlKey;
 
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowDown':
                 this.onArrowDownKey(event);
                 break;

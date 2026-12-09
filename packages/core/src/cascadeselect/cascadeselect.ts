@@ -53,6 +53,7 @@ import {
     CascadeSelectValueTemplateContext
 } from '@exhaustive-ui/core/types/cascadeselect';
 import { CascadeSelectStyle } from './style/cascadeselectstyle';
+import { logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 const CASCADESELECT_INSTANCE = new InjectionToken<CascadeSelect>('CASCADESELECT_INSTANCE');
 
@@ -914,7 +915,7 @@ export class CascadeSelect extends BaseEditableHolder<CascadeSelectPassThrough> 
 
         const metaKey = event.metaKey || event.ctrlKey;
 
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowDown':
                 this.onArrowDownKey(event);
                 break;

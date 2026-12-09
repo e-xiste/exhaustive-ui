@@ -63,7 +63,7 @@ import {
     Month,
     NavigationState
 } from '@exhaustive-ui/core/types/datepicker';
-import { ZIndexUtils } from '@exhaustive-ui/core/utils';
+import { ZIndexUtils, logicalArrowKey } from '@exhaustive-ui/core/utils';
 import { Subscription } from 'rxjs';
 import { DatePickerDates } from './datepicker.dates';
 import { DATE_PRESETS_DEFAULT_TRANSLATION, dateRangeEquals, datePresetOptions, dateRangeSplit } from './datepicker.presets';
@@ -2638,11 +2638,20 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         }
     }
 
+    /** The key code of a grid keydown, with the left and right arrows swapped in RTL where the grids are mirrored. */
+    private logicalWhich(event: KeyboardEvent): number {
+        const which = event.which;
+
+        if (which !== 37 && which !== 39) return which;
+
+        return logicalArrowKey(which === 37 ? 'ArrowLeft' : 'ArrowRight', event.target as Element) === 'ArrowLeft' ? 37 : 39;
+    }
+
     onDateCellKeydown(event: any, dateMeta: any, groupIndex: number) {
         const cellContent = event.currentTarget;
         const cell = cellContent.parentElement;
         const currentDate = this.formatDateMetaToDate(dateMeta);
-        switch (event.which) {
+        switch (this.logicalWhich(event)) {
             //down arrow
             case 40: {
                 cellContent.tabIndex = '-1';
@@ -2807,7 +2816,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
 
     onMonthCellKeydown(event: any, index: number) {
         const cell = event.currentTarget;
-        switch (event.which) {
+        switch (this.logicalWhich(event)) {
             //arrows
             case 38:
             case 40: {
@@ -2901,7 +2910,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     onYearCellKeydown(event: any, index: number) {
         const cell = event.currentTarget;
 
-        switch (event.which) {
+        switch (this.logicalWhich(event)) {
             //arrows
             case 38:
             case 40: {

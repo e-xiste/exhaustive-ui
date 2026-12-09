@@ -56,7 +56,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import { TieredMenuItemTemplateContext, TieredMenuPassThrough } from '@exhaustive-ui/core/types/tieredmenu';
-import { ZIndexUtils } from '@exhaustive-ui/core/utils';
+import { isRtl, logicalArrowKey, ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { TieredMenuStyle } from './style/tieredmenustyle';
 import { injectTextMatcher } from '@exhaustive-ui/core/config';
 
@@ -375,7 +375,10 @@ export class TieredMenuSub extends BaseComponent<TieredMenuPassThrough> {
             const itemTop = parentItem.getBoundingClientRect().top;
             let left: string;
 
-            if (itemLeft + itemOuterWidth + sublistWidth > viewport.width) {
+            if (isRtl(sublist)) {
+                // the submenu opens toward the inline end, the left: flip it to the right when it runs out there
+                left = itemLeft - sublistWidth < 0 && itemLeft + itemOuterWidth + sublistWidth <= viewport.width ? -sublistWidth + 'px' : '100%';
+            } else if (itemLeft + itemOuterWidth + sublistWidth > viewport.width) {
                 if (itemLeft < sublistWidth) {
                     // for too small screens
                     left = this.level() % 2 === 1 ? (itemLeft ? '-' + itemLeft + 'px' : '100%') : viewport.width - sublistWidth + 'px';
@@ -912,7 +915,7 @@ export class TieredMenu extends BaseComponent<TieredMenuPassThrough> {
     onKeyDown(event: KeyboardEvent) {
         const metaKey = event.metaKey || event.ctrlKey;
 
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowDown':
                 this.onArrowDownKey(event);
                 break;
