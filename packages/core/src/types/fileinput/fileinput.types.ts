@@ -280,15 +280,15 @@ export interface FileInputLabels {
     maxFileSizeError: string;
     /** Error of a file that is too small: `{0}` file size, `{1}` minimum. */
     minFileSizeError: string;
-    /** Error when the file limit is reached: `{0}` limit. */
+    /** Error when the file limit is reached: `{count}` (or `{0}`) limit, as an ICU plural message: `{count, plural, one {Limit of # file reached} other {Limit of # files reached}}`. */
     maxFilesError: string;
     /** Error when the total size limit is exceeded: `{0}` limit. */
     maxTotalSizeError: string;
     /** Error of a failed upload. */
     uploadError: string;
-    /** Announcement when files are added: `{0}` count. */
+    /** Announcement when files are added: `{count}` (or `{0}`) number of files, as an ICU plural message: `{count, plural, one {# file added} other {# files added}}`. */
     addedMessage: string;
-    /** Announcement when files are rejected: `{0}` count. */
+    /** Announcement when files are rejected: `{count}` (or `{0}`) number of files, which can be an ICU plural message such as `{count, plural, one {# rejected} other {# rejected}}`. */
     rejectedMessage: string;
     /** Announcement when a file is uploaded: `{0}` name. */
     uploadedMessage: string;

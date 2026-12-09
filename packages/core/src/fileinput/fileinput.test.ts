@@ -4,6 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField, minLength } from '@angular/forms/signals';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { FileInputItem, FileInputUploadContext } from '@exhaustive-ui/core/types/fileinput';
 import { FileInput } from './fileinput';
 
@@ -213,7 +214,7 @@ describe('FileInput', () => {
             await render();
             component.addFiles([file('a.pdf'), file('b.exe')]);
             await render();
-            expect(host.querySelector('[aria-live]')?.textContent).toContain('2 file(s) added, 1 rejected');
+            expect(host.querySelector('[aria-live]')?.textContent).toContain('2 files added, 1 rejected');
         });
 
         it('should keep only one file when multiple is false', async () => {
@@ -250,6 +251,88 @@ describe('FileInput', () => {
             component.clear();
             expect(component.items().length).toBe(0);
             expect(component.modelValue()).toEqual([]);
+        });
+    });
+
+    describe('Translation', () => {
+        const live = () => host.querySelector('[aria-live]')?.textContent ?? '';
+
+        it('should use the fileInput section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ fileInput: { dropzone: 'Déposez vos fichiers ou', browse: 'parcourez' } });
+            await render();
+            expect(host.querySelector('.p-fileinput-dropzone')?.textContent).toContain('Déposez vos fichiers ou');
+            expect(host.querySelector('.p-fileinput-browse')?.textContent).toBe('parcourez');
+            config.setTranslation({ fileInput: { browse: 'choisissez' } });
+            await render();
+            expect(host.querySelector('.p-fileinput-browse')?.textContent).toBe('choisissez');
+            expect(host.querySelector('.p-fileinput-dropzone')?.textContent).toContain('Déposez vos fichiers ou');
+        });
+
+        it('should prefer the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ fileInput: { browse: 'parcourez', add: 'Ajouter' } });
+            fixture.componentRef.setInput('labels', { browse: 'explore' });
+            await render();
+            expect(host.querySelector('.p-fileinput-browse')?.textContent).toBe('explore');
+            expect(component.labelOf('add')).toBe('Ajouter');
+        });
+
+        it('should take every visible text from the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ fileInput: { listLabel: 'Fichiers choisis', remove: 'Retirer', download: 'Télécharger', delete: 'Supprimer' } });
+            fixture.componentRef.setInput('existing', [{ id: 1, name: 'contract.pdf', url: '/contract.pdf' }]);
+            component.addFiles([file('a.txt')]);
+            await render();
+            expect(host.querySelector('.p-fileinput-list')?.getAttribute('aria-label')).toBe('Fichiers choisis');
+            expect(host.querySelector('.p-fileinput-action[aria-label="Retirer a.txt"]')).toBeTruthy();
+            expect(host.querySelector('a.p-fileinput-action')?.getAttribute('title')).toBe('Télécharger');
+            expect(host.querySelector('.p-fileinput-action[aria-label="Supprimer contract.pdf"]')).toBeTruthy();
+        });
+
+        it('should pick the plural form of the counts in English', async () => {
+            component.addFiles([file('a.txt')]);
+            await render();
+            expect(live()).toContain('1 file added');
+            fixture.componentRef.setInput('maxFiles', 1);
+            await render();
+            component.addFiles([file('b.txt'), file('c.txt')]);
+            expect(component.items()[1].error).toBe('Limit of 1 file reached');
+            fixture.componentRef.setInput('maxFiles', 3);
+            await render();
+            component.addFiles([file('d.txt'), file('e.txt'), file('f.txt')]);
+            await render();
+            expect(component.items().at(-1)!.error).toBe('Limit of 3 files reached');
+        });
+
+        it('should pick the plural form of the locale and keep the positional placeholder', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.locale.set('pl');
+            config.setTranslation({
+                fileInput: {
+                    addedMessage: '{count, plural, one {Dodano # plik} few {Dodano # pliki} many {Dodano # plików} other {Dodano # pliku}}',
+                    maxFilesError: 'Limite de {0} fichiers atteinte'
+                }
+            });
+            component.addFiles([file('a.txt')]);
+            await render();
+            expect(live()).toContain('Dodano 1 plik');
+            component.addFiles([file('b.txt'), file('c.txt')]);
+            await render();
+            expect(live()).toContain('Dodano 2 pliki');
+            component.addFiles([file('d.txt'), file('e.txt'), file('f.txt'), file('g.txt'), file('h.txt')]);
+            await render();
+            expect(live()).toContain('Dodano 5 plików');
+            fixture.componentRef.setInput('maxFiles', 8);
+            await render();
+            component.addFiles([file('i.txt')]);
+            expect(component.items().at(-1)!.error).toBe('Limite de 8 fichiers atteinte');
+        });
+
+        it('should format the sizes with the locale and the units of the translation', async () => {
+            const config = TestBed.inject(Exhaustive);
+            expect(component.formatSize(1_500_000)).toBe('1.5 MB');
+            config.locale.set('fr');
+            config.setTranslation({ fileSizeTypes: ['o', 'Ko', 'Mo', 'Go', 'To'] });
+            expect(component.formatSize(1_500_000)).toBe('1,5 Mo');
         });
     });
 
