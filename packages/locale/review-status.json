@@ -240,8 +240,8 @@
         "notes": "Complete machine translation with CLDR plural forms; needs a native review."
     },
     "zh-CN": {
-        "status": "translated-needs-native-review",
-        "notes": "Carefully machine-translated (natural UI wording, consistent terminology, CLDR plural forms); needs a native review."
+        "status": "reviewed-by-maintainer",
+        "notes": "Native review by @lb1192176991-lab (#104): consistent filter and sort terms, Monday as first day, natural wording."
     },
     "zh-TW": {
         "status": "translated-needs-native-review",
