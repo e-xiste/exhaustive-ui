@@ -1,12 +1,19 @@
 import { computed, inject, LOCALE_ID, Signal } from '@angular/core';
 import type { Translation } from '@exhaustive-ui/core/api';
 import { Exhaustive } from './exhaustive';
+import { mergeTranslation } from './merge';
 
 /**
  * Values that fill the placeholders of a message: `{0}` takes the first value of an array, `{name}` the `name` property of an object.
  * @group Types
  */
 export type MessageParams = readonly unknown[] | Readonly<Record<string, unknown>>;
+
+/**
+ * A value where every property, at every depth, may be left out.
+ * @group Types
+ */
+export type DeepPartial<T> = T extends readonly unknown[] ? T : T extends object ? { [K in keyof T]?: DeepPartial<T[K]> } : T;
 
 /**
  * The translation of the application as a signal: the English defaults merged with every `translation` given to `provideExhaustive` or `setTranslation`.
@@ -31,29 +38,16 @@ export function injectLocale(own?: () => string | null | undefined): Signal<stri
 
 /**
  * The texts of a component as a signal, in this order of priority: its `labels` input, then the `key` section of the translation of the application, then its English defaults.
+ * Nested groups of texts are merged key by key, and undefined values never hide a text.
  * Must be called in an injection context.
  * @param key - The section of the translation that holds the texts of the component, such as `treemap`.
  * @param defaults - The English texts of the component.
  * @param own - The component's own texts, usually its `labels` input.
  * @group Functions
  */
-export function injectLabels<L extends object>(key: keyof Translation, defaults: L, own?: () => Partial<L> | null | undefined): Signal<L> {
+export function injectLabels<L extends object>(key: keyof Translation, defaults: L, own?: () => DeepPartial<L> | null | undefined): Signal<L> {
     const translation = injectTranslation();
-    return computed(() => ({ ...defaults, ...definedOnly((translation() as Record<string, unknown>)[key as string] as Partial<L> | undefined), ...definedOnly(own?.()) }) as L);
-}
-
-/** Drops the undefined values, so that a partial translation never hides a default. */
-function definedOnly<T extends object>(value: T | null | undefined): Partial<T> {
-    if (!value || typeof value !== 'object') {
-        return {};
-    }
-    const result: Record<string, unknown> = {};
-    for (const [key, entry] of Object.entries(value)) {
-        if (entry !== undefined) {
-            result[key] = entry;
-        }
-    }
-    return result as Partial<T>;
+    return computed(() => mergeTranslation(mergeTranslation(defaults, (translation() as Record<string, unknown>)[key as string]), own?.()));
 }
 
 const pluralRulesCache = new Map<string, Intl.PluralRules>();
