@@ -173,39 +173,42 @@ export interface DashboardGridLabels {
      */
     instructions: string;
     /**
-     * Announced when a tile is picked up. {0} tile, {1} column, {2} row, {3} width, {4} height.
+     * Announced when a tile is picked up: `{label}` (or `{0}`) the tile, `{column}` (`{1}`), `{row}` (`{2}`), `{width}` (`{3}`) in columns and `{height}` (`{4}`) in rows. An ICU message: `{width, plural, one {...} other {...}}` chooses the form for the number, `#` is the number.
+     * @defaultValue 'Picked up {label}, column {column}, row {row}, {width, plural, one {# column} other {# columns}} wide and {height, plural, one {# row} other {# rows}} high'
      */
     pickedUp: string;
     /**
-     * Announced when a picked up tile moves. {0} tile, {1} column, {2} row.
+     * Announced when a picked up tile moves: `{label}` (or `{0}`) the tile, `{column}` (`{1}`), `{row}` (`{2}`).
      */
     moved: string;
     /**
-     * Announced when a picked up tile is resized. {0} tile, {1} width, {2} height.
+     * Announced when a picked up tile is resized: `{label}` (or `{0}`) the tile, `{width}` (`{1}`) in columns and `{height}` (`{2}`) in rows. An ICU message: `{width, plural, one {...} other {...}}` chooses the form for the number, `#` is the number.
+     * @defaultValue 'Resized {label} to {width, plural, one {# column} other {# columns}} wide and {height, plural, one {# row} other {# rows}} high'
      */
     resized: string;
     /**
-     * Announced when a tile is dropped. {0} tile, {1} column, {2} row, {3} width, {4} height.
+     * Announced when a tile is dropped: `{label}` (or `{0}`) the tile, `{column}` (`{1}`), `{row}` (`{2}`), `{width}` (`{3}`) in columns and `{height}` (`{4}`) in rows. An ICU message: `{width, plural, one {...} other {...}}` chooses the form for the number, `#` is the number.
+     * @defaultValue 'Dropped {label} at column {column}, row {row}, {width, plural, one {# column} other {# columns}} wide and {height, plural, one {# row} other {# rows}} high'
      */
     dropped: string;
     /**
-     * Announced when a move is cancelled. {0} tile, {1} column, {2} row.
+     * Announced when a move is cancelled: `{label}` (or `{0}`) the tile, `{column}` (`{1}`), `{row}` (`{2}`).
      */
     cancelled: string;
     /**
-     * Announced when a tile can not move further. {0} tile.
+     * Announced when a tile can not move further: `{label}` (or `{0}`) the tile.
      */
     blocked: string;
     /**
-     * Announced when a tile can not be resized further. {0} tile.
+     * Announced when a tile can not be resized further: `{label}` (or `{0}`) the tile.
      */
     sizeLimit: string;
     /**
-     * Announced when addItem adds a tile. {0} tile, {1} column, {2} row.
+     * Announced when addItem adds a tile: `{label}` (or `{0}`) the tile, `{column}` (`{1}`), `{row}` (`{2}`).
      */
     added: string;
     /**
-     * Announced when removeItem removes a tile. {0} tile.
+     * Announced when removeItem removes a tile: `{label}` (or `{0}`) the tile.
      */
     removed: string;
 }
