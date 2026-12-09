@@ -927,6 +927,43 @@ describe('EmojiPicker', () => {
             await wait(400);
             expect(liveRegion().textContent!.trim()).toBe('6 résultats');
         });
+
+        it('updates live from the translation, under the labels input, over the dataset names', async () => {
+            await create({ data: dataset() });
+            const config = TestBed.inject(Exhaustive);
+            expect(search()!.getAttribute('aria-label')).toBe('Search emojis');
+            config.setTranslation({ emojiPicker: { search: 'Rechercher', grid: 'Émojis', 'smileys-emotion': 'Smileys' } });
+            await settle();
+            expect(search()!.getAttribute('aria-label')).toBe('Rechercher');
+            expect(grid()!.getAttribute('aria-label')).toBe('Émojis');
+            expect(headings()[0].textContent!.trim()).toBe('Smileys');
+            fixture.componentRef.setInput('labels', { search: 'Chercher' });
+            await settle();
+            expect(search()!.getAttribute('aria-label')).toBe('Chercher');
+            expect(grid()!.getAttribute('aria-label')).toBe('Émojis');
+        });
+
+        it('announces the number of results with an ICU plural message', async () => {
+            await create({ data: dataset() });
+            expect(picker.resultsText(1)).toBe('1 emoji found');
+            expect(picker.resultsText(2)).toBe('2 emojis found');
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ emojiPicker: { results: '{count, plural, one {# emoji trouvé} other {# emojis trouvés}}' } });
+            config.locale.set('fr');
+            await settle();
+            expect(picker.resultsText(0)).toBe('0 emoji trouvé');
+            expect(picker.resultsText(1)).toBe('1 emoji trouvé');
+            expect(picker.resultsText(2)).toBe('2 emojis trouvés');
+            fixture.componentRef.setInput('labels', { results: '{count, plural, one {# emotikona} few {# emotikony} many {# emotikon} other {# emotikony}}' });
+            fixture.componentRef.setInput('locale', 'pl');
+            expect(picker.resultsText(1)).toBe('1 emotikona');
+            expect(picker.resultsText(3)).toBe('3 emotikony');
+            expect(picker.resultsText(5)).toBe('5 emotikon');
+            // a text without plural keeps the result text for one emoji
+            fixture.componentRef.setInput('labels', { results: '{0} résultats', result: 'Un résultat' });
+            expect(picker.resultsText(1)).toBe('Un résultat');
+            expect(picker.resultsText(3)).toBe('3 résultats');
+        });
     });
 
     describe('Templates', () => {

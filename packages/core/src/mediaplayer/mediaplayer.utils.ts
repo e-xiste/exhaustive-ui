@@ -1,3 +1,4 @@
+import { formatMessage } from '@exhaustive-ui/core/config';
 import type { MediaPlayerChapter, MediaPlayerLabels } from '@exhaustive-ui/core/types/mediaplayer';
 
 /** Replaces `{0}`, `{1}`... with the arguments. */
@@ -30,7 +31,15 @@ export function formatClock(seconds: number, withHours = false): string {
     return h > 0 || withHours ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
 }
 
-/** Reads a position aloud, `1 minute 5 seconds`, with the texts of the labels and the plural rules of the locale. */
+/** Whether a message is an ICU plural message, such as `{count, plural, one {# hour} other {# hours}}`. */
+export function isPluralMessage(text: string | null | undefined): boolean {
+    return !!text && /,\s*plural\s*,/.test(text);
+}
+
+/**
+ * Reads a position aloud, `1 minute 5 seconds`, with the texts of the labels and the plural rules of the locale.
+ * `hours`, `minutes` and `seconds` are ICU plural messages; texts written before them, a `{0}` text for one (`hour`) and one for several (`hours`), still work.
+ */
 export function spokenTime(seconds: number, labels: Pick<MediaPlayerLabels, 'hour' | 'hours' | 'minute' | 'minutes' | 'second' | 'seconds'>, locale?: string): string {
     const total = isTime(seconds) ? Math.floor(seconds) : 0;
     const h = Math.floor(total / 3600);
@@ -43,7 +52,7 @@ export function spokenTime(seconds: number, labels: Pick<MediaPlayerLabels, 'hou
     } catch {
         rules = new Intl.PluralRules('en');
     }
-    const part = (value: number, one: string, other: string) => formatText(rules!.select(value) === 'one' ? one : other, value);
+    const part = (value: number, one: string | undefined, other: string) => (isPluralMessage(other) ? formatMessage(other, { 0: value, count: value }, locale || 'en') : formatText(rules!.select(value) === 'one' && one ? one : other, value));
     const parts: string[] = [];
 
     if (h) parts.push(part(h, labels.hour, labels.hours));

@@ -22,12 +22,12 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { SharedModule, Translation } from '@exhaustive-ui/core/api';
+import { SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseComponent } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { Button } from '@exhaustive-ui/core/button';
 import { ChevronLeftIcon, ChevronRightIcon } from '@exhaustive-ui/core/icons';
 import { Popover } from '@exhaustive-ui/core/popover';
@@ -54,7 +54,6 @@ import {
     DAY,
     dayDiff,
     dayKey,
-    format,
     isSameDay,
     isValidDate,
     isWeekend,
@@ -89,12 +88,12 @@ export const SCHEDULER_DEFAULT_LABELS: SchedulerLabels = {
     agenda: 'Agenda',
     allDay: 'All day',
     more: '+{0} more',
-    moreAriaLabel: '{0} more events on {1}',
+    moreAriaLabel: '{count, plural, one {# more event} other {# more events}} on {1}',
     earlier: '{0} earlier',
-    earlierAriaLabel: '{0} events before {1} on {2}',
+    earlierAriaLabel: '{count, plural, one {# event} other {# events}} before {1} on {2}',
     later: '{0} later',
-    laterAriaLabel: '{0} events after {1} on {2}',
-    eventCount: '{0} events',
+    laterAriaLabel: '{count, plural, one {# event} other {# events}} after {1} on {2}',
+    eventCount: '{count, plural, one {# event} other {# events}}',
     noEvents: 'No events in this period',
     weekOf: 'Week of {0}',
     moved: '{0} moved to {1}',
@@ -491,7 +490,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
 
     private readonly appLocale = inject(LOCALE_ID);
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation as Translation });
+    private readonly translation = injectTranslation();
 
     constructor() {
         super();
@@ -649,7 +648,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
      */
     readonly showHeader = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
-     * Texts of the component, merged with the defaults. The today text defaults to the today key of the translation configuration.
+     * Texts of the component, merged with the `scheduler` section of the translation and the defaults. The today text then defaults to the today key of the translation configuration.
      * @group Props
      */
     readonly labels = input<Partial<SchedulerLabels> | undefined>();
@@ -770,10 +769,17 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
 
     /******************** Computed ********************/
 
+    /** The labels input over the `scheduler` section of the translation, without defaults. */
+    private readonly ownLabels = injectLabels('scheduler', {} as Partial<SchedulerLabels>, this.labels);
+
+    /** The labels input, then the `scheduler` section of the translation, then the flat `today` key of the translation, then the English defaults. */
     readonly mergedLabels = computed<SchedulerLabels>(() => {
         const translation = this.translation();
-        return { ...SCHEDULER_DEFAULT_LABELS, ...(translation?.today ? { today: translation.today } : {}), ...(this.labels() ?? {}) };
+        return { ...SCHEDULER_DEFAULT_LABELS, ...(translation?.today ? { today: translation.today } : {}), ...this.ownLabels() };
     });
+
+    /** The locale of the plural rules of the messages: the locale input, then the locale of the configuration, then LOCALE_ID. */
+    readonly messageLocale = injectLocale(this.locale);
 
     readonly resolvedLocale = computed(() => this.locale() || this.appLocale || 'en-US');
 
@@ -1138,7 +1144,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     private announceNavigation() {
         const view = this.view();
         const { dayMonthYear } = this.formatters();
-        this.announce(view === 'week' ? format(this.labelOf('weekOf'), dayMonthYear.format(this.days()[0]?.date ?? this.rangeStart())) : this.title());
+        this.announce(view === 'week' ? this.formatLabel('weekOf', dayMonthYear.format(this.days()[0]?.date ?? this.rangeStart())) : this.title());
     }
 
     /******************** Template helpers ********************/
@@ -1147,8 +1153,11 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
         return this.mergedLabels()[key];
     }
 
+    /** Fills a text: `{0}`, `{1}`... take the values, and `{count}` the first one, for the plural messages. */
     formatLabel(key: keyof SchedulerLabels, ...values: (string | number)[]) {
-        return format(this.labelOf(key), ...values);
+        const params: Record<string, unknown> = { count: values[0] };
+        values.forEach((value, index) => (params[index] = value));
+        return formatMessage(this.labelOf(key), params, this.messageLocale());
     }
 
     formatTime(date: Date) {
@@ -1534,7 +1543,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     private emitChange(event: Event | undefined, item: NormalizedEvent, start: Date, end: Date, type: 'move' | 'resize') {
         if (start.getTime() === item.start.getTime() && end.getTime() === item.end.getTime()) return;
         this.onEventChange.emit({ originalEvent: event, event: item.event, start, end, oldStart: item.start, oldEnd: item.end, type });
-        this.announce(format(this.labelOf('moved'), item.event.title, this.describeTime(start, end, item.allDay)));
+        this.announce(this.formatLabel('moved', item.event.title, this.describeTime(start, end, item.allDay)));
         if (event instanceof KeyboardEvent) {
             const id = String(item.event.id);
             afterNextRender(

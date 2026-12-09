@@ -233,7 +233,8 @@ export interface SchedulerEvent {
 }
 
 /**
- * Custom texts of the Scheduler. `{0}` and `{1}` are replaced by values.
+ * Custom texts of the Scheduler. `{0}` and `{1}` are replaced by values. In the texts that take a number of events, `{count}` is that number too, for ICU plural messages such as `{count, plural, one {# event} other {# events}}`.
+ * Also read from the `scheduler` section of the translation configuration.
  * @group Interface
  */
 export interface SchedulerLabels {
@@ -274,11 +275,12 @@ export interface SchedulerLabels {
      */
     allDay: string;
     /**
-     * Text of the button that shows the hidden events of a month cell, `{0}` is the number of hidden events.
+     * Text of the button that shows the hidden events of a month cell, `{0}` and `{count}` are the number of hidden events.
      */
     more: string;
     /**
-     * Accessible label of the "more" button, `{0}` is the number of hidden events and `{1}` the date.
+     * Accessible label of the "more" button, an ICU plural message: `{count}` (or `{0}`) is the number of hidden events and `{1}` the date.
+     * @defaultValue '{count, plural, one {# more event} other {# more events}} on {1}'
      */
     moreAriaLabel: string;
     /**
@@ -286,7 +288,8 @@ export interface SchedulerLabels {
      */
     earlier: string;
     /**
-     * Accessible label of the "earlier" button, `{0}` is the number of events, `{1}` the first time shown and `{2}` the date.
+     * Accessible label of the "earlier" button, an ICU plural message: `{count}` (or `{0}`) is the number of events, `{1}` the first time shown and `{2}` the date.
+     * @defaultValue '{count, plural, one {# event} other {# events}} before {1} on {2}'
      */
     earlierAriaLabel: string;
     /**
@@ -294,11 +297,13 @@ export interface SchedulerLabels {
      */
     later: string;
     /**
-     * Accessible label of the "later" button, `{0}` is the number of events, `{1}` the last time shown and `{2}` the date.
+     * Accessible label of the "later" button, an ICU plural message: `{count}` (or `{0}`) is the number of events, `{1}` the last time shown and `{2}` the date.
+     * @defaultValue '{count, plural, one {# event} other {# events}} after {1} on {2}'
      */
     laterAriaLabel: string;
     /**
-     * Number of events in the accessible label of a month cell, `{0}` is the number.
+     * Number of events in the accessible label of a month cell, an ICU plural message: `{count}` (or `{0}`) is the number.
+     * @defaultValue '{count, plural, one {# event} other {# events}}'
      */
     eventCount: string;
     /**

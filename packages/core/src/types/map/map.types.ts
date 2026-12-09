@@ -163,6 +163,7 @@ export type MapLeafletLoader = () => Promise<unknown>;
 
 /**
  * Texts of the component. `{0}` is replaced by a value.
+ * Also read from the `map` section of the translation configuration.
  * @group Interface
  */
 export interface MapLabels {

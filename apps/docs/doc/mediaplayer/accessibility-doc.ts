@@ -21,8 +21,9 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 A polite live region announces the changes that have no other feedback: playing, paused and ended, a jump made with a shortcut, the volume changed with the arrow keys, muted and unmuted, a new speed, captions on and off, a chapter,
-                and errors. Every text comes from <i>labels</i> or from the <i>mediaPlayer</i> texts of the translation. Captions are displayed by the component, in the language of their track, and the play indicator over the video is hidden from
-                assistive technologies, as are the time tooltip and the loading spinner.
+                and errors. Every text comes from <i>labels</i> or from the <i>mediaPlayer</i> section of the translation, such as
+                <i>provideExhaustive({{ '{' }} translation: {{ '{' }} mediaPlayer: {{ '{' }} play: 'Lire' {{ '}' }} {{ '}' }} {{ '}' }})</i>; the times read aloud use the ICU plural messages <i>hours</i>, <i>minutes</i> and <i>seconds</i>. Captions
+                are displayed by the component, in the language of their track, and the play indicator over the video is hidden from assistive technologies, as are the time tooltip and the loading spinner.
             </p>
             <p>
                 The controls of a playing video fade out without activity but stay in the page: they come back on any pointer move or key press, and stay visible while the keyboard focus is in them, while a menu is open and while a slider is dragged.

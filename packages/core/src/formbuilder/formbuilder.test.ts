@@ -1,5 +1,7 @@
 import { Component, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import type { Translation } from '@exhaustive-ui/core/api';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { FormSchema } from '@exhaustive-ui/core/types/formrenderer';
 import { UIFormBuilder } from './formbuilder';
 import { formBuilderCompact, formBuilderCreateField, formBuilderDuplicate, formBuilderField, formBuilderKeyError, formBuilderMove, formBuilderNormalize, formBuilderRenameReferences, formBuilderUniqueKey } from './formbuilder.utils';
@@ -395,5 +397,74 @@ describe('FormBuilder', () => {
         host.unstyled.set(true);
         await settle(fixture);
         expect(el.querySelector('p-form-builder')?.classList.contains('p-formbuilder')).toBe(false);
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [UIFormBuilder],
+    template: `<p-form-builder [(schema)]="schema" [labels]="labels()" />`
+})
+class LabelsHost {
+    schema = signal<FormSchema>({ version: 1, fields: [{ key: 'when', type: 'date', label: 'When' }] });
+    labels = signal<any>(undefined);
+}
+
+describe('FormBuilder texts', () => {
+    let fixture: ComponentFixture<LabelsHost>;
+    let el: HTMLElement;
+    let config: Exhaustive;
+    let previous: Translation;
+
+    const paletteText = (type: string) => paletteButton(el, type).querySelector('span:last-child')!.textContent!.trim();
+    const panelTitle = () => el.querySelector('.p-formbuilder-palette .p-formbuilder-panel-title')!.textContent!.trim();
+
+    beforeEach(async () => {
+        TestBed.configureTestingModule({ imports: [LabelsHost], providers: [provideZonelessChangeDetection()] });
+        config = TestBed.inject(Exhaustive);
+        previous = config.translation;
+        fixture = TestBed.createComponent(LabelsHost);
+        el = fixture.nativeElement;
+        await settle(fixture);
+    });
+
+    afterEach(() => config.setTranslation(previous));
+
+    it('should keep the English names of the field types by default', () => {
+        expect(panelTitle()).toBe('Fields');
+        expect(paletteText('text')).toBe('Text');
+        expect(paletteText('array')).toBe('Repeatable group');
+    });
+
+    it('should take the formBuilder section of the translation and update it live', async () => {
+        config.setTranslation({ formBuilder: { palette: 'Champs', types: { text: 'Texte' } } } as any);
+        await settle(fixture);
+        expect(panelTitle()).toBe('Champs');
+        expect(paletteText('text')).toBe('Texte');
+        expect(paletteText('email')).toBe('Email');
+
+        config.setTranslation({ formBuilder: { palette: 'Felder' } } as any);
+        await settle(fixture);
+        expect(panelTitle()).toBe('Felder');
+    });
+
+    it('should let the labels input win over the translation, field types included', async () => {
+        config.setTranslation({ formBuilder: { palette: 'Champs', types: { text: 'Texte', email: 'E-mail' } } } as any);
+        fixture.componentInstance.labels.set({ palette: 'Palette', types: { text: 'Texte court' } });
+        await settle(fixture);
+        expect(panelTitle()).toBe('Palette');
+        expect(paletteText('text')).toBe('Texte court');
+        expect(paletteText('email')).toBe('E-mail');
+    });
+
+    it('should let the date format hint be translated', async () => {
+        fieldButtons(el)[0].click();
+        await settle(fixture);
+        const hints = () => Array.from(el.querySelectorAll('.p-formbuilder-properties .p-formfield-hint')).map((hint) => hint.textContent!.trim());
+        expect(hints()).toContain('YYYY-MM-DD');
+        fixture.componentInstance.labels.set({ dateFormatHint: 'AAAA-MM-JJ' });
+        await settle(fixture);
+        expect(hints()).toContain('AAAA-MM-JJ');
+        expect(hints()).not.toContain('YYYY-MM-DD');
     });
 });

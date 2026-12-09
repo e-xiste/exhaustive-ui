@@ -757,19 +757,22 @@ export interface FileManagerLabels {
     loading: string;
     /** Shown in the details pane with no selection. */
     noSelection: string;
-    /** Shown in the details pane with several selected entries; {0} is their number. */
+    /** Shown in the details pane with several selected entries, an ICU plural message; `{count}` (or `{0}`) is their number. */
     multipleSelection: string;
-    /** Number of entries in the status bar, for one entry. */
-    itemCountOne: string;
-    /** Number of entries in the status bar; {0} is their number. */
+    /**
+     * Number of entries in the status bar, for one entry. Only read when `itemCount` is not a plural message.
+     * @deprecated Write `itemCount` as an ICU plural message.
+     */
+    itemCountOne?: string;
+    /** Number of entries in the status bar, an ICU plural message such as `{count, plural, one {# item} other {# items}}`; `{count}` (or `{0}`) is their number. */
     itemCount: string;
-    /** Number of selected entries in the status bar; {0} is their number, {1} their total size. */
+    /** Number of selected entries in the status bar, an ICU plural message; `{count}` (or `{0}`) is their number, `{size}` (or `{1}`) their total size. */
     selectedCount: string;
     /** Header of the delete confirmation. */
     deleteHeader: string;
     /** Message of the delete confirmation for one entry; {0} is its name. */
     deleteMessageOne: string;
-    /** Message of the delete confirmation for several entries; {0} is their number. */
+    /** Message of the delete confirmation for several entries, an ICU plural message; `{count}` (or `{0}`) is their number. */
     deleteMessage: string;
     /** Text of the button that cancels a confirmation. */
     cancel: string;
@@ -783,7 +786,7 @@ export interface FileManagerLabels {
     nameExists: string;
     /** Announced when a folder is opened; {0} is its name, {1} the number of entries as written by itemCount. */
     folderOpened: string;
-    /** Announced when search results are shown; {0} is their number, {1} the query. */
+    /** Announced when search results are shown, an ICU plural message; `{count}` (or `{0}`) is their number, `{query}` (or `{1}`) the query. */
     searchResults: string;
     /** Announced when a folder is created; {0} is its name. */
     created: string;
@@ -791,21 +794,21 @@ export interface FileManagerLabels {
     renamed: string;
     /** Announced after deleting one entry; {0} is its name. */
     deletedOne: string;
-    /** Announced after deleting entries; {0} is their number. */
+    /** Announced after deleting entries, an ICU plural message; `{count}` (or `{0}`) is their number. */
     deleted: string;
     /** Announced after moving one entry; {0} is its name, {1} the folder. */
     movedOne: string;
-    /** Announced after moving entries; {0} is their number, {1} the folder. */
+    /** Announced after moving entries, an ICU plural message; `{count}` (or `{0}`) is their number, `{folder}` (or `{1}`) the folder. */
     moved: string;
     /** Announced after copying one entry; {0} is its name, {1} the folder. */
     copiedOne: string;
-    /** Announced after copying entries; {0} is their number, {1} the folder. */
+    /** Announced after copying entries, an ICU plural message; `{count}` (or `{0}`) is their number, `{folder}` (or `{1}`) the folder. */
     copied: string;
-    /** Announced after a cut; {0} is the number of entries as written by itemCount. */
+    /** Announced after a cut; `{items}` (or `{0}`) is the number of entries as written by itemCount, `{count}` the number, for an ICU plural. */
     cutDone: string;
-    /** Announced after a copy to the clipboard; {0} is the number of entries as written by itemCount. */
+    /** Announced after a copy to the clipboard; `{items}` (or `{0}`) is the number of entries as written by itemCount, `{count}` the number, for an ICU plural. */
     copyDone: string;
-    /** Announced when uploads start; {0} is the number of files, {1} the folder. */
+    /** Announced when uploads start, an ICU plural message; `{count}` (or `{0}`) is the number of files, `{folder}` (or `{1}`) the folder. */
     uploadStarted: string;
     /** Announced at each quarter of an upload; {0} is the file name, {1} the percentage. */
     uploadProgress: string;
@@ -823,4 +826,6 @@ export interface FileManagerLabels {
     operationFailed: string;
     /** Announced when a drop or a paste is not possible, such as a folder into itself. */
     dropNotAllowed: string;
+    /** Status of the clipboard in the status bar; `{action}` (or `{0}`) is the `cut` or `copy` text, `{count}` (or `{1}`) the number of entries. */
+    clipboardStatus: string;
 }

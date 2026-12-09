@@ -33,7 +33,7 @@ export const FORMRENDERER_DEFAULT_LABELS: FormRendererLabels = {
     stepsLabel: 'Steps',
     stepMessage: 'Step {0} of {1}: {2}',
     errorSummaryTitle: 'There is a problem',
-    errorsMessage: '{0} fields need your attention.',
+    errorsMessage: '{count, plural, one {# field needs your attention.} other {# fields need your attention.}}',
     addItem: 'Add {0}',
     removeItem: 'Remove {0}',
     itemLabel: '{1} {0}',

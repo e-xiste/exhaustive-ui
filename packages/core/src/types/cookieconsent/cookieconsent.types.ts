@@ -378,6 +378,8 @@ export interface CookieConsentLabels {
     reopen: string;
     /** Announced when the choices are saved. */
     saved: string;
+    /** Name of a required category that has no label, such as the default category used when `provideCookieConsent` is not called. */
+    necessaryCategory: string;
 }
 
 /**

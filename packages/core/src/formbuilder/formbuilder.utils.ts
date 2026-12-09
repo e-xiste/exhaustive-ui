@@ -97,6 +97,7 @@ export const FORMBUILDER_DEFAULT_LABELS: FormBuilderLabels = {
     redoneMessage: 'Redone',
     importedMessage: 'Schema imported',
     copiedMessage: 'Schema copied',
+    dateFormatHint: 'YYYY-MM-DD',
     types: {
         text: 'Text',
         email: 'Email',

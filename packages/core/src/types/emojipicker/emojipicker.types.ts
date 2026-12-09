@@ -407,10 +407,13 @@ export interface EmojiPickerLabels {
     noData: string;
     /** Text shown when the loader failed. */
     error: string;
-    /** Announced number of results, `{0}` being the number. */
+    /** Announced number of results, an ICU plural message such as `{count, plural, one {# emoji found} other {# emojis found}}`; `{count}` (or `{0}`) is the number. */
     results: string;
-    /** Announced when the search finds one emoji. */
-    result: string;
+    /**
+     * Announced when the search finds one emoji. Only read when `results` is not a plural message.
+     * @deprecated Write `results` as an ICU plural message.
+     */
+    result?: string;
     /** Text of the preview when no emoji is focused or hovered. */
     preview: string;
     /** Name of the frequently used category. */

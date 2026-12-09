@@ -794,6 +794,72 @@ describe('CookieConsent', () => {
                 config.setTranslation(previous);
             }
         });
+        it('updates the texts live when the translation changes after start', async () => {
+            const config = TestBed.inject(Exhaustive);
+            const previous = config.translation;
+
+            try {
+                expect(button('acceptAll').textContent!.trim()).toBe('Accept all');
+                config.setTranslation({ cookieConsent: { acceptAll: 'Accepter', title: 'Cookies' } });
+                await stable();
+                expect(button('acceptAll').textContent!.trim()).toBe('Accepter');
+                expect(el.querySelector('.p-cookieconsent-title')!.textContent!.trim()).toBe('Cookies');
+
+                config.setTranslation({ cookieConsent: { acceptAll: 'Alle akzeptieren' } });
+                await stable();
+                expect(button('acceptAll').textContent!.trim()).toBe('Alle akzeptieren');
+            } finally {
+                config.setTranslation(previous);
+            }
+        });
+
+        it('lets the labels input override every text, the announcement included', async () => {
+            await set(() => host.labels.set({ saved: 'Choix enregistrés.', customize: 'Personnaliser', close: 'Fermer', alwaysActive: 'Toujours actif', save: 'Enregistrer' }));
+            button('customize').click();
+            await stable();
+
+            expect(preferences()!.querySelector('.p-cookieconsent-close-button')!.getAttribute('aria-label')).toBe('Fermer');
+            expect(preferences()!.querySelector('.p-cookieconsent-category-required')!.textContent!.trim()).toBe('Toujours actif');
+            button('save', preferences()!).click();
+            await stable();
+            expect(el.querySelector('[aria-live="polite"]')!.textContent).toContain('Choix enregistrés.');
+        });
+    });
+
+    describe('Default category', () => {
+        @Component({ standalone: true, imports: [CookieConsent], template: `<p-cookie-consent [inline]="true" [labels]="labels()" />` })
+        class DefaultHost {
+            labels = signal<any>(undefined);
+        }
+
+        it('names the default required category with the necessaryCategory text', async () => {
+            TestBed.resetTestingModule();
+            TestBed.configureTestingModule({ imports: [DefaultHost], providers: [provideZonelessChangeDetection()] });
+            const f = TestBed.createComponent(DefaultHost);
+            const root = f.nativeElement as HTMLElement;
+            const config = TestBed.inject(Exhaustive);
+            const previous = config.translation;
+
+            document.body.appendChild(root);
+            try {
+                await f.whenStable();
+                TestBed.inject(CookieConsentService).showPreferences();
+                await f.whenStable();
+                const label = () => root.querySelector('[data-category="necessary"] [id$="_label"]')!.textContent!.trim();
+
+                expect(label()).toBe('Strictly necessary');
+                config.setTranslation({ cookieConsent: { necessaryCategory: 'Strictement nécessaires' } });
+                await f.whenStable();
+                expect(label()).toBe('Strictement nécessaires');
+                f.componentInstance.labels.set({ necessaryCategory: 'Unbedingt erforderlich' });
+                await f.whenStable();
+                expect(label()).toBe('Unbedingt erforderlich');
+            } finally {
+                config.setTranslation(previous);
+                root.remove();
+                clearCookie(COOKIE_CONSENT_DEFAULT_KEY);
+            }
+        });
     });
 
     describe('Templates, pass-through and unstyled', () => {

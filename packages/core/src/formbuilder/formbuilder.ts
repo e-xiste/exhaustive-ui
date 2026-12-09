@@ -1,12 +1,12 @@
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, model, NgModule, numberAttribute, output, signal, ViewEncapsulation } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Button } from '@exhaustive-ui/core/button';
+import { injectLabels } from '@exhaustive-ui/core/config';
 import { FilterBuilder, filterBuilderEmpty } from '@exhaustive-ui/core/filterbuilder';
 import { UIFormField } from '@exhaustive-ui/core/formfield';
 import { FORM_SCHEMA_VERSION, FormRenderer, formSchemaConditionFields, formSchemaHasOptions, formSchemaIsContainer, formSchemaOptions, formSchemaOptionsSource, formSchemaValidate } from '@exhaustive-ui/core/formrenderer';
@@ -496,10 +496,10 @@ const COUNT_TYPES = new Set(['multiselect', 'file', 'array']);
                                     </p-form-field>
                                 }
                                 @if (field.type === 'date' || field.type === 'daterange') {
-                                    <p-form-field [label]="labels.minimumProp" hint="YYYY-MM-DD">
+                                    <p-form-field [label]="labels.minimumProp" [hint]="labels.dateFormatHint">
                                         <input pInputText [fluid]="true" [ngModel]="field.minimum ?? ''" (ngModelChange)="updateField({ minimum: $event || undefined }, 'minimum')" />
                                     </p-form-field>
-                                    <p-form-field [label]="labels.maximumProp" hint="YYYY-MM-DD">
+                                    <p-form-field [label]="labels.maximumProp" [hint]="labels.dateFormatHint">
                                         <input pInputText [fluid]="true" [ngModel]="field.maximum ?? ''" (ngModelChange)="updateField({ maximum: $event || undefined }, 'maximum')" />
                                     </p-form-field>
                                 }
@@ -668,8 +668,6 @@ export class UIFormBuilder extends BaseComponent<FormBuilderPassThrough> {
 
     _componentStyle = inject(FormBuilderStyle);
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
-
     private resizeObserver?: ResizeObserver;
 
     constructor() {
@@ -826,11 +824,8 @@ export class UIFormBuilder extends BaseComponent<FormBuilderPassThrough> {
 
     readonly noEnter = () => false;
 
-    readonly mergedLabels = computed<FormBuilderLabels>(() => {
-        const translated = (this.translation() as any)?.formBuilder ?? {};
-        const own = this.labels() ?? {};
-        return { ...FORMBUILDER_DEFAULT_LABELS, ...translated, ...own, types: { ...FORMBUILDER_DEFAULT_LABELS.types, ...(translated.types ?? {}), ...(own.types ?? {}) } };
-    });
+    /** Texts in use: the `labels` input, then the `formBuilder` section of the translation, then the English defaults, the names of the field `types` merged key by key. */
+    readonly mergedLabels = injectLabels<FormBuilderLabels>('formBuilder', FORMBUILDER_DEFAULT_LABELS, this.labels);
 
     /** The schema with steps and sections. */
     readonly doc = computed(() => formBuilderNormalize(this.schema()));

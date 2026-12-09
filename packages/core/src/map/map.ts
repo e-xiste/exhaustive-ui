@@ -23,10 +23,10 @@ import {
     ViewContainerRef,
     ViewEncapsulation
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { injectLabels, injectTranslation } from '@exhaustive-ui/core/config';
 import type {
     MapBounds,
     MapClickEvent,
@@ -355,7 +355,7 @@ export class UIMap extends BaseComponent<MapPassThrough> {
      */
     readonly ariaLabelledBy = input<string | null | undefined>();
     /**
-     * Texts of the component, merged with the defaults.
+     * Texts of the component, merged with the `map` section of the translation, the zoomIn, zoomOut and close aria texts and the defaults.
      * @group Props
      */
     readonly labels = input<Partial<MapLabels> | null | undefined>();
@@ -448,8 +448,12 @@ export class UIMap extends BaseComponent<MapPassThrough> {
 
     readonly listId = `${this.uid}_list`;
 
-    readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    /** The labels input over the `map` section of the translation, without defaults. */
+    private readonly ownLabels = injectLabels('map', {} as Partial<MapLabels>, this.labels);
 
+    readonly translation = injectTranslation();
+
+    /** The texts of the map: labels input, then the `map` section of the translation, then the legacy flat aria texts, then English. */
     readonly mergedLabels = computed<MapLabels>(() => {
         const aria = (this.translation()?.aria ?? {}) as Record<string, string | undefined>;
         return {
@@ -457,7 +461,7 @@ export class UIMap extends BaseComponent<MapPassThrough> {
             ...(aria['zoomIn'] ? { zoomIn: aria['zoomIn'] } : {}),
             ...(aria['zoomOut'] ? { zoomOut: aria['zoomOut'] } : {}),
             ...(aria['close'] ? { closePopup: aria['close'] } : {}),
-            ...(this.labels() ?? {})
+            ...this.ownLabels()
         };
     });
 

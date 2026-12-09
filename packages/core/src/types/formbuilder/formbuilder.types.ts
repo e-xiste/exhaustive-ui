@@ -370,6 +370,8 @@ export interface FormBuilderLabels {
     importedMessage: string;
     /** Announcement of a copy. */
     copiedMessage: string;
-    /** Labels of the field types, by type. */
+    /** Hint of the minimum and maximum of a date field, the format of the dates of the schema. */
+    dateFormatHint: string;
+    /** Labels of the field types, by type. Their English defaults are in `FORMBUILDER_DEFAULT_LABELS.types`. */
     types: Record<string, string>;
 }

@@ -427,18 +427,30 @@ export interface MediaPlayerLabels {
     timeOf: string;
     /** Value text of the seek slider before the duration is known. */
     unknownDuration: string;
-    /** One hour, `{0}` is 1. */
-    hour: string;
-    /** Several hours, `{0}` is the number. */
+    /**
+     * A number of hours, as an ICU plural message: `{count}` (or `{0}`) is the number, such as `{count, plural, one {# hour} other {# hours}}`.
+     * A text without plural, such as `{0} hours`, is still read for several hours, with `hour` for one.
+     */
     hours: string;
-    /** One minute, `{0}` is 1. */
-    minute: string;
-    /** Several minutes, `{0}` is the number. */
+    /** A number of minutes, as an ICU plural message: `{count}` (or `{0}`) is the number, such as `{count, plural, one {# minute} other {# minutes}}`. */
     minutes: string;
-    /** One second, `{0}` is 1. */
-    second: string;
-    /** Several seconds, `{0}` is the number. */
+    /** A number of seconds, as an ICU plural message: `{count}` (or `{0}`) is the number, such as `{count, plural, one {# second} other {# seconds}}`. */
     seconds: string;
+    /**
+     * One hour, `{0}` is 1. Only read when `hours` is not a plural message.
+     * @deprecated Write `hours` as an ICU plural message.
+     */
+    hour?: string;
+    /**
+     * One minute, `{0}` is 1. Only read when `minutes` is not a plural message.
+     * @deprecated Write `minutes` as an ICU plural message.
+     */
+    minute?: string;
+    /**
+     * One second, `{0}` is 1. Only read when `seconds` is not a plural message.
+     * @deprecated Write `seconds` as an ICU plural message.
+     */
+    second?: string;
     /** Name of the speed menu button, `{0}` is the current speed. */
     playbackSpeed: string;
     /** Name of the normal speed in the speed menu. */
@@ -477,6 +489,8 @@ export interface MediaPlayerLabels {
     seeked: string;
     /** Message when the media cannot be loaded or played. */
     error: string;
+    /** Message of the `onError` event when none of the sources could be played. */
+    noSource: string;
 }
 
 /**
