@@ -20,6 +20,10 @@
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
+    "bn": [
+        "formBuilder.dateFormatHint",
+        "formBuilder.json"
+    ],
     "bs": [
         "aria.filterLabel",
         "commandPalette.escapeKey",
@@ -33,6 +37,46 @@
         "jsonViewer.tree",
         "richTextEditor.link",
         "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
+    "ca": [
+        "aria.toggleOff",
+        "diagram.node",
+        "diagram.zoomLevel",
+        "diffViewer.original",
+        "editor.normal",
+        "emojiPicker.component",
+        "emojiPicker.grid",
+        "filterBuilder.no",
+        "formBuilder.json",
+        "formBuilder.types.color",
+        "formBuilder.types.text",
+        "imageCropper.zoom",
+        "imageEditor.color",
+        "imageEditor.contrast",
+        "imageEditor.cropOriginal",
+        "imageEditor.defaultText",
+        "imageEditor.rect",
+        "imageEditor.text",
+        "imageEditor.textContent",
+        "imageEditor.zoomLevel",
+        "jsonViewer.circular",
+        "jsonViewer.tree",
+        "mediaPlayer.normalSpeed",
+        "pdfViewer.zoom",
+        "pdfViewer.zoomAnnouncement",
+        "phoneInput.noCountry",
+        "reject",
+        "richTextEditor.linkUrl",
+        "scheduler.agenda",
+        "smartPasteButton.no",
+        "stampDesigner.text"
+    ],
+    "ckb": [
+        "formBuilder.dateFormatHint",
+        "formBuilder.json",
+        "jsonViewer.tree",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
@@ -52,6 +96,52 @@
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
         "stampDesigner.text"
+    ],
+    "da": [
+        "aria.navigation",
+        "chat.send",
+        "chat.system",
+        "commandPalette.escapeKey",
+        "diagram.diagram",
+        "diagram.node",
+        "diffViewer.original",
+        "editor.normal",
+        "editor.serif",
+        "fileInput.download",
+        "fileManager.download",
+        "fileManager.type",
+        "fileManager.upload",
+        "filterBuilder.operatorPlaceholder",
+        "formBuilder.design",
+        "formBuilder.json",
+        "formBuilder.minimumProp",
+        "formBuilder.paneLabel",
+        "formBuilder.typeProp",
+        "imageEditor.cropOriginal",
+        "imageEditor.download",
+        "imageEditor.ellipse",
+        "imageEditor.fontSansSerif",
+        "imageEditor.fontSerif",
+        "imageEditor.pen",
+        "imageEditor.sepia",
+        "inlineAiAssist.stop",
+        "jsonViewer.tree",
+        "mediaPlayer.download",
+        "mediaPlayer.normalSpeed",
+        "mediaPlayer.pause",
+        "mediaPlayer.seeked",
+        "pdfViewer.download",
+        "pdfViewer.zoom",
+        "richTextEditor.link",
+        "richTextEditor.linkUrl",
+        "smartPasteButton.stop",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey",
+        "stampDesigner.fontSans",
+        "stampDesigner.fontSerif",
+        "stampDesigner.oval",
+        "stampDesigner.rotation",
+        "upload"
     ],
     "de": [
         "aria.navigation",
@@ -161,6 +251,14 @@
         "stampDesigner.oval",
         "stampDesigner.text"
     ],
+    "el": [
+        "formBuilder.json",
+        "formBuilder.types.email",
+        "jsonViewer.tree",
+        "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
     "es": [
         "aria.toggleOff",
         "diffViewer.original",
@@ -180,6 +278,16 @@
         "richTextEditor.linkUrl",
         "scheduler.agenda",
         "smartPasteButton.no"
+    ],
+    "et": [
+        "formBuilder.json",
+        "imageEditor.filterApplied",
+        "jsonViewer.tree",
+        "richTextEditor.boldGlyph",
+        "richTextEditor.italicGlyph",
+        "richTextEditor.link",
+        "richTextEditor.strikeGlyph",
+        "richTextEditor.underlineGlyph"
     ],
     "fi": [
         "formBuilder.json",
@@ -235,9 +343,42 @@
         "stampDesigner.rotation",
         "stampDesigner.violet"
     ],
+    "gl": [
+        "editor.normal",
+        "emojiPicker.grid",
+        "formBuilder.json",
+        "formBuilder.paneLabel",
+        "imageEditor.sepia",
+        "jsonViewer.circular",
+        "jsonViewer.tree",
+        "mediaPlayer.normalSpeed",
+        "mediaPlayer.volume",
+        "pdfViewer.zoom",
+        "phoneInput.noCountry",
+        "richTextEditor.linkUrl"
+    ],
+    "he": [
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "phoneInput.noCountry",
+        "richTextEditor.boldGlyph",
+        "richTextEditor.italicGlyph",
+        "richTextEditor.strikeGlyph",
+        "richTextEditor.underlineGlyph",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
     "hi": [
         "formBuilder.dateFormatHint",
-        "formBuilder.json"
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "richTextEditor.boldGlyph",
+        "richTextEditor.italicGlyph",
+        "richTextEditor.linkUrl",
+        "richTextEditor.strikeGlyph",
+        "richTextEditor.underlineGlyph",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
     ],
     "hr": [
         "aria.font",
@@ -251,12 +392,62 @@
         "smartTextarea.tabKey",
         "stampDesigner.font"
     ],
+    "ht": [
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "richTextEditor.linkUrl",
+        "stampDesigner.oval"
+    ],
     "hu": [
         "diagram.diagram",
         "formBuilder.json",
         "formBuilder.maximumProp",
         "formBuilder.minimumProp",
         "formBuilder.paneLabel",
+        "jsonViewer.tree",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
+    "id": [
+        "aria.filterLabel",
+        "aria.font",
+        "aria.slide",
+        "chat.edit",
+        "commandPalette.escapeKey",
+        "diagram.diagram",
+        "editor.font",
+        "editor.monospace",
+        "editor.normal",
+        "editor.sansSerif",
+        "editor.serif",
+        "fileManager.folder",
+        "filterBuilder.operatorPlaceholder",
+        "formBuilder.json",
+        "formBuilder.labelProp",
+        "formBuilder.minimumProp",
+        "formBuilder.paneLabel",
+        "formBuilder.types.email",
+        "imageEditor.filterApplied",
+        "imageEditor.font",
+        "imageEditor.fontMonospace",
+        "imageEditor.fontSansSerif",
+        "imageEditor.fontSerif",
+        "imageEditor.sepia",
+        "jsonViewer.tree",
+        "mediaPlayer.normalSpeed",
+        "mediaPlayer.volume",
+        "richTextEditor.linkUrl",
+        "scheduler.agenda",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey",
+        "stampDesigner.font",
+        "stampDesigner.fontSans",
+        "stampDesigner.fontSerif",
+        "stampDesigner.oval"
+    ],
+    "is": [
+        "commandPalette.escapeKey",
+        "formBuilder.json",
         "jsonViewer.tree",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
@@ -297,11 +488,21 @@
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
+    "km": [
+        "formBuilder.json"
+    ],
     "ko": [
         "formBuilder.dateFormatHint",
         "formBuilder.json",
         "jsonViewer.tree",
         "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
+    "ku": [
+        "formBuilder.dateFormatHint",
+        "formBuilder.json",
+        "jsonViewer.tree",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
@@ -315,6 +516,12 @@
         "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
+    ],
+    "lt": [
+        "formBuilder.json"
+    ],
+    "lv": [
+        "formBuilder.json"
     ],
     "nb-NO": [
         "chat.send",
@@ -447,6 +654,36 @@
         "smartTextarea.tabKey",
         "stampDesigner.oval"
     ],
+    "ro": [
+        "aria.font",
+        "diagram.zoomLevel",
+        "diffViewer.original",
+        "editor.font",
+        "editor.normal",
+        "filterBuilder.operatorPlaceholder",
+        "formBuilder.json",
+        "formBuilder.types.text",
+        "imageCropper.zoom",
+        "imageEditor.contrast",
+        "imageEditor.cropOriginal",
+        "imageEditor.defaultText",
+        "imageEditor.filterDramatic",
+        "imageEditor.font",
+        "imageEditor.sepia",
+        "imageEditor.text",
+        "imageEditor.textContent",
+        "imageEditor.zoomLevel",
+        "jsonViewer.tree",
+        "pdfViewer.zoom",
+        "pdfViewer.zoomAnnouncement",
+        "richTextEditor.link",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey",
+        "stampDesigner.font",
+        "stampDesigner.separator",
+        "stampDesigner.text",
+        "stampDesigner.violet"
+    ],
     "ru": [
         "formBuilder.json",
         "jsonViewer.tree",
@@ -494,6 +731,39 @@
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
+    "sv": [
+        "chat.system",
+        "commandPalette.escapeKey",
+        "diagram.diagram",
+        "editor.normal",
+        "editor.serif",
+        "filterBuilder.operatorPlaceholder",
+        "formBuilder.design",
+        "formBuilder.json",
+        "formBuilder.maximumProp",
+        "formBuilder.minimumProp",
+        "formBuilder.paneLabel",
+        "formBuilder.types.text",
+        "imageEditor.defaultText",
+        "imageEditor.fontSansSerif",
+        "imageEditor.fontSerif",
+        "imageEditor.sepia",
+        "imageEditor.text",
+        "imageEditor.textContent",
+        "jsonViewer.tree",
+        "mediaPlayer.normalSpeed",
+        "mediaPlayer.seeked",
+        "pdfViewer.zoom",
+        "richTextEditor.linkUrl",
+        "stampDesigner.fontSans",
+        "stampDesigner.fontSerif",
+        "stampDesigner.oval",
+        "stampDesigner.rotation",
+        "stampDesigner.text"
+    ],
+    "th": [
+        "formBuilder.json"
+    ],
     "tr": [
         "commandPalette.escapeKey",
         "editor.normal",
@@ -510,6 +780,32 @@
         "formBuilder.json",
         "jsonViewer.tree",
         "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
+    "uz": [
+        "filterBuilder.operatorPlaceholder",
+        "formBuilder.json",
+        "formBuilder.paneLabel",
+        "jsonViewer.tree",
+        "richTextEditor.boldGlyph",
+        "richTextEditor.italicGlyph",
+        "richTextEditor.linkUrl",
+        "richTextEditor.strikeGlyph",
+        "richTextEditor.underlineGlyph",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey",
+        "stampDesigner.oval"
+    ],
+    "vi": [
+        "formBuilder.json",
+        "formBuilder.types.email",
+        "jsonViewer.tree",
+        "richTextEditor.boldGlyph",
+        "richTextEditor.italicGlyph",
+        "richTextEditor.linkUrl",
+        "richTextEditor.strikeGlyph",
+        "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
