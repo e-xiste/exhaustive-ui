@@ -205,6 +205,14 @@ provideExhaustive({
 })
 ```
 
+## Coverage
+
+Every locale of `@exhaustive-ui/locale` translates all the texts of the components: the English source, `en.json`, is generated from the defaults of the code, and a test fails as soon as a locale misses a key, changes a
+placeholder or lacks a plural form of its language. The review status tells which translations a native speaker has checked.
+
+Native speakers are welcome to review a language: open a pull request on the
+[locale package](https://github.com/e-xiste/exhaustive-ui/tree/main/packages/locale) with your corrections, and you will be credited in the changelog.
+
 ## API
 
 ### Locale Options
