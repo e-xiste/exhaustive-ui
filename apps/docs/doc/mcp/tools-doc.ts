@@ -38,7 +38,7 @@ import { Component } from '@angular/core';
                         </tr>
                         <tr>
                             <td><i>get_guide</i></td>
-                            <td>Reads a guide by name or route (installation, configuration, styled mode, Tailwind CSS, accessibility...), whole or one section.</td>
+                            <td>Reads a guide by name or route (installation, configuration, styled mode, Tailwind CSS, accessibility, internationalization...), whole or one section.</td>
                         </tr>
                         <tr>
                             <td><i>get_setup</i></td>

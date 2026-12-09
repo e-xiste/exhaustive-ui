@@ -61,6 +61,7 @@ export function app(): express.Express {
         'llms',
         'accessibility',
         'animations',
+        'i18n',
         'rtl',
         'primeflex',
         'philosophy',

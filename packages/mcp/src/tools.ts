@@ -99,7 +99,7 @@ export const getComponentInput = {
 };
 
 export const getGuideInput = {
-    guide: z.string().min(1).describe('Guide name or route: "installation", "configuration", "theming/styled", "tailwind", "guides/accessibility"...'),
+    guide: z.string().min(1).describe('Guide name or route: "installation", "configuration", "theming/styled", "tailwind", "guides/accessibility", "guides/i18n"...'),
     section: z.string().optional().describe('Section id or label to focus on.'),
     detail: z.enum(['compact', 'full']).default('compact').describe('"full" also returns the complete Markdown document.')
 };
