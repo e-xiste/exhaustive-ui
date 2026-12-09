@@ -1,7 +1,7 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
 import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import { InfiniteScroll } from '@exhaustive-ui/core/infinitescroll';
@@ -1010,5 +1010,26 @@ describe('Chat dates and time zones', () => {
 
     it('shows the time in UTC with the native adapter in UTC', async () => {
         expect(await timeOf([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })], '2026-12-09T23:00:00Z')).toEqual({ text: '2026-12-09 23:00', datetime: '2026-12-09T23:00:00.000Z' });
+    });
+});
+
+describe('Chat - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [Chat], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(Chat);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('formats the sizes of the attachments with the units of the locale outside English', () => {
+        const chat = create([provideExhaustive({ locale: 'fr-FR' })]).componentInstance;
+        expect(chat.sizeOf(1536 * 1024)).toMatch(/^1,5[\s\u00a0\u202f]?Mo$/);
+    });
+
+    it('keeps the English output and the units of a translation that sets fileSizeTypes', () => {
+        expect(create().componentInstance.sizeOf(1536 * 1024)).toBe('1.5 MB');
+        const chat = create([provideExhaustive({ locale: 'fr-FR', translation: { fileSizeTypes: ['o', 'Ko', 'Mo', 'Go', 'To'] } })]).componentInstance;
+        expect(chat.sizeOf(1536 * 1024)).toBe('1.5 Mo');
     });
 });

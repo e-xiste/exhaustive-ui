@@ -12,7 +12,7 @@ import { PaginatorState } from '@exhaustive-ui/core/types/paginator';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { PrimeTemplate } from '@exhaustive-ui/core/api';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 // Test component for basic paginator functionality
 @Component({
     changeDetection: ChangeDetectionStrategy.Eager,
@@ -1656,5 +1656,22 @@ describe('Paginator translation', () => {
         fixture.componentRef.setInput('totalRecords', 22);
         await fixture.whenStable();
         expect(report(fixture)).toBe('22 rekordy');
+    });
+});
+
+describe('Paginator - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [Paginator], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(Paginator);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('writes the page numbers with the digits of the locale of provideExhaustive', () => {
+        const fixture = create([provideExhaustive({ locale: 'ar-EG' })], { totalRecords: 100, rows: 10 });
+        expect(fixture.componentInstance.getLocalization(5)).toBe('٥');
+        fixture.componentRef.setInput('locale', 'en-US');
+        expect(fixture.componentInstance.getLocalization(5)).toBe('5');
     });
 });

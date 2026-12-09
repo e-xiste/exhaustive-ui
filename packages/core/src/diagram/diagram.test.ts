@@ -1,6 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import type { DiagramConnectEvent, DiagramConnection, DiagramEdge, DiagramEdgesChangeEvent, DiagramNode, DiagramNodesChangeEvent, DiagramSelectionChangeEvent, DiagramViewport } from '@exhaustive-ui/core/types/diagram';
 import { Diagram, DiagramHandle, DiagramNodeTemplate } from './diagram';
 import { getDiagramEdgePath, layoutDiagram } from './diagram-layout';
@@ -1288,5 +1288,25 @@ describe('Diagram', () => {
             expect(node.style.transform).toBe('translate(300px, 0px)');
             expect(host.querySelectorAll('g[data-p-edge-id]').length).toBe(1);
         });
+    });
+});
+
+describe('Diagram - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [Diagram], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(Diagram);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('joins the names of the deleted nodes the way the locale does', () => {
+        const french = create([provideExhaustive({ locale: 'fr-FR' })], { nodes: graph() }).componentInstance;
+        french.deleteElements(['a', 'b', 'c']);
+        expect(french.announcement()).toBe('Deleted Order received, Check stock et Ship');
+
+        const english = create([], { nodes: graph() }).componentInstance;
+        english.deleteElements(['a', 'b', 'c']);
+        expect(english.announcement()).toBe('Deleted Order received, Check stock, Ship');
     });
 });

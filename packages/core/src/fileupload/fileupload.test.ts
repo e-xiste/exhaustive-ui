@@ -5,7 +5,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
 import { MessageService } from '@exhaustive-ui/core/api';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import { BehaviorSubject, delay, of, timer } from 'rxjs';
 import { FileUpload } from './fileupload';
 
@@ -3416,5 +3416,27 @@ describe('FileUpload translation', () => {
         expect(fixture.componentInstance.uploadProgressLabel()).toBe('Upload Progress');
         TestBed.inject(Exhaustive).setTranslation({ aria: { uploadProgress: 'Progression du transfert' } });
         expect(fixture.componentInstance.uploadProgressLabel()).toBe('Progression du transfert');
+    });
+});
+
+describe('FileUpload - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [FileUpload], providers: [provideZonelessChangeDetection(), provideHttpClient(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(FileUpload);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('formats the sizes with the units of the locale outside English', () => {
+        const upload = create([provideExhaustive({ locale: 'fr-FR' })]).componentInstance;
+        expect(upload.formatSize(1536 * 1024)).toMatch(/^1,5[\s\u00a0\u202f]?Mo$/);
+        expect(upload.formatSize(0)).toMatch(/^0[\s\u00a0\u202f]?o$/);
+    });
+
+    it('keeps the English output and the units of a translation that sets fileSizeTypes', () => {
+        expect(create().componentInstance.formatSize(1536)).toBe('1.500 KB');
+        const upload = create([provideExhaustive({ locale: 'fr-FR', translation: { fileSizeTypes: ['o', 'Ko', 'Mo', 'Go', 'To'] } })]).componentInstance;
+        expect(upload.formatSize(1536)).toBe('1.500 Ko');
     });
 });

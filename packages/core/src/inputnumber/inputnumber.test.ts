@@ -2295,3 +2295,20 @@ describe('IconData icons', () => {
         expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
     });
 });
+
+describe('InputNumber - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [InputNumber], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(InputNumber);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('formats with the locale of provideExhaustive when it has no locale of its own', () => {
+        const fixture = create([provideExhaustive({ locale: 'de' })], { minFractionDigits: 1 });
+        expect(fixture.componentInstance.formatValue(1234.5)).toBe('1.234,5');
+        fixture.componentRef.setInput('locale', 'en-US');
+        expect(fixture.componentInstance.formatValue(1234.5)).toBe('1,234.5');
+    });
+});
