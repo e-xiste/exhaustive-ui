@@ -38,6 +38,18 @@ export function injectLocale(own?: () => string | null | undefined): Signal<stri
 }
 
 /**
+ * The locale of the number formatters of components that always followed the browser, as a signal: the component's own `locale`, then the `locale` of `provideExhaustive`,
+ * then undefined, so that `Intl` takes the locale of the browser. Unlike {@link injectLocale}, it never falls back on the `LOCALE_ID` of the application.
+ * Must be called in an injection context.
+ * @param own - The component's own locale, usually its `locale` input.
+ * @group Functions
+ */
+export function injectFormatLocale(own?: () => string | null | undefined): Signal<string | undefined> {
+    const config = inject(Exhaustive);
+    return computed(() => own?.() || config.locale() || undefined);
+}
+
+/**
  * The matcher of the typeahead and of the text filters of a component, as a signal: case insensitive with the case rules of the locale (see {@link injectLocale}),
  * accents ignored when `provideExhaustive({ filterIgnoreAccents: true })` is set.
  * Must be called in an injection context.

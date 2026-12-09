@@ -1,4 +1,4 @@
-import { Component, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
+import { Component, LOCALE_ID, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
@@ -1041,6 +1041,12 @@ describe('FileManager - locale (i18n)', () => {
         expect(create([], { locale: 'en-GB' }).componentInstance.formatSize(1536 * 1024)).toBe('1.5 MB');
         const units = create([provideExhaustive({ locale: 'fr-FR', translation: { fileSizeTypes: ['o', 'Ko', 'Mo', 'Go', 'To'] } })]).componentInstance;
         expect(units.formatSize(1536 * 1024)).toBe('1,5 Mo');
+    });
+
+    it('formats the numbers with the locale of the browser when none is configured, whatever the LOCALE_ID', () => {
+        const manager = create([{ provide: LOCALE_ID, useValue: 'de' }]).componentInstance;
+        expect((manager as any).numberLocale()).toBeUndefined();
+        expect(manager.detailValue({ label: 'Count', value: 1234.5 } as never)).toBe(new Intl.NumberFormat(undefined).format(1234.5));
     });
 
     it('sorts the names with the collation of the locale', () => {

@@ -1,5 +1,5 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, provideZonelessChangeDetection, viewChild } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { FormControl, FormGroup, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -1673,5 +1673,11 @@ describe('Paginator - locale (i18n)', () => {
         expect(fixture.componentInstance.getLocalization(5)).toBe('٥');
         fixture.componentRef.setInput('locale', 'en-US');
         expect(fixture.componentInstance.getLocalization(5)).toBe('5');
+    });
+
+    it('takes the digits of the browser when no locale is configured, whatever the LOCALE_ID', () => {
+        const fixture = create([{ provide: LOCALE_ID, useValue: 'ar-EG' }], { totalRecords: 100, rows: 10 });
+        expect((fixture.componentInstance as any).$numberLocale()).toBeUndefined();
+        expect(fixture.componentInstance.getLocalization(5)).toBe(new Intl.NumberFormat(undefined, { useGrouping: false }).format(5));
     });
 });

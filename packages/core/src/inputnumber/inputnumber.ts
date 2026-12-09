@@ -34,7 +34,7 @@ import { Nullable } from '@exhaustive-ui/core/ts-helpers';
 import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import type { InputNumberInputEvent, InputNumberPassThrough } from '@exhaustive-ui/core/types/inputnumber';
 import { InputNumberStyle } from './style/inputnumberstyle';
-import { injectLocale } from '@exhaustive-ui/core/config';
+import { injectFormatLocale } from '@exhaustive-ui/core/config';
 
 const INPUTNUMBER_INSTANCE = new InjectionToken<InputNumber>('INPUTNUMBER_INSTANCE');
 
@@ -349,8 +349,8 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
      */
     locale = input<string | undefined>();
 
-    /** Locale of the format: `locale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
-    protected readonly $locale = injectLocale(this.locale);
+    /** Locale of the format: `locale`, then the `locale` of `provideExhaustive`, then the locale of the browser. */
+    protected readonly $locale = injectFormatLocale(this.locale);
     /**
      * The locale matching algorithm to use. Possible values are "lookup" and "best fit"; the default is "best fit". See Locale Negotiation for details.
      * @group Props

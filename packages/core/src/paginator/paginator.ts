@@ -23,7 +23,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Aria, PrimeTemplate, SelectItem, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
-import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
+import { formatMessage, injectFormatLocale, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Select, SelectChangeEvent } from '@exhaustive-ui/core/select';
 import { AngleDoubleLeftIcon, AngleDoubleRightIcon, AngleLeftIcon, AngleRightIcon } from '@exhaustive-ui/core/icons';
@@ -459,7 +459,10 @@ export class Paginator extends BaseComponent<PaginatorPassThrough> {
 
     translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
 
-    protected readonly $locale = injectLocale(this.locale);
+    protected readonly $locale = injectLocale();
+
+    /** Locale of the digits: `locale`, then the `locale` of `provideExhaustive`, then the locale of the browser. */
+    protected readonly $numberLocale = injectFormatLocale(this.locale);
 
     getAriaLabel(labelType: keyof Aria): string | undefined {
         const aria = this.translation().aria;
@@ -472,7 +475,7 @@ export class Paginator extends BaseComponent<PaginatorPassThrough> {
     }
 
     getLocalization(digit: number): string {
-        const numerals = [...new Intl.NumberFormat(this.$locale(), { useGrouping: false }).format(9876543210)].reverse();
+        const numerals = [...new Intl.NumberFormat(this.$numberLocale(), { useGrouping: false }).format(9876543210)].reverse();
         const index = new Map(numerals.map((d, i) => [i, d]));
         if (digit > 9) {
             const numbers = String(digit).split('');

@@ -28,7 +28,7 @@ import {
 import { ConfirmationService, MenuItem, SharedModule, TreeNode } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseComponent } from '@exhaustive-ui/core/basecomponent';
-import { formatMessage, injectFileSizeLocale, injectLabels, injectLocale, injectTextMatcher, injectTranslation } from '@exhaustive-ui/core/config';
+import { formatMessage, injectFileSizeLocale, injectFormatLocale, injectLabels, injectLocale, injectTextMatcher, injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Breadcrumb } from '@exhaustive-ui/core/breadcrumb';
 import { Button } from '@exhaustive-ui/core/button';
@@ -946,6 +946,9 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
     /** Locale of the plural messages: `locale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
     readonly pluralLocale = injectLocale(this.locale);
 
+    /** Locale of the numbers and of the sizes in the units of the translation: `locale`, then the `locale` of `provideExhaustive`, then the locale of the browser. */
+    private readonly numberLocale = injectFormatLocale(this.locale);
+
     /** Locale of the file sizes, or null to keep the units of the translation. */
     private readonly fileSizeLocale = injectFileSizeLocale(this.locale);
 
@@ -1217,7 +1220,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
         const intlLocale = this.fileSizeLocale();
         if (intlLocale) return formatFileSize(bytes ?? 0, intlLocale);
         const units = this.translation().fileSizeTypes;
-        return fileManagerFormatSize(bytes ?? 0, units?.length ? units : undefined, this.pluralLocale());
+        return fileManagerFormatSize(bytes ?? 0, units?.length ? units : undefined, this.numberLocale());
     }
 
     sizeOf(item: FileManagerItem): string {
@@ -1247,7 +1250,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
         const value = detail.value;
         if (value === null || value === undefined) return '';
         if (value instanceof Date || this.dateAdapter.isValid(value)) return this.formatDate(value);
-        if (typeof value === 'number') return new Intl.NumberFormat(this.pluralLocale()).format(value);
+        if (typeof value === 'number') return new Intl.NumberFormat(this.numberLocale()).format(value);
         return String(value);
     }
 

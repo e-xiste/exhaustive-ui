@@ -1,7 +1,7 @@
 import { Component, input, LOCALE_ID, provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FilterService } from '@exhaustive-ui/core/api';
-import { Exhaustive, formatMessage, injectFileSizeLocale, injectLabels, injectLocale, injectTextMatcher, injectTranslation, provideExhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, formatMessage, injectFileSizeLocale, injectFormatLocale, injectLabels, injectLocale, injectTextMatcher, injectTranslation, provideExhaustive } from '@exhaustive-ui/core/config';
 
 interface DemoLabels {
     title: string;
@@ -163,6 +163,17 @@ describe('i18n', () => {
             expect(service.filters['notContains']('Café', 'fé', 'fr')).toBe(false);
             expect(service.filters['startsWith']('Irmak', 'ir', 'tr')).toBe(false);
             expect(service.filter([{ name: 'Élodie' }, { name: 'Marc' }], ['name'], 'elo', 'startsWith', 'fr')).toEqual([{ name: 'Élodie' }]);
+        });
+
+        it('resolves the format locale from the own locale, then the configuration, never LOCALE_ID', () => {
+            TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), { provide: LOCALE_ID, useValue: 'de' }] });
+            const own = signal<string | undefined>(undefined);
+            const locale = TestBed.runInInjectionContext(() => injectFormatLocale(own));
+            expect(locale()).toBeUndefined();
+            TestBed.inject(Exhaustive).locale.set('fr-FR');
+            expect(locale()).toBe('fr-FR');
+            own.set('ja-JP');
+            expect(locale()).toBe('ja-JP');
         });
 
         it('formats file sizes with Intl unless the locale is English or the application set fileSizeTypes', () => {

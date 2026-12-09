@@ -4,7 +4,7 @@ import { InputGroup } from '@exhaustive-ui/core/inputgroup';
 import { InputGroupAddon } from '@exhaustive-ui/core/inputgroupaddon';
 import { Theme } from '@exhaustive-ui/styled';
 import Aura from '@exhaustive-ui/themes/aura';
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -2310,5 +2310,11 @@ describe('InputNumber - locale (i18n)', () => {
         expect(fixture.componentInstance.formatValue(1234.5)).toBe('1.234,5');
         fixture.componentRef.setInput('locale', 'en-US');
         expect(fixture.componentInstance.formatValue(1234.5)).toBe('1,234.5');
+    });
+
+    it('leaves the locale to the browser when none is configured, whatever the LOCALE_ID', () => {
+        const fixture = create([{ provide: LOCALE_ID, useValue: 'de' }], { minFractionDigits: 1 });
+        expect((fixture.componentInstance as any).$locale()).toBeUndefined();
+        expect(fixture.componentInstance.formatValue(1234.5)).toBe(new Intl.NumberFormat(undefined, { minimumFractionDigits: 1 }).format(1234.5));
     });
 });
