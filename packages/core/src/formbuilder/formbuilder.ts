@@ -311,7 +311,9 @@ const COUNT_TYPES = new Set(['multiselect', 'file', 'array']);
                                 (keydown)="onFieldKeydown($event, location)"
                             >
                                 <span [class]="cx('fieldLabel')">{{ field.label || field.key }}</span>
-                                <span [class]="cx('fieldMeta')">{{ typeLabel(field.type) }} · {{ field.key }}</span>
+                                <span [class]="cx('fieldMeta')"
+                                    >{{ typeLabel(field.type) }} · <bdi>{{ field.key }}</bdi></span
+                                >
                             </button>
                             <span [class]="cx('fieldActions')">
                                 <p-button
