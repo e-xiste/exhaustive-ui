@@ -223,11 +223,12 @@ export interface JsonViewerLabels {
      */
     matchCount: string;
     /**
-     * Shown and announced when the search has no match. Defaults to the emptySearchMessage of the translation configuration.
+     * Shown and announced when the search has no match. Defaults to the `emptySearchMessage` of the translation when the `jsonViewer` section does not set it.
      */
     noMatches: string;
     /**
-     * Announced when the search finds matches. {0} number of matches.
+     * Announced when the search finds matches, an ICU plural message such as `{count, plural, one {{total} match} other {{total} matches}}`.
+     * `{count}` is the number of matches, `{total}` and `{0}` the same number followed by `+` when the search stopped before the end.
      */
     matchesAnnouncement: string;
     /**
@@ -259,7 +260,7 @@ export interface JsonViewerLabels {
      */
     copyFailed: string;
     /**
-     * Text of the button that shows the whole of a long string. {0} number of hidden characters.
+     * Text of the button that shows the whole of a long string, an ICU plural message: `{count}` and `{0}` are the number of hidden characters.
      */
     showMore: string;
     /**
@@ -267,21 +268,23 @@ export interface JsonViewerLabels {
      */
     showLess: string;
     /**
-     * Summary of an object. {0} number of keys.
+     * Summary of an object, an ICU plural message such as `{count, plural, one {# key} other {# keys}}`. `{count}` and `{0}` are the number of keys.
      */
     keys: string;
     /**
-     * Summary of an object with a single key.
+     * Summary of an object with a single key. Used only when set: `keys` handles the plural on its own.
+     * @deprecated Use the plural forms of `keys`.
      */
-    oneKey: string;
+    oneKey?: string;
     /**
-     * Summary of an array. {0} number of items.
+     * Summary of an array, an ICU plural message such as `{count, plural, one {# item} other {# items}}`. `{count}` and `{0}` are the number of items.
      */
     items: string;
     /**
-     * Summary of an array with a single item.
+     * Summary of an array with a single item. Used only when set: `items` handles the plural on its own.
+     * @deprecated Use the plural forms of `items`.
      */
-    oneItem: string;
+    oneItem?: string;
     /**
      * Label of a group of children of a large object or array. {0} first index, {1} last index.
      */
@@ -290,6 +293,14 @@ export interface JsonViewerLabels {
      * Shown in place of an object that contains itself.
      */
     circular: string;
+    /**
+     * Shown in place of a date that is not valid.
+     */
+    invalidDate: string;
+    /**
+     * Name shown for a function without name, as in `ƒ anonymous()`.
+     */
+    anonymousFunction: string;
     /**
      * Title of the error shown when the JSON text can not be parsed.
      */

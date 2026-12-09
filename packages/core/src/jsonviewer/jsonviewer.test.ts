@@ -759,6 +759,67 @@ describe('JsonViewer', () => {
             expect(host.querySelector('.p-jsonviewer-match-count')!.textContent!.trim()).toBe('Aucun résultat');
             config.setTranslation({ emptySearchMessage: previous });
         });
+
+        it('should read the jsonViewer section of the translation and follow setTranslation', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ jsonViewer: { tree: 'Données', keys: '{count, plural, one {# clé} other {# clés}}' } });
+            await setInput('value', data);
+            expect(host.querySelector('[role="tree"]')!.getAttribute('aria-label')).toBe('Données');
+            expect(texts()[0]).toBe('{6 clés}');
+
+            config.setTranslation({ jsonViewer: { tree: 'Daten' } });
+            await render();
+            expect(host.querySelector('[role="tree"]')!.getAttribute('aria-label')).toBe('Daten');
+        });
+
+        it('should prefer the section to emptySearchMessage, and the labels input to both', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ emptySearchMessage: 'Aucun résultat (ancien)', jsonViewer: { noMatches: 'Aucun résultat', tree: 'Données' } });
+            await setInput('value', data);
+            await setInput('filter', true);
+            await setInput('filterValue', 'zzz');
+            const count = () => host.querySelector('.p-jsonviewer-match-count')!.textContent!.trim();
+            expect(count()).toBe('Aucun résultat');
+            await setInput('labels', { noMatches: 'Rien', tree: undefined });
+            expect(count()).toBe('Rien');
+            expect(host.querySelector('[role="tree"]')!.getAttribute('aria-label')).toBe('Données');
+        });
+
+        it('should pick the plural form of the counts', async () => {
+            await setInput('value', { one: { a: 1 }, two: [1, 2], single: [1] });
+            await setInput('expandDepth', 1);
+            expect(texts()).toEqual(['{3 keys}', 'one: {1 key}', 'two: [2 items]', 'single: [1 item]']);
+            await setInput('maxStringLength', 5);
+            await setInput('value', { text: 'abcdef' });
+            expect(host.querySelector('.p-jsonviewer-more-button')!.textContent!.trim()).toBe('Show 1 more character');
+
+            const config = TestBed.inject(Exhaustive);
+            config.locale.set('pl');
+            config.setTranslation({ jsonViewer: { items: '{count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}}' } });
+            await setInput('value', { a: [1, 2, 3], b: [1, 2, 3, 4, 5], c: [1] });
+            expect(texts()).toEqual(['{3 keys}', 'a: [3 elementy]', 'b: [5 elementów]', 'c: [1 element]']);
+        });
+
+        it('should announce the matches with the plural form, and a + for a partial search', () => {
+            expect(component.matchesText(1, false)).toBe('1 match');
+            expect(component.matchesText(2, false)).toBe('2 matches');
+            expect(component.matchesText(1500, true)).toBe('1,500+ matches');
+            fixture.componentRef.setInput('labels', { matchesAnnouncement: '{0} résultats' });
+            expect(component.matchesText(3, true)).toBe('3+ résultats');
+        });
+
+        it('should still honour oneKey and oneItem', async () => {
+            await setInput('labels', { oneKey: 'une clé', oneItem: 'un élément' });
+            await setInput('value', { one: { a: 1 }, single: [1] });
+            await setInput('expandDepth', 1);
+            expect(texts()).toEqual(['{2 keys}', 'one: {une clé}', 'single: [un élément]']);
+        });
+
+        it('should let the invalid date and anonymous function texts be overridden', async () => {
+            await setInput('labels', { invalidDate: 'Date invalide', anonymousFunction: 'anonyme' });
+            await setInput('value', { when: new Date(NaN), fn: [() => 1][0] });
+            expect(texts()).toEqual(['{2 keys}', 'when: Date invalide', 'fn: ƒ anonyme()']);
+        });
     });
 
     describe('Pass Through and unstyled', () => {
