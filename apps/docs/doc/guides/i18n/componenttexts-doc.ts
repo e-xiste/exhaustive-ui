@@ -40,6 +40,21 @@ import { RouterLink } from '@angular/router';
                 texts, such as <i>changeCountOne</i> of DiffViewer or <i>oneItem</i> of JsonViewer, are deprecated now that the count texts are plural messages; they still win when an application sets them.
             </p>
             <app-code [code]="flatCode" [hideToggleCode]="true"></app-code>
+
+            <h3>Key names</h3>
+            <p>
+                The names of the keyboard keys written in shortcut hints and key caps, such as <i>Ctrl+K</i> in CommandPalette or InlineAIAssist, are shared by every component in the <i>keyNames</i> group: <i>ctrl</i>, <i>alt</i>, <i>shift</i>,
+                <i>meta</i>, <i>enter</i>, <i>escape</i>, <i>backspace</i>, <i>delete</i>, <i>tab</i>, <i>space</i>, <i>home</i>, <i>end</i>, <i>pageUp</i>, <i>pageDown</i> and the four arrows. On Apple devices the modifiers are written as the
+                symbols ⌘ ⌃ ⌥ ⇧, which are not translated.
+            </p>
+            <app-code [code]="keyNamesCode" [hideToggleCode]="true"></app-code>
+
+            <h3>Editor</h3>
+            <p>
+                The texts that the Quill theme of Editor draws with CSS, such as the link tooltip ("Visit URL:", "Edit", "Remove", "Save"), the heading levels and the Small, Large and Huge sizes, are in the <i>editor</i> section like its other texts
+                (<i>visitUrl</i>, <i>edit</i>, <i>remove</i>, <i>save</i>, <i>enterLink</i>, <i>enterFormula</i>, <i>enterVideo</i>, <i>headingLevel</i>, <i>small</i>, <i>large</i>, <i>huge</i>): the component hands them to its styles through CSS
+                custom properties, so they follow the translation too.
+            </p>
         </app-docsectiontext>
     `
 })
@@ -56,6 +71,14 @@ export class ComponentTextsDoc {
 
     labelsCode: Code = {
         html: `<p-treemap [value]="disk" [labels]="{ root: 'Tout', empty: 'Aucune donnée' }" />`
+    };
+
+    keyNamesCode: Code = {
+        typescript: `provideExhaustive({
+    translation: {
+        keyNames: { ctrl: 'Strg', shift: 'Umschalt', space: 'Leertaste', escape: 'Esc' }
+    }
+});`
     };
 
     flatCode: Code = {

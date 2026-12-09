@@ -78,6 +78,16 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                             <td>Fills the placeholders of a message: positional and named values, number, plural, selectordinal and select.</td>
                         </tr>
                         <tr>
+                            <td>injectKeyNames(own?)</td>
+                            <td>config</td>
+                            <td>The names of the keyboard keys, from the keyNames group of the translation, then English, as a signal.</td>
+                        </tr>
+                        <tr>
+                            <td>keyName(key, names)</td>
+                            <td>config</td>
+                            <td>The translated name of a key written as in a shortcut or as KeyboardEvent.key gives it; undefined for a key without a name.</td>
+                        </tr>
+                        <tr>
                             <td>injectDateNames(own?)</td>
                             <td>date</td>
                             <td>The names of the months and the days and the first day of the week, from the translation or from Intl, as a signal.</td>

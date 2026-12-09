@@ -89,8 +89,8 @@ import { AppCode } from '@/components/doc/app.code';
             <h3>Limits</h3>
             <ul>
                 <li>
-                    The calendars are Gregorian. A locale whose default calendar is another one, such as <i>fa-IR</i> (Persian) or <i>ar-SA</i> (Hijri), can give month names of that calendar to a Gregorian grid: add the <i>-u-ca-gregory</i> extension
-                    to the locale, such as <i>fa-IR-u-ca-gregory</i>, or set the names in the translation, as the locale files do.
+                    Non-Gregorian calendars are not supported. The components always lay out, name and format Gregorian months and days, whatever the default calendar of the locale: a DatePicker in <i>fa-IR</i> (Persian calendar) or
+                    <i>ar-SA</i> (Islamic calendar) shows the Gregorian months, named in Persian or Arabic.
                 </li>
                 <li>
                     DatePicker, DateRangePicker and Scheduler keep their calendar logic on <i>Date</i> objects that hold the wall clock of the display zone in the zone of the device. A wall-clock time that does not exist in the zone of the device,

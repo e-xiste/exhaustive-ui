@@ -17,6 +17,12 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     English fixes that come with the plurals: "1 item selected" instead of "1 items selected", "2 files added" instead of "2 file(s) added", "1 empty cell", "1 row by 2 columns", "1 loss". The Editor alignment options are capitalized
                     (Center, Right, Justify) and the left option is named "Left".
                 </li>
+                <li>
+                    The <i>minlength</i> and <i>maxlength</i> errors of FormField are plurals ("1 character"), and the numbers of every FormField error are formatted for the locale ("1,000"). Old texts with <i>&#123;requiredLength&#125;</i>
+                    keep working.
+                </li>
+                <li>Shortcut hints use the shared key names: InlineAIAssist shows Escape as "Esc" and ArrowUp as "↑", and CommandPalette shows "Page Up" instead of "Pageup".</li>
+                <li><i>&#64;exhaustive-ui/locale</i> exports <i>./js/*.js</i> and <i>./cjs/*.js</i>, so <i>import &#123; fr &#125; from '&#64;exhaustive-ui/locale/js/fr.js'</i> resolves and loads one language without the bundle of all 62.</li>
                 <li>Count texts are ICU plural messages. The former singular texts (<i>changeCountOne</i>, <i>oneKey</i>, <i>oneItem</i>, <i>itemCountOne</i>...) are deprecated, and still win when an application sets them.</li>
                 <li>
                     When their input is not set, the <i>invalidFile*</i> messages of FileUpload, the prompt and strength labels of Password and <i>currentPageReportTemplate</i> of Paginator, Table, TreeTable and DataView come from the translation. An
@@ -33,6 +39,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <ul>
                 <li>With a non-English locale and no translation of the names, the names of the months and the days come from <i>Intl</i>, in the typed text of DatePicker too.</li>
                 <li>With <i>fr-FR</i> and no translation, the weeks of DatePicker, Scheduler and CalendarHeatmap start on Monday. English locales keep Sunday unless the translation sets <i>firstDayOfWeek</i>.</li>
+                <li>
+                    The months and days are always Gregorian, named in the language of the locale: in <i>fa-IR</i> or <i>ar-SA</i>, the adapters, DatePicker, Scheduler, CalendarHeatmap and StampDesigner used to take the Persian or Islamic names of
+                    <i>Intl</i> for Gregorian dates. Translations that set <i>monthNames</i> keep priority.
+                </li>
                 <li>An explicit <i>firstDayOfWeek="0"</i> on DatePicker now wins over the translation.</li>
                 <li>
                     An ISO text in the model of DatePicker is read as a date, not through <i>dateFormat</i>. A date-only text such as <i>2026-12-09</i> in DateRangePicker and custom presets is local midnight instead of UTC midnight, which fixes

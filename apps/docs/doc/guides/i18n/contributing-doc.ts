@@ -20,6 +20,12 @@ import { AppCode } from '@/components/doc/app.code';
                 <li>Translate the new keys in the 62 locale files, with the plural categories of each language. <i>pnpm test:locale</i>, the structure test run by the CI, lists every missing key, placeholder or plural form.</li>
             </ol>
             <app-code [code]="componentCode" [hideToggleCode]="true"></app-code>
+            <p>
+                A key name shown to the user, in a shortcut hint or a key cap, comes from the shared <i>keyNames</i> group: read it with <i>injectKeyNames()</i> and translate one key with <i>keyName(key, names)</i>, which accepts the shortcut
+                spelling (<i>ctrl</i>, <i>esc</i>) or <i>KeyboardEvent.key</i> (<i>Escape</i>, <i>ArrowUp</i>) and returns undefined for a letter. A text drawn by CSS <i>content</i> reads a custom property that the component sets from its texts, as
+                Editor does with <i>--p-editor-text-&lt;name&gt;</i>, never a literal string.
+            </p>
+            <app-code [code]="keyNamesCode" [hideToggleCode]="true"></app-code>
 
             <h3>Audit tools</h3>
             <ul>
@@ -32,12 +38,26 @@ import { AppCode } from '@/components/doc/app.code';
                     first with <i>npx ng serve --port 4710</i> in <i>apps/docs</i>; <i>--routes /table,/tree</i> limits the crawl to some pages. The pseudo texts, longer than English, also reveal the layouts that break with longer languages.
                 </li>
                 <li><i>pnpm i18n:audit:report</i> merges both results into one Markdown and JSON report, written outside the repository.</li>
+                <li>
+                    <i>pnpm i18n:audit:check</i>, run by the CI, fails on any hardcoded user-visible string of the library that is not justified in <i>scripts/i18n-audit/allowlist.json</i>. A string that is not shown to the user, such as an error
+                    thrown to the developer or a format pattern, is added there with its file and a reason.
+                </li>
                 <li><i>pnpm i18n:locale:check [lang...]</i> lists the problems of some locale files.</li>
             </ul>
         </app-docsectiontext>
     `
 })
 export class ContributingDoc {
+    keyNamesCode: Code = {
+        typescript: `import { computed } from '@angular/core';
+import { injectKeyNames, keyName } from '@exhaustive-ui/core/config';
+
+private readonly keyNames = injectKeyNames();
+
+// 'Esc' in English, the translated name otherwise
+readonly closeHint = computed(() => keyName('Escape', this.keyNames()));`
+    };
+
     componentCode: Code = {
         typescript: `// types/poll/poll.types.ts
 export interface PollLabels {
