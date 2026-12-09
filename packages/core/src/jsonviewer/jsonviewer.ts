@@ -26,6 +26,7 @@ import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { DateAdapter, parseIso } from '@exhaustive-ui/core/date';
 import type {
     JsonViewerCopyEvent,
     JsonViewerErrorTemplateContext,
@@ -477,6 +478,12 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
      * @group Props
      */
     readonly labels = input<Partial<JsonViewerLabels> | null | undefined>();
+    /**
+     * Formats the dates with these `Intl.DateTimeFormat` options, in the locale and the display zone of the DateAdapter, such as `{ dateStyle: 'medium', timeStyle: 'short' }`.
+     * When set, the ISO 8601 texts (such as `2026-12-09T23:00:00Z`) are shown as dates too. By default, the dates are shown as ISO 8601 instants in UTC and the texts as texts.
+     * @group Props
+     */
+    readonly dateFormat = input<Intl.DateTimeFormatOptions | null | undefined>();
 
     /******************** Outputs ********************/
 
@@ -602,6 +609,8 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
      * Locale of the plural rules and numbers of the texts.
      */
     readonly textLocale = injectLocale();
+
+    private readonly dateAdapter = inject(DateAdapter);
 
     readonly parsed = computed<ParsedValue>(() => {
         const value = this.value();
@@ -761,8 +770,14 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
                 return JSON.stringify(value);
             case 'bigint':
                 return `${value}n`;
-            case 'date':
-                return isNaN((value as Date).getTime()) ? this.labelOf('invalidDate') : (value as Date).toISOString();
+            case 'date': {
+                const date = this.dateAdapter.deserialize(value);
+                if (date === null) {
+                    return this.labelOf('invalidDate');
+                }
+                const options = this.dateFormat();
+                return options ? this.dateAdapter.format(date, options, this.textLocale()) : this.dateAdapter.toIsoString(date);
+            }
             case 'function':
                 return `ƒ ${(value as { name?: string }).name || this.labelOf('anonymousFunction')}()`;
             case 'circular':
@@ -787,6 +802,18 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
     }
 
     /** Text of a primitive value searched by a query: strings without quotes. */
+    /** Type of a value: the values of the DateAdapter are dates, and so are the ISO 8601 texts when the dates are formatted. */
+    private typeOf(value: unknown, ancestors: unknown[]): JsonViewerValueType {
+        const type = jsonViewerTypeOf(value, ancestors);
+        if (type === 'object' && this.dateAdapter.isValid(value)) {
+            return 'date';
+        }
+        if (type === 'string' && this.dateFormat() && parseIso(value as string) && this.dateAdapter.deserialize(value) !== null) {
+            return 'date';
+        }
+        return type;
+    }
+
     private searchTextOf(value: unknown, type: JsonViewerValueType): string | null {
         if (type === 'object' || type === 'array' || type === 'circular') {
             return null;
@@ -803,7 +830,7 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
                 result.partial = true;
                 return;
             }
-            const type = jsonViewerTypeOf(value, ancestors);
+            const type = this.typeOf(value, ancestors);
             const keyText = this.keyTextOf(key);
             let info = 0;
             if (keyText !== null && keyText.toLowerCase().includes(query)) {
@@ -880,7 +907,7 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
         const shown = (id: string, inside: boolean) => !filtering || inside || search!.info.has(id) || search!.visible.has(id);
 
         const visit = (value: unknown, key: JsonViewerKey, segments: (string | number)[], id: string, level: number, depth: number, parentId: string | null, posinset: number, setsize: number, ancestors: unknown[], inside: boolean) => {
-            const type = jsonViewerTypeOf(value, ancestors);
+            const type = this.typeOf(value, ancestors);
             const container = type === 'object' || type === 'array';
             const size = this.sizeOf(value, type);
             const expandable = size > 0;

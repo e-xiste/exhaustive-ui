@@ -1,6 +1,9 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Exhaustive } from '@exhaustive-ui/core/config';
+import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
+import { DateTime } from 'luxon';
 import type { JsonViewerCopyEvent, JsonViewerNodeSelectEvent, JsonViewerNodeToggleEvent, JsonViewerParseError } from '@exhaustive-ui/core/types/jsonviewer';
 import { JSONVIEWER_DEFAULT_LABELS, JsonViewer } from './jsonviewer';
 import { findJsonErrorPosition, formatJsonViewerPath, jsonViewerRanges, jsonViewerTypeOf, parseJsonViewerText, splitJsonViewerMatches, stringifyJsonViewerValue } from './jsonviewer.utils';
@@ -852,5 +855,35 @@ describe('JsonViewer', () => {
             expect(items().length).toBe(7);
             expect(items()[1].textContent).toContain('"Ada"');
         });
+    });
+});
+
+describe('JsonViewer dates and time zones', () => {
+    async function textsOf(providers: any[], value: unknown, dateFormat?: Intl.DateTimeFormatOptions) {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [JsonViewer], providers: [provideZonelessChangeDetection(), ...providers] }).compileComponents();
+        const fixture = TestBed.createComponent(JsonViewer);
+        fixture.componentRef.setInput('value', value);
+        fixture.componentRef.setInput('dateFormat', dateFormat);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        return Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('[role="treeitem"]')).map((item) => item.querySelector('.p-jsonviewer-node-content')!.textContent!.replace(/\s+/g, ' ').trim());
+    }
+    const FORMAT: Intl.DateTimeFormatOptions = { dateStyle: 'medium', timeStyle: 'short' };
+
+    it('keeps the ISO texts and the ISO instants of the dates by default', async () => {
+        expect(await textsOf([], { at: '2026-12-09T23:00:00Z', when: new Date(Date.UTC(2026, 11, 9, 23)) })).toEqual(['{2 keys}', 'at: "2026-12-09T23:00:00Z"', 'when: 2026-12-09T23:00:00.000Z']);
+    });
+
+    it('formats the dates and the ISO texts in Paris with the Luxon adapter', async () => {
+        const providers = [provideLuxonDateAdapter({ zone: 'Europe/Paris' })];
+        expect(await textsOf(providers, { at: '2026-12-09T23:00:00Z', dst: '2026-03-29T01:30:00Z', name: 'Ada' }, FORMAT)).toEqual(['{3 keys}', 'at: Dec 10, 2026, 12:00 AM', 'dst: Mar 29, 2026, 3:30 AM', 'name: "Ada"']);
+        // A Luxon DateTime is a date, not an object
+        expect(await textsOf(providers, { at: DateTime.fromISO('2026-12-09T23:00:00Z') })).toEqual(['{1 key}', 'at: 2026-12-09T23:00:00.000Z']);
+    });
+
+    it('formats the dates in UTC with the native adapter in UTC', async () => {
+        expect(await textsOf([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })], { at: '2026-12-09T23:00:00Z' }, FORMAT)).toEqual(['{1 key}', 'at: Dec 9, 2026, 11:00 PM']);
     });
 });
