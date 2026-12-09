@@ -26,6 +26,7 @@ import { findLastIndex, findSingle, focus, isEmpty, isNotEmpty, isPrintableChara
 import { MegaMenuItem, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { AngleDownIcon, AngleRightIcon, BarsIcon } from '@exhaustive-ui/core/icons';
@@ -433,7 +434,7 @@ export class MegaMenuSub extends BaseComponent<MegaMenuPassThrough> {
                     [attr.aria-haspopup]="model().length && model().length > 0 ? true : false"
                     [attr.aria-expanded]="mobileActive()"
                     [attr.aria-controls]="_id()"
-                    [attr.aria-label]="config.translation.aria.navigation"
+                    [attr.aria-label]="$translation().aria?.navigation"
                     [pBind]="ptm('button')"
                     (click)="menuButtonClick($event)"
                     (keydown)="menuButtonKeydown($event)"
@@ -488,6 +489,8 @@ export class MegaMenuSub extends BaseComponent<MegaMenuPassThrough> {
     hostDirectives: [Bind]
 })
 export class MegaMenu extends BaseComponent<MegaMenuPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     componentName = 'MegaMenu';
 
     bindDirectiveInstance = inject(Bind, { self: true });

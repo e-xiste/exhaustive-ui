@@ -32,6 +32,7 @@ import { equals, findLastIndex, findSingle, focus, isEmpty, isNotEmpty, resolveF
 import { OverlayOptions, PrimeTemplate, ScrollerOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Chip } from '@exhaustive-ui/core/chip';
@@ -622,8 +623,9 @@ export class AutoComplete<T = any> extends BaseInput<AutoCompletePassThrough> {
     emptySelectionMessage = input<string | undefined>();
     /**
      * Text to be displayed in hidden accessible field when options are selected. Defaults to global value in i18n translation configuration.
+     * `{0}` and `{count}` are the number of selected options, and ICU plurals such as `{count, plural, one {# item selected} other {# items selected}}` are supported.
      * @group Props
-     * @defaultValue '{0} items selected'
+     * @defaultValue '{count, plural, one {# item selected} other {# items selected}}'
      */
     selectionMessage = input<string | undefined>();
     /**
@@ -949,6 +951,8 @@ export class AutoComplete<T = any> extends BaseInput<AutoCompletePassThrough> {
 
     translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
 
+    protected readonly $locale = injectLocale();
+
     _id = computed(() => this.id() || uuid('pn_id_'));
 
     $appendTo = computed(() => this.appendTo() || this.config.overlayAppendTo());
@@ -994,7 +998,12 @@ export class AutoComplete<T = any> extends BaseInput<AutoCompletePassThrough> {
 
     emptySelectionMessageText = computed(() => this.emptySelectionMessage() || this.translation().emptySelectionMessage || '');
 
-    selectedMessageText = computed(() => (this.hasSelectedOption() ? this.selectionMessageText().replaceAll('{0}', this.multiple() ? this.modelValue()?.length : '1') : this.emptySelectionMessageText()));
+    /** The selection message for `count` selected options: `{0}` and `{count}` are the count, with ICU plurals. */
+    formatSelectionMessage(count: number): string {
+        return formatMessage(this.selectionMessageText(), { 0: count, count }, this.$locale());
+    }
+
+    selectedMessageText = computed(() => (this.hasSelectedOption() ? this.formatSelectionMessage(this.multiple() ? (this.modelValue()?.length ?? 0) : 1) : this.emptySelectionMessageText()));
 
     ariaSetSize = computed(() => this.visibleOptions().filter((option) => !this.isOptionGroup(option)).length);
 

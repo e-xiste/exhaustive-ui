@@ -1898,3 +1898,28 @@ describe('IconData icons', () => {
         expect(fixture.nativeElement.querySelector('svg.p-dataview-loading-icon[data-spin]')).toBeNull();
     });
 });
+
+describe('DataView translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [DataView],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should pass the translated current page report to its paginator', async () => {
+        const fixture = TestBed.createComponent(DataView);
+        fixture.componentRef.setInput('value', [1, 2, 3]);
+        fixture.componentRef.setInput('paginator', true);
+        fixture.componentRef.setInput('rows', 2);
+        fixture.componentRef.setInput('showCurrentPageReport', true);
+        await fixture.whenStable();
+        const report = () => (fixture.nativeElement.querySelector('.p-paginator-current') as HTMLElement).textContent?.trim();
+        expect(report()).toBe('1 of 2');
+
+        TestBed.inject(Exhaustive).setTranslation({ currentPageReportTemplate: 'Page {currentPage} sur {totalPages}' });
+        await fixture.whenStable();
+        expect(report()).toBe('Page 1 sur 2');
+    });
+});

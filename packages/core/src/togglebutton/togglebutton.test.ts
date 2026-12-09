@@ -5,7 +5,7 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { By } from '@angular/platform-browser';
 
 import { SharedModule } from '@exhaustive-ui/core/api';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { ToggleButtonChangeEvent } from '@exhaustive-ui/core/types/togglebutton';
 import { ToggleButton } from './togglebutton';
 
@@ -1671,5 +1671,54 @@ describe('IconData icons', () => {
         const span = fixture.nativeElement.querySelector('span.p-togglebutton-icon') as HTMLElement;
         expect(span.classList.contains('pi-times')).toBe(true);
         expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [ToggleButton],
+    template: `<p-togglebutton [onLabel]="undefined" [offLabel]="undefined" />`
+})
+class TestUnboundLabelToggleButtonComponent {}
+
+describe('ToggleButton translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [ToggleButton, TestUnboundLabelToggleButtonComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    const labelText = (root: HTMLElement) => (root.querySelector('.p-togglebutton-label') as HTMLElement).textContent?.trim();
+
+    it('should read the default labels from aria.toggleOn and aria.toggleOff and update them live', async () => {
+        const fixture = TestBed.createComponent(ToggleButton);
+        await fixture.whenStable();
+        expect(labelText(fixture.nativeElement)).toBe('No');
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { toggleOn: 'Oui', toggleOff: 'Non' } });
+        await fixture.whenStable();
+        expect(labelText(fixture.nativeElement)).toBe('Non');
+
+        fixture.componentInstance.writeValue(true);
+        await fixture.whenStable();
+        expect(labelText(fixture.nativeElement)).toBe('Oui');
+    });
+
+    it('should let the onLabel and offLabel inputs win over the translation', async () => {
+        const fixture = TestBed.createComponent(ToggleButton);
+        fixture.componentRef.setInput('offLabel', 'Off');
+        TestBed.inject(Exhaustive).setTranslation({ aria: { toggleOff: 'Non' } });
+        await fixture.whenStable();
+        expect(labelText(fixture.nativeElement)).toBe('Off');
+    });
+
+    it('should keep no label when the labels are bound to undefined', async () => {
+        const fixture = TestBed.createComponent(TestUnboundLabelToggleButtonComponent);
+        await fixture.whenStable();
+        const toggle: ToggleButton = fixture.debugElement.query(By.directive(ToggleButton)).componentInstance;
+        expect(toggle.hasOffLabel()).toBe(false);
+        expect(toggle.hasOnLabel()).toBe(false);
     });
 });

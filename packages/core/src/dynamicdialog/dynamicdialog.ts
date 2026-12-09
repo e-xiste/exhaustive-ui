@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { afterNextRender, ChangeDetectionStrategy, Component, ComponentRef, inject, InjectionToken, NgModule, signal, Type, ViewEncapsulation, viewChild } from '@angular/core';
 import { uuid } from '@exhaustive-ui/utils';
-import { SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Dialog, DialogPassThrough } from '@exhaustive-ui/core/dialog';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
@@ -107,6 +108,8 @@ const DYNAMIC_DIALOG_INSTANCE = new InjectionToken<DynamicDialog>('DYNAMIC_DIALO
     hostDirectives: [Bind]
 })
 export class DynamicDialog extends BaseComponent<DialogPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     ddconfig = inject(DynamicDialogConfig);
     private dialogRef = inject(DynamicDialogRef);
 
@@ -172,7 +175,7 @@ export class DynamicDialog extends BaseComponent<DialogPassThrough> {
     }
 
     get defaultCloseAriaLabel(): string {
-        return this.config.getTranslation(TranslationKeys.ARIA)['close'];
+        return this.$translation().aria?.close ?? '';
     }
 
     get breakpoints() {

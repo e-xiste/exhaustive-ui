@@ -3559,3 +3559,44 @@ describe('Listbox - PageDown and PageUp', () => {
         fixture.nativeElement.remove();
     });
 });
+
+describe('Listbox translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Listbox],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    async function create(value: number[]) {
+        const fixture = TestBed.createComponent(Listbox);
+        fixture.componentRef.setInput(
+            'options',
+            [1, 2, 3, 4, 5].map((v) => ({ label: `Item ${v}`, value: v }))
+        );
+        fixture.componentRef.setInput('optionLabel', 'label');
+        fixture.componentRef.setInput('optionValue', 'value');
+        fixture.componentRef.setInput('multiple', true);
+        fixture.componentInstance.writeModelValue(value);
+        await fixture.whenStable();
+        return fixture.componentInstance;
+    }
+
+    it('should pick the English plural form of selectionMessage', async () => {
+        expect((await create([1])).selectedMessageText()).toBe('1 item selected');
+        expect((await create([1, 2])).selectedMessageText()).toBe('2 items selected');
+    });
+
+    it('should keep {0} messages working and pick the plural form of the locale', async () => {
+        const config = TestBed.inject(Exhaustive);
+        config.setTranslation({ selectionMessage: '{0} éléments sélectionnés' });
+        expect((await create([1, 2])).selectedMessageText()).toBe('2 éléments sélectionnés');
+
+        config.locale.set('pl');
+        config.setTranslation({ selectionMessage: '{count, plural, one {# element wybrany} few {# elementy wybrane} many {# elementów wybranych} other {# elementu wybranego}}' });
+        const listbox = await create([1, 2, 3, 4, 5]);
+        expect(listbox.selectedMessageText()).toBe('5 elementów wybranych');
+        expect(listbox.formatSelectionMessage(2)).toBe('2 elementy wybrane');
+    });
+});

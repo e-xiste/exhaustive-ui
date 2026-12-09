@@ -32,6 +32,7 @@ import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { ConnectedOverlayScrollHandler, DomHandler } from '@exhaustive-ui/core/dom';
 import { Fluid } from '@exhaustive-ui/core/fluid';
@@ -90,25 +91,25 @@ export class PasswordDirective extends BaseEditableHolder {
      */
     pPasswordUnstyled = input<boolean | undefined>();
     /**
-     * Text to prompt password entry. Defaults to Exhaustive I18N API configuration.
+     * Text to prompt password entry. Defaults to the `passwordPrompt` translation.
      * @group Props
      */
-    promptLabel = input<string>('Enter a password');
+    promptLabel = input<string | undefined>();
     /**
-     * Text for a weak password. Defaults to PrimeNG I18N API configuration.
+     * Text for a weak password. Defaults to the `weak` translation.
      * @group Props
      */
-    weakLabel = input<string>('Weak');
+    weakLabel = input<string | undefined>();
     /**
-     * Text for a medium password. Defaults to Exhaustive I18N API configuration.
+     * Text for a medium password. Defaults to the `medium` translation.
      * @group Props
      */
-    mediumLabel = input<string>('Medium');
+    mediumLabel = input<string | undefined>();
     /**
-     * Text for a strong password. Defaults to Exhaustive I18N API configuration.
+     * Text for a strong password. Defaults to the `strong` translation.
      * @group Props
      */
-    strongLabel = input<string>('Strong');
+    strongLabel = input<string | undefined>();
     /**
      * Regex value for medium regex. When mediumRegex or strongRegex is set, the strength is graded with the regexes like the p-password component,
      * otherwise with a score based on the length and the character classes.
@@ -227,7 +228,7 @@ export class PasswordDirective extends BaseEditableHolder {
 
             const info = this.renderer.createElement('div');
             this.renderer.addClass(info, 'p-password-meter-text');
-            this.renderer.setProperty(info, 'textContent', this.promptLabel());
+            this.renderer.setProperty(info, 'textContent', this.promptText());
             this.renderer.appendChild(content, info);
             this.info.set(info);
 
@@ -283,6 +284,28 @@ export class PasswordDirective extends BaseEditableHolder {
         this.hideOverlay();
     }
 
+    protected readonly $translation = injectTranslation();
+
+    /** The prompt text: the promptLabel input, otherwise the passwordPrompt translation. */
+    promptText() {
+        return this.promptLabel() ?? this.$translation().passwordPrompt ?? '';
+    }
+
+    /** The text of a weak password: the weakLabel input, otherwise the weak translation. */
+    weakText() {
+        return this.weakLabel() ?? this.$translation().weak ?? '';
+    }
+
+    /** The text of a medium password: the mediumLabel input, otherwise the medium translation. */
+    mediumText() {
+        return this.mediumLabel() ?? this.$translation().medium ?? '';
+    }
+
+    /** The text of a strong password: the strongLabel input, otherwise the strong translation. */
+    strongText() {
+        return this.strongLabel() ?? this.$translation().strong ?? '';
+    }
+
     labelSignal = signal('');
 
     strength = signal<'weak' | 'medium' | 'strong' | null>(null);
@@ -297,21 +320,21 @@ export class PasswordDirective extends BaseEditableHolder {
             let strength: 'weak' | 'medium' | 'strong' | null = null;
 
             if (value.length === 0) {
-                label = this.promptLabel();
+                label = this.promptText();
                 meterPos = '0px 0px';
             } else {
                 let score = this.mediumRegex() || this.strongRegex() ? this.testRegexStrength(value) : this.testStrength(value);
 
                 if (score < 30) {
-                    label = this.weakLabel();
+                    label = this.weakText();
                     meterPos = '0px -10px';
                     strength = 'weak';
                 } else if (score >= 30 && score < 80) {
-                    label = this.mediumLabel();
+                    label = this.mediumText();
                     meterPos = '0px -20px';
                     strength = 'medium';
                 } else if (score >= 80) {
-                    label = this.strongLabel();
+                    label = this.strongText();
                     meterPos = '0px -30px';
                     strength = 'strong';
                 }
@@ -841,6 +864,8 @@ export class Password extends BaseInput<PasswordPassThrough> {
 
     _componentStyle = inject(PasswordStyle);
 
+    protected readonly $translation = injectTranslation();
+
     overlayService = inject(OverlayService);
 
     onInit() {
@@ -942,8 +967,8 @@ export class Password extends BaseInput<PasswordPassThrough> {
     }
 
     maskToggleAriaLabel() {
-        const aria = this.config.translation.aria as Record<string, string | undefined> | undefined;
-        return this.unmasked() ? (aria?.['passwordHide'] ?? 'Hide Password') : (aria?.['passwordShow'] ?? 'Show Password');
+        const aria = this.$translation().aria;
+        return this.unmasked() ? aria?.passwordHide : aria?.passwordShow;
     }
 
     onOverlayClick(event: Event) {

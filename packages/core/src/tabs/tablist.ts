@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, forwa
 import { findSingle, getOffset, getOuterWidth, getWidth, isRTL } from '@exhaustive-ui/utils';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { ChevronLeftIcon, ChevronRightIcon } from '@exhaustive-ui/core/icons';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
@@ -75,6 +76,8 @@ const TABLIST_INSTANCE = new InjectionToken<TabList>('TABLIST_INSTANCE');
     hostDirectives: [Bind]
 })
 export class TabList extends BaseComponent<TabListPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     componentName = 'TabList';
 
     $pcTabList: TabList | undefined = inject(TABLIST_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
@@ -141,11 +144,11 @@ export class TabList extends BaseComponent<TabListPassThrough> {
     }
 
     get prevButtonAriaLabel() {
-        return this.config?.translation?.aria?.previous;
+        return this.$translation().aria?.previous;
     }
 
     get nextButtonAriaLabel() {
-        return this.config?.translation?.aria?.next;
+        return this.$translation().aria?.next;
     }
 
     onAfterViewInit() {

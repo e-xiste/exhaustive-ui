@@ -2,6 +2,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, InjectionToken, input, NgModule, signal, TemplateRef, ViewEncapsulation, contentChild, contentChildren } from '@angular/core';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { ImageComparePassThrough } from '@exhaustive-ui/core/types/imagecompare';
 import { ImageCompareStyle } from './style/imagecomparestyle';
@@ -30,6 +31,8 @@ const IMAGECOMPARE_INSTANCE = new InjectionToken<ImageCompare>('IMAGECOMPARE_INS
     providers: [ImageCompareStyle, { provide: IMAGECOMPARE_INSTANCE, useExisting: ImageCompare }, { provide: PARENT_INSTANCE, useExisting: ImageCompare }]
 })
 export class ImageCompare extends BaseComponent<ImageComparePassThrough> {
+    protected readonly $translation = injectTranslation();
+
     componentName = 'ImageCompare';
 
     $pcImageCompare: ImageCompare | undefined = inject(IMAGECOMPARE_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
@@ -63,7 +66,7 @@ export class ImageCompare extends BaseComponent<ImageComparePassThrough> {
     readonly sliderAriaLabel = computed(() => {
         const ariaLabel = this.ariaLabel();
         if (ariaLabel || this.ariaLabelledBy()) return ariaLabel;
-        return (this.config.translation.aria as Record<string, string | undefined> | undefined)?.['comparisonSlider'] ?? 'Comparison Slider';
+        return this.$translation().aria?.comparisonSlider;
     });
 
     /**

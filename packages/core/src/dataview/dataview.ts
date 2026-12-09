@@ -268,10 +268,11 @@ export class DataView extends BaseComponent<DataViewPassThrough> implements Bloc
      */
     readonly paginatorDropdownScrollHeight = input<string>('200px');
     /**
-     * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}
+     * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}; ICU plurals such as `{totalRecords, plural, one {# record} other {# records}}` are supported. Defaults to the `currentPageReportTemplate` translation.
+     * @defaultValue '{currentPage} of {totalPages}'
      * @group Props
      */
-    readonly currentPageReportTemplate = input<string>('{currentPage} of {totalPages}');
+    readonly currentPageReportTemplate = input<string | undefined>();
     /**
      * Whether to display current page report.
      * @group Props

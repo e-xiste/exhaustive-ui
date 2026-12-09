@@ -29,6 +29,7 @@ import { addClass, removeClass } from '@exhaustive-ui/utils';
 import { BlockableUI, PrimeTemplate, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { Badge } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Button, ButtonProps } from '@exhaustive-ui/core/button';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
@@ -516,35 +517,41 @@ export class FileUpload extends BaseComponent<FileUploadPassThrough> implements 
      */
     readonly maxFileSize = input<number | undefined, unknown>(undefined, { transform: numberAttribute });
     /**
-     * Summary message of the invalid file size.
+     * Summary message of the invalid file size. `{0}` is the name of the file. Defaults to the `invalidFileSizeMessageSummary` translation.
+     * @defaultValue '{0}: Invalid file size, '
      * @group Props
      */
-    readonly invalidFileSizeMessageSummary = input<string>('{0}: Invalid file size, ');
+    readonly invalidFileSizeMessageSummary = input<string | undefined>();
     /**
-     * Detail message of the invalid file size.
+     * Detail message of the invalid file size. `{0}` is the maximum size. Defaults to the `invalidFileSizeMessageDetail` translation.
+     * @defaultValue 'maximum upload size is {0}.'
      * @group Props
      */
-    readonly invalidFileSizeMessageDetail = input<string>('maximum upload size is {0}.');
+    readonly invalidFileSizeMessageDetail = input<string | undefined>();
     /**
-     * Summary message of the invalid file type.
+     * Summary message of the invalid file type. `{0}` is the name of the file. Defaults to the `invalidFileTypeMessageSummary` translation.
+     * @defaultValue '{0}: Invalid file type, '
      * @group Props
      */
-    readonly invalidFileTypeMessageSummary = input<string>('{0}: Invalid file type, ');
+    readonly invalidFileTypeMessageSummary = input<string | undefined>();
     /**
-     * Detail message of the invalid file type.
+     * Detail message of the invalid file type. `{0}` is the list of the accepted types. Defaults to the `invalidFileTypeMessageDetail` translation.
+     * @defaultValue 'allowed file types: {0}.'
      * @group Props
      */
-    readonly invalidFileTypeMessageDetail = input<string>('allowed file types: {0}.');
+    readonly invalidFileTypeMessageDetail = input<string | undefined>();
     /**
-     * Detail message of the invalid file type.
+     * Detail message of the exceeded file limit. `{0}` and `{count}` are the maximum number of files (ICU plurals supported). Defaults to the `invalidFileLimitMessageDetail` translation.
+     * @defaultValue 'limit is {0} at most.'
      * @group Props
      */
-    readonly invalidFileLimitMessageDetail = input<string>('limit is {0} at most.');
+    readonly invalidFileLimitMessageDetail = input<string | undefined>();
     /**
-     * Summary message of the invalid file type.
+     * Summary message of the exceeded file limit. `{0}` and `{count}` are the maximum number of files (ICU plurals supported). Defaults to the `invalidFileLimitMessageSummary` translation.
+     * @defaultValue 'Maximum number of files exceeded, '
      * @group Props
      */
-    readonly invalidFileLimitMessageSummary = input<string>('Maximum number of files exceeded, ');
+    readonly invalidFileLimitMessageSummary = input<string | undefined>();
     /**
      * Inline style of the element.
      * @group Props
@@ -803,6 +810,19 @@ export class FileUpload extends BaseComponent<FileUploadPassThrough> implements 
 
     translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
 
+    protected readonly $locale = injectLocale();
+
+    /**
+     * Fills a validation message: the input of the same name when set, otherwise the translation key of the same name. `{0}` is the value; for a number, `{count}` too, with ICU plurals.
+     */
+    formatInvalidFileMessage(
+        key: 'invalidFileSizeMessageSummary' | 'invalidFileSizeMessageDetail' | 'invalidFileTypeMessageSummary' | 'invalidFileTypeMessageDetail' | 'invalidFileLimitMessageSummary' | 'invalidFileLimitMessageDetail',
+        value: string | number
+    ): string {
+        const message = this[key]() ?? this.translation()[key] ?? '';
+        return formatMessage(message, typeof value === 'number' ? { 0: value, count: value } : { 0: value }, this.$locale());
+    }
+
     dragOverListener = signal<VoidListener>(undefined);
 
     public uploadedFiles = signal<File[]>([]);
@@ -949,7 +969,7 @@ export class FileUpload extends BaseComponent<FileUploadPassThrough> implements 
         this.msgs.update((msgs) => msgs || []);
         const accept = this.accept();
         if (accept && !this.isFileTypeValid(file)) {
-            const text = `${this.invalidFileTypeMessageSummary().replace('{0}', file.name)} ${this.invalidFileTypeMessageDetail().replace('{0}', accept)}`;
+            const text = `${this.formatInvalidFileMessage('invalidFileTypeMessageSummary', file.name)} ${this.formatInvalidFileMessage('invalidFileTypeMessageDetail', accept)}`;
             this.msgs.update((msgs) => [
                 ...msgs!,
                 {
@@ -962,7 +982,7 @@ export class FileUpload extends BaseComponent<FileUploadPassThrough> implements 
 
         const maxFileSize = this.maxFileSize();
         if (maxFileSize && file.size > maxFileSize) {
-            const text = `${this.invalidFileSizeMessageSummary().replace('{0}', file.name)} ${this.invalidFileSizeMessageDetail().replace('{0}', this.formatSize(maxFileSize))}`;
+            const text = `${this.formatInvalidFileMessage('invalidFileSizeMessageSummary', file.name)} ${this.formatInvalidFileMessage('invalidFileSizeMessageDetail', this.formatSize(maxFileSize))}`;
             this.msgs.update((msgs) => [
                 ...msgs!,
                 {
@@ -1151,7 +1171,7 @@ export class FileUpload extends BaseComponent<FileUploadPassThrough> implements 
         const hasExistingValidationMessages = this.msgs()!.length > 0 && fileLimit && fileLimit < files.length;
 
         if (this.isFileLimitExceeded() || hasExistingValidationMessages) {
-            const text = `${this.invalidFileLimitMessageSummary().replace('{0}', (fileLimit as number).toString())} ${this.invalidFileLimitMessageDetail().replace('{0}', (fileLimit as number).toString())}`;
+            const text = `${this.formatInvalidFileMessage('invalidFileLimitMessageSummary', fileLimit as number)} ${this.formatInvalidFileMessage('invalidFileLimitMessageDetail', fileLimit as number)}`;
             this.msgs.update((msgs) => [
                 ...msgs!,
                 {
@@ -1160,7 +1180,7 @@ export class FileUpload extends BaseComponent<FileUploadPassThrough> implements 
                 }
             ]);
         } else {
-            this.msgs.update((msgs) => msgs!.filter((msg) => !msg.text.includes(this.invalidFileLimitMessageSummary())));
+            this.msgs.update((msgs) => msgs!.filter((msg) => !msg.text.includes(this.formatInvalidFileMessage('invalidFileLimitMessageSummary', fileLimit as number))));
         }
     }
 
@@ -1287,7 +1307,7 @@ export class FileUpload extends BaseComponent<FileUploadPassThrough> implements 
     /**
      * Name of the progress bar shown during an upload, from the aria.uploadProgress translation.
      */
-    uploadProgressLabel = computed<string>(() => this.translation()[TranslationKeys.ARIA]?.uploadProgress ?? 'Upload Progress');
+    uploadProgressLabel = computed<string>(() => this.translation()[TranslationKeys.ARIA]?.uploadProgress ?? '');
 
     onDestroy() {
         const content = this.content();

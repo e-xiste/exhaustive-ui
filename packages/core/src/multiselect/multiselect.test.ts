@@ -5,7 +5,7 @@ import { FormControl, FormGroup, FormsModule, NgForm, NgModel, ReactiveFormsModu
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { Base } from '@exhaustive-ui/core/base';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { FloatLabel } from '@exhaustive-ui/core/floatlabel';
 import { Theme } from '@exhaustive-ui/styled';
 import Aura from '@exhaustive-ui/themes/aura';
@@ -5274,5 +5274,63 @@ describe('MultiSelect - lazy loading with a filter', () => {
         await open();
 
         expect(multiSelect().partialSelected()).toBe(true);
+    });
+});
+
+describe('MultiSelect translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [MultiSelect],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    const options = [1, 2, 3, 4, 5].map((value) => ({ label: `Item ${value}`, value }));
+
+    async function create(value: number[]) {
+        const fixture = TestBed.createComponent(MultiSelect);
+        fixture.componentRef.setInput('options', options);
+        fixture.componentRef.setInput('optionLabel', 'label');
+        fixture.componentRef.setInput('optionValue', 'value');
+        fixture.componentRef.setInput('maxSelectedLabels', 0);
+        fixture.componentInstance.writeModelValue(value);
+        await fixture.whenStable();
+        return fixture;
+    }
+
+    it('should pick the English plural form of selectionMessage', async () => {
+        expect((await create([1])).componentInstance.getSelectedItemsLabel()).toBe('1 item selected');
+        expect((await create([1, 2])).componentInstance.getSelectedItemsLabel()).toBe('2 items selected');
+    });
+
+    it('should keep the {0} placeholder of the existing locale files working and update live', async () => {
+        const fixture = await create([1, 2]);
+        TestBed.inject(Exhaustive).setTranslation({ selectionMessage: '{0} éléments sélectionnés' });
+        await fixture.whenStable();
+        expect(fixture.componentInstance.getSelectedItemsLabel()).toBe('2 éléments sélectionnés');
+    });
+
+    it('should pick the plural form of the locale', async () => {
+        const config = TestBed.inject(Exhaustive);
+        config.locale.set('pl');
+        config.setTranslation({ selectionMessage: '{count, plural, one {# element wybrany} few {# elementy wybrane} many {# elementów wybranych} other {# elementu wybranego}}' });
+        expect((await create([1])).componentInstance.getSelectedItemsLabel()).toBe('1 element wybrany');
+        expect((await create([1, 2])).componentInstance.getSelectedItemsLabel()).toBe('2 elementy wybrane');
+        expect((await create([1, 2, 3, 4, 5])).componentInstance.getSelectedItemsLabel()).toBe('5 elementów wybranych');
+    });
+
+    it('should let selectedItemsLabel win, with any placeholder name as before', async () => {
+        const fixture = await create([1, 2, 3]);
+        fixture.componentRef.setInput('selectedItemsLabel', '{n} chosen');
+        await fixture.whenStable();
+        expect(fixture.componentInstance.getSelectedItemsLabel()).toBe('3 chosen');
+    });
+
+    it('should not render an English word in the empty label', async () => {
+        const fixture = await create([]);
+        const label = fixture.nativeElement.querySelector('.p-multiselect-label') as HTMLElement;
+        expect(label.textContent).not.toContain('empty');
+        expect(label.textContent?.trim()).toBe('');
     });
 });

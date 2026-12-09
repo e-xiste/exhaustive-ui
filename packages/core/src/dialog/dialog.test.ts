@@ -11,6 +11,7 @@ import { Dialog } from './dialog';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { SharedModule } from '@exhaustive-ui/core/api';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 // Basic Dialog Test Component
 @Component({
     changeDetection: ChangeDetectionStrategy.Eager,
@@ -2469,5 +2470,32 @@ describe('IconData icons', () => {
         const el = fixture.nativeElement as HTMLElement;
         expect(el.querySelector('.p-dialog-close-button span.pi-ban')).toBeTruthy();
         expect(el.querySelector('.p-dialog-close-button svg[data-pi]')).toBeNull();
+    });
+});
+
+describe('Dialog translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Dialog],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the close and maximize labels when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(Dialog);
+        fixture.componentRef.setInput('header', 'Header');
+        fixture.componentRef.setInput('maximizable', true);
+        fixture.componentRef.setInput('visible', true);
+        await fixture.whenStable();
+        const root: HTMLElement = fixture.nativeElement;
+        expect(root.querySelector('[aria-label="Close"]')).toBeTruthy();
+        expect(root.querySelector('[aria-label="Maximize"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { close: 'Fermer', maximizeLabel: 'Agrandir' } });
+        await fixture.whenStable();
+
+        expect(root.querySelector('[aria-label="Fermer"]')).toBeTruthy();
+        expect(root.querySelector('[aria-label="Agrandir"]')).toBeTruthy();
     });
 });

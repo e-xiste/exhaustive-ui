@@ -35,6 +35,7 @@ import { absolutePosition, addStyle, appendChild, find, findSingle, getAttribute
 import { BlockableUI, FilterMatchMode, FilterMetadata, FilterOperator, FilterService, LazyLoadMeta, OverlayService, PrimeTemplate, ScrollerOptions, SelectItem, SharedModule, SortMeta, TableState, TranslationKeys } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Button, ButtonModule } from '@exhaustive-ui/core/button';
 import { CheckboxChangeEvent, CheckboxModule } from '@exhaustive-ui/core/checkbox';
@@ -486,10 +487,11 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
      */
     readonly paginatorDropdownScrollHeight = input<string>('200px');
     /**
-     * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}
+     * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}; ICU plurals such as `{totalRecords, plural, one {# record} other {# records}}` are supported. Defaults to the `currentPageReportTemplate` translation.
+     * @defaultValue '{currentPage} of {totalPages}'
      * @group Props
      */
-    readonly currentPageReportTemplate = input<string>('{currentPage} of {totalPages}');
+    readonly currentPageReportTemplate = input<string | undefined>();
     /**
      * Whether to display current page report.
      * @group Props
@@ -3071,10 +3073,10 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
      */
     readonly reorderAnnouncement = signal<string>('');
 
+    protected readonly $locale = injectLocale();
+
     announceReorder(key: 'columnMoved' | 'rowMoved', position: number, total: number) {
-        const fallback = key === 'columnMoved' ? 'Column moved to position {position} of {total}' : 'Row moved to position {position} of {total}';
-        const template = this.config.translation?.aria?.[key] ?? fallback;
-        this.reorderAnnouncement.set(template.replace('{position}', String(position)).replace('{total}', String(total)));
+        this.reorderAnnouncement.set(formatMessage(this.config.translation?.aria?.[key], { position, total }, this.$locale()));
     }
 
     onColumnDragEnd() {

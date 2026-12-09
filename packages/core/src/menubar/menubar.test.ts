@@ -7,6 +7,7 @@ import { MenuItem, SharedModule } from '@exhaustive-ui/core/api';
 import { Menubar, MenubarSub } from './menubar';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 @Component({
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
@@ -1976,5 +1977,27 @@ describe('Menubar destroyed while it loses the focus', () => {
 
         expect(emit).not.toHaveBeenCalled();
         expect(fixture.componentInstance.blurred).toBe(false);
+    });
+});
+
+describe('Menubar translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Menubar, RouterTestingModule],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the menu button label when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(Menubar);
+        fixture.componentRef.setInput('model', [{ label: 'File' }]);
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="Navigation"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { navigation: 'Menu principal' } });
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector('[aria-label="Menu principal"]')).toBeTruthy();
     });
 });

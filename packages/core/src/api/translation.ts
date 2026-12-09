@@ -255,6 +255,34 @@ export interface Translation {
      * Texts of Editor, by key of `EditorLabels`; missing keys fall back to English.
      */
     editor?: TranslationSection;
+    /**
+     * Template of the current page report of Paginator, also used by Table, TreeTable and DataView. Placeholders: `{currentPage}`, `{totalPages}`, `{first}`, `{last}`, `{rows}` and `{totalRecords}`; ICU plurals such as `{totalRecords, plural, one {# record} other {# records}}` are supported.
+     */
+    currentPageReportTemplate?: string;
+    /**
+     * Summary of the FileUpload message for a file that is too large. `{0}` is the name of the file.
+     */
+    invalidFileSizeMessageSummary?: string;
+    /**
+     * Detail of the FileUpload message for a file that is too large. `{0}` is the maximum size.
+     */
+    invalidFileSizeMessageDetail?: string;
+    /**
+     * Summary of the FileUpload message for a file of a type that is not accepted. `{0}` is the name of the file.
+     */
+    invalidFileTypeMessageSummary?: string;
+    /**
+     * Detail of the FileUpload message for a file of a type that is not accepted. `{0}` is the list of the accepted types.
+     */
+    invalidFileTypeMessageDetail?: string;
+    /**
+     * Summary of the FileUpload message when too many files are chosen.
+     */
+    invalidFileLimitMessageSummary?: string;
+    /**
+     * Detail of the FileUpload message when too many files are chosen. `{0}` and `{count}` are the maximum number of files.
+     */
+    invalidFileLimitMessageDetail?: string;
 }
 /**
  * Texts of one component in the translation: strings, lists of strings, and nested groups of strings, by key of the labels of the component.
@@ -389,6 +417,38 @@ export interface Aria {
     smartTextareaHint?: string;
     smartPaste?: string;
     smartPasteFilled?: string;
+    /**
+     * Name of the button of Password that hides the password.
+     */
+    passwordHide?: string;
+    /**
+     * Name of the button of Password that shows the password.
+     */
+    passwordShow?: string;
+    /**
+     * Name of the button of Select that opens the list of options.
+     */
+    dropdownTrigger?: string;
+    /**
+     * Name of the button of TreeSelect that opens the tree.
+     */
+    treeSelectTrigger?: string;
+    /**
+     * Text announced while suggestions are loading, such as in Mention.
+     */
+    loading?: string;
+    /**
+     * Label of ToggleButton when it is on and no `onLabel` is given.
+     */
+    toggleOn?: string;
+    /**
+     * Label of ToggleButton when it is off and no `offLabel` is given.
+     */
+    toggleOff?: string;
+    /**
+     * Name of the navigation landmark of Breadcrumb when no `ariaLabel` is given.
+     */
+    breadcrumb?: string;
 }
 /**
  * Texts of FormRenderer. `{0}`, `{1}` and `{2}` are replaced as described in FormRendererLabels.

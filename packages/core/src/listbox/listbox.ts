@@ -27,6 +27,7 @@ import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { equals, findLastIndex, findSingle, focus, getFirstFocusableElement, isEmpty, isFunction, isNotEmpty, isPrintableCharacter, resolveFieldData, uuid } from '@exhaustive-ui/utils';
 import { FilterService, Footer, Header, PrimeTemplate, ScrollerOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Checkbox } from '@exhaustive-ui/core/checkbox';
@@ -413,8 +414,9 @@ export class Listbox extends BaseEditableHolder<ListBoxPassThrough> {
     readonly emptySelectionMessage = input<string | undefined>();
     /**
      * Text to be displayed in hidden accessible field when options are selected. Defaults to global value in i18n translation configuration.
+     * `{0}` and `{count}` are the number of selected options, and ICU plurals such as `{count, plural, one {# item selected} other {# items selected}}` are supported.
      * @group Props
-     * @defaultValue '{0} items selected'
+     * @defaultValue '{count, plural, one {# item selected} other {# items selected}}'
      */
     readonly selectionMessage = input<string | undefined>();
     /**
@@ -849,6 +851,8 @@ export class Listbox extends BaseEditableHolder<ListBoxPassThrough> {
 
     translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
 
+    protected readonly $locale = injectLocale();
+
     focused = signal<boolean | undefined>(undefined);
 
     scrollerTabIndex = signal<string>('0');
@@ -871,7 +875,12 @@ export class Listbox extends BaseEditableHolder<ListBoxPassThrough> {
 
     emptySelectionMessageText = computed(() => this.emptySelectionMessage() || this.translation().emptySelectionMessage || '');
 
-    selectedMessageText = computed(() => (this.hasSelectedOption() ? this.selectionMessageText().replaceAll('{0}', this.multiple() ? this.modelValue().length : '1') : this.emptySelectionMessageText()));
+    /** The selection message for `count` selected options: `{0}` and `{count}` are the count, with ICU plurals. */
+    formatSelectionMessage(count: number): string {
+        return formatMessage(this.selectionMessageText(), { 0: count, count }, this.$locale());
+    }
+
+    selectedMessageText = computed(() => (this.hasSelectedOption() ? this.formatSelectionMessage(this.multiple() ? (this.modelValue()?.length ?? 0) : 1) : this.emptySelectionMessageText()));
 
     ariaSetSize = computed(() => this.visibleOptions().filter((option) => !this.isOptionGroup(option)).length);
 

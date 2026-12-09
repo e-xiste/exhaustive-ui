@@ -4,7 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
 import { MessageService, PrimeTemplate, SharedModule, ToastMessageOptions } from '@exhaustive-ui/core/api';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { Toast, ToastItem } from './toast';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
@@ -2358,5 +2358,30 @@ describe('IconData icons', () => {
         expect(icon.classList.contains('pi-bell')).toBe(true);
         expect((el.querySelector('span.p-toast-close-icon') as HTMLElement).classList.contains('pi-ban')).toBe(true);
         expect(el.querySelector('svg[data-pi]')).toBeNull();
+    });
+});
+
+describe('Toast translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Toast],
+            providers: [MessageService, provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the close button label when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(Toast);
+        await fixture.whenStable();
+        TestBed.inject(MessageService).add({ severity: 'info', summary: 'Saved', sticky: true });
+        await fixture.whenStable();
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="Close"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { close: 'Fermer' } });
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector('[aria-label="Fermer"]')).toBeTruthy();
     });
 });

@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 
 import { SharedModule, TreeNode } from '@exhaustive-ui/core/api';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { MultiSelect } from '@exhaustive-ui/core/multiselect';
 import { of } from 'rxjs';
 import { Scroller } from '@exhaustive-ui/core/scroller';
@@ -2942,6 +2942,16 @@ describe('TreeTable', () => {
                 return togglers[0].componentInstance as TreeTableToggler;
             }
 
+            it('should update the toggler label when the translation changes after render', async () => {
+                const button = () => templatesFixture.debugElement.queryAll(By.directive(TreeTableToggler))[0].nativeElement.querySelector('button') as HTMLButtonElement;
+                expect(button().getAttribute('aria-label')).toBe('Row Expanded');
+
+                TestBed.inject(Exhaustive).setTranslation({ aria: { expandRow: 'Déplier la ligne' } });
+                await templatesFixture.whenStable();
+
+                expect(button().getAttribute('aria-label')).toBe('Déplier la ligne');
+            });
+
             it('should emit onNodeExpand from the real toggler onClick()', () => {
                 const toggler = firstToggler();
                 expect(toggler.rowNode().node.expanded).toBeFalsy();
@@ -5461,5 +5471,30 @@ describe('TreeTable checkboxes without a label', () => {
 
         const header = fixture.debugElement.query(By.css('p-treeTableHeaderCheckbox input[type="checkbox"]')).nativeElement as HTMLInputElement;
         expect(header.getAttribute('aria-label')).toBe('All items unselected');
+    });
+});
+
+describe('TreeTable translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TreeTableModule],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should pass the translated current page report to its paginator', async () => {
+        const fixture = TestBed.createComponent(TreeTable);
+        fixture.componentRef.setInput('value', [{ data: { id: 1 } }, { data: { id: 2 } }, { data: { id: 3 } }]);
+        fixture.componentRef.setInput('paginator', true);
+        fixture.componentRef.setInput('rows', 2);
+        fixture.componentRef.setInput('showCurrentPageReport', true);
+        await fixture.whenStable();
+        const report = () => (fixture.nativeElement.querySelector('.p-paginator-current') as HTMLElement).textContent?.trim();
+        expect(report()).toBe('1 of 2');
+
+        TestBed.inject(Exhaustive).setTranslation({ currentPageReportTemplate: 'Page {currentPage} sur {totalPages}' });
+        await fixture.whenStable();
+        expect(report()).toBe('Page 1 sur 2');
     });
 });

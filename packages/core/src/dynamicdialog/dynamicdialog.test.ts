@@ -1,4 +1,4 @@
-import { ApplicationRef, ChangeDetectionStrategy, Component, createComponent, createEnvironmentInjector, EnvironmentInjector, ErrorHandler, Injectable, provideZonelessChangeDetection, inject, input } from '@angular/core';
+import { ApplicationRef, ChangeDetectionStrategy, Component, createComponent, createEnvironmentInjector, EnvironmentInjector, ErrorHandler, Injectable, provideZonelessChangeDetection, inject, input, computed } from '@angular/core';
 import { DialogService } from './dialogservice';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -7,6 +7,7 @@ import { Subject } from 'rxjs';
 import { DynamicDialog } from './dynamicdialog';
 import { DynamicDialogConfig } from './dynamicdialog-config';
 import { DynamicDialogRef } from './dynamicdialog-ref';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 
 // Test components to be used in dynamic dialogs
 @Component({
@@ -818,5 +819,44 @@ describe('DialogService in a zoneless application', () => {
 
         expect(errors).toEqual([]);
         expect(document.querySelector('.zoneless-dialog-content')).toBeNull();
+    });
+});
+
+describe('DynamicDialog translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        const ref = {
+            close: () => {},
+            destroy: () => {},
+            dragStart: () => {},
+            dragEnd: () => {},
+            resizeInit: () => {},
+            resizeEnd: () => {},
+            maximize: () => {},
+            onClose: new Subject(),
+            onDestroy: new Subject(),
+            onDragStart: new Subject(),
+            onDragEnd: new Subject(),
+            onResizeInit: new Subject(),
+            onResizeEnd: new Subject(),
+            onMaximize: new Subject(),
+            onChildComponentLoaded: new Subject()
+        };
+        await TestBed.configureTestingModule({
+            imports: [DynamicDialog],
+            providers: [{ provide: DynamicDialogRef, useValue: ref }, { provide: DynamicDialogConfig, useValue: new DynamicDialogConfig() }, provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the default close label when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(DynamicDialog);
+        await fixture.whenStable();
+        const dialog = fixture.componentInstance;
+        const label = computed(() => dialog.defaultCloseAriaLabel);
+        expect(label()).toBe('Close');
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { close: 'Fermer' } });
+
+        expect(label()).toBe('Fermer');
     });
 });

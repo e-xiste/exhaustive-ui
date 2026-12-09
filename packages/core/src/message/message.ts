@@ -3,6 +3,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject,
 import { MotionOptions } from '@exhaustive-ui/motion';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { TimesIcon } from '@exhaustive-ui/core/icons';
@@ -89,6 +90,8 @@ const MESSAGE_INSTANCE = new InjectionToken<Message>('MESSAGE_INSTANCE');
     }
 })
 export class Message extends BaseComponent<MessagePassThrough> {
+    protected readonly $translation = injectTranslation();
+
     componentName = 'Message';
 
     protected readonly iconData = iconData;
@@ -178,7 +181,7 @@ export class Message extends BaseComponent<MessagePassThrough> {
     }>();
 
     closeAriaLabel() {
-        return this.config.translation.aria ? this.config.translation.aria.close : undefined;
+        return this.$translation().aria?.close;
     }
 
     visible = signal<boolean>(true);

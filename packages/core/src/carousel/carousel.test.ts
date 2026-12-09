@@ -5,7 +5,7 @@ import { By } from '@angular/platform-browser';
 
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import type { CarouselPageEvent, CarouselResponsiveOptions } from '@exhaustive-ui/core/types/carousel';
 import { Carousel } from './carousel';
 
@@ -1899,5 +1899,29 @@ describe('Carousel destroyed', () => {
         fixture.destroy();
 
         expect(style.isConnected).toBe(false);
+    });
+});
+
+describe('Carousel translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Carousel],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the indicator labels when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(Carousel);
+        fixture.componentRef.setInput('value', [1, 2, 3]);
+        fixture.componentRef.setInput('numVisible', 1);
+        fixture.componentRef.setInput('numScroll', 1);
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="1"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { pageLabel: 'Page {page}' } });
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector('[aria-label="Page 1"]')).toBeTruthy();
     });
 });

@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, NgModule, signal, TemplateRef, ViewEncapsulation, contentChild, contentChildren, output } from '@angular/core';
-import { PrimeTemplate, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { TimesCircleIcon } from '@exhaustive-ui/core/icons';
@@ -105,6 +106,8 @@ import { ChipStyle } from './style/chipstyle';
     hostDirectives: [Bind]
 })
 export class Chip extends BaseComponent<ChipPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     componentName = 'Chip';
 
     protected readonly iconData = iconData;
@@ -172,7 +175,7 @@ export class Chip extends BaseComponent<ChipPassThrough> {
     visible = signal<boolean>(true);
 
     get removeAriaLabel() {
-        return this.config.getTranslation(TranslationKeys.ARIA)['removeLabel'];
+        return this.$translation().aria?.removeLabel;
     }
     /**
      * Used to pass all properties of the chipProps to the Chip component.

@@ -6,6 +6,7 @@ import { SharedModule } from '@exhaustive-ui/core/api';
 import { Image, ImageModule } from './image';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 // Using image paths from photoservice.ts to ensure consistency
 const mockImageSrc = 'https://primefaces.org/cdn/primeng/images/galleria/galleria1.jpg';
 const mockPreviewImageSrc = 'https://primefaces.org/cdn/primeng/images/galleria/galleria2.jpg';
@@ -1277,5 +1278,28 @@ describe('Image destroyed while the preview is open', () => {
         fixture.destroy();
 
         expect(document.body.classList.contains('p-overflow-hidden')).toBe(false);
+    });
+});
+
+describe('Image translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Image],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the preview button label when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(Image);
+        fixture.componentRef.setInput('src', 'photo.jpg');
+        fixture.componentRef.setInput('preview', true);
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('button[aria-label="Zoom Image"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { zoomImage: "Agrandir l'image" } });
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector(`button[aria-label="Agrandir l'image"]`)).toBeTruthy();
     });
 });

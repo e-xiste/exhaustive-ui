@@ -4,6 +4,7 @@ import { MotionEvent, MotionOptions } from '@exhaustive-ui/motion';
 import { getWindowScrollTop } from '@exhaustive-ui/utils';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Button, ButtonProps } from '@exhaustive-ui/core/button';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
@@ -65,6 +66,8 @@ import { ScrollTopStyle } from './style/scrolltopstyle';
     hostDirectives: [Bind]
 })
 export class ScrollTop extends BaseComponent<ScrollTopPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     componentName = 'ScrollTop';
 
     protected readonly iconData = iconData;
@@ -128,7 +131,7 @@ export class ScrollTop extends BaseComponent<ScrollTopPassThrough> {
      * Fallback name of the icon-only button, from the aria.scrollTop locale key.
      */
     scrollTopLabel(): string | undefined {
-        return this.config.translation.aria?.scrollTop;
+        return this.$translation().aria?.scrollTop;
     }
     /**
      * Used to pass all properties of the ButtonProps to the Button component.

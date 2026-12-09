@@ -264,7 +264,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     </tr>
                     <tr>
                         <td>selectionMessage</td>
-                        <td>&#123;0&#125; items selected</td>
+                        <td>&#123;count, plural, one &#123;# item selected&#125; other &#123;# items selected&#125;&#125;</td>
                     </tr>
                     <tr>
                         <td>emptySelectionMessage</td>
@@ -277,6 +277,34 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <tr>
                         <td>emptyMessage</td>
                         <td>No available options</td>
+                    </tr>
+                    <tr>
+                        <td>currentPageReportTemplate</td>
+                        <td>&#123;currentPage&#125; of &#123;totalPages&#125;</td>
+                    </tr>
+                    <tr>
+                        <td>invalidFileSizeMessageSummary</td>
+                        <td>&#123;0&#125;: Invalid file size,</td>
+                    </tr>
+                    <tr>
+                        <td>invalidFileSizeMessageDetail</td>
+                        <td>maximum upload size is &#123;0&#125;.</td>
+                    </tr>
+                    <tr>
+                        <td>invalidFileTypeMessageSummary</td>
+                        <td>&#123;0&#125;: Invalid file type,</td>
+                    </tr>
+                    <tr>
+                        <td>invalidFileTypeMessageDetail</td>
+                        <td>allowed file types: &#123;0&#125;.</td>
+                    </tr>
+                    <tr>
+                        <td>invalidFileLimitMessageSummary</td>
+                        <td>Maximum number of files exceeded,</td>
+                    </tr>
+                    <tr>
+                        <td>invalidFileLimitMessageDetail</td>
+                        <td>limit is &#123;0&#125; at most.</td>
                     </tr>
                     <tr>
                         <td>aria.trueLabel</td>
@@ -296,7 +324,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     </tr>
                     <tr>
                         <td>aria.stars</td>
-                        <td>&#123;star&#125; stars</td>
+                        <td>&#123;star, plural, one &#123;# star&#125; other &#123;# stars&#125;&#125;</td>
                     </tr>
                     <tr>
                         <td>aria.selectAll</td>
@@ -537,6 +565,38 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <tr>
                         <td>aria.comparisonSlider</td>
                         <td>Comparison Slider</td>
+                    </tr>
+                    <tr>
+                        <td>aria.passwordHide</td>
+                        <td>Hide Password</td>
+                    </tr>
+                    <tr>
+                        <td>aria.passwordShow</td>
+                        <td>Show Password</td>
+                    </tr>
+                    <tr>
+                        <td>aria.dropdownTrigger</td>
+                        <td>dropdown trigger</td>
+                    </tr>
+                    <tr>
+                        <td>aria.treeSelectTrigger</td>
+                        <td>treeselect trigger</td>
+                    </tr>
+                    <tr>
+                        <td>aria.loading</td>
+                        <td>Loading...</td>
+                    </tr>
+                    <tr>
+                        <td>aria.toggleOn</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>aria.toggleOff</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>aria.breadcrumb</td>
+                        <td>Breadcrumb</td>
                     </tr>
                 </tbody>
             </table>
