@@ -22,8 +22,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <app-docsectiontext>
             <p>
                 The texts come from the <i>labels</i> input, then the <i>cookieConsent</i> key of the translation set with <i>provideExhaustive</i> or <i>setTranslation</i>, then the English defaults: <i>title</i>, <i>message</i>, <i>policyLink</i>,
-                <i>acceptAll</i>, <i>rejectAll</i>, <i>customize</i>, <i>preferencesTitle</i>, <i>preferencesMessage</i>, <i>save</i>, <i>close</i>, <i>alwaysActive</i>, the four column headers of the services table, <i>reopen</i> and <i>saved</i>,
-                the sentence announced to screen readers. The labels and descriptions of the categories are your own data: translate them in the configuration. The <i>message</i> template replaces the message with any content.
+                <i>acceptAll</i>, <i>rejectAll</i>, <i>customize</i>, <i>preferencesTitle</i>, <i>preferencesMessage</i>, <i>save</i>, <i>close</i>, <i>alwaysActive</i>, the four column headers of the services table, <i>reopen</i>, <i>saved</i>, the
+                sentence announced to screen readers, and <i>necessaryCategory</i>, the name of a required category without label. For the whole application, set them once, for example
+                <i>provideExhaustive({{ '{' }} translation: {{ '{' }} cookieConsent: {{ '{' }} acceptAll: 'Tout accepter' {{ '}' }} {{ '}' }} {{ '}' }})</i>; a later <i>setTranslation</i> updates the texts in place. The labels and descriptions of the
+                categories are your own data: translate them in the configuration. The <i>message</i> template replaces the message with any content.
             </p>
         </app-docsectiontext>
         <div class="card">
@@ -62,6 +64,7 @@ export class TranslationDoc {
         servicePurpose: 'Finalité',
         serviceDuration: 'Durée',
         reopen: 'Préférences de cookies',
-        saved: 'Vos choix de cookies ont été enregistrés.'
+        saved: 'Vos choix de cookies ont été enregistrés.',
+        necessaryCategory: 'Strictement nécessaires'
     };
 }

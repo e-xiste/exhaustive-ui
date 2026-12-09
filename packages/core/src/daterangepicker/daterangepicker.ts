@@ -20,13 +20,13 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { getFocusableElements, uuid } from '@exhaustive-ui/utils';
 import { OverlayOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { injectLabels, injectTranslation } from '@exhaustive-ui/core/config';
 import { CalendarIcon, TimesIcon } from '@exhaustive-ui/core/icons';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { Overlay } from '@exhaustive-ui/core/overlay';
@@ -457,7 +457,7 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
      */
     readonly panelStyleClass = input<string | undefined>();
     /**
-     * Texts of the component, merged with the English defaults.
+     * Texts of the component, merged with the `dateRangePicker` section of the translation, the `datePresets` section and the English defaults.
      * @group Props
      */
     readonly labels = input<Partial<DateRangePickerLabels> | undefined>();
@@ -570,13 +570,15 @@ export class DateRangePicker extends BaseInput<DateRangePickerPassThrough> {
     /** The current day, read again each time the panel opens, for the relative presets. */
     readonly today = signal(new Date());
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: null });
+    private readonly translation = injectTranslation();
 
-    /** The English defaults, then the `datePresets` translation shared with DatePicker, then the labels input. */
+    /** The labels input over the `dateRangePicker` section of the translation, without defaults. */
+    private readonly ownLabels = injectLabels('dateRangePicker', {} as Partial<DateRangePickerLabels>, this.labels);
+
+    /** The labels input, then the `dateRangePicker` section of the translation, then the `datePresets` section shared with DatePicker, then the English defaults. */
     readonly mergedLabels = computed<DateRangePickerLabels>(() => {
-        this.translation();
-        const translated = Object.fromEntries(Object.entries(this.config.getTranslation('datePresets') ?? {}).filter(([, value]) => typeof value === 'string' && value)) as Partial<DateRangePickerLabels>;
-        return { ...DATERANGEPICKER_DEFAULT_LABELS, ...translated, ...(this.labels() ?? {}) };
+        const presets = Object.fromEntries(Object.entries(this.translation()?.datePresets ?? {}).filter(([, value]) => typeof value === 'string' && value)) as Partial<DateRangePickerLabels>;
+        return { ...DATERANGEPICKER_DEFAULT_LABELS, ...presets, ...this.ownLabels() };
     });
 
     readonly names = computed<DateRangePickerNames>(() => {

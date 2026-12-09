@@ -626,7 +626,7 @@ export interface FormRendererLabels {
      */
     errorSummaryTitle: string;
     /**
-     * Announcement of an invalid submit: `{0}` the number of errors.
+     * Announcement of an invalid submit: `{count}` the number of errors, as an ICU plural message such as `{count, plural, one {# field needs your attention.} other {# fields need your attention.}}`; `{0}` is the same number, for older translations.
      */
     errorsMessage: string;
     /**

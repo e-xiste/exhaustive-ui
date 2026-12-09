@@ -13,7 +13,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>
                 <i>types</i> limits the palette to the allowed field types, in their order. <i>palette</i> replaces it with your own items: a <i>type</i>, a <i>label</i> and <i>defaults</i> merged into the new field, so a preset such as a country
                 list or a consent checkbox is one click away. <i>validatorNames</i> lists the custom validators the properties panel offers, and <i>validators</i> and <i>loaders</i> give their functions to the previews. <i>showPreview</i> and
-                <i>showJson</i> hide the views of the toolbar, <i>breakpoint</i> sets the width under which the panels become tabs, and every text is replaced or translated with <i>labels</i> or the <i>formBuilder</i> key of the locale texts.
+                <i>showJson</i> hide the views of the toolbar, <i>breakpoint</i> sets the width under which the panels become tabs, and every text is replaced or translated with <i>labels</i> or the <i>formBuilder</i> key of the locale texts, the
+                names of the field types included: <i>provideExhaustive({{ '{' }} translation: {{ '{' }} formBuilder: {{ '{' }} palette: 'Champs', types: {{ '{' }} text: 'Texte' {{ '}' }} {{ '}' }} {{ '}' }} {{ '}' }})</i>.
             </p>
         </app-docsectiontext>
         <div class="card">

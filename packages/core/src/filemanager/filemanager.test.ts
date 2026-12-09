@@ -865,6 +865,71 @@ describe('FileManager', () => {
             }
         });
 
+        it('should update the texts live from the fileManager section, under the labels input', async () => {
+            const config = TestBed.inject(Exhaustive);
+            expect(el.querySelector('.p-filemanager-status-bar')!.textContent).toContain('6 items');
+            config.setTranslation({ fileManager: { root: 'Racine', toolbar: 'Actions', itemCount: '{count, plural, one {# élément} other {# éléments}}' } });
+            await settle();
+            expect(el.querySelector('.p-breadcrumb')!.textContent).toContain('Racine');
+            expect(el.querySelector('[role="toolbar"]')!.getAttribute('aria-label')).toBe('Actions');
+            expect(el.querySelector('.p-filemanager-status-bar')!.textContent).toContain('6 éléments');
+            host.labels.set({ root: 'Drive' });
+            await settle();
+            expect(el.querySelector('.p-breadcrumb')!.textContent).toContain('Drive');
+            expect(el.querySelector('[role="toolbar"]')!.getAttribute('aria-label')).toBe('Actions');
+        });
+
+        it('should write the counts with ICU plurals', async () => {
+            const config = TestBed.inject(Exhaustive);
+            expect(fm().countText(1)).toBe('1 item');
+            expect(fm().countText(2)).toBe('2 items');
+            expect(fm().countMessage('multipleSelection', 1)).toBe('1 item selected');
+            expect(fm().countMessage('multipleSelection', 2)).toBe('2 items selected');
+            expect(fm().countMessage('deleteMessage', 1)).toBe('Delete this item? This cannot be undone.');
+            expect(fm().countMessage('deleteMessage', 3)).toBe('Delete these 3 items? This cannot be undone.');
+            expect(fm().countMessage('deleted', 1)).toBe('1 item deleted');
+            expect(fm().countMessage('moved', 2, { 1: 'Docs', folder: 'Docs' })).toBe('2 items moved to Docs');
+            expect(fm().countMessage('copied', 1, { 1: 'Docs', folder: 'Docs' })).toBe('1 item copied to Docs');
+            expect(fm().countMessage('uploadStarted', 1, { 1: 'Docs', folder: 'Docs' })).toBe('Uploading 1 file to Docs');
+            expect(fm().countMessage('uploadStarted', 4, { 1: 'Docs', folder: 'Docs' })).toBe('Uploading 4 files to Docs');
+            expect(fm().countMessage('searchResults', 0, { 1: 'x', query: 'x' })).toBe('No result for "x"');
+            expect(fm().countMessage('searchResults', 1, { 1: 'x', query: 'x' })).toBe('1 result for "x"');
+            expect(fm().countMessage('selectedCount', 2, { 1: '3 KB', size: '3 KB' })).toBe('2 selected (3 KB)');
+
+            // French: 0 and 1 are singular; Polish: few and many
+            config.locale.set('fr');
+            host.labels.set({ deleted: '{count, plural, one {# élément supprimé} other {# éléments supprimés}}' });
+            await settle(1);
+            expect(fm().countMessage('deleted', 0)).toBe('0 élément supprimé');
+            expect(fm().countMessage('deleted', 2)).toBe('2 éléments supprimés');
+            config.locale.set('pl');
+            host.labels.set({ itemCount: '{count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}}' });
+            await settle(1);
+            expect(fm().countText(1)).toBe('1 element');
+            expect(fm().countText(3)).toBe('3 elementy');
+            expect(fm().countText(5)).toBe('5 elementów');
+        });
+
+        it('should keep the texts written with {0} before the plural messages', async () => {
+            host.labels.set({ itemCount: '{0} éléments', itemCountOne: '1 élément', moved: '{0} éléments déplacés vers {1}', searchResults: '{0} résultats pour « {1} »' });
+            await settle(1);
+            expect(fm().countText(1)).toBe('1 élément');
+            expect(fm().countText(4)).toBe('4 éléments');
+            expect(fm().countMessage('moved', 2, { 1: 'Docs', folder: 'Docs' })).toBe('2 éléments déplacés vers Docs');
+            expect(fm().countMessage('searchResults', 2, { 1: 'ea', query: 'ea' })).toBe('2 résultats pour « ea »');
+        });
+
+        it('should take the clipboard status from the labels', async () => {
+            row('/readme.md').click();
+            await settle(1);
+            await key('x', { ctrlKey: true });
+            expect(el.querySelector('.p-filemanager-status-bar')!.textContent).toContain('Cut: 1');
+            expect(live()).toBe('1 item cut, paste it in a folder');
+            host.labels.set({ clipboardStatus: '{count} × {action}', cut: 'Couper' });
+            await settle(1);
+            expect(el.querySelector('.p-filemanager-status-bar')!.textContent).toContain('1 × Couper');
+        });
+
         it('should render the templates', async () => {
             fixture.destroy();
             @Component({

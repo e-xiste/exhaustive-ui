@@ -424,6 +424,39 @@ describe('DateRangePicker', () => {
             // the labels input comes first
             expect(option('custom').textContent!.trim()).toBe('Autre période');
         });
+
+        it('should take the texts from the dateRangePicker section and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ datePresets: { today: 'Hoy' }, dateRangePicker: { today: "Aujourd'hui", presetsLabel: 'Raccourcis', chooseRangeLabel: 'Choisir une période', inputLabel: 'Période', clearLabel: 'Effacer' } });
+            await open();
+            // the dateRangePicker section comes before the shared datePresets
+            expect(option('today').textContent!.trim()).toBe("Aujourd'hui");
+            expect(list().getAttribute('aria-label')).toBe('Raccourcis');
+            expect(dropdown().getAttribute('aria-label')).toBe('Choisir une période');
+            expect(input().getAttribute('aria-label')).toBe('Période');
+            config.setTranslation({ dateRangePicker: { presetsLabel: 'Préréglages' } });
+            await render();
+            expect(list().getAttribute('aria-label')).toBe('Préréglages');
+        });
+
+        it('should prefer the labels input over the dateRangePicker section', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ dateRangePicker: { presetsLabel: 'Raccourcis', today: "Aujourd'hui" } });
+            fixture.componentRef.setInput('labels', { presetsLabel: 'Shortcuts' });
+            await open();
+            expect(list().getAttribute('aria-label')).toBe('Shortcuts');
+            expect(option('today').textContent!.trim()).toBe("Aujourd'hui");
+        });
+
+        it('should announce with the translated messages', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ dateRangePicker: { presetSelectedMessage: '{2} : du {0} au {1}', clearedMessage: 'Période effacée' } });
+            await open();
+            option('today').click();
+            await render();
+            expect(live()).toMatch(/^Today : du .+ au .+$/);
+            component.clear(new MouseEvent('click'));
+            await render();
+            expect(live()).toBe('Période effacée');
+        });
     });
 
     describe('Calendars', () => {

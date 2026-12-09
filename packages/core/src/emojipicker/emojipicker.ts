@@ -25,9 +25,9 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { SearchIcon, SpinnerIcon, TimesIcon } from '@exhaustive-ui/core/icons';
@@ -64,8 +64,7 @@ export const EMOJIPICKER_DEFAULT_LABELS: EmojiPickerLabels = {
     empty: 'No emoji found',
     noData: 'No emoji to show',
     error: 'The emojis could not be loaded',
-    results: '{0} emojis found',
-    result: '1 emoji found',
+    results: '{count, plural, one {# emoji found} other {# emojis found}}',
     preview: 'Pick an emoji…',
     frequent: 'Frequently used',
     searchResults: 'Search results',
@@ -397,8 +396,6 @@ export class EmojiPicker extends BaseComponent<EmojiPickerPassThrough> {
 
     private readonly localeId = inject(LOCALE_ID);
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
-
     constructor() {
         super();
         this.bindHostAttrs(this.bindDirectiveInstance, () => this.ptms(['host', 'root']));
@@ -423,7 +420,7 @@ export class EmojiPicker extends BaseComponent<EmojiPickerPassThrough> {
                 untracked(() => this.announcement.set(''));
                 return;
             }
-            const timer = setTimeout(() => this.announce(count === 0 ? this.label('empty') : count === 1 ? this.label('result') : this.label('results').replace('{0}', String(count))), 350);
+            const timer = setTimeout(() => this.announce(count === 0 ? this.label('empty') : this.resultsText(count)), 350);
             onCleanup(() => clearTimeout(timer));
         });
         afterNextRender(() => this.observe());
@@ -645,10 +642,14 @@ export class EmojiPicker extends BaseComponent<EmojiPickerPassThrough> {
 
     readonly searching = computed(() => this.query().trim().length > 0);
 
-    readonly mergedLabels = computed<EmojiPickerLabels>(() => {
-        const translated = this.translation()?.emojiPicker ?? {};
-        return { ...EMOJIPICKER_DEFAULT_LABELS, ...this.dataNames(), ...translated, ...(this.labels() ?? {}) } as EmojiPickerLabels;
-    });
+    /** Texts of `labels` merged over the `emojiPicker` section of the translation; the defaults and the names of the dataset come under them in `mergedLabels`. */
+    private readonly ownLabels = injectLabels<Partial<EmojiPickerLabels>>('emojiPicker', {}, this.labels);
+
+    /** Locale of the plural messages: `locale`, then the locale of provideEmojiPicker, then the `locale` of `provideExhaustive`, then the `LOCALE_ID`. */
+    readonly pluralLocale = injectLocale(() => this.locale() || this.options?.locale);
+
+    /** The texts: `labels`, then the `emojiPicker` section of the translation, then the category names of the dataset, then the English defaults. */
+    readonly mergedLabels = computed<EmojiPickerLabels>(() => ({ ...EMOJIPICKER_DEFAULT_LABELS, ...this.dataNames(), ...this.ownLabels() }) as EmojiPickerLabels);
 
     /** The dataset, normalized and filtered. */
     readonly index = computed<EmojiPickerIndex | null>(() => {
@@ -841,6 +842,13 @@ export class EmojiPicker extends BaseComponent<EmojiPickerPassThrough> {
     label(key: keyof EmojiPickerLabels | string): string {
         const labels = this.mergedLabels() as unknown as Record<string, string>;
         return labels[key] ?? this.capitalize(key.replace(/-/g, ' '));
+    }
+
+    /** The announced number of results, with the `results` plural message; a `results` text without plural keeps the `result` text for one emoji. */
+    resultsText(count: number): string {
+        const text = this.label('results');
+        if (!/,\s*plural\s*,/.test(text) && count === 1 && this.mergedLabels().result) return this.mergedLabels().result!;
+        return formatMessage(text, { 0: count, count }, this.pluralLocale());
     }
 
     capitalize(text: string): string {

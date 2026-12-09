@@ -281,6 +281,72 @@ describe('Scheduler', () => {
             TestBed.inject(Exhaustive).setTranslation({ today: 'Today' });
         });
 
+        it('should take the texts from the scheduler section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ today: 'Hoy', scheduler: { today: "Aujourd'hui", month: 'Mois', views: 'Vue', previous: 'Précédent', next: 'Suivant' } });
+            await render();
+            // the scheduler section comes before the flat today key
+            expect(host.querySelector('.p-scheduler-navigation')?.textContent).toContain("Aujourd'hui");
+            expect(host.querySelector('.p-selectbutton')?.textContent).toContain('Mois');
+            expect(host.querySelector(`#${component.viewsLabelId}`)?.textContent).toBe('Vue');
+            expect(host.querySelector('[aria-label="Précédent"]')).toBeTruthy();
+            expect(host.querySelector('[aria-label="Suivant"]')).toBeTruthy();
+            config.setTranslation({ scheduler: { month: 'Monat' } });
+            await render();
+            expect(host.querySelector('.p-selectbutton')?.textContent).toContain('Monat');
+        });
+
+        it('should prefer the labels input over the scheduler section', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ scheduler: { month: 'Mois', week: 'Semaine' } });
+            fixture.componentRef.setInput('labels', { month: 'Monat' });
+            await render();
+            const views = host.querySelector('.p-selectbutton')?.textContent;
+            expect(views).toContain('Monat');
+            expect(views).toContain('Semaine');
+        });
+
+        it('should translate every text of the scheduler', async () => {
+            fixture.componentRef.setInput('maxEventsPerDay', 1);
+            fixture.componentRef.setInput('editable', true);
+            TestBed.inject(Exhaustive).setTranslation({
+                scheduler: { allDay: 'Toute la journée', more: '+{0} autres', noEvents: 'Aucun événement', editableHint: 'Alt et flèches', weekOf: 'Semaine du {0}' }
+            });
+            await setEvents([
+                { id: 'a', title: 'Standup', start: at(3, 9), end: at(3, 10) },
+                { id: 'b', title: 'Holiday', start: at(3, 0), allDay: true }
+            ]);
+            expect(cell(3).querySelector('.p-scheduler-more')?.textContent?.trim()).toBe('+1 autres');
+            expect(host.textContent).toContain('Alt et flèches');
+            await setView('week');
+            expect(host.querySelector('.p-scheduler-all-day-label')?.textContent?.trim()).toBe('Toute la journée');
+            await setView('agenda');
+            await setEvents([]);
+            expect(host.textContent).toContain('Aucun événement');
+        });
+
+        it('should pick the plural form of the counts for the locale', async () => {
+            fixture.componentRef.setInput('maxEventsPerDay', 1);
+            const events: SchedulerEvent[] = [
+                { id: 'a', title: 'Standup', start: at(3, 9), end: at(3, 10) },
+                { id: 'b', title: 'Lunch', start: at(3, 12), end: at(3, 13) },
+                { id: 'c', title: 'Review', start: at(4, 15), end: at(4, 16) }
+            ];
+            await setEvents(events);
+            // English: one and other
+            expect(nameOf(cell(3))).toBe('Thursday, 3 December 2026, 2 events');
+            expect(nameOf(cell(4))).toBe('Friday, 4 December 2026, 1 event');
+            expect(cell(3).querySelector('.p-scheduler-more')?.getAttribute('aria-label')).toBe('1 more event on Thursday, 3 December 2026');
+
+            // Polish: one, few and many
+            TestBed.inject(Exhaustive).setTranslation({
+                scheduler: { eventCount: '{count, plural, one {# wydarzenie} few {# wydarzenia} many {# wydarzeń} other {# wydarzenia}}' }
+            });
+            fixture.componentRef.setInput('locale', 'pl-PL');
+            await setEvents([...events, { id: 'd', title: 'Call', start: at(3, 14), end: at(3, 15) }, ...[1, 2, 3, 4, 5].map((n) => ({ id: `e${n}`, title: `E${n}`, start: at(4, 8 + n), end: at(4, 9 + n) }))]);
+            expect(nameOf(cell(3))).toContain('3 wydarzenia');
+            expect(nameOf(cell(4))).toContain('6 wydarzeń');
+        });
+
         it('should use the clock of the locale or hour12', async () => {
             await setEvents([{ id: 1, title: 'Review', start: at(3, 9), end: at(3, 14) }]);
             expect(nameOf(eventButton(1))).toBe('Review, Thu 3 Dec 09:00 – 14:00');
@@ -600,7 +666,9 @@ describe('Scheduler', () => {
             // the event that overlaps the visible hours stays in the grid
             expect(before[0].textContent?.trim()).toBe('1 earlier');
             expect(after[0].textContent?.trim()).toBe('1 later');
-            expect(before[0].getAttribute('aria-label')).toBe('1 events before 08:00 on Thursday, 3 December 2026');
+            // the plural message agrees with the count
+            expect(before[0].getAttribute('aria-label')).toBe('1 event before 08:00 on Thursday, 3 December 2026');
+            expect(after[0].getAttribute('aria-label')).toBe('1 event after 18:00 on Thursday, 3 December 2026');
             expect(before[0].getAttribute('aria-expanded')).toBe('false');
 
             before[0].click();

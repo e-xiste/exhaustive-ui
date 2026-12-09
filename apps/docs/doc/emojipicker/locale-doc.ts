@@ -16,8 +16,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 accents, and finds names, keywords and shortcodes with or without colons, such as <i>:tada:</i>, which work in every language.
             </p>
             <p>
-                The texts of the picker itself, such as the placeholder, the announcements and the names of the skin tones, come from <i>labels</i> or from the <i>emojiPicker</i> key of the translation, with <i>{{ '{' }}0{{ '}' }}</i> for the number
-                of results.
+                The texts of the picker itself, such as the placeholder, the announcements and the names of the skin tones, come from <i>labels</i> or from the <i>emojiPicker</i> key of the translation. The number of results is an ICU plural message,
+                such as <i>{{ '{' }}count, plural, one {{ '{' }}# emoji found{{ '}' }} other {{ '{' }}# emojis found{{ '}' }}{{ '}' }}</i
+                >, chosen with the plural rules of the locale.
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-4">
@@ -48,8 +49,7 @@ export class LocaleDoc {
             skinTone: 'Couleur de peau',
             loading: 'Chargement des émojis…',
             empty: 'Aucun émoji trouvé',
-            results: '{0} émojis trouvés',
-            result: '1 émoji trouvé',
+            results: '{count, plural, one {# émoji trouvé} other {# émojis trouvés}}',
             preview: 'Choisissez un émoji…',
             frequent: 'Utilisés fréquemment',
             searchResults: 'Résultats de la recherche',
@@ -64,8 +64,7 @@ export class LocaleDoc {
             skinTone: 'Hautfarbe',
             loading: 'Emojis werden geladen…',
             empty: 'Kein Emoji gefunden',
-            results: '{0} Emojis gefunden',
-            result: '1 Emoji gefunden',
+            results: '{count, plural, one {# Emoji gefunden} other {# Emojis gefunden}}',
             preview: 'Emoji auswählen…',
             frequent: 'Häufig verwendet',
             searchResults: 'Suchergebnisse',
@@ -80,8 +79,7 @@ export class LocaleDoc {
             skinTone: '肌の色',
             loading: '絵文字を読み込み中…',
             empty: '絵文字が見つかりません',
-            results: '{0} 件の絵文字',
-            result: '1 件の絵文字',
+            results: '{count, plural, other {# 件の絵文字}}',
             preview: '絵文字を選択…',
             frequent: 'よく使う絵文字',
             searchResults: '検索結果',

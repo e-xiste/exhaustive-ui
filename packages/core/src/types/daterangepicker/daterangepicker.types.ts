@@ -108,6 +108,7 @@ export interface DateRangePickerPresetOption {
 
 /**
  * Texts of DateRangePicker. `{0}` and `{1}` are replaced by the start and the end dates, `{2}` by the label of the preset.
+ * Also read from the `dateRangePicker` section of the translation configuration, then, for the presets, from its `datePresets` section.
  * @group Interface
  */
 export interface DateRangePickerLabels {

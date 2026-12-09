@@ -18,7 +18,10 @@ import { Component } from '@angular/core';
             <p>
                 The tool panel is a group named by its title. Its sliders are labelled and give their value, the crop presets, filters and drawing tools are radio groups moved with the arrow keys, and the annotations are listed as buttons. A polite
                 live region announces each change: "Rotated 90°", "Crop 1200 × 800", "Filter Mono", "Arrow added", "Moved to 120, 80", "Undone: Crop" or "Zoom 150%". Every text can be translated with <i>labels</i>, or for the whole application with
-                the <i>imageEditor</i> key of the translation. The editor has no animation of its own, and the cropper animates its keyboard changes only when the user does not prefer reduced motion.
+                the <i>imageEditor</i> key of the translation, such as <i>provideExhaustive({{ '{' }} translation: {{ '{' }} imageEditor: {{ '{' }} undo: 'Annuler' {{ '}' }} {{ '}' }} {{ '}' }})</i>; <i>annotationsDescription</i> is a plural message
+                with <i>{{ '{' }}count{{ '}' }}</i> and <i>{{ '{' }}list{{ '}' }}</i
+                >, and the default fonts are named by <i>fontSansSerif</i>, <i>fontSerif</i>, <i>fontMonospace</i> and <i>fontHandwriting</i>. The editor has no animation of its own, and the cropper animates its keyboard changes only when the user
+                does not prefer reduced motion.
             </p>
         </app-docsectiontext>
 

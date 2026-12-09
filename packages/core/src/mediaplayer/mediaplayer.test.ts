@@ -915,6 +915,54 @@ describe('MediaPlayer', () => {
             }
         });
 
+        it('updates the texts when the mediaPlayer section of the translation changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            const previous = config.translation;
+
+            try {
+                await loadMedia();
+                expect(button('play')!.getAttribute('aria-label')).toBe('Play');
+                // French: 0 is singular
+                config.locale.set('fr');
+                config.setTranslation({ mediaPlayer: { play: 'Lire', seek: 'Position', seconds: '{count, plural, one {# seconde} other {# secondes}}', timeOf: '{0} sur {1}' } });
+                await fixture.whenStable();
+                expect(button('play')!.getAttribute('aria-label')).toBe('Lire');
+                expect(seek().getAttribute('aria-label')).toBe('Position');
+                expect(seek().getAttribute('aria-valuetext')).toBe('0 seconde sur 20 secondes');
+                await set({ labels: { play: 'Jouer' } });
+                expect(button('play')!.getAttribute('aria-label')).toBe('Jouer');
+                expect(seek().getAttribute('aria-label')).toBe('Position');
+            } finally {
+                config.setTranslation(previous);
+            }
+        });
+
+        it('reads hours, minutes and seconds with ICU plurals, and the texts written before them', () => {
+            const labels = { ...component.mergedLabels() };
+
+            expect(spokenTime(1, labels, 'en')).toBe('1 second');
+            expect(spokenTime(2, labels, 'en')).toBe('2 seconds');
+            expect(spokenTime(3661, labels, 'en')).toBe('1 hour 1 minute 1 second');
+            expect(spokenTime(7322, labels, 'en')).toBe('2 hours 2 minutes 2 seconds');
+            const polish = { ...labels, minutes: '{count, plural, one {# minuta} few {# minuty} many {# minut} other {# minuty}}' };
+            expect(spokenTime(60, polish, 'pl')).toBe('1 minuta');
+            expect(spokenTime(180, polish, 'pl')).toBe('3 minuty');
+            expect(spokenTime(300, polish, 'pl')).toBe('5 minut');
+            // a text without plural keeps the one and several keys
+            expect(spokenTime(1, { ...labels, second: '{0} seconde', seconds: '{0} secondes' }, 'fr')).toBe('1 seconde');
+            expect(spokenTime(2, { ...labels, second: '{0} seconde', seconds: '{0} secondes' }, 'fr')).toBe('2 secondes');
+        });
+
+        it('takes the message of the error event from the labels', async () => {
+            const errors = vi.fn();
+
+            component.onError.subscribe(errors);
+            expect(component.labelOf('noSource')).toBe('No source could be played.');
+            await set({ labels: { noSource: 'Aucune source lisible.' } });
+            component.onSourceError(new Event('error'), true);
+            expect(errors.mock.calls[0][0].message).toBe('Aucune source lisible.');
+        });
+
         it('takes its name from ariaLabel or ariaLabelledBy', async () => {
             await set({ ariaLabel: 'Product tour' });
             expect(host.getAttribute('aria-label')).toBe('Product tour');

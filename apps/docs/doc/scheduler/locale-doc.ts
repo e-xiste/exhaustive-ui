@@ -13,7 +13,9 @@ import { Code } from '@/domain/code';
             <p>
                 Dates and times are formatted with <i>Intl.DateTimeFormat</i> in the <i>locale</i>, which defaults to the <i>LOCALE_ID</i> of the application; <i>hour12</i> forces a 12 or 24-hour clock. <i>firstDayOfWeek</i>, from 0 for Sunday to 6
                 for Saturday, defaults to the <i>firstDayOfWeek</i> of the translation configuration, and the Today button to its <i>today</i> text. Every other text, the view names and the screen reader messages included, can be replaced through
-                <i>labels</i>.
+                <i>labels</i>, or for every Scheduler through the <i>scheduler</i> section of the translation, which the <i>labels</i> input overrides. The messages with a number of events are ICU plural messages, such as
+                <i>{{ '{' }}count, plural, one {{ '{' }}# événement{{ '}' }} other {{ '{' }}# événements{{ '}' }}{{ '}' }}</i
+                >, chosen with the plural rules of the locale.
             </p>
             <p>
                 Like any JavaScript date, the dates are read and displayed in the time zone of the browser: convert the dates of another time zone before passing them. The time grid follows the clock, so on the days of a daylight saving time change
@@ -25,7 +27,7 @@ import { Code } from '@/domain/code';
         </div>
         <app-code></app-code>
         <app-docsectiontext>
-            <p>The translation configuration sets the first day of the week and the Today text for every Scheduler, DatePicker included.</p>
+            <p>The translation configuration sets the first day of the week and the Today text for every Scheduler, DatePicker included, and the <i>scheduler</i> section the texts of every Scheduler.</p>
         </app-docsectiontext>
         <app-code [code]="configCode" [hideToggleCode]="true" [hideStackBlitz]="true"></app-code>
     `
@@ -42,8 +44,10 @@ export class LocaleDoc {
         agenda: 'Agenda',
         allDay: 'Toute la journée',
         more: '+{0} autres',
-        moreAriaLabel: '{0} autres événements le {1}',
-        eventCount: '{0} événements',
+        moreAriaLabel: '{count, plural, one {# autre événement} other {# autres événements}} le {1}',
+        earlierAriaLabel: '{count, plural, one {# événement} other {# événements}} avant {1} le {2}',
+        laterAriaLabel: '{count, plural, one {# événement} other {# événements}} après {1} le {2}',
+        eventCount: '{count, plural, one {# événement} other {# événements}}',
         noEvents: 'Aucun événement sur cette période',
         weekOf: 'Semaine du {0}',
         moved: '{0} déplacé au {1}',
@@ -55,7 +59,11 @@ export class LocaleDoc {
     configCode: Code = {
         typescript: `providers: [
     provideExhaustive({
-        translation: { firstDayOfWeek: 1, today: "Aujourd'hui" }
+        translation: {
+            firstDayOfWeek: 1,
+            today: "Aujourd'hui",
+            scheduler: { month: 'Mois', week: 'Semaine', eventCount: '{count, plural, one {# événement} other {# événements}}' }
+        }
     })
 ]`
     };

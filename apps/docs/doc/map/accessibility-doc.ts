@@ -23,7 +23,11 @@ import { MapMarker, MapModule } from '@exhaustive-ui/core/map';
                 the <i>zoomIn</i> and <i>zoomOut</i> aria texts of the translation configuration, and a polite live region announces the new zoom level. While Leaflet loads, the map is <i>aria-busy</i> with a loading status, and an alert tells when
                 it could not be loaded.
             </p>
-            <p>Every text comes from the <i>labels</i> input: the map name and role description, the instructions, the zoom buttons, the close button, the zoom announcement, the scroll hint, the loading and error messages, and the list texts.</p>
+            <p>
+                Every text comes from the <i>labels</i> input: the map name and role description, the instructions, the zoom buttons, the close button, the zoom announcement, the scroll hint, the loading and error messages, and the list texts. To
+                translate every map of the application, set the <i>map</i> section of the translation, such as <i>provideExhaustive({{ '{' }} translation: {{ '{' }} map: {{ '{' }} map: 'Carte', zoomIn: 'Zoomer' {{ '}' }} {{ '}' }} {{ '}' }})</i>; the
+                <i>labels</i> input wins over it, and it wins over the flat aria texts.
+            </p>
         </app-docsectiontext>
 
         <div class="card">
