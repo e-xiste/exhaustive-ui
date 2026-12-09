@@ -405,7 +405,7 @@ AnimatedNumber displays a number formatted with Intl.NumberFormat and animates i
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | value | number | - | Value to display. Nothing is displayed without a value. |
-| locale | string | - | BCP 47 locale of the format, such as  `fr-FR` . Defaults to the  `LOCALE_ID`  of the application. |
+| locale | string | - | BCP 47 locale of the format, such as  `fr-FR` . Defaults to the  `locale`  of  `provideExhaustive` , then the  `LOCALE_ID`  of the application. |
 | format | NumberFormatOptions | - | Options of  `Intl.NumberFormat` :  `style`  (decimal, currency, percent, unit),  `currency` ,  `unit` ,  `notation: 'compact'` ,  `minimumFractionDigits` ,  `maximumFractionDigits` ,  `signDisplay` ... |
 | prefix | string | - | Text displayed before the number, such as an arrow or a label. |
 | suffix | string | - | Text displayed after the number, such as a unit. |

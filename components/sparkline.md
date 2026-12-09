@@ -340,7 +340,7 @@ Sparkline is a word-sized chart drawn in SVG: a line, an area, bars, wins and lo
 | ariaLabelledBy | string | - | Id of the element that labels the chart. The summary of the values is then its description. |
 | summaryFormatter | (summary: SparklineSummary) => string | - | Replaces the summary of the values in the accessible name. It receives the statistics of the data and the default summary as  `text` . |
 | valueFormatter | (value: number) => string | - | Formats the values of the tooltip, the announcements and the summary. Defaults to the locale's number format with up to two decimals. |
-| locale | string | - | Locale of the default number format. Defaults to the application's  `LOCALE_ID` . |
+| locale | string | - | Locale of the default number format. Defaults to the  `locale`  of  `provideExhaustive` , then the application's  `LOCALE_ID` . |
 | labels | Partial<SparklineLabels> | - | Texts of the component. They win over the  `sparkline`  section of the translation; missing keys keep the translated or default text. |
 
 ### Emits

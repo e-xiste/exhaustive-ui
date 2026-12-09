@@ -149,6 +149,31 @@ export class AppComponent implements OnInit {
 }
 ```
 
+## Filter Locale
+
+Filters, typeahead and sorting follow the `locale` of the configuration, then the `LOCALE_ID` of the application, unless a component is given its own `filterLocale`. Texts are compared without case, with the case rules
+of the locale: in `tr`, `I` lowers to `ı` and `İ` to `i`. Texts are sorted with `Intl.Collator`: numbers inside texts are compared by value (`item 2` before `item 10`) and letters in the order
+of the locale (`é` between `e` and `f` in French, `ä` after `z` in Swedish).
+
+Set `filterIgnoreAccents` to ignore every accent in the text filters and the typeahead of the components, so that typing `e` finds `é`. It is off by default: the text match modes of FilterService then keep ignoring the
+accents of the Latin letters only, as they always did, and the typeahead of the lists and menus counts accents.
+
+Numbers are formatted in the same locale, and file sizes with the units of the locale (`1,5 Mo` in French) unless the locale is English or the translation sets `fileSizeTypes`.
+
+```typescript
+import { ApplicationConfig } from '@angular/core';
+import { provideExhaustive } from '@exhaustive-ui/core/config';
+
+export const appConfig: ApplicationConfig = {
+    providers: [
+        provideExhaustive({
+            locale: 'fr-FR',
+            filterIgnoreAccents: true
+        })
+    ]
+};
+```
+
 ## Translation
 
 A translation is specified using the translation property during initialization.

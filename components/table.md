@@ -963,9 +963,10 @@ export class TableRemovablesortDemo implements OnInit {
 
 ## Filter: Basic
 
-Data filtering is enabled by defining the filters property, an object of FilterMetadata keyed by field. Each column to filter also requires a p-column-filter element. Built-in filter element is an input field and using the filter template of p-column-filter , it is possible to customize the filtering with your own UI. The optional global filtering searches the data against a single value that is bound to the global key of the filters object. The fields to search against is defined with the globalFilterFields .
+Data filtering is enabled by defining the filters property, an object of FilterMetadata keyed by field. Each column to filter also requires a p-column-filter element. Built-in filter element is an input field and using the filter template of p-column-filter , it is possible to customize the filtering with your own UI. The optional global filtering searches the data against a single value that is bound to the global key of the filters object. The fields to search against is defined with the globalFilterFields . Text filters and sorting follow the filterLocale of the table, then the locale of provideExhaustive , then the LOCALE_ID : texts are sorted in the order of the locale, with numbers compared by value, and provideExhaustive({{ '{' }} filterIgnoreAccents: true {{ '}' }}) makes the filters ignore every accent. See the configuration .
 
 ```typescript
+import { RouterModule } from '@angular/router';
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -1093,7 +1094,7 @@ import { CustomerService } from '@/service/customerservice';
         </div>
     `,
     standalone: true,
-    imports: [SvgIcon, CommonModule, FormsModule, TableModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule],
+    imports: [SvgIcon, CommonModule, FormsModule, TableModule, TagModule, IconFieldModule, InputIconModule, InputTextModule, MultiSelectModule, SelectModule, RouterModule],
     providers: [CustomerService]
 })
 export class TableFilterbasicDemo implements OnInit {

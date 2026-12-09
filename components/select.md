@@ -264,9 +264,10 @@ export class SelectTemplateDemo implements OnInit {
 
 ## Filter
 
-Select provides built-in filtering that is enabled by adding the filter property.
+Select provides built-in filtering that is enabled by adding the filter property. Filtering and typeahead ignore case with the rules of the filterLocale , then of the locale of provideExhaustive , then of the LOCALE_ID . Accents count unless provideExhaustive({{ '{' }} filterIgnoreAccents: true {{ '}' }}) is set, with which typing e finds é . See the configuration .
 
 ```typescript
+import { RouterModule } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -292,7 +293,7 @@ import { SelectModule } from '@exhaustive-ui/core/select';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, SelectModule]
+    imports: [CommonModule, RouterModule, FormsModule, SelectModule]
 })
 export class SelectFilterDemo implements OnInit {
     countries: any[] | undefined;

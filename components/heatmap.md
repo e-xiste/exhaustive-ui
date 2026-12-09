@@ -226,7 +226,7 @@ Heatmap shows a value per cell of a matrix of x and y categories with a color sc
 | minCellWidth | number | 24 | Smallest width of the cells, in pixels. Under it, the grid scrolls horizontally. |
 | cellGap | number | 2 | Space between the cells, in pixels. |
 | valueFormatter | (value: number) => string | - | Formats the values of the cells, the tooltip, the legend and the summary. Defaults to the locale's number format with up to two decimals. |
-| locale | string | - | Locale of the default number format. Defaults to the application's  `LOCALE_ID` . |
+| locale | string | - | Locale of the default number format. Defaults to the  `locale`  of  `provideExhaustive` , then the application's  `LOCALE_ID` . |
 | ariaLabel | string | - | Accessible name of the grid. |
 | ariaLabelledBy | string | - | Id of the element that labels the grid. |
 | labels | Partial<HeatmapLabels> | - | Texts of the component. They win over the  `heatmap`  section of the translation; missing keys keep the translated or default text. |
