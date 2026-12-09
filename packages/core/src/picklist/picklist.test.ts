@@ -1,6 +1,6 @@
 import { CdkDragDrop, DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, provideZonelessChangeDetection, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, provideZonelessChangeDetection, signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -2666,5 +2666,34 @@ describe('PickList r22 regressions', () => {
         await fixture.whenStable();
 
         expect(labels('.p-picklist-target-list-container')).toEqual(selected);
+    });
+});
+
+/** Creates the component with the given providers and inputs, for the locale tests. */
+function createLocalized<T>(type: Type<T>, providers: any[] = [], inputs: Record<string, unknown> = {}): { fixture: ComponentFixture<T>; component: T } {
+    TestBed.configureTestingModule({ imports: [type], providers: [provideZonelessChangeDetection(), provideNoopAnimations(), ...providers] });
+    const fixture = TestBed.createComponent(type);
+    for (const [name, value] of Object.entries(inputs)) {
+        fixture.componentRef.setInput(name, value);
+    }
+    fixture.detectChanges();
+    return { fixture, component: fixture.componentInstance };
+}
+
+describe('PickList - locale (i18n)', () => {
+    const source = [{ name: 'Tiếng Việt' }, { name: 'Éclair' }, { name: 'İzmir' }];
+    const names = (items: unknown[] | null | undefined) => (items ?? []).map((item: any) => item.name);
+
+    it('filters every accent away with filterIgnoreAccents in fr, e finding é', () => {
+        const { component } = createLocalized(PickList, [provideExhaustive({ locale: 'fr', filterIgnoreAccents: true })], { source, target: [], filterBy: 'name' });
+        component.filterSource('e');
+        expect(names(component.visibleOptionsSource)).toEqual(['Tiếng Việt', 'Éclair']);
+    });
+
+    it('lowers the query with the filterLocale input', () => {
+        const { component } = createLocalized(PickList, [provideExhaustive({ locale: 'en' })], { source, target: [], filterBy: 'name', filterLocale: 'tr' });
+        component.filterSource('İZ');
+        expect(component.filterValueSource).toBe('iz');
+        expect(names(component.visibleOptionsSource)).toEqual(['İzmir']);
     });
 });

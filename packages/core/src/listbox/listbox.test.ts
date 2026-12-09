@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, NgModel, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -3598,5 +3598,43 @@ describe('Listbox translation', () => {
         const listbox = await create([1, 2, 3, 4, 5]);
         expect(listbox.selectedMessageText()).toBe('5 elementów wybranych');
         expect(listbox.formatSelectionMessage(2)).toBe('2 elementy wybrane');
+    });
+});
+
+/** Creates the component with the given providers and inputs, for the locale tests. */
+function createLocalized<T>(type: Type<T>, providers: any[] = [], inputs: Record<string, unknown> = {}): { fixture: ComponentFixture<T>; component: T } {
+    TestBed.configureTestingModule({ imports: [type], providers: [provideZonelessChangeDetection(), provideNoopAnimations(), ...providers] });
+    const fixture = TestBed.createComponent(type);
+    for (const [name, value] of Object.entries(inputs)) {
+        fixture.componentRef.setInput(name, value);
+    }
+    fixture.detectChanges();
+    return { fixture, component: fixture.componentInstance };
+}
+
+describe('Listbox - locale (i18n)', () => {
+    const labels = (options: unknown[] | undefined) => (options ?? []).map((option: any) => option?.label ?? option);
+    const options = [{ label: 'Tiếng Việt' }, { label: 'Éclair' }, { label: 'İzmir' }, { label: 'Irmak' }];
+
+    it('filters with FilterService, every accent ignored with filterIgnoreAccents in fr', () => {
+        const strict = createLocalized(Listbox, [provideExhaustive({ locale: 'fr' })], { options, optionLabel: 'label', filter: true }).component;
+        strict._filterValue.set('ecl');
+        expect(labels(strict.visibleOptions())).toEqual(['Éclair']);
+        strict._filterValue.set('tieng');
+        expect(labels(strict.visibleOptions())).toEqual([]);
+
+        TestBed.resetTestingModule();
+        const loose = createLocalized(Listbox, [provideExhaustive({ locale: 'fr', filterIgnoreAccents: true })], { options, optionLabel: 'label', filter: true }).component;
+        loose._filterValue.set('tieng');
+        expect(labels(loose.visibleOptions())).toEqual(['Tiếng Việt']);
+    });
+
+    it('matches the typeahead with the Turkish case rules of the filterLocale input', () => {
+        const { component } = createLocalized(Listbox, [provideExhaustive({ locale: 'en' })], { options, optionLabel: 'label', filterLocale: 'tr' });
+        component.searchValue.set('ı');
+        expect(component.isOptionMatched({ label: 'Irmak' })).toBe(true);
+        component.searchValue.set('i');
+        expect(component.isOptionMatched({ label: 'Irmak' })).toBe(false);
+        expect(component.isOptionMatched({ label: 'İzmir' })).toBe(true);
     });
 });

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, provideZonelessChangeDetection, signal, Type, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, NgForm, NgModel, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -5332,5 +5332,48 @@ describe('MultiSelect translation', () => {
         const label = fixture.nativeElement.querySelector('.p-multiselect-label') as HTMLElement;
         expect(label.textContent).not.toContain('empty');
         expect(label.textContent?.trim()).toBe('');
+    });
+});
+
+/** Creates the component with the given providers and inputs, for the locale tests. */
+function createLocalized<T>(type: Type<T>, providers: any[] = [], inputs: Record<string, unknown> = {}): { fixture: ComponentFixture<T>; component: T } {
+    TestBed.configureTestingModule({ imports: [type], providers: [provideZonelessChangeDetection(), provideNoopAnimations(), ...providers] });
+    const fixture = TestBed.createComponent(type);
+    for (const [name, value] of Object.entries(inputs)) {
+        fixture.componentRef.setInput(name, value);
+    }
+    fixture.detectChanges();
+    return { fixture, component: fixture.componentInstance };
+}
+
+describe('MultiSelect - locale (i18n)', () => {
+    const labels = (options: unknown[] | undefined) => (options ?? []).map((option: any) => option?.label ?? option);
+
+    it('filters primitive options accent-sensitively by default, and ignores accents with filterIgnoreAccents in fr', () => {
+        const strict = createLocalized(MultiSelect, [provideExhaustive({ locale: 'fr' })], { options: ['Éclair', 'eau', 'Fin'] }).component;
+        strict._filterValue.set('ec');
+        expect(labels(strict.visibleOptions())).toEqual([]);
+
+        TestBed.resetTestingModule();
+        const loose = createLocalized(MultiSelect, [provideExhaustive({ locale: 'fr', filterIgnoreAccents: true })], { options: ['Éclair', 'eau', 'Fin'] }).component;
+        loose._filterValue.set('ec');
+        expect(labels(loose.visibleOptions())).toEqual(['Éclair']);
+    });
+
+    it('filters object options through FilterService in fr, e finding é', () => {
+        const { component } = createLocalized(MultiSelect, [provideExhaustive({ locale: 'fr', filterIgnoreAccents: true })], { options: [{ label: 'Éclair' }, { label: 'Fin' }], optionLabel: 'label' });
+        component._filterValue.set('ecl');
+        expect(labels(component.visibleOptions())).toEqual(['Éclair']);
+    });
+
+    it('matches the typeahead with the locale, the filterLocale input winning over the configuration', () => {
+        const { fixture, component } = createLocalized(MultiSelect, [provideExhaustive({ locale: 'en' })], { options: ['Irmak', 'Ankara'] });
+        component.searchValue.set('ı');
+        expect(component.isOptionMatched('Irmak')).toBe(false);
+
+        fixture.componentRef.setInput('filterLocale', 'tr');
+        expect(component.isOptionMatched('Irmak')).toBe(true);
+        component.searchValue.set('i');
+        expect(component.isOptionMatched('Irmak')).toBe(false);
     });
 });

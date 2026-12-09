@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, forwardRef, provideZonelessChangeDetection, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, forwardRef, provideZonelessChangeDetection, signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -11,7 +11,7 @@ import type { Mock } from 'vitest';
 import { AUTOCOMPLETE_VALUE_ACCESSOR, AutoComplete, AutoCompleteModule } from './autocomplete';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 const mockCountries = [
     { name: 'Afghanistan', code: 'AF' },
     { name: 'Albania', code: 'AL' },
@@ -3764,5 +3764,34 @@ describe('AutoComplete translation', () => {
         fixture.componentRef.setInput('selectionMessage', '{count} picked');
         await fixture.whenStable();
         expect(fixture.componentInstance.formatSelectionMessage(2)).toBe('2 picked');
+    });
+});
+
+/** Creates the component with the given providers and inputs, for the locale tests. */
+function createLocalized<T>(type: Type<T>, providers: any[] = [], inputs: Record<string, unknown> = {}): { fixture: ComponentFixture<T>; component: T } {
+    TestBed.configureTestingModule({ imports: [type], providers: [provideZonelessChangeDetection(), provideNoopAnimations(), ...providers] });
+    const fixture = TestBed.createComponent(type);
+    for (const [name, value] of Object.entries(inputs)) {
+        fixture.componentRef.setInput(name, value);
+    }
+    fixture.detectChanges();
+    return { fixture, component: fixture.componentInstance };
+}
+
+describe('AutoComplete - locale (i18n)', () => {
+    it('matches the typed text with an option case-insensitively, accents counting unless filterIgnoreAccents is set', () => {
+        const strict = createLocalized(AutoComplete, [provideExhaustive({ locale: 'fr' })]).component;
+        expect(strict.isOptionMatched('Éclair', 'ÉCLAIR')).toBe(true);
+        expect(strict.isOptionMatched('Éclair', 'eclair')).toBe(false);
+
+        TestBed.resetTestingModule();
+        const loose = createLocalized(AutoComplete, [provideExhaustive({ locale: 'fr', filterIgnoreAccents: true })]).component;
+        expect(loose.isOptionMatched('Éclair', 'eclair')).toBe(true);
+    });
+
+    it('follows the Turkish dotted and dotless i of the configured locale', () => {
+        const { component } = createLocalized(AutoComplete, [provideExhaustive({ locale: 'tr' })]);
+        expect(component.isOptionMatched('IRMAK', 'ırmak')).toBe(true);
+        expect(component.isOptionMatched('IRMAK', 'irmak')).toBe(false);
     });
 });
