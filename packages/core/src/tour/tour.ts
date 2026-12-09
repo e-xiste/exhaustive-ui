@@ -20,7 +20,8 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core';
-import { SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { SharedModule } from '@exhaustive-ui/core/api';
+import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Button } from '@exhaustive-ui/core/button';
@@ -61,8 +62,6 @@ const VIEWPORT_MARGIN = 8;
 const ARROW_MARGIN = 18;
 
 const OPPOSITE: Record<string, TourSide> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.replace(`{${index}}`, String(value)), text);
 
 const round = (value: number) => Math.round(value * 100) / 100;
 
@@ -328,7 +327,7 @@ export class Tour extends BaseComponent<TourPassThrough> {
      */
     readonly showDots = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
-     * Texts of the component. Missing keys keep their default.
+     * Texts of the component, merged with the `tour` section of the translation and the defaults. Missing keys keep their default.
      * @group Props
      */
     readonly labels = input<Partial<TourLabels> | undefined>();
@@ -457,14 +456,24 @@ export class Tour extends BaseComponent<TourPassThrough> {
 
     readonly interactionDisabled = computed(() => this.currentStep()?.disableInteraction ?? this.disableInteraction());
 
-    readonly mergedLabels = computed<TourLabels>(() => {
-        const aria = this.config.getTranslation(TranslationKeys.ARIA);
-        return { ...TOUR_DEFAULT_LABELS, ...(aria?.close ? { close: aria.close } : {}), ...(this.labels() ?? {}) };
+    private readonly translation = injectTranslation();
+
+    private readonly locale = injectLocale();
+
+    /**
+     * Texts of the component: the labels input, then the `tour` section of the translation, then the `aria.close` text of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<TourLabels>('tour', TOUR_DEFAULT_LABELS, () => {
+        const translation = this.translation();
+        const close = translation.aria?.close;
+        const legacy: Partial<TourLabels> = close && translation.tour?.['close'] === undefined ? { close } : {};
+        const own = Object.fromEntries(Object.entries(this.labels() ?? {}).filter(([, value]) => value !== undefined));
+        return { ...legacy, ...own };
     });
 
-    readonly counterText = computed(() => format(this.labelOf('counter'), this.currentIndex() + 1, this.steps().length));
+    readonly counterText = computed(() => this.format('counter', [this.currentIndex() + 1, this.steps().length]));
 
-    readonly stepLabel = computed(() => format(this.labelOf('stepLabel'), this.currentIndex() + 1, this.steps().length));
+    readonly stepLabel = computed(() => this.format('stepLabel', [this.currentIndex() + 1, this.steps().length]));
 
     readonly maskPath = computed(() => {
         const { width, height } = this.viewport();
@@ -604,6 +613,11 @@ export class Tour extends BaseComponent<TourPassThrough> {
         return this.mergedLabels()[key];
     }
 
+    /** A text of the component with its placeholders filled for the locale. */
+    format(key: keyof TourLabels, params: (string | number)[]): string {
+        return formatMessage(this.labelOf(key), params, this.locale());
+    }
+
     onMaskClick() {
         if (this.dismissableMask()) {
             this.close('mask');
@@ -699,7 +713,7 @@ export class Tour extends BaseComponent<TourPassThrough> {
         }
 
         const step = steps[index];
-        this.announcement.set(step.title ? format(this.labelOf('stepMessage'), index + 1, steps.length, step.title) : this.stepLabel());
+        this.announcement.set(step.title ? this.format('stepMessage', [index + 1, steps.length, step.title]) : this.stepLabel());
 
         if (previousIndex !== -1 && previousIndex !== index) {
             this.onStepChange.emit({ index, previousIndex, step });
