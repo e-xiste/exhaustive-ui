@@ -7,6 +7,8 @@ import { By } from '@angular/platform-browser';
 import { OverlayService, SharedModule, SortMeta } from '@exhaustive-ui/core/api';
 import { TableFilterEvent } from '@exhaustive-ui/core/types/table';
 import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import Aura from '@exhaustive-ui/themes/aura';
 import { Select } from '@exhaustive-ui/core/select';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
@@ -5036,5 +5038,66 @@ describe('Table translation', () => {
         TestBed.inject(Exhaustive).setTranslation({ aria: { rowMoved: 'Ligne déplacée en position {position} sur {total}' } });
         table.announceReorder('rowMoved', 1, 3);
         expect(table.reorderAnnouncement()).toBe('Ligne déplacée en position 1 sur 3');
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [TableModule],
+    template: `
+        <p-table [value]="rows">
+            <ng-template #body let-row>
+                <tr>
+                    <td>{{ row.id }}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    `
+})
+class TableDatesHostComponent {
+    rows = [
+        { id: 1, at: '2026-12-09T23:00:00Z' },
+        { id: 2, at: '2026-12-09T12:00:00Z' },
+        { id: 3, at: new Date(Date.UTC(2026, 11, 10, 12)) }
+    ];
+}
+
+describe('Table date filters and time zones', () => {
+    async function create(providers: any[]) {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [TableDatesHostComponent], providers: [provideZonelessChangeDetection(), ...providers] }).compileComponents();
+        const fixture = TestBed.createComponent(TableDatesHostComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const table: Table = fixture.debugElement.query(By.directive(Table)).componentInstance;
+        return (filter: unknown, matchMode: string) => {
+            table._filters.set({ at: { value: filter, matchMode } } as any);
+            table._filter();
+            return (table.filteredValue() ?? table._value()).map((row: any) => row.id);
+        };
+    }
+
+    it('compares the calendar days in the display zone of the Luxon adapter, in Paris', async () => {
+        const ids = await create([provideLuxonDateAdapter({ zone: 'Europe/Paris' })]);
+        expect(ids('2026-12-10', 'dateIs')).toEqual([1, 3]);
+        expect(ids('2026-12-09T23:00:00.000Z', 'dateIs')).toEqual([1, 3]);
+        expect(ids('2026-12-10', 'dateBefore')).toEqual([2]);
+        expect(ids('2026-12-09', 'dateAfter')).toEqual([1, 3]);
+        expect(ids('2026-12-10', 'dateIsNot')).toEqual([2]);
+    });
+
+    it('compares the calendar days in UTC with the native adapter in UTC', async () => {
+        const ids = await create([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })]);
+        expect(ids('2026-12-09', 'dateIs')).toEqual([1, 2]);
+        expect(ids('2026-12-10T00:30:00+01:00', 'dateIs')).toEqual([1, 2]);
+        expect(ids('2026-12-10', 'dateBefore')).toEqual([1, 2]);
+        expect(ids('2026-12-09', 'dateAfter')).toEqual([3]);
+    });
+
+    it('keeps comparing local calendar days with the default adapter', async () => {
+        const ids = await create([]);
+        const local = (value: unknown) => new Date(value as string);
+        const expected = [1, 2, 3].filter((id, index) => local(['2026-12-09T23:00:00Z', '2026-12-09T12:00:00Z', '2026-12-10T12:00:00Z'][index]).getDate() === 10);
+        expect(ids(new Date(2026, 11, 10), 'dateIs')).toEqual(expected);
     });
 });
