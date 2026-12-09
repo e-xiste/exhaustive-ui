@@ -84,8 +84,8 @@
         "notes": "Complete machine translation with CLDR plural forms; needs a native review."
     },
     "fr": {
-        "status": "translated-needs-native-review",
-        "notes": "Carefully translated, French typography; the maintainer will review it."
+        "status": "reviewed-by-maintainer",
+        "notes": "Reviewed by the maintainer, a native speaker (#105)."
     },
     "gl": {
         "status": "translated-needs-native-review",
