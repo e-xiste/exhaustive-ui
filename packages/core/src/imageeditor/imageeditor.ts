@@ -1,11 +1,11 @@
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, effect, ElementRef, inject, input, model, NgModule, numberAttribute, output, signal, TemplateRef, untracked, viewChild, ViewEncapsulation } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { ColorPicker } from '@exhaustive-ui/core/colorpicker';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { ExclamationTriangleIcon, SpinnerIcon } from '@exhaustive-ui/core/icons';
 import { ImageCropper } from '@exhaustive-ui/core/imagecropper';
 import { InputNumber } from '@exhaustive-ui/core/inputnumber';
@@ -83,7 +83,7 @@ export const IMAGEEDITOR_DEFAULT_LABELS: ImageEditorLabels = {
     instructions:
         'Plus and minus zoom, 0 fits the image and 1 shows it at its actual size; the arrow keys move a zoomed image. With the annotate tool, Enter adds a shape of the chosen kind, the square brackets select the next or the previous annotation, the arrow keys move it, Alt with an arrow key resizes it, further with Shift, Delete removes it and Escape unselects it. Control Z undoes, Control Shift Z or Control Y redoes.',
     description: 'Edited image, {0} by {1} pixels.',
-    annotationsDescription: '{0} annotations: {1}.',
+    annotationsDescription: '{count, plural, one {# annotation: {list}.} other {# annotations: {list}.}}',
     toolbar: 'Image editor tools',
     open: 'Open an image',
     crop: 'Crop',
@@ -137,6 +137,10 @@ export const IMAGEEDITOR_DEFAULT_LABELS: ImageEditorLabels = {
     filterVintage: 'Vintage',
     filterDramatic: 'Dramatic',
     filterSoft: 'Soft',
+    fontSansSerif: 'Sans serif',
+    fontSerif: 'Serif',
+    fontMonospace: 'Monospace',
+    fontHandwriting: 'Handwriting',
     drawMode: 'Drawing tool',
     select: 'Select',
     pen: 'Pen',
@@ -243,14 +247,14 @@ export const IMAGEEDITOR_DEFAULT_TOOLBAR: ImageEditorToolbarItem[] = [
 ];
 
 /**
- * Default fonts of the text annotations.
+ * Default fonts of the text annotations; their labels are keys of the labels, translated like the filter presets.
  * @group Constants
  */
 export const IMAGEEDITOR_FONTS: { label: string; value: string }[] = [
-    { label: 'Sans serif', value: 'system-ui, sans-serif' },
-    { label: 'Serif', value: 'Georgia, serif' },
-    { label: 'Monospace', value: 'ui-monospace, monospace' },
-    { label: 'Handwriting', value: '"Comic Sans MS", "Segoe Print", cursive' }
+    { label: 'fontSansSerif', value: 'system-ui, sans-serif' },
+    { label: 'fontSerif', value: 'Georgia, serif' },
+    { label: 'fontMonospace', value: 'ui-monospace, monospace' },
+    { label: 'fontHandwriting', value: '"Comic Sans MS", "Segoe Print", cursive' }
 ];
 
 const TOOLS: ImageEditorTool[] = ['crop', 'transform', 'resize', 'adjust', 'filters', 'annotate'];
@@ -630,7 +634,7 @@ const newId = () => `a${Date.now().toString(36)}${(annotationCounter++).toString
                                     <div [class]="cx('section')" [pBind]="ptm('section')">
                                         <span [class]="cx('label')" [attr.id]="uid + '_font'" [pBind]="ptm('label')">{{ labelOf('font') }}</span>
                                         <p-select
-                                            [options]="fonts()"
+                                            [options]="fontOptions()"
                                             optionLabel="label"
                                             optionValue="value"
                                             [ngModelOptions]="{ standalone: true }"
@@ -832,7 +836,7 @@ export class ImageEditor extends BaseComponent<ImageEditorPassThrough> {
      */
     readonly filterPresets = input<ImageEditorFilterPreset[]>(IMAGEEDITOR_FILTER_PRESETS);
     /**
-     * Fonts offered for the text annotations.
+     * Fonts offered for the text annotations; a label that is a key of the labels is translated.
      * @group Props
      */
     readonly fonts = input<{ label: string; value: string }[]>(IMAGEEDITOR_FONTS);
@@ -1058,13 +1062,14 @@ export class ImageEditor extends BaseComponent<ImageEditorPassThrough> {
 
     readonly transformActions: ('rotateLeft' | 'rotateRight' | 'flipHorizontal' | 'flipVertical')[] = ['rotateLeft', 'rotateRight', 'flipHorizontal', 'flipVertical'];
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    /** Texts in use: the `labels` input, then the `imageEditor` section of the translation, then the English defaults. */
+    readonly mergedLabels = injectLabels<ImageEditorLabels>('imageEditor', IMAGEEDITOR_DEFAULT_LABELS, this.labels);
 
-    readonly mergedLabels = computed<ImageEditorLabels>(() => ({
-        ...IMAGEEDITOR_DEFAULT_LABELS,
-        ...(((this.translation() as { imageEditor?: Partial<ImageEditorLabels> } | undefined)?.imageEditor ?? {}) as Partial<ImageEditorLabels>),
-        ...(this.labels() ?? {})
-    }));
+    /** Locale of the plural rules of the texts: the `locale` of `provideExhaustive`, then the `LOCALE_ID`. */
+    private readonly textLocale = injectLocale();
+
+    /** The fonts with their labels translated. */
+    readonly fontOptions = computed(() => this.fonts().map((font) => ({ ...font, label: this.presetLabel(font.label) })));
 
     readonly toolbarItems = computed(() =>
         (this.toolbar() ?? []).map((id, index) => ({
@@ -1161,7 +1166,8 @@ export class ImageEditor extends BaseComponent<ImageEditorPassThrough> {
         if (this.alt()) parts.unshift(this.alt()!);
         const annotations = this.current().annotations;
         if (annotations.length) {
-            parts.push(format(this.labelOf('annotationsDescription'), annotations.length, annotations.map((annotation, index) => this.annotationName(annotation, index)).join(', ')));
+            const list = annotations.map((annotation, index) => this.annotationName(annotation, index)).join(', ');
+            parts.push(formatMessage(this.labelOf('annotationsDescription'), { 0: annotations.length, 1: list, count: annotations.length, list }, this.textLocale()));
         }
         return parts.join(' ');
     });

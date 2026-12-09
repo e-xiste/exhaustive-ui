@@ -538,7 +538,10 @@ export interface ImageEditorLabels {
     instructions: string;
     /** Description of the edited image: {0} width, {1} height. */
     description: string;
-    /** Description of the annotations: {0} number, {1} list. */
+    /**
+     * Description of the annotations, an ICU plural message: `{count}` (or `{0}`) the number of annotations, `{list}` (or `{1}`) their names,
+     * such as `{count, plural, one {# annotation: {list}.} other {# annotations: {list}.}}`.
+     */
     annotationsDescription: string;
     /** Accessible name of the toolbar. */
     toolbar: string;
@@ -595,6 +598,14 @@ export interface ImageEditorLabels {
     filterVintage: string;
     filterDramatic: string;
     filterSoft: string;
+    /** Name of the default sans serif font of the text annotations. */
+    fontSansSerif: string;
+    /** Name of the default serif font of the text annotations. */
+    fontSerif: string;
+    /** Name of the default monospace font of the text annotations. */
+    fontMonospace: string;
+    /** Name of the default handwriting font of the text annotations. */
+    fontHandwriting: string;
     drawMode: string;
     select: string;
     pen: string;

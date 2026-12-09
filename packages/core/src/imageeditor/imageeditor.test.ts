@@ -1003,6 +1003,61 @@ describe('ImageEditor', () => {
                 config.setTranslation(previous);
             }
         });
+        it('should update the texts live when the translation changes after start', async () => {
+            const config = TestBed.inject(Exhaustive);
+            const previous = config.translation;
+            try {
+                expect(toolbarButton('crop').getAttribute('aria-label')).toBe('Crop');
+                config.setTranslation({ imageEditor: { crop: 'Rogner' } });
+                await render();
+                expect(toolbarButton('crop').getAttribute('aria-label')).toBe('Rogner');
+                config.setTranslation({ imageEditor: { crop: 'Zuschneiden' } });
+                await render();
+                expect(toolbarButton('crop').getAttribute('aria-label')).toBe('Zuschneiden');
+            } finally {
+                config.setTranslation(previous);
+            }
+        });
+
+        it('should count the annotations of the description with the plural rules of the locale', async () => {
+            const config = TestBed.inject(Exhaustive);
+            const previous = config.translation;
+            await load();
+            await openTool('annotate');
+            component.drawMode.set('rect');
+            stage().focus();
+            key(stage(), 'Enter');
+            await render();
+            expect(component.description()).toMatch(/ 1 annotation: [^,]+\.$/);
+            key(stage(), 'Escape');
+            key(stage(), 'Enter');
+            await render();
+            expect(component.description()).toMatch(/ 2 annotations: [^,]+, [^,]+\.$/);
+            try {
+                // Polish: 2 is "few", where English would pick "other"
+                config.locale.set('pl');
+                config.setTranslation({ imageEditor: { annotationsDescription: '{count, plural, one {# adnotacja: {list}.} few {# adnotacje: {list}.} other {# adnotacji: {list}.}}' } });
+                await render();
+                expect(component.description()).toMatch(/ 2 adnotacje: [^,]+, [^,]+\.$/);
+                // the labels input wins, and an older {0} {1} text keeps working
+                fixture.componentRef.setInput('labels', { annotationsDescription: '{0} Anmerkungen: {1}.' });
+                await render();
+                expect(component.description()).toMatch(/ 2 Anmerkungen: [^,]+, [^,]+\.$/);
+            } finally {
+                config.locale.set(undefined);
+                config.setTranslation(previous);
+            }
+        });
+
+        it('should translate the names of the default fonts', async () => {
+            expect(component.fontOptions().map((font) => font.label)).toEqual(['Sans serif', 'Serif', 'Monospace', 'Handwriting']);
+            fixture.componentRef.setInput('labels', { fontSansSerif: 'Sans empattement', fontHandwriting: 'Manuscrite' });
+            await render();
+            expect(component.fontOptions().map((font) => font.label)).toEqual(['Sans empattement', 'Serif', 'Monospace', 'Manuscrite']);
+            fixture.componentRef.setInput('fonts', [{ label: 'Brand', value: 'Brand, sans-serif' }]);
+            await render();
+            expect(component.fontOptions()).toEqual([{ label: 'Brand', value: 'Brand, sans-serif' }]);
+        });
 
         it('should use ariaLabel and ariaLabelledBy on the stage', async () => {
             fixture.componentRef.setInput('ariaLabel', 'Profile photo');
