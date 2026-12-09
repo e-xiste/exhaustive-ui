@@ -1,3 +1,4 @@
+import { DatesDoc } from '@/doc/filterbuilder/dates-doc';
 import { AccessibilityDoc } from '@/doc/filterbuilder/accessibility-doc';
 import { BasicDoc } from '@/doc/filterbuilder/basic-doc';
 import { FieldTypesDoc } from '@/doc/filterbuilder/fieldtypes-doc';
@@ -49,6 +50,7 @@ export class FilterBuilderDemo {
                 { id: 'signalforms', label: 'Signal Forms', component: SignalFormsDoc }
             ]
         },
+        { id: 'dates', label: 'Dates and Time Zones', component: DatesDoc },
         { id: 'accessibility', label: 'Accessibility', component: AccessibilityDoc }
     ];
 }

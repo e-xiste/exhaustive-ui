@@ -219,15 +219,28 @@ export function filterBuilderPrune(expression: FilterBuilderExpression | null | 
 
 /******************** Predicate ********************/
 
-/** A calendar day as a number, such as 20261202, read in local time; a `YYYY-MM-DD` string is read as that day. */
-function dayOf(value: unknown): number | undefined {
+/** A calendar day as a number, such as 20261202, read in local time, or in the display zone of the date adapter when one is given; a `YYYY-MM-DD` string is read as that day. */
+function dayOf(value: unknown, options: FilterBuilderOptions = {}): number | undefined {
     if (value === null || value === undefined || value === '') return undefined;
+    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        const [year, month, day] = value.split('-').map(Number);
+        return year * 10000 + month * 100 + day;
+    }
+    const adapter = options.dateAdapter;
+    if (adapter) {
+        let read = adapter.deserialize(value);
+        if ((read === null || read === undefined) && typeof value === 'string') {
+            // Texts that are not ISO 8601, such as `Dec 5, 2026`, are read as Date.parse reads them
+            const parsed = new Date(value);
+            read = isNaN(parsed.getTime()) ? null : adapter.deserialize(parsed);
+        }
+        if (read === null || read === undefined) return undefined;
+        const [year, month, day] = adapter.toIsoDate(read).split('-').map(Number);
+        return year * 10000 + month * 100 + day;
+    }
     let date: Date;
     if (value instanceof Date) {
         date = value;
-    } else if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
-        const [year, month, day] = value.split('-').map(Number);
-        return year * 10000 + month * 100 + day;
     } else if (typeof value === 'string' || typeof value === 'number') {
         date = new Date(value);
     } else {
@@ -265,29 +278,29 @@ function compareRule(rule: FilterBuilderRule, field: FilterBuilderField | undefi
 
     if (operator === 'in' || operator === 'notIn') {
         const values: unknown[] = Array.isArray(value) ? value : [value];
-        const found = values.some((wanted) => (type === 'date' ? dayOf(wanted) === dayOf(data) : type === 'text' ? normalize(wanted, options) === normalize(data, options) : equals(data, wanted)));
+        const found = values.some((wanted) => (type === 'date' ? dayOf(wanted, options) === dayOf(data, options) : type === 'text' ? normalize(wanted, options) === normalize(data, options) : equals(data, wanted)));
         return operator === 'in' ? found : !found;
     }
 
     if (type === 'date') {
-        const day = dayOf(data);
-        if (operator === 'notEquals') return day !== dayOf(value);
+        const day = dayOf(data, options);
+        if (operator === 'notEquals') return day !== dayOf(value, options);
         if (day === undefined) return false;
         switch (operator) {
             case 'equals':
-                return day === dayOf(value);
+                return day === dayOf(value, options);
             case 'before':
             case 'lt':
-                return day < dayOf(value)!;
+                return day < dayOf(value, options)!;
             case 'lte':
-                return day <= dayOf(value)!;
+                return day <= dayOf(value, options)!;
             case 'after':
             case 'gt':
-                return day > dayOf(value)!;
+                return day > dayOf(value, options)!;
             case 'gte':
-                return day >= dayOf(value)!;
+                return day >= dayOf(value, options)!;
             case 'between':
-                return day >= dayOf(value[0])! && day <= dayOf(value[1])!;
+                return day >= dayOf(value[0], options)! && day <= dayOf(value[1], options)!;
             default:
                 return false;
         }
@@ -393,7 +406,7 @@ function matchGroup(group: FilterBuilderGroup, item: any, fields: FilterBuilderF
 
 /**
  * A function that tells whether an item matches an expression, to filter an array in memory: `items.filter(filterBuilderToPredicate(expression, fields))`.
- * The incomplete rules and the empty groups are ignored, so an empty expression matches every item. Texts are compared without case and accents, dates by calendar day in local time, and the `between` bounds are included.
+ * The incomplete rules and the empty groups are ignored, so an empty expression matches every item. Texts are compared without case and accents, dates by calendar day in local time (in the display zone of `options.dateAdapter` when given), and the `between` bounds are included.
  * @param expression - The expression, the value of FilterBuilder.
  * @param fields - The fields, which give the type of each field; without them every field is compared as text.
  * @param options - Locale, case sensitivity and how to read a field.
@@ -416,9 +429,13 @@ function formatValue(value: unknown, field: FilterBuilderField | undefined, labe
         if (option) return option.label;
     }
     if (type === 'date' || value instanceof Date) {
-        const day = dayOf(value);
+        const day = dayOf(value, options);
         if (day !== undefined) {
             const date = new Date(Math.floor(day / 10000), (Math.floor(day / 100) % 100) - 1, day % 100);
+            const adapter = options.dateAdapter;
+            if (adapter) {
+                return adapter.format(adapter.fromParts({ year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() }), { year: 'numeric', month: 'short', day: 'numeric' }, options.locale);
+            }
             try {
                 return date.toLocaleDateString(options.locale, { year: 'numeric', month: 'short', day: 'numeric' });
             } catch {

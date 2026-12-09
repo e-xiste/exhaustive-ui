@@ -278,6 +278,22 @@ export interface FilterBuilderOptions {
      * Reads the value of a field in an item; dotted paths by default.
      */
     resolve?: (item: any, field: string) => any;
+    /**
+     * Reads the dates of the items and the rules, compares them by calendar day and formats them in its display zone: pass `inject(DateAdapter)`
+     * from `@exhaustive-ui/core/date`. Without it, dates are read and compared in the zone of the device.
+     */
+    dateAdapter?: FilterBuilderDateAdapter;
+}
+
+/**
+ * The part of a `DateAdapter` (from `@exhaustive-ui/core/date`) that the FilterBuilder utilities use.
+ * @group Interface
+ */
+export interface FilterBuilderDateAdapter {
+    deserialize(value: unknown): unknown;
+    toIsoDate(value: any): string;
+    fromParts(parts: { year: number; month: number; day: number }): any;
+    format(value: any, options: Intl.DateTimeFormatOptions, locale?: string): string;
 }
 
 /**
