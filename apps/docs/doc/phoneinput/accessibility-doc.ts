@@ -22,7 +22,8 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 A polite live region announces the country selected when it is detected from a number typed or pasted, and that the number is not valid when the focus leaves an invalid number. All these texts can be replaced, or translated, with the
-                <i>labels</i> input; an empty <i>invalidMessage</i> turns the announcement off, for example when your error message already has the <i>alert</i> role.
+                <i>labels</i> input; an empty <i>invalidMessage</i> turns the announcement off, for example when your error message already has the <i>alert</i> role. For the whole application, set the <i>phoneInput</i> section of the translation:
+                <i>provideExhaustive(&#123; translation: &#123; phoneInput: &#123; countryLabel: 'Pays', searchLabel: 'Rechercher un pays' &#125; &#125; &#125;)</i>.
             </p>
         </app-docsectiontext>
 

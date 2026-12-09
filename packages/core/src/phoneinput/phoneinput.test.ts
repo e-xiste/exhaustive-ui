@@ -2,6 +2,7 @@ import { Component, provideZonelessChangeDetection, signal } from '@angular/core
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField, required } from '@angular/forms/signals';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import { FloatLabel } from '@exhaustive-ui/core/floatlabel';
 import { PhoneInput } from './phoneinput';
 import {
@@ -691,6 +692,38 @@ describe('PhoneInput', () => {
             fixture.componentRef.setInput('unstyled', true);
             await render();
             expect(host.classList).not.toContain('p-phoneinput');
+        });
+    });
+
+    describe('Translation', () => {
+        it('should use the phoneInput section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ phoneInput: { countryLabel: 'Pays', numberLabel: 'Téléphone' } });
+            await render();
+            expect(combobox().getAttribute('aria-label')).toBe('Pays: France +33');
+            expect(input().getAttribute('aria-label')).toBe('Téléphone');
+            config.setTranslation({ phoneInput: { countryValue: '{0} : {1} ({2})', searchLabel: 'Chercher un pays' } });
+            await render();
+            expect(combobox().getAttribute('aria-label')).toBe('Pays : France (+33)');
+            await openList();
+            expect((host.querySelector('.p-select-filter') as HTMLInputElement).getAttribute('aria-label')).toBe('Chercher un pays');
+        });
+
+        it('should prefer the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ phoneInput: { countryLabel: 'Pays', numberLabel: 'Téléphone' } });
+            fixture.componentRef.setInput('labels', { numberLabel: 'Mobile' });
+            await render();
+            expect(input().getAttribute('aria-label')).toBe('Mobile');
+            expect(combobox().getAttribute('aria-label')).toBe('Pays: France +33');
+        });
+
+        it('should translate the announcement of the detected country', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ phoneInput: { countryDetectedMessage: '{0} sélectionné' } });
+            await render();
+            await typeText('+');
+            await typeText('4');
+            await typeText('9');
+            expect(live()).toBe('Germany +49 sélectionné');
         });
     });
 
