@@ -1,5 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { TreemapDrillEvent, TreemapNode, TreemapNodeEvent } from '@exhaustive-ui/core/types/treemap';
 import { Treemap } from './treemap';
 import { buildTreemapHierarchy, fillTreemapText, findTreemapItem, layoutTreemap, mirrorRect, parseTreemapColor, squarify, treemapContrast, treemapPath, treemapScaleStep, treemapSize, treemapTextTone } from './treemap.utils';
@@ -573,6 +574,60 @@ describe('Treemap', () => {
 
             expect(component.probedTones()['var(--tm-test)']).toBe('light');
             expect(tiles()[0].classList).toContain('p-treemap-tile-light');
+        });
+    });
+
+    describe('Translation', () => {
+        const live = () => host.querySelector('[aria-live]')!.textContent!.trim();
+        const ONE_CHILD: TreemapNode[] = [
+            { key: 'a', label: 'A', children: [{ key: 'a1', label: 'A1', value: 3 }] },
+            { key: 'b', label: 'B', value: 2 }
+        ];
+
+        it('uses the treemap section of the translation and follows its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            config.setTranslation({ treemap: { root: 'Tout', list: 'Données de la carte', treemap: 'Carte' } });
+            await fixture.whenStable();
+            expect(host.querySelector('.p-treemap-breadcrumb-current')!.textContent!.trim()).toBe('Tout');
+            expect(host.querySelector('ul.p-hidden-accessible')!.getAttribute('aria-label')).toBe('Données de la carte');
+            expect(tree().getAttribute('aria-label')).toBe('Carte');
+            expect(tile('music').getAttribute('aria-label')).toBe('Music, 20, 20% of Tout');
+
+            config.setTranslation({ treemap: { root: 'Alle', list: 'Daten' } });
+            await fixture.whenStable();
+            expect(host.querySelector('.p-treemap-breadcrumb-current')!.textContent!.trim()).toBe('Alle');
+            expect(host.querySelector('ul.p-hidden-accessible')!.getAttribute('aria-label')).toBe('Daten');
+        });
+
+        it('prefers the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ treemap: { root: 'Tout', empty: 'Rien' } });
+            await set({ labels: { root: 'Everything' } });
+            expect(host.querySelector('.p-treemap-breadcrumb-current')!.textContent!.trim()).toBe('Everything');
+
+            await set({ value: null });
+            expect(host.querySelector('.p-treemap-empty')!.textContent!.trim()).toBe('Rien');
+        });
+
+        it('chooses the plural form of the announcement for the count and the locale', async () => {
+            await set({ value: ONE_CHILD });
+            component.drillDown(ONE_CHILD[0]);
+            await fixture.whenStable();
+            expect(live()).toBe('A, 1 item');
+            component.drillUp();
+            await fixture.whenStable();
+            expect(live()).toBe('All, 2 items');
+
+            const config = TestBed.inject(Exhaustive);
+
+            config.locale.set('fr');
+            config.setTranslation({ treemap: { view: '{label}, {count, plural, one {# élément} other {# éléments}}' } });
+            component.drillDown(ONE_CHILD[0]);
+            await fixture.whenStable();
+            expect(live()).toBe('A, 1 élément');
+            component.drillUp();
+            await fixture.whenStable();
+            expect(live()).toBe('All, 2 éléments');
         });
     });
 
