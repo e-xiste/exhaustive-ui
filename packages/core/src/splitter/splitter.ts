@@ -28,6 +28,7 @@ import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import type { SplitterResizeEndEvent, SplitterResizeStartEvent } from '@exhaustive-ui/core/types/splitter';
 import { SplitterStyle } from './style/splitterstyle';
 import { SplitterPassThrough } from '@exhaustive-ui/core/types/splitter';
+import { logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 /**
  * Splitter is utilized to separate and resize panels.
@@ -379,7 +380,7 @@ export class Splitter extends BaseComponent<SplitterPassThrough> {
     }
 
     onGutterKeyDown(event, index) {
-        switch (event.code) {
+        switch (logicalArrowKey(event.code, event.target as Element)) {
             case 'ArrowLeft': {
                 if (this.layout() === 'horizontal') {
                     this.setTimer(event, index, this.step() * -1);

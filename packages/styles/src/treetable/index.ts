@@ -295,7 +295,8 @@ export const style = /*css*/ `
     }
 
     .p-treetable-gridlines .p-treetable-thead > tr > th {
-        border-width: 1px 0 1px 1px;
+        border-block-width: 1px;
+        border-inline-width: 1px 0;
     }
 
     .p-treetable-gridlines .p-treetable-thead > tr > th:last-child {
@@ -303,7 +304,8 @@ export const style = /*css*/ `
     }
 
     .p-treetable-gridlines .p-treetable-tbody > tr > td {
-        border-width: 1px 0 0 1px;
+        border-block-width: 1px 0;
+        border-inline-width: 1px 0;
     }
 
     .p-treetable-gridlines .p-treetable-tbody > tr > td:last-child {
@@ -311,7 +313,8 @@ export const style = /*css*/ `
     }
 
     .p-treetable-gridlines .p-treetable-tbody > tr:last-child > td {
-        border-width: 1px 0 1px 1px;
+        border-block-width: 1px;
+        border-inline-width: 1px 0;
     }
 
     .p-treetable-gridlines .p-treetable-tbody > tr:last-child > td:last-child {
@@ -319,7 +322,8 @@ export const style = /*css*/ `
     }
 
     .p-treetable-gridlines .p-treetable-tfoot > tr > td {
-        border-width: 1px 0 1px 1px;
+        border-block-width: 1px;
+        border-inline-width: 1px 0;
     }
 
     .p-treetable-gridlines .p-treetable-tfoot > tr > td:last-child {
@@ -327,7 +331,8 @@ export const style = /*css*/ `
     }
 
     .p-treetable.p-treetable-gridlines .p-treetable-thead + .p-treetable-tfoot > tr > td {
-        border-width: 0 0 1px 1px;
+        border-block-width: 0 1px;
+        border-inline-width: 1px 0;
     }
 
     .p-treetable.p-treetable-gridlines .p-treetable-thead + .p-treetable-tfoot > tr > td:last-child {
@@ -335,7 +340,8 @@ export const style = /*css*/ `
     }
 
     .p-treetable.p-treetable-gridlines:has(.p-treetable-thead):has(.p-treetable-tbody) .p-treetable-tbody > tr > td {
-        border-width: 0 0 1px 1px;
+        border-block-width: 0 1px;
+        border-inline-width: 1px 0;
     }
 
     .p-treetable.p-treetable-gridlines:has(.p-treetable-thead):has(.p-treetable-tbody) .p-treetable-tbody > tr > td:last-child {
@@ -343,7 +349,8 @@ export const style = /*css*/ `
     }
 
     .p-treetable.p-treetable-gridlines:has(.p-treetable-tbody):has(.p-treetable-tfoot) .p-treetable-tbody > tr:last-child > td {
-        border-width: 0 0 0 1px;
+        border-block-width: 0;
+        border-inline-width: 1px 0;
     }
 
     .p-treetable.p-treetable-gridlines:has(.p-treetable-tbody):has(.p-treetable-tfoot) .p-treetable-tbody > tr:last-child > td:last-child {
@@ -440,6 +447,6 @@ export const style = /*css*/ `
     }
 
     .p-treetable-node-toggle-icon:dir(rtl) {
-        transform: rotate(180deg);
+        scale: -1 1;
     }
 `;

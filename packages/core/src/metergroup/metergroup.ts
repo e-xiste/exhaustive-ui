@@ -32,7 +32,9 @@ import { MeterGroupStyle } from './style/metergroupstyle';
                         }
                     }
                     <ng-container *ngTemplateOutlet="iconTemplate(); context: { $implicit: labelItem, icon: labelItem.icon }"></ng-container>
-                    <span [class]="cx('labelText')" [pBind]="ptm('labelText')">{{ labelItem.label }} ({{ parentInstance.percentValue(labelItem.value) }})</span>
+                    <span [class]="cx('labelText')" [pBind]="ptm('labelText')"
+                        ><bdi>{{ labelItem.label }}</bdi> ({{ parentInstance.percentValue(labelItem.value) }})</span
+                    >
                 </li>
             }
         </ol>

@@ -58,7 +58,7 @@ export const style = /*css*/ `
         width: 100vw !important;
         height: 100vh !important;
         top: 0px !important;
-        left: 0px !important;
+        left: 0px !important; /* rtl-physical: resets the physical left set by dragging */
         max-height: 100%;
         height: 100%;
         border-radius: 0;
@@ -71,7 +71,7 @@ export const style = /*css*/ `
         cursor: se-resize;
         width: 12px;
         height: 12px;
-        right: 1px;
+        right: 1px; /* rtl-physical: resizing follows the pointer from the bottom-right corner */
         bottom: 1px;
     }
 

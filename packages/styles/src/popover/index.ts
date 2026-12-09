@@ -21,7 +21,7 @@ export const style = /*css*/ `
     .p-popover:after,
     .p-popover:before {
         bottom: 100%;
-        left: calc(dt('popover.arrow.offset') + dt('popover.arrow.left'));
+        left: calc(dt('popover.arrow.offset') + dt('popover.arrow.left')); /* rtl-physical: arrow offset measured by JS from the physical left */
         content: ' ';
         height: 0;
         width: 0;
@@ -31,7 +31,7 @@ export const style = /*css*/ `
 
     .p-popover:after {
         border-width: calc(dt('popover.gutter') - 2px);
-        margin-left: calc(-1 * (dt('popover.gutter') - 2px));
+        margin-left: calc(-1 * (dt('popover.gutter') - 2px)); /* rtl-physical: centres the arrow on its offset */
         border-style: solid;
         border-color: transparent;
         border-bottom-color: dt('popover.background');
@@ -39,7 +39,7 @@ export const style = /*css*/ `
 
     .p-popover:before {
         border-width: dt('popover.gutter');
-        margin-left: calc(-1 * dt('popover.gutter'));
+        margin-left: calc(-1 * dt('popover.gutter')); /* rtl-physical: centres the arrow on its offset */
         border-style: solid;
         border-color: transparent;
         border-bottom-color: dt('popover.border.color');

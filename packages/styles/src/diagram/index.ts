@@ -103,7 +103,7 @@ export const style = /*css*/ `
         content: '';
         position: absolute;
         top: 50%;
-        left: 50%;
+        left: 50%; /* rtl-physical: centred with translate(-50%) */
         box-sizing: border-box;
         width: dt('diagram.handle.size');
         height: dt('diagram.handle.size');
@@ -118,25 +118,25 @@ export const style = /*css*/ `
 
     .p-diagram-handle-top {
         top: 0;
-        left: 50%;
+        left: 50%; /* rtl-physical: diagram coordinates do not mirror */
         transform: translate(-50%, -50%);
     }
 
     .p-diagram-handle-bottom {
         top: 100%;
-        left: 50%;
+        left: 50%; /* rtl-physical: diagram coordinates do not mirror */
         transform: translate(-50%, -50%);
     }
 
     .p-diagram-handle-left {
         top: 50%;
-        left: 0;
+        left: 0; /* rtl-physical: the left handle of a node */
         transform: translate(-50%, -50%);
     }
 
     .p-diagram-handle-right {
         top: 50%;
-        left: 100%;
+        left: 100%; /* rtl-physical: the right handle of a node */
         transform: translate(-50%, -50%);
     }
 

@@ -14,7 +14,7 @@ const css = /*css*/ `
 .p-virtualscroller-content {
     position: absolute;
     top: 0;
-    left: 0;
+    left: 0; /* rtl-physical: moved by a translate3d() in physical pixels */
     min-width: 100%;
     will-change: transform;
 }
@@ -22,7 +22,7 @@ const css = /*css*/ `
 .p-virtualscroller-spacer {
     position: absolute;
     top: 0;
-    left: 0;
+    left: 0; /* rtl-physical: sized from the physical origin of the content */
     height: 1px;
     width: 1px;
     transform-origin: 0 0;
@@ -32,7 +32,7 @@ const css = /*css*/ `
 .p-virtualscroller-loader {
     position: sticky;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     height: 100%;
     background: dt('virtualscroller.loader.mask.background');

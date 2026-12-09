@@ -45,8 +45,8 @@ export const style = /*css*/ `
         color: dt('tabview.tab.color');
         padding: 1rem 1.125rem;
         font-weight: 600;
-        border-top-right-radius: dt('border.radius.md');
-        border-top-left-radius: dt('border.radius.md');
+        border-start-start-radius: dt('border.radius.md');
+        border-start-end-radius: dt('border.radius.md');
         transition:
             color dt('tabview.transition.duration'),
             outline-color dt('tabview.transition.duration');
@@ -109,11 +109,11 @@ export const style = /*css*/ `
     }
 
     .p-tabview-prev-button {
-        left: 0;
+        inset-inline-start: 0;
     }
 
     .p-tabview-next-button {
-        right: 0;
+        inset-inline-end: 0;
     }
 
     .p-tabview-panels {

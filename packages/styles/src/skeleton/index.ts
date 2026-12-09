@@ -10,9 +10,8 @@ export const style = /*css*/ `
         content: '';
         animation: p-skeleton-animation 1.2s infinite;
         height: 100%;
-        left: 0;
+        inset-inline: 0;
         position: absolute;
-        right: 0;
         top: 0;
         transform: translateX(-100%);
         z-index: 1;

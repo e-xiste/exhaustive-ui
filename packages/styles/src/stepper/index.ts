@@ -180,7 +180,7 @@ export const style = /*css*/ `
         height: auto;
         margin: dt('stepper.separator.margin');
         position: relative;
-        left: calc(-1 * dt('stepper.separator.size'));
+        left: calc(-1 * dt('stepper.separator.size')); /* rtl-physical: pairs with the physical separator.margin token, mirrored by the :dir(rtl) rule below */
     }
 
     .p-stepitem .p-stepper-separator:dir(rtl) {

@@ -288,6 +288,7 @@ export const style = /*css*/ `
     }
 
     /* Leaflet layout */
+    /* rtl-physical-begin: Leaflet places panes, controls, popups and tooltips in map pixels and named corners, which do not mirror */
 
     .p-map .leaflet-pane,
     .p-map .leaflet-tile,
@@ -804,6 +805,7 @@ export const style = /*css*/ `
         margin-left: -12px;
         border-right-color: dt('map.popup.background');
     }
+    /* rtl-physical-end */
 
     @media print {
         .p-map .leaflet-control {

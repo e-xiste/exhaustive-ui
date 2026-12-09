@@ -183,6 +183,8 @@ export const style = /*css*/ `
     .p-fileinput-path {
         color: dt('fileinput.meta.color');
         font-weight: 400;
+        /* the folder path sits next to the file name on the same line: keep each in its own direction */
+        unicode-bidi: isolate;
     }
 
     .p-fileinput-meta {

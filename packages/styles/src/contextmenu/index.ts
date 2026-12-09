@@ -67,15 +67,14 @@ export const style = /*css*/ `
 
     .p-contextmenu-submenu-icon {
         color: dt('contextmenu.submenu.icon.color');
-        margin-left: auto;
+        margin-inline-start: auto;
         font-size: dt('contextmenu.submenu.icon.size');
         width: dt('contextmenu.submenu.icon.size');
         height: dt('contextmenu.submenu.icon.size');
     }
 
     .p-contextmenu-submenu-icon:dir(rtl) {
-        margin-left: 0;
-        margin-right: auto;
+        scale: -1 1;
     }
 
     .p-contextmenu-item.p-focus > .p-contextmenu-item-content {

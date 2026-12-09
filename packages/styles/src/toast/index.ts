@@ -64,16 +64,10 @@ export const style = /*css*/ `
         height: dt('toast.close.button.height');
         border-radius: dt('toast.close.button.border.radius');
         margin: -25% 0 0 0;
-        right: -25%;
+        inset-inline-end: -25%;
         padding: 0;
         border: none;
         user-select: none;
-    }
-
-    .p-toast-close-button:dir(rtl) {
-        margin: -25% 0 0 auto;
-        left: -25%;
-        right: auto;
     }
 
     .p-toast-message-info,

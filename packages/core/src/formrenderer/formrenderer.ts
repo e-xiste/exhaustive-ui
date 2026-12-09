@@ -213,7 +213,10 @@ export class FormRendererField {
                     <ul [class]="cx('errorSummaryList')" [pBind]="ptm('errorSummaryList')">
                         @for (error of summaryErrors(); track error.path + ':' + error.key) {
                             <li>
-                                <a [href]="'#' + idOf(error.path)" [class]="cx('errorSummaryLink')" (click)="onSummaryClick($event, error.path)">{{ error.label }}: {{ error.message }}</a>
+                                <a [href]="'#' + idOf(error.path)" [class]="cx('errorSummaryLink')" (click)="onSummaryClick($event, error.path)"
+                                    ><bdi>{{ error.label }}</bdi
+                                    >: {{ error.message }}</a
+                                >
                             </li>
                         }
                     </ul>

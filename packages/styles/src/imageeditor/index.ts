@@ -177,7 +177,8 @@ export const style = /*css*/ `
         align-items: center;
         justify-content: space-between;
         gap: 0.5rem;
-        padding: 0.375rem 0.375rem 0.375rem dt('imageeditor.panel.padding');
+        padding: 0.375rem;
+        padding-inline-start: dt('imageeditor.panel.padding');
         border-block-end: 1px solid dt('imageeditor.border.color');
     }
 

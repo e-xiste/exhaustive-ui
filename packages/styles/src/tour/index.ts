@@ -93,13 +93,13 @@ export const style = /*css*/ `
     }
 
     .p-tour-card[data-p-placement='right'] .p-tour-arrow {
-        left: calc(dt('tour.arrow.size') / -2 - 1px);
+        left: calc(dt('tour.arrow.size') / -2 - 1px); /* rtl-physical: placement="right" */
         transform: translateY(-50%) rotate(45deg);
         clip-path: polygon(0 0, 0 100%, 100% 100%);
     }
 
     .p-tour-card[data-p-placement='left'] .p-tour-arrow {
-        right: calc(dt('tour.arrow.size') / -2 - 1px);
+        right: calc(dt('tour.arrow.size') / -2 - 1px); /* rtl-physical: placement="left" */
         transform: translateY(-50%) rotate(45deg);
         clip-path: polygon(0 0, 100% 0, 100% 100%);
     }

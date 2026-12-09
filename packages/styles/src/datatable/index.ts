@@ -459,7 +459,8 @@ export const style = /*css*/ `
     }
 
     .p-datatable-gridlines .p-datatable-thead:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr > th {
-        border-width: 1px 0 1px 1px;
+        border-block-width: 1px;
+        border-inline-width: 1px 0;
     }
 
     .p-datatable-gridlines .p-datatable-thead:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr > th:last-child {
@@ -467,7 +468,8 @@ export const style = /*css*/ `
     }
 
     .p-datatable-gridlines .p-datatable-tbody:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr > td {
-        border-width: 1px 0 0 1px;
+        border-block-width: 1px 0;
+        border-inline-width: 1px 0;
     }
 
     .p-datatable-gridlines .p-datatable-tbody:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr > td:last-child {
@@ -475,7 +477,8 @@ export const style = /*css*/ `
     }
 
     .p-datatable-gridlines .p-datatable-tbody:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr:last-child > td {
-        border-width: 1px 0 1px 1px;
+        border-block-width: 1px;
+        border-inline-width: 1px 0;
     }
 
     .p-datatable-gridlines .p-datatable-tbody:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr:last-child > td:last-child {
@@ -483,7 +486,8 @@ export const style = /*css*/ `
     }
 
     .p-datatable-gridlines .p-datatable-tfoot:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr > td {
-        border-width: 1px 0 1px 1px;
+        border-block-width: 1px;
+        border-inline-width: 1px 0;
     }
 
     .p-datatable-gridlines .p-datatable-tfoot:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr > td:last-child {
@@ -491,7 +495,8 @@ export const style = /*css*/ `
     }
 
     .p-datatable.p-datatable-gridlines .p-datatable-thead:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) + .p-datatable-tfoot > tr > td {
-        border-width: 0 0 1px 1px;
+        border-block-width: 0 1px;
+        border-inline-width: 1px 0;
     }
 
     .p-datatable.p-datatable-gridlines .p-datatable-thead:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) + .p-datatable-tfoot > tr > td:last-child {
@@ -499,7 +504,8 @@ export const style = /*css*/ `
     }
 
     .p-datatable.p-datatable-gridlines:has(.p-datatable-thead):has(.p-datatable-tbody) .p-datatable-tbody:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr > td {
-        border-width: 0 0 1px 1px;
+        border-block-width: 0 1px;
+        border-inline-width: 1px 0;
     }
 
     .p-datatable.p-datatable-gridlines:has(.p-datatable-thead):has(.p-datatable-tbody) .p-datatable-tbody:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr > td:last-child {
@@ -507,7 +513,8 @@ export const style = /*css*/ `
     }
 
     .p-datatable.p-datatable-gridlines:has(.p-datatable-tbody):has(.p-datatable-tfoot) .p-datatable-tbody:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr:last-child > td {
-        border-width: 0 0 0 1px;
+        border-block-width: 0;
+        border-inline-width: 1px 0;
     }
 
     .p-datatable.p-datatable-gridlines:has(.p-datatable-tbody):has(.p-datatable-tfoot) .p-datatable-tbody:where(:not(.p-datatable-gridlines .p-datatable:not(.p-datatable-gridlines) *)) > tr:last-child > td:last-child {
@@ -608,6 +615,6 @@ export const style = /*css*/ `
     }
 
     .p-datatable-row-toggle-icon:dir(rtl) {
-        transform: rotate(180deg);
+        scale: -1 1;
     }
 `;

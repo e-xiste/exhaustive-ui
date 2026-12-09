@@ -31,6 +31,7 @@ import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import type { SliderChangeEvent, SliderSlideEndEvent } from '@exhaustive-ui/core/types/slider';
 import { SliderPassThrough } from '@exhaustive-ui/core/types/slider';
 import { SliderStyle } from './style/sliderstyle';
+import { logicalArrowKey } from '@exhaustive-ui/core/utils';
 
 const SLIDER_INSTANCE = new InjectionToken<Slider>('SLIDER_INSTANCE');
 
@@ -420,7 +421,7 @@ export class Slider extends BaseEditableHolder<SliderPassThrough> {
     onKeyDown(event: any, index?) {
         this.handleIndex.set(index);
 
-        switch (event.code) {
+        switch (this.orientation() === 'horizontal' ? logicalArrowKey(event.code, event.target as Element) : event.code) {
             case 'ArrowDown':
             case 'ArrowLeft':
                 this.decrementValue(event, index);

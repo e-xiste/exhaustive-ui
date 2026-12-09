@@ -70,7 +70,7 @@ export const style = /*css*/ `
     .p-autocomplete-overlay {
         position: absolute;
         top: 0;
-        left: 0;
+        left: 0; /* rtl-physical: placed by JS in page coordinates */
         background: dt('autocomplete.overlay.background');
         color: dt('autocomplete.overlay.color');
         border: 1px solid dt('autocomplete.overlay.border.color');

@@ -73,14 +73,14 @@ export const style = /*css*/ `
     .p-mediaplayer-indicator {
         position: absolute;
         top: 50%;
-        left: 50%;
+        left: 50%; /* rtl-physical: centred with translate(-50%) */
         display: flex;
         align-items: center;
         justify-content: center;
         width: dt('mediaplayer.indicator.size');
         height: dt('mediaplayer.indicator.size');
         margin-top: calc(dt('mediaplayer.indicator.size') / -2 - var(--p-mediaplayer-controls-offset, 0px) / 2);
-        margin-left: calc(dt('mediaplayer.indicator.size') / -2);
+        margin-left: calc(dt('mediaplayer.indicator.size') / -2); /* rtl-physical: centres the indicator */
         border-radius: 50%;
         background: dt('mediaplayer.indicator.background');
         color: dt('mediaplayer.indicator.color');
@@ -95,7 +95,7 @@ export const style = /*css*/ `
     .p-mediaplayer-loading {
         position: absolute;
         top: 50%;
-        left: 50%;
+        left: 50%; /* rtl-physical: centred with translate(-50%) */
         transform: translate(-50%, -50%);
         color: dt('mediaplayer.indicator.color');
         pointer-events: none;
@@ -109,7 +109,7 @@ export const style = /*css*/ `
     .p-mediaplayer-video .p-mediaplayer-error {
         position: absolute;
         top: 50%;
-        left: 50%;
+        left: 50%; /* rtl-physical: centred with translate(-50%) */
         max-width: 90%;
         transform: translate(-50%, -50%);
         padding: dt('mediaplayer.error.padding');

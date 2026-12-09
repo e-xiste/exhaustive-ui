@@ -84,7 +84,7 @@ export const style = /*css*/ `
 
     .p-cookieconsent-modal {
         top: 50%;
-        left: 50%;
+        left: 50%; /* rtl-physical: centred with translate(-50%) */
         transform: translate(-50%, -50%);
         width: min(dt('cookieconsent.modal.width'), calc(100% - 2rem));
     }
@@ -183,7 +183,7 @@ export const style = /*css*/ `
         position: fixed;
         z-index: 1103;
         top: 50%;
-        left: 50%;
+        left: 50%; /* rtl-physical: centred with translate(-50%) */
         transform: translate(-50%, -50%);
         display: flex;
         flex-direction: column;
@@ -305,7 +305,7 @@ export const style = /*css*/ `
     }
 
     .p-cookieconsent-category-toggle-icon:dir(rtl) {
-        transform: rotate(180deg);
+        scale: -1 1;
     }
 
     .p-cookieconsent-category-toggle[aria-expanded='true'] .p-cookieconsent-category-toggle-icon {
