@@ -246,12 +246,32 @@
       "yearToDate": "Év eleje óta",
       "presetSelectedMessage": "{2}: {0} – {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Szóköz",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Ez a mező kötelező.",
       "requiredtrue": "Ez a mező kötelező.",
       "email": "Adjon meg egy érvényes e-mail-címet.",
-      "minlength": "Adjon meg legalább {requiredLength} karaktert.",
-      "maxlength": "Legfeljebb {requiredLength} karaktert adjon meg.",
+      "minlength": "{requiredLength, plural, one {Adjon meg legalább # karaktert.} other {Adjon meg legalább # karaktert.}}",
+      "maxlength": "{requiredLength, plural, one {Legfeljebb # karaktert adjon meg.} other {Legfeljebb # karaktert adjon meg.}}",
       "min": "A megadott érték legalább {min} legyen.",
       "max": "A megadott érték legfeljebb {max} legyen.",
       "mindate": "Adjon meg egy dátumot, amely nem korábbi ennél: {minDate}.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Adja meg a hivatkozást:",
       "enterFormula": "Adja meg a képletet:",
       "enterVideo": "Adja meg a videót:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Szóköz",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

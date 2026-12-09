@@ -246,12 +246,32 @@
       "yearToDate": "Tahun ini hingga hari ini",
       "presetSelectedMessage": "{2}: {0} sampai {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Spasi",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Kolom ini wajib diisi.",
       "requiredtrue": "Kolom ini wajib diisi.",
       "email": "Masukkan alamat email yang valid.",
-      "minlength": "Masukkan setidaknya {requiredLength} karakter.",
-      "maxlength": "Masukkan tidak lebih dari {requiredLength} karakter.",
+      "minlength": "{requiredLength, plural, other {Masukkan setidaknya # karakter.}}",
+      "maxlength": "{requiredLength, plural, other {Masukkan tidak lebih dari # karakter.}}",
       "min": "Masukkan nilai {min} atau lebih.",
       "max": "Masukkan nilai {max} atau kurang.",
       "mindate": "Masukkan tanggal pada atau setelah {minDate}.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Masukkan tautan:",
       "enterFormula": "Masukkan rumus:",
       "enterVideo": "Masukkan video:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Spasi",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

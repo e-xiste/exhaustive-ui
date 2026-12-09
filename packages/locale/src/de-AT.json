@@ -246,12 +246,32 @@
       "yearToDate": "Jahr bis heute",
       "presetSelectedMessage": "{2}: {0} bis {1}"
     },
+    "keyNames": {
+      "ctrl": "Strg",
+      "alt": "Alt",
+      "shift": "Umschalt",
+      "meta": "Meta",
+      "enter": "Eingabe",
+      "escape": "Esc",
+      "backspace": "Rücktaste",
+      "delete": "Entf",
+      "tab": "Tab",
+      "space": "Leertaste",
+      "home": "Pos1",
+      "end": "Ende",
+      "pageUp": "Bild auf",
+      "pageDown": "Bild ab",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Dieses Feld ist erforderlich.",
       "requiredtrue": "Dieses Feld ist erforderlich.",
       "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
-      "minlength": "Geben Sie mindestens {requiredLength} Zeichen ein.",
-      "maxlength": "Geben Sie höchstens {requiredLength} Zeichen ein.",
+      "minlength": "{requiredLength, plural, one {Geben Sie mindestens # Zeichen ein.} other {Geben Sie mindestens # Zeichen ein.}}",
+      "maxlength": "{requiredLength, plural, one {Geben Sie höchstens # Zeichen ein.} other {Geben Sie höchstens # Zeichen ein.}}",
       "min": "Geben Sie einen Wert von mindestens {min} ein.",
       "max": "Geben Sie einen Wert von höchstens {max} ein.",
       "mindate": "Geben Sie ein Datum am oder nach dem {minDate} ein.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Link eingeben:",
       "enterFormula": "Formel eingeben:",
       "enterVideo": "Video eingeben:"
-    },
-    "keyNames": {
-      "ctrl": "Strg",
-      "alt": "Alt",
-      "shift": "Umschalt",
-      "meta": "Meta",
-      "enter": "Eingabe",
-      "escape": "Esc",
-      "backspace": "Rücktaste",
-      "delete": "Entf",
-      "tab": "Tab",
-      "space": "Leertaste",
-      "home": "Pos1",
-      "end": "Ende",
-      "pageUp": "Bild auf",
-      "pageDown": "Bild ab",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

@@ -246,12 +246,32 @@
       "yearToDate": "از ابتدای سال تاکنون",
       "presetSelectedMessage": "{2}: {0} تا {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Space",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "این فیلد الزامی است.",
       "requiredtrue": "این فیلد الزامی است.",
       "email": "یک نشانی ایمیل معتبر وارد کنید.",
-      "minlength": "دست‌کم {requiredLength} نویسه وارد کنید.",
-      "maxlength": "حداکثر {requiredLength} نویسه وارد کنید.",
+      "minlength": "{requiredLength, plural, one {دست‌کم # نویسه وارد کنید.} other {دست‌کم # نویسه وارد کنید.}}",
+      "maxlength": "{requiredLength, plural, one {حداکثر # نویسه وارد کنید.} other {حداکثر # نویسه وارد کنید.}}",
       "min": "مقداری برابر با {min} یا بیشتر وارد کنید.",
       "max": "مقداری برابر با {max} یا کمتر وارد کنید.",
       "mindate": "تاریخی برابر با {minDate} یا پس از آن وارد کنید.",
@@ -1421,26 +1441,6 @@
       "enterLink": "پیوند را وارد کنید:",
       "enterFormula": "فرمول را وارد کنید:",
       "enterVideo": "ویدیو را وارد کنید:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Space",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

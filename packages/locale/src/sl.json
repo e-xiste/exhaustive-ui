@@ -246,12 +246,32 @@
       "yearToDate": "Od začetka leta",
       "presetSelectedMessage": "{2}: od {0} do {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Preslednica",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "To polje je obvezno.",
       "requiredtrue": "To polje je obvezno.",
       "email": "Vnesite veljaven e-poštni naslov.",
-      "minlength": "Vnesite vsaj toliko znakov: {requiredLength}.",
-      "maxlength": "Vnesite največ toliko znakov: {requiredLength}.",
+      "minlength": "{requiredLength, plural, one {Vnesite vsaj # znak.} two {Vnesite vsaj # znaka.} few {Vnesite vsaj # znake.} other {Vnesite vsaj # znakov.}}",
+      "maxlength": "{requiredLength, plural, one {Vnesite največ # znak.} two {Vnesite največ # znaka.} few {Vnesite največ # znake.} other {Vnesite največ # znakov.}}",
       "min": "Vnesite vrednost {min} ali več.",
       "max": "Vnesite vrednost {max} ali manj.",
       "mindate": "Vnesite datum {minDate} ali poznejši.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Vnesite povezavo:",
       "enterFormula": "Vnesite formulo:",
       "enterVideo": "Vnesite videoposnetek:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Preslednica",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

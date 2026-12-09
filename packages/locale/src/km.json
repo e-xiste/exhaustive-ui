@@ -246,12 +246,32 @@
       "yearToDate": "ពីដើមឆ្នាំដល់ថ្ងៃនេះ",
       "presetSelectedMessage": "{2}៖ {0} ដល់ {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Space",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "វាលនេះត្រូវតែបំពេញ។",
       "requiredtrue": "វាលនេះត្រូវតែបំពេញ។",
       "email": "បញ្ចូលអាសយដ្ឋានអ៊ីមែលដែលត្រឹមត្រូវ។",
-      "minlength": "បញ្ចូលយ៉ាងហោចណាស់ {requiredLength} តួអក្សរ។",
-      "maxlength": "បញ្ចូលមិនលើសពី {requiredLength} តួអក្សរ។",
+      "minlength": "{requiredLength, plural, other {បញ្ចូលយ៉ាងហោចណាស់ # តួអក្សរ។}}",
+      "maxlength": "{requiredLength, plural, other {បញ្ចូលមិនលើសពី # តួអក្សរ។}}",
       "min": "បញ្ចូលតម្លៃចាប់ពី {min} ឡើងទៅ។",
       "max": "បញ្ចូលតម្លៃមិនលើសពី {max}។",
       "mindate": "បញ្ចូលកាលបរិច្ឆេទចាប់ពី {minDate} តទៅ។",
@@ -1421,26 +1441,6 @@
       "enterLink": "បញ្ចូលតំណ៖",
       "enterFormula": "បញ្ចូលរូបមន្ត៖",
       "enterVideo": "បញ្ចូលវីដេអូ៖"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Space",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

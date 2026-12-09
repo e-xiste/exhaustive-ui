@@ -246,12 +246,32 @@
       "yearToDate": "År til dato",
       "presetSelectedMessage": "{2}: {0} til {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Skift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Tilbage",
+      "delete": "Slet",
+      "tab": "Tab",
+      "space": "Mellemrum",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Dette felt skal udfyldes.",
       "requiredtrue": "Dette felt skal udfyldes.",
       "email": "Indtast en gyldig mailadresse.",
-      "minlength": "Indtast mindst {requiredLength} tegn.",
-      "maxlength": "Indtast højst {requiredLength} tegn.",
+      "minlength": "{requiredLength, plural, one {Indtast mindst # tegn.} other {Indtast mindst # tegn.}}",
+      "maxlength": "{requiredLength, plural, one {Indtast højst # tegn.} other {Indtast højst # tegn.}}",
       "min": "Indtast en værdi på {min} eller mere.",
       "max": "Indtast en værdi på {max} eller mindre.",
       "mindate": "Indtast en dato den {minDate} eller senere.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Indtast link:",
       "enterFormula": "Indtast formel:",
       "enterVideo": "Indtast video:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Skift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Tilbage",
-      "delete": "Slet",
-      "tab": "Tab",
-      "space": "Mellemrum",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

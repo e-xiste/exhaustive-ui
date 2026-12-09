@@ -246,12 +246,32 @@
       "yearToDate": "Any fins avui",
       "presetSelectedMessage": "{2}: del {0} al {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Maj",
+      "meta": "Meta",
+      "enter": "Retorn",
+      "escape": "Esc",
+      "backspace": "Retrocés",
+      "delete": "Supr",
+      "tab": "Tabulador",
+      "space": "Espai",
+      "home": "Inici",
+      "end": "Fi",
+      "pageUp": "Re Pàg",
+      "pageDown": "Av Pàg",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Aquest camp és obligatori.",
       "requiredtrue": "Aquest camp és obligatori.",
       "email": "Introduïu una adreça electrònica vàlida.",
-      "minlength": "Introduïu almenys {requiredLength} caràcters.",
-      "maxlength": "Introduïu {requiredLength} caràcters com a màxim.",
+      "minlength": "{requiredLength, plural, one {Introduïu almenys # caràcter.} many {Introduïu almenys # caràcters.} other {Introduïu almenys # caràcters.}}",
+      "maxlength": "{requiredLength, plural, one {Introduïu # caràcter com a màxim.} many {Introduïu # caràcters com a màxim.} other {Introduïu # caràcters com a màxim.}}",
       "min": "Introduïu un valor igual o superior a {min}.",
       "max": "Introduïu un valor igual o inferior a {max}.",
       "mindate": "Introduïu una data igual o posterior al {minDate}.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Introduïu l'enllaç:",
       "enterFormula": "Introduïu la fórmula:",
       "enterVideo": "Introduïu el vídeo:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Maj",
-      "meta": "Meta",
-      "enter": "Retorn",
-      "escape": "Esc",
-      "backspace": "Retrocés",
-      "delete": "Supr",
-      "tab": "Tabulador",
-      "space": "Espai",
-      "home": "Inici",
-      "end": "Fi",
-      "pageUp": "Re Pàg",
-      "pageDown": "Av Pàg",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

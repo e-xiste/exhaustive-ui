@@ -246,12 +246,32 @@
       "yearToDate": "Dall'inizio dell'anno",
       "presetSelectedMessage": "{2}: dal {0} al {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Maiusc",
+      "meta": "Meta",
+      "enter": "Invio",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Canc",
+      "tab": "Tab",
+      "space": "Spazio",
+      "home": "Inizio",
+      "end": "Fine",
+      "pageUp": "Pag su",
+      "pageDown": "Pag giù",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Questo campo è obbligatorio.",
       "requiredtrue": "Questo campo è obbligatorio.",
       "email": "Inserisci un indirizzo email valido.",
-      "minlength": "Inserisci almeno {requiredLength} caratteri.",
-      "maxlength": "Inserisci al massimo {requiredLength} caratteri.",
+      "minlength": "{requiredLength, plural, one {Inserisci almeno # carattere.} many {Inserisci almeno # di caratteri.} other {Inserisci almeno # caratteri.}}",
+      "maxlength": "{requiredLength, plural, one {Inserisci al massimo # carattere.} many {Inserisci al massimo # di caratteri.} other {Inserisci al massimo # caratteri.}}",
       "min": "Inserisci un valore maggiore o uguale a {min}.",
       "max": "Inserisci un valore minore o uguale a {max}.",
       "mindate": "Inserisci una data uguale o successiva al {minDate}.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Inserisci collegamento:",
       "enterFormula": "Inserisci formula:",
       "enterVideo": "Inserisci video:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Maiusc",
-      "meta": "Meta",
-      "enter": "Invio",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Canc",
-      "tab": "Tab",
-      "space": "Spazio",
-      "home": "Inizio",
-      "end": "Fine",
-      "pageUp": "Pag su",
-      "pageDown": "Pag giù",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

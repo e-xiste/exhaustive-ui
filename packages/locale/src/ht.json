@@ -246,12 +246,32 @@
       "yearToDate": "Depi kòmansman ane a",
       "presetSelectedMessage": "{2}: {0} rive {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Maj",
+      "meta": "Meta",
+      "enter": "Antre",
+      "escape": "Echap",
+      "backspace": "Efase",
+      "delete": "Siprime",
+      "tab": "Tabilasyon",
+      "space": "Espas",
+      "home": "Kòmansman",
+      "end": "Fen",
+      "pageUp": "Paj anvan",
+      "pageDown": "Paj swivan",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Fòk ou ranpli chan sa a.",
       "requiredtrue": "Fòk ou ranpli chan sa a.",
       "email": "Antre yon adrès imèl ki valab.",
-      "minlength": "Antre omwen {requiredLength} karaktè.",
-      "maxlength": "Pa antre plis pase {requiredLength} karaktè.",
+      "minlength": "{requiredLength, plural, one {Antre omwen # karaktè.} many {Antre omwen # karaktè.} other {Antre omwen # karaktè.}}",
+      "maxlength": "{requiredLength, plural, one {Pa antre plis pase # karaktè.} many {Pa antre plis pase # karaktè.} other {Pa antre plis pase # karaktè.}}",
       "min": "Antre yon valè {min} oswa plis.",
       "max": "Antre yon valè {max} oswa mwens.",
       "mindate": "Antre yon dat ki {minDate} oswa apre.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Antre lyen:",
       "enterFormula": "Antre fòmil:",
       "enterVideo": "Antre videyo:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Maj",
-      "meta": "Meta",
-      "enter": "Antre",
-      "escape": "Echap",
-      "backspace": "Efase",
-      "delete": "Siprime",
-      "tab": "Tabilasyon",
-      "space": "Espas",
-      "home": "Kòmansman",
-      "end": "Fen",
-      "pageUp": "Paj anvan",
-      "pageDown": "Paj swivan",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

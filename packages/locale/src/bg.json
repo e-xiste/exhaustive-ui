@@ -246,12 +246,32 @@
       "yearToDate": "От началото на годината",
       "presetSelectedMessage": "{2}: от {0} до {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Интервал",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Това поле е задължително.",
       "requiredtrue": "Това поле е задължително.",
       "email": "Въведете валиден имейл адрес.",
-      "minlength": "Въведете поне {requiredLength} знака.",
-      "maxlength": "Въведете не повече от {requiredLength} знака.",
+      "minlength": "{requiredLength, plural, one {Въведете поне # знак.} other {Въведете поне # знака.}}",
+      "maxlength": "{requiredLength, plural, one {Въведете не повече от # знак.} other {Въведете не повече от # знака.}}",
       "min": "Въведете стойност {min} или повече.",
       "max": "Въведете стойност {max} или по-малко.",
       "mindate": "Въведете дата на или след {minDate}.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Въведете връзка:",
       "enterFormula": "Въведете формула:",
       "enterVideo": "Въведете видео:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Интервал",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

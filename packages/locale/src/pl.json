@@ -246,12 +246,32 @@
       "yearToDate": "Od początku roku",
       "presetSelectedMessage": "{2}: od {0} do {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Spacja",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "To pole jest wymagane.",
       "requiredtrue": "To pole jest wymagane.",
       "email": "Wprowadź prawidłowy adres e-mail.",
-      "minlength": "Minimalna liczba znaków: {requiredLength}.",
-      "maxlength": "Maksymalna liczba znaków: {requiredLength}.",
+      "minlength": "{requiredLength, plural, one {Minimalna liczba znaków: #.} few {Minimalna liczba znaków: #.} many {Minimalna liczba znaków: #.} other {Minimalna liczba znaków: #.}}",
+      "maxlength": "{requiredLength, plural, one {Maksymalna liczba znaków: #.} few {Maksymalna liczba znaków: #.} many {Maksymalna liczba znaków: #.} other {Maksymalna liczba znaków: #.}}",
       "min": "Wprowadź wartość równą {min} lub większą.",
       "max": "Wprowadź wartość równą {max} lub mniejszą.",
       "mindate": "Wprowadź datę {minDate} lub późniejszą.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Wpisz link:",
       "enterFormula": "Wpisz formułę:",
       "enterVideo": "Wpisz wideo:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Spacja",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

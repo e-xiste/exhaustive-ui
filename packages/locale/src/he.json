@@ -246,12 +246,32 @@
       "yearToDate": "מתחילת השנה",
       "presetSelectedMessage": "{2}: {0} עד {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "רווח",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "זהו שדה חובה.",
       "requiredtrue": "זהו שדה חובה.",
       "email": "הזן כתובת דוא״ל תקינה.",
-      "minlength": "הזן לפחות {requiredLength} תווים.",
-      "maxlength": "הזן לכל היותר {requiredLength} תווים.",
+      "minlength": "{requiredLength, plural, one {הזן לפחות תו אחד.} two {הזן לפחות שני תווים.} other {הזן לפחות # תווים.}}",
+      "maxlength": "{requiredLength, plural, one {הזן לכל היותר תו אחד.} two {הזן לכל היותר שני תווים.} other {הזן לכל היותר # תווים.}}",
       "min": "הזן ערך של {min} ומעלה.",
       "max": "הזן ערך של {max} ומטה.",
       "mindate": "הזן תאריך החל מ-{minDate}.",
@@ -1421,26 +1441,6 @@
       "enterLink": "הזן קישור:",
       "enterFormula": "הזן נוסחה:",
       "enterVideo": "הזן סרטון:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "רווח",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

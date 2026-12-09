@@ -246,12 +246,32 @@
       "yearToDate": "Depuis le début de l'année",
       "presetSelectedMessage": "{2} : du {0} au {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Maj",
+      "meta": "Méta",
+      "enter": "Entrée",
+      "escape": "Échap",
+      "backspace": "Retour arrière",
+      "delete": "Suppr",
+      "tab": "Tab",
+      "space": "Espace",
+      "home": "Début",
+      "end": "Fin",
+      "pageUp": "Page préc.",
+      "pageDown": "Page suiv.",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Ce champ est obligatoire.",
       "requiredtrue": "Ce champ est obligatoire.",
       "email": "Saisissez une adresse e-mail valide.",
-      "minlength": "Saisissez au moins {requiredLength} caractères.",
-      "maxlength": "Saisissez au maximum {requiredLength} caractères.",
+      "minlength": "{requiredLength, plural, one {Saisissez au moins # caractère.} many {Saisissez au moins # de caractères.} other {Saisissez au moins # caractères.}}",
+      "maxlength": "{requiredLength, plural, one {Saisissez au maximum # caractère.} many {Saisissez au maximum # de caractères.} other {Saisissez au maximum # caractères.}}",
       "min": "Saisissez une valeur supérieure ou égale à {min}.",
       "max": "Saisissez une valeur inférieure ou égale à {max}.",
       "mindate": "Saisissez une date égale ou postérieure au {minDate}.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Saisir le lien :",
       "enterFormula": "Saisir la formule :",
       "enterVideo": "Saisir la vidéo :"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Maj",
-      "meta": "Méta",
-      "enter": "Entrée",
-      "escape": "Échap",
-      "backspace": "Retour arrière",
-      "delete": "Suppr",
-      "tab": "Tab",
-      "space": "Espace",
-      "home": "Début",
-      "end": "Fin",
-      "pageUp": "Page préc.",
-      "pageDown": "Page suiv.",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

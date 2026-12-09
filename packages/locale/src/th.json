@@ -246,12 +246,32 @@
       "yearToDate": "ตั้งแต่ต้นปีถึงวันนี้",
       "presetSelectedMessage": "{2}: {0} ถึง {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "เว้นวรรค",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "ต้องกรอกช่องนี้",
       "requiredtrue": "ต้องกรอกช่องนี้",
       "email": "ป้อนที่อยู่อีเมลที่ถูกต้อง",
-      "minlength": "ป้อนอย่างน้อย {requiredLength} อักขระ",
-      "maxlength": "ป้อนไม่เกิน {requiredLength} อักขระ",
+      "minlength": "{requiredLength, plural, other {ป้อนอย่างน้อย # อักขระ}}",
+      "maxlength": "{requiredLength, plural, other {ป้อนไม่เกิน # อักขระ}}",
       "min": "ป้อนค่าตั้งแต่ {min} ขึ้นไป",
       "max": "ป้อนค่าไม่เกิน {max}",
       "mindate": "ป้อนวันที่ตั้งแต่ {minDate} เป็นต้นไป",
@@ -1421,26 +1441,6 @@
       "enterLink": "ป้อนลิงก์:",
       "enterFormula": "ป้อนสูตร:",
       "enterVideo": "ป้อนวิดีโอ:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "เว้นวรรค",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

@@ -246,12 +246,32 @@
       "yearToDate": "Від початку року",
       "presetSelectedMessage": "{2}: з {0} по {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Пробіл",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Це поле обов'язкове.",
       "requiredtrue": "Це поле обов'язкове.",
       "email": "Введіть дійсну адресу електронної пошти.",
-      "minlength": "Введіть щонайменше {requiredLength} символів.",
-      "maxlength": "Введіть не більше {requiredLength} символів.",
+      "minlength": "{requiredLength, plural, one {Введіть щонайменше # символ.} few {Введіть щонайменше # символи.} many {Введіть щонайменше # символів.} other {Введіть щонайменше # символу.}}",
+      "maxlength": "{requiredLength, plural, one {Введіть не більше # символу.} few {Введіть не більше # символів.} many {Введіть не більше # символів.} other {Введіть не більше # символу.}}",
       "min": "Введіть значення {min} або більше.",
       "max": "Введіть значення {max} або менше.",
       "mindate": "Введіть дату не раніше {minDate}.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Введіть посилання:",
       "enterFormula": "Введіть формулу:",
       "enterVideo": "Введіть відео:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Пробіл",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

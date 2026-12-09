@@ -246,12 +246,32 @@
       "yearToDate": "Året hittills",
       "presetSelectedMessage": "{2}: {0} till {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Skift",
+      "meta": "Meta",
+      "enter": "Retur",
+      "escape": "Esc",
+      "backspace": "Backsteg",
+      "delete": "Del",
+      "tab": "Tabb",
+      "space": "Blanksteg",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Fältet är obligatoriskt.",
       "requiredtrue": "Fältet är obligatoriskt.",
       "email": "Ange en giltig e-postadress.",
-      "minlength": "Ange minst {requiredLength} tecken.",
-      "maxlength": "Ange högst {requiredLength} tecken.",
+      "minlength": "{requiredLength, plural, one {Ange minst # tecken.} other {Ange minst # tecken.}}",
+      "maxlength": "{requiredLength, plural, one {Ange högst # tecken.} other {Ange högst # tecken.}}",
       "min": "Ange ett värde på {min} eller mer.",
       "max": "Ange ett värde på {max} eller mindre.",
       "mindate": "Ange ett datum som är {minDate} eller senare.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Ange länk:",
       "enterFormula": "Ange formel:",
       "enterVideo": "Ange video:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Skift",
-      "meta": "Meta",
-      "enter": "Retur",
-      "escape": "Esc",
-      "backspace": "Backsteg",
-      "delete": "Del",
-      "tab": "Tabb",
-      "space": "Blanksteg",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

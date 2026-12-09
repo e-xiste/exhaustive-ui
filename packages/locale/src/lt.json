@@ -246,12 +246,32 @@
       "yearToDate": "Nuo metų pradžios",
       "presetSelectedMessage": "{2}: nuo {0} iki {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Tarpas",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Šis laukas yra privalomas.",
       "requiredtrue": "Šis laukas yra privalomas.",
       "email": "Įveskite galiojantį el. pašto adresą.",
-      "minlength": "Įveskite bent {requiredLength} simbolių.",
-      "maxlength": "Įveskite ne daugiau kaip {requiredLength} simbolių.",
+      "minlength": "{requiredLength, plural, one {Įveskite bent # simbolį.} few {Įveskite bent # simbolius.} many {Įveskite bent # simbolio.} other {Įveskite bent # simbolių.}}",
+      "maxlength": "{requiredLength, plural, one {Įveskite ne daugiau kaip # simbolį.} few {Įveskite ne daugiau kaip # simbolius.} many {Įveskite ne daugiau kaip # simbolio.} other {Įveskite ne daugiau kaip # simbolių.}}",
       "min": "Įveskite reikšmę, ne mažesnę nei {min}.",
       "max": "Įveskite reikšmę, ne didesnę nei {max}.",
       "mindate": "Įveskite datą, ne ankstesnę nei {minDate}.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Įveskite nuorodą:",
       "enterFormula": "Įveskite formulę:",
       "enterVideo": "Įveskite vaizdo įrašą:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Tarpas",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

@@ -246,12 +246,32 @@
       "yearToDate": "Από την αρχή του έτους",
       "presetSelectedMessage": "{2}: {0} έως {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Διάστημα",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Αυτό το πεδίο είναι υποχρεωτικό.",
       "requiredtrue": "Αυτό το πεδίο είναι υποχρεωτικό.",
       "email": "Εισαγάγετε μια έγκυρη διεύθυνση email.",
-      "minlength": "Εισαγάγετε τουλάχιστον {requiredLength} χαρακτήρες.",
-      "maxlength": "Εισαγάγετε έως {requiredLength} χαρακτήρες.",
+      "minlength": "{requiredLength, plural, one {Εισαγάγετε τουλάχιστον # χαρακτήρα.} other {Εισαγάγετε τουλάχιστον # χαρακτήρες.}}",
+      "maxlength": "{requiredLength, plural, one {Εισαγάγετε έως # χαρακτήρα.} other {Εισαγάγετε έως # χαρακτήρες.}}",
       "min": "Εισαγάγετε τιμή ίση με {min} ή μεγαλύτερη.",
       "max": "Εισαγάγετε τιμή ίση με {max} ή μικρότερη.",
       "mindate": "Εισαγάγετε ημερομηνία από {minDate} και μετά.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Εισαγάγετε σύνδεσμο:",
       "enterFormula": "Εισαγάγετε τύπο:",
       "enterVideo": "Εισαγάγετε βίντεο:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Διάστημα",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

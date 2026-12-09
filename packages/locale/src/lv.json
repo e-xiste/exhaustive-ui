@@ -246,12 +246,32 @@
       "yearToDate": "No gada sākuma",
       "presetSelectedMessage": "{2}: no {0} līdz {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Atstarpe",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Šis lauks ir obligāts.",
       "requiredtrue": "Šis lauks ir obligāts.",
       "email": "Ievadiet derīgu e-pasta adresi.",
-      "minlength": "Ievadiet vismaz {requiredLength} rakstzīmes.",
-      "maxlength": "Ievadiet ne vairāk kā {requiredLength} rakstzīmes.",
+      "minlength": "{requiredLength, plural, zero {Ievadiet vismaz # rakstzīmes.} one {Ievadiet vismaz # rakstzīmi.} other {Ievadiet vismaz # rakstzīmes.}}",
+      "maxlength": "{requiredLength, plural, zero {Ievadiet ne vairāk kā # rakstzīmes.} one {Ievadiet ne vairāk kā # rakstzīmi.} other {Ievadiet ne vairāk kā # rakstzīmes.}}",
       "min": "Ievadiet vērtību, kas nav mazāka par {min}.",
       "max": "Ievadiet vērtību, kas nav lielāka par {max}.",
       "mindate": "Ievadiet datumu, kas nav agrāks par {minDate}.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Ievadiet saiti:",
       "enterFormula": "Ievadiet formulu:",
       "enterVideo": "Ievadiet video:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Atstarpe",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

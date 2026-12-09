@@ -246,12 +246,32 @@
       "yearToDate": "Жылдын башынан бүгүнгө чейин",
       "presetSelectedMessage": "{2}: {0} – {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Боштук",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Бул талааны толтуруу милдеттүү.",
       "requiredtrue": "Бул талааны толтуруу милдеттүү.",
       "email": "Туура электрондук почта дарегин киргизиңиз.",
-      "minlength": "Кеминде {requiredLength} белги киргизиңиз.",
-      "maxlength": "Эң көп {requiredLength} белги киргизиңиз.",
+      "minlength": "{requiredLength, plural, one {Кеминде # белги киргизиңиз.} other {Кеминде # белги киргизиңиз.}}",
+      "maxlength": "{requiredLength, plural, one {Эң көп # белги киргизиңиз.} other {Эң көп # белги киргизиңиз.}}",
       "min": "{min} же андан чоң маани киргизиңиз.",
       "max": "{max} же андан кичине маани киргизиңиз.",
       "mindate": "{minDate} же андан кийинки датаны киргизиңиз.",
@@ -1421,26 +1441,6 @@
       "enterLink": "Шилтеме киргизиңиз:",
       "enterFormula": "Формула киргизиңиз:",
       "enterVideo": "Видео киргизиңиз:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Боштук",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

@@ -246,12 +246,32 @@
       "yearToDate": "বছরের শুরু থেকে আজ পর্যন্ত",
       "presetSelectedMessage": "{2}: {0} থেকে {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "স্পেস",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "এই ফিল্ডটি আবশ্যক।",
       "requiredtrue": "এই ফিল্ডটি আবশ্যক।",
       "email": "একটি বৈধ ইমেল ঠিকানা লিখুন।",
-      "minlength": "কমপক্ষে {requiredLength}টি অক্ষর লিখুন।",
-      "maxlength": "{requiredLength}টির বেশি অক্ষর লিখবেন না।",
+      "minlength": "{requiredLength, plural, one {কমপক্ষে #টি অক্ষর লিখুন।} other {কমপক্ষে #টি অক্ষর লিখুন।}}",
+      "maxlength": "{requiredLength, plural, one {#টির বেশি অক্ষর লিখবেন না।} other {#টির বেশি অক্ষর লিখবেন না।}}",
       "min": "{min} বা তার বেশি মান লিখুন।",
       "max": "{max} বা তার কম মান লিখুন।",
       "mindate": "{minDate} বা তার পরের তারিখ লিখুন।",
@@ -1421,26 +1441,6 @@
       "enterLink": "লিংক লিখুন:",
       "enterFormula": "সূত্র লিখুন:",
       "enterVideo": "ভিডিও লিখুন:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "স্পেস",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }

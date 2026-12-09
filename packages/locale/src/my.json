@@ -246,12 +246,32 @@
       "yearToDate": "နှစ်စမှ ယနေ့အထိ",
       "presetSelectedMessage": "{2}: {0} မှ {1} အထိ"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Space",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "ဤအကွက်ကို ဖြည့်ရန် လိုအပ်သည်။",
       "requiredtrue": "ဤအကွက်ကို ဖြည့်ရန် လိုအပ်သည်။",
       "email": "မှန်ကန်သော အီးမေးလ်လိပ်စာ ထည့်ပါ။",
-      "minlength": "အနည်းဆုံး စာလုံး {requiredLength} လုံး ထည့်ပါ။",
-      "maxlength": "စာလုံး {requiredLength} လုံးထက် မပိုစေဘဲ ထည့်ပါ။",
+      "minlength": "{requiredLength, plural, other {အနည်းဆုံး စာလုံး # လုံး ထည့်ပါ။}}",
+      "maxlength": "{requiredLength, plural, other {စာလုံး # လုံးထက် မပိုစေဘဲ ထည့်ပါ။}}",
       "min": "{min} သို့မဟုတ် ထို့ထက်ကြီးသော တန်ဖိုး ထည့်ပါ။",
       "max": "{max} သို့မဟုတ် ထို့ထက်ငယ်သော တန်ဖိုး ထည့်ပါ။",
       "mindate": "{minDate} သို့မဟုတ် ထို့နောက်ပိုင်း ရက်စွဲ ထည့်ပါ။",
@@ -1421,26 +1441,6 @@
       "enterLink": "လင့်ခ် ထည့်ပါ:",
       "enterFormula": "ဖော်မြူလာ ထည့်ပါ:",
       "enterVideo": "ဗီဒီယို ထည့်ပါ:"
-    },
-    "keyNames": {
-      "ctrl": "Ctrl",
-      "alt": "Alt",
-      "shift": "Shift",
-      "meta": "Meta",
-      "enter": "Enter",
-      "escape": "Esc",
-      "backspace": "Backspace",
-      "delete": "Del",
-      "tab": "Tab",
-      "space": "Space",
-      "home": "Home",
-      "end": "End",
-      "pageUp": "Page Up",
-      "pageDown": "Page Down",
-      "arrowUp": "↑",
-      "arrowDown": "↓",
-      "arrowLeft": "←",
-      "arrowRight": "→"
     }
   }
 }
