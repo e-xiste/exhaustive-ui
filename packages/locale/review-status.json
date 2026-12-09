@@ -141,7 +141,7 @@
     },
     "ku": {
         "status": "translated-needs-native-review",
-        "notes": "Complete machine translation in Arabic script, like the historical file, so close to ckb (Sorani); the ku code usually means Kurmanji in Latin script: needs a native decision and review."
+        "notes": "Kurmanji (Northern Kurdish) in Latin script (Hawar alphabet), as the ku code means in ISO 639-1, CLDR and browsers; Sorani (Arabic script) is ckb. Complete machine translation with CLDR plural forms; needs a native review."
     },
     "ky": {
         "status": "translated-needs-native-review",
