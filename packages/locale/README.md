@@ -56,7 +56,7 @@ Every locale translates all the texts of the components, from the historical key
 
 ### Call for native reviews
 
-If you speak one of the languages marked `translated-needs-native-review`, your review is very welcome: read `src/<lang>.json` (or see the texts live in the components of the [documentation](https://exhaustive-ui.com/)), fix what sounds wrong or unnatural, and open a pull request. Mention the language in the title; once a language is reviewed, its status becomes `reviewed-by-maintainer`. Reviewers and contributors are credited in the CHANGELOG.
+If you speak one of the languages marked `translated-needs-native-review`, your review is very welcome. Each language has an [open issue](https://github.com/e-xiste/exhaustive-ui/issues?q=is%3Aissue+is%3Aopen+label%3Atranslation) with what to check and its known doubts: read `src/<lang>.json` (or see the texts live in the components of the [documentation](https://exhaustive-ui.com/)), fix what sounds wrong or unnatural, and open a pull request. Mention the language in the title; once a language is reviewed, its status becomes `reviewed-by-maintainer`. Reviewers and contributors are credited in the CHANGELOG.
 
 ## Contributing
 
