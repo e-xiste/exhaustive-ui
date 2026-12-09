@@ -173,7 +173,7 @@ interface Meeting {
 @Component({
     selector: 'app-meeting-form',
     imports: [ReactiveFormsModule, DatePicker, Button],
-    template: '<form [formGroup]="form" (ngSubmit)="save()"><p-datepicker formControlName="start" [showTime]="true" /><p-button type="submit" label="Save" /></form>'
+    template: '<form [formGroup]="form" (ngSubmit)="save()"><p-date-picker formControlName="start" [showTime]="true" /><p-button type="submit" label="Save" /></form>'
 })
 export class MeetingForm {
     private readonly http = inject(HttpClient);
