@@ -5,6 +5,7 @@ import { ImportDoc } from '@/doc/scheduler/import-doc';
 import { LazyDoc } from '@/doc/scheduler/lazy-doc';
 import { LocaleDoc } from '@/doc/scheduler/locale-doc';
 import { TemplateDoc } from '@/doc/scheduler/template-doc';
+import { TimeZoneDoc } from '@/doc/scheduler/timezone-doc';
 import { ViewsDoc } from '@/doc/scheduler/views-doc';
 import { PTComponent } from '@/doc/scheduler/pt/PTComponent';
 import { Component } from '@angular/core';
@@ -33,6 +34,7 @@ export class SchedulerDemo {
         { id: 'lazy', label: 'Lazy Loading', component: LazyDoc },
         { id: 'template', label: 'Template', component: TemplateDoc },
         { id: 'locale', label: 'Locale', component: LocaleDoc },
+        { id: 'timezone', label: 'Dates and time zones', component: TimeZoneDoc },
         { id: 'accessibility', label: 'Accessibility', component: AccessibilityDoc }
     ];
 }

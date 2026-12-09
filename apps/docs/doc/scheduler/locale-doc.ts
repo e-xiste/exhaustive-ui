@@ -12,14 +12,14 @@ import { Code } from '@/domain/code';
         <app-docsectiontext>
             <p>
                 Dates and times are formatted with <i>Intl.DateTimeFormat</i> in the <i>locale</i>, which defaults to the <i>LOCALE_ID</i> of the application; <i>hour12</i> forces a 12 or 24-hour clock. <i>firstDayOfWeek</i>, from 0 for Sunday to 6
-                for Saturday, defaults to the <i>firstDayOfWeek</i> of the translation configuration, and the Today button to its <i>today</i> text. Every other text, the view names and the screen reader messages included, can be replaced through
-                <i>labels</i>, or for every Scheduler through the <i>scheduler</i> section of the translation, which the <i>labels</i> input overrides. The messages with a number of events are ICU plural messages, such as
-                <i>{{ '{' }}count, plural, one {{ '{' }}# événement{{ '}' }} other {{ '{' }}# événements{{ '}' }}{{ '}' }}</i
+                for Saturday, defaults to the <i>firstDayOfWeek</i> of the translation configuration when it is set, otherwise to the first day of the week of the locale (Sunday for English locales), and the Today button to the <i>today</i> text of
+                the translation. Every other text, the view names and the screen reader messages included, can be replaced through <i>labels</i>, or for every Scheduler through the <i>scheduler</i> section of the translation, which the
+                <i>labels</i> input overrides. The messages with a number of events are ICU plural messages, such as <i>{{ '{' }}count, plural, one {{ '{' }}# événement{{ '}' }} other {{ '{' }}# événements{{ '}' }}{{ '}' }}</i
                 >, chosen with the plural rules of the locale.
             </p>
             <p>
-                Like any JavaScript date, the dates are read and displayed in the time zone of the browser: convert the dates of another time zone before passing them. The time grid follows the clock, so on the days of a daylight saving time change
-                the events stay on their hour lines, and a day is always one calendar day when navigating or moving an event.
+                The dates are displayed in the time zone of the browser by default; see Dates and time zones to show them in another zone. The time grid follows the clock, so on the days of a daylight saving time change the events stay on their hour
+                lines, and a day is always one calendar day when navigating or moving an event.
             </p>
         </app-docsectiontext>
         <div class="card">
