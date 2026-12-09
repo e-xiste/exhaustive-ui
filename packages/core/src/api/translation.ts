@@ -109,9 +109,9 @@ export interface Translation {
      */
     formRenderer?: FormRendererTranslation;
     /**
-     * Texts of FormBuilder; missing keys fall back to English.
+     * Texts of FormBuilder, by key of `FormBuilderLabels`, with the labels of the field types in the nested `types` group; missing keys fall back to English.
      */
-    formBuilder?: { [key: string]: string };
+    formBuilder?: TranslationSection;
     /**
      * Texts of CookieConsent, by key of `CookieConsentLabels` (title, message, acceptAll, rejectAll...); missing keys fall back to English.
      */
