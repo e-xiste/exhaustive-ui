@@ -5,6 +5,9 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { form, FormField, required } from '@angular/forms/signals';
 import { fakeAIAssistAdapter } from '@exhaustive-ui/core/aiassist';
 import { Exhaustive } from '@exhaustive-ui/core/config';
+import { DateAdapter, provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
+import { DateTime } from 'luxon';
 import type { AIAssistAdapter, AIAssistRequest, AIAssistSmartPasteRequest } from '@exhaustive-ui/core/types/aiassist';
 import type { SmartPasteFillEvent } from '@exhaustive-ui/core/types/smartpastebutton';
 import { Observable } from 'rxjs';
@@ -641,5 +644,76 @@ describe('SmartPasteButton', () => {
             expect(humanizeName('firstName')).toBe('First name');
             expect(humanizeName('address.postal_code')).toBe('Postal code');
         });
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [SmartPasteButton, ReactiveFormsModule],
+    template: `
+        <form [formGroup]="group">
+            <input formControlName="title" aria-label="Title" />
+            <p-smart-paste-button [adapter]="adapter()" [fields]="{ due: { type: 'date', label: 'Due date' } }" />
+        </form>
+    `
+})
+class DatesHost {
+    group = new FormGroup({ title: new FormControl(''), due: new FormControl<unknown>(null) });
+    adapter = signal<AIAssistAdapter | null>(null);
+    button = viewChild.required(SmartPasteButton);
+}
+
+describe('SmartPasteButton dates and time zones', () => {
+    async function fill(providers: any[], answer: object, due: unknown = null) {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [DatesHost], providers: [provideZonelessChangeDetection(), ...providers] }).compileComponents();
+        const fixture = TestBed.createComponent(DatesHost);
+        const host = fixture.componentInstance;
+        host.group.controls.due.setValue(due);
+        const requests: AIAssistSmartPasteRequest[] = [];
+        host.adapter.set(
+            fakeAIAssistAdapter({
+                latency: 0,
+                chunkDelay: 0,
+                respond: (request) => {
+                    requests.push(request as AIAssistSmartPasteRequest);
+                    return answer;
+                }
+            })
+        );
+        fixture.detectChanges();
+        await fixture.whenStable();
+        host.button().fill('Some text');
+        for (let i = 0; i < 50 && host.button().busy(); i++) {
+            await wait(10);
+            fixture.detectChanges();
+        }
+        fixture.detectChanges();
+        return { value: host.group.controls.due.value, today: requests[0]?.context?.today, button: host.button() as any };
+    }
+
+    it('fills a Date with the default adapter', async () => {
+        const { value, today } = await fill([], { title: 'x', due: '2026-12-10' });
+        expect(value).toEqual(new Date(2026, 11, 10));
+        const now = new Date();
+        expect(today).toBe(toIsoDate(now));
+    });
+
+    it('fills midnight in Paris, as the Luxon adapter serializes it', async () => {
+        const { value, today, button } = await fill([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], { title: 'x', due: '2026-12-10' });
+        expect(value).toBe('2026-12-09T23:00:00.000Z');
+        expect(today).toBe(DateTime.now().setZone('Europe/Paris').toISODate());
+        expect(button.display(value, undefined, true)).toBe('12/10/2026');
+        // A field holding a DateTime is a date field
+        const replaced = await fill([provideLuxonDateAdapter({ zone: 'Europe/Paris', valueType: 'datetime' })], { title: 'x', due: '2026-03-29' });
+        expect(DateTime.isDateTime(replaced.value) && (replaced.value as DateTime).toISO()).toBe('2026-03-29T00:00:00.000+01:00');
+    });
+
+    it('fills midnight in UTC with the native adapter in UTC', async () => {
+        const { value, today, button } = await fill([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })], { title: 'x', due: '2026-12-10' });
+        expect(value).toBe('2026-12-10T00:00:00.000Z');
+        expect(today).toBe(new Date().toISOString().slice(0, 10));
+        expect(button.display('2026-12-09T23:00:00.000Z', undefined, true)).toBe('12/9/2026');
+        expect(TestBed.inject(DateAdapter).zone).toBe('utc');
     });
 });

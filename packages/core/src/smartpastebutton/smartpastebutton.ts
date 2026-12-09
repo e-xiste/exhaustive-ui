@@ -7,12 +7,13 @@ import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
+import { DateAdapter } from '@exhaustive-ui/core/date';
 import { Button, ButtonDirective, ButtonLabel } from '@exhaustive-ui/core/button';
 import type { ButtonSeverity } from '@exhaustive-ui/core/types/button';
 import type { AIAssistAdapter, AIAssistCompleteFn, AIAssistField, AIAssistFieldOption, AIAssistFieldType, AIAssistStatus } from '@exhaustive-ui/core/types/aiassist';
 import type { SmartPasteButtonLabels, SmartPasteButtonPassThrough, SmartPasteChange, SmartPasteErrorEvent, SmartPasteFieldSettings, SmartPasteFillEvent, SmartPasteSkipReason, SmartPasteTarget } from '@exhaustive-ui/core/types/smartpastebutton';
 import type { Subscription } from 'rxjs';
-import { coerceFieldValue, humanizeName, SMART_PASTE_INVALID, isEmptyValue, labelOfElement, normalizeOptions, optionsOfElement, smartPasteInstructions, toIsoDate, typeOfElement, typeOfValue } from './smartpaste.utils';
+import { coerceFieldValue, humanizeName, SMART_PASTE_INVALID, isEmptyValue, labelOfElement, normalizeOptions, optionsOfElement, smartPasteInstructions, typeOfElement, typeOfValue } from './smartpaste.utils';
 import { SmartPasteButtonStyle } from './style/smartpastebuttonstyle';
 
 /** The entries of an object whose value is defined. */
@@ -270,6 +271,8 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
     private readonly registry = inject(SmartPasteFieldRegistry);
 
     private readonly translation = injectTranslation();
+
+    private readonly dateAdapter = inject(DateAdapter);
 
     /** The locale of the dates and the plurals: the locale of provideExhaustive, then the lang of the document, then the LOCALE_ID of the application. */
     private readonly locale = injectLocale(() => (this.config.locale() ? undefined : this.document.documentElement?.lang));
@@ -545,7 +548,7 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
             task: 'smart-paste',
             text: text.slice(0, Math.max(1, this.maxTextLength())),
             instructions: smartPasteInstructions(),
-            context: { fields: described.map((item) => item.field), today: toIsoDate(new Date()) }
+            context: { fields: described.map((item) => item.field), today: this.dateAdapter.toIsoDate(this.dateAdapter.now()) }
         }).subscribe({
             next: (update) => {
                 if (!update.done) {
@@ -652,9 +655,11 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
     }
 
     describeChange(change: SmartPasteChange): string {
-        const options = this.describedFields.find((item) => item.field.name === change.name)?.field.options;
-        const value = this.display(change.value, options);
-        return isEmptyValue(change.previous, typeOfValue(change.previous)) ? value : formatAIAssistText(this.labelOf('replaces'), value, this.display(change.previous, options));
+        const item = this.describedFields.find((described) => described.field.name === change.name);
+        const options = item?.field.options;
+        const asDate = item?.dateFormat === 'date';
+        const value = this.display(change.value, options, asDate);
+        return isEmptyValue(change.previous, typeOfValue(change.previous)) ? value : formatAIAssistText(this.labelOf('replaces'), value, this.display(change.previous, options, asDate));
     }
 
     /******************** Internals ********************/
@@ -693,7 +698,7 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
                 continue;
             }
             const previous = item.handle.get();
-            const value = coerceFieldValue(raw, item.field, previous, item.dateFormat);
+            const value = this.toFieldValue(coerceFieldValue(raw, item.field, previous, item.dateFormat), item);
             if (value === SMART_PASTE_INVALID) {
                 if (raw !== null && raw !== undefined && raw !== '') {
                     skipped.push({ name, value: raw, reason: 'invalid' });
@@ -772,15 +777,28 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
         this.subscription = null;
     }
 
-    private display(value: unknown, options?: AIAssistFieldOption[]): string {
+    /** A value of a field as text; `asDate` reads the texts of a date field (such as the ISO texts the DateAdapter writes) as dates. */
+    private display(value: unknown, options?: AIAssistFieldOption[], asDate = false): string {
         // an option is shown by its label, not its value
         const option = options?.find((item) => item.value === value);
         if (option) return option.label;
         if (value === true) return this.labelOf('yes');
         if (value === false) return this.labelOf('no');
-        if (value instanceof Date) return value.toLocaleDateString(this.locale());
-        if (Array.isArray(value)) return value.map((item) => this.display(item, options)).join(', ');
+        if (value instanceof Date || this.dateAdapter.isValid(value) || (asDate && typeof value === 'string')) {
+            const date = this.dateAdapter.deserialize(value);
+            // the day in the display zone of the DateAdapter, as toLocaleDateString shows it
+            if (date !== null) return this.dateAdapter.format(date, { year: 'numeric', month: 'numeric', day: 'numeric' }, this.locale());
+            if (value instanceof Date) return value.toLocaleDateString(this.locale());
+        }
+        if (Array.isArray(value)) return value.map((item) => this.display(item, options, asDate)).join(', ');
         return value === null || value === undefined ? '' : String(value);
+    }
+
+    /** A date filled into a field written as a Date: the calendar day picked by the model, at midnight in the display zone, as the DateAdapter serializes it. */
+    private toFieldValue(value: unknown, item: DescribedField): unknown {
+        if (item.dateFormat !== 'date') return value;
+        if (Array.isArray(value)) return value.map((entry) => this.toFieldValue(entry, item));
+        return value instanceof Date ? this.dateAdapter.serialize(this.dateAdapter.fromWallClockDate(value)) : value;
     }
 
     private formElement(): HTMLElement | null {
@@ -808,7 +826,7 @@ export class SmartPasteButton extends BaseComponent<SmartPasteButtonPassThrough>
             const domType = element ? typeOfElement(element) : null;
             const options = normalizeOptions(own.options as unknown[] | undefined) ?? (element ? optionsOfElement(element) : undefined);
             const multiple = Array.isArray(value) || (element ? !!element.querySelector?.('select[multiple]') || (element as HTMLSelectElement).multiple === true : false);
-            const type: AIAssistFieldType = own.type ?? domType ?? (options ? 'string' : typeOfValue(value));
+            const type: AIAssistFieldType = own.type ?? domType ?? (options ? 'string' : this.dateAdapter.isValid(value) ? 'date' : typeOfValue(value));
             const field: AIAssistField = {
                 name: handle.name,
                 label: own.label || (element ? labelOfElement(element) : '') || humanizeName(handle.name),
