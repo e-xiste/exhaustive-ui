@@ -112,12 +112,14 @@ const toDate = (value: unknown): Date | null => {
 
 /**
  * A range from any value: two valid dates, put in order; null otherwise.
+ * @param value - the range, two dates or values that the Date constructor reads.
+ * @param read - reads each date, such as a DateAdapter that turns the values of the model into wall clock dates of the display zone.
  * @group Utils
  */
-export function dateRangeFrom(value: unknown): DateRange | null {
+export function dateRangeFrom(value: unknown, read: (value: unknown) => Date | null = toDate): DateRange | null {
     if (!Array.isArray(value) || value.length < 2) return null;
-    const start = toDate(value[0]);
-    const end = toDate(value[1]);
+    const start = read(value[0]);
+    const end = read(value[1]);
     if (!start || !end) return null;
     return start.getTime() <= end.getTime() ? [start, end] : [end, start];
 }
@@ -149,6 +151,8 @@ export interface DatePresetOptionsContext {
     minDate?: Date | null;
     /** The last day that can be selected. */
     maxDate?: Date | null;
+    /** Reads the dates of the custom presets; the Date constructor by default. */
+    readDate?: (value: unknown) => Date | null;
 }
 
 /**
@@ -171,7 +175,7 @@ export function datePresetOptions(presets: readonly (DateRangePresetKey | DateRa
         } else if (preset && typeof preset === 'object') {
             key = preset.key || preset.label;
             label = preset.label;
-            range = dateRangeFrom(typeof preset.range === 'function' ? preset.range() : preset.range);
+            range = dateRangeFrom(typeof preset.range === 'function' ? preset.range() : preset.range, context.readDate);
             disabled = !!preset.disabled;
         } else {
             continue;

@@ -12,6 +12,7 @@ import { ImportDoc } from '@/doc/datepicker/import-doc';
 import { InlineDoc } from '@/doc/datepicker/inline-doc';
 import { InvalidDoc } from '@/doc/datepicker/invalid-doc';
 import { LocaleDoc } from '@/doc/datepicker/locale-doc';
+import { TimeZonesDoc } from '@/doc/datepicker/timezones-doc';
 import { MaskDoc } from '@/doc/datepicker/mask-doc';
 import { MinMaxDoc } from '@/doc/datepicker/minmax-doc';
 import { MonthDoc } from '@/doc/datepicker/month-doc';
@@ -77,6 +78,11 @@ export class DatePickerDemo {
             id: 'locale',
             label: 'Locale',
             component: LocaleDoc
+        },
+        {
+            id: 'timezones',
+            label: 'Dates and time zones',
+            component: TimeZonesDoc
         },
         {
             id: 'icon',

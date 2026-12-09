@@ -581,9 +581,10 @@ export interface DateRangePreset {
      */
     label: string;
     /**
-     * The range of the preset, or a function that computes it when the list opens and when it is picked.
+     * The range of the preset, or a function that computes it when the list opens and when it is picked. Each date is a `Date`, an ISO 8601 text, or
+     * the value type of the DateAdapter.
      */
-    range: DateRange | (() => DateRange);
+    range: DateRange | [unknown, unknown] | (() => DateRange | [unknown, unknown]);
     /**
      * Whether the preset cannot be picked.
      */
@@ -632,9 +633,9 @@ export interface DatePickerPresetSelectEvent {
      */
     preset: DatePickerPresetOption;
     /**
-     * The range set by the preset.
+     * The range set by the preset, as written to the model: `Date` objects with the default DateAdapter, otherwise the value type of the DateAdapter.
      */
-    value: DateRange;
+    value: DateRange | any;
 }
 
 /**
