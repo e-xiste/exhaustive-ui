@@ -1,6 +1,8 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Exhaustive } from '@exhaustive-ui/core/config';
+import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import type { SchedulerDateClickEvent, SchedulerEvent, SchedulerEventChangeEvent, SchedulerEventClickEvent, SchedulerViewChangeEvent } from '@exhaustive-ui/core/types/scheduler';
 import { Scheduler } from './scheduler';
 import { addMonths, layoutDay, normalizeEvent, parseColor, textColorFor } from './scheduler-utils';
@@ -363,7 +365,8 @@ describe('Scheduler', () => {
             await render();
             expect(host.querySelector('.p-scheduler-title')?.textContent?.trim()).toBe('décembre 2026');
             await setView('week');
-            expect(host.querySelector('.p-scheduler-title')?.textContent?.trim()).toBe('29 nov. – 5 déc. 2026');
+            // Without a firstDayOfWeek in the translation, a fr-FR week starts on Monday, as in the locale
+            expect(host.querySelector('.p-scheduler-title')?.textContent?.trim()).toBe('30 nov. – 6 déc. 2026');
         });
     });
 
@@ -1119,5 +1122,167 @@ describe('Scheduler slot target size', () => {
             expect(height).toMatch(/rem$/);
             expect(parseFloat(height) * 14).toBeGreaterThanOrEqual(24);
         }
+    });
+});
+
+describe('Scheduler with a DateAdapter', () => {
+    let style: HTMLStyleElement;
+    let fixture: ComponentFixture<Scheduler>;
+
+    beforeEach(() => {
+        style = document.createElement('style');
+        style.textContent = ':root { --p-scheduler-slot-height: 20px; --p-scheduler-time-label-width: 60px; } p-scheduler { display: block; width: 900px; }';
+        document.head.appendChild(style);
+    });
+
+    afterEach(() => {
+        style.remove();
+        fixture?.nativeElement.remove();
+    });
+
+    async function create(providers: unknown[], inputs: Record<string, unknown>) {
+        await TestBed.configureTestingModule({ imports: [Scheduler], providers: [provideZonelessChangeDetection(), ...(providers as never[])] }).compileComponents();
+        fixture = TestBed.createComponent(Scheduler);
+        const views: SchedulerViewChangeEvent<unknown>[] = [];
+        fixture.componentInstance.onViewChange.subscribe((event) => views.push(event));
+        document.body.appendChild(fixture.nativeElement);
+        fixture.componentRef.setInput('locale', 'en-GB');
+        fixture.componentRef.setInput('narrowView', null);
+        for (const [name, value] of Object.entries(inputs)) fixture.componentRef.setInput(name, value);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        await flush();
+        return { component: fixture.componentInstance, host: fixture.nativeElement as HTMLElement, views };
+    }
+
+    const slot = (host: HTMLElement, day: string, index: number) => host.querySelector(`[data-p-column="${day}"] [data-p-slot="${index}"]`) as HTMLElement;
+
+    describe('Luxon in Europe/Paris', () => {
+        const providers = [provideLuxonDateAdapter({ zone: 'Europe/Paris' })];
+
+        it('shows the date and the events on the wall clock of Paris and writes back ISO instants', async () => {
+            const { component, host, views } = await create(providers, {
+                view: 'day',
+                date: '2026-12-09T23:00:00Z',
+                events: [{ id: 1, title: 'Midnight', start: '2026-12-09T23:00:00Z', end: '2026-12-10T00:00:00Z' }]
+            });
+            expect(views[0]).toEqual({ view: 'day', start: '2026-12-09T23:00:00.000Z', end: '2026-12-10T23:00:00.000Z' });
+            expect(host.querySelector('.p-scheduler-title')?.textContent?.trim()).toBe('Thursday, 10 December 2026');
+            const [segment] = component.timedSegments().get('2026-12-10')!;
+            expect(segment.top).toBeCloseTo(0);
+            expect(segment.height).toBeCloseTo((1 / 24) * 100);
+
+            const clicks: SchedulerDateClickEvent<unknown>[] = [];
+            component.onSlotClick.subscribe((event) => clicks.push(event));
+            slot(host, '2026-12-10', 20).click();
+            expect(clicks[0].start).toBe('2026-12-10T09:00:00.000Z');
+            expect(clicks[0].end).toBe('2026-12-10T09:30:00.000Z');
+
+            component.next();
+            expect(component.date()).toBe('2026-12-10T23:00:00.000Z');
+        });
+
+        it('emits the moved event as ISO instants', async () => {
+            const { component, host } = await create(providers, {
+                view: 'week',
+                editable: true,
+                date: '2026-12-03',
+                events: [{ id: 1, title: 'Review', start: '2026-12-03T09:00:00Z', end: '2026-12-03T10:00:00Z' }]
+            });
+            const changes: SchedulerEventChangeEvent<unknown>[] = [];
+            component.onEventChange.subscribe((event) => changes.push(event));
+            (host.querySelector('[data-p-event="1"]') as HTMLElement).dispatchEvent(key({ key: 'ArrowDown', altKey: true }));
+            expect(changes[0]).toMatchObject({ start: '2026-12-03T09:30:00.000Z', end: '2026-12-03T10:30:00.000Z', oldStart: '2026-12-03T09:00:00.000Z', oldEnd: '2026-12-03T10:00:00.000Z', type: 'move' });
+            expect(component.timedSegments().get('2026-12-03')![0].top).toBeCloseTo((10 / 24) * 100);
+        });
+
+        it('keeps the events on their hours on the day the clocks go forward, 2026-03-29', async () => {
+            const { component, host } = await create(providers, {
+                view: 'day',
+                date: '2026-03-29',
+                events: [
+                    // 09:00 in Paris, summer time
+                    { id: 1, title: 'Nine', start: '2026-03-29T07:00:00Z', end: '2026-03-29T08:00:00Z' },
+                    // 01:00 in Paris, winter time, to 04:00, summer time
+                    { id: 2, title: 'Night', start: '2026-03-29T00:00:00Z', end: '2026-03-29T02:00:00Z' }
+                ]
+            });
+            const segments = component.timedSegments().get('2026-03-29')!;
+            const nine = segments.find((segment) => segment.item.event.id === 1)!;
+            const night = segments.find((segment) => segment.item.event.id === 2)!;
+            expect(nine.top).toBeCloseTo((9 / 24) * 100);
+            expect(nine.height).toBeCloseTo((1 / 24) * 100);
+            expect(night.top).toBeCloseTo((1 / 24) * 100);
+            expect(night.top + night.height).toBeCloseTo((4 / 24) * 100);
+            expect(component.eventLabel(nine.item)).toContain('09:00 – 10:00');
+
+            // The 02:00 hour does not exist in Paris that day: its slot still gives a valid instant
+            const clicks: SchedulerDateClickEvent<unknown>[] = [];
+            component.onSlotClick.subscribe((event) => clicks.push(event));
+            slot(host, '2026-03-29', 4).click();
+            expect(Number.isNaN(Date.parse(clicks[0].start as string))).toBe(false);
+            expect(Date.parse(clicks[0].end as string)).toBeGreaterThan(Date.parse(clicks[0].start as string));
+        });
+
+        it('shows today and the current time in Paris', async () => {
+            vi.useFakeTimers({ toFake: ['Date'] });
+            vi.setSystemTime(new Date('2026-12-09T23:30:00Z'));
+            try {
+                const { component, host } = await create(providers, { view: 'day', date: null });
+                expect(component.days()[0].key).toBe('2026-12-10');
+                expect(component.days()[0].today).toBe(true);
+                expect(component.nowTop()).toBeCloseTo((0.5 / 24) * 100);
+                expect(host.querySelector('.p-scheduler-now-indicator')).toBeTruthy();
+            } finally {
+                vi.useRealTimers();
+            }
+        });
+    });
+
+    describe('native adapter in UTC with ISO values', () => {
+        const providers = [provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })];
+
+        it('shows the date and the events on the wall clock of UTC and writes back ISO instants', async () => {
+            const { component, host, views } = await create(providers, {
+                view: 'day',
+                date: '2026-12-09T23:00:00Z',
+                events: [{ id: 1, title: 'Late', start: '2026-12-09T23:00:00Z', end: '2026-12-10T00:00:00Z' }]
+            });
+            expect(views[0]).toEqual({ view: 'day', start: '2026-12-09T00:00:00.000Z', end: '2026-12-10T00:00:00.000Z' });
+            expect(host.querySelector('.p-scheduler-title')?.textContent?.trim()).toBe('Wednesday, 9 December 2026');
+            const [segment] = component.timedSegments().get('2026-12-09')!;
+            expect(segment.top).toBeCloseTo((23 / 24) * 100);
+
+            const clicks: SchedulerDateClickEvent<unknown>[] = [];
+            component.onSlotClick.subscribe((event) => clicks.push(event));
+            slot(host, '2026-12-09', 20).click();
+            expect(clicks[0].start).toBe('2026-12-09T10:00:00.000Z');
+
+            component.today();
+            expect(typeof component.date()).toBe('string');
+        });
+    });
+
+    describe('names and first day of the week', () => {
+        it('takes the first day of the week of fr-FR from Intl without a translation', async () => {
+            const { host } = await create([], { date: new Date(2026, 11, 3), locale: 'fr-FR' });
+            const headers = host.querySelectorAll('[role="columnheader"]');
+            expect(headers[0].getAttribute('aria-label')).toBe('lundi');
+        });
+
+        it('takes the first day of the week of the translation when it is set', async () => {
+            const { host } = await create([], { date: new Date(2026, 11, 3), locale: 'fr-FR' });
+            TestBed.inject(Exhaustive).setTranslation({ firstDayOfWeek: 0 });
+            fixture.detectChanges();
+            await fixture.whenStable();
+            fixture.detectChanges();
+            expect(host.querySelector('[role="columnheader"]')?.getAttribute('aria-label')).toBe('dimanche');
+        });
+
+        it('keeps Sunday for English locales without a translation', async () => {
+            const { host } = await create([], { date: new Date(2026, 11, 3) });
+            expect(host.querySelector('[role="columnheader"]')?.getAttribute('aria-label')).toBe('Sunday');
+        });
     });
 });

@@ -190,10 +190,10 @@ export type SchedulerPassThrough<I = unknown> = PassThrough<I, SchedulerPassThro
 export type SchedulerView = 'month' | 'week' | 'day' | 'agenda';
 
 /**
- * An event displayed by the Scheduler.
+ * An event displayed by the Scheduler. `D` is the type of its dates: a `Date` by default, an ISO 8601 text, or the value type of the DateAdapter.
  * @group Interface
  */
-export interface SchedulerEvent {
+export interface SchedulerEvent<D = Date> {
     /**
      * Unique identifier of the event.
      */
@@ -203,13 +203,14 @@ export interface SchedulerEvent {
      */
     title: string;
     /**
-     * Start of the event.
+     * Start of the event: a `Date`, an ISO 8601 text, or the value type of the DateAdapter. It is shown on the wall clock of the display zone of the
+     * DateAdapter.
      */
-    start: Date;
+    start: D;
     /**
-     * End of the event, exclusive. Defaults to one hour after the start, or to the end of the day for all-day events.
+     * End of the event, exclusive, of the same types as the start. Defaults to one hour after the start, or to the end of the day for all-day events.
      */
-    end?: Date;
+    end?: D;
     /**
      * Whether the event lasts whole days. All-day events are displayed in the all-day row of the week and day views.
      */
@@ -328,19 +329,19 @@ export interface SchedulerLabels {
  * Event of a click on a day or a time slot, and of a selected range.
  * @group Events
  */
-export interface SchedulerDateClickEvent {
+export interface SchedulerDateClickEvent<D = Date> {
     /**
      * Browser event.
      */
     originalEvent?: Event;
     /**
-     * Start of the day or slot.
+     * Start of the day or slot, as the DateAdapter writes it (a `Date` with the default adapter).
      */
-    start: Date;
+    start: D;
     /**
-     * End of the day or slot, exclusive.
+     * End of the day or slot, exclusive, as the DateAdapter writes it.
      */
-    end: Date;
+    end: D;
     /**
      * Whether whole days were clicked or selected, true in the month view and the all-day row.
      */
@@ -351,13 +352,13 @@ export interface SchedulerDateClickEvent {
  * Event of a selection of a range of days or slots.
  * @group Events
  */
-export type SchedulerRangeSelectEvent = SchedulerDateClickEvent;
+export type SchedulerRangeSelectEvent<D = Date> = SchedulerDateClickEvent<D>;
 
 /**
  * Event of a click on an event.
  * @group Events
  */
-export interface SchedulerEventClickEvent {
+export interface SchedulerEventClickEvent<D = Date> {
     /**
      * Browser event.
      */
@@ -365,14 +366,14 @@ export interface SchedulerEventClickEvent {
     /**
      * Clicked event.
      */
-    event: SchedulerEvent;
+    event: SchedulerEvent<D>;
 }
 
 /**
  * Event emitted after an event is moved or resized. The component does not change the events: update the array with the new dates.
  * @group Events
  */
-export interface SchedulerEventChangeEvent {
+export interface SchedulerEventChangeEvent<D = Date> {
     /**
      * Browser event.
      */
@@ -380,23 +381,23 @@ export interface SchedulerEventChangeEvent {
     /**
      * The moved or resized event, unchanged.
      */
-    event: SchedulerEvent;
+    event: SchedulerEvent<D>;
     /**
-     * New start.
+     * New start, as the DateAdapter writes it (a `Date` with the default adapter, an ISO 8601 text in UTC with the Luxon adapter).
      */
-    start: Date;
+    start: D;
     /**
-     * New end, exclusive.
+     * New end, exclusive, as the DateAdapter writes it.
      */
-    end: Date;
+    end: D;
     /**
-     * Start before the change.
+     * Start before the change, as the DateAdapter writes it.
      */
-    oldStart: Date;
+    oldStart: D;
     /**
-     * End before the change.
+     * End before the change, as the DateAdapter writes it.
      */
-    oldEnd: Date;
+    oldEnd: D;
     /**
      * Whether the event was moved or resized.
      */
@@ -407,34 +408,34 @@ export interface SchedulerEventChangeEvent {
  * Event emitted when the view or the visible range changes, and once at start, to load the events of the range.
  * @group Events
  */
-export interface SchedulerViewChangeEvent {
+export interface SchedulerViewChangeEvent<D = Date> {
     /**
      * Current view.
      */
     view: SchedulerView;
     /**
-     * First visible day.
+     * First visible day, at midnight in the display zone, as the DateAdapter writes it.
      */
-    start: Date;
+    start: D;
     /**
-     * End of the visible range, exclusive.
+     * End of the visible range, exclusive, as the DateAdapter writes it.
      */
-    end: Date;
+    end: D;
 }
 
 /**
  * Context of the event template.
  * @group Interface
  */
-export interface SchedulerEventTemplateContext {
+export interface SchedulerEventTemplateContext<D = Date> {
     /**
      * The event.
      */
-    $implicit: SchedulerEvent;
+    $implicit: SchedulerEvent<D>;
     /**
      * The event.
      */
-    event: SchedulerEvent;
+    event: SchedulerEvent<D>;
     /**
      * Current view.
      */
@@ -453,7 +454,7 @@ export interface SchedulerEventTemplateContext {
  * Context of the header template.
  * @group Interface
  */
-export interface SchedulerHeaderTemplateContext {
+export interface SchedulerHeaderTemplateContext<D = Date> {
     /**
      * Formatted title of the visible range.
      */
@@ -467,13 +468,13 @@ export interface SchedulerHeaderTemplateContext {
      */
     view: SchedulerView;
     /**
-     * First visible day.
+     * First visible day, as the DateAdapter writes it.
      */
-    start: Date;
+    start: D;
     /**
-     * End of the visible range, exclusive.
+     * End of the visible range, exclusive, as the DateAdapter writes it.
      */
-    end: Date;
+    end: D;
     /**
      * Shows the current date.
      */
