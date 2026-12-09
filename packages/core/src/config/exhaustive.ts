@@ -196,17 +196,34 @@ export class Exhaustive extends ThemeProvider {
 
     translationObserver = this.translationSource.asObservable();
 
+    private readonly translationState = signal<Translation>(this.translation);
+
+    /**
+     * The translation as a signal: the English defaults merged with every translation set since.
+     */
+    readonly translations = this.translationState.asReadonly();
+
+    /**
+     * Locale used to format numbers, dates, lists and plurals when a component is not given its own. Falls back to the `LOCALE_ID` of the application.
+     */
+    readonly locale = signal<string | undefined>(undefined);
+
     getTranslation(key: string): any {
         return this.translation[key as keyof typeof this.translation];
     }
 
+    /**
+     * Merges texts into the translation. Nested sections, such as `aria` or the section of a component, are merged key by key, so a partial section keeps the other texts.
+     * @param value - The texts to set.
+     */
     setTranslation(value: Translation) {
-        this.translation = { ...this.translation, ...value };
+        this.translation = mergeTranslation(this.translation, value);
+        this.translationState.set(this.translation);
         this.translationSource.next(this.translation);
     }
 
     setConfig(config: ExhaustiveConfigType): void {
-        const { csp, ripple, inputVariant, theme, overlayOptions, translation, filterMatchModeOptions, overlayAppendTo, zIndex, ptOptions, pt, unstyled } = config || {};
+        const { csp, ripple, inputVariant, theme, overlayOptions, translation, locale, filterMatchModeOptions, overlayAppendTo, zIndex, ptOptions, pt, unstyled } = config || {};
 
         if (csp) this.csp.set(csp);
         if (overlayAppendTo) this.overlayAppendTo.set(overlayAppendTo);
@@ -214,6 +231,7 @@ export class Exhaustive extends ThemeProvider {
         if (inputVariant) this.inputVariant.set(inputVariant);
         if (overlayOptions) this.overlayOptions.set(overlayOptions);
         if (translation) this.setTranslation(translation);
+        if (locale) this.locale.set(locale);
         if (filterMatchModeOptions) this.filterMatchModeOptions = filterMatchModeOptions;
         if (zIndex) this.zIndex = zIndex;
         if (pt) this.pt.set(pt);
@@ -226,4 +244,22 @@ export class Exhaustive extends ThemeProvider {
                 csp
             } as ThemeConfigType);
     }
+}
+
+/** Merges plain objects key by key; arrays and other values replace the previous ones, and undefined values are skipped. */
+function mergeTranslation<T>(base: T, value: T): T {
+    if (!isPlainObject(base) || !isPlainObject(value)) {
+        return value === undefined ? base : value;
+    }
+    const result: Record<string, unknown> = { ...base };
+    for (const [key, entry] of Object.entries(value)) {
+        if (entry !== undefined) {
+            result[key] = mergeTranslation(result[key], entry);
+        }
+    }
+    return result as T;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
