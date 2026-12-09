@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
 import { fakeAIAssistAdapter, provideAIAssist } from '@exhaustive-ui/core/aiassist';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { AIAssistAdapter, AIAssistCompletionRequest, AIAssistRequest } from '@exhaustive-ui/core/types/aiassist';
 import { Observable } from 'rxjs';
 import { cleanCompletion, matchPhrase, SmartTextarea } from './smarttextarea';
@@ -155,6 +156,50 @@ describe('SmartTextarea', () => {
             expect(textarea.id).toBe('reply-field');
             expect(textarea.getAttribute('maxlength')).toBe('500');
             expect(f.nativeElement.classList).toContain('p-smarttextarea-fluid');
+            f.destroy();
+        });
+    });
+
+    describe('Translation', () => {
+        const hint = (el: HTMLElement = root) => document.getElementById(field(el).getAttribute('aria-describedby')!)!.textContent!.trim();
+
+        it('should use the smartTextarea section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ smartTextarea: { hint: 'Appuyez sur {0} pour accepter.', tabKey: 'Tabulation' } });
+            await render();
+            expect(hint()).toBe('Appuyez sur Tabulation pour accepter.');
+            config.setTranslation({ smartTextarea: { tabKey: 'Tab ⇥' } });
+            await render();
+            expect(hint()).toBe('Appuyez sur Tab ⇥ pour accepter.');
+        });
+
+        it('should prefer the section to the legacy aria texts, and the labels input to both', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ aria: { smartTextareaHint: 'Ancien : {0}', aiSuggestion: 'Proposition : {0}. {1} pour accepter.' } });
+            await render();
+            expect(hint()).toBe('Ancien : Tab');
+            config.setTranslation({ smartTextarea: { hint: 'Nouveau : {0}' } });
+            await render();
+            expect(hint()).toBe('Nouveau : Tab');
+            expect(component.mergedLabels().suggestion).toBe('Proposition : {0}. {1} pour accepter.');
+            expect(component.mergedLabels().accepted).toBe('Suggestion accepted');
+            const f = TestBed.createComponent(SmartTextarea);
+            f.componentRef.setInput('labels', { hint: 'Le mien : {0}' });
+            await render(f);
+            expect(hint(f.nativeElement)).toBe('Le mien : Tab');
+            f.destroy();
+        });
+
+        it('should translate the name of the accept key and the accepted announcement', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ smartTextarea: { enterKey: 'Entrée', arrowRightKey: 'Flèche droite', accepted: 'Suggestion acceptée' } });
+            const f = TestBed.createComponent(SmartTextarea);
+            f.componentRef.setInput('acceptKey', 'Enter');
+            await render(f);
+            expect(hint(f.nativeElement)).toContain('Entrée');
+            f.componentRef.setInput('acceptKey', 'ArrowRight');
+            await render(f);
+            expect(hint(f.nativeElement)).toContain('Flèche droite');
+            expect(f.componentInstance.mergedLabels().accepted).toBe('Suggestion acceptée');
             f.destroy();
         });
     });
