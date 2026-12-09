@@ -186,6 +186,8 @@ export interface SpeechToTextButtonLabels {
     stop: string;
     /** Text of the disabled button and of its tooltip when the browser cannot recognize speech. */
     unsupported: string;
+    /** Accessible name of the button with visible text when the browser cannot recognize speech. `{0}` text of the button, `{1}` the unsupported text. */
+    unavailable: string;
     /** Announced when the dictation starts. */
     listening: string;
     /** Announced when the dictation ends. */

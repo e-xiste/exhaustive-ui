@@ -770,6 +770,56 @@ describe('SpeechToTextButton', () => {
         });
     });
 
+    describe('Translation', () => {
+        it('uses the speechToTextButton section of the translation and follows its changes', async () => {
+            await create();
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ speechToTextButton: { start: 'Dicter' } });
+            await stable();
+            expect(label()!.textContent!.trim()).toBe('Dicter');
+
+            config.setTranslation({ speechToTextButton: { start: 'Lancer la dictée', stop: 'Arrêter la dictée' } });
+            await stable();
+            expect(label()!.textContent!.trim()).toBe('Lancer la dictée');
+            await click();
+            expect(label()!.textContent!.trim()).toBe('Arrêter la dictée');
+        });
+
+        it('prefers the section to the dictation keys of aria, and the labels input to both', async () => {
+            await create();
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ aria: { startDictation: 'Diktieren', stopDictation: 'Diktat beenden' }, speechToTextButton: { start: 'Dicter' } });
+            await stable();
+            expect(label()!.textContent!.trim()).toBe('Dicter');
+
+            fixture.componentRef.setInput('labels', { start: 'Parler' });
+            await stable();
+            expect(label()!.textContent!.trim()).toBe('Parler');
+
+            await click();
+            expect(label()!.textContent!.trim()).toBe('Diktat beenden');
+        });
+
+        it('translates the error messages through the section', async () => {
+            await create();
+            TestBed.inject(Exhaustive).setTranslation({ speechToTextButton: { noSpeech: 'Rien entendu' } });
+            await stable();
+            await click();
+            last().fail('no-speech');
+            await stable();
+
+            expect(errors[0].message).toBe('Rien entendu');
+        });
+
+        it('translates the accessible name of an unsupported button', async () => {
+            await create('none');
+            TestBed.inject(Exhaustive).setTranslation({ speechToTextButton: { start: 'Dicter', unsupported: 'Dictée indisponible', unavailable: '{0} : {1}' } });
+            await stable();
+
+            expect(button().getAttribute('aria-label')).toBe('Dicter : Dictée indisponible');
+        });
+    });
+
     describe('Pass through and unstyled', () => {
         beforeEach(() => create());
 
