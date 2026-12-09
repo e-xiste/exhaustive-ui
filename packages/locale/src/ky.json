@@ -1421,6 +1421,26 @@
       "enterLink": "Шилтеме киргизиңиз:",
       "enterFormula": "Формула киргизиңиз:",
       "enterVideo": "Видео киргизиңиз:"
+    },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Боштук",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
     }
   }
 }

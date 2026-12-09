@@ -1,7 +1,7 @@
 import { Component, input, LOCALE_ID, provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FilterService } from '@exhaustive-ui/core/api';
-import { Exhaustive, formatMessage, injectFileSizeLocale, injectFormatLocale, injectLabels, injectLocale, injectTextMatcher, injectTranslation, provideExhaustive } from '@exhaustive-ui/core/config';
+import { DEFAULT_KEY_NAMES, Exhaustive, formatMessage, injectFileSizeLocale, injectFormatLocale, injectKeyNames, injectLabels, injectLocale, injectTextMatcher, injectTranslation, keyName, provideExhaustive } from '@exhaustive-ui/core/config';
 
 interface DemoLabels {
     title: string;
@@ -186,6 +186,30 @@ describe('i18n', () => {
             own.set('de');
             TestBed.inject(Exhaustive).setTranslation({ fileSizeTypes: ['o', 'Ko', 'Mo'] });
             expect(locale()).toBeNull();
+        });
+    });
+
+    describe('key names', () => {
+        beforeEach(() => TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] }));
+
+        it('names the keys of shortcuts and of keyboard events, case ignored, and leaves the others', () => {
+            expect(keyName('ctrl', DEFAULT_KEY_NAMES)).toBe('Ctrl');
+            expect(keyName('Control', DEFAULT_KEY_NAMES)).toBe('Ctrl');
+            expect(keyName('Escape', DEFAULT_KEY_NAMES)).toBe('Esc');
+            expect(keyName(' ', DEFAULT_KEY_NAMES)).toBe('Space');
+            expect(keyName('ArrowUp', DEFAULT_KEY_NAMES)).toBe('↑');
+            expect(keyName('pageDown', DEFAULT_KEY_NAMES)).toBe('Page Down');
+            expect(keyName('k', DEFAULT_KEY_NAMES)).toBeUndefined();
+        });
+
+        it('takes the keyNames group of the translation, then English', () => {
+            const names = TestBed.runInInjectionContext(() => {
+                TestBed.inject(Exhaustive).setTranslation({ keyNames: { ctrl: 'Strg', space: 'Leertaste' } });
+                return injectKeyNames();
+            });
+            expect(keyName('ctrl', names())).toBe('Strg');
+            expect(keyName('space', names())).toBe('Leertaste');
+            expect(keyName('shift', names())).toBe('Shift');
         });
     });
 });

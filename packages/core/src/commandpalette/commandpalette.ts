@@ -25,7 +25,7 @@ import { Router } from '@angular/router';
 import { ScrollerOptions, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
-import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
+import { formatMessage, injectKeyNames, injectLabels, injectLocale, injectTranslation, keyName } from '@exhaustive-ui/core/config';
 import { Dialog } from '@exhaustive-ui/core/dialog';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { ChevronRightIcon, SearchIcon, SpinnerIcon } from '@exhaustive-ui/core/icons';
@@ -191,32 +191,20 @@ export function commandPaletteFuzzyMatch(text: string | null | undefined, query:
     return { score, matches };
 }
 
-const KEY_NAMES: Record<string, [string, string]> = {
-    mod: ['⌘', 'Ctrl'],
-    cmd: ['⌘', 'Meta'],
-    command: ['⌘', 'Meta'],
-    meta: ['⌘', 'Meta'],
-    ctrl: ['⌃', 'Ctrl'],
-    control: ['⌃', 'Ctrl'],
-    alt: ['⌥', 'Alt'],
-    option: ['⌥', 'Alt'],
-    shift: ['⇧', 'Shift'],
-    enter: ['↵', '↵'],
-    return: ['↵', '↵'],
-    escape: ['Esc', 'Esc'],
-    esc: ['Esc', 'Esc'],
-    backspace: ['⌫', 'Backspace'],
-    delete: ['Del', 'Del'],
-    tab: ['Tab', 'Tab'],
-    space: ['Space', 'Space'],
-    up: ['↑', '↑'],
-    arrowup: ['↑', '↑'],
-    down: ['↓', '↓'],
-    arrowdown: ['↓', '↓'],
-    left: ['←', '←'],
-    arrowleft: ['←', '←'],
-    right: ['→', '→'],
-    arrowright: ['→', '→']
+/**
+ * The symbols that Apple devices write for some keys of a shortcut. They are not translated.
+ */
+const MAC_KEY_SYMBOLS: Record<string, string> = {
+    mod: '⌘',
+    cmd: '⌘',
+    command: '⌘',
+    meta: '⌘',
+    ctrl: '⌃',
+    control: '⌃',
+    alt: '⌥',
+    option: '⌥',
+    shift: '⇧',
+    backspace: '⌫'
 };
 
 /** The entries of an object whose value is defined. */
@@ -450,7 +438,10 @@ const itemKey = (item: CommandPaletteItem) => item.id ?? item.label ?? '';
                     </div>
                 } @else if (showHints()) {
                     <div [class]="cx('footer')" [pBind]="ptm('footer')" aria-hidden="true">
-                        <span [class]="cx('hint')"><kbd [class]="cx('kbd')">↑</kbd><kbd [class]="cx('kbd')">↓</kbd> {{ label('navigateHint') }}</span>
+                        <span [class]="cx('hint')"
+                            ><kbd [class]="cx('kbd')">{{ keyNames().arrowUp }}</kbd
+                            ><kbd [class]="cx('kbd')">{{ keyNames().arrowDown }}</kbd> {{ label('navigateHint') }}</span
+                        >
                         <span [class]="cx('hint')"><kbd [class]="cx('kbd')">↵</kbd> {{ label('selectHint') }}</span>
                         @if (path().length) {
                             <span [class]="cx('hint')"><kbd [class]="cx('kbd')">⌫</kbd> {{ label('backHint') }}</span>
@@ -885,12 +876,19 @@ export class CommandPalette extends BaseComponent<CommandPalettePassThrough> {
     readonly listId = `${this._id}_list`;
 
     /**
+     * Names of the keyboard keys of the shortcut hints, from the `keyNames` group of the translation.
+     */
+    readonly keyNames = injectKeyNames();
+
+    /**
      * Texts of the palette: the labels input, then the `commandPalette` section of the translation, then the emptySearchMessage of the translation, then the English defaults.
      */
     readonly mergedLabels = injectLabels<CommandPaletteLabels>('commandPalette', COMMANDPALETTE_DEFAULT_LABELS, () => {
         const translation = this.translation();
         const legacy: Partial<CommandPaletteLabels> = translation.emptySearchMessage && translation.commandPalette?.['emptyMessage'] === undefined ? { emptyMessage: translation.emptySearchMessage } : {};
-        return { ...legacy, ...definedEntries(this.labels()) };
+        // The escape key cap takes the shared name of the key unless the commandPalette section names it.
+        const escape: Partial<CommandPaletteLabels> = translation.commandPalette?.['escapeKey'] === undefined ? { escapeKey: this.keyNames().escape } : {};
+        return { ...legacy, ...escape, ...definedEntries(this.labels()) };
     });
 
     /** The item whose page is open, null on the root page. */
@@ -1193,9 +1191,14 @@ export class CommandPalette extends BaseComponent<CommandPalettePassThrough> {
         if (!shortcut) return [];
         if (Array.isArray(shortcut)) return shortcut;
         const mac = this.isMac();
+        const names = this.keyNames();
         return splitShortcut(shortcut).map((part) => {
-            const name = KEY_NAMES[part.toLowerCase()];
-            if (name) return mac ? name[0] : name[1];
+            const lower = part.toLowerCase();
+            // The Enter key is written as a symbol on every platform, as in the footer hints.
+            if (lower === 'enter' || lower === 'return') return '↵';
+            if (mac && MAC_KEY_SYMBOLS[lower]) return MAC_KEY_SYMBOLS[lower];
+            const name = keyName(lower === 'mod' ? 'ctrl' : part, names);
+            if (name) return name;
             return part.length === 1 ? part.toUpperCase() : part.charAt(0).toUpperCase() + part.slice(1);
         });
     }

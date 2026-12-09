@@ -1421,6 +1421,26 @@
       "enterLink": "Introduïu l'enllaç:",
       "enterFormula": "Introduïu la fórmula:",
       "enterVideo": "Introduïu el vídeo:"
+    },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Maj",
+      "meta": "Meta",
+      "enter": "Retorn",
+      "escape": "Esc",
+      "backspace": "Retrocés",
+      "delete": "Supr",
+      "tab": "Tabulador",
+      "space": "Espai",
+      "home": "Inici",
+      "end": "Fi",
+      "pageUp": "Re Pàg",
+      "pageDown": "Av Pàg",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
     }
   }
 }
