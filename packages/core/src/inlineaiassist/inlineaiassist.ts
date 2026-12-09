@@ -24,7 +24,7 @@ import { AI_ASSIST_ADAPTER, fieldCaretRect, formatAIAssistText, replaceFieldText
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
-import { injectLabels, injectTranslation } from '@exhaustive-ui/core/config';
+import { injectLabels, injectTextMatcher, injectTranslation } from '@exhaustive-ui/core/config';
 import { Button, ButtonDirective, ButtonLabel } from '@exhaustive-ui/core/button';
 import type { AIAssistAdapter, AIAssistCompleteFn, AIAssistStatus } from '@exhaustive-ui/core/types/aiassist';
 import type {
@@ -501,6 +501,9 @@ export class InlineAIAssist extends BaseComponent<InlineAIAssistPassThrough> {
 
     readonly query = signal('');
 
+    /** Matcher of the actions with the query, for the locale of the application. */
+    private readonly textMatcher = injectTextMatcher();
+
     readonly focusedIndex = signal(0);
 
     readonly errorText = signal('');
@@ -552,8 +555,8 @@ export class InlineAIAssist extends BaseComponent<InlineAIAssistPassThrough> {
 
     readonly options = computed<PanelOption[]>(() => {
         const query = this.query().trim();
-        const lower = query.toLowerCase();
-        const actions = this.snapshotEmpty() ? [] : this.actionList().filter((action) => !lower || action.label.toLowerCase().includes(lower) || action.keywords?.some((keyword) => keyword.toLowerCase().includes(lower)));
+        const matcher = this.textMatcher();
+        const actions = this.snapshotEmpty() ? [] : this.actionList().filter((action) => !query || matcher.contains(action.label, query) || action.keywords?.some((keyword) => matcher.contains(keyword, query)));
         const options: PanelOption[] = actions.map((action) => ({ key: 'action:' + action.id, label: action.label, action }));
         if (query && this.freePrompt()) {
             options.push({ key: 'prompt', label: formatAIAssistText(this.mergedLabels().custom, query), action: null });

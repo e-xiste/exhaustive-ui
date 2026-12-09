@@ -25,7 +25,7 @@ import {
 } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
-import { injectLabels, injectLocale } from '@exhaustive-ui/core/config';
+import { injectLabels, injectLocale, injectTextMatcher } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { SpinnerIcon } from '@exhaustive-ui/core/icons';
 import type {
@@ -463,6 +463,9 @@ export class MediaPlayer extends BaseComponent<MediaPlayerPassThrough> implement
 
     /** Locale of the plurals and numbers: the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
     private readonly localeSignal = injectLocale();
+
+    /** Matcher of the typeahead of the menus, for the locale of the application. */
+    private readonly textMatcher = injectTextMatcher();
 
     private get locale(): string {
         return this.localeSignal();
@@ -1904,9 +1907,10 @@ export class MediaPlayer extends BaseComponent<MediaPlayerPassThrough> implement
 
                 return;
             default: {
-                const char = event.key.length === 1 ? event.key.toLowerCase() : '';
-                const next = char ? items.findIndex((item, i) => i > index && item.textContent?.trim().toLowerCase().startsWith(char)) : -1;
-                const found = next >= 0 ? next : char ? items.findIndex((item) => item.textContent?.trim().toLowerCase().startsWith(char)) : -1;
+                const char = event.key.length === 1 ? event.key : '';
+                const matcher = this.textMatcher();
+                const next = char ? items.findIndex((item, i) => i > index && matcher.startsWith(item.textContent?.trim(), char)) : -1;
+                const found = next >= 0 ? next : char ? items.findIndex((item) => matcher.startsWith(item.textContent?.trim(), char)) : -1;
 
                 if (found < 0) return;
                 focusAt(found);

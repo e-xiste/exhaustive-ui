@@ -33,6 +33,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
 import { TooltipModule } from '@exhaustive-ui/core/tooltip';
 import { PanelMenuItemTemplateContext, PanelMenuPassThrough } from '@exhaustive-ui/core/types/panelmenu';
 import { PanelMenuStyle } from './style/panelmenustyle';
+import { injectTextMatcher } from '@exhaustive-ui/core/config';
 
 const PANELMENU_INSTANCE = new InjectionToken<PanelMenu>('PANELMENU_INSTANCE');
 const PANELMENUSUB_INSTANCE = new InjectionToken<PanelMenuSub>('PANELMENUSUB_INSTANCE');
@@ -428,6 +429,9 @@ export class PanelMenuList extends BaseComponent {
 
     searchValue = signal<any>(undefined);
 
+    /** Matcher of the typeahead, for the locale of the application, accents ignored with `provideExhaustive({ filterIgnoreAccents: true })`. */
+    protected readonly textMatcher = injectTextMatcher();
+
     focused = signal<boolean | undefined>(undefined);
 
     focusedItem = signal<any>(null);
@@ -480,7 +484,7 @@ export class PanelMenuList extends BaseComponent {
     }
 
     isItemMatched(processedItem) {
-        return this.isValidItem(processedItem) && this.getItemLabel(processedItem).toLocaleLowerCase().startsWith(this.searchValue().toLocaleLowerCase());
+        return this.isValidItem(processedItem) && this.textMatcher().startsWith(this.getItemLabel(processedItem), this.searchValue());
     }
 
     isVisibleItem(processedItem) {

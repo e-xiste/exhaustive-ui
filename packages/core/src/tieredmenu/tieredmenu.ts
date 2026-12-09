@@ -58,6 +58,7 @@ import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import { TieredMenuItemTemplateContext, TieredMenuPassThrough } from '@exhaustive-ui/core/types/tieredmenu';
 import { ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { TieredMenuStyle } from './style/tieredmenustyle';
+import { injectTextMatcher } from '@exhaustive-ui/core/config';
 
 const TIEREDMENU_INSTANCE = new InjectionToken<TieredMenu>('TIEREDMENU_INSTANCE');
 const TIEREDMENUSUB_INSTANCE = new InjectionToken<TieredMenuSub>('TIEREDMENUSUB_INSTANCE');
@@ -705,6 +706,9 @@ export class TieredMenu extends BaseComponent<TieredMenuPassThrough> {
 
     searchValue = signal<string>('');
 
+    /** Matcher of the typeahead, for the locale of the application, accents ignored with `provideExhaustive({ filterIgnoreAccents: true })`. */
+    protected readonly textMatcher = injectTextMatcher();
+
     searchTimeout = signal<any>(undefined);
 
     _componentStyle = inject(TieredMenuStyle);
@@ -851,7 +855,7 @@ export class TieredMenu extends BaseComponent<TieredMenuPassThrough> {
     }
 
     isItemMatched(processedItem: any): boolean {
-        return this.isValidItem(processedItem) && this.getProccessedItemLabel(processedItem).toLocaleLowerCase().startsWith(this.searchValue().toLocaleLowerCase());
+        return this.isValidItem(processedItem) && this.textMatcher().startsWith(this.getProccessedItemLabel(processedItem), this.searchValue());
     }
 
     isProccessedItemGroup(processedItem: any): boolean {

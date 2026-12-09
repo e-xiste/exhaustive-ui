@@ -44,6 +44,8 @@ import {
     DataViewSortEvent
 } from '@exhaustive-ui/core/types/dataview';
 import { DataViewStyle } from './style/dataviewstyle';
+import { injectLocale } from '@exhaustive-ui/core/config';
+import { compareText } from '@exhaustive-ui/core/utils';
 
 const DATAVIEW_INSTANCE = new InjectionToken<DataView>('DATAVIEW_INSTANCE');
 
@@ -318,6 +320,9 @@ export class DataView extends BaseComponent<DataViewPassThrough> implements Bloc
      * @group Props
      */
     readonly filterLocale = input<string | undefined>();
+
+    /** Locale of the filter: `filterLocale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    protected readonly $filterLocale = injectLocale(() => this.filterLocale());
     /**
      * Displays a loader to indicate data load is in progress.
      * @group Props
@@ -505,7 +510,7 @@ export class DataView extends BaseComponent<DataViewPassThrough> implements Bloc
                 if (value1 == null && value2 != null) result = -1;
                 else if (value1 != null && value2 == null) result = 1;
                 else if (value1 == null && value2 == null) result = 0;
-                else if (typeof value1 === 'string' && typeof value2 === 'string') result = value1.localeCompare(value2);
+                else if (typeof value1 === 'string' && typeof value2 === 'string') result = compareText(value1, value2, this.$filterLocale());
                 else result = value1 < value2 ? -1 : value1 > value2 ? 1 : 0;
 
                 return (sortOrder as number) * result;
@@ -547,7 +552,7 @@ export class DataView extends BaseComponent<DataViewPassThrough> implements Bloc
 
         if (value && value.length) {
             let searchFields = (this.filterBy() as string).split(',');
-            let filteredValue: Nullable<any[]> = this.filterService.filter(value, searchFields, filter, filterMatchMode, this.filterLocale());
+            let filteredValue: Nullable<any[]> = this.filterService.filter(value, searchFields, filter, filterMatchMode, this.$filterLocale());
 
             if (filteredValue.length === value.length) {
                 filteredValue = null;

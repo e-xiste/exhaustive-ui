@@ -24,7 +24,7 @@ import {
 } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
-import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
+import { formatMessage, injectLabels, injectLocale, injectTextMatcher, injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { DateAdapter, parseIso } from '@exhaustive-ui/core/date';
 import type {
@@ -725,6 +725,9 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
 
     private typeahead = '';
 
+    /** Matcher of the typeahead, for the locale of the application. */
+    private readonly textMatcher = injectTextMatcher();
+
     private announceToggle = false;
 
     /******************** Tree building ********************/
@@ -1329,15 +1332,17 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
 
     private onTypeahead(char: string, index: number) {
         clearTimeout(this.typeaheadTimer);
-        this.typeahead += char.toLowerCase();
+        this.typeahead += char;
         this.typeaheadTimer = setTimeout(() => (this.typeahead = ''), 500);
         const rows = this.rows();
-        const repeated = [...this.typeahead].every((current) => current === this.typeahead[0]);
-        const search = repeated ? this.typeahead[0] : this.typeahead;
+        const matcher = this.textMatcher();
+        const typed = matcher.fold(this.typeahead);
+        const repeated = [...typed].every((current) => current === typed[0]);
+        const search = repeated ? typed[0] : typed;
         const start = repeated ? index + 1 : index;
         for (let offset = 0; offset < rows.length; offset++) {
             const candidate = rows[(start + offset) % rows.length];
-            const text = (candidate.keyText ?? candidate.text).replace(/^"/, '').toLowerCase();
+            const text = matcher.fold((candidate.keyText ?? candidate.text).replace(/^"/, ''));
             if (text.startsWith(search)) {
                 this.focusRow(candidate.id);
                 return;

@@ -28,7 +28,7 @@ import {
 import { ConfirmationService, MenuItem, SharedModule, TreeNode } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseComponent } from '@exhaustive-ui/core/basecomponent';
-import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
+import { formatMessage, injectFileSizeLocale, injectLabels, injectLocale, injectTextMatcher, injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Breadcrumb } from '@exhaustive-ui/core/breadcrumb';
 import { Button } from '@exhaustive-ui/core/button';
@@ -87,6 +87,7 @@ import {
     fileManagerValidateName
 } from './filemanager.utils';
 import { FileManagerStyle } from './style/filemanagerstyle';
+import { formatFileSize, formatList, isEnglishLocale } from '@exhaustive-ui/core/utils';
 
 /**
  * Injection token of the provider used by the FileManager components that have no `provider` input.
@@ -945,6 +946,9 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
     /** Locale of the plural messages: `locale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
     readonly pluralLocale = injectLocale(this.locale);
 
+    /** Locale of the file sizes, or null to keep the units of the translation. */
+    private readonly fileSizeLocale = injectFileSizeLocale(this.locale);
+
     readonly activeProvider = computed<FileManagerProvider | null>(() => this.provider() ?? this.injectedProvider ?? null);
 
     /** What the provider implements, less the changes when `readonly`. */
@@ -973,7 +977,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
     readonly searching = computed(() => this.searchResults() !== null);
 
     /** Entries shown, sorted. */
-    readonly viewItems = computed(() => fileManagerSort(this.searchResults() ?? this.items(), this.sortField(), this.sortOrder(), this.locale()));
+    readonly viewItems = computed(() => fileManagerSort(this.searchResults() ?? this.items(), this.sortField(), this.sortOrder(), this.pluralLocale()));
 
     private readonly indexByPath = computed(() => new Map(this.viewItems().map((item, index) => [item.path, index])));
 
@@ -1082,6 +1086,9 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
     private typeAheadTimer: ReturnType<typeof setTimeout> | undefined;
 
     private typeAheadText = '';
+
+    /** Matcher of the typeahead, for `locale`, then the locale of the application. */
+    private readonly textMatcher = injectTextMatcher(this.locale);
 
     private anchorPath: string | null = null;
 
@@ -1207,8 +1214,10 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
     }
 
     formatSize(bytes: number | undefined): string {
+        const intlLocale = this.fileSizeLocale();
+        if (intlLocale) return formatFileSize(bytes ?? 0, intlLocale);
         const units = this.translation().fileSizeTypes;
-        return fileManagerFormatSize(bytes ?? 0, units?.length ? units : undefined, this.locale());
+        return fileManagerFormatSize(bytes ?? 0, units?.length ? units : undefined, this.pluralLocale());
     }
 
     sizeOf(item: FileManagerItem): string {
@@ -1238,7 +1247,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
         const value = detail.value;
         if (value === null || value === undefined) return '';
         if (value instanceof Date || this.dateAdapter.isValid(value)) return this.formatDate(value);
-        if (typeof value === 'number') return new Intl.NumberFormat(this.locale()).format(value);
+        if (typeof value === 'number') return new Intl.NumberFormat(this.pluralLocale()).format(value);
         return String(value);
     }
 
@@ -1685,7 +1694,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
             items.filter((item) => item.type === 'folder'),
             'name',
             1,
-            this.locale()
+            this.pluralLocale()
         );
         node.children = folders.map((folder) => this.toTreeNode(folder, previous.get(folder.path)));
         node.leaf = folders.length === 0;
@@ -1975,7 +1984,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
         this.typeAheadTimer = setTimeout(() => (this.typeAheadText = ''), 600);
         const items = this.viewItems();
         const focused = this.focusedPath() !== null ? (this.indexByPath().get(this.focusedPath()!) ?? -1) : -1;
-        const index = fileManagerTypeAhead(items, this.typeAheadText, focused);
+        const index = fileManagerTypeAhead(items, this.typeAheadText, focused, this.textMatcher());
         if (index < 0) return;
         this.focusedPath.set(items[index].path);
         this.selection.set([items[index]]);
@@ -2454,7 +2463,10 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
         if (results.some(Boolean)) {
             const uploaded = files.filter((_, index) => results[index]);
             if (uploaded.length === 1) this.announce(this.format(this.labelOf('uploaded'), uploaded[0].name));
-            else if (uploaded.length > 1) this.announce(this.format(this.labelOf('uploaded'), uploaded.map((file) => file.name).join(', ')));
+            else if (uploaded.length > 1) {
+                const names = uploaded.map((file) => file.name);
+                this.announce(this.format(this.labelOf('uploaded'), isEnglishLocale(this.pluralLocale()) ? names.join(', ') : formatList(names, this.pluralLocale())));
+            }
             if (target === this.currentPath() || fileManagerIsWithin(target, this.currentPath())) this.refresh();
         }
     }

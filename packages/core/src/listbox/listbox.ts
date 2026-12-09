@@ -27,7 +27,7 @@ import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { equals, findLastIndex, findSingle, focus, getFirstFocusableElement, isEmpty, isFunction, isNotEmpty, isPrintableCharacter, resolveFieldData, uuid } from '@exhaustive-ui/utils';
 import { FilterService, Footer, Header, PrimeTemplate, ScrollerOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
-import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
+import { formatMessage, injectLocale, injectTextMatcher } from '@exhaustive-ui/core/config';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Checkbox } from '@exhaustive-ui/core/checkbox';
@@ -529,6 +529,12 @@ export class Listbox extends BaseEditableHolder<ListBoxPassThrough> {
      * @group Props
      */
     readonly filterLocale = input<string | undefined>();
+
+    /** Locale of the filter: `filterLocale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    protected readonly $filterLocale = injectLocale(() => this.filterLocale());
+
+    /** Matcher of the filter and of the typeahead, for the locale of the filter, accents ignored with `provideExhaustive({ filterIgnoreAccents: true })`. */
+    protected readonly textMatcher = injectTextMatcher(() => this.filterLocale());
     /**
      * Defines how multiple items can be selected, when true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually. On touch enabled devices, metaKeySelection is turned off automatically.
      * @group Props
@@ -914,7 +920,7 @@ export class Listbox extends BaseEditableHolder<ListBoxPassThrough> {
 
     visibleOptions = computed(() => {
         const options = this.group() ? this.flatOptions(this._options()) : this._options() || [];
-        return this._filterValue() ? this.filterService.filter(options, this.searchFields(), this._filterValue(), this.filterMatchMode(), this.filterLocale()) : options;
+        return this._filterValue() ? this.filterService.filter(options, this.searchFields(), this._filterValue(), this.filterMatchMode(), this.$filterLocale()) : options;
     });
 
     onInit() {
@@ -1493,7 +1499,7 @@ export class Listbox extends BaseEditableHolder<ListBoxPassThrough> {
     }
 
     isOptionMatched(option) {
-        return this.isValidOption(option) && this.getOptionLabel(option)?.toLocaleLowerCase(this.filterLocale()).startsWith(this.searchValue()?.toLocaleLowerCase(this.filterLocale()));
+        return this.isValidOption(option) && this.textMatcher().startsWith(this.getOptionLabel(option), this.searchValue());
     }
 
     scrollInView(index = -1) {

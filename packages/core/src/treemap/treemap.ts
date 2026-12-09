@@ -11,7 +11,6 @@ import {
     ElementRef,
     inject,
     input,
-    LOCALE_ID,
     model,
     NgModule,
     numberAttribute,
@@ -23,7 +22,7 @@ import {
 } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
-import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
+import { formatMessage, injectLabels, injectLocale, injectTextMatcher } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import type { TreemapColorMode, TreemapDrillEvent, TreemapLabels, TreemapNode, TreemapNodeEvent, TreemapPassThrough, TreemapTextTone, TreemapTileTemplateContext } from '@exhaustive-ui/core/types/treemap';
 import { buildTreemapHierarchy, fillTreemapText, findTreemapItem, layoutTreemap, mirrorRect, parseTreemapColor, TreemapItem, treemapPath, TreemapRect, treemapScaleStep, treemapTextTone } from './treemap.utils';
@@ -248,8 +247,6 @@ export class Treemap<T = any> extends BaseComponent<TreemapPassThrough> {
 
     _componentStyle = inject(TreemapStyle);
 
-    private readonly locale = inject(LOCALE_ID);
-
     private readonly destroyRef = inject(DestroyRef);
 
     private transitionTimer: ReturnType<typeof setTimeout> | undefined;
@@ -467,8 +464,11 @@ export class Treemap<T = any> extends BaseComponent<TreemapPassThrough> {
      */
     readonly mergedLabels = injectLabels<TreemapLabels>('treemap', TREEMAP_DEFAULT_LABELS, this.labels);
 
-    /** Locale of the plural forms of the texts: the locale of the configuration, then `LOCALE_ID`. */
+    /** Locale of the numbers and of the plural forms of the texts: the locale of the configuration, then `LOCALE_ID`. */
     private readonly textLocale = injectLocale();
+
+    /** Matcher of the typeahead, for the locale of the application. */
+    private readonly textMatcher = injectTextMatcher();
 
     readonly items = computed<TreemapItem<T>[]>(() => {
         const value = this.value();
@@ -504,7 +504,7 @@ export class Treemap<T = any> extends BaseComponent<TreemapPassThrough> {
         const options = this.valueFormat() ?? { maximumFractionDigits: 2 };
 
         try {
-            return new Intl.NumberFormat(this.locale, options);
+            return new Intl.NumberFormat(this.textLocale(), options);
         } catch {
             return new Intl.NumberFormat('en-US', options);
         }
@@ -512,7 +512,7 @@ export class Treemap<T = any> extends BaseComponent<TreemapPassThrough> {
 
     private readonly percentFormat = computed(() => {
         try {
-            return new Intl.NumberFormat(this.locale, { style: 'percent', maximumFractionDigits: 1 });
+            return new Intl.NumberFormat(this.textLocale(), { style: 'percent', maximumFractionDigits: 1 });
         } catch {
             return new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
         }
@@ -871,12 +871,12 @@ export class Treemap<T = any> extends BaseComponent<TreemapPassThrough> {
     private typeahead(from: TreemapTile, character: string): TreemapTile | undefined {
         const tiles = this.tiles();
         const start = tiles.indexOf(from);
-        const lower = character.toLocaleLowerCase();
+        const matcher = this.textMatcher();
 
         for (let offset = 1; offset <= tiles.length; offset++) {
             const tile = tiles[(start + offset) % tiles.length];
 
-            if (tile.item.node.label?.toLocaleLowerCase().startsWith(lower)) return tile;
+            if (tile.item.node.label && matcher.startsWith(tile.item.node.label, character)) return tile;
         }
 
         return undefined;

@@ -32,7 +32,7 @@ import { deepEquals, equals, findLastIndex, findSingle, focus, getFirstFocusable
 import { FilterService, OverlayOptions, PrimeTemplate, ScrollerOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
-import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
+import { formatMessage, injectLocale, injectTextMatcher } from '@exhaustive-ui/core/config';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { unblockBodyScroll } from '@exhaustive-ui/core/dom';
@@ -554,6 +554,12 @@ export class Select extends BaseInput<SelectPassThrough> {
      * @group Props
      */
     filterLocale = input<string | undefined>();
+
+    /** Locale of the filter: `filterLocale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    protected readonly $filterLocale = injectLocale(() => this.filterLocale());
+
+    /** Matcher of the filter and of the typeahead, for the locale of the filter, accents ignored with `provideExhaustive({ filterIgnoreAccents: true })`. */
+    protected readonly textMatcher = injectTextMatcher(() => this.filterLocale());
     /**
      * Identifier of the accessible input element.
      * @group Props
@@ -1077,13 +1083,8 @@ export class Select extends BaseInput<SelectPassThrough> {
 
             const filteredOptions =
                 !_filterBy && !this.filterFields() && !this.optionValue()
-                    ? this._options()?.filter((option) => {
-                          if (option.label) {
-                              return option.label.toString().toLowerCase().indexOf(this._filterValue().toLowerCase().trim()) !== -1;
-                          }
-                          return option.toString().toLowerCase().indexOf(this._filterValue().toLowerCase().trim()) !== -1;
-                      })
-                    : this.filterService.filter(options, this.searchFields(), this._filterValue().trim(), this.filterMatchMode(), this.filterLocale());
+                    ? this._options()?.filter((option) => this.textMatcher().contains(option.label ? option.label.toString() : option.toString(), this._filterValue().trim()))
+                    : this.filterService.filter(options, this.searchFields(), this._filterValue().trim(), this.filterMatchMode(), this.$filterLocale());
 
             if (this.group()) {
                 const optionGroups = this._options() || [];
@@ -1995,7 +1996,7 @@ export class Select extends BaseInput<SelectPassThrough> {
     }
 
     isOptionMatched(option) {
-        return this.isValidOption(option) && this.getOptionLabel(option).toString().toLocaleLowerCase(this.filterLocale()).startsWith(this.searchValue()?.toLocaleLowerCase(this.filterLocale()));
+        return this.isValidOption(option) && this.textMatcher().startsWith(this.getOptionLabel(option).toString(), this.searchValue());
     }
 
     onScrollerLazyLoad({ first, last }: ScrollerLazyLoadEvent) {

@@ -35,6 +35,7 @@ import { Ripple } from '@exhaustive-ui/core/ripple';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
 import { OrderListFilterEvent, OrderListFilterOptions, OrderListFilterTemplateContext, OrderListItemTemplateContext, OrderListPassThrough, OrderListSelectionChangeEvent } from '@exhaustive-ui/core/types/orderlist';
 import { OrderListStyle } from './style/orderliststyle';
+import { injectLocale } from '@exhaustive-ui/core/config';
 
 const ORDERLIST_INSTANCE = new InjectionToken<OrderList>('ORDERLIST_INSTANCE');
 
@@ -227,6 +228,9 @@ export class OrderList extends BaseComponent<OrderListPassThrough> {
      * @group Props
      */
     readonly filterLocale = input<string | undefined>();
+
+    /** Locale of the filter: `filterLocale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    protected readonly $filterLocale = injectLocale(() => this.filterLocale());
 
     /**
      * When true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually. On touch enabled devices, metaKeySelection is turned off automatically.
@@ -484,7 +488,7 @@ export class OrderList extends BaseComponent<OrderListPassThrough> {
         computation: (value, previous) =>
             untracked(() => {
                 if (this.filterValue()) {
-                    return this.filterService.filter(value as any[], (this.filterBy() as string).split(','), this.filterValue(), this.filterMatchMode(), this.filterLocale());
+                    return this.filterService.filter(value as any[], (this.filterBy() as string).split(','), this.filterValue(), this.filterMatchMode(), this.$filterLocale());
                 } else if (this.dragdrop()) {
                     // Initialize visibleOptions for drag&drop even when no filtering is active
                     return [...(value || [])];
@@ -558,7 +562,7 @@ export class OrderList extends BaseComponent<OrderListPassThrough> {
     }
 
     onFilterKeyup(event: Event) {
-        this.filterValue.set(((<HTMLInputElement>event.target).value.trim() as any).toLocaleLowerCase(this.filterLocale()));
+        this.filterValue.set(((<HTMLInputElement>event.target).value.trim() as any).toLocaleLowerCase(this.$filterLocale()));
         this.filter();
 
         this.onFilter.emit({
@@ -569,7 +573,7 @@ export class OrderList extends BaseComponent<OrderListPassThrough> {
 
     filter() {
         let searchFields: string[] = (this.filterBy() as string).split(',');
-        this.visibleOptions.set(this.filterService.filter(this.value() as any[], searchFields, this.filterValue(), this.filterMatchMode(), this.filterLocale()));
+        this.visibleOptions.set(this.filterService.filter(this.value() as any[], searchFields, this.filterValue(), this.filterMatchMode(), this.$filterLocale()));
     }
 
     /**

@@ -26,7 +26,7 @@ import { findLastIndex, findSingle, focus, getViewport, isEmpty, isNotEmpty, isP
 import { MenuItem, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
-import { injectTranslation } from '@exhaustive-ui/core/config';
+import { injectTextMatcher, injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { AngleDownIcon, AngleRightIcon, BarsIcon } from '@exhaustive-ui/core/icons';
@@ -554,6 +554,9 @@ export class Menubar extends BaseComponent<MenubarPassThrough> {
 
     searchValue = signal<string>('');
 
+    /** Matcher of the typeahead, for the locale of the application, accents ignored with `provideExhaustive({ filterIgnoreAccents: true })`. */
+    protected readonly textMatcher = injectTextMatcher();
+
     searchTimeout = signal<any>(undefined);
 
     _componentStyle = inject(MenuBarStyle);
@@ -1036,7 +1039,7 @@ export class Menubar extends BaseComponent<MenubarPassThrough> {
     }
 
     isItemMatched(processedItem: any): boolean {
-        return this.isValidItem(processedItem) && this.getProccessedItemLabel(processedItem).toLocaleLowerCase().startsWith(this.searchValue().toLocaleLowerCase());
+        return this.isValidItem(processedItem) && this.textMatcher().startsWith(this.getProccessedItemLabel(processedItem), this.searchValue());
     }
 
     isProccessedItemGroup(processedItem: any): boolean {

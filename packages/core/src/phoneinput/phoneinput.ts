@@ -25,7 +25,7 @@ import { SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
-import { formatMessage, injectLabels } from '@exhaustive-ui/core/config';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { Select, SelectChangeEvent } from '@exhaustive-ui/core/select';
 import type {
@@ -56,6 +56,7 @@ import {
 } from './phoneinput.metadata';
 import { phoneInputValidateNumber } from './phoneinput.validators';
 import { PhoneInputStyle } from './style/phoneinputstyle';
+import { getSortCollator } from '@exhaustive-ui/core/utils';
 
 export const PHONEINPUT_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
@@ -413,7 +414,8 @@ export class PhoneInput extends BaseInput<PhoneInputPassThrough> implements Vali
      */
     readonly mergedLabels = injectLabels<PhoneInputLabels>('phoneInput', PHONEINPUT_DEFAULT_LABELS, this.labels);
 
-    readonly $locale = computed(() => this.locale() || this.document?.documentElement?.lang || 'en');
+    /** Locale of the names of the countries and of their order: `locale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    readonly $locale = injectLocale(this.locale);
 
     /**
      * The countries of the list, the preferred ones first, then by name in the locale.
@@ -425,10 +427,9 @@ export class PhoneInput extends BaseInput<PhoneInputPassThrough> implements Vali
         const exclude = toCodes(this.excludeCountries()) ?? [];
         const preferred = toCodes(this.preferredCountries()) ?? [];
         let names: Intl.DisplayNames | undefined;
-        let collator: Intl.Collator | undefined;
+        const collator = getSortCollator(locale);
         try {
             names = new Intl.DisplayNames([locale, 'en'], { type: 'region', fallback: 'none' });
-            collator = new Intl.Collator(locale);
         } catch {
             names = undefined;
         }
@@ -441,7 +442,7 @@ export class PhoneInput extends BaseInput<PhoneInputPassThrough> implements Vali
             }
             return { code: country.code, name: name || country.name, dialCode: `+${country.dialCode}`, flag: phoneInputFlag(country.code), preferred: preferred.includes(country.code) };
         });
-        const compare = collator ? collator.compare : (a: string, b: string) => a.localeCompare(b);
+        const compare = collator.compare;
         list.sort((a, b) => (a.preferred || b.preferred ? (a.preferred ? (b.preferred ? preferred.indexOf(a.code) - preferred.indexOf(b.code) : -1) : 1) : compare(a.name, b.name)));
         return list;
     });
