@@ -246,12 +246,32 @@
       "yearToDate": "Ano até hoje",
       "presetSelectedMessage": "{2}: de {0} a {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Espaço",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Este campo é obrigatório.",
       "requiredtrue": "Este campo é obrigatório.",
       "email": "Digite um endereço de e-mail válido.",
-      "minlength": "Digite pelo menos {requiredLength} caracteres.",
-      "maxlength": "Digite no máximo {requiredLength} caracteres.",
+      "minlength": "{requiredLength, plural, one {Digite pelo menos # caractere.} many {Digite pelo menos # de caracteres.} other {Digite pelo menos # caracteres.}}",
+      "maxlength": "{requiredLength, plural, one {Digite no máximo # caractere.} many {Digite no máximo # de caracteres.} other {Digite no máximo # caracteres.}}",
       "min": "Digite um valor igual ou maior que {min}.",
       "max": "Digite um valor igual ou menor que {max}.",
       "mindate": "Digite uma data igual ou posterior a {minDate}.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Esquerda",
       "alignCenter": "Centro",
       "alignRight": "Direita",
-      "alignJustify": "Justificar"
+      "alignJustify": "Justificar",
+      "headingLevel": "Título {level}",
+      "small": "Pequeno",
+      "large": "Grande",
+      "huge": "Enorme",
+      "visitUrl": "Visitar URL:",
+      "edit": "Editar",
+      "remove": "Remover",
+      "save": "Salvar",
+      "enterLink": "Digite o link:",
+      "enterFormula": "Digite a fórmula:",
+      "enterVideo": "Digite o vídeo:"
     }
   }
 }

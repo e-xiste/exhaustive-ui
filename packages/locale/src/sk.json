@@ -246,12 +246,32 @@
       "yearToDate": "Od začiatku roka",
       "presetSelectedMessage": "{2}: {0} až {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Medzerník",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Toto pole je povinné.",
       "requiredtrue": "Toto pole je povinné.",
       "email": "Zadajte platnú e-mailovú adresu.",
-      "minlength": "Zadajte aspoň tento počet znakov: {requiredLength}.",
-      "maxlength": "Zadajte najviac tento počet znakov: {requiredLength}.",
+      "minlength": "{requiredLength, plural, one {Zadajte aspoň tento počet znakov: #.} few {Zadajte aspoň tento počet znakov: #.} many {Zadajte aspoň tento počet znakov: #.} other {Zadajte aspoň tento počet znakov: #.}}",
+      "maxlength": "{requiredLength, plural, one {Zadajte najviac tento počet znakov: #.} few {Zadajte najviac tento počet znakov: #.} many {Zadajte najviac tento počet znakov: #.} other {Zadajte najviac tento počet znakov: #.}}",
       "min": "Zadajte hodnotu {min} alebo vyššiu.",
       "max": "Zadajte hodnotu {max} alebo nižšiu.",
       "mindate": "Zadajte dátum {minDate} alebo neskorší.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Vľavo",
       "alignCenter": "Na stred",
       "alignRight": "Vpravo",
-      "alignJustify": "Do bloku"
+      "alignJustify": "Do bloku",
+      "headingLevel": "Nadpis {level}",
+      "small": "Malé",
+      "large": "Veľké",
+      "huge": "Obrovské",
+      "visitUrl": "Navštíviť URL:",
+      "edit": "Upraviť",
+      "remove": "Odstrániť",
+      "save": "Uložiť",
+      "enterLink": "Zadajte odkaz:",
+      "enterFormula": "Zadajte vzorec:",
+      "enterVideo": "Zadajte video:"
     }
   }
 }

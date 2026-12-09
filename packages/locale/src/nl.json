@@ -246,12 +246,32 @@
       "yearToDate": "Dit jaar tot nu toe",
       "presetSelectedMessage": "{2}: {0} tot {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Spatie",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Dit veld is verplicht.",
       "requiredtrue": "Dit veld is verplicht.",
       "email": "Voer een geldig e-mailadres in.",
-      "minlength": "Voer minstens {requiredLength} tekens in.",
-      "maxlength": "Voer niet meer dan {requiredLength} tekens in.",
+      "minlength": "{requiredLength, plural, one {Voer minstens # teken in.} other {Voer minstens # tekens in.}}",
+      "maxlength": "{requiredLength, plural, one {Voer niet meer dan # teken in.} other {Voer niet meer dan # tekens in.}}",
       "min": "Voer een waarde van {min} of meer in.",
       "max": "Voer een waarde van {max} of minder in.",
       "mindate": "Voer een datum op of na {minDate} in.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Links",
       "alignCenter": "Centreren",
       "alignRight": "Rechts",
-      "alignJustify": "Uitvullen"
+      "alignJustify": "Uitvullen",
+      "headingLevel": "Kop {level}",
+      "small": "Klein",
+      "large": "Groot",
+      "huge": "Enorm",
+      "visitUrl": "URL bezoeken:",
+      "edit": "Bewerken",
+      "remove": "Verwijderen",
+      "save": "Opslaan",
+      "enterLink": "Link invoeren:",
+      "enterFormula": "Formule invoeren:",
+      "enterVideo": "Video invoeren:"
     }
   }
 }

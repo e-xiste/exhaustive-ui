@@ -246,12 +246,32 @@
       "yearToDate": "Hittil i år",
       "presetSelectedMessage": "{2}: {0} til {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Skift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Tilbaketast",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Mellomrom",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Dette feltet er obligatorisk.",
       "requiredtrue": "Dette feltet er obligatorisk.",
       "email": "Skriv inn en gyldig e-postadresse.",
-      "minlength": "Skriv inn minst {requiredLength} tegn.",
-      "maxlength": "Skriv inn høyst {requiredLength} tegn.",
+      "minlength": "{requiredLength, plural, one {Skriv inn minst # tegn.} other {Skriv inn minst # tegn.}}",
+      "maxlength": "{requiredLength, plural, one {Skriv inn høyst # tegn.} other {Skriv inn høyst # tegn.}}",
       "min": "Skriv inn en verdi på {min} eller mer.",
       "max": "Skriv inn en verdi på {max} eller mindre.",
       "mindate": "Skriv inn en dato som er {minDate} eller senere.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Venstre",
       "alignCenter": "Midtstilt",
       "alignRight": "Høyre",
-      "alignJustify": "Blokkjustert"
+      "alignJustify": "Blokkjustert",
+      "headingLevel": "Overskrift {level}",
+      "small": "Liten",
+      "large": "Stor",
+      "huge": "Enorm",
+      "visitUrl": "Gå til URL:",
+      "edit": "Rediger",
+      "remove": "Fjern",
+      "save": "Lagre",
+      "enterLink": "Skriv inn lenke:",
+      "enterFormula": "Skriv inn formel:",
+      "enterVideo": "Skriv inn video:"
     }
   }
 }

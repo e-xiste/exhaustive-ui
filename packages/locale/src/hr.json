@@ -246,12 +246,32 @@
       "yearToDate": "Od početka godine",
       "presetSelectedMessage": "{2}: od {0} do {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Razmaknica",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Ovo je polje obavezno.",
       "requiredtrue": "Ovo je polje obavezno.",
       "email": "Unesite valjanu adresu e-pošte.",
-      "minlength": "Unesite najmanje ovoliko znakova: {requiredLength}.",
-      "maxlength": "Unesite najviše ovoliko znakova: {requiredLength}.",
+      "minlength": "{requiredLength, plural, one {Unesite najmanje # znak.} few {Unesite najmanje # znaka.} other {Unesite najmanje # znakova.}}",
+      "maxlength": "{requiredLength, plural, one {Unesite najviše # znak.} few {Unesite najviše # znaka.} other {Unesite najviše # znakova.}}",
       "min": "Unesite vrijednost {min} ili veću.",
       "max": "Unesite vrijednost {max} ili manju.",
       "mindate": "Unesite datum {minDate} ili kasniji.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Lijevo",
       "alignCenter": "Sredina",
       "alignRight": "Desno",
-      "alignJustify": "Obostrano"
+      "alignJustify": "Obostrano",
+      "headingLevel": "Naslov {level}",
+      "small": "Mala",
+      "large": "Velika",
+      "huge": "Ogromna",
+      "visitUrl": "Posjeti URL:",
+      "edit": "Uredi",
+      "remove": "Ukloni",
+      "save": "Spremi",
+      "enterLink": "Unesite poveznicu:",
+      "enterFormula": "Unesite formulu:",
+      "enterVideo": "Unesite videozapis:"
     }
   }
 }

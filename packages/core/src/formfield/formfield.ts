@@ -675,7 +675,7 @@ export class UIFormField extends BaseComponent<FormFieldPassThrough> {
         if (this.showControlErrors()) {
             const sources = { field: this.errorMessages(), provided: this.providedMessages, translation: this.translation()?.formErrors };
             for (const raw of this.controlStatus().errors) {
-                list.push(resolveError(raw, sources, label, this.formatDate));
+                list.push(resolveError(raw, sources, label, this.formatDate, this.locale()));
             }
         }
         return this.showAllErrors() ? list : list.slice(0, 1);

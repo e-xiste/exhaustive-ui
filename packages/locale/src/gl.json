@@ -246,12 +246,32 @@
       "yearToDate": "Ano ata hoxe",
       "presetSelectedMessage": "{2}: do {0} ao {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Maiús",
+      "meta": "Meta",
+      "enter": "Intro",
+      "escape": "Esc",
+      "backspace": "Retroceso",
+      "delete": "Supr",
+      "tab": "Tabulador",
+      "space": "Espazo",
+      "home": "Inicio",
+      "end": "Fin",
+      "pageUp": "Re Páx",
+      "pageDown": "Av Páx",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Este campo é obrigatorio.",
       "requiredtrue": "Este campo é obrigatorio.",
       "email": "Introduza un enderezo de correo electrónico válido.",
-      "minlength": "Introduza polo menos {requiredLength} caracteres.",
-      "maxlength": "Introduza como máximo {requiredLength} caracteres.",
+      "minlength": "{requiredLength, plural, one {Introduza polo menos # carácter.} other {Introduza polo menos # caracteres.}}",
+      "maxlength": "{requiredLength, plural, one {Introduza como máximo # carácter.} other {Introduza como máximo # caracteres.}}",
       "min": "Introduza un valor igual ou superior a {min}.",
       "max": "Introduza un valor igual ou inferior a {max}.",
       "mindate": "Introduza unha data igual ou posterior ao {minDate}.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Esquerda",
       "alignCenter": "Centro",
       "alignRight": "Dereita",
-      "alignJustify": "Xustificado"
+      "alignJustify": "Xustificado",
+      "headingLevel": "Encabezado {level}",
+      "small": "Pequeno",
+      "large": "Grande",
+      "huge": "Enorme",
+      "visitUrl": "Visitar URL:",
+      "edit": "Editar",
+      "remove": "Quitar",
+      "save": "Gardar",
+      "enterLink": "Introduza a ligazón:",
+      "enterFormula": "Introduza a fórmula:",
+      "enterVideo": "Introduza o vídeo:"
     }
   }
 }

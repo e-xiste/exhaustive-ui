@@ -30,11 +30,12 @@ export const SECTION_CONSTANTS = {
     formRenderer: 'FORMRENDERER_DEFAULT_LABELS',
     formBuilder: 'FORMBUILDER_DEFAULT_LABELS',
     cookieConsent: 'COOKIECONSENT_DEFAULT_LABELS',
-    emojiPicker: 'EMOJIPICKER_DEFAULT_LABELS'
+    emojiPicker: 'EMOJIPICKER_DEFAULT_LABELS',
+    keyNames: 'DEFAULT_KEY_NAMES'
 };
 
 /** Names of constants that hold default user-visible texts. */
-export const TEXT_CONSTANT_NAME = /(LABELS|MESSAGES|TRANSLATION|ARIA_DEFAULTS|DAY_NAMES|MONTH_NAMES|INSTRUCTIONS)$/;
+export const TEXT_CONSTANT_NAME = /(LABELS|MESSAGES|TRANSLATION|ARIA_DEFAULTS|DAY_NAMES|MONTH_NAMES|KEY_NAMES|INSTRUCTIONS)$/;
 
 /** `--name value` command-line options. */
 export function parseArgs(argv = process.argv.slice(2)) {
@@ -151,7 +152,7 @@ export function translationShape() {
         for (const member of statement.members) {
             if (!ts.isPropertySignature(member) || !member.type) continue;
             const type = member.type.getText();
-            members[member.name.getText()] = type.startsWith('{') ? 'index' : type;
+            members[member.name.getText()] = type.startsWith('{') ? 'index' : type.replace(/^Partial<(\w+)>$/, '$1');
         }
         shape[statement.name.text] = members;
     }

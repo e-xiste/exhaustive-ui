@@ -1,8 +1,13 @@
 // Static i18n audit of packages/core/src: for every component folder, its default texts,
-// how it resolves them (labels input, global translation), the hardcoded user-visible
-// strings of its templates and code, and its use of Date, Intl, string comparison and RTL.
+// how it resolves them (labels input, global translation, injectLabels sections), the hardcoded
+// user-visible strings of its templates, code and CSS `content`, and its use of Date, Intl,
+// string comparison and RTL.
 //
-//   node scripts/i18n-audit/static.mjs [--out-dir dir]   -> <dir>/static.json
+//   node scripts/i18n-audit/static.mjs [--out-dir dir] [--report-only]   -> <dir>/static.json
+//
+// Exits with 1 when a hardcoded user-visible string is found that the allow-list
+// (scripts/i18n-audit/allowlist.json: { file, text?, reason }, no text = the whole file) does not
+// justify, unless --report-only is given.
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -29,6 +34,8 @@ import {
 
 const args = parseArgs();
 const OUT = outDir(args);
+const REPORT_ONLY = !!args['report-only'];
+const ALLOWLIST_FILE = path.join(path.dirname(new URL(import.meta.url).pathname), 'allowlist.json');
 
 const KEY_CONSTANTS = translationKeyConstants();
 const SHAPE = translationShape();
@@ -44,6 +51,12 @@ const TEXT_PROPERTIES = new Set(['ariaLabel', 'title', 'placeholder', 'alt', 'te
 const MESSAGE_SINK = /announce|announcement|live|status|message|caption|hint/i;
 // Inputs with a string default that is not a text (keys, rel values).
 const NOT_TEXT_INPUTS = new Set(['shortcut', 'acceptKey', 'linkRel', 'styleClass', 'dateFormat', 'hourFormat']);
+// Keys of the translation that injectDateNames reads.
+const DATE_NAME_KEYS = ['dayNames', 'dayNamesShort', 'dayNamesMin', 'monthNames', 'monthNamesShort', 'firstDayOfWeek'];
+// Calls that read the translation as a signal, so that the texts follow setTranslation.
+const REACTIVE_TRANSLATION = /translationObserver|\binject(Translation|Labels|KeyNames|DateNames)\b/;
+// A CSS `content` that writes a text: content: 'Visit URL:'.
+const CSS_CONTENT = /content\s*:\s*'([^'\\]*)'/g;
 const DATE_METHODS = /^(get|set)(UTC)?(Day|Date|Month|FullYear|Hours|Minutes|Seconds|Milliseconds)$|^(toISOString|toDateString|toTimeString|toLocaleDateString|toLocaleTimeString|getTimezoneOffset)$/;
 // A number placeholder followed by a plural noun (at most one word between): "{0} items", "Show {0} unchanged lines".
 const PLURAL_MESSAGE =
@@ -154,6 +167,11 @@ function globalReads(text) {
     const keys = new Set();
     const resolve = (name) => KEY_CONSTANTS[name] ?? name;
     for (const m of text.matchAll(/getTranslation\(\s*(?:'(\w+)'|"(\w+)"|TranslationKeys\.(\w+))/g)) keys.add(m[1] ?? m[2] ?? resolve(m[3]));
+    // injectLabels('<section>', DEFAULTS, ...): the section of the translation, read live.
+    for (const m of text.matchAll(/injectLabels(?:<[^(]*>)?\(\s*['"](\w+)['"]/g)) keys.add(m[1]);
+    // The shared helpers of the config and date packages, and the sections they read.
+    if (/\binjectKeyNames\(/.test(text)) keys.add('keyNames');
+    if (/\binjectDateNames\(/.test(text)) for (const key of DATE_NAME_KEYS) keys.add(key);
     // translation.x, translation().x, translation()?.x, translation()[TranslationKeys.X], (translation() as any)?.x, then an optional second level.
     const member = String.raw`(?:\??\.(\w+)|\??\.?\[\s*(?:TranslationKeys\.(\w+)|'(\w+)')\s*\])`;
     const regex = new RegExp(String.raw`translation(?:\(\))?(?:\s+as\s+[^)]*\))?` + member + `(?:${member})?`, 'g');
@@ -218,7 +236,12 @@ function scanCode(file) {
         collation: [],
         rtl: [],
         labelsInput: false,
-        reactiveTranslation: /translationObserver/.test(text),
+        reactiveTranslation: REACTIVE_TRANSLATION.test(text),
+        // injectTextMatcher compares text with the collation of the locale.
+        textMatcher: /\binjectTextMatcher\(/.test(text),
+        // injectLabels('<section>', CONSTANT, ...): the section of the translation and the constant of its English defaults.
+        // A component that passes {} merges its *_DEFAULT_LABELS constant itself: constant is then null.
+        labelSections: [...text.matchAll(/injectLabels(?:<[^(]*>)?\(\s*['"](\w+)['"]\s*,\s*(\w+)?/g)].map((m) => ({ section: m[1], constant: m[2] ?? null })),
         globalReads: globalReads(text),
         constantsUsed: Object.keys(CONSTANTS).filter((name) => new RegExp(`\\b${name}\\b`).test(text))
     };
@@ -252,7 +275,7 @@ function scanCode(file) {
                 const usedIn = ts.isPropertyAccessExpression(call.parent) ? call.parent.name.text : undefined;
                 // A candidate for Intl.Collator: text compared to filter, search, match or sort.
                 const context = enclosingName(node);
-                const candidate = name === 'localeCompare' || /filter|search|match|sort|compare|query|find|typeahead|highlight/i.test(context) || ['includes', 'startsWith', 'indexOf', 'endsWith'].includes(usedIn);
+                const candidate = !result.textMatcher && (name === 'localeCompare' || /filter|search|match|sort|compare|query|find|typeahead|highlight/i.test(context) || ['includes', 'startsWith', 'indexOf', 'endsWith'].includes(usedIn));
                 result.collation.push({ kind: name, usedIn, localeArg: call.arguments.length ? call.arguments[0].getText().slice(0, 40) : null, context, candidate, at: at(node) });
             }
         }
@@ -335,6 +358,8 @@ for (const folder of folders) {
         labelsInput: scans.some((scan) => scan.labelsInput),
         globalReads: [...new Set(merge('globalReads'))].sort(),
         reactiveTranslation: scans.some((scan) => scan.reactiveTranslation),
+        textMatcher: scans.some((scan) => scan.textMatcher),
+        labelSections: merge('labelSections'),
         hardcoded: merge('hardcoded'),
         inputDefaults: merge('inputDefaults'),
         textInputs: merge('textInputs'),
@@ -353,6 +378,16 @@ for (const folder of folders) {
     const styleFiles = [path.join(STYLES, folder, 'index.ts'), ...(fs.existsSync(path.join(CORE, folder, 'style')) ? sourceFiles(path.join(CORE, folder, 'style')) : [])].filter((file) => fs.existsSync(file));
     const css = styleFiles.map((file) => fs.readFileSync(file, 'utf8')).join('\n');
     entry.css = { files: styleFiles.map(rel), ...cssDirection(css) };
+    // Texts that the styles write with CSS `content`, which no translation reaches: content: var(--p-x-text, 'Edit') is translatable and not reported.
+    // Only the stylesheets of packages/styles: the style folders of the components also hold class maps, whose `content` key is not CSS.
+    for (const file of styleFiles.filter((file) => file.startsWith(STYLES))) {
+        const source = fs.readFileSync(file, 'utf8');
+        for (const match of source.matchAll(CSS_CONTENT)) {
+            if (isProse(match[1]) && !/var\([^)]*$/.test(source.slice(Math.max(0, match.index - 80), match.index + match[0].indexOf("'")))) {
+                entry.hardcoded.push({ kind: 'css-content', text: match[1], at: `${rel(file)}:${source.slice(0, match.index).split('\n').length}` });
+            }
+        }
+    }
 
     // Where the component stands for phase 1 (one global key per component).
     const hasText = entry.constants.length || entry.globalReads.length || entry.hardcoded.length || entry.inputDefaults.length;
@@ -384,3 +419,26 @@ console.log(`i18n static audit: ${components.length} components, ${infrastructur
 for (const [kind, names] of Object.entries(summary.phase1)) console.log(`  ${kind.padEnd(15)} ${String(names.length).padStart(3)}  ${names.join(', ')}`);
 console.log(`  hardcoded strings ${summary.hardcoded}, English input defaults ${summary.inputDefaults}, plural messages ${summary.plurals}`);
 console.log(`  Date calls ${summary.date}, Intl uses ${summary.intl}, case/collation calls ${summary.collation}`);
+
+// --- Gate: hardcoded user-visible strings must be translatable or justified in the allow-list ---
+
+const allowlist = fs.existsSync(ALLOWLIST_FILE) ? JSON.parse(fs.readFileSync(ALLOWLIST_FILE, 'utf8')) : [];
+const used = new Set();
+const allowed = (item) => {
+    const file = item.at.replace(/:\d+$/, '');
+    const index = allowlist.findIndex((entry) => entry.file === file && (entry.text === undefined || entry.text === item.text));
+    if (index >= 0) used.add(index);
+    return index >= 0;
+};
+const unjustified = components.concat(infrastructure).flatMap((c) => c.hardcoded.filter((item) => !allowed(item)));
+const stale = allowlist.filter((_, index) => !used.has(index));
+for (const entry of stale) console.log(`  allow-list entry matches nothing, remove it: ${entry.file}${entry.text === undefined ? '' : ` "${entry.text}"`}`);
+if (unjustified.length) {
+    console.log(
+        `\n${unjustified.length} hardcoded user-visible string(s) in the library. Move them to the labels of the component (injectLabels) or, when they are not read by people, justify them in ${path.relative(process.cwd(), ALLOWLIST_FILE)}:`
+    );
+    for (const item of unjustified) console.log(`  ${item.at}  [${item.kind}${item.attribute ? ` ${item.attribute}` : ''}] ${JSON.stringify(item.text).slice(0, 120)}`);
+    if (!REPORT_ONLY) process.exitCode = 1;
+} else {
+    console.log('  no unjustified hardcoded string');
+}

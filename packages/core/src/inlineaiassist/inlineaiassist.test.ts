@@ -182,6 +182,15 @@ describe('InlineAIAssist', () => {
             expect(panel()!.getAttribute('aria-label')).toBe('Assistant');
         });
 
+        it('should write the shortcut with the keyNames group of the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ keyNames: { ctrl: 'Strg', shift: 'Umschalt', space: 'Leertaste' } });
+            const f = TestBed.createComponent(InlineAIAssist);
+            f.componentRef.setInput('shortcut', 'Ctrl+Shift+Space');
+            await render(f);
+            expect(f.componentInstance.shortcutText()).toBe('Strg+Umschalt+Leertaste');
+            f.destroy();
+        });
+
         it('should prefer the labels input to the translation', async () => {
             TestBed.inject(Exhaustive).setTranslation({ inlineAiAssist: { trigger: 'Demander à l’IA' } });
             const f = TestBed.createComponent(InlineAIAssist);

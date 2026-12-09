@@ -246,12 +246,32 @@
       "yearToDate": "Ji destpêka salê heta îro",
       "presetSelectedMessage": "{2}: ji {0} heta {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Valahî",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Ev qad pêwîst e.",
       "requiredtrue": "Ev qad pêwîst e.",
       "email": "Navnîşaneke e-nameyê ya derbasdar binivîse.",
-      "minlength": "Herî kêm {requiredLength} tîpan binivîse.",
-      "maxlength": "Ji {requiredLength} tîpan zêdetir nenivîse.",
+      "minlength": "{requiredLength, plural, one {Herî kêm # tîpî binivîse.} other {Herî kêm # tîpan binivîse.}}",
+      "maxlength": "{requiredLength, plural, one {Ji # tîpî zêdetir nenivîse.} other {Ji # tîpan zêdetir nenivîse.}}",
       "min": "Nirxeke {min} an zêdetir binivîse.",
       "max": "Nirxeke {max} an kêmtir binivîse.",
       "mindate": "Dîrokeke {minDate} an piştî wê binivîse.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Çep",
       "alignCenter": "Navîn",
       "alignRight": "Rast",
-      "alignJustify": "Her du alî"
+      "alignJustify": "Her du alî",
+      "headingLevel": "Sernav {level}",
+      "small": "Biçûk",
+      "large": "Mezin",
+      "huge": "Pir mezin",
+      "visitUrl": "URLê veke:",
+      "edit": "Biguherîne",
+      "remove": "Rake",
+      "save": "Tomar bike",
+      "enterLink": "Girêdanê binivîse:",
+      "enterFormula": "Formulê binivîse:",
+      "enterVideo": "Vîdyoyê binivîse:"
     }
   }
 }

@@ -745,31 +745,31 @@ export const style = /*css*/ `
     }
     .ql-snow .ql-picker.ql-header .ql-picker-label::before,
     .ql-snow .ql-picker.ql-header .ql-picker-item::before {
-        content: 'Normal';
+        content: var(--p-editor-text-normal, 'Normal');
     }
     .ql-snow .ql-picker.ql-header .ql-picker-label[data-value='1']::before,
     .ql-snow .ql-picker.ql-header .ql-picker-item[data-value='1']::before {
-        content: 'Heading 1';
+        content: var(--p-editor-text-heading-1, 'Heading 1');
     }
     .ql-snow .ql-picker.ql-header .ql-picker-label[data-value='2']::before,
     .ql-snow .ql-picker.ql-header .ql-picker-item[data-value='2']::before {
-        content: 'Heading 2';
+        content: var(--p-editor-text-heading-2, 'Heading 2');
     }
     .ql-snow .ql-picker.ql-header .ql-picker-label[data-value='3']::before,
     .ql-snow .ql-picker.ql-header .ql-picker-item[data-value='3']::before {
-        content: 'Heading 3';
+        content: var(--p-editor-text-heading-3, 'Heading 3');
     }
     .ql-snow .ql-picker.ql-header .ql-picker-label[data-value='4']::before,
     .ql-snow .ql-picker.ql-header .ql-picker-item[data-value='4']::before {
-        content: 'Heading 4';
+        content: var(--p-editor-text-heading-4, 'Heading 4');
     }
     .ql-snow .ql-picker.ql-header .ql-picker-label[data-value='5']::before,
     .ql-snow .ql-picker.ql-header .ql-picker-item[data-value='5']::before {
-        content: 'Heading 5';
+        content: var(--p-editor-text-heading-5, 'Heading 5');
     }
     .ql-snow .ql-picker.ql-header .ql-picker-label[data-value='6']::before,
     .ql-snow .ql-picker.ql-header .ql-picker-item[data-value='6']::before {
-        content: 'Heading 6';
+        content: var(--p-editor-text-heading-6, 'Heading 6');
     }
     .ql-snow .ql-picker.ql-header .ql-picker-item[data-value='1']::before {
         font-size: 2rem;
@@ -794,15 +794,15 @@ export const style = /*css*/ `
     }
     .ql-snow .ql-picker.ql-font .ql-picker-label::before,
     .ql-snow .ql-picker.ql-font .ql-picker-item::before {
-        content: 'Sans Serif';
+        content: var(--p-editor-text-sans-serif, 'Sans Serif');
     }
     .ql-snow .ql-picker.ql-font .ql-picker-label[data-value='serif']::before,
     .ql-snow .ql-picker.ql-font .ql-picker-item[data-value='serif']::before {
-        content: 'Serif';
+        content: var(--p-editor-text-serif, 'Serif');
     }
     .ql-snow .ql-picker.ql-font .ql-picker-label[data-value='monospace']::before,
     .ql-snow .ql-picker.ql-font .ql-picker-item[data-value='monospace']::before {
-        content: 'Monospace';
+        content: var(--p-editor-text-monospace, 'Monospace');
     }
     .ql-snow .ql-picker.ql-font .ql-picker-item[data-value='serif']::before {
         font-family:
@@ -821,19 +821,19 @@ export const style = /*css*/ `
     }
     .ql-snow .ql-picker.ql-size .ql-picker-label::before,
     .ql-snow .ql-picker.ql-size .ql-picker-item::before {
-        content: 'Normal';
+        content: var(--p-editor-text-normal, 'Normal');
     }
     .ql-snow .ql-picker.ql-size .ql-picker-label[data-value='small']::before,
     .ql-snow .ql-picker.ql-size .ql-picker-item[data-value='small']::before {
-        content: 'Small';
+        content: var(--p-editor-text-small, 'Small');
     }
     .ql-snow .ql-picker.ql-size .ql-picker-label[data-value='large']::before,
     .ql-snow .ql-picker.ql-size .ql-picker-item[data-value='large']::before {
-        content: 'Large';
+        content: var(--p-editor-text-large, 'Large');
     }
     .ql-snow .ql-picker.ql-size .ql-picker-label[data-value='huge']::before,
     .ql-snow .ql-picker.ql-size .ql-picker-item[data-value='huge']::before {
-        content: 'Huge';
+        content: var(--p-editor-text-huge, 'Huge');
     }
     .ql-snow .ql-picker.ql-size .ql-picker-item[data-value='small']::before {
         font-size: 10px;
@@ -888,7 +888,7 @@ export const style = /*css*/ `
         white-space: nowrap;
     }
     .ql-snow .ql-tooltip::before {
-        content: 'Visit URL:';
+        content: var(--p-editor-text-visit-url, 'Visit URL:');
         line-height: 26px;
         margin-inline-end: 8px;
     }
@@ -910,12 +910,12 @@ export const style = /*css*/ `
     }
     .ql-snow .ql-tooltip a.ql-action::after {
         border-inline-end: 1px solid #ccc;
-        content: 'Edit';
+        content: var(--p-editor-text-edit, 'Edit');
         margin-inline-start: 16px;
         padding-inline-end: 8px;
     }
     .ql-snow .ql-tooltip a.ql-remove::before {
-        content: 'Remove';
+        content: var(--p-editor-text-remove, 'Remove');
         margin-inline-start: 8px;
     }
     .ql-snow .ql-tooltip a {
@@ -930,17 +930,17 @@ export const style = /*css*/ `
     }
     .ql-snow .ql-tooltip.ql-editing a.ql-action::after {
         border-inline-end: 0;
-        content: 'Save';
+        content: var(--p-editor-text-save, 'Save');
         padding-inline-end: 0;
     }
     .ql-snow .ql-tooltip[data-mode='link']::before {
-        content: 'Enter link:';
+        content: var(--p-editor-text-enter-link, 'Enter link:');
     }
     .ql-snow .ql-tooltip[data-mode='formula']::before {
-        content: 'Enter formula:';
+        content: var(--p-editor-text-enter-formula, 'Enter formula:');
     }
     .ql-snow .ql-tooltip[data-mode='video']::before {
-        content: 'Enter video:';
+        content: var(--p-editor-text-enter-video, 'Enter video:');
     }
     .ql-snow a {
         color: #06c;

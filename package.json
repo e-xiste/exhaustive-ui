@@ -35,6 +35,7 @@
         "i18n:locale:check": "node scripts/i18n-locale/validate.mjs",
         "test:locale": "pnpm --filter @exhaustive-ui/locale test",
         "i18n:audit": "node scripts/i18n-audit/static.mjs && node scripts/i18n-audit/locales.mjs",
+        "i18n:audit:check": "node scripts/i18n-audit/static.mjs",
         "i18n:audit:runtime": "node scripts/i18n-audit/runtime.mjs",
         "i18n:audit:report": "node scripts/i18n-audit/report.mjs",
         "rtl:check": "node --test scripts/check-rtl-css.test.mjs && node scripts/check-rtl-css.mjs",

@@ -102,6 +102,50 @@ export interface EditorLabels {
      * Name of the justify alignment option.
      */
     alignJustify: string;
+    /**
+     * Text of a heading of a given level in a heading picker of a custom toolbar, with the `{level}` placeholder (1 to 6).
+     */
+    headingLevel: string;
+    /**
+     * Option of a size picker of a custom toolbar for small text.
+     */
+    small: string;
+    /**
+     * Option of a size picker of a custom toolbar for large text.
+     */
+    large: string;
+    /**
+     * Option of a size picker of a custom toolbar for huge text.
+     */
+    huge: string;
+    /**
+     * Text before the link shown in the tooltip of a link.
+     */
+    visitUrl: string;
+    /**
+     * Action of the link tooltip that edits the link.
+     */
+    edit: string;
+    /**
+     * Action of the link tooltip that removes the link.
+     */
+    remove: string;
+    /**
+     * Action of the link tooltip that saves the edited link.
+     */
+    save: string;
+    /**
+     * Text before the field of the tooltip that asks for a link.
+     */
+    enterLink: string;
+    /**
+     * Text before the field of the tooltip that asks for a formula.
+     */
+    enterFormula: string;
+    /**
+     * Text before the field of the tooltip that asks for a video.
+     */
+    enterVideo: string;
 }
 
 /**

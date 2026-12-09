@@ -246,12 +246,32 @@
       "yearToDate": "Year to date",
       "presetSelectedMessage": "{2}: {0} to {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Space",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "This field is required.",
       "requiredtrue": "This field is required.",
       "email": "Enter a valid email address.",
-      "minlength": "Enter at least {requiredLength} characters.",
-      "maxlength": "Enter no more than {requiredLength} characters.",
+      "minlength": "{requiredLength, plural, one {Enter at least # character.} other {Enter at least # characters.}}",
+      "maxlength": "{requiredLength, plural, one {Enter no more than # character.} other {Enter no more than # characters.}}",
       "min": "Enter a value of {min} or more.",
       "max": "Enter a value of {max} or less.",
       "mindate": "Enter a date on or after {minDate}.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Left",
       "alignCenter": "Centre",
       "alignRight": "Right",
-      "alignJustify": "Justify"
+      "alignJustify": "Justify",
+      "headingLevel": "Heading {level}",
+      "small": "Small",
+      "large": "Large",
+      "huge": "Huge",
+      "visitUrl": "Visit URL:",
+      "edit": "Edit",
+      "remove": "Remove",
+      "save": "Save",
+      "enterLink": "Enter link:",
+      "enterFormula": "Enter formula:",
+      "enterVideo": "Enter video:"
     }
   }
 }

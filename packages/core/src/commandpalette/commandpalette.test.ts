@@ -820,6 +820,25 @@ describe('CommandPalette', () => {
             expect(document.querySelector('nav')?.textContent).toContain('Accueil');
             expect(status()).toContain('Page Change Theme');
         });
+
+        it('should write the key names of the shortcuts and the footer from the keyNames group of the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ keyNames: { ctrl: 'Strg', escape: 'Échap', arrowUp: 'Haut' } });
+            await open();
+            expect(Array.from(options()[0].querySelectorAll('kbd')).map((k) => k.textContent?.trim())).toEqual(['Strg', 'N']);
+            expect(footer()).toContain('Échap');
+            expect(footer()).toContain('Haut');
+            expect(palette.shortcutKeys({ label: 'x', shortcut: 'shift+space+pageup+esc+enter' })).toEqual(['Shift', 'Space', 'Page Up', 'Échap', '↵']);
+
+            palette.isMac.set(true);
+            expect(palette.shortcutKeys({ label: 'x', shortcut: 'mod+ctrl+shift+esc' })).toEqual(['⌘', '⌃', '⇧', 'Échap']);
+        });
+
+        it('should prefer the escapeKey of the commandPalette section to the shared key name', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ keyNames: { escape: 'Échap' }, commandPalette: { escapeKey: 'esc (fr)' } });
+            await open();
+            expect(footer()).toContain('esc (fr)');
+            expect(footer()).not.toContain('Échap');
+        });
     });
 
     describe('Templates', () => {

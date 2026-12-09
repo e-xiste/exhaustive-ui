@@ -246,12 +246,32 @@
       "yearToDate": "Vuoden alusta",
       "presetSelectedMessage": "{2}: {0}–{1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Vaihto",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Askelpalautin",
+      "delete": "Del",
+      "tab": "Sarkain",
+      "space": "Välilyönti",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Tämä kenttä on pakollinen.",
       "requiredtrue": "Tämä kenttä on pakollinen.",
       "email": "Anna kelvollinen sähköpostiosoite.",
-      "minlength": "Kirjoita vähintään {requiredLength} merkkiä.",
-      "maxlength": "Kirjoita enintään {requiredLength} merkkiä.",
+      "minlength": "{requiredLength, plural, one {Kirjoita vähintään # merkki.} other {Kirjoita vähintään # merkkiä.}}",
+      "maxlength": "{requiredLength, plural, one {Kirjoita enintään # merkki.} other {Kirjoita enintään # merkkiä.}}",
       "min": "Anna arvo, joka on vähintään {min}.",
       "max": "Anna arvo, joka on enintään {max}.",
       "mindate": "Anna päivämäärä {minDate} tai sen jälkeen.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Vasen",
       "alignCenter": "Keskitetty",
       "alignRight": "Oikea",
-      "alignJustify": "Tasattu"
+      "alignJustify": "Tasattu",
+      "headingLevel": "Otsikko {level}",
+      "small": "Pieni",
+      "large": "Suuri",
+      "huge": "Valtava",
+      "visitUrl": "Avaa URL-osoite:",
+      "edit": "Muokkaa",
+      "remove": "Poista",
+      "save": "Tallenna",
+      "enterLink": "Kirjoita linkki:",
+      "enterFormula": "Kirjoita kaava:",
+      "enterVideo": "Kirjoita video:"
     }
   }
 }

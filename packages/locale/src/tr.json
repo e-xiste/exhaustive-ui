@@ -246,12 +246,32 @@
       "yearToDate": "Yıl başından bugüne",
       "presetSelectedMessage": "{2}: {0} - {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Sekme",
+      "space": "Boşluk",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Bu alan zorunludur.",
       "requiredtrue": "Bu alan zorunludur.",
       "email": "Geçerli bir e-posta adresi girin.",
-      "minlength": "En az {requiredLength} karakter girin.",
-      "maxlength": "En fazla {requiredLength} karakter girin.",
+      "minlength": "{requiredLength, plural, one {En az # karakter girin.} other {En az # karakter girin.}}",
+      "maxlength": "{requiredLength, plural, one {En fazla # karakter girin.} other {En fazla # karakter girin.}}",
       "min": "{min} veya daha büyük bir değer girin.",
       "max": "{max} veya daha küçük bir değer girin.",
       "mindate": "{minDate} veya sonrasına ait bir tarih girin.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Sol",
       "alignCenter": "Orta",
       "alignRight": "Sağ",
-      "alignJustify": "İki yana yasla"
+      "alignJustify": "İki yana yasla",
+      "headingLevel": "Başlık {level}",
+      "small": "Küçük",
+      "large": "Büyük",
+      "huge": "Çok büyük",
+      "visitUrl": "URL'yi ziyaret et:",
+      "edit": "Düzenle",
+      "remove": "Kaldır",
+      "save": "Kaydet",
+      "enterLink": "Bağlantı girin:",
+      "enterFormula": "Formül girin:",
+      "enterVideo": "Video girin:"
     }
   }
 }

@@ -354,7 +354,7 @@ export interface CommandPaletteLabels {
     closeHint: string;
     /** Footer hint of the backspace key on a nested page. */
     backHint: string;
-    /** Footer key cap of the escape key, shown before the closeHint. */
+    /** Footer key cap of the escape key, shown before the closeHint. Defaults to `escape` of the `keyNames` group of the translation. */
     escapeKey: string;
 }
 

@@ -4,8 +4,9 @@
 //   node scripts/i18n-audit/runtime.mjs --write-pseudo file.json   (only writes the pseudo-locale)
 //
 // 1. Builds a pseudo-locale from the English defaults: every string of the global translation
-//    and of the sections kept in component constants becomes ⟦…⟧, about 40% longer, with its
-//    placeholders intact; aria keys read by a component but defaulted in its *_LABELS
+//    and of the sections kept in component constants (SECTION_CONSTANTS, and every section that a
+//    component reads with injectLabels('<section>', CONSTANT)) becomes ⟦…⟧, about 40% longer, with
+//    its placeholders intact; aria keys read by a component but defaulted in its *_LABELS
 //    constant are filled from that constant.
 // 2. Opens every component page of the docs dev server (start it with `npx ng serve --port 4710`
 //    in apps/docs) with `?i18n-audit=pseudo`: the dev-only hook apps/docs/app/i18n-audit.ts
@@ -37,11 +38,12 @@ function pseudo(text) {
     return `⟦${body}${'·'.repeat(Math.ceil(text.length * 0.4))}⟧`;
 }
 
-function pseudoValue(value, key = '') {
-    if (KEEP.has(key)) return value;
+function pseudoValue(value, key = '', root = true) {
+    // dateFormat and firstDayOfWeek are formats only at the root of the translation: StampDesigner has a dateFormat label.
+    if (root && KEEP.has(key)) return value;
     if (typeof value === 'string') return pseudo(value);
-    if (Array.isArray(value)) return value.map((item) => pseudoValue(item));
-    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, pseudoValue(v, k)]));
+    if (Array.isArray(value)) return value.map((item) => pseudoValue(item, '', false));
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, pseudoValue(v, k, key === '' && root)]));
     return value;
 }
 
@@ -54,6 +56,14 @@ export function pseudoLocale() {
     const staticFile = path.join(OUT, 'static.json');
     if (!fs.existsSync(staticFile)) execFileSync(process.execPath, [path.join(ROOT, 'scripts/i18n-audit/static.mjs'), '--out-dir', OUT], { stdio: 'inherit' });
     const audit = JSON.parse(fs.readFileSync(staticFile, 'utf8'));
+    // The sections that components read with injectLabels('<section>', CONSTANT): their English defaults, as pseudo-texts.
+    for (const entry of [...audit.components, ...audit.infrastructure]) {
+        for (const { section, constant } of entry.labelSections ?? []) {
+            // injectLabels('<section>', {}, ...): the component merges its own *_DEFAULT_LABELS constant.
+            const name = constant && constants[constant] ? constant : entry.constantsUsed.find((used) => /DEFAULT_LABELS$/.test(used) && constants[used]);
+            if (translation[section] === undefined && name) translation[section] = pseudoValue(constants[name].value, section, false);
+        }
+    }
     for (const component of audit.components) {
         for (const read of component.globalReads.filter((key) => key.startsWith('aria.'))) {
             const key = read.slice(5);

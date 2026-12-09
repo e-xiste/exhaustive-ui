@@ -246,12 +246,32 @@
       "yearToDate": "سال کے آغاز سے آج تک",
       "presetSelectedMessage": "{2}: {0} سے {1} تک"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "اسپیس",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "یہ فیلڈ لازمی ہے۔",
       "requiredtrue": "یہ فیلڈ لازمی ہے۔",
       "email": "درست ای میل پتہ درج کریں۔",
-      "minlength": "کم از کم {requiredLength} حروف درج کریں۔",
-      "maxlength": "{requiredLength} سے زیادہ حروف درج نہ کریں۔",
+      "minlength": "{requiredLength, plural, one {کم از کم # حرف درج کریں۔} other {کم از کم # حروف درج کریں۔}}",
+      "maxlength": "{requiredLength, plural, one {# سے زیادہ حرف درج نہ کریں۔} other {# سے زیادہ حروف درج نہ کریں۔}}",
       "min": "{min} یا اس سے زیادہ قدر درج کریں۔",
       "max": "{max} یا اس سے کم قدر درج کریں۔",
       "mindate": "{minDate} یا اس کے بعد کی تاریخ درج کریں۔",
@@ -1409,7 +1429,18 @@
       "alignLeft": "بائیں",
       "alignCenter": "درمیان",
       "alignRight": "دائیں",
-      "alignJustify": "دونوں طرف سیدھ"
+      "alignJustify": "دونوں طرف سیدھ",
+      "headingLevel": "سرخی {level}",
+      "small": "چھوٹا",
+      "large": "بڑا",
+      "huge": "بہت بڑا",
+      "visitUrl": "URL ملاحظہ کریں:",
+      "edit": "ترمیم کریں",
+      "remove": "ہٹائیں",
+      "save": "محفوظ کریں",
+      "enterLink": "لنک درج کریں:",
+      "enterFormula": "فارمولا درج کریں:",
+      "enterVideo": "ویڈیو درج کریں:"
     }
   }
 }

@@ -87,6 +87,11 @@ export interface Translation {
      * Texts of the date range presets of DatePicker and DateRangePicker; missing keys fall back to English.
      */
     datePresets?: DatePresetsTranslation;
+    /**
+     * Names of the keyboard keys written in shortcut hints (CommandPalette, InlineAIAssist...), shared by every component; missing keys fall back to English.
+     * The modifier symbols of Apple devices (⌘ ⌃ ⌥ ⇧) are not translated.
+     */
+    keyNames?: KeyNamesTranslation;
     aria?: Aria;
     /**
      * Messages of the validation errors shown by FormField, by error key (required, email, minlength...), with {param} placeholders.
@@ -298,6 +303,54 @@ export interface Translation {
  * @group Types
  */
 export type TranslationSection = { [key: string]: string | readonly string[] | TranslationSection | undefined };
+/**
+ * Names of the keyboard keys written in shortcut hints, such as `Ctrl+K`. Shared by every component through the `keyNames` group of the translation.
+ * On Apple devices, the components write the modifiers as the symbols ⌘ ⌃ ⌥ ⇧, which are not translated.
+ * @group Interface
+ */
+export interface KeyNames {
+    /** The Control key, `Ctrl`. Also the `mod` key outside Apple devices. */
+    ctrl: string;
+    /** The Alt key, `Alt`. */
+    alt: string;
+    /** The Shift key, `Shift`. */
+    shift: string;
+    /** The Meta key (Windows or Command key), `Meta`. */
+    meta: string;
+    /** The Enter key, `Enter`. */
+    enter: string;
+    /** The Escape key, `Esc`. */
+    escape: string;
+    /** The Backspace key, `Backspace`. */
+    backspace: string;
+    /** The Delete key, `Del`. */
+    delete: string;
+    /** The Tab key, `Tab`. */
+    tab: string;
+    /** The space bar, `Space`. */
+    space: string;
+    /** The Home key, `Home`. */
+    home: string;
+    /** The End key, `End`. */
+    end: string;
+    /** The Page Up key, `Page Up`. */
+    pageUp: string;
+    /** The Page Down key, `Page Down`. */
+    pageDown: string;
+    /** The Up arrow key, `↑`. */
+    arrowUp: string;
+    /** The Down arrow key, `↓`. */
+    arrowDown: string;
+    /** The Left arrow key, `←`. */
+    arrowLeft: string;
+    /** The Right arrow key, `→`. */
+    arrowRight: string;
+}
+/**
+ * The `keyNames` group of the translation: names of the keyboard keys, each one optional.
+ * @group Types
+ */
+export type KeyNamesTranslation = Partial<KeyNames>;
 /**
  * Texts of the date range presets. `{0}` and `{1}` are replaced by the first and the last day, `{2}` by the label of the preset.
  * @group Interface

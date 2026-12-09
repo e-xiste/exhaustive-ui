@@ -246,12 +246,32 @@
       "yearToDate": "Từ đầu năm đến nay",
       "presetSelectedMessage": "{2}: từ {0} đến {1}"
     },
+    "keyNames": {
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "tab": "Tab",
+      "space": "Phím cách",
+      "home": "Home",
+      "end": "End",
+      "pageUp": "Page Up",
+      "pageDown": "Page Down",
+      "arrowUp": "↑",
+      "arrowDown": "↓",
+      "arrowLeft": "←",
+      "arrowRight": "→"
+    },
     "formErrors": {
       "required": "Trường này là bắt buộc.",
       "requiredtrue": "Trường này là bắt buộc.",
       "email": "Nhập địa chỉ email hợp lệ.",
-      "minlength": "Nhập ít nhất {requiredLength} ký tự.",
-      "maxlength": "Nhập không quá {requiredLength} ký tự.",
+      "minlength": "{requiredLength, plural, other {Nhập ít nhất # ký tự.}}",
+      "maxlength": "{requiredLength, plural, other {Nhập không quá # ký tự.}}",
       "min": "Nhập giá trị từ {min} trở lên.",
       "max": "Nhập giá trị từ {max} trở xuống.",
       "mindate": "Nhập ngày từ {minDate} trở đi.",
@@ -1409,7 +1429,18 @@
       "alignLeft": "Trái",
       "alignCenter": "Giữa",
       "alignRight": "Phải",
-      "alignJustify": "Đều hai bên"
+      "alignJustify": "Đều hai bên",
+      "headingLevel": "Tiêu đề {level}",
+      "small": "Nhỏ",
+      "large": "Lớn",
+      "huge": "Rất lớn",
+      "visitUrl": "Truy cập URL:",
+      "edit": "Sửa",
+      "remove": "Xóa",
+      "save": "Lưu",
+      "enterLink": "Nhập liên kết:",
+      "enterFormula": "Nhập công thức:",
+      "enterVideo": "Nhập video:"
     }
   }
 }
