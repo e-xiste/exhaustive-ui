@@ -2,7 +2,7 @@ import { Component, provideZonelessChangeDetection, signal } from '@angular/core
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import type { DiffInlineMode, DiffViewerHighlighter, DiffViewerHunkEvent, DiffViewerLabels, DiffViewerPassThrough, DiffViewerView } from '@exhaustive-ui/core/types/diffviewer';
 import { DIFF_VIEWER_DEFAULT_LABELS, DiffViewer, splitHighlightedLines } from './diffviewer';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import Aura from '@exhaustive-ui/themes/aura';
 import Lara from '@exhaustive-ui/themes/lara';
 import Material from '@exhaustive-ui/themes/material';
@@ -609,6 +609,97 @@ describe('DiffViewer', () => {
             for (const spacer of qa('.p-diffviewer-spacer')) {
                 expect(spacer.getAttribute('aria-hidden')).toBe('true');
             }
+        });
+    });
+
+    describe('Translation', () => {
+        const count = () => q('.p-diffviewer-change-count')!.textContent;
+
+        it('should read the diffViewer section of the translation and follow setTranslation', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ diffViewer: { noChanges: 'Aucune différence', nextChange: 'Modification suivante' } });
+            await render();
+            expect(qa('.p-diffviewer-header-button')[1].getAttribute('aria-label')).toBe('Modification suivante');
+
+            config.setTranslation({ diffViewer: { nextChange: 'Nächste Änderung', changeCount: '{count, plural, one {# Änderung} other {# Änderungen}}' } });
+            await render();
+            expect(qa('.p-diffviewer-header-button')[1].getAttribute('aria-label')).toBe('Nächste Änderung');
+            expect(count()).toBe('1 Änderung');
+
+            host.newValue.set(host.oldValue());
+            await render();
+            expect(q('.p-diffviewer-empty')!.textContent).toBe('Aucune différence');
+        });
+
+        it('should let the labels input win over the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ diffViewer: { nextChange: 'Modification suivante', previousChange: 'Modification précédente' } });
+            host.labels.set({ nextChange: 'Suivante' });
+            await render();
+            expect(qa('.p-diffviewer-header-button')[0].getAttribute('aria-label')).toBe('Modification précédente');
+            expect(qa('.p-diffviewer-header-button')[1].getAttribute('aria-label')).toBe('Suivante');
+        });
+
+        it('should pick the plural form of the counts for the locale', async () => {
+            expect(count()).toBe('1 change');
+            host.oldValue.set('a\nb\nc\nd');
+            host.newValue.set('a\nB\nc\nd\ne\nf');
+            await render();
+            expect(count()).toBe('2 changes');
+
+            const config = TestBed.inject(Exhaustive);
+            config.locale.set('pl');
+            config.setTranslation({ diffViewer: { changeCount: '{count, plural, one {# zmiana} few {# zmiany} many {# zmian} other {# zmiany}}' } });
+            await render();
+            expect(count()).toBe('2 zmiany');
+            host.oldValue.set(lines(10).join('\n'));
+            host.newValue.set(
+                lines(10)
+                    .map((line, index) => (index % 2 ? line : `${line}!`))
+                    .join('\n')
+            );
+            await render();
+            expect(viewer.stats().changes).toBe(5);
+            expect(count()).toBe('5 zmian');
+        });
+
+        it('should pick the plural form of the collapsed lines', async () => {
+            host.oldValue.set(lines(30).join('\n'));
+            host.newValue.set(
+                lines(30)
+                    .map((line, index) => (index === 0 ? 'first' : line))
+                    .join('\n')
+            );
+            host.expandStep.set(1);
+            await render();
+            expect(q('tr.p-diffviewer-gap')!.textContent).toContain('Show 26 unchanged lines');
+            expect(q('tr.p-diffviewer-gap button[aria-label]')!.getAttribute('aria-label')).toMatch(/^Show 1 more line at the (top|bottom)$/);
+        });
+
+        it('should still honour a changeCountOne and a positional changeCount', async () => {
+            host.labels.set({ changeCountOne: 'Une seule modification ({0})', changeCount: '{0} modifications' });
+            await render();
+            expect(count()).toBe('Une seule modification (1)');
+            host.oldValue.set('a\nb\nc\nd');
+            host.newValue.set('a\nB\nc\nd\ne\nf');
+            await render();
+            expect(count()).toBe('2 modifications');
+        });
+
+        it('should let every text be overridden', async () => {
+            const labels: Partial<DiffViewerLabels> = Object.fromEntries(Object.keys(DIFF_VIEWER_DEFAULT_LABELS).map((name) => [name, `T:${name};`]));
+            host.labels.set(labels);
+            host.oldValue.set(lines(30).join('\n'));
+            host.newValue.set(
+                lines(30)
+                    .map((line, index) => (index === 0 ? 'first' : line))
+                    .join('\n')
+            );
+            await render();
+            const texts = [el.textContent!, ...qa('[aria-label], [title]').flatMap((node) => [node.getAttribute('aria-label') ?? '', node.getAttribute('title') ?? ''])].join(' ');
+            // Only the overridden texts and the compared lines are left
+            expect(texts.replace(/T:\w+;|line \d+|first/g, '')).not.toMatch(/[a-z]/i);
+            expect(texts).toContain('T:changeCount');
+            expect(texts).toContain('T:expandAll');
         });
     });
 

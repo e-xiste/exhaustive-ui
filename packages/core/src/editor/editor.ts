@@ -6,16 +6,18 @@ import { Header, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { injectLabels, injectTranslation } from '@exhaustive-ui/core/config';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
-import { EditorBlurEvent, EditorChangeEvent, EditorFocusEvent, EditorInitEvent, EditorPassThrough, EditorSelectionChangeEvent, EditorTextChangeEvent } from '@exhaustive-ui/core/types/editor';
+import { EditorBlurEvent, EditorChangeEvent, EditorFocusEvent, EditorInitEvent, EditorLabels, EditorPassThrough, EditorSelectionChangeEvent, EditorTextChangeEvent } from '@exhaustive-ui/core/types/editor';
 import { EditorStyle } from './style/editorstyle';
 
 const EDITOR_INSTANCE = new InjectionToken<Editor>('EDITOR_INSTANCE');
 
 /**
- * English names of the default toolbar controls, used when the aria translation lacks a key.
+ * Default texts of Editor: the names and options of its default toolbar.
+ * @group Constants
  */
-const EDITOR_ARIA_DEFAULTS = {
+export const EDITOR_DEFAULT_LABELS: EditorLabels = {
     bold: 'Bold',
     italic: 'Italic',
     underline: 'Underline',
@@ -29,10 +31,36 @@ const EDITOR_ARIA_DEFAULTS = {
     insertLink: 'Insert Link',
     insertImage: 'Insert Image',
     insertCodeBlock: 'Insert Code Block',
-    removeStyles: 'Remove Styles'
-} as const;
+    removeStyles: 'Remove Styles',
+    heading1: 'Heading',
+    heading2: 'Subheading',
+    normal: 'Normal',
+    sansSerif: 'Sans Serif',
+    serif: 'Serif',
+    monospace: 'Monospace',
+    alignLeft: 'Left',
+    alignCenter: 'Center',
+    alignRight: 'Right',
+    alignJustify: 'Justify'
+};
 
-export type EditorAriaKey = keyof typeof EDITOR_ARIA_DEFAULTS;
+/**
+ * Keys of the default toolbar names that the older `aria` keys of the translation also hold.
+ */
+const EDITOR_ARIA_KEYS = ['bold', 'italic', 'underline', 'heading', 'font', 'textColor', 'backgroundColor', 'textAlign', 'orderedList', 'unorderedList', 'insertLink', 'insertImage', 'insertCodeBlock', 'removeStyles'] as const;
+
+export type EditorAriaKey = (typeof EDITOR_ARIA_KEYS)[number];
+
+/**
+ * For each picker of the default toolbar: the key of its name, the keys of its options in order, and whether the options show their text.
+ */
+const EDITOR_PICKERS: Record<string, { name: keyof EditorLabels; options: (keyof EditorLabels)[]; shown: boolean }> = {
+    header: { name: 'heading', options: ['heading1', 'heading2', 'normal'], shown: true },
+    font: { name: 'font', options: ['sansSerif', 'serif', 'monospace'], shown: true },
+    color: { name: 'textColor', options: [], shown: false },
+    background: { name: 'backgroundColor', options: [], shown: false },
+    align: { name: 'textAlign', options: ['alignLeft', 'alignCenter', 'alignRight', 'alignJustify'], shown: false }
+};
 
 export const EDITOR_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
@@ -57,14 +85,14 @@ export const EDITOR_VALUE_ACCESSOR: any = {
             <div [class]="cx('toolbar')" [pBind]="ptm('toolbar')">
                 <span class="ql-formats" [pBind]="ptm('formats')">
                     <select class="ql-header" [attr.aria-label]="ariaText('heading')" [pBind]="ptm('header')">
-                        <option value="1" [pBind]="ptm('option')">Heading</option>
-                        <option value="2" [pBind]="ptm('option')">Subheading</option>
-                        <option selected [pBind]="ptm('option')">Normal</option>
+                        <option value="1" [pBind]="ptm('option')">{{ $labels().heading1 }}</option>
+                        <option value="2" [pBind]="ptm('option')">{{ $labels().heading2 }}</option>
+                        <option selected [pBind]="ptm('option')">{{ $labels().normal }}</option>
                     </select>
                     <select class="ql-font" [attr.aria-label]="ariaText('font')" [pBind]="ptm('select')">
-                        <option selected [pBind]="ptm('option')">Sans Serif</option>
-                        <option value="serif" [pBind]="ptm('option')">Serif</option>
-                        <option value="monospace" [pBind]="ptm('option')">Monospace</option>
+                        <option selected [pBind]="ptm('option')">{{ $labels().sansSerif }}</option>
+                        <option value="serif" [pBind]="ptm('option')">{{ $labels().serif }}</option>
+                        <option value="monospace" [pBind]="ptm('option')">{{ $labels().monospace }}</option>
                     </select>
                 </span>
                 <span class="ql-formats" [pBind]="ptm('formats')">
@@ -81,9 +109,9 @@ export const EDITOR_VALUE_ACCESSOR: any = {
                     <button class="ql-list" value="bullet" [attr.aria-label]="ariaText('unorderedList')" type="button" [pBind]="ptm('list')"></button>
                     <select class="ql-align" [attr.aria-label]="ariaText('textAlign')" [pBind]="ptm('select')">
                         <option selected [pBind]="ptm('option')"></option>
-                        <option value="center" [pBind]="ptm('option')">center</option>
-                        <option value="right" [pBind]="ptm('option')">right</option>
-                        <option value="justify" [pBind]="ptm('option')">justify</option>
+                        <option value="center" [pBind]="ptm('option')">{{ $labels().alignCenter }}</option>
+                        <option value="right" [pBind]="ptm('option')">{{ $labels().alignRight }}</option>
+                        <option value="justify" [pBind]="ptm('option')">{{ $labels().alignJustify }}</option>
                     </select>
                 </span>
                 <span class="ql-formats" [pBind]="ptm('formats')">
@@ -123,6 +151,11 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
      * @group Props
      */
     readonly placeholder = input<string | undefined>();
+    /**
+     * Texts of the default toolbar, merged with the `editor` section of the translation and the English defaults.
+     * @group Props
+     */
+    readonly labels = input<Partial<EditorLabels> | null | undefined>();
     /**
      * Whitelist of formats to display, see [here](https://quilljs.com/docs/formats/) for available options.
      * @group Props
@@ -227,6 +260,20 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
 
     _componentStyle = inject(EditorStyle);
 
+    private readonly translation = injectTranslation();
+
+    /**
+     * Texts of the default toolbar: the labels input, then the `editor` section of the translation, then the older `aria` keys such as `aria.bold`, then English.
+     */
+    readonly $labels = injectLabels<EditorLabels>('editor', EDITOR_DEFAULT_LABELS, () => {
+        const section = (this.translation().editor ?? {}) as Partial<EditorLabels>;
+        const aria = (this.translation().aria ?? {}) as Record<string, string | undefined>;
+        // The older flat keys apply only where the section leaves a text unset, and the labels input wins over both.
+        const legacy = Object.fromEntries(EDITOR_ARIA_KEYS.filter((key) => section[key] === undefined && aria[key] !== undefined).map((key) => [key, aria[key]]));
+        const own = Object.fromEntries(Object.entries(this.labels() ?? {}).filter(([, value]) => value !== undefined));
+        return { ...legacy, ...own } as Partial<EditorLabels>;
+    });
+
     constructor() {
         super();
         this.bindHostAttrs(this.bindDirectiveInstance, () => this.ptms(['host', 'root']));
@@ -245,6 +292,15 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
         afterNextRender(() => {
             this.initQuillElements();
             this.initQuillEditor();
+        });
+        /**
+         * Quill draws its pickers once from the selects of the toolbar: write a change of the texts on them.
+         */
+        effect(() => {
+            const labels = this.$labels();
+            if (this.quill()) {
+                untracked(() => this.translateToolbarPickers(this.quillElements()?.toolbarElement, labels));
+            }
         });
     }
 
@@ -323,10 +379,41 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
     }
 
     /**
-     * Name of a default toolbar control, from the aria translation with an English fallback.
+     * Name of a default toolbar control, from the labels input, the translation and the English defaults.
      */
     ariaText(key: EditorAriaKey): string {
-        return (this.config.translation.aria as Record<string, string | undefined> | undefined)?.[key] ?? EDITOR_ARIA_DEFAULTS[key];
+        return this.$labels()[key];
+    }
+
+    /**
+     * Writes the texts on the pickers that Quill drew for the default toolbar: the name of each picker, and the shown text and name of its options.
+     */
+    private translateToolbarPickers(toolbarElement: HTMLElement | null | undefined, labels: EditorLabels): void {
+        if (!toolbarElement || this.toolbar() || this.headerTemplate() || this._headerTemplate()) {
+            return;
+        }
+        Object.entries(EDITOR_PICKERS).forEach(([format, picker]) => {
+            const container = toolbarElement.querySelector<HTMLElement>(`.ql-picker.ql-${format}`);
+            const label = container?.querySelector<HTMLElement>('.ql-picker-label');
+            if (!container || !label) {
+                return;
+            }
+            label.setAttribute('aria-label', labels[picker.name]);
+            const items = Array.from(container.querySelectorAll<HTMLElement>('.ql-picker-item'));
+            picker.options.forEach((key, index) => {
+                const item = items[index];
+                if (item) {
+                    item.setAttribute('aria-label', labels[key]);
+                    if (picker.shown) {
+                        item.setAttribute('data-label', labels[key]);
+                    }
+                }
+            });
+            const selected = container.querySelector<HTMLElement>('.ql-picker-item.ql-selected');
+            if (picker.shown && selected?.hasAttribute('data-label')) {
+                label.setAttribute('data-label', selected.getAttribute('data-label')!);
+            }
+        });
     }
 
     /**
@@ -367,6 +454,7 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
         });
         this.quill.set(quill);
         this.nameToolbarPickers(toolbarElement);
+        this.translateToolbarPickers(toolbarElement, this.$labels());
 
         const isQuill2 = dynamicQuill.version.startsWith('2');
 

@@ -251,6 +251,10 @@ export interface Translation {
      * Texts of Treemap, by key of `TreemapLabels`; missing keys fall back to English.
      */
     treemap?: TranslationSection;
+    /**
+     * Texts of Editor, by key of `EditorLabels`; missing keys fall back to English.
+     */
+    editor?: TranslationSection;
 }
 /**
  * Texts of one component in the translation: strings, lists of strings, and nested groups of strings, by key of the labels of the component.

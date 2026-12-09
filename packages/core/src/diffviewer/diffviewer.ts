@@ -22,6 +22,7 @@ import {
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import type {
     DiffHighlightToken,
     DiffHunk,
@@ -52,17 +53,16 @@ export const DIFF_VIEWER_DEFAULT_LABELS: DiffViewerLabels = {
     region: 'Changes',
     regionTitles: 'Changes between {0} and {1}',
     stats: 'Lines added: {0}, lines removed: {1}',
-    changeCountOne: '{0} change',
-    changeCount: '{0} changes',
+    changeCount: '{count, plural, one {# change} other {# changes}}',
     noChanges: 'No differences',
     previousChange: 'Previous change',
     nextChange: 'Next change',
     changePosition: 'Change {0} of {1}',
     changeSummary: '{0} added, {1} removed',
-    expandAll: 'Show {0} unchanged lines',
-    expandTop: 'Show {0} more lines at the top',
-    expandBottom: 'Show {0} more lines at the bottom',
-    expanded: '{0} lines shown',
+    expandAll: '{count, plural, one {Show # unchanged line} other {Show # unchanged lines}}',
+    expandTop: '{count, plural, one {Show # more line at the top} other {Show # more lines at the top}}',
+    expandBottom: '{count, plural, one {Show # more line at the bottom} other {Show # more lines at the bottom}}',
+    expanded: '{count, plural, one {# line shown} other {# lines shown}}',
     accept: 'Accept',
     reject: 'Reject',
     acceptAll: 'Accept all',
@@ -75,8 +75,6 @@ export const DIFF_VIEWER_DEFAULT_LABELS: DiffViewerLabels = {
     keyboardHelp: 'Press N or F7 to go to the next change, P or Shift F7 to the previous one.',
     keyboardHelpReview: 'Press N or F7 to go to the next change, P or Shift F7 to the previous one, A to accept and R to reject the current change.'
 };
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.split(`{${index}}`).join(String(value)), text);
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
@@ -338,21 +336,21 @@ const DEFAULT_VIRTUAL_HEIGHT = '36rem';
                                                 <button
                                                     type="button"
                                                     [class]="cx('gapButton', { icon: true })"
-                                                    [attr.aria-label]="formatLabel('expandTop', expandStepValue())"
-                                                    [attr.title]="formatLabel('expandTop', expandStepValue())"
+                                                    [attr.aria-label]="countMessage('expandTop', expandStepValue())"
+                                                    [attr.title]="countMessage('expandTop', expandStepValue())"
                                                     (click)="expandRegion(item.region, 'top')"
                                                     [pBind]="ptm('gapButton')"
                                                 >
                                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path [attr.d]="chevronDown" /></svg>
                                                 </button>
                                             }
-                                            <button type="button" [class]="cx('gapButton')" (click)="expandRegion(item.region, 'all')" [pBind]="ptm('gapButton')">{{ formatLabel('expandAll', item.hidden) }}</button>
+                                            <button type="button" [class]="cx('gapButton')" (click)="expandRegion(item.region, 'all')" [pBind]="ptm('gapButton')">{{ countMessage('expandAll', item.hidden) }}</button>
                                             @if (item.hidden > expandStepValue()) {
                                                 <button
                                                     type="button"
                                                     [class]="cx('gapButton', { icon: true })"
-                                                    [attr.aria-label]="formatLabel('expandBottom', expandStepValue())"
-                                                    [attr.title]="formatLabel('expandBottom', expandStepValue())"
+                                                    [attr.aria-label]="countMessage('expandBottom', expandStepValue())"
+                                                    [attr.title]="countMessage('expandBottom', expandStepValue())"
                                                     (click)="expandRegion(item.region, 'bottom')"
                                                     [pBind]="ptm('gapButton')"
                                                 >
@@ -668,7 +666,12 @@ export class DiffViewer extends BaseComponent<DiffViewerPassThrough> {
      */
     readonly currentHunk = linkedSignal<DiffResult, number>({ source: this.diff, computation: () => -1 });
 
-    readonly mergedLabels = computed<DiffViewerLabels>(() => ({ ...DIFF_VIEWER_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    readonly mergedLabels = injectLabels<DiffViewerLabels>('diffViewer', DIFF_VIEWER_DEFAULT_LABELS, this.labels);
+
+    /**
+     * Locale of the plural rules and numbers of the texts.
+     */
+    readonly textLocale = injectLocale();
 
     readonly announcement = signal('');
 
@@ -676,11 +679,16 @@ export class DiffViewer extends BaseComponent<DiffViewerPassThrough> {
 
     readonly newTitleText = computed(() => this.newTitle() || this.mergedLabels().modified);
 
-    readonly regionLabel = computed(() => this.ariaLabel() || (this.oldTitle() && this.newTitle() ? format(this.mergedLabels().regionTitles, this.oldTitle()!, this.newTitle()!) : this.mergedLabels().region));
+    readonly regionLabel = computed(() => this.ariaLabel() || (this.oldTitle() && this.newTitle() ? this.message(this.mergedLabels().regionTitles, [this.oldTitle()!, this.newTitle()!]) : this.mergedLabels().region));
 
-    readonly statsText = computed(() => format(this.mergedLabels().stats, this.stats().added, this.stats().removed));
+    readonly statsText = computed(() => this.message(this.mergedLabels().stats, [this.stats().added, this.stats().removed]));
 
-    readonly changeCountText = computed(() => format(this.stats().changes === 1 ? this.mergedLabels().changeCountOne : this.mergedLabels().changeCount, this.stats().changes));
+    readonly changeCountText = computed(() => {
+        const changes = this.stats().changes;
+        // A changeCountOne set by the application still wins for one change; the default plural message covers it otherwise.
+        const one = this.mergedLabels().changeCountOne;
+        return changes === 1 && one ? this.message(one, [changes]) : this.countMessage('changeCount', changes);
+    });
 
     readonly expandStepValue = computed(() => Math.max(1, Math.floor(this.expandStep() || 20)));
 
@@ -978,15 +986,25 @@ export class DiffViewer extends BaseComponent<DiffViewerPassThrough> {
     /******************** Template helpers ********************/
 
     labelOf(key: keyof DiffViewerLabels): string {
-        return this.mergedLabels()[key];
+        return this.mergedLabels()[key] ?? '';
     }
 
-    formatLabel(key: keyof DiffViewerLabels, ...values: (string | number)[]): string {
-        return format(this.mergedLabels()[key], ...values);
+    /**
+     * Fills the `{0}`, `{1}` placeholders of a text.
+     */
+    message(text: string | undefined, values: (string | number)[]): string {
+        return formatMessage(text, values, this.textLocale());
+    }
+
+    /**
+     * Formats a plural message with a count, read as `{count}` or `{0}`.
+     */
+    countMessage(key: keyof DiffViewerLabels, count: number): string {
+        return formatMessage(this.mergedLabels()[key], { 0: count, count }, this.textLocale());
     }
 
     hunkPosition(index: number): string {
-        return format(this.mergedLabels().changePosition, index + 1, this.hunks().length);
+        return this.message(this.mergedLabels().changePosition, [index + 1, this.hunks().length]);
     }
 
     hunkRange(hunk: DiffHunk): string {
@@ -1086,7 +1104,7 @@ export class DiffViewer extends BaseComponent<DiffViewerPassThrough> {
             return;
         }
         this.currentHunk.set(index);
-        this.announce(`${this.hunkPosition(index)}: ${format(this.mergedLabels().changeSummary, hunk.added, hunk.removed)}`);
+        this.announce(`${this.hunkPosition(index)}: ${this.message(this.mergedLabels().changeSummary, [hunk.added, hunk.removed])}`);
         const items = this.items();
         const itemIndex = items.findIndex((item) => (item.kind === 'hunk' ? item.hunk.index === index : item.kind === 'line' && item.row.first && item.row.hunk === index));
         const viewport = this.viewport()?.nativeElement;
@@ -1129,7 +1147,7 @@ export class DiffViewer extends BaseComponent<DiffViewerPassThrough> {
         const current = next.get(region) ?? { top: 0, bottom: 0 };
         next.set(region, part === 'bottom' ? { ...current, bottom: current.bottom + count } : { ...current, top: current.top + count });
         this.expansions.set(next);
-        this.announce(format(this.mergedLabels().expanded, count));
+        this.announce(this.countMessage('expanded', count));
         if (part === 'all') {
             this.viewport()?.nativeElement.focus({ preventScroll: true });
         }
@@ -1231,7 +1249,7 @@ export class DiffViewer extends BaseComponent<DiffViewerPassThrough> {
         this.decisions.set(next);
         this.currentHunk.set(index);
         const result = this.result();
-        this.announce(format(this.mergedLabels()[decision === 'accepted' ? 'hunkAccepted' : 'hunkRejected'], index + 1));
+        this.announce(this.message(this.mergedLabels()[decision === 'accepted' ? 'hunkAccepted' : 'hunkRejected'], [index + 1]));
         (decision === 'accepted' ? this.hunkAccept : this.hunkReject).emit({ index, hunk, result });
         this.resultChange.emit(result);
     }

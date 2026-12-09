@@ -17,7 +17,7 @@ import { Component } from '@angular/core';
             <p>
                 The result is announced by a polite live region, "Copied" or "Copy failed", without moving the focus: the button keeps it, even when the fallback has to select a hidden text area to copy. During the feedback, the visible text and the
                 name of an icon only button become the result too. The <i>pCopyToClipboard</i> directive announces through the live announcer of the Angular CDK, and gives the <i>button</i> role and a place in the tab order to an element that has
-                none, such as a code sample; give it an <i>aria-label</i> that starts with its visible text, or with "Copy" followed by it. The texts are translated with <i>labels</i> or the <i>aria</i> translation.
+                none, such as a code sample; give it an <i>aria-label</i> that starts with its visible text, or with "Copy" followed by it. The texts are translated with <i>labels</i> or the <i>copyButton</i> section of the translation.
             </p>
             <p>The check and cross icons of text and outlined buttons are green and red with a 3:1 contrast or more in both color schemes, never the only sign of the result; their animation is disabled when the user prefers reduced motion.</p>
         </app-docsectiontext>

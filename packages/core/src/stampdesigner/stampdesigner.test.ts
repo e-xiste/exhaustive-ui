@@ -2,6 +2,7 @@ import { Component, provideZonelessChangeDetection, signal } from '@angular/core
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { StampConfig, StampDesignerChangeEvent, StampDesignerExportEvent } from '@exhaustive-ui/core/types/stampdesigner';
 import { Stamp } from './stamp';
 import { StampDesigner } from './stampdesigner';
@@ -382,6 +383,23 @@ describe('Stamp', () => {
         expect(host.getAttribute('aria-label')).toBe('Tampon: ACME SAS, PAID, PARIS');
     });
 
+    it('should read the stampDesigner section of the translation and follow setTranslation', async () => {
+        const config = TestBed.inject(Exhaustive);
+        config.setTranslation({ stampDesigner: { stamp: 'Tampon', stampName: '{0} : {1}' } });
+        await render();
+        expect(host.getAttribute('aria-label')).toBe('Tampon : ACME SAS, PAID, PARIS');
+        config.setTranslation({ stampDesigner: { stamp: 'Stempel' } });
+        await render();
+        expect(host.getAttribute('aria-label')).toBe('Stempel : ACME SAS, PAID, PARIS');
+        fixture.componentRef.setInput('labels', { stamp: 'Sello', stampName: '{0} - {1}' });
+        await render();
+        expect(host.getAttribute('aria-label')).toBe('Sello - ACME SAS, PAID, PARIS');
+        fixture.componentRef.setInput('value', {});
+        config.setTranslation({ stampDesigner: { emptyStamp: 'Tampon vide' } });
+        await render();
+        expect(host.getAttribute('aria-label')).toBe('Tampon vide');
+    });
+
     it('should use the ink color, the opacity, the rotation and the texture', async () => {
         fixture.componentRef.setInput('value', { ...COMPANY, color: '#00ff00', opacity: 0.5, rotation: -5, texture: true, textureSeed: 3 });
         await render();
@@ -515,6 +533,35 @@ describe('StampDesigner', () => {
             expect(host.getAttribute('aria-label')).toBeNull();
             expect(inputLabelled('Texte du haut')).not.toBeNull();
             expect(host.querySelector('[data-p-add-line]')!.textContent).toContain('Ajouter une ligne');
+        });
+
+        it('should read the stampDesigner section of the translation and follow setTranslation', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ stampDesigner: { designer: 'Éditeur de tampon', topText: 'Texte du haut', emptyStamp: 'Tampon vide' } });
+            await render();
+            expect(host.getAttribute('aria-label')).toBe('Éditeur de tampon');
+            expect(inputLabelled('Texte du haut')).not.toBeNull();
+            expect(stampLabel()).toBe('Tampon vide');
+
+            config.setTranslation({ stampDesigner: { designer: 'Stempel-Editor', addLine: 'Zeile hinzufügen' } });
+            await render();
+            expect(host.getAttribute('aria-label')).toBe('Stempel-Editor');
+            expect(host.querySelector('[data-p-add-line]')!.textContent).toContain('Zeile hinzufügen');
+        });
+
+        it('should prefer the labels input to the stampDesigner section', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ stampDesigner: { designer: 'Éditeur de tampon', topText: 'Texte du haut' } });
+            fixture.componentRef.setInput('labels', { designer: 'Mon éditeur', topText: undefined });
+            await render();
+            expect(host.getAttribute('aria-label')).toBe('Mon éditeur');
+            expect(inputLabelled('Texte du haut')).not.toBeNull();
+        });
+
+        it('should translate the font names', async () => {
+            expect(component.fontOptions().map((option) => option.label)).toEqual(['Sans serif', 'Serif', 'Typewriter', 'Wide', 'Condensed', 'Slab']);
+            fixture.componentRef.setInput('labels', { fontSans: 'Sans empattement', fontSerif: 'Avec empattement', fontMono: 'Machine à écrire', fontRounded: 'Large', fontCondensed: 'Étroite', fontSlab: 'Égyptienne' });
+            await render();
+            expect(component.fontOptions().map((option) => option.label)).toEqual(['Sans empattement', 'Avec empattement', 'Machine à écrire', 'Large', 'Étroite', 'Égyptienne']);
         });
     });
 

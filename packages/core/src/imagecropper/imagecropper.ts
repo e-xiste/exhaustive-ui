@@ -3,6 +3,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, content
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { ExclamationTriangleIcon, SpinnerIcon } from '@exhaustive-ui/core/icons';
 import type {
     ImageCropperCrop,
@@ -33,8 +34,8 @@ export const IMAGECROPPER_DEFAULT_LABELS: ImageCropperLabels = {
     resizeInstructions: 'Alt with an arrow key resizes the crop area.',
     position: 'Crop area at {0}% from the left and {1}% from the top',
     zoom: 'Zoom {0}%',
-    rotation: 'Rotation {0} degrees',
-    size: 'Crop area {0} by {1} pixels',
+    rotation: 'Rotation {count, plural, one {# degree} other {# degrees}}',
+    size: 'Crop area {width} by {height, plural, one {# pixel} other {# pixels}}',
     loading: 'Loading the image',
     error: 'The image could not be loaded',
     empty: 'No image'
@@ -500,7 +501,13 @@ export class ImageCropper extends BaseComponent<ImageCropperPassThrough> {
 
     readonly gridLines = ['v1', 'v2', 'h1', 'h2'];
 
-    readonly mergedLabels = computed<ImageCropperLabels>(() => ({ ...IMAGECROPPER_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * Texts of the component: the labels input, then the `imageCropper` section of the translation, then English.
+     */
+    readonly mergedLabels = injectLabels<ImageCropperLabels>('imageCropper', IMAGECROPPER_DEFAULT_LABELS, this.labels);
+
+    /** Locale of the plural rules of the announcements. */
+    private readonly locale = injectLocale();
 
     readonly isFree = computed(() => {
         const ratio = this.aspectRatio();
@@ -1081,7 +1088,10 @@ export class ImageCropper extends BaseComponent<ImageCropperPassThrough> {
                 default:
                     return;
             }
-            message = event.key === '[' || event.key === ']' || event.key === '{' || event.key === '}' ? format(this.labelOf('rotation'), this.rotation()) : format(this.labelOf('zoom'), Math.round(this.effectiveZoom() * 100));
+            message =
+                event.key === '[' || event.key === ']' || event.key === '{' || event.key === '}'
+                    ? formatMessage(this.labelOf('rotation'), { 0: this.rotation(), count: this.rotation() }, this.locale())
+                    : format(this.labelOf('zoom'), Math.round(this.effectiveZoom() * 100));
         }
         event.preventDefault();
         this.animating.set(true);
@@ -1096,7 +1106,12 @@ export class ImageCropper extends BaseComponent<ImageCropperPassThrough> {
 
     private sizeMessage() {
         const area = this.area();
-        return area ? format(this.labelOf('size'), Math.round(area.crop.width), Math.round(area.crop.height)) : '';
+        if (!area) {
+            return '';
+        }
+        const width = Math.round(area.crop.width);
+        const height = Math.round(area.crop.height);
+        return formatMessage(this.labelOf('size'), { 0: width, 1: height, width, height }, this.locale());
     }
 
     private announce(message: string) {

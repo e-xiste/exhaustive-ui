@@ -280,7 +280,7 @@ export interface PdfViewerSearchEvent {
 }
 
 /**
- * Texts of PdfViewer, replaceable with the labels input. `{0}` and `{1}` are replaced by values.
+ * Texts of PdfViewer, replaceable with the labels input or the `pdfViewer` section of the translation. `{0}` and `{1}` are replaced by values.
  * @group Interface
  */
 export interface PdfViewerLabels {
@@ -373,7 +373,7 @@ export interface PdfViewerLabels {
      */
     noMatches: string;
     /**
-     * Announced when the search ends, `{0}` is the number of matches.
+     * Announced when the search ends. `{count}` (or `{0}`) is the number of matches, usually in an ICU plural such as `{count, plural, one {# match} other {# matches}}`.
      */
     matchesAnnouncement: string;
     /**
@@ -393,7 +393,7 @@ export interface PdfViewerLabels {
      */
     loading: string;
     /**
-     * Announced when the document is shown, `{0}` is the number of pages.
+     * Announced when the document is shown. `{count}` (or `{0}`) is the number of pages, usually in an ICU plural such as `{count, plural, one {# page} other {# pages}}`.
      */
     loaded: string;
     /**

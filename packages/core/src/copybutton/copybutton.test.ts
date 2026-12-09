@@ -532,6 +532,44 @@ describe('CopyButton', () => {
             await click();
             expect(label()!.textContent!.trim()).toBe('Fehler');
         });
+
+        it('reads the copyButton section of the translation and follows setTranslation', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ copyButton: { copy: 'Copier', copied: 'Copié', failed: 'Échec' } });
+            await fixture.whenStable();
+            expect(label()!.textContent!.trim()).toBe('Copier');
+
+            config.setTranslation({ copyButton: { copy: 'Kopieren' } });
+            await fixture.whenStable();
+            expect(label()!.textContent!.trim()).toBe('Kopieren');
+
+            await click();
+            expect(label()!.textContent!.trim()).toBe('Copié');
+            expect(liveRegion().textContent!.trim()).toBe('Copié');
+        });
+
+        it('prefers the copyButton section to the older aria keys, and the labels input to both', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ aria: { ...config.translation.aria, copy: 'Aria copy', copied: 'Aria copied' }, copyButton: { copy: 'Section copy' } });
+            await fixture.whenStable();
+            expect(label()!.textContent!.trim()).toBe('Section copy');
+
+            fixture.componentRef.setInput('labels', { copy: 'Own copy', copied: undefined });
+            await fixture.whenStable();
+            expect(label()!.textContent!.trim()).toBe('Own copy');
+
+            await click();
+            expect(label()!.textContent!.trim()).toBe('Aria copied');
+        });
+
+        it('lets the failed text be overridden', async () => {
+            fixture.componentRef.setInput('labels', { failed: 'Raté' });
+            clipboard.writeText.mockImplementation(() => Promise.reject(new Error('denied')));
+            vi.spyOn(document, 'execCommand').mockReturnValue(false);
+            await click();
+            expect(label()!.textContent!.trim()).toBe('Raté');
+            expect(liveRegion().textContent!.trim()).toBe('Raté');
+        });
     });
 
     describe('Tooltip', () => {
