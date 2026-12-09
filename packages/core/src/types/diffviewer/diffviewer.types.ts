@@ -139,11 +139,12 @@ export interface DiffViewerLabels {
      */
     stats: string;
     /**
-     * Number of changes when there is one. {0} number.
+     * Number of changes when there is one. {0} number. Used only when set: `changeCount` handles the plural on its own.
+     * @deprecated Use the plural forms of `changeCount`.
      */
-    changeCountOne: string;
+    changeCountOne?: string;
     /**
-     * Number of changes. {0} number.
+     * Number of changes, an ICU plural message such as `{count, plural, one {# change} other {# changes}}`. `{count}` and `{0}` are the number.
      */
     changeCount: string;
     /**
@@ -167,19 +168,19 @@ export interface DiffViewerLabels {
      */
     changeSummary: string;
     /**
-     * Visible text of the button that shows all the collapsed lines of a region. {0} number of lines.
+     * Visible text of the button that shows all the collapsed lines of a region. An ICU plural message: `{count}` and `{0}` are the number of lines.
      */
     expandAll: string;
     /**
-     * Accessible name of the button that shows the first collapsed lines of a region. {0} number of lines.
+     * Accessible name of the button that shows the first collapsed lines of a region. An ICU plural message: `{count}` and `{0}` are the number of lines.
      */
     expandTop: string;
     /**
-     * Accessible name of the button that shows the last collapsed lines of a region. {0} number of lines.
+     * Accessible name of the button that shows the last collapsed lines of a region. An ICU plural message: `{count}` and `{0}` are the number of lines.
      */
     expandBottom: string;
     /**
-     * Announced when collapsed lines are shown. {0} number of lines.
+     * Announced when collapsed lines are shown. An ICU plural message: `{count}` and `{0}` are the number of lines.
      */
     expanded: string;
     /**
