@@ -50,6 +50,9 @@ export interface Translation {
     passwordPrompt?: string;
     emptyMessage?: string;
     emptyFilterMessage?: string;
+    /**
+     * Label of the basic FileUpload when several files are chosen. `{0}` is the number of files.
+     */
     fileChosenMessage?: string;
     noFileChosenMessage?: string;
     pending?: string;
@@ -70,7 +73,13 @@ export interface Translation {
     nextSecond?: string;
     am?: string;
     pm?: string;
+    /**
+     * Text announced when search or filter results are shown, such as in AutoComplete, CascadeSelect, Listbox and Mention. `{0}` is the number of results.
+     */
     searchMessage?: string;
+    /**
+     * Text announced, or shown by MultiSelect, for the selected items. `{0}` and `{count}` are their number; ICU plurals such as `{count, plural, one {# item selected} other {# items selected}}` are supported.
+     */
     selectionMessage?: string;
     emptySelectionMessage?: string;
     emptySearchMessage?: string;
@@ -100,9 +109,9 @@ export interface Translation {
      */
     formRenderer?: FormRendererTranslation;
     /**
-     * Texts of FormBuilder; missing keys fall back to English.
+     * Texts of FormBuilder, by key of `FormBuilderLabels`, with the labels of the field types in the nested `types` group; missing keys fall back to English.
      */
-    formBuilder?: { [key: string]: string };
+    formBuilder?: TranslationSection;
     /**
      * Texts of CookieConsent, by key of `CookieConsentLabels` (title, message, acceptAll, rejectAll...); missing keys fall back to English.
      */

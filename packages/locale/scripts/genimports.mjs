@@ -408,7 +408,14 @@ function createJsonType(json, indent = 0) {
         }
         properties.sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0));
         const indentString = '  '.repeat(indent);
-        const entries = properties.flatMap((p) => [`${indentString}  /**`, `${indentString}   * The localized value for the message key \`${p.name}\`.`, `${indentString}   */`, `${indentString}  ${p.name}: ${p.type},`]).join('\n');
+        const entries = properties
+            .flatMap((p) => [
+                `${indentString}  /**`,
+                `${indentString}   * The localized value for the message key \`${p.name}\`.`,
+                `${indentString}   */`,
+                `${indentString}  ${/^[A-Za-z_$][\w$]*$/.test(p.name) ? p.name : JSON.stringify(p.name)}: ${p.type},`
+            ])
+            .join('\n');
         return `{\n${entries}\n${indentString}}`;
     }
 

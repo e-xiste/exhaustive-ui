@@ -4,6 +4,7 @@ import { FilterLocaleDoc } from '@/doc/configuration/filterlocale-doc';
 import { FilterModeDoc } from '@/doc/configuration/filtermode-doc';
 import { InputVariantDoc } from '@/doc/configuration/inputvariant-doc';
 import { ApiDoc } from '@/doc/configuration/locale/apidoc';
+import { CoverageDoc } from '@/doc/configuration/locale/coveragedoc';
 import { RepositoryDoc } from '@/doc/configuration/locale/repositorydoc';
 import { RuntimeDoc } from '@/doc/configuration/locale/runtimedoc';
 import { TranslationDoc } from '@/doc/configuration/locale/translationdoc';
@@ -97,6 +98,11 @@ export class ConfigurationDemo {
                     id: 'repository',
                     label: 'Repository',
                     component: RepositoryDoc
+                },
+                {
+                    id: 'coverage',
+                    label: 'Coverage',
+                    component: CoverageDoc
                 },
                 {
                     id: 'api',
