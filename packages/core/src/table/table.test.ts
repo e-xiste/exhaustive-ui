@@ -5101,3 +5101,47 @@ describe('Table date filters and time zones', () => {
         expect(ids(new Date(2026, 11, 10), 'dateIs')).toEqual(expected);
     });
 });
+
+describe('Table - locale (i18n)', () => {
+    async function createTable(locale: string, value: any[], inputs: Record<string, unknown> = {}, filterIgnoreAccents = false) {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideExhaustive({ locale, filterIgnoreAccents })] });
+        const fixture = TestBed.createComponent(Table);
+        fixture.componentRef.setInput('value', value);
+        Object.entries(inputs).forEach(([name, input]) => fixture.componentRef.setInput(name, input));
+        await fixture.whenStable();
+        return fixture.componentInstance;
+    }
+
+    function sortBy(table: Table, field: string, order = 1) {
+        table._sortField.set(field);
+        table._sortOrder.set(order);
+        table.sortSingle();
+        return table._value().map((row: any) => row[field]);
+    }
+
+    it('sorts é between e and f in French, the empty values first as before', async () => {
+        const table = await createTable('fr', [{ name: 'fin' }, { name: 'élan' }, { name: null }, { name: 'eau' }]);
+        expect(sortBy(table, 'name')).toEqual([null, 'eau', 'élan', 'fin']);
+        expect(sortBy(table, 'name', -1)).toEqual(['fin', 'élan', 'eau', null]);
+    });
+
+    it('sorts ä after z with the Swedish filterLocale, and numbers in texts by value', async () => {
+        const table = await createTable('fr', [{ name: 'ä' }, { name: 'z' }, { name: 'a' }, { name: 'item 10' }, { name: 'item 2' }], { filterLocale: 'sv' });
+        expect(sortBy(table, 'name')).toEqual(['a', 'item 2', 'item 10', 'z', 'ä']);
+    });
+
+    it('finds every accent in the global filter when filterIgnoreAccents is set', async () => {
+        const rows = [{ name: 'élan' }, { name: 'Tiếng Việt' }, { name: 'fin' }];
+        const filtered = async (ignoreAccents: boolean, query: string) => {
+            TestBed.resetTestingModule();
+            const table = await createTable('fr', rows, { globalFilterFields: ['name'], filterDelay: 0 }, ignoreAccents);
+            table.filterGlobal(query, 'contains');
+            table._filter();
+            return table.processedData().map((row: any) => row.name);
+        };
+        // the historical folding knows the Latin-1 accents only
+        expect(await filtered(false, 'ela')).toEqual(['élan']);
+        expect(await filtered(false, 'viet')).toEqual([]);
+        expect(await filtered(true, 'viet')).toEqual(['Tiếng Việt']);
+    });
+});

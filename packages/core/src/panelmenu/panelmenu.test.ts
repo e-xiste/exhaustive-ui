@@ -2099,3 +2099,32 @@ describe('PanelMenu item tooltip of an expanded group (optimus-ui#827)', () => {
         document.querySelectorAll('.p-tooltip').forEach((el) => el.remove());
     });
 });
+
+describe('PanelMenuList - locale (i18n)', () => {
+    function create(locale: string, filterIgnoreAccents = false) {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideNoopAnimations(), provideExhaustive({ locale, filterIgnoreAccents })] });
+        const fixture = TestBed.createComponent(PanelMenu);
+        fixture.componentRef.setInput('model', [{ label: 'Fichier', expanded: true, items: [{ label: 'Nouveau' }] }]);
+        fixture.detectChanges();
+        return fixture.debugElement.query(By.directive(PanelMenuList)).componentInstance as PanelMenuList;
+    }
+
+    const typed = (menu: PanelMenuList, search: string, label: string) => {
+        menu.searchValue.set(search);
+        return menu.isItemMatched({ item: { label } });
+    };
+
+    it('matches the typed letters with the Turkish dotted and dotless i', () => {
+        const menu = create('tr');
+        expect(typed(menu, 'ı', 'Irmak')).toBe(true);
+        expect(typed(menu, 'i', 'Irmak')).toBe(false);
+        expect(typed(menu, 'iz', 'İzmir')).toBe(true);
+    });
+
+    it('ignores accents in French only with filterIgnoreAccents', () => {
+        expect(typed(create('fr'), 'e', 'Éditer')).toBe(false);
+        expect(typed(create('fr'), 'é', 'Éditer')).toBe(true);
+        expect(typed(create('fr', true), 'e', 'Éditer')).toBe(true);
+    });
+});

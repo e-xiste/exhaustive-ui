@@ -2,7 +2,7 @@ import { Component, provideZonelessChangeDetection, signal, viewChild } from '@a
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { fakeAIAssistAdapter } from '@exhaustive-ui/core/aiassist';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import type { AIAssistAdapter, AIAssistInlineRequest, AIAssistRequest } from '@exhaustive-ui/core/types/aiassist';
 import type { InlineAIAssistAction } from '@exhaustive-ui/core/types/inlineaiassist';
 import { Observable } from 'rxjs';
@@ -517,5 +517,35 @@ describe('InlineAIAssist', () => {
             expect(f.nativeElement.classList).not.toContain('p-inlineaiassist');
             f.destroy();
         });
+    });
+});
+
+describe('InlineAIAssist - locale (i18n)', () => {
+    const actions = [
+        { id: 'summary', label: 'Résumer', instructions: 'Summarize the text.' },
+        { id: 'translate', label: 'Traduire', instructions: 'Translate the text.', keywords: ['langue étrangère'] }
+    ];
+
+    async function actionIds(filterIgnoreAccents: boolean, query: string) {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideExhaustive({ locale: 'fr', filterIgnoreAccents })] });
+        const f = TestBed.createComponent(InlineAIAssist);
+        f.componentRef.setInput('button', false);
+        f.componentRef.setInput('actions', actions);
+        await f.whenStable();
+        f.componentInstance.query.set(query);
+        const ids = f.componentInstance
+            .options()
+            .filter((option) => option.action)
+            .map((option) => option.action!.id);
+        f.destroy();
+        return ids;
+    }
+
+    it('filters the actions without case, accents counting unless filterIgnoreAccents is set', async () => {
+        expect(await actionIds(false, 'RÉSU')).toEqual(['summary']);
+        expect(await actionIds(false, 'resu')).toEqual([]);
+        expect(await actionIds(true, 'resu')).toEqual(['summary']);
+        expect(await actionIds(true, 'etrang')).toEqual(['translate']);
     });
 });

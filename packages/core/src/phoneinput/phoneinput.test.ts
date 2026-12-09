@@ -2,7 +2,7 @@ import { Component, provideZonelessChangeDetection, signal } from '@angular/core
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField, required } from '@angular/forms/signals';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import { FloatLabel } from '@exhaustive-ui/core/floatlabel';
 import { PhoneInput } from './phoneinput';
 import {
@@ -831,5 +831,27 @@ describe('PhoneInput', () => {
             expect(el.querySelector('.p-select.p-inputwrapper-filled')).toBeTruthy();
             f.nativeElement.remove();
         });
+    });
+});
+
+describe('PhoneInput - locale (i18n)', () => {
+    it('orders the countries with the locale of provideExhaustive, not the lang of the document', async () => {
+        const lang = document.documentElement.lang;
+        document.documentElement.lang = 'de';
+        try {
+            TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideExhaustive({ locale: 'sv' })] });
+            const fixture = TestBed.createComponent(PhoneInput);
+            fixture.componentRef.setInput('onlyCountries', ['AT', 'NO', 'ZA']);
+            await fixture.whenStable();
+            // Swedish: Norge, Sydafrika, Österrike (ö sorts after z)
+            expect(fixture.componentInstance.countries().map((country) => country.code)).toEqual(['NO', 'ZA', 'AT']);
+            expect(fixture.componentInstance.countries()[2].name).toBe('Österrike');
+            // the own locale wins: German, Norwegen, Österreich, Südafrika
+            fixture.componentRef.setInput('locale', 'de');
+            await fixture.whenStable();
+            expect(fixture.componentInstance.countries().map((country) => country.code)).toEqual(['NO', 'AT', 'ZA']);
+        } finally {
+            document.documentElement.lang = lang;
+        }
     });
 });

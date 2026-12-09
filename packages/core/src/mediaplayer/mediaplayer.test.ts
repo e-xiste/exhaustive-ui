@@ -1,6 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import type { MediaPlayerChapter, MediaPlayerControlsTemplateContext, MediaPlayerTrack } from '@exhaustive-ui/core/types/mediaplayer';
 import { MediaPlayer } from './mediaplayer';
 import { bufferedEnd, chapterAt, cueToText, formatClock, formatText, normalizeChapters, spokenTime } from './mediaplayer.utils';
@@ -991,5 +991,37 @@ describe('MediaPlayer', () => {
             expect(host.querySelector('[role="slider"]')).not.toBeNull();
             expect(host.querySelector('.p-hidden-accessible[aria-live="polite"]')).not.toBeNull();
         });
+    });
+});
+
+describe('MediaPlayer - locale (i18n)', () => {
+    async function focusedAfterTyping(locale: string, filterIgnoreAccents: boolean, labels: string[], typed: string) {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideExhaustive({ locale, filterIgnoreAccents })] });
+        const fixture = TestBed.createComponent(MediaPlayer);
+        await fixture.whenStable();
+        const menu = document.createElement('ul');
+        labels.forEach((label) => {
+            const item = document.createElement('li');
+            item.setAttribute('role', 'menuitemradio');
+            item.tabIndex = -1;
+            item.textContent = label;
+            menu.appendChild(item);
+        });
+        document.body.appendChild(menu);
+        (menu.firstElementChild as HTMLElement).focus();
+        const event = new KeyboardEvent('keydown', { key: typed, cancelable: true });
+        Object.defineProperty(event, 'currentTarget', { value: menu });
+        fixture.componentInstance.onMenuKeydown(event, 'speed');
+        const text = (document.activeElement as HTMLElement).textContent;
+        menu.remove();
+        fixture.destroy();
+        return text;
+    }
+
+    it('moves to the next item starting with the typed letter, with the case rules of the locale', async () => {
+        expect(await focusedAfterTyping('fr', false, ['Normal', 'Écran', 'eau'], 'e')).toBe('eau');
+        expect(await focusedAfterTyping('fr', true, ['Normal', 'Écran', 'eau'], 'e')).toBe('Écran');
+        expect(await focusedAfterTyping('tr', false, ['Normal', 'Irmak', 'ılık'], 'ı')).toBe('Irmak');
     });
 });

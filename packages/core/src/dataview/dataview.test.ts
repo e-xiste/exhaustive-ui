@@ -1923,3 +1923,25 @@ describe('DataView translation', () => {
         expect(report()).toBe('Page 1 sur 2');
     });
 });
+
+describe('DataView - locale (i18n)', () => {
+    async function sorted(locale: string, value: any[], inputs: Record<string, unknown> = {}) {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideExhaustive({ locale })] });
+        const fixture = TestBed.createComponent(DataView);
+        fixture.componentRef.setInput('value', value);
+        Object.entries(inputs).forEach(([name, input]) => fixture.componentRef.setInput(name, input));
+        fixture.componentRef.setInput('sortField', 'name');
+        fixture.componentRef.setInput('sortOrder', 1);
+        await fixture.whenStable();
+        fixture.componentInstance.sort();
+        return value.map((item) => item.name);
+    }
+
+    it('sorts é between e and f in French, the empty values first as before', async () => {
+        expect(await sorted('fr', [{ name: 'fin' }, { name: 'élan' }, { name: null }, { name: 'eau' }])).toEqual([null, 'eau', 'élan', 'fin']);
+    });
+
+    it('sorts ä after z with the Swedish filterLocale, and numbers in texts by value', async () => {
+        expect(await sorted('fr', [{ name: 'ä' }, { name: 'z' }, { name: 'a' }, { name: 'item 10' }, { name: 'item 2' }], { filterLocale: 'sv' })).toEqual(['a', 'item 2', 'item 10', 'z', 'ä']);
+    });
+});

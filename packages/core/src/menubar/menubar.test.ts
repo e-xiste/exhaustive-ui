@@ -7,7 +7,7 @@ import { MenuItem, SharedModule } from '@exhaustive-ui/core/api';
 import { Menubar, MenubarSub } from './menubar';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 @Component({
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
@@ -1999,5 +1999,34 @@ describe('Menubar translation', () => {
         await fixture.whenStable();
 
         expect(fixture.nativeElement.querySelector('[aria-label="Menu principal"]')).toBeTruthy();
+    });
+});
+
+describe('Menubar - locale (i18n)', () => {
+    function create(locale: string, filterIgnoreAccents = false) {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideNoopAnimations(), provideExhaustive({ locale, filterIgnoreAccents })] });
+        const fixture = TestBed.createComponent(Menubar);
+        fixture.componentRef.setInput('model', []);
+        fixture.detectChanges();
+        return fixture.componentInstance;
+    }
+
+    const typed = (menu: Menubar, search: string, label: string) => {
+        menu.searchValue.set(search);
+        return menu.isItemMatched({ item: { label } });
+    };
+
+    it('matches the typed letters with the Turkish dotted and dotless i', () => {
+        const menu = create('tr');
+        expect(typed(menu, 'ı', 'Irmak')).toBe(true);
+        expect(typed(menu, 'i', 'Irmak')).toBe(false);
+        expect(typed(menu, 'iz', 'İzmir')).toBe(true);
+    });
+
+    it('ignores accents in French only with filterIgnoreAccents', () => {
+        expect(typed(create('fr'), 'e', 'Éditer')).toBe(false);
+        expect(typed(create('fr'), 'é', 'Éditer')).toBe(true);
+        expect(typed(create('fr', true), 'e', 'Éditer')).toBe(true);
     });
 });
