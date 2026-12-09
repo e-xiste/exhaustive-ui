@@ -239,6 +239,10 @@ export class XlsxBlobDemo {
 
 p-table has an exportExcel(options) method built on this utility: it exports the visible and exportable columns, with the filters, the sort order and exportFunction applied, to a file named after exportFilename . See Table, Export to Excel .
 
+## Dates and Time Zones
+
+Excel dates have no time zone: a cell holds a date and a time of day. Pass the application's DateAdapter as dateAdapter to write the date and time of its display zone; the cells can then also hold the adapter's values, such as a Luxon DateTime . With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , 2026-12-09T23:00:00Z is written as December 10, 2026 00:00. Without it, the dates are written with the clock of the device. Table.exportExcel passes the adapter of the application.
+
 ## Security
 
 The workbook never contains a formula. A text that starts like one, with = , + , - , @ , a tab or a carriage return, is written as text and marked as such, like the leading apostrophe of Excel: data typed by users, such as =HYPERLINK(...) , is displayed and never run, even when the cell is edited. The text is escaped for XML and loses the control characters XML cannot hold; a text longer than the 32,767 characters of a cell is cut. Every part of the file is generated in the browser: no data is sent anywhere and no script or macro is included.

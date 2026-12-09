@@ -470,6 +470,10 @@ export class StampdesignerSignalformsDemo {
 }
 ```
 
+## Dates and Time Zones
+
+The date of the stamp is a calendar day, formatted with the dateFormat patterns of the stamp. A yyyy-MM-dd text has no time zone and is stamped as it is; a date with a time (a Date , an ISO instant or a value of the DateAdapter ) is stamped with its day in the adapter's display zone, and today and the picked days are read in that zone too. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a date of 2026-12-09T23:00:00Z is stamped 10/12/2026; a picked day is written as 2026-12-10 .
+
 ## Accessibility
 
 Screen Reader p-stamp is an image named with its texts in reading order, "Stamp: ACME SAS, PAID, on 02/12/2026, ACCOUNTS", or by ariaLabel ; the SVG inside is hidden. A stamp that only decorates a page takes decorative , which hides it from assistive technologies. The designer is a group named "Stamp designer", or by ariaLabel or ariaLabelledBy , made of fieldsets with a legend. Every field has a visible label: the text fields and lists through for , the select buttons, sliders and ink colors through aria-labelledby . The ink colors follow the radio group pattern, each named by its color. Every centre line is labelled "Line 1", "Line 2"..., and its buttons "Move line 2 up", "Move line 2 down" and "Remove line 2"; a polite live region announces the lines added, removed and moved, the template applied and the file downloaded, and the focus stays on the moved line. The preview is the p-stamp image, whose name follows the texts. Every text can be translated with labels , or for the whole application with the stampDesigner section of the translation given to provideExhaustive or setTranslation , which Stamp reads too.

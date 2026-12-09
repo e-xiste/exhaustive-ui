@@ -383,6 +383,10 @@ export class JsonviewerThemingDemo {
 }
 ```
 
+## Dates and Time Zones
+
+By default, a Date (or a value of the DateAdapter , such as a Luxon DateTime ) is shown as its ISO 8601 instant in UTC, and texts stay texts. Set dateFormat to Intl.DateTimeFormat options to format the dates in the locale and the adapter's display zone; the ISO 8601 texts are then shown as dates too. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , "2026-12-09T23:00:00Z" shows as Dec 10, 2026, 12:00 AM.
+
 ## Accessibility
 
 Screen Reader The value is shown with the tree view pattern : an element with the tree role, labelled by the tree label, ariaLabel or ariaLabelledBy , and a treeitem for each visible node, with aria-level , aria-posinset and aria-setsize , and aria-expanded on the objects, arrays and groups that can open. Each node is named by its key and its value, such as email: "ada@example.com" , or the size of an object or an array, and aria-keyshortcuts tells the copy shortcuts. The tree is a single tab stop: the focused node has tabindex="0" and the others -1 . The copy and show more buttons stay out of the tab sequence, reached with the mouse, a screen reader or the keyboard shortcuts, and have their own accessible name. A polite live region announces the copies, a failed copy, and the number of matches once the search text settles. The search input is labelled by its placeholder, controls the tree with aria-controls and is described by the number of matches. Every text comes from the labels input: the tree name, the search filter , matchCount , matchesAnnouncement and noMatches (the emptySearchMessage of the translation configuration by default), the copyValue and copyPath names, the announcements, the summaries keys and items , which are ICU plural messages, the range of a group and the parse error texts. For the whole application, set them in the jsonViewer section of the translation given to provideExhaustive or setTranslation .

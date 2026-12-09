@@ -270,6 +270,10 @@ export class SmartpastebuttonSignalformsDemo {
 }
 ```
 
+## Dates and Time Zones
+
+The model answers the calendar day of a date, such as 2026-12-10 , and gets the date of today in the display zone of the DateAdapter . A field that holds a text, or a native date input, receives that day as yyyy-MM-dd ; any other date field receives midnight of that day in the display zone, as the adapter serializes it. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , December 10 is written as 2026-12-09T23:00:00.000Z and shown as 12/10/2026 in the preview.
+
 ## Accessibility
 
 Screen Reader SmartPasteButton is a native button named by its text, "Smart paste", which becomes its aria-label with iconOnly ; its icon is hidden from assistive technologies. While the form is filled, the button reads "Stop" and the component is aria-busy . A polite live region then announces the result, such as "4 fields filled: Full name, Company, Email, Phone", or the error, which is also shown next to the button with a retry button. The paste dialog and the preview dialog are native modal dialogs, named by their title and described by their instructions; the focus moves into them and returns to the button when they close. In the preview, each value is a checkbox labelled by the name of the field and the value, with the value it replaces. The fields that were filled are marked with a data-p-smart-pasted attribute, highlighted until they are edited. The texts are translated with labels , or for the whole application with the smartPasteButton section of the translation, such as provideExhaustive({ translation: { smartPasteButton: { label: 'Collage intelligent' } } }) ; filled is an ICU plural message of count and fields . The smartPaste and smartPasteFilled keys of the aria translation still apply when the section does not set them.

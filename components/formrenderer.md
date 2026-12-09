@@ -420,6 +420,10 @@ export class FormrendererFormsDemo {
 }
 ```
 
+## Dates and Time Zones
+
+The date , daterange and time fields read their values, defaults, minimum and maximum through the DateAdapter of the application, and the form value holds what the adapter serializes. With provideLuxonDateAdapter({ zone: 'Europe/Paris' }) , a value of 2026-12-09T23:00:00Z shows December 10 and passes a minimum of 2026-12-10 , a default of 2026-12-24 becomes 2026-12-23T23:00:00.000Z , and the conditions compare the dates by calendar day in Paris.
+
 ## Accessibility
 
 Screen Reader FormRenderer renders a native form named by ariaLabel or by its title, whose level is set by headingLevel . Every field gets the label, hint and errors of FormField, linked with aria-describedby , and aria-required and aria-invalid on its control. Sections, groups, radio groups and the items of a repeatable group are fieldsets with a legend. When a submit fails, an error summary with the alert role lists the errors as links to their fields, and the focus moves to the first invalid field. Steps are a Stepper whose current step is announced; moving to another step, adding or removing an item and resetting the form are announced by a polite live region. Every text is translated with the formRenderer key of the locale texts or replaced with the labels input, such as provideExhaustive({{ '{' }} translation: {{ '{' }} formRenderer: {{ '{' }} submit: 'Envoyer' {{ '}' }} {{ '}' }} {{ '}' }}) ; errorsMessage is a plural message, {{ '{' }}count, plural, one {{ '{' }}# champ à corriger{{ '}' }} other {{ '{' }}# champs à corriger{{ '}' }}{{ '}' }} .
