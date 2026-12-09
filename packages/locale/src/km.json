@@ -1409,7 +1409,18 @@
       "alignLeft": "ឆ្វេង",
       "alignCenter": "កណ្ដាល",
       "alignRight": "ស្តាំ",
-      "alignJustify": "សងខាង"
+      "alignJustify": "សងខាង",
+      "headingLevel": "ចំណងជើង {level}",
+      "small": "តូច",
+      "large": "ធំ",
+      "huge": "ធំណាស់",
+      "visitUrl": "ចូលមើល URL៖",
+      "edit": "កែសម្រួល",
+      "remove": "ដកចេញ",
+      "save": "រក្សាទុក",
+      "enterLink": "បញ្ចូលតំណ៖",
+      "enterFormula": "បញ្ចូលរូបមន្ត៖",
+      "enterVideo": "បញ្ចូលវីដេអូ៖"
     }
   }
 }

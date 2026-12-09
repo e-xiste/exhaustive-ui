@@ -1409,7 +1409,18 @@
       "alignLeft": "बाएँ",
       "alignCenter": "केंद्र",
       "alignRight": "दाएँ",
-      "alignJustify": "दोनों ओर संरेखित"
+      "alignJustify": "दोनों ओर संरेखित",
+      "headingLevel": "शीर्षक {level}",
+      "small": "छोटा",
+      "large": "बड़ा",
+      "huge": "बहुत बड़ा",
+      "visitUrl": "URL पर जाएँ:",
+      "edit": "संपादित करें",
+      "remove": "हटाएँ",
+      "save": "सहेजें",
+      "enterLink": "लिंक दर्ज करें:",
+      "enterFormula": "सूत्र दर्ज करें:",
+      "enterVideo": "वीडियो दर्ज करें:"
     }
   }
 }

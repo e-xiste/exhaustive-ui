@@ -1409,7 +1409,18 @@
       "alignLeft": "Links",
       "alignCenter": "Zentriert",
       "alignRight": "Rechts",
-      "alignJustify": "Blocksatz"
+      "alignJustify": "Blocksatz",
+      "headingLevel": "Überschrift {level}",
+      "small": "Klein",
+      "large": "Groß",
+      "huge": "Riesig",
+      "visitUrl": "URL aufrufen:",
+      "edit": "Bearbeiten",
+      "remove": "Entfernen",
+      "save": "Speichern",
+      "enterLink": "Link eingeben:",
+      "enterFormula": "Formel eingeben:",
+      "enterVideo": "Video eingeben:"
     }
   }
 }

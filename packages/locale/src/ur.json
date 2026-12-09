@@ -1409,7 +1409,18 @@
       "alignLeft": "بائیں",
       "alignCenter": "درمیان",
       "alignRight": "دائیں",
-      "alignJustify": "دونوں طرف سیدھ"
+      "alignJustify": "دونوں طرف سیدھ",
+      "headingLevel": "سرخی {level}",
+      "small": "چھوٹا",
+      "large": "بڑا",
+      "huge": "بہت بڑا",
+      "visitUrl": "URL ملاحظہ کریں:",
+      "edit": "ترمیم کریں",
+      "remove": "ہٹائیں",
+      "save": "محفوظ کریں",
+      "enterLink": "لنک درج کریں:",
+      "enterFormula": "فارمولا درج کریں:",
+      "enterVideo": "ویڈیو درج کریں:"
     }
   }
 }

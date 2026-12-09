@@ -1409,7 +1409,18 @@
       "alignLeft": "Levo",
       "alignCenter": "Sredina",
       "alignRight": "Desno",
-      "alignJustify": "Obojestransko"
+      "alignJustify": "Obojestransko",
+      "headingLevel": "Naslov {level}",
+      "small": "Majhna",
+      "large": "Velika",
+      "huge": "Ogromna",
+      "visitUrl": "Obišči URL:",
+      "edit": "Uredi",
+      "remove": "Odstrani",
+      "save": "Shrani",
+      "enterLink": "Vnesite povezavo:",
+      "enterFormula": "Vnesite formulo:",
+      "enterVideo": "Vnesite videoposnetek:"
     }
   }
 }

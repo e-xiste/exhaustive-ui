@@ -1409,7 +1409,18 @@
       "alignLeft": "چەپ",
       "alignCenter": "ناوەڕاست",
       "alignRight": "ڕاست",
-      "alignJustify": "هاوسەنگ"
+      "alignJustify": "هاوسەنگ",
+      "headingLevel": "سەردێڕ {level}",
+      "small": "بچووک",
+      "large": "گەورە",
+      "huge": "زۆر گەورە",
+      "visitUrl": "سەردانی URL بکە:",
+      "edit": "دەستکاریکردن",
+      "remove": "لابردن",
+      "save": "پاشەکەوتکردن",
+      "enterLink": "بەستەر بنووسە:",
+      "enterFormula": "فۆرموول بنووسە:",
+      "enterVideo": "ڤیدیۆ بنووسە:"
     }
   }
 }

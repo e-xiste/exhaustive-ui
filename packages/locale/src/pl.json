@@ -1409,7 +1409,18 @@
       "alignLeft": "Do lewej",
       "alignCenter": "Do środka",
       "alignRight": "Do prawej",
-      "alignJustify": "Wyjustuj"
+      "alignJustify": "Wyjustuj",
+      "headingLevel": "Nagłówek {level}",
+      "small": "Mały",
+      "large": "Duży",
+      "huge": "Ogromny",
+      "visitUrl": "Odwiedź URL:",
+      "edit": "Edytuj",
+      "remove": "Usuń",
+      "save": "Zapisz",
+      "enterLink": "Wpisz link:",
+      "enterFormula": "Wpisz formułę:",
+      "enterVideo": "Wpisz wideo:"
     }
   }
 }

@@ -1409,7 +1409,18 @@
       "alignLeft": "Сол жакка",
       "alignCenter": "Борборго",
       "alignRight": "Оң жакка",
-      "alignJustify": "Туурасы боюнча"
+      "alignJustify": "Туурасы боюнча",
+      "headingLevel": "{level}-аталыш",
+      "small": "Кичине",
+      "large": "Чоң",
+      "huge": "Абдан чоң",
+      "visitUrl": "URL дарегине өтүү:",
+      "edit": "Түзөтүү",
+      "remove": "Алып салуу",
+      "save": "Сактоо",
+      "enterLink": "Шилтеме киргизиңиз:",
+      "enterFormula": "Формула киргизиңиз:",
+      "enterVideo": "Видео киргизиңиз:"
     }
   }
 }

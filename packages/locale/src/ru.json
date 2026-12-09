@@ -1409,7 +1409,18 @@
       "alignLeft": "По левому краю",
       "alignCenter": "По центру",
       "alignRight": "По правому краю",
-      "alignJustify": "По ширине"
+      "alignJustify": "По ширине",
+      "headingLevel": "Заголовок {level}",
+      "small": "Маленький",
+      "large": "Большой",
+      "huge": "Огромный",
+      "visitUrl": "Открыть URL:",
+      "edit": "Изменить",
+      "remove": "Удалить",
+      "save": "Сохранить",
+      "enterLink": "Введите ссылку:",
+      "enterFormula": "Введите формулу:",
+      "enterVideo": "Введите ссылку на видео:"
     }
   }
 }

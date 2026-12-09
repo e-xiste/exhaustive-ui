@@ -1409,7 +1409,18 @@
       "alignLeft": "Çep",
       "alignCenter": "Navîn",
       "alignRight": "Rast",
-      "alignJustify": "Her du alî"
+      "alignJustify": "Her du alî",
+      "headingLevel": "Sernav {level}",
+      "small": "Biçûk",
+      "large": "Mezin",
+      "huge": "Pir mezin",
+      "visitUrl": "URLê veke:",
+      "edit": "Biguherîne",
+      "remove": "Rake",
+      "save": "Tomar bike",
+      "enterLink": "Girêdanê binivîse:",
+      "enterFormula": "Formulê binivîse:",
+      "enterVideo": "Vîdyoyê binivîse:"
     }
   }
 }

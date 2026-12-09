@@ -1409,7 +1409,18 @@
       "alignLeft": "Αριστερά",
       "alignCenter": "Κέντρο",
       "alignRight": "Δεξιά",
-      "alignJustify": "Πλήρης στοίχιση"
+      "alignJustify": "Πλήρης στοίχιση",
+      "headingLevel": "Επικεφαλίδα {level}",
+      "small": "Μικρό",
+      "large": "Μεγάλο",
+      "huge": "Πολύ μεγάλο",
+      "visitUrl": "Επίσκεψη URL:",
+      "edit": "Επεξεργασία",
+      "remove": "Κατάργηση",
+      "save": "Αποθήκευση",
+      "enterLink": "Εισαγάγετε σύνδεσμο:",
+      "enterFormula": "Εισαγάγετε τύπο:",
+      "enterVideo": "Εισαγάγετε βίντεο:"
     }
   }
 }

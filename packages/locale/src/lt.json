@@ -1409,7 +1409,18 @@
       "alignLeft": "Kairėje",
       "alignCenter": "Centre",
       "alignRight": "Dešinėje",
-      "alignJustify": "Abiejose pusėse"
+      "alignJustify": "Abiejose pusėse",
+      "headingLevel": "{level} antraštė",
+      "small": "Mažas",
+      "large": "Didelis",
+      "huge": "Labai didelis",
+      "visitUrl": "Aplankyti URL:",
+      "edit": "Redaguoti",
+      "remove": "Pašalinti",
+      "save": "Įrašyti",
+      "enterLink": "Įveskite nuorodą:",
+      "enterFormula": "Įveskite formulę:",
+      "enterVideo": "Įveskite vaizdo įrašą:"
     }
   }
 }

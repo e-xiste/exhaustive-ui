@@ -1409,7 +1409,18 @@
       "alignLeft": "Venstre",
       "alignCenter": "Centreret",
       "alignRight": "Højre",
-      "alignJustify": "Lige margener"
+      "alignJustify": "Lige margener",
+      "headingLevel": "Overskrift {level}",
+      "small": "Lille",
+      "large": "Stor",
+      "huge": "Kæmpestor",
+      "visitUrl": "Besøg URL:",
+      "edit": "Rediger",
+      "remove": "Fjern",
+      "save": "Gem",
+      "enterLink": "Indtast link:",
+      "enterFormula": "Indtast formel:",
+      "enterVideo": "Indtast video:"
     }
   }
 }

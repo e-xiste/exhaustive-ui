@@ -1409,7 +1409,18 @@
       "alignLeft": "Chapga",
       "alignCenter": "Markazga",
       "alignRight": "Oʻngga",
-      "alignJustify": "Kenglik boʻyicha"
+      "alignJustify": "Kenglik boʻyicha",
+      "headingLevel": "Sarlavha {level}",
+      "small": "Kichik",
+      "large": "Katta",
+      "huge": "Juda katta",
+      "visitUrl": "URL manziliga oʻtish:",
+      "edit": "Tahrirlash",
+      "remove": "Olib tashlash",
+      "save": "Saqlash",
+      "enterLink": "Havolani kiriting:",
+      "enterFormula": "Formulani kiriting:",
+      "enterVideo": "Videoni kiriting:"
     }
   }
 }

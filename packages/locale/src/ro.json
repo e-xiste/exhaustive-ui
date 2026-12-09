@@ -1409,7 +1409,18 @@
       "alignLeft": "Stânga",
       "alignCenter": "Centru",
       "alignRight": "Dreapta",
-      "alignJustify": "Stânga-dreapta"
+      "alignJustify": "Stânga-dreapta",
+      "headingLevel": "Titlu {level}",
+      "small": "Mic",
+      "large": "Mare",
+      "huge": "Foarte mare",
+      "visitUrl": "Vizitează URL-ul:",
+      "edit": "Editează",
+      "remove": "Elimină",
+      "save": "Salvează",
+      "enterLink": "Introduceți linkul:",
+      "enterFormula": "Introduceți formula:",
+      "enterVideo": "Introduceți videoclipul:"
     }
   }
 }

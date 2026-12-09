@@ -1409,7 +1409,18 @@
       "alignLeft": "Esquerra",
       "alignCenter": "Centre",
       "alignRight": "Dreta",
-      "alignJustify": "Justificat"
+      "alignJustify": "Justificat",
+      "headingLevel": "Encapçalament {level}",
+      "small": "Petit",
+      "large": "Gran",
+      "huge": "Enorme",
+      "visitUrl": "Visiteu l'URL:",
+      "edit": "Edita",
+      "remove": "Elimina",
+      "save": "Desa",
+      "enterLink": "Introduïu l'enllaç:",
+      "enterFormula": "Introduïu la fórmula:",
+      "enterVideo": "Introduïu el vídeo:"
     }
   }
 }

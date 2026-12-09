@@ -1,12 +1,31 @@
 import { CommonModule, isPlatformServer } from '@angular/common';
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, forwardRef, inject, InjectionToken, input, NgModule, signal, TemplateRef, untracked, ViewEncapsulation, contentChild, contentChildren, output } from '@angular/core';
+import {
+    afterNextRender,
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    effect,
+    forwardRef,
+    inject,
+    InjectionToken,
+    input,
+    NgModule,
+    signal,
+    TemplateRef,
+    untracked,
+    ViewEncapsulation,
+    contentChild,
+    contentChildren,
+    output,
+    RendererStyleFlags2
+} from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { findSingle } from '@exhaustive-ui/utils';
 import { Header, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
-import { injectLabels, injectTranslation } from '@exhaustive-ui/core/config';
+import { formatMessage, injectLabels, injectTranslation } from '@exhaustive-ui/core/config';
 import { Nullable } from '@exhaustive-ui/core/ts-helpers';
 import { EditorBlurEvent, EditorChangeEvent, EditorFocusEvent, EditorInitEvent, EditorLabels, EditorPassThrough, EditorSelectionChangeEvent, EditorTextChangeEvent } from '@exhaustive-ui/core/types/editor';
 import { EditorStyle } from './style/editorstyle';
@@ -41,7 +60,18 @@ export const EDITOR_DEFAULT_LABELS: EditorLabels = {
     alignLeft: 'Left',
     alignCenter: 'Center',
     alignRight: 'Right',
-    alignJustify: 'Justify'
+    alignJustify: 'Justify',
+    headingLevel: 'Heading {level}',
+    small: 'Small',
+    large: 'Large',
+    huge: 'Huge',
+    visitUrl: 'Visit URL:',
+    edit: 'Edit',
+    remove: 'Remove',
+    save: 'Save',
+    enterLink: 'Enter link:',
+    enterFormula: 'Enter formula:',
+    enterVideo: 'Enter video:'
 };
 
 /**
@@ -61,6 +91,35 @@ const EDITOR_PICKERS: Record<string, { name: keyof EditorLabels; options: (keyof
     background: { name: 'backgroundColor', options: [], shown: false },
     align: { name: 'textAlign', options: ['alignLeft', 'alignCenter', 'alignRight', 'alignJustify'], shown: false }
 };
+
+/**
+ * The texts that the Quill theme draws with CSS `content`: each custom property set on the host and the label it shows.
+ * The editor styles read them as `var(--p-editor-text-<name>, '<English>')`.
+ */
+const EDITOR_CSS_TEXTS: Record<string, (labels: EditorLabels) => string> = {
+    normal: (labels) => labels.normal,
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((level) => [`heading-${level}`, (labels: EditorLabels) => formatMessage(labels.headingLevel, { level })])),
+    'sans-serif': (labels) => labels.sansSerif,
+    serif: (labels) => labels.serif,
+    monospace: (labels) => labels.monospace,
+    small: (labels) => labels.small,
+    large: (labels) => labels.large,
+    huge: (labels) => labels.huge,
+    'visit-url': (labels) => labels.visitUrl,
+    edit: (labels) => labels.edit,
+    remove: (labels) => labels.remove,
+    save: (labels) => labels.save,
+    'enter-link': (labels) => labels.enterLink,
+    'enter-formula': (labels) => labels.enterFormula,
+    'enter-video': (labels) => labels.enterVideo
+};
+
+/**
+ * A text as a CSS string, for the `content` property.
+ */
+function cssString(text: string): string {
+    return `"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, '\\a ')}"`;
+}
 
 export const EDITOR_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
@@ -292,6 +351,14 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
         afterNextRender(() => {
             this.initQuillElements();
             this.initQuillEditor();
+        });
+        /**
+         * The Quill theme draws the texts of its pickers and of its link tooltip with CSS `content`: give it the translated texts as custom properties of the host.
+         */
+        effect(() => {
+            const labels = this.$labels();
+            const host = this.el.nativeElement as HTMLElement;
+            Object.entries(EDITOR_CSS_TEXTS).forEach(([name, text]) => this.renderer.setStyle(host, `--p-editor-text-${name}`, cssString(text(labels)), RendererStyleFlags2.DashCase));
         });
         /**
          * Quill draws its pickers once from the selects of the toolbar: write a change of the texts on them.

@@ -1409,7 +1409,18 @@
       "alignLeft": "靠左",
       "alignCenter": "置中",
       "alignRight": "靠右",
-      "alignJustify": "左右對齊"
+      "alignJustify": "左右對齊",
+      "headingLevel": "標題 {level}",
+      "small": "小",
+      "large": "大",
+      "huge": "特大",
+      "visitUrl": "造訪網址：",
+      "edit": "編輯",
+      "remove": "移除",
+      "save": "儲存",
+      "enterLink": "請輸入連結：",
+      "enterFormula": "請輸入公式：",
+      "enterVideo": "請輸入影片："
     }
   }
 }

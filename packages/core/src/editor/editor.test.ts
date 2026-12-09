@@ -1622,4 +1622,21 @@ describe('Editor translation', () => {
         const options = Array.from(host.querySelectorAll('select option')).map((option) => option.textContent!.trim());
         expect(options.filter((text) => Object.values(EDITOR_DEFAULT_LABELS).includes(text))).toEqual([]);
     });
+
+    it('should give the texts that the Quill theme draws with CSS to the styles as custom properties of the host', async () => {
+        await render();
+        const editor = host.querySelector('p-editor') as HTMLElement;
+        const text = (name: string) => editor.style.getPropertyValue(`--p-editor-text-${name}`);
+        expect(text('visit-url')).toBe('"Visit URL:"');
+        expect(text('heading-3')).toBe('"Heading 3"');
+        expect(text('huge')).toBe('"Huge"');
+        expect(text('enter-link')).toBe('"Enter link:"');
+
+        TestBed.inject(Exhaustive).setTranslation({ editor: { visitUrl: "Visiter l'URL :", headingLevel: 'Titre {level}', save: 'Dire "oui"' } });
+        await settle();
+        expect(text('visit-url')).toBe(`"Visiter l'URL :"`);
+        expect(text('heading-6')).toBe('"Titre 6"');
+        expect(text('save')).toBe('"Dire \\"oui\\""');
+        expect(text('edit')).toBe('"Edit"');
+    });
 });

@@ -1409,7 +1409,18 @@
       "alignLeft": "Vľavo",
       "alignCenter": "Na stred",
       "alignRight": "Vpravo",
-      "alignJustify": "Do bloku"
+      "alignJustify": "Do bloku",
+      "headingLevel": "Nadpis {level}",
+      "small": "Malé",
+      "large": "Veľké",
+      "huge": "Obrovské",
+      "visitUrl": "Navštíviť URL:",
+      "edit": "Upraviť",
+      "remove": "Odstrániť",
+      "save": "Uložiť",
+      "enterLink": "Zadajte odkaz:",
+      "enterFormula": "Zadajte vzorec:",
+      "enterVideo": "Zadajte video:"
     }
   }
 }

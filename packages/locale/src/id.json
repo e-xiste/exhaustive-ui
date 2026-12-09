@@ -1409,7 +1409,18 @@
       "alignLeft": "Kiri",
       "alignCenter": "Tengah",
       "alignRight": "Kanan",
-      "alignJustify": "Rata kiri-kanan"
+      "alignJustify": "Rata kiri-kanan",
+      "headingLevel": "Judul {level}",
+      "small": "Kecil",
+      "large": "Besar",
+      "huge": "Sangat besar",
+      "visitUrl": "Kunjungi URL:",
+      "edit": "Ubah",
+      "remove": "Hapus",
+      "save": "Simpan",
+      "enterLink": "Masukkan tautan:",
+      "enterFormula": "Masukkan rumus:",
+      "enterVideo": "Masukkan video:"
     }
   }
 }

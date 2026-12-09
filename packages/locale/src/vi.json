@@ -1409,7 +1409,18 @@
       "alignLeft": "Trái",
       "alignCenter": "Giữa",
       "alignRight": "Phải",
-      "alignJustify": "Đều hai bên"
+      "alignJustify": "Đều hai bên",
+      "headingLevel": "Tiêu đề {level}",
+      "small": "Nhỏ",
+      "large": "Lớn",
+      "huge": "Rất lớn",
+      "visitUrl": "Truy cập URL:",
+      "edit": "Sửa",
+      "remove": "Xóa",
+      "save": "Lưu",
+      "enterLink": "Nhập liên kết:",
+      "enterFormula": "Nhập công thức:",
+      "enterVideo": "Nhập video:"
     }
   }
 }

@@ -1409,7 +1409,18 @@
       "alignLeft": "Majtas",
       "alignCenter": "Në qendër",
       "alignRight": "Djathtas",
-      "alignJustify": "Në të dyja anët"
+      "alignJustify": "Në të dyja anët",
+      "headingLevel": "Titull {level}",
+      "small": "I vogël",
+      "large": "I madh",
+      "huge": "Shumë i madh",
+      "visitUrl": "Vizito URL-në:",
+      "edit": "Ndrysho",
+      "remove": "Hiq",
+      "save": "Ruaj",
+      "enterLink": "Shkruaj lidhjen:",
+      "enterFormula": "Shkruaj formulën:",
+      "enterVideo": "Shkruaj videon:"
     }
   }
 }

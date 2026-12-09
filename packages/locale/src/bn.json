@@ -1409,7 +1409,18 @@
       "alignLeft": "বাম",
       "alignCenter": "মাঝখান",
       "alignRight": "ডান",
-      "alignJustify": "দুই পাশে সারিবদ্ধ"
+      "alignJustify": "দুই পাশে সারিবদ্ধ",
+      "headingLevel": "শিরোনাম {level}",
+      "small": "ছোট",
+      "large": "বড়",
+      "huge": "বিশাল",
+      "visitUrl": "URL দেখুন:",
+      "edit": "সম্পাদনা করুন",
+      "remove": "সরান",
+      "save": "সংরক্ষণ করুন",
+      "enterLink": "লিংক লিখুন:",
+      "enterFormula": "সূত্র লিখুন:",
+      "enterVideo": "ভিডিও লিখুন:"
     }
   }
 }

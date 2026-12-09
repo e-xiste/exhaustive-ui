@@ -1409,7 +1409,18 @@
       "alignLeft": "چپ",
       "alignCenter": "وسط",
       "alignRight": "راست",
-      "alignJustify": "تراز دوطرفه"
+      "alignJustify": "تراز دوطرفه",
+      "headingLevel": "سرتیتر {level}",
+      "small": "کوچک",
+      "large": "بزرگ",
+      "huge": "خیلی بزرگ",
+      "visitUrl": "بازدید از نشانی:",
+      "edit": "ویرایش",
+      "remove": "حذف",
+      "save": "ذخیره",
+      "enterLink": "پیوند را وارد کنید:",
+      "enterFormula": "فرمول را وارد کنید:",
+      "enterVideo": "ویدیو را وارد کنید:"
     }
   }
 }

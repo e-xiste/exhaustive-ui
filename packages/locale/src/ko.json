@@ -1409,7 +1409,18 @@
       "alignLeft": "왼쪽",
       "alignCenter": "가운데",
       "alignRight": "오른쪽",
-      "alignJustify": "양쪽 맞춤"
+      "alignJustify": "양쪽 맞춤",
+      "headingLevel": "제목 {level}",
+      "small": "작게",
+      "large": "크게",
+      "huge": "아주 크게",
+      "visitUrl": "URL 방문:",
+      "edit": "편집",
+      "remove": "제거",
+      "save": "저장",
+      "enterLink": "링크 입력:",
+      "enterFormula": "수식 입력:",
+      "enterVideo": "동영상 입력:"
     }
   }
 }

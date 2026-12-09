@@ -1409,7 +1409,18 @@
       "alignLeft": "Вляво",
       "alignCenter": "Центрирано",
       "alignRight": "Вдясно",
-      "alignJustify": "Двустранно"
+      "alignJustify": "Двустранно",
+      "headingLevel": "Заглавие {level}",
+      "small": "Малък",
+      "large": "Голям",
+      "huge": "Огромен",
+      "visitUrl": "Посетете URL:",
+      "edit": "Редактиране",
+      "remove": "Премахване",
+      "save": "Запазване",
+      "enterLink": "Въведете връзка:",
+      "enterFormula": "Въведете формула:",
+      "enterVideo": "Въведете видео:"
     }
   }
 }

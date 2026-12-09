@@ -1409,7 +1409,18 @@
       "alignLeft": "Sol",
       "alignCenter": "Orta",
       "alignRight": "Sağ",
-      "alignJustify": "İki yana yasla"
+      "alignJustify": "İki yana yasla",
+      "headingLevel": "Başlık {level}",
+      "small": "Küçük",
+      "large": "Büyük",
+      "huge": "Çok büyük",
+      "visitUrl": "URL'yi ziyaret et:",
+      "edit": "Düzenle",
+      "remove": "Kaldır",
+      "save": "Kaydet",
+      "enterLink": "Bağlantı girin:",
+      "enterFormula": "Formül girin:",
+      "enterVideo": "Video girin:"
     }
   }
 }

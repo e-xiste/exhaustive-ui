@@ -1409,7 +1409,18 @@
       "alignLeft": "Kaliwa",
       "alignCenter": "Gitna",
       "alignRight": "Kanan",
-      "alignJustify": "I-justify"
+      "alignJustify": "I-justify",
+      "headingLevel": "Pamagat {level}",
+      "small": "Maliit",
+      "large": "Malaki",
+      "huge": "Napakalaki",
+      "visitUrl": "Bisitahin ang URL:",
+      "edit": "I-edit",
+      "remove": "Alisin",
+      "save": "I-save",
+      "enterLink": "Ilagay ang link:",
+      "enterFormula": "Ilagay ang formula:",
+      "enterVideo": "Ilagay ang video:"
     }
   }
 }

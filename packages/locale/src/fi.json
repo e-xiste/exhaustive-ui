@@ -1409,7 +1409,18 @@
       "alignLeft": "Vasen",
       "alignCenter": "Keskitetty",
       "alignRight": "Oikea",
-      "alignJustify": "Tasattu"
+      "alignJustify": "Tasattu",
+      "headingLevel": "Otsikko {level}",
+      "small": "Pieni",
+      "large": "Suuri",
+      "huge": "Valtava",
+      "visitUrl": "Avaa URL-osoite:",
+      "edit": "Muokkaa",
+      "remove": "Poista",
+      "save": "Tallenna",
+      "enterLink": "Kirjoita linkki:",
+      "enterFormula": "Kirjoita kaava:",
+      "enterVideo": "Kirjoita video:"
     }
   }
 }

@@ -1409,7 +1409,18 @@
       "alignLeft": "ဘယ်",
       "alignCenter": "အလယ်",
       "alignRight": "ညာ",
-      "alignJustify": "နှစ်ဘက်ညီ"
+      "alignJustify": "နှစ်ဘက်ညီ",
+      "headingLevel": "ခေါင်းစဉ် {level}",
+      "small": "သေး",
+      "large": "ကြီး",
+      "huge": "အလွန်ကြီး",
+      "visitUrl": "URL သို့ သွားရန်:",
+      "edit": "တည်းဖြတ်ရန်",
+      "remove": "ဖယ်ရန်",
+      "save": "သိမ်းရန်",
+      "enterLink": "လင့်ခ် ထည့်ပါ:",
+      "enterFormula": "ဖော်မြူလာ ထည့်ပါ:",
+      "enterVideo": "ဗီဒီယို ထည့်ပါ:"
     }
   }
 }

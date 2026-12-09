@@ -1409,7 +1409,18 @@
       "alignLeft": "Agoch",
       "alignCenter": "Nan mitan",
       "alignRight": "Adwat",
-      "alignJustify": "Jistifye"
+      "alignJustify": "Jistifye",
+      "headingLevel": "Tit {level}",
+      "small": "Piti",
+      "large": "Gwo",
+      "huge": "Trè gwo",
+      "visitUrl": "Vizite URL:",
+      "edit": "Modifye",
+      "remove": "Retire",
+      "save": "Anrejistre",
+      "enterLink": "Antre lyen:",
+      "enterFormula": "Antre fòmil:",
+      "enterVideo": "Antre videyo:"
     }
   }
 }

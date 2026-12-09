@@ -1409,7 +1409,18 @@
       "alignLeft": "Vinstri",
       "alignCenter": "Miðja",
       "alignRight": "Hægri",
-      "alignJustify": "Jafnað báðum megin"
+      "alignJustify": "Jafnað báðum megin",
+      "headingLevel": "Fyrirsögn {level}",
+      "small": "Lítið",
+      "large": "Stórt",
+      "huge": "Risastórt",
+      "visitUrl": "Opna vefslóð:",
+      "edit": "Breyta",
+      "remove": "Fjarlægja",
+      "save": "Vista",
+      "enterLink": "Sláðu inn tengil:",
+      "enterFormula": "Sláðu inn formúlu:",
+      "enterVideo": "Sláðu inn myndskeið:"
     }
   }
 }

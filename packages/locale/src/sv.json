@@ -1409,7 +1409,18 @@
       "alignLeft": "Vänster",
       "alignCenter": "Centrerad",
       "alignRight": "Höger",
-      "alignJustify": "Marginaljusterad"
+      "alignJustify": "Marginaljusterad",
+      "headingLevel": "Rubrik {level}",
+      "small": "Liten",
+      "large": "Stor",
+      "huge": "Enorm",
+      "visitUrl": "Besök URL:",
+      "edit": "Redigera",
+      "remove": "Ta bort",
+      "save": "Spara",
+      "enterLink": "Ange länk:",
+      "enterFormula": "Ange formel:",
+      "enterVideo": "Ange video:"
     }
   }
 }

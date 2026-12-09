@@ -1409,7 +1409,18 @@
       "alignLeft": "Balra",
       "alignCenter": "Középre",
       "alignRight": "Jobbra",
-      "alignJustify": "Sorkizárt"
+      "alignJustify": "Sorkizárt",
+      "headingLevel": "Címsor {level}",
+      "small": "Kicsi",
+      "large": "Nagy",
+      "huge": "Óriási",
+      "visitUrl": "URL megnyitása:",
+      "edit": "Szerkesztés",
+      "remove": "Eltávolítás",
+      "save": "Mentés",
+      "enterLink": "Adja meg a hivatkozást:",
+      "enterFormula": "Adja meg a képletet:",
+      "enterVideo": "Adja meg a videót:"
     }
   }
 }

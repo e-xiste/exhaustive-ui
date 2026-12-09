@@ -1409,7 +1409,18 @@
       "alignLeft": "Pa kreisi",
       "alignCenter": "Centrā",
       "alignRight": "Pa labi",
-      "alignJustify": "Gar abām malām"
+      "alignJustify": "Gar abām malām",
+      "headingLevel": "{level}. virsraksts",
+      "small": "Mazs",
+      "large": "Liels",
+      "huge": "Ļoti liels",
+      "visitUrl": "Apmeklēt URL:",
+      "edit": "Rediģēt",
+      "remove": "Noņemt",
+      "save": "Saglabāt",
+      "enterLink": "Ievadiet saiti:",
+      "enterFormula": "Ievadiet formulu:",
+      "enterVideo": "Ievadiet video:"
     }
   }
 }

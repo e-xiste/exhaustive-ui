@@ -1409,7 +1409,18 @@
       "alignLeft": "Vasakule",
       "alignCenter": "Keskele",
       "alignRight": "Paremale",
-      "alignJustify": "Rööpjoondus"
+      "alignJustify": "Rööpjoondus",
+      "headingLevel": "Pealkiri {level}",
+      "small": "Väike",
+      "large": "Suur",
+      "huge": "Väga suur",
+      "visitUrl": "Ava URL:",
+      "edit": "Muuda",
+      "remove": "Eemalda",
+      "save": "Salvesta",
+      "enterLink": "Sisesta link:",
+      "enterFormula": "Sisesta valem:",
+      "enterVideo": "Sisesta video:"
     }
   }
 }

@@ -1409,7 +1409,18 @@
       "alignLeft": "Ліворуч",
       "alignCenter": "По центру",
       "alignRight": "Праворуч",
-      "alignJustify": "За шириною"
+      "alignJustify": "За шириною",
+      "headingLevel": "Заголовок {level}",
+      "small": "Малий",
+      "large": "Великий",
+      "huge": "Величезний",
+      "visitUrl": "Перейти за URL:",
+      "edit": "Редагувати",
+      "remove": "Видалити",
+      "save": "Зберегти",
+      "enterLink": "Введіть посилання:",
+      "enterFormula": "Введіть формулу:",
+      "enterVideo": "Введіть відео:"
     }
   }
 }

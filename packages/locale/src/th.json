@@ -1409,7 +1409,18 @@
       "alignLeft": "ซ้าย",
       "alignCenter": "กึ่งกลาง",
       "alignRight": "ขวา",
-      "alignJustify": "ชิดขอบ"
+      "alignJustify": "ชิดขอบ",
+      "headingLevel": "หัวเรื่อง {level}",
+      "small": "เล็ก",
+      "large": "ใหญ่",
+      "huge": "ใหญ่มาก",
+      "visitUrl": "ไปที่ URL:",
+      "edit": "แก้ไข",
+      "remove": "ลบ",
+      "save": "บันทึก",
+      "enterLink": "ป้อนลิงก์:",
+      "enterFormula": "ป้อนสูตร:",
+      "enterVideo": "ป้อนวิดีโอ:"
     }
   }
 }

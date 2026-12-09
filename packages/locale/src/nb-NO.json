@@ -1409,7 +1409,18 @@
       "alignLeft": "Venstre",
       "alignCenter": "Midtstilt",
       "alignRight": "Høyre",
-      "alignJustify": "Blokkjustert"
+      "alignJustify": "Blokkjustert",
+      "headingLevel": "Overskrift {level}",
+      "small": "Liten",
+      "large": "Stor",
+      "huge": "Enorm",
+      "visitUrl": "Gå til URL:",
+      "edit": "Rediger",
+      "remove": "Fjern",
+      "save": "Lagre",
+      "enterLink": "Skriv inn lenke:",
+      "enterFormula": "Skriv inn formel:",
+      "enterVideo": "Skriv inn video:"
     }
   }
 }

@@ -1409,7 +1409,18 @@
       "alignLeft": "Links",
       "alignCenter": "Centreren",
       "alignRight": "Rechts",
-      "alignJustify": "Uitvullen"
+      "alignJustify": "Uitvullen",
+      "headingLevel": "Kop {level}",
+      "small": "Klein",
+      "large": "Groot",
+      "huge": "Enorm",
+      "visitUrl": "URL bezoeken:",
+      "edit": "Bewerken",
+      "remove": "Verwijderen",
+      "save": "Opslaan",
+      "enterLink": "Link invoeren:",
+      "enterFormula": "Formule invoeren:",
+      "enterVideo": "Video invoeren:"
     }
   }
 }

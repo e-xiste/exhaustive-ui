@@ -1409,7 +1409,18 @@
       "alignLeft": "Сол жақ",
       "alignCenter": "Орта",
       "alignRight": "Оң жақ",
-      "alignJustify": "Ені бойынша"
+      "alignJustify": "Ені бойынша",
+      "headingLevel": "Тақырып {level}",
+      "small": "Кіші",
+      "large": "Үлкен",
+      "huge": "Өте үлкен",
+      "visitUrl": "URL мекенжайына өту:",
+      "edit": "Өңдеу",
+      "remove": "Жою",
+      "save": "Сақтау",
+      "enterLink": "Сілтемені енгізіңіз:",
+      "enterFormula": "Формуланы енгізіңіз:",
+      "enterVideo": "Бейнені енгізіңіз:"
     }
   }
 }

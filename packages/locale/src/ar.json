@@ -1409,7 +1409,18 @@
       "alignLeft": "يسار",
       "alignCenter": "وسط",
       "alignRight": "يمين",
-      "alignJustify": "ضبط"
+      "alignJustify": "ضبط",
+      "headingLevel": "عنوان {level}",
+      "small": "صغير",
+      "large": "كبير",
+      "huge": "ضخم",
+      "visitUrl": "زيارة عنوان URL:",
+      "edit": "تعديل",
+      "remove": "إزالة",
+      "save": "حفظ",
+      "enterLink": "أدخل الرابط:",
+      "enterFormula": "أدخل الصيغة:",
+      "enterVideo": "أدخل الفيديو:"
     }
   }
 }

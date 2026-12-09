@@ -1409,7 +1409,18 @@
       "alignLeft": "שמאל",
       "alignCenter": "מרכז",
       "alignRight": "ימין",
-      "alignJustify": "יישור לשני הצדדים"
+      "alignJustify": "יישור לשני הצדדים",
+      "headingLevel": "כותרת {level}",
+      "small": "קטן",
+      "large": "גדול",
+      "huge": "ענק",
+      "visitUrl": "ביקור בכתובת:",
+      "edit": "ערוך",
+      "remove": "הסר",
+      "save": "שמור",
+      "enterLink": "הזן קישור:",
+      "enterFormula": "הזן נוסחה:",
+      "enterVideo": "הזן סרטון:"
     }
   }
 }
