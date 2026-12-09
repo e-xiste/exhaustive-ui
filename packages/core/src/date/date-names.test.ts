@@ -16,8 +16,8 @@ describe('injectDateNames', () => {
         expect(value.firstDayOfWeek).toBe(0);
     });
 
-    it('takes the first day of the week of an English locale from Intl', () => {
-        expect(names([{ provide: LOCALE_ID, useValue: 'en-GB' }])().firstDayOfWeek).toBe(1);
+    it('keeps the first day of the translation for English locales', () => {
+        expect(names([{ provide: LOCALE_ID, useValue: 'en-GB' }])().firstDayOfWeek).toBe(0);
     });
 
     it('takes the names and the first day from the locale when the translation does not set them', () => {
