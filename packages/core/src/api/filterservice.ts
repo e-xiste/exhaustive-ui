@@ -1,8 +1,29 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable, InjectionToken, signal, WritableSignal } from '@angular/core';
+import { createTextMatcher, TextMatcher } from '@exhaustive-ui/core/utils';
 import { equals, removeAccents, resolveFieldData } from '@exhaustive-ui/utils';
+
+/**
+ * Whether the text filters ignore accents, as a signal shared by `FilterService` and the configuration: set it with `provideExhaustive({ filterIgnoreAccents: true })`.
+ * @group Types
+ */
+export const FILTER_IGNORE_ACCENTS = new InjectionToken<WritableSignal<boolean>>('FILTER_IGNORE_ACCENTS', { providedIn: 'root', factory: () => signal(false) });
 
 @Injectable({ providedIn: 'root' })
 export class FilterService {
+    /**
+     * Whether the text match modes ignore accents with the full Unicode folding of {@link createTextMatcher} (`e` finds `é`, `ễ` or `ę`) and the case rules of the filter locale.
+     * When false, the default, they keep their historical behaviour: case ignored and the accents of the Latin-1 and Latin Extended-A letters removed.
+     * Set with `provideExhaustive({ filterIgnoreAccents: true })`.
+     */
+    readonly ignoreAccents = inject(FILTER_IGNORE_ACCENTS);
+
+    /**
+     * The matcher of the text match modes when {@link ignoreAccents} is set.
+     */
+    private matcher(filterLocale: string | undefined): TextMatcher {
+        return createTextMatcher(filterLocale, { sensitivity: 'base' });
+    }
+
     filter(value: any[], fields: any[], filterValue: any, filterMatchMode: string, filterLocale?: string) {
         let filteredItems: any[] = [];
 
@@ -32,6 +53,10 @@ export class FilterService {
                 return false;
             }
 
+            if (this.ignoreAccents()) {
+                return this.matcher(filterLocale).startsWith(value, filter);
+            }
+
             let filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
             let stringValue = removeAccents(value.toString()).toLocaleLowerCase(filterLocale);
 
@@ -45,6 +70,10 @@ export class FilterService {
 
             if (value === undefined || value === null) {
                 return false;
+            }
+
+            if (this.ignoreAccents()) {
+                return this.matcher(filterLocale).contains(value, filter);
             }
 
             let filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
@@ -62,6 +91,10 @@ export class FilterService {
                 return false;
             }
 
+            if (this.ignoreAccents()) {
+                return !this.matcher(filterLocale).contains(value, filter);
+            }
+
             let filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
             let stringValue = removeAccents(value.toString()).toLocaleLowerCase(filterLocale);
 
@@ -75,6 +108,10 @@ export class FilterService {
 
             if (value === undefined || value === null) {
                 return false;
+            }
+
+            if (this.ignoreAccents()) {
+                return this.matcher(filterLocale).endsWith(value, filter);
             }
 
             let filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
@@ -94,6 +131,7 @@ export class FilterService {
 
             if (value.getTime && filter.getTime) return value.getTime() === filter.getTime();
             else if (value == filter) return true;
+            else if (this.ignoreAccents()) return this.matcher(filterLocale).equals(value, filter);
             else return removeAccents(value.toString()).toLocaleLowerCase(filterLocale) == removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
         },
 
@@ -108,6 +146,7 @@ export class FilterService {
 
             if (value.getTime && filter.getTime) return value.getTime() !== filter.getTime();
             else if (value == filter) return false;
+            else if (this.ignoreAccents()) return !this.matcher(filterLocale).equals(value, filter);
             else return removeAccents(value.toString()).toLocaleLowerCase(filterLocale) != removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
         },
 

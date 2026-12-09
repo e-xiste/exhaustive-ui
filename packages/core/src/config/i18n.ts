@@ -1,5 +1,6 @@
 import { computed, inject, LOCALE_ID, Signal } from '@angular/core';
 import type { Translation } from '@exhaustive-ui/core/api';
+import { createTextMatcher, isEnglishLocale, TextMatcher } from '@exhaustive-ui/core/utils';
 import { Exhaustive } from './exhaustive';
 import { mergeTranslation } from './merge';
 
@@ -34,6 +35,35 @@ export function injectLocale(own?: () => string | null | undefined): Signal<stri
     const config = inject(Exhaustive);
     const appLocale = inject(LOCALE_ID);
     return computed(() => own?.() || config.locale() || appLocale || 'en-US');
+}
+
+/**
+ * The matcher of the typeahead and of the text filters of a component, as a signal: case insensitive with the case rules of the locale (see {@link injectLocale}),
+ * accents ignored when `provideExhaustive({ filterIgnoreAccents: true })` is set.
+ * Must be called in an injection context.
+ * @param own - The component's own locale, usually its `filterLocale` or `locale` input.
+ * @group Functions
+ */
+export function injectTextMatcher(own?: () => string | null | undefined): Signal<TextMatcher> {
+    const config = inject(Exhaustive);
+    const locale = injectLocale(own);
+    return computed(() => createTextMatcher(locale(), { sensitivity: config.filterIgnoreAccents() ? 'base' : 'accent' }));
+}
+
+/**
+ * The locale to format file sizes with the units of `Intl.NumberFormat` (`1,5 Mo` in French), as a signal, or null when the component keeps its own units:
+ * when the application set `fileSizeTypes` in its translation, or when the locale is English.
+ * Must be called in an injection context.
+ * @param own - The component's own locale, usually its `locale` input.
+ * @group Functions
+ */
+export function injectFileSizeLocale(own?: () => string | null | undefined): Signal<string | null> {
+    const config = inject(Exhaustive);
+    const locale = injectLocale(own);
+    return computed(() => {
+        const value = locale();
+        return config.providedTranslationKeys().has('fileSizeTypes') || isEnglishLocale(value) ? null : value;
+    });
 }
 
 /**

@@ -1,6 +1,7 @@
-import { Component, input, LOCALE_ID, provideZonelessChangeDetection } from '@angular/core';
+import { Component, input, LOCALE_ID, provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Exhaustive, formatMessage, injectLabels, injectLocale, injectTranslation, provideExhaustive } from '@exhaustive-ui/core/config';
+import { FilterService } from '@exhaustive-ui/core/api';
+import { Exhaustive, formatMessage, injectFileSizeLocale, injectLabels, injectLocale, injectTextMatcher, injectTranslation, provideExhaustive } from '@exhaustive-ui/core/config';
 
 interface DemoLabels {
     title: string;
@@ -131,6 +132,49 @@ describe('i18n', () => {
             fixture.componentRef.setInput('ownLocale', 'ja-JP');
             await fixture.whenStable();
             expect(fixture.nativeElement.textContent).toContain('/ ja-JP');
+        });
+    });
+
+    describe('matching and file sizes', () => {
+        it('matches with the locale, accents counting unless filterIgnoreAccents is set', () => {
+            TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), { provide: LOCALE_ID, useValue: 'tr' }] });
+            const matcher = TestBed.runInInjectionContext(() => injectTextMatcher());
+            expect(matcher().locale).toBe('tr');
+            expect(matcher().startsWith('Irmak', 'ır')).toBe(true);
+            expect(matcher().startsWith('Éclair', 'ec')).toBe(false);
+
+            TestBed.inject(Exhaustive).setConfig({ filterIgnoreAccents: true });
+            expect(matcher().startsWith('Éclair', 'ec')).toBe(true);
+            expect(TestBed.inject(FilterService).ignoreAccents()).toBe(true);
+        });
+
+        it('makes FilterService ignore every accent, with the case rules of the locale', () => {
+            const service = TestBed.inject(FilterService);
+            // The historical folding only knows the Latin-1 and Latin Extended-A letters
+            expect(service.filters['contains']('Tiếng Việt', 'tieng', 'vi')).toBe(false);
+            expect(service.filters['contains']('Éléphant', 'ele', 'fr')).toBe(true);
+
+            TestBed.inject(Exhaustive).setConfig({ filterIgnoreAccents: true });
+            expect(service.filters['contains']('Tiếng Việt', 'tieng', 'vi')).toBe(true);
+            expect(service.filters['startsWith']('Éléphant', 'ele', 'fr')).toBe(true);
+            expect(service.filters['endsWith']('Straße', 'SSE', 'de')).toBe(true);
+            expect(service.filters['equals']('Café', 'cafe', 'fr')).toBe(true);
+            expect(service.filters['notEquals']('Café', 'cafe', 'fr')).toBe(false);
+            expect(service.filters['notContains']('Café', 'fé', 'fr')).toBe(false);
+            expect(service.filters['startsWith']('Irmak', 'ir', 'tr')).toBe(false);
+            expect(service.filter([{ name: 'Élodie' }, { name: 'Marc' }], ['name'], 'elo', 'startsWith', 'fr')).toEqual([{ name: 'Élodie' }]);
+        });
+
+        it('formats file sizes with Intl unless the locale is English or the application set fileSizeTypes', () => {
+            TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideExhaustive({ locale: 'fr-FR' })] });
+            const own = signal<string | undefined>(undefined);
+            const locale = TestBed.runInInjectionContext(() => injectFileSizeLocale(own));
+            expect(locale()).toBe('fr-FR');
+            own.set('en-GB');
+            expect(locale()).toBeNull();
+            own.set('de');
+            TestBed.inject(Exhaustive).setTranslation({ fileSizeTypes: ['o', 'Ko', 'Mo'] });
+            expect(locale()).toBeNull();
         });
     });
 });

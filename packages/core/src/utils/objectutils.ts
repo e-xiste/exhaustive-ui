@@ -1,3 +1,5 @@
+import { compareText } from './intl';
+
 /**
  * @internal Pre-signals helper kept for the components; not meant for applications and may be removed in a future major.
  */
@@ -171,7 +173,7 @@ export class ObjectUtils {
         if (emptyValue1 && emptyValue2) result = 0;
         else if (emptyValue1) result = order;
         else if (emptyValue2) result = -order;
-        else if (typeof value1 === 'string' && typeof value2 === 'string') result = value1.localeCompare(value2, locale, { numeric: true });
+        else if (typeof value1 === 'string' && typeof value2 === 'string') result = compareText(value1, value2, locale);
         else result = value1 < value2 ? -1 : value1 > value2 ? 1 : 0;
 
         return result;
