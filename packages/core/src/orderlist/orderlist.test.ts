@@ -1,13 +1,13 @@
 import { CdkDragDrop, DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection } from '@angular/core';
+import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { ButtonModule } from '@exhaustive-ui/core/button';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import { ListboxModule } from '@exhaustive-ui/core/listbox';
 import { RippleModule } from '@exhaustive-ui/core/ripple';
 import { OrderList } from './orderlist';
@@ -2354,5 +2354,35 @@ describe('OrderList r22 regressions', () => {
         await fixture.whenStable();
 
         expect(labels()).toEqual(['B', 'A', 'D', 'C']);
+    });
+});
+
+/** Creates the component with the given providers and inputs, for the locale tests. */
+function createLocalized<T>(type: Type<T>, providers: any[] = [], inputs: Record<string, unknown> = {}): { fixture: ComponentFixture<T>; component: T } {
+    TestBed.configureTestingModule({ imports: [type], providers: [provideZonelessChangeDetection(), provideNoopAnimations(), ...providers] });
+    const fixture = TestBed.createComponent(type);
+    for (const [name, value] of Object.entries(inputs)) {
+        fixture.componentRef.setInput(name, value);
+    }
+    fixture.detectChanges();
+    return { fixture, component: fixture.componentInstance };
+}
+
+describe('OrderList - locale (i18n)', () => {
+    const value = [{ name: 'Tiếng Việt' }, { name: 'Éclair' }, { name: 'İzmir' }];
+    const names = (items: unknown[] | null | undefined) => (items ?? []).map((item: any) => item.name);
+
+    it('filters every accent away with filterIgnoreAccents in fr, e finding é', () => {
+        const { component } = createLocalized(OrderList, [provideExhaustive({ locale: 'fr', filterIgnoreAccents: true })], { value, filterBy: 'name' });
+        component.filterValue.set('e');
+        component.filter();
+        expect(names(component.visibleOptions())).toEqual(['Tiếng Việt', 'Éclair']);
+    });
+
+    it('lowers the typed text with the filterLocale input, so the Turkish İ stays findable', () => {
+        const { component } = createLocalized(OrderList, [provideExhaustive({ locale: 'en' })], { value, filterBy: 'name', filterLocale: 'tr' });
+        component.onFilterKeyup({ target: { value: 'İZ' } } as unknown as Event);
+        expect(component.filterValue()).toBe('iz');
+        expect(names(component.visibleOptions())).toEqual(['İzmir']);
     });
 });

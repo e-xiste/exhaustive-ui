@@ -100,7 +100,7 @@ import {
     TableSortIconTemplateContext
 } from '@exhaustive-ui/core/types/table';
 import type { XlsxWorkbook } from '@exhaustive-ui/core/xlsx';
-import { ObjectUtils, UniqueComponentId, ZIndexUtils } from '@exhaustive-ui/core/utils';
+import { compareText, ObjectUtils, UniqueComponentId, ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { Subject, Subscription } from 'rxjs';
 import { TableStyle } from './style/tablestyle';
 
@@ -622,6 +622,9 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
      * @group Props
      */
     readonly filterLocale = input<string | undefined>();
+
+    /** Locale of the filter: `filterLocale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    protected readonly $filterLocale = injectLocale(() => this.filterLocale());
     /**
      * Map instance to keep the expanded rows where key of the map is the data key of the row.
      * @group Props
@@ -1780,7 +1783,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                         if (value1 == null && value2 != null) result = -1;
                         else if (value1 != null && value2 == null) result = 1;
                         else if (value1 == null && value2 == null) result = 0;
-                        else if (typeof value1 === 'string' && typeof value2 === 'string') result = value1.localeCompare(value2);
+                        else if (typeof value1 === 'string' && typeof value2 === 'string') result = compareText(value1, value2, this.$filterLocale());
                         else result = value1 < value2 ? -1 : value1 > value2 ? 1 : 0;
 
                         return order * (result || 0);
@@ -1844,14 +1847,14 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
     multisortField(data1: any, data2: any, multiSortMeta: SortMeta[], index: number): any {
         const value1 = ObjectUtils.resolveFieldData(data1, multiSortMeta[index].field);
         const value2 = ObjectUtils.resolveFieldData(data2, multiSortMeta[index].field);
-        if (ObjectUtils.compare(value1, value2, this.filterLocale()) === 0) {
+        if (ObjectUtils.compare(value1, value2, this.$filterLocale()) === 0) {
             return multiSortMeta.length - 1 > index ? this.multisortField(data1, data2, multiSortMeta, index + 1) : 0;
         }
         return this.compareValuesOnSort(value1, value2, multiSortMeta[index].order);
     }
 
     compareValuesOnSort(value1: any, value2: any, order: any) {
-        return ObjectUtils.sort(value1, value2, order, this.filterLocale(), this._sortOrder());
+        return ObjectUtils.sort(value1, value2, order, this.$filterLocale(), this._sortOrder());
     }
 
     getSortMeta(field: string) {
@@ -2421,7 +2424,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                             globalMatch = (<any>this.filterService).filters[(<any>this._filters()['global']).matchMode](
                                 ObjectUtils.resolveFieldData(this._value()[i], globalFilterField),
                                 (<FilterMetadata>this._filters()['global']).value,
-                                this.filterLocale()
+                                this.$filterLocale()
                             );
 
                             if (negated ? !globalMatch : globalMatch) {
@@ -2486,7 +2489,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             filterValue = this.toWallClockDate(filterValue);
         }
 
-        return filterConstraint(dataFieldValue, filterValue, this.filterLocale());
+        return filterConstraint(dataFieldValue, filterValue, this.$filterLocale());
     }
 
     /** A date (a Date, an ISO text or a value of the DateAdapter) on the wall clock of the display zone, or the value as it is when it is not a date. */

@@ -72,6 +72,7 @@ import {
     transformAnnotation
 } from './imageeditor-engine';
 import { ImageEditorStyle } from './style/imageeditorstyle';
+import { formatList, isEnglishLocale } from '@exhaustive-ui/core/utils';
 
 /**
  * Default texts of ImageEditor.
@@ -1166,7 +1167,8 @@ export class ImageEditor extends BaseComponent<ImageEditorPassThrough> {
         if (this.alt()) parts.unshift(this.alt()!);
         const annotations = this.current().annotations;
         if (annotations.length) {
-            const list = annotations.map((annotation, index) => this.annotationName(annotation, index)).join(', ');
+            const names = annotations.map((annotation, index) => this.annotationName(annotation, index));
+            const list = isEnglishLocale(this.textLocale()) ? names.join(', ') : formatList(names, this.textLocale());
             parts.push(formatMessage(this.labelOf('annotationsDescription'), { 0: annotations.length, 1: list, count: annotations.length, list }, this.textLocale()));
         }
         return parts.join(' ');

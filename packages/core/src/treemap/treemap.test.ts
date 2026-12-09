@@ -1,6 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import type { TreemapDrillEvent, TreemapNode, TreemapNodeEvent } from '@exhaustive-ui/core/types/treemap';
 import { Treemap } from './treemap';
 import { buildTreemapHierarchy, fillTreemapText, findTreemapItem, layoutTreemap, mirrorRect, parseTreemapColor, squarify, treemapContrast, treemapPath, treemapScaleStep, treemapSize, treemapTextTone } from './treemap.utils';
@@ -1013,5 +1013,35 @@ describe('Treemap', () => {
             await templateFixture.whenStable();
             expect(element.querySelector('.custom-tooltip')).toBeNull();
         });
+    });
+});
+
+describe('Treemap - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [Treemap], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(Treemap);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    const NAMES: TreemapNode[] = [
+        { key: 'z', label: 'Zèbre', value: 30 },
+        { key: 'l', label: 'Élan', value: 20 },
+        { key: 'e', label: 'eau', value: 10 }
+    ];
+
+    it('formats the sizes with the locale of provideExhaustive', () => {
+        const treemap = create([provideExhaustive({ locale: 'de' })], { value: NAMES }).componentInstance;
+        expect(treemap.formatValue(1234.5, NAMES[0])).toBe('1.234,5');
+    });
+
+    it('finds the next tile by its first letter, accents counting unless filterIgnoreAccents is set', () => {
+        const treemap = create([provideExhaustive({ locale: 'fr' })], { value: NAMES, animate: false }).componentInstance as any;
+        const from = treemap.tiles().find((tile: any) => tile.key === 'z');
+        expect(treemap.typeahead(from, 'e')?.key).toBe('e');
+        expect(treemap.typeahead(from, 'É')?.key).toBe('l');
+        TestBed.inject(Exhaustive).filterIgnoreAccents.set(true);
+        expect(treemap.typeahead(from, 'e')?.key).toBe('l');
     });
 });

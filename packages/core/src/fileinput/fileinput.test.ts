@@ -4,7 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField, minLength } from '@angular/forms/signals';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import type { FileInputItem, FileInputUploadContext } from '@exhaustive-ui/core/types/fileinput';
 import { FileInput } from './fileinput';
 
@@ -638,5 +638,27 @@ describe('FileInput', () => {
             expect(signal.aborted).toBe(true);
             expect(revoke).toHaveBeenCalledWith(preview);
         });
+    });
+});
+
+describe('FileInput - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [FileInput], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(FileInput);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('formats the sizes with the decimal units of the locale outside English', () => {
+        const input = create([provideExhaustive({ locale: 'fr-FR' })]).componentInstance;
+        expect(input.formatSize(1_500_000)).toMatch(/^1,5[\s\u00a0\u202f]?Mo$/);
+        expect(input.formatSize(1_500)).toMatch(/^1,5[\s\u00a0\u202f]?ko$/);
+    });
+
+    it('keeps the English output and the units of a translation that sets fileSizeTypes', () => {
+        expect(create().componentInstance.formatSize(1_500_000)).toBe('1.5 MB');
+        const input = create([provideExhaustive({ locale: 'fr-FR', translation: { fileSizeTypes: ['o', 'Ko', 'Mo', 'Go', 'To'] } })]).componentInstance;
+        expect(input.formatSize(1_500_000)).toBe('1,5 Mo');
     });
 });

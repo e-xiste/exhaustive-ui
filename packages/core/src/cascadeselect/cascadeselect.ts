@@ -32,7 +32,7 @@ import { equals, findLastIndex, findSingle, focus, getHiddenElementOuterWidth, g
 import { OverlayOptions, OverlayService, PrimeTemplate, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
-import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
+import { formatMessage, injectLocale, injectTextMatcher } from '@exhaustive-ui/core/config';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Fluid } from '@exhaustive-ui/core/fluid';
@@ -460,6 +460,9 @@ export class CascadeSelect extends BaseEditableHolder<CascadeSelectPassThrough> 
      * @group Props
      */
     searchLocale = input<string | undefined>();
+
+    /** Matcher of the typeahead: `searchLocale`, then the locale of the application, accents ignored with `provideExhaustive({ filterIgnoreAccents: true })`. */
+    protected readonly textMatcher = injectTextMatcher(() => this.searchLocale());
     /**
      * Name of the disabled field of an option.
      * @group Props
@@ -1202,7 +1205,7 @@ export class CascadeSelect extends BaseEditableHolder<CascadeSelectPassThrough> 
     }
 
     isOptionMatched(processedOption) {
-        return this.isValidOption(processedOption) && this.getProccessedOptionLabel(processedOption).toLocaleLowerCase(this.searchLocale()).startsWith(this.searchValue()?.toLocaleLowerCase(this.searchLocale()));
+        return this.isValidOption(processedOption) && this.textMatcher().startsWith(this.getProccessedOptionLabel(processedOption), this.searchValue());
     }
 
     isOptionDisabled(option) {

@@ -1,5 +1,6 @@
 import { CspDoc } from '@/doc/configuration/csp-doc';
 import { DynamicDoc } from '@/doc/configuration/dynamic-doc';
+import { FilterLocaleDoc } from '@/doc/configuration/filterlocale-doc';
 import { FilterModeDoc } from '@/doc/configuration/filtermode-doc';
 import { InputVariantDoc } from '@/doc/configuration/inputvariant-doc';
 import { ApiDoc } from '@/doc/configuration/locale/apidoc';
@@ -73,6 +74,11 @@ export class ConfigurationDemo {
             id: 'filter-mode',
             label: 'Filter Mode',
             component: FilterModeDoc
+        },
+        {
+            id: 'filter-locale',
+            label: 'Filter Locale',
+            component: FilterLocaleDoc
         },
         {
             id: 'locale',

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -2677,5 +2677,43 @@ describe('CascadeSelect translation', () => {
         config.setTranslation({ selectionMessage: '{count, plural, one {# élément sélectionné} other {# éléments sélectionnés}}' });
         expect(cascadeSelect.formatSelectionMessage(1)).toBe('1 élément sélectionné');
         expect(cascadeSelect.formatSelectionMessage(2)).toBe('2 éléments sélectionnés');
+    });
+});
+
+/** Creates the component with the given providers and inputs, for the locale tests. */
+function createLocalized<T>(type: Type<T>, providers: any[] = [], inputs: Record<string, unknown> = {}): { fixture: ComponentFixture<T>; component: T } {
+    TestBed.configureTestingModule({ imports: [type], providers: [provideZonelessChangeDetection(), provideNoopAnimations(), ...providers] });
+    const fixture = TestBed.createComponent(type);
+    for (const [name, value] of Object.entries(inputs)) {
+        fixture.componentRef.setInput(name, value);
+    }
+    fixture.detectChanges();
+    return { fixture, component: fixture.componentInstance };
+}
+
+describe('CascadeSelect - locale (i18n)', () => {
+    const options = [{ name: 'Irmak' }, { name: 'Éclair' }];
+
+    it('matches the typeahead with the searchLocale input, then the configured locale', () => {
+        const { fixture, component } = createLocalized(CascadeSelect, [provideExhaustive({ locale: 'en' })], { options, optionLabel: 'name' });
+        const irmak = (component.processedOptions() as any[])[0];
+        component.searchValue.set('ı');
+        expect(component.isOptionMatched(irmak)).toBe(false);
+
+        fixture.componentRef.setInput('searchLocale', 'tr');
+        expect(component.isOptionMatched(irmak)).toBe(true);
+        component.searchValue.set('i');
+        expect(component.isOptionMatched(irmak)).toBe(false);
+    });
+
+    it('ignores accents in the typeahead with filterIgnoreAccents in fr', () => {
+        const strict = createLocalized(CascadeSelect, [provideExhaustive({ locale: 'fr' })], { options, optionLabel: 'name' }).component;
+        strict.searchValue.set('e');
+        expect(strict.isOptionMatched((strict.processedOptions() as any[])[1])).toBe(false);
+
+        TestBed.resetTestingModule();
+        const loose = createLocalized(CascadeSelect, [provideExhaustive({ locale: 'fr', filterIgnoreAccents: true })], { options, optionLabel: 'name' }).component;
+        loose.searchValue.set('e');
+        expect(loose.isOptionMatched((loose.processedOptions() as any[])[1])).toBe(true);
     });
 });

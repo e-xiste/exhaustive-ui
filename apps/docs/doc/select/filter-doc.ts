@@ -1,3 +1,4 @@
+import { RouterModule } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
@@ -8,10 +9,14 @@ import { CommonModule } from '@angular/common';
 @Component({
     selector: 'filter-doc',
     standalone: true,
-    imports: [CommonModule, AppDocSectionText, AppCode, FormsModule, SelectModule],
+    imports: [CommonModule, RouterModule, AppDocSectionText, AppCode, FormsModule, SelectModule],
     template: `
         <app-docsectiontext>
             <p>Select provides built-in filtering that is enabled by adding the <i>filter</i> property.</p>
+            <p>
+                Filtering and typeahead ignore case with the rules of the <i>filterLocale</i>, then of the <i>locale</i> of <i>provideExhaustive</i>, then of the <i>LOCALE_ID</i>. Accents count unless
+                <i>provideExhaustive({{ '{' }} filterIgnoreAccents: true {{ '}' }})</i> is set, with which typing <i>e</i> finds <i>é</i>. See the <a routerLink="/configuration" fragment="filter-locale">configuration</a>.
+            </p>
         </app-docsectiontext>
         <div class="card flex justify-center">
             <p-select [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" [filter]="true" filterBy="name" [showClear]="true" placeholder="Select a Country" class="w-full md:w-56">

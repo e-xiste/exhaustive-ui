@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, signal, Type, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -3906,5 +3906,44 @@ describe('IconData icons', () => {
         expect(svg.hasAttribute('data-spin')).toBe(true);
         expect(svg.querySelector('path')?.getAttribute('d')).toBe(check.d);
         expect(fixture.nativeElement.querySelector('i[data-pc-section="loadingicon"]')).toBeNull();
+    });
+});
+
+/** Creates the component with the given providers and inputs, for the locale tests. */
+function createLocalized<T>(type: Type<T>, providers: any[] = [], inputs: Record<string, unknown> = {}): { fixture: ComponentFixture<T>; component: T } {
+    TestBed.configureTestingModule({ imports: [type], providers: [provideZonelessChangeDetection(), provideNoopAnimations(), ...providers] });
+    const fixture = TestBed.createComponent(type);
+    for (const [name, value] of Object.entries(inputs)) {
+        fixture.componentRef.setInput(name, value);
+    }
+    fixture.detectChanges();
+    return { fixture, component: fixture.componentInstance };
+}
+
+describe('Tree - locale (i18n)', () => {
+    const value = [{ label: 'Tiếng Việt' }, { label: 'Éclair' }, { label: 'Irmak' }];
+    const labels = (nodes: unknown[] | null | undefined) => (nodes ?? []).map((node: any) => node.label);
+
+    it('filters the Latin accents by default, and every accent with filterIgnoreAccents in fr', () => {
+        const strict = createLocalized(Tree, [provideExhaustive({ locale: 'fr' })], { value, filter: true }).component;
+        strict._filter('ecl');
+        expect(labels(strict.filteredNodes())).toEqual(['Éclair']);
+        strict._filter('tieng');
+        expect(labels(strict.filteredNodes())).toEqual([]);
+
+        TestBed.resetTestingModule();
+        const loose = createLocalized(Tree, [provideExhaustive({ locale: 'fr', filterIgnoreAccents: true })], { value, filter: true }).component;
+        loose._filter('tieng');
+        expect(labels(loose.filteredNodes())).toEqual(['Tiếng Việt']);
+    });
+
+    it('follows the Turkish case rules of the filterLocale input when accents are ignored', () => {
+        const { fixture, component } = createLocalized(Tree, [provideExhaustive({ locale: 'en', filterIgnoreAccents: true })], { value, filter: true });
+        component._filter('ır');
+        expect(labels(component.filteredNodes())).toEqual([]);
+
+        fixture.componentRef.setInput('filterLocale', 'tr');
+        component._filter('ır');
+        expect(labels(component.filteredNodes())).toEqual(['Irmak']);
     });
 });

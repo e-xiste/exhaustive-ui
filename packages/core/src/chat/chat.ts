@@ -22,7 +22,7 @@ import {
     inject
 } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
-import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
+import { formatMessage, injectFileSizeLocale, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { DateAdapter } from '@exhaustive-ui/core/date';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
@@ -51,6 +51,7 @@ import type {
 } from '@exhaustive-ui/core/types/chat';
 import { uuid } from '@exhaustive-ui/utils';
 import { ChatStyle } from './style/chatstyle';
+import { formatFileSize } from '@exhaustive-ui/core/utils';
 
 /**
  * Default texts of Chat.
@@ -824,6 +825,9 @@ export class Chat extends BaseComponent<ChatPassThrough> {
 
     private readonly locale = injectLocale();
 
+    /** Locale of the sizes of the attachments, or null to keep the units of the translation. */
+    private readonly fileSizeLocale = injectFileSizeLocale();
+
     private readonly dateAdapter = inject(DateAdapter);
 
     readonly mergedLabels = injectLabels<ChatLabels>('chat', CHAT_DEFAULT_LABELS, this.labels);
@@ -959,6 +963,10 @@ export class Chat extends BaseComponent<ChatPassThrough> {
     }
 
     sizeOf(bytes: number): string {
+        const intlLocale = this.fileSizeLocale();
+        if (intlLocale) {
+            return formatFileSize(bytes, intlLocale);
+        }
         const units: readonly string[] = this.translation().fileSizeTypes ?? ['B', 'KB', 'MB', 'GB', 'TB'];
         if (bytes < 1024) {
             return `${bytes} ${units[0]}`;

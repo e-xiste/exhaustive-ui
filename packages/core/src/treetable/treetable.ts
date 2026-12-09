@@ -53,7 +53,7 @@ import {
 import { BlockableUI, FilterMetadata, FilterService, OverlayService, PrimeTemplate, ScrollerOptions, SharedModule, SortMeta, TreeNode, TreeTableNode } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
-import { injectTranslation } from '@exhaustive-ui/core/config';
+import { injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Checkbox } from '@exhaustive-ui/core/checkbox';
 import { DomHandler } from '@exhaustive-ui/core/dom';
@@ -91,6 +91,7 @@ import {
 } from '@exhaustive-ui/core/types/treetable';
 import { Subject, Subscription } from 'rxjs';
 import { TreeTableStyle } from './style/treetablestyle';
+import { compareText } from '@exhaustive-ui/core/utils';
 
 const TREETABLE_INSTANCE = new InjectionToken<TreeTable>('TREETABLE_INSTANCE');
 
@@ -615,6 +616,9 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
      * @group Props
      */
     readonly filterLocale = input<string | undefined>();
+
+    /** Locale of the filter: `filterLocale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    protected readonly $filterLocale = injectLocale(() => this.filterLocale());
     /**
      * Locale to be used in paginator formatting.
      * @group Props
@@ -1425,7 +1429,7 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
                 if (value1 == null && value2 != null) result = -1;
                 else if (value1 != null && value2 == null) result = 1;
                 else if (value1 == null && value2 == null) result = 0;
-                else if (typeof value1 === 'string' && typeof value2 === 'string') result = value1.localeCompare(value2, undefined, { numeric: true });
+                else if (typeof value1 === 'string' && typeof value2 === 'string') result = compareText(value1, value2, this.$filterLocale());
                 else result = value1 < value2 ? -1 : value1 > value2 ? 1 : 0;
 
                 return this._sortOrder() * result;
@@ -1492,8 +1496,8 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
         else if (value1 != null && value2 == null) result = 1;
         else if (value1 == null && value2 == null) result = 0;
         if (typeof value1 == 'string' || value1 instanceof String) {
-            if (value1.localeCompare && value1 != value2) {
-                return multiSortMeta[index].order * value1.localeCompare(value2, undefined, { numeric: true });
+            if (value1 != value2) {
+                return multiSortMeta[index].order * compareText(String(value1), String(value2), this.$filterLocale());
             }
         } else {
             result = value1 < value2 ? -1 : 1;
@@ -2419,7 +2423,7 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
     isFilterMatched(node: TreeTableNode, filterOptions: TreeTableFilterOptions) {
         let { filterField, filterValue, filterConstraint, isStrictMode, globalFilterFieldsArray } = <any>filterOptions;
         let matched = false;
-        const isMatched = (field: string) => filterConstraint(resolveFieldData(node.data, field), filterValue, <string>this.filterLocale());
+        const isMatched = (field: string) => filterConstraint(resolveFieldData(node.data, field), filterValue, <string>this.$filterLocale());
 
         matched = globalFilterFieldsArray?.length ? globalFilterFieldsArray.some((globalFilterField) => isMatched(globalFilterField.field || globalFilterField)) : isMatched(filterField);
 

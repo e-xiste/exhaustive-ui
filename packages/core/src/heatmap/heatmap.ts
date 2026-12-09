@@ -1,5 +1,5 @@
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
-import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, ElementRef, inject, input, LOCALE_ID, NgModule, output, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
+import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, ElementRef, inject, input, NgModule, output, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
@@ -258,8 +258,6 @@ export class Heatmap extends BaseComponent<HeatmapPassThrough> {
 
     _componentStyle = inject(HeatmapStyle);
 
-    private readonly appLocale = inject(LOCALE_ID);
-
     constructor() {
         super();
         this.bindHostAttrs(this.bindDirectiveInstance, () => this.ptms(['host', 'root']));
@@ -372,7 +370,7 @@ export class Heatmap extends BaseComponent<HeatmapPassThrough> {
      */
     readonly valueFormatter = input<((value: number) => string) | undefined>();
     /**
-     * Locale of the default number format. Defaults to the application's `LOCALE_ID`.
+     * Locale of the default number format. Defaults to the `locale` of `provideExhaustive`, then the application's `LOCALE_ID`.
      * @group Props
      */
     readonly locale = input<string | undefined>();
@@ -462,7 +460,7 @@ export class Heatmap extends BaseComponent<HeatmapPassThrough> {
 
     readonly legendItems = computed(() => heatmapLegend(this.colorScale(), this.colors()));
 
-    private readonly numberFormat = computed(() => heatmapNumberFormat(this.locale() || this.appLocale));
+    private readonly numberFormat = computed(() => heatmapNumberFormat(this.textLocale()));
 
     readonly format = computed<(value: number) => string>(() => {
         const formatter = this.valueFormatter();

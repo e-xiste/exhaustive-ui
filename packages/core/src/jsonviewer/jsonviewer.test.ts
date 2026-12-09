@@ -1,6 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
 import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import { DateTime } from 'luxon';
@@ -885,5 +885,32 @@ describe('JsonViewer dates and time zones', () => {
 
     it('formats the dates in UTC with the native adapter in UTC', async () => {
         expect(await textsOf([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })], { at: '2026-12-09T23:00:00Z' }, FORMAT)).toEqual(['{1 key}', 'at: Dec 9, 2026, 11:00 PM']);
+    });
+});
+
+describe('JsonViewer - locale (i18n)', () => {
+    async function focusedAfterTyping(filterIgnoreAccents: boolean, typed: string) {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideExhaustive({ locale: 'fr', filterIgnoreAccents })] });
+        const fixture = TestBed.createComponent(JsonViewer);
+        fixture.componentRef.setInput('value', { zèbre: 1, Éclair: 2, eau: 3 });
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        const items = () => Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('[role="treeitem"]'));
+        const start = items().find((element) => element.textContent!.includes('zèbre'))!;
+        start.focus();
+        start.dispatchEvent(new KeyboardEvent('keydown', { key: typed, bubbles: true, cancelable: true }));
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const text = (document.activeElement as HTMLElement).textContent!.trim();
+        fixture.destroy();
+        return text;
+    }
+
+    it('moves to the next key starting with the typed letter, accents counting unless filterIgnoreAccents is set', async () => {
+        expect(await focusedAfterTyping(false, 'e')).toContain('eau');
+        expect(await focusedAfterTyping(false, 'É')).toContain('Éclair');
+        expect(await focusedAfterTyping(true, 'e')).toContain('Éclair');
     });
 });

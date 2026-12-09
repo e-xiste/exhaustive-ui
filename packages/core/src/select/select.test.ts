@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, DebugElement, effect, provideZonelessChangeDetection, signal, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, DebugElement, effect, inject, provideZonelessChangeDetection, signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -6076,5 +6076,54 @@ describe('Select translation', () => {
         await fixture.whenStable();
 
         expect(fixture.nativeElement.querySelector('[aria-label="Ouvrir la liste"]')).toBeTruthy();
+    });
+});
+
+/** Creates the component with the given providers and inputs, for the locale tests. */
+function createLocalized<T>(type: Type<T>, providers: any[] = [], inputs: Record<string, unknown> = {}): { fixture: ComponentFixture<T>; component: T } {
+    TestBed.configureTestingModule({ imports: [type], providers: [provideZonelessChangeDetection(), provideNoopAnimations(), ...providers] });
+    const fixture = TestBed.createComponent(type);
+    for (const [name, value] of Object.entries(inputs)) {
+        fixture.componentRef.setInput(name, value);
+    }
+    fixture.detectChanges();
+    return { fixture, component: fixture.componentInstance };
+}
+
+describe('Select - locale (i18n)', () => {
+    const labels = (options: unknown[] | undefined) => (options ?? []).map((option: any) => option?.label ?? option);
+
+    it('filters primitive options accent-sensitively by default, and ignores accents with filterIgnoreAccents in fr', () => {
+        const strict = createLocalized(Select, [provideExhaustive({ locale: 'fr' })], { options: ['Éclair', 'eau', 'Fin'] }).component;
+        strict._filterValue.set('ec');
+        expect(labels(strict.visibleOptions())).toEqual([]);
+        strict._filterValue.set('éc');
+        expect(labels(strict.visibleOptions())).toEqual(['Éclair']);
+
+        TestBed.resetTestingModule();
+        const loose = createLocalized(Select, [provideExhaustive({ locale: 'fr', filterIgnoreAccents: true })], { options: ['Éclair', 'eau', 'Fin'] }).component;
+        loose._filterValue.set('e');
+        expect(labels(loose.visibleOptions())).toEqual(['Éclair', 'eau']);
+    });
+
+    it('filters object options through FilterService with every accent ignored when filterIgnoreAccents is set', () => {
+        const options = [{ label: 'Tiếng Việt' }, { label: 'Éclair' }, { label: 'Fin' }];
+        const { component } = createLocalized(Select, [provideExhaustive({ locale: 'fr', filterIgnoreAccents: true })], { options, optionLabel: 'label' });
+        component._filterValue.set('e');
+        expect(labels(component.visibleOptions())).toEqual(['Tiếng Việt', 'Éclair']);
+        component._filterValue.set('viet');
+        expect(labels(component.visibleOptions())).toEqual(['Tiếng Việt']);
+    });
+
+    it('matches the typeahead with the Turkish case rules, the filterLocale input winning over the configuration', () => {
+        const { fixture, component } = createLocalized(Select, [provideExhaustive({ locale: 'tr' })], { options: ['Irmak', 'İzmir'] });
+        component.searchValue.set('ı');
+        expect(component.isOptionMatched('Irmak')).toBe(true);
+        component.searchValue.set('i');
+        expect(component.isOptionMatched('Irmak')).toBe(false);
+        expect(component.isOptionMatched('İzmir')).toBe(true);
+
+        fixture.componentRef.setInput('filterLocale', 'en');
+        expect(component.isOptionMatched('Irmak')).toBe(true);
     });
 });

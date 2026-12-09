@@ -11,6 +11,7 @@ import { isIOS } from '@exhaustive-ui/utils';
 import { ContextMenu, ContextMenuSub } from './contextmenu';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { provideExhaustive } from '@exhaustive-ui/core/config';
 @Component({
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
@@ -2324,5 +2325,34 @@ describe('ContextMenu long press on an iPad', () => {
     it('still treats a Mac without touch as a desktop', () => {
         fakeDevice('MacIntel', 0);
         expect(isIOS()).toBe(false);
+    });
+});
+
+describe('ContextMenu - locale (i18n)', () => {
+    function create(locale: string, filterIgnoreAccents = false) {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideNoopAnimations(), provideExhaustive({ locale, filterIgnoreAccents })] });
+        const fixture = TestBed.createComponent(ContextMenu);
+        fixture.componentRef.setInput('model', []);
+        fixture.detectChanges();
+        return fixture.componentInstance;
+    }
+
+    const typed = (menu: ContextMenu, search: string, label: string) => {
+        menu.searchValue.set(search);
+        return menu.isItemMatched({ item: { label } });
+    };
+
+    it('matches the typed letters with the Turkish dotted and dotless i', () => {
+        const menu = create('tr');
+        expect(typed(menu, 'ı', 'Irmak')).toBe(true);
+        expect(typed(menu, 'i', 'Irmak')).toBe(false);
+        expect(typed(menu, 'iz', 'İzmir')).toBe(true);
+    });
+
+    it('ignores accents in French only with filterIgnoreAccents', () => {
+        expect(typed(create('fr'), 'e', 'Éditer')).toBe(false);
+        expect(typed(create('fr'), 'é', 'Éditer')).toBe(true);
+        expect(typed(create('fr', true), 'e', 'Éditer')).toBe(true);
     });
 });

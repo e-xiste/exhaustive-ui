@@ -2,6 +2,7 @@ import { Component, LOCALE_ID, PLATFORM_ID, provideZonelessChangeDetection, sign
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import type { AnimatedNumberAnimationEvent } from '@exhaustive-ui/core/types/animatednumber';
 import { AnimatedNumber, animatedNumberParts } from './animatednumber';
+import { provideExhaustive } from '@exhaustive-ui/core/config';
 
 @Component({
     standalone: true,
@@ -574,5 +575,22 @@ describe('AnimatedNumber', () => {
             expect(reel.style.position).toBe('absolute');
             expect(column.style.position).toBe('relative');
         });
+    });
+});
+
+describe('AnimatedNumber - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [AnimatedNumber], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(AnimatedNumber);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('formats with the locale of provideExhaustive before LOCALE_ID, and its own locale first', () => {
+        const fixture = create([provideExhaustive({ locale: 'de' }), { provide: LOCALE_ID, useValue: 'en-US' }], { value: 1234.5 });
+        expect(fixture.componentInstance.text()).toBe('1.234,5');
+        fixture.componentRef.setInput('locale', 'en-US');
+        expect(fixture.componentInstance.text()).toBe('1,234.5');
     });
 });

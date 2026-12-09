@@ -1,6 +1,6 @@
 import { Component, PLATFORM_ID, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import type { SparklinePointChangeEvent, SparklineSummary } from '@exhaustive-ui/core/types/sparkline';
 import { Sparkline } from './sparkline';
 import { areaPath, barPaths, bulletRanges, indexAt, lineCoordinates, linePath, median, normalizeSparklineData, scaleY, segments, sparklineDomain, winLossPaths } from './sparklinegeometry';
@@ -720,5 +720,22 @@ describe('Sparkline on the server', () => {
         await fixture.whenStable();
         expect(fixture.componentInstance.activeIndex()).toBe(2);
         expect(fixture.componentInstance.tooltipPosition()).toEqual({ left: 0, top: 0 });
+    });
+});
+
+describe('Sparkline - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [Sparkline], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(Sparkline);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('formats the numbers with the locale of provideExhaustive, then its own locale', () => {
+        const fixture = create([provideExhaustive({ locale: 'de' })], { data: [1, 2, 3] });
+        expect(fixture.componentInstance.format()(1234.5)).toBe('1.234,5');
+        fixture.componentRef.setInput('locale', 'fr-FR');
+        expect(fixture.componentInstance.format()(1234.5)).toMatch(/^1[\s\u00a0\u202f]234,5$/);
     });
 });

@@ -1,6 +1,6 @@
 import { Component, PLATFORM_ID, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import type { HeatmapCellClickEvent, HeatmapScale } from '@exhaustive-ui/core/types/heatmap';
 import { Heatmap, normalizeHeatmapData } from './heatmap';
 import { createHeatmapScale, heatmapGridMove, heatmapLegend, heatmapLevel, heatmapLevelColor, heatmapLuminance, heatmapSteps, heatmapTextColor, heatmapTone } from './heatmapscale';
@@ -656,5 +656,20 @@ describe('Heatmap on the server', () => {
         expect(element.querySelector('svg')!.getAttribute('width')).toBe('640');
         expect(fixture.componentInstance.measuredWidth()).toBeNull();
         expect(element.querySelector('.p-hidden-accessible')!.textContent).toContain('2 rows by 2 columns, values from 1 to 4');
+    });
+});
+
+describe('Heatmap - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [Heatmap], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(Heatmap);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('formats the numbers with the locale of provideExhaustive', () => {
+        const heatmap = create([provideExhaustive({ locale: 'de' })]).componentInstance;
+        expect(heatmap.format()(1234.5)).toBe('1.234,5');
     });
 });

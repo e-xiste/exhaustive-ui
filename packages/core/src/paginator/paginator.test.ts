@@ -1,5 +1,5 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, provideZonelessChangeDetection, viewChild } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { FormControl, FormGroup, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -12,7 +12,7 @@ import { PaginatorState } from '@exhaustive-ui/core/types/paginator';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { PrimeTemplate } from '@exhaustive-ui/core/api';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 // Test component for basic paginator functionality
 @Component({
     changeDetection: ChangeDetectionStrategy.Eager,
@@ -1656,5 +1656,28 @@ describe('Paginator translation', () => {
         fixture.componentRef.setInput('totalRecords', 22);
         await fixture.whenStable();
         expect(report(fixture)).toBe('22 rekordy');
+    });
+});
+
+describe('Paginator - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [Paginator], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(Paginator);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('writes the page numbers with the digits of the locale of provideExhaustive', () => {
+        const fixture = create([provideExhaustive({ locale: 'ar-EG' })], { totalRecords: 100, rows: 10 });
+        expect(fixture.componentInstance.getLocalization(5)).toBe('٥');
+        fixture.componentRef.setInput('locale', 'en-US');
+        expect(fixture.componentInstance.getLocalization(5)).toBe('5');
+    });
+
+    it('takes the digits of the browser when no locale is configured, whatever the LOCALE_ID', () => {
+        const fixture = create([{ provide: LOCALE_ID, useValue: 'ar-EG' }], { totalRecords: 100, rows: 10 });
+        expect((fixture.componentInstance as any).$numberLocale()).toBeUndefined();
+        expect(fixture.componentInstance.getLocalization(5)).toBe(new Intl.NumberFormat(undefined, { useGrouping: false }).format(5));
     });
 });

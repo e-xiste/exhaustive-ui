@@ -25,8 +25,8 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { find, findSingle, focus, getOuterHeight, getOuterWidth, removeAccents, resolveFieldData } from '@exhaustive-ui/utils';
-import { BlockableUI, PrimeTemplate, ScrollerOptions, SharedModule, TranslationKeys, TreeDragDropService, TreeNode } from '@exhaustive-ui/core/api';
+import { find, findSingle, focus, getOuterHeight, getOuterWidth, resolveFieldData } from '@exhaustive-ui/utils';
+import { BlockableUI, foldLatin, PrimeTemplate, ScrollerOptions, SharedModule, TranslationKeys, TreeDragDropService, TreeNode } from '@exhaustive-ui/core/api';
 import { AutoFocusModule } from '@exhaustive-ui/core/autofocus';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
@@ -60,6 +60,7 @@ import {
 } from '@exhaustive-ui/core/types/tree';
 import { Subscription } from 'rxjs';
 import { TreeStyle } from './style/treestyle';
+import { injectLocale, injectTextMatcher } from '@exhaustive-ui/core/config';
 
 const TREE_INSTANCE = new InjectionToken<Tree>('TREE_INSTANCE');
 
@@ -1115,6 +1116,12 @@ export class Tree extends BaseComponent<TreePassThrough> implements BlockableUI 
      * @group Props
      */
     filterLocale = input<string | undefined>();
+
+    /** Locale of the filter: `filterLocale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    protected readonly $filterLocale = injectLocale(() => this.filterLocale());
+
+    /** Matcher of the filter and of the typeahead, for the locale of the filter, accents ignored with `provideExhaustive({ filterIgnoreAccents: true })`. */
+    protected readonly textMatcher = injectTextMatcher(() => this.filterLocale());
     /**
      * Height of the scrollable viewport.
      * @group Props
@@ -1937,7 +1944,7 @@ export class Tree extends BaseComponent<TreePassThrough> implements BlockableUI 
         } else {
             const filteredNodes: TreeNode<any>[] = [];
             const searchFields: string[] = this.filterBy().split(',');
-            const filterText = removeAccents(filterValue).toLocaleLowerCase(this.filterLocale());
+            const filterText = this.foldFilterText(filterValue);
             const isStrictMode = this.filterMode() === 'strict';
             for (let node of <TreeNode<any>[]>this.value()) {
                 let copyNode = { ...node };
@@ -2020,11 +2027,17 @@ export class Tree extends BaseComponent<TreePassThrough> implements BlockableUI 
         }
     }
 
+    /** A text folded for the filter: case and every accent ignored with `filterIgnoreAccents`, else case and the Latin accents ignored, as always. */
+    private foldFilterText(text: string): string {
+        const matcher = this.textMatcher();
+        return matcher.sensitivity === 'base' ? matcher.fold(text) : foldLatin(text, this.$filterLocale());
+    }
+
     isFilterMatched(node: TreeNode, params: any) {
         let { searchFields, filterText, isStrictMode } = params;
         let matched = false;
         for (let field of searchFields) {
-            let fieldValue = removeAccents(String(resolveFieldData(node, field))).toLocaleLowerCase(this.filterLocale());
+            let fieldValue = this.foldFilterText(String(resolveFieldData(node, field)));
             if (fieldValue.indexOf(filterText) > -1) {
                 matched = true;
             }

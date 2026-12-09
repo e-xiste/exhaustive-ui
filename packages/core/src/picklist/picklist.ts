@@ -50,6 +50,7 @@ import {
     PickListTransferIconTemplateContext
 } from '@exhaustive-ui/core/types/picklist';
 import { PickListStyle } from './style/pickliststyle';
+import { injectLocale } from '@exhaustive-ui/core/config';
 
 const PICKLIST_INSTANCE = new InjectionToken<PickList>('PICKLIST_INSTANCE');
 
@@ -592,6 +593,9 @@ export class PickList extends BaseComponent {
      * @group Props
      */
     readonly filterLocale = input<string | undefined>();
+
+    /** Locale of the filter: `filterLocale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    protected readonly $filterLocale = injectLocale(() => this.filterLocale());
     /**
      * Whether to show filter input for source list when filterBy is enabled.
      * @group Props
@@ -1193,13 +1197,13 @@ export class PickList extends BaseComponent {
     }
 
     filterSource(value: any = '') {
-        this.filterValueSource = value.trim().toLocaleLowerCase(this.filterLocale());
+        this.filterValueSource = value.trim().toLocaleLowerCase(this.$filterLocale());
         this.filter(<any[]>this.source(), this.SOURCE_LIST);
         this.onSourceFilter.emit({ query: this.filterValueSource, value: this.visibleOptionsSource });
     }
 
     filterTarget(value: any = '') {
-        this.filterValueTarget = value.trim().toLocaleLowerCase(this.filterLocale());
+        this.filterValueTarget = value.trim().toLocaleLowerCase(this.$filterLocale());
         this.filter(<any[]>this.target(), this.TARGET_LIST);
         this.onTargetFilter.emit({ query: this.filterValueTarget, value: this.visibleOptionsTarget });
     }
@@ -1208,10 +1212,10 @@ export class PickList extends BaseComponent {
         let searchFields = (<string>this.filterBy()).split(',');
 
         if (listType === this.SOURCE_LIST) {
-            this.visibleOptionsSource = this.filterService.filter(data, searchFields, this.filterValueSource, this.filterMatchMode(), this.filterLocale());
+            this.visibleOptionsSource = this.filterService.filter(data, searchFields, this.filterValueSource, this.filterMatchMode(), this.$filterLocale());
             this.onSourceFilter.emit({ query: this.filterValueSource, value: this.visibleOptionsSource });
         } else if (listType === this.TARGET_LIST) {
-            this.visibleOptionsTarget = this.filterService.filter(data, searchFields, this.filterValueTarget, this.filterMatchMode(), this.filterLocale());
+            this.visibleOptionsTarget = this.filterService.filter(data, searchFields, this.filterValueTarget, this.filterMatchMode(), this.$filterLocale());
             this.onTargetFilter.emit({ query: this.filterValueTarget, value: this.visibleOptionsTarget });
         }
     }

@@ -46,6 +46,7 @@ import type {
 import { MotionOptions } from '@exhaustive-ui/motion';
 import { uuid } from '@exhaustive-ui/utils';
 import { CommandPaletteStyle } from './style/commandpalettestyle';
+import { foldText } from '@exhaustive-ui/core/utils';
 
 /**
  * Default texts of CommandPalette.
@@ -83,7 +84,7 @@ export interface CommandPaletteMatch {
 
 const MAX_MATCH_LENGTH = 256;
 
-const foldChar = (char: string) => char.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().charAt(0) || char.toLowerCase();
+const foldChar = (char: string, locale?: string) => foldText(char, locale).charAt(0) || char.toLowerCase();
 
 const isSeparator = (char: string) => /[\s\-_/.:,()[\]]/.test(char);
 
@@ -102,13 +103,14 @@ const wordStartBonus = (text: string, index: number) => {
  * case and accents ignored. Consecutive characters, the start of words and an early first match score higher.
  * @param {string} text - The searched text, a label for instance.
  * @param {string} query - The typed query.
+ * @param {string} locale - The locale of the case rules, such as `tr` for the dotted and dotless i. The default locale of the runtime when not given.
  * @returns The score and the indexes of the matched characters, or null when the text does not match.
  * @group Functions
  */
-export function commandPaletteFuzzyMatch(text: string | null | undefined, query: string | null | undefined): CommandPaletteMatch | null {
+export function commandPaletteFuzzyMatch(text: string | null | undefined, query: string | null | undefined, locale?: string): CommandPaletteMatch | null {
     const q = Array.from(query ?? '')
         .filter((char) => !/\s/.test(char))
-        .map(foldChar);
+        .map((char) => foldChar(char, locale));
     if (!q.length) {
         return { score: 0, matches: [] };
     }
@@ -120,7 +122,7 @@ export function commandPaletteFuzzyMatch(text: string | null | undefined, query:
     }
     const folded: string[] = [];
     for (let j = 0; j < n; j++) {
-        folded.push(foldChar(t[j]));
+        folded.push(foldChar(t[j], locale));
     }
     const back = new Int32Array(m * n).fill(-1);
     let previous = new Float64Array(n).fill(-Infinity);
@@ -964,10 +966,10 @@ export class CommandPalette extends BaseComponent<CommandPalettePassThrough> {
                         if (result === false || (typeof result === 'number' && !(result > 0))) return;
                         score = result === true ? 1 : (result as number);
                     } else {
-                        const labelMatch = commandPaletteFuzzyMatch(item.label, query);
+                        const labelMatch = commandPaletteFuzzyMatch(item.label, query, this.locale());
                         let keywordScore = -Infinity;
                         for (const keyword of item.keywords ?? []) {
-                            const match = commandPaletteFuzzyMatch(keyword, query);
+                            const match = commandPaletteFuzzyMatch(keyword, query, this.locale());
                             if (match) keywordScore = Math.max(keywordScore, match.score * 0.8);
                         }
                         if (!labelMatch && keywordScore === -Infinity) return;

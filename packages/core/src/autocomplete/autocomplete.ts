@@ -32,7 +32,7 @@ import { equals, findLastIndex, findSingle, focus, isEmpty, isNotEmpty, resolveF
 import { OverlayOptions, PrimeTemplate, ScrollerOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
-import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
+import { formatMessage, injectLocale, injectTextMatcher } from '@exhaustive-ui/core/config';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Chip } from '@exhaustive-ui/core/chip';
@@ -643,6 +643,9 @@ export class AutoComplete<T = any> extends BaseInput<AutoCompletePassThrough> {
      * @group Props
      */
     searchLocale = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });
+
+    /** Matcher of the options with the typed text, for the locale of the application. */
+    protected readonly textMatcher = injectTextMatcher();
     /**
      * Property name or getter function to use as the disabled flag of an option, defaults to false when not defined.
      * @group Props
@@ -1142,7 +1145,7 @@ export class AutoComplete<T = any> extends BaseInput<AutoCompletePassThrough> {
     }
 
     isOptionMatched(option, value) {
-        return this.isValidOption(option) && this.getOptionLabel(option).toLocaleLowerCase(this.searchLocale()) === value.toLocaleLowerCase(this.searchLocale());
+        return this.isValidOption(option) && this.textMatcher().equals(this.getOptionLabel(option), value);
     }
 
     isInputClicked(event) {

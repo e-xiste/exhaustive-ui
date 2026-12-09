@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -2130,5 +2130,33 @@ describe('TreeSelect translation', () => {
         const label = fixture.nativeElement.querySelector('.p-treeselect-label') as HTMLElement;
         expect(label.textContent).not.toContain('empty');
         expect(label.textContent?.trim()).toBe('');
+    });
+});
+
+/** Creates the component with the given providers and inputs, for the locale tests. */
+function createLocalized<T>(type: Type<T>, providers: any[] = [], inputs: Record<string, unknown> = {}): { fixture: ComponentFixture<T>; component: T } {
+    TestBed.configureTestingModule({ imports: [type], providers: [provideZonelessChangeDetection(), provideNoopAnimations(), ...providers] });
+    const fixture = TestBed.createComponent(type);
+    for (const [name, value] of Object.entries(inputs)) {
+        fixture.componentRef.setInput(name, value);
+    }
+    fixture.detectChanges();
+    return { fixture, component: fixture.componentInstance };
+}
+
+describe('TreeSelect - locale (i18n)', () => {
+    it('passes its filterLocale to the tree of the panel', async () => {
+        const options = [
+            { label: 'Irmak', key: 'irmak' },
+            { label: 'Ankara', key: 'ankara' }
+        ];
+        const { fixture, component } = createLocalized(TreeSelect, [provideExhaustive({ locale: 'en', filterIgnoreAccents: true })], { options, filter: true, filterLocale: 'tr' });
+        component.show();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const tree = component.treeViewChild()!;
+        expect(tree).toBeTruthy();
+        tree._filter('ır');
+        expect((tree.filteredNodes() ?? []).map((node) => node.label)).toEqual(['Irmak']);
     });
 });

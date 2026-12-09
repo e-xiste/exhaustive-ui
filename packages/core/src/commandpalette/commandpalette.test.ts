@@ -1,7 +1,7 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import type { CommandPaletteFilter, CommandPaletteItem, CommandPalettePageChangeEvent, CommandPaletteSearchEvent, CommandPaletteSelectEvent } from '@exhaustive-ui/core/types/commandpalette';
 import { CommandPalette, commandPaletteFuzzyMatch } from './commandpalette';
 
@@ -922,5 +922,33 @@ describe('CommandPalette', () => {
             await press('ArrowDown', { isComposing: true });
             expect(active()?.textContent).toContain('New File');
         });
+    });
+});
+
+describe('CommandPalette - locale (i18n)', () => {
+    it('folds the query and the labels with the case rules of the locale', () => {
+        // Turkish: I lowers to the dotless ı, İ to i
+        expect(commandPaletteFuzzyMatch('Irmak', 'ır', 'tr')).not.toBeNull();
+        expect(commandPaletteFuzzyMatch('Irmak', 'ir', 'tr')).toBeNull();
+        expect(commandPaletteFuzzyMatch('Irmak', 'ir', 'en')).not.toBeNull();
+        expect(commandPaletteFuzzyMatch('İzmir', 'izm', 'tr')?.matches).toEqual([0, 1, 2]);
+        // accents stay ignored, whatever the locale
+        expect(commandPaletteFuzzyMatch('Préférences', 'prefe', 'fr')).not.toBeNull();
+    });
+
+    it('filters its items with the locale of provideExhaustive', async () => {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideExhaustive({ locale: 'tr' })] });
+        const fixture = TestBed.createComponent(CommandPalette);
+        fixture.componentRef.setInput('items', [
+            { id: 'irmak', label: 'Irmak' },
+            { id: 'izmir', label: 'İzmir' }
+        ]);
+        const palette = fixture.componentInstance;
+        palette.query.set('ı');
+        await fixture.whenStable();
+        expect(palette.options().map((option) => option.item.id)).toEqual(['irmak']);
+        palette.query.set('i');
+        await fixture.whenStable();
+        expect(palette.options().map((option) => option.item.id)).toEqual(['izmir']);
     });
 });

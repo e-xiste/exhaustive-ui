@@ -1,6 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import type { GaugeCenterTemplateContext, GaugeRange } from '@exhaustive-ui/core/types/gauge';
 import { Gauge } from './gauge';
 import { activeRange, arcExtremeAngles, arcPath, fractionOf, niceStep, polar, resolveRanges, scaleTicks } from './gauge.utils';
@@ -578,5 +578,25 @@ describe('Gauge', () => {
             expect(host.querySelector('path[data-p-severity="danger"]')!.getAttribute('stroke')).toBe('#dc2626');
             expect(host.getAttribute('role')).toBe('meter');
         });
+    });
+});
+
+describe('Gauge - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [Gauge], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(Gauge);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('formats the numbers with the locale of provideExhaustive', () => {
+        const gauge = create([provideExhaustive({ locale: 'de' })], { value: 1234.5, max: 5000 }).componentInstance;
+        expect(gauge.formatTick(1234.5)).toBe('1.234,5');
+        expect(gauge.formattedValue()).toBe('1.234,5');
+    });
+
+    it('keeps the English format by default', () => {
+        expect(create([], { value: 1234.5, max: 5000 }).componentInstance.formatTick(1234.5)).toBe('1,234.5');
     });
 });

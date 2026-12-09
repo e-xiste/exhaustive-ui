@@ -287,6 +287,11 @@ export type ExhaustiveConfigType = {
      */
     locale?: string;
     /**
+     * Whether the text filters (FilterService, Select, MultiSelect, Listbox, Tree, Table...) and the typeahead of the lists and menus ignore accents, so that `e` finds `é`.
+     * Texts are always compared without case, with the case rules of the locale. Defaults to false.
+     */
+    filterIgnoreAccents?: boolean;
+    /**
      * @experimental
      * This property is not yet implemented. It will be available in a future release.
      */

@@ -4,7 +4,7 @@ import { InputGroup } from '@exhaustive-ui/core/inputgroup';
 import { InputGroupAddon } from '@exhaustive-ui/core/inputgroupaddon';
 import { Theme } from '@exhaustive-ui/styled';
 import Aura from '@exhaustive-ui/themes/aura';
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -2293,5 +2293,28 @@ describe('IconData icons', () => {
         expect(span.classList.contains('pi-check')).toBe(true);
 
         expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
+    });
+});
+
+describe('InputNumber - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [InputNumber], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(InputNumber);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    it('formats with the locale of provideExhaustive when it has no locale of its own', () => {
+        const fixture = create([provideExhaustive({ locale: 'de' })], { minFractionDigits: 1 });
+        expect(fixture.componentInstance.formatValue(1234.5)).toBe('1.234,5');
+        fixture.componentRef.setInput('locale', 'en-US');
+        expect(fixture.componentInstance.formatValue(1234.5)).toBe('1,234.5');
+    });
+
+    it('leaves the locale to the browser when none is configured, whatever the LOCALE_ID', () => {
+        const fixture = create([{ provide: LOCALE_ID, useValue: 'de' }], { minFractionDigits: 1 });
+        expect((fixture.componentInstance as any).$locale()).toBeUndefined();
+        expect(fixture.componentInstance.formatValue(1234.5)).toBe(new Intl.NumberFormat(undefined, { minimumFractionDigits: 1 }).format(1234.5));
     });
 });

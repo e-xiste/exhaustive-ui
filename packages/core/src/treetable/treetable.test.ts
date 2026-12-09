@@ -5498,3 +5498,39 @@ describe('TreeTable translation', () => {
         expect(report()).toBe('Page 1 sur 2');
     });
 });
+
+describe('TreeTable - locale (i18n)', () => {
+    async function createTreeTable(locale: string, inputs: Record<string, unknown> = {}) {
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideExhaustive({ locale })] });
+        const fixture = TestBed.createComponent(TreeTable);
+        Object.entries(inputs).forEach(([name, input]) => fixture.componentRef.setInput(name, input));
+        await fixture.whenStable();
+        return fixture.componentInstance;
+    }
+
+    const nodes = (...names: (string | null)[]): TreeNode[] => names.map((name) => ({ data: { name } }));
+    const names = (list: TreeNode[]) => list.map((node) => node.data.name);
+
+    it('sorts é between e and f in French, the empty values first as before', async () => {
+        const treeTable = await createTreeTable('fr');
+        const list = nodes('fin', 'élan', null, 'eau');
+        treeTable._sortField.set('name');
+        treeTable._sortOrder.set(1);
+        treeTable.sortNodes(list);
+        expect(names(list)).toEqual([null, 'eau', 'élan', 'fin']);
+    });
+
+    it('sorts ä after z with the Swedish filterLocale, also in multiple sort, and numbers in texts by value', async () => {
+        const treeTable = await createTreeTable('fr', { filterLocale: 'sv' });
+        const list = nodes('ä', 'z', 'a', 'item 10', 'item 2');
+        treeTable._sortField.set('name');
+        treeTable._sortOrder.set(1);
+        treeTable.sortNodes(list);
+        expect(names(list)).toEqual(['a', 'item 2', 'item 10', 'z', 'ä']);
+
+        const multiple = nodes('ä', 'z', 'a');
+        treeTable._multiSortMeta.set([{ field: 'name', order: 1 }]);
+        multiple.sort((a, b) => treeTable.multisortField(a, b, [{ field: 'name', order: 1 }], 0));
+        expect(names(multiple)).toEqual(['a', 'z', 'ä']);
+    });
+});

@@ -1,4 +1,5 @@
 import type { FileManagerItem, FileManagerLabels, FileManagerSortField } from '@exhaustive-ui/core/types/filemanager';
+import { createTextMatcher, getSortCollator, TextMatcher } from '@exhaustive-ui/core/utils';
 
 /**
  * English texts of FileManager, used for the keys that the `fileManager` translation and the `labels` input do not set.
@@ -295,7 +296,7 @@ export function fileManagerToDate(value: unknown): Date | null {
  * @group Utils
  */
 export function fileManagerSort(items: FileManagerItem[], field: FileManagerSortField = 'name', order: 1 | -1 = 1, locale?: string): FileManagerItem[] {
-    const collator = new Intl.Collator(locale, { numeric: true, sensitivity: 'base' });
+    const collator = getSortCollator(locale);
     const typeOf = (item: FileManagerItem) => (item.type === 'folder' ? '' : fileManagerExtension(item.name));
     return [...items].sort((a, b) => {
         if (a.type !== b.type) return a.type === 'folder' ? -1 : 1;
@@ -318,10 +319,11 @@ export function fileManagerSort(items: FileManagerItem[], field: FileManagerSort
 
 /**
  * Index of the next entry whose name starts with the typed text, from the entry after `from`, wrapping around; -1 when none.
+ * @param matcher - Compares the names with the text: case insensitive for the default locale of the runtime when not given.
  * @group Utils
  */
-export function fileManagerTypeAhead(items: FileManagerItem[], text: string, from: number): number {
-    const query = text.toLocaleLowerCase();
+export function fileManagerTypeAhead(items: FileManagerItem[], text: string, from: number, matcher: TextMatcher = createTextMatcher(undefined, { sensitivity: 'accent' })): number {
+    const query = matcher.fold(text);
     if (!query || !items.length) return -1;
     const count = items.length;
     // A repeated letter cycles through the names starting with it.
@@ -330,7 +332,7 @@ export function fileManagerTypeAhead(items: FileManagerItem[], text: string, fro
     const start = repeated || query.length === 1 ? from + 1 : from;
     for (let step = 0; step < count; step++) {
         const index = (((start + step) % count) + count) % count;
-        if (items[index].name.toLocaleLowerCase().startsWith(search)) return index;
+        if (matcher.fold(items[index].name).startsWith(search)) return index;
     }
     return -1;
 }

@@ -1,6 +1,6 @@
-import { Component, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
+import { Component, LOCALE_ID, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
 import { DateTime } from 'luxon';
 import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
@@ -23,6 +23,7 @@ import {
     fileManagerUniqueName,
     fileManagerValidateName
 } from './filemanager.utils';
+import { createTextMatcher } from '@exhaustive-ui/core/utils';
 
 const TREE = (): FileManagerMemoryNode[] => [
     {
@@ -1020,5 +1021,57 @@ describe('FileManager dates and time zones', () => {
     it('formats the dates in UTC with the native adapter in UTC', () => {
         const manager = create([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })]);
         expect(manager.dateOf(item('2026-12-09T23:00:00Z'))).toBe('Dec 9, 2026, 11:00 PM');
+    });
+});
+
+describe('FileManager - locale (i18n)', () => {
+    const create = (providers: unknown[] = [], inputs: Record<string, unknown> = {}) => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [FileManager], providers: [provideZonelessChangeDetection(), ...(providers as never[])] });
+        const fixture = TestBed.createComponent(FileManager);
+        for (const [key, value] of Object.entries(inputs)) fixture.componentRef.setInput(key, value);
+        return fixture;
+    };
+
+    const item = (name: string): FileManagerItem => ({ name, path: '/' + name, type: 'file' });
+
+    it('formats the sizes with the units of the locale outside English', () => {
+        const manager = create([provideExhaustive({ locale: 'fr-FR' })]).componentInstance;
+        expect(manager.formatSize(1536 * 1024)).toMatch(/^1,5[\s\u00a0\u202f]?Mo$/);
+        expect(create([], { locale: 'en-GB' }).componentInstance.formatSize(1536 * 1024)).toBe('1.5 MB');
+        const units = create([provideExhaustive({ locale: 'fr-FR', translation: { fileSizeTypes: ['o', 'Ko', 'Mo', 'Go', 'To'] } })]).componentInstance;
+        expect(units.formatSize(1536 * 1024)).toBe('1,5 Mo');
+    });
+
+    it('formats the numbers with the locale of the browser when none is configured, whatever the LOCALE_ID', () => {
+        const manager = create([{ provide: LOCALE_ID, useValue: 'de' }]).componentInstance;
+        expect((manager as any).numberLocale()).toBeUndefined();
+        expect(manager.detailValue({ label: 'Count', value: 1234.5 } as never)).toBe(new Intl.NumberFormat(undefined).format(1234.5));
+    });
+
+    it('sorts the names with the collation of the locale', () => {
+        const names = (locale: string) => fileManagerSort([item('äb.txt'), item('z.txt'), item('aa.txt')], 'name', 1, locale).map((entry) => entry.name);
+        expect(names('sv')).toEqual(['aa.txt', 'z.txt', 'äb.txt']);
+        expect(names('de')).toEqual(['aa.txt', 'äb.txt', 'z.txt']);
+    });
+
+    it('finds the next entry by its first letters with the matcher of the locale', () => {
+        const items = [item('Zèbre'), item('Élan'), item('eau'), item('Irmak')];
+        expect(fileManagerTypeAhead(items, 'e', 0, createTextMatcher('fr', { sensitivity: 'accent' }))).toBe(2);
+        expect(fileManagerTypeAhead(items, 'e', 0, createTextMatcher('fr'))).toBe(1);
+        expect(fileManagerTypeAhead(items, 'ı', 0, createTextMatcher('tr', { sensitivity: 'accent' }))).toBe(3);
+        expect(fileManagerTypeAhead(items, 'i', 0, createTextMatcher('tr', { sensitivity: 'accent' }))).toBe(-1);
+    });
+
+    it('joins the names of the uploaded files the way the locale does', async () => {
+        const fixture = create([provideExhaustive({ locale: 'fr-FR' })], { provider: createMemoryFileProvider([]) });
+        await fixture.whenStable();
+        await fixture.componentInstance.upload([new File(['a'], 'a.txt'), new File(['b'], 'b.txt'), new File(['c'], 'c.txt')]);
+        expect(fixture.componentInstance.announcement().trim()).toBe('"a.txt, b.txt et c.txt" uploaded');
+
+        const english = create([], { provider: createMemoryFileProvider([]) });
+        await english.whenStable();
+        await english.componentInstance.upload([new File(['a'], 'a.txt'), new File(['b'], 'b.txt')]);
+        expect(english.componentInstance.announcement().trim()).toBe('"a.txt, b.txt" uploaded');
     });
 });

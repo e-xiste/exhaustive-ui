@@ -11,7 +11,6 @@ import {
     ElementRef,
     inject,
     input,
-    LOCALE_ID,
     NgModule,
     numberAttribute,
     output,
@@ -25,6 +24,7 @@ import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponen
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import type { AnimatedNumberAnimation, AnimatedNumberAnimationEvent, AnimatedNumberDirection, AnimatedNumberFormat, AnimatedNumberPart, AnimatedNumberPassThrough, AnimatedNumberTrend } from '@exhaustive-ui/core/types/animatednumber';
 import { AnimatedNumberStyle } from './style/animatednumberstyle';
+import { injectLocale } from '@exhaustive-ui/core/config';
 
 const DEFAULT_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
@@ -140,18 +140,19 @@ export class AnimatedNumber extends BaseComponent<AnimatedNumberPassThrough> {
 
     _componentStyle = inject(AnimatedNumberStyle);
 
-    private readonly appLocale = inject(LOCALE_ID);
-
     /**
      * Value to display. Nothing is displayed without a value.
      * @group Props
      */
     readonly value = input<number | undefined, unknown>(undefined, { transform: toOptionalNumber });
     /**
-     * BCP 47 locale of the format, such as `fr-FR`. Defaults to the `LOCALE_ID` of the application.
+     * BCP 47 locale of the format, such as `fr-FR`. Defaults to the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application.
      * @group Props
      */
     readonly locale = input<string | undefined>(undefined);
+
+    /** Locale of the format: `locale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    protected readonly $locale = injectLocale(this.locale);
     /**
      * Options of `Intl.NumberFormat`: `style` (decimal, currency, percent, unit), `currency`, `unit`, `notation: 'compact'`, `minimumFractionDigits`, `maximumFractionDigits`, `signDisplay`...
      * @group Props
@@ -238,7 +239,7 @@ export class AnimatedNumber extends BaseComponent<AnimatedNumberPassThrough> {
     readonly direction = signal<AnimatedNumberDirection | undefined>(undefined);
 
     readonly formatter = computed(() => {
-        const locale = this.locale() || this.appLocale;
+        const locale = this.$locale();
         const options = this.format() ?? {};
 
         for (const [l, o] of [

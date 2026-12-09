@@ -1,5 +1,5 @@
 import { ElementRef, inject, Injectable, PLATFORM_ID, signal, TemplateRef } from '@angular/core';
-import { FilterMatchMode, OverlayOptions, Translation } from '@exhaustive-ui/core/api';
+import { FILTER_IGNORE_ACCENTS, FilterMatchMode, OverlayOptions, Translation } from '@exhaustive-ui/core/api';
 import { Subject } from 'rxjs';
 import type { ExhaustiveConfigType, ThemeConfigType, ZIndex } from './exhaustive.types';
 import { mergeTranslation } from './merge';
@@ -232,6 +232,12 @@ export class Exhaustive extends ThemeProvider {
      */
     readonly locale = signal<string | undefined>(undefined);
 
+    /**
+     * Whether the text filters and the typeahead of the components ignore accents, so that `e` finds `é`. False by default.
+     * Set with `provideExhaustive({ filterIgnoreAccents: true })`.
+     */
+    readonly filterIgnoreAccents = inject(FILTER_IGNORE_ACCENTS);
+
     getTranslation(key: string): any {
         return this.translation[key as keyof typeof this.translation];
     }
@@ -250,7 +256,7 @@ export class Exhaustive extends ThemeProvider {
     }
 
     setConfig(config: ExhaustiveConfigType): void {
-        const { csp, ripple, inputVariant, theme, overlayOptions, translation, locale, filterMatchModeOptions, overlayAppendTo, zIndex, ptOptions, pt, unstyled } = config || {};
+        const { csp, ripple, inputVariant, theme, overlayOptions, translation, locale, filterIgnoreAccents, filterMatchModeOptions, overlayAppendTo, zIndex, ptOptions, pt, unstyled } = config || {};
 
         if (csp) this.csp.set(csp);
         if (overlayAppendTo) this.overlayAppendTo.set(overlayAppendTo);
@@ -259,6 +265,7 @@ export class Exhaustive extends ThemeProvider {
         if (overlayOptions) this.overlayOptions.set(overlayOptions);
         if (translation) this.setTranslation(translation);
         if (locale) this.locale.set(locale);
+        if (filterIgnoreAccents !== undefined) this.filterIgnoreAccents.set(filterIgnoreAccents);
         if (filterMatchModeOptions) this.filterMatchModeOptions = filterMatchModeOptions;
         if (zIndex) this.zIndex = zIndex;
         if (pt) this.pt.set(pt);
