@@ -13,6 +13,13 @@
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
+    "bg": [
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
     "bs": [
         "aria.filterLabel",
         "commandPalette.escapeKey",
@@ -174,6 +181,15 @@
         "scheduler.agenda",
         "smartPasteButton.no"
     ],
+    "fi": [
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "richTextEditor.boldGlyph",
+        "richTextEditor.italicGlyph",
+        "richTextEditor.strikeGlyph",
+        "richTextEditor.underlineGlyph",
+        "smartTextarea.enterKey"
+    ],
     "fr": [
         "aria.navigation",
         "chat.assistant",
@@ -219,6 +235,32 @@
         "stampDesigner.rotation",
         "stampDesigner.violet"
     ],
+    "hi": [
+        "formBuilder.dateFormatHint",
+        "formBuilder.json"
+    ],
+    "hr": [
+        "aria.font",
+        "editor.font",
+        "filterBuilder.operatorPlaceholder",
+        "formBuilder.json",
+        "imageEditor.font",
+        "jsonViewer.tree",
+        "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey",
+        "stampDesigner.font"
+    ],
+    "hu": [
+        "diagram.diagram",
+        "formBuilder.json",
+        "formBuilder.maximumProp",
+        "formBuilder.minimumProp",
+        "formBuilder.paneLabel",
+        "jsonViewer.tree",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
     "it": [
         "aria.toggleOff",
         "diagram.zoomLevel",
@@ -249,6 +291,12 @@
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
+    "kk": [
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
     "ko": [
         "formBuilder.dateFormatHint",
         "formBuilder.json",
@@ -267,6 +315,38 @@
         "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
+    ],
+    "nb-NO": [
+        "chat.send",
+        "chat.system",
+        "commandPalette.escapeKey",
+        "diagram.connectOption",
+        "diagram.diagram",
+        "diagram.node",
+        "editor.normal",
+        "editor.serif",
+        "fileManager.type",
+        "filterBuilder.operatorPlaceholder",
+        "formBuilder.json",
+        "formBuilder.minimumProp",
+        "formBuilder.paneLabel",
+        "formBuilder.typeProp",
+        "imageEditor.ellipse",
+        "imageEditor.filterApplied",
+        "imageEditor.fontSansSerif",
+        "imageEditor.fontSerif",
+        "imageEditor.sepia",
+        "jsonViewer.tree",
+        "mediaPlayer.normalSpeed",
+        "mediaPlayer.pause",
+        "pdfViewer.zoom",
+        "richTextEditor.linkUrl",
+        "scheduler.agenda",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey",
+        "stampDesigner.fontSans",
+        "stampDesigner.fontSerif",
+        "stampDesigner.oval"
     ],
     "nl": [
         "aria.filterLabel",
@@ -373,12 +453,61 @@
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
+    "sk": [
+        "aria.filterLabel",
+        "diagram.diagram",
+        "formBuilder.json",
+        "formBuilder.maximumProp",
+        "formBuilder.minimumProp",
+        "formBuilder.paneLabel",
+        "formBuilder.types.text",
+        "imageEditor.defaultText",
+        "imageEditor.filterApplied",
+        "imageEditor.text",
+        "imageEditor.textContent",
+        "jsonViewer.tree",
+        "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey",
+        "stampDesigner.text"
+    ],
     "sl": [
         "aria.filterLabel",
         "diagram.diagram",
         "filterBuilder.operatorPlaceholder",
         "formBuilder.json",
         "imageEditor.filterApplied",
+        "jsonViewer.tree",
+        "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
+    "sr-RS": [
+        "commandPalette.escapeKey",
+        "formBuilder.json",
+        "jsonViewer.tree",
+        "richTextEditor.boldGlyph",
+        "richTextEditor.italicGlyph",
+        "richTextEditor.linkUrl",
+        "richTextEditor.strikeGlyph",
+        "richTextEditor.underlineGlyph",
+        "smartTextarea.enterKey",
+        "smartTextarea.tabKey"
+    ],
+    "tr": [
+        "commandPalette.escapeKey",
+        "editor.normal",
+        "formBuilder.canvas",
+        "formBuilder.json",
+        "formBuilder.paneLabel",
+        "jsonViewer.tree",
+        "mediaPlayer.normalSpeed",
+        "richTextEditor.linkUrl",
+        "smartTextarea.enterKey",
+        "stampDesigner.oval"
+    ],
+    "uk": [
+        "formBuilder.json",
         "jsonViewer.tree",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
