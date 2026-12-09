@@ -53,13 +53,15 @@ export interface InfiniteScrollLabels {
      */
     loading: string;
     /**
-     * Announced when the new items are in the list.
+     * Announced when the new items are in the list. `{count}` number of new items, as an ICU plural message:
+     * `{count, plural, one {# item loaded} other {# items loaded}}`.
      */
     loaded: string;
     /**
-     * Announced when a single new item is in the list.
+     * Announced when a single new item is in the list, instead of loaded.
+     * @deprecated Use the `one` branch of the plural message of loaded.
      */
-    loadedOne: string;
+    loadedOne?: string;
     /**
      * Announced once when hasMore becomes false.
      */

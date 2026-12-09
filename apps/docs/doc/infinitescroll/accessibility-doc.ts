@@ -17,7 +17,9 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 A polite live region next to the host announces "Loading more items" when a page is asked for, then "10 items loaded" when the new items are in the list, and "End of the list" when <i>hasMore</i> becomes false. The texts are replaced
-                through <i>labels</i>, where <i>{{ '{' }}count{{ '}' }}</i> stands for the number of new items, and <i>announce</i> turns the announcements off when the application makes its own.
+                through <i>labels</i>, or for the whole application with the <i>infiniteScroll</i> section of the translation given to <i>provideExhaustive</i>. <i>{{ '{' }}count{{ '}' }}</i> stands for the number of new items, in an ICU plural
+                message such as <i>{{ '{' }}count, plural, one {{ '{' }}# item loaded{{ '}' }} other {{ '{' }}# items loaded{{ '}' }}{{ '}' }}</i
+                >, and <i>announce</i> turns the announcements off when the application makes its own.
             </p>
         </app-docsectiontext>
 
@@ -67,13 +69,18 @@ export class AccessibilityDoc {
     code: Code = {
         html: `<div pInfiniteScroll itemSelector="article" [loading]="loading()" [hasMore]="hasMore()" (scrolled)="load()"
      role="feed" aria-label="Latest news"
-     [labels]="{ loading: 'Loading more news', loaded: '{count} news loaded', end: 'No more news' }">
+     [labels]="{ loading: 'Loading more news', loaded: '{count, plural, one {# story loaded} other {# stories loaded}}', end: 'No more news' }">
     @for (item of news(); track item.id; let i = $index) {
         <article tabindex="0" [attr.aria-labelledby]="'news-' + item.id"
                  [attr.aria-posinset]="i + 1" [attr.aria-setsize]="hasMore() ? -1 : news().length">
             <h3 [id]="'news-' + item.id">{{ item.title }}</h3>
         </article>
     }
-</div>`
+</div>`,
+        typescript: `provideExhaustive({
+    translation: {
+        infiniteScroll: { loading: 'Chargement de la suite', loaded: '{count, plural, one {# élément chargé} other {# éléments chargés}}', end: 'Fin de la liste' }
+    }
+});`
     };
 }

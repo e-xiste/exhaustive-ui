@@ -2,12 +2,16 @@ import { isPlatformBrowser } from '@angular/common';
 import { afterNextRender, booleanAttribute, Directive, effect, inject, input, NgModule, NgZone, numberAttribute, output, untracked } from '@angular/core';
 import { getFocusableElements } from '@exhaustive-ui/utils';
 import { BaseComponent } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import type { InfiniteScrollContainer, InfiniteScrollDirection, InfiniteScrollEvent, InfiniteScrollLabels } from '@exhaustive-ui/core/types/infinitescroll';
 
+/**
+ * Default texts of InfiniteScroll.
+ * @group Constants
+ */
 export const INFINITESCROLL_DEFAULT_LABELS: InfiniteScrollLabels = {
     loading: 'Loading more items',
-    loaded: '{count} items loaded',
-    loadedOne: '1 item loaded',
+    loaded: '{count, plural, one {# item loaded} other {# items loaded}}',
     end: 'End of the list'
 };
 
@@ -100,10 +104,17 @@ export class InfiniteScroll extends BaseComponent {
      */
     readonly announce = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
-     * Texts announced to screen readers, merged with the defaults. `{count}` is replaced with the number of new items.
+     * Texts announced to screen readers, merged with the `infiniteScroll` section of the translation and the defaults. `{count}` is replaced with the number of new items.
      * @group Props
      */
     readonly labels = input<Partial<InfiniteScrollLabels> | undefined>();
+
+    /**
+     * Texts of the directive: the labels input, then the `infiniteScroll` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<InfiniteScrollLabels>('infiniteScroll', INFINITESCROLL_DEFAULT_LABELS, this.labels);
+
+    private readonly locale = injectLocale();
     /**
      * Emitted when the end of the list comes within distance and more items are needed, in the down direction.
      * @param {InfiniteScrollEvent} event - Load event.
@@ -522,17 +533,18 @@ export class InfiniteScroll extends BaseComponent {
 
     private announceLoaded(count: number) {
         const added = Math.abs(count);
-        const messages = added > 0 ? [added === 1 ? this.label('loadedOne') : this.label('loaded').replace('{count}', String(added))] : [];
+        const labels = this.mergedLabels();
+        const messages = added > 0 ? [added === 1 && labels.loadedOne ? labels.loadedOne : formatMessage(labels.loaded, { count: added }, this.locale())] : [];
         if (!this.hasMore()) {
-            messages.push(this.label('end'));
+            messages.push(labels.end);
         }
         if (messages.length) {
             this.say(messages.join('. '));
         }
     }
 
-    private label(key: keyof InfiniteScrollLabels): string {
-        return this.labels()?.[key] ?? INFINITESCROLL_DEFAULT_LABELS[key];
+    private label(key: 'loading' | 'loaded' | 'end'): string {
+        return this.mergedLabels()[key];
     }
 
     private say(message: string) {
