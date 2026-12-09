@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { AccessibilityDemoComponent } from './accessibility/accessibilitydemo';
 import { PrimeFlexDemoComponent } from './primeflex/primeflexdemo';
-import { RTLDemoComponent } from './rtl/rtldemo';
+import { RTLDemoComponent } from './rtl';
 import { AnimationsDemoComponent } from './animations/animationsdemo';
 import { NamingDemoComponent } from './naming/namingdemo';
 import { I18nDemoComponent } from './i18n';
