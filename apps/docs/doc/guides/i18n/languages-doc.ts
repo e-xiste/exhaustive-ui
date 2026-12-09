@@ -14,8 +14,8 @@ import { LocaleCoverageTable } from '@/doc/guides/i18n/locale-coverage-table';
                 test, run by the CI, fails as soon as a file misses a key, changes a placeholder, breaks an ICU message, lacks a plural category of its language or leaves a text in English.
             </p>
             <p>
-                Regional variants carry their own spelling and settings: <i>de-CH</i> without ß, <i>en-GB</i> with British spelling and weeks starting on Monday, <i>zh-TW</i> in Traditional Chinese. The code <i>ku</i> usually means Kurmanji, written
-                in Latin script, and <i>ckb</i> Sorani, written in Arabic script; the <i>ku</i> file inherited its Arabic script from the historical file and is close to Sorani, so a native speaker's decision is needed for it.
+                Regional variants carry their own spelling and settings: <i>de-CH</i> without ß, <i>en-GB</i> with British spelling and weeks starting on Monday, <i>zh-TW</i> in Traditional Chinese. <i>ku</i> is Kurmanji (Northern Kurdish) in Latin
+                script, as the code means in CLDR and the browsers, and <i>ckb</i> is Sorani (Central Kurdish) in Arabic script.
             </p>
 
             <h3>Review status</h3>

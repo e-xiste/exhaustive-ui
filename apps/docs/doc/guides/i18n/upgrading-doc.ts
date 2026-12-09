@@ -24,7 +24,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 </li>
                 <li>
                     The locale files no longer have the keys that no component read: <i>custom</i>, <i>filter</i>, <i>now</i>, <i>showMonthAfterYear</i>, <i>aria.selectLabel</i> and <i>aria.unselectLabel</i>. <i>searchMessage</i> and
-                    <i>fileChosenMessage</i> take the count as <i>&#123;0&#125;</i> in English too, and the <i>dateFormat</i> of <i>en-CA</i> is <i>yy-mm-dd</i>.
+                    <i>fileChosenMessage</i> take the count as <i>&#123;0&#125;</i> in English too, and the <i>dateFormat</i> of <i>en-CA</i> is <i>yy-mm-dd</i>. The <i>ku</i> file is now Kurmanji in Latin script: applications that loaded it for
+                    Sorani load <i>ckb</i> instead.
                 </li>
             </ul>
 
