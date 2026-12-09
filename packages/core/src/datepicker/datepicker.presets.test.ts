@@ -129,6 +129,9 @@ describe('DatePicker presets', () => {
     const list = () => document.querySelector('.p-datepicker-preset-list') as HTMLUListElement | null;
     const option = (key: string) => document.querySelector(`.p-datepicker-preset[data-key="${key}"]`) as HTMLLIElement;
     const keydown = (element: HTMLElement, key: string) => element.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    // p-motion keeps the panel at display: none until two animation frames after it renders, and focus() does nothing
+    // on an element that is not rendered: wait for the frames instead of a fixed delay, which a busy CI runner outlasts
+    const panelShown = () => vi.waitFor(() => expect(getComputedStyle(list()!.closest('p-motion')!).display).not.toBe('none'));
 
     async function create(setup?: (host: PresetsHost) => void, providers: any[] = []) {
         TestBed.configureTestingModule({
@@ -280,6 +283,7 @@ describe('DatePicker presets', () => {
 
     it('moves with the arrow, Home and End keys and picks with Enter and Space', async () => {
         await create((h) => h.presets.set(['today', { key: 'off', label: 'Off', range: [new Date(2025, 0, 1), new Date(2025, 0, 2)], disabled: true }, 'yesterday', 'thisMonth']));
+        await panelShown();
         const listbox = list()!;
         listbox.focus();
         await settle(fixture);
@@ -319,6 +323,7 @@ describe('DatePicker presets', () => {
     it('starts the keyboard focus on the active preset', async () => {
         const today = startOfToday();
         await create((h) => (h.value = [addDays(today, -1), addDays(today, -1)]));
+        await panelShown();
         list()!.focus();
         await settle(fixture);
         expect(list()!.getAttribute('aria-activedescendant')).toBe(picker().presetId(1));
@@ -341,6 +346,7 @@ describe('DatePicker presets', () => {
         await settle(fixture);
         expect(picker().overlayVisible()).toBe(true);
         expect(list()).toBeTruthy();
+        await panelShown();
 
         option('yesterday').click();
         await settle(fixture);
@@ -356,8 +362,10 @@ describe('DatePicker presets', () => {
         const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
         input.focus();
         await settle(fixture);
+        await panelShown();
         const listbox = list()!;
         listbox.focus();
+        expect(document.activeElement).toBe(listbox);
         const tab = new KeyboardEvent('keydown', { key: 'Tab', keyCode: 9, bubbles: true, cancelable: true } as KeyboardEventInit);
         listbox.dispatchEvent(tab);
         expect(tab.defaultPrevented).toBe(true);
