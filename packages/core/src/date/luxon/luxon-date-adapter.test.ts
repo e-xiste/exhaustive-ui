@@ -114,6 +114,10 @@ describe('LuxonDateAdapter', () => {
             expect(adapter.dayNames('short', 'en')[1]).toBe('Mon');
         });
 
+        it('names the Gregorian months for locales with another default calendar', () => {
+            expect(adapter.monthNames('long', 'fa-IR')[0]).toBe(new Intl.DateTimeFormat('fa-IR', { month: 'long', calendar: 'gregory', timeZone: 'UTC' }).format(Date.UTC(2021, 0, 15)));
+        });
+
         it('finds the first day of the week', () => {
             expect(adapter.firstDayOfWeek('en-US')).toBe(0);
             expect(adapter.firstDayOfWeek('fr-FR')).toBe(1);

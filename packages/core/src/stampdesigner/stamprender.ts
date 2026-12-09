@@ -235,7 +235,7 @@ export function formatStampDate(date: string | Date | null | undefined, format: 
     if (!value) return '';
     const monthName = (style: 'short' | 'long') => {
         try {
-            return new Intl.DateTimeFormat(locale || 'en', { month: style }).format(value);
+            return new Intl.DateTimeFormat(locale || 'en', { month: style, calendar: 'gregory' }).format(value);
         } catch {
             return new Intl.DateTimeFormat('en', { month: style }).format(value);
         }

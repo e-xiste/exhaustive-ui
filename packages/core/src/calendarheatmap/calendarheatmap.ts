@@ -503,7 +503,8 @@ export class CalendarHeatmap extends BaseComponent<CalendarHeatmapPassThrough> {
     });
 
     readonly formatDate = computed<(date: Date) => string>(() => {
-        const options = this.dateFormat() ?? DEFAULT_DATE_FORMAT;
+        // the heatmap draws Gregorian days, so the dates stay Gregorian for locales such as fa-IR or ar-SA
+        const options: Intl.DateTimeFormatOptions = { calendar: 'gregory', ...(this.dateFormat() ?? DEFAULT_DATE_FORMAT) };
         let format: Intl.DateTimeFormat;
 
         try {

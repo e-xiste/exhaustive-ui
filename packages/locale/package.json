@@ -28,6 +28,14 @@
     "types": "./dist/js/all.d.ts",
     "exports": {
         "./*.json": "./src/*.json",
+        "./js/*.js": {
+            "types": "./dist/js/*.d.ts",
+            "default": "./dist/js/*.js"
+        },
+        "./cjs/*.js": {
+            "types": "./dist/cjs/*.d.ts",
+            "default": "./dist/cjs/*.js"
+        },
         ".": {
             "types": "./dist/js/all.d.ts",
             "import": "./dist/js/all.js",
