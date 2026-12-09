@@ -3,7 +3,7 @@ import { HttpClient, HttpEventType, HttpHeaders } from '@angular/common/http';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, ElementRef, forwardRef, inject, input, NgModule, numberAttribute, output, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { SharedModule } from '@exhaustive-ui/core/api';
-import { formatMessage, injectLabels, injectLocale, injectTranslation, MessageParams } from '@exhaustive-ui/core/config';
+import { formatMessage, injectFileSizeLocale, injectLabels, injectLocale, injectTranslation, MessageParams } from '@exhaustive-ui/core/config';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
@@ -28,6 +28,7 @@ import type {
 import { uuid } from '@exhaustive-ui/utils';
 import { Subscription } from 'rxjs';
 import { FileInputStyle } from './style/fileinputstyle';
+import { formatFileSize } from '@exhaustive-ui/core/utils';
 
 export const FILEINPUT_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
@@ -581,6 +582,9 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
 
     private readonly locale = injectLocale();
 
+    /** Locale of the file sizes, or null to keep the units of the translation. */
+    private readonly fileSizeLocale = injectFileSizeLocale();
+
     /**
      * Texts of the component: the labels input, then the `fileInput` section of the translation, then the English defaults.
      */
@@ -749,9 +753,13 @@ export class FileInput extends BaseEditableHolder<FileInputPassThrough> {
     }
 
     /**
-     * Formats a size in bytes with decimal units, so that 5000000 reads 5 MB.
+     * Formats a size in bytes with decimal units, so that 5000000 reads 5 MB. In a locale other than English, and unless the application set `fileSizeTypes` in its translation, with the units of the locale, such as `5 Mo`.
      */
     formatSize(bytes: number): string {
+        const intlLocale = this.fileSizeLocale();
+        if (intlLocale) {
+            return formatFileSize(bytes, intlLocale, { base: 1000 });
+        }
         const units: readonly string[] = this.translation().fileSizeTypes ?? ['B', 'KB', 'MB', 'GB', 'TB'];
         if (!bytes) {
             return `0 ${units[0]}`;

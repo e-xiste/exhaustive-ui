@@ -29,7 +29,7 @@ import { addClass, removeClass } from '@exhaustive-ui/utils';
 import { BlockableUI, PrimeTemplate, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { Badge } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
-import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
+import { formatMessage, injectFileSizeLocale, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Button, ButtonProps } from '@exhaustive-ui/core/button';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
@@ -56,6 +56,7 @@ import {
     RemoveUploadedFileEvent
 } from '@exhaustive-ui/core/types/fileupload';
 import { FileUploadStyle } from './style/fileuploadstyle';
+import { formatFileSize } from '@exhaustive-ui/core/utils';
 
 const FILEUPLOAD_INSTANCE = new InjectionToken<FileUpload>('FILEUPLOAD_INSTANCE');
 
@@ -111,18 +112,7 @@ export class FileContent extends BaseComponent {
     }
 
     formatSize(bytes: number) {
-        const k = 1024;
-        const dm = 3;
-        const sizes = this.config.getTranslation(TranslationKeys.FILE_SIZE_TYPES);
-
-        if (bytes === 0) {
-            return `0 ${sizes[0]}`;
-        }
-
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        const formattedSize = (bytes / Math.pow(k, i)).toFixed(dm);
-
-        return `${formattedSize} ${sizes[i]}`;
+        return this.$pcFileUpload.formatSize(bytes);
     }
 }
 /**
@@ -812,6 +802,9 @@ export class FileUpload extends BaseComponent<FileUploadPassThrough> implements 
 
     protected readonly $locale = injectLocale();
 
+    /** Locale of the file sizes, or null to keep the units of the translation. */
+    private readonly fileSizeLocale = injectFileSizeLocale();
+
     /**
      * Fills a validation message: the input of the same name when set, otherwise the translation key of the same name. `{0}` is the value; for a number, `{count}` too, with ICU plurals.
      */
@@ -1252,7 +1245,15 @@ export class FileUpload extends BaseComponent<FileUploadPassThrough> implements 
         this.focus.set(false);
     }
 
+    /**
+     * Formats a size in bytes, such as `1.500 KB`. In a locale other than English, and unless the application set `fileSizeTypes` in its translation, with the units of the locale, such as `1,5 ko`.
+     */
     formatSize(bytes: number) {
+        const intlLocale = this.fileSizeLocale();
+        if (intlLocale) {
+            return formatFileSize(bytes, intlLocale);
+        }
+
         const k = 1024;
         const dm = 3;
         const sizes = this.getTranslation(TranslationKeys.FILE_SIZE_TYPES);

@@ -34,6 +34,7 @@ import { Nullable } from '@exhaustive-ui/core/ts-helpers';
 import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import type { InputNumberInputEvent, InputNumberPassThrough } from '@exhaustive-ui/core/types/inputnumber';
 import { InputNumberStyle } from './style/inputnumberstyle';
+import { injectLocale } from '@exhaustive-ui/core/config';
 
 const INPUTNUMBER_INSTANCE = new InjectionToken<InputNumber>('INPUTNUMBER_INSTANCE');
 
@@ -347,6 +348,9 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
      * @group Props
      */
     locale = input<string | undefined>();
+
+    /** Locale of the format: `locale`, then the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    protected readonly $locale = injectLocale(this.locale);
     /**
      * The locale matching algorithm to use. Possible values are "lookup" and "best fit"; the default is "best fit". See Locale Negotiation for details.
      * @group Props
@@ -491,8 +495,8 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
     groupChar = computed<string>(() => {
         // some locales group currencies with another character than plain numbers (de-AT: '€ 1.000' but '1 000'), read it from the formatter in use
         const options = Object.fromEntries(Object.entries(this.getOptions()).filter(([_key, value]) => value !== undefined));
-        const group = new Intl.NumberFormat(this.locale(), { ...options, useGrouping: true }).formatToParts(1000000).find((part) => part.type === 'group');
-        return group ? group.value : new Intl.NumberFormat(this.locale(), { useGrouping: true }).format(1000000).trim().replace(this._numeral(), '').charAt(0);
+        const group = new Intl.NumberFormat(this.$locale(), { ...options, useGrouping: true }).formatToParts(1000000).find((part) => part.type === 'group');
+        return group ? group.value : new Intl.NumberFormat(this.$locale(), { useGrouping: true }).format(1000000).trim().replace(this._numeral(), '').charAt(0);
     });
 
     prefixChar = computed<string>(() => {
@@ -500,7 +504,7 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
             return this.prefix() as string;
         }
 
-        const formatter = new Intl.NumberFormat(this.locale(), {
+        const formatter = new Intl.NumberFormat(this.$locale(), {
             style: this.mode(),
             currency: this.currency(),
             currencyDisplay: this.currencyDisplay()
@@ -513,7 +517,7 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
             return this.suffix() as string;
         }
 
-        const formatter = new Intl.NumberFormat(this.locale(), {
+        const formatter = new Intl.NumberFormat(this.$locale(), {
             style: this.mode(),
             currency: this.currency(),
             currencyDisplay: this.currencyDisplay(),
@@ -534,7 +538,7 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
     pasted = signal<Nullable<{ value: string; selectionStart: number | null; selectionEnd: number | null; data: string }>>(null);
 
     _numeral = computed<RegExp>(() => {
-        const numerals = [...new Intl.NumberFormat(this.locale(), { useGrouping: false }).format(9876543210)].reverse();
+        const numerals = [...new Intl.NumberFormat(this.$locale(), { useGrouping: false }).format(9876543210)].reverse();
         return new RegExp(`[${numerals.join('')}]`, 'g');
     });
 
@@ -542,7 +546,7 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
         const options = this.getOptions();
         // Remove any properties with undefined or invalid values to let Intl.NumberFormat use defaults
         const cleanOptions = Object.fromEntries(Object.entries(options).filter(([_key, value]) => value !== undefined));
-        return new Intl.NumberFormat(this.locale(), cleanOptions);
+        return new Intl.NumberFormat(this.$locale(), cleanOptions);
     });
 
     _decimal = computed<RegExp>(() => this.getDecimalExpression());
@@ -560,7 +564,7 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
     _suffix = computed<RegExp>(() => this.getSuffixExpression());
 
     _index = computed<(d: any) => number | undefined>(() => {
-        const numerals = [...new Intl.NumberFormat(this.locale(), { useGrouping: false }).format(9876543210)].reverse();
+        const numerals = [...new Intl.NumberFormat(this.$locale(), { useGrouping: false }).format(9876543210)].reverse();
         const index = new Map(numerals.map((d, i) => [d, i]));
         return (d: any) => index.get(d);
     });
@@ -607,7 +611,7 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
         return new RegExp(`[${decimalChar}]`, 'g');
     }
     getDecimalChar(): string {
-        const formatter = new Intl.NumberFormat(this.locale(), { ...this.getOptions(), useGrouping: false });
+        const formatter = new Intl.NumberFormat(this.$locale(), { ...this.getOptions(), useGrouping: false });
         return formatter
             .format(1.1)
             .replace(this._currency() as RegExp | string, '')
@@ -620,13 +624,13 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
     }
 
     getMinusSignExpression(): RegExp {
-        const formatter = new Intl.NumberFormat(this.locale(), { useGrouping: false });
+        const formatter = new Intl.NumberFormat(this.$locale(), { useGrouping: false });
         return new RegExp(`[${formatter.format(-1).trim().replace(this._numeral(), '')}]`, 'g');
     }
 
     getCurrencyExpression(): RegExp {
         if (this.currency()) {
-            const formatter = new Intl.NumberFormat(this.locale(), {
+            const formatter = new Intl.NumberFormat(this.$locale(), {
                 style: 'currency',
                 currency: this.currency(),
                 currencyDisplay: this.currencyDisplay(),
@@ -655,7 +659,7 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
             }
 
             if (this.format()) {
-                let formatter = new Intl.NumberFormat(this.locale(), this.getOptions());
+                let formatter = new Intl.NumberFormat(this.$locale(), this.getOptions());
                 let formattedValue = formatter.format(value);
 
                 if (this.prefix() && value != this.prefix()) {

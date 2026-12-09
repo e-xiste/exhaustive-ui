@@ -459,7 +459,7 @@ export class Paginator extends BaseComponent<PaginatorPassThrough> {
 
     translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
 
-    protected readonly $locale = injectLocale();
+    protected readonly $locale = injectLocale(this.locale);
 
     getAriaLabel(labelType: keyof Aria): string | undefined {
         const aria = this.translation().aria;
@@ -472,7 +472,7 @@ export class Paginator extends BaseComponent<PaginatorPassThrough> {
     }
 
     getLocalization(digit: number): string {
-        const numerals = [...new Intl.NumberFormat(this.locale(), { useGrouping: false }).format(9876543210)].reverse();
+        const numerals = [...new Intl.NumberFormat(this.$locale(), { useGrouping: false }).format(9876543210)].reverse();
         const index = new Map(numerals.map((d, i) => [i, d]));
         if (digit > 9) {
             const numbers = String(digit).split('');

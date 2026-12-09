@@ -1038,11 +1038,11 @@ describe('ImageEditor', () => {
                 config.locale.set('pl');
                 config.setTranslation({ imageEditor: { annotationsDescription: '{count, plural, one {# adnotacja: {list}.} few {# adnotacje: {list}.} other {# adnotacji: {list}.}}' } });
                 await render();
-                expect(component.description()).toMatch(/ 2 adnotacje: [^,]+, [^,]+\.$/);
+                expect(component.description()).toMatch(/ 2 adnotacje: [^,]+ i [^,]+\.$/);
                 // the labels input wins, and an older {0} {1} text keeps working
                 fixture.componentRef.setInput('labels', { annotationsDescription: '{0} Anmerkungen: {1}.' });
                 await render();
-                expect(component.description()).toMatch(/ 2 Anmerkungen: [^,]+, [^,]+\.$/);
+                expect(component.description()).toMatch(/ 2 Anmerkungen: [^,]+ i [^,]+\.$/);
             } finally {
                 config.locale.set(undefined);
                 config.setTranslation(previous);

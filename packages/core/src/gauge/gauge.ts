@@ -1,7 +1,7 @@
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
-import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, ElementRef, inject, input, LOCALE_ID, NgModule, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
+import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, ElementRef, inject, input, NgModule, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
-import { injectLabels } from '@exhaustive-ui/core/config';
+import { injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import type { GaugeCenterTemplateContext, GaugeLabels, GaugeOrientation, GaugePassThrough, GaugeRange, GaugeResolvedRange, GaugeRole, GaugeScale, GaugeType } from '@exhaustive-ui/core/types/gauge';
@@ -308,7 +308,8 @@ export class Gauge extends BaseComponent<GaugePassThrough> {
 
     _componentStyle = inject(GaugeStyle);
 
-    private readonly locale = inject(LOCALE_ID);
+    /** Locale of the numbers: the `locale` of `provideExhaustive`, then the `LOCALE_ID` of the application. */
+    private readonly locale = injectLocale();
 
     constructor() {
         super();
@@ -533,7 +534,7 @@ export class Gauge extends BaseComponent<GaugePassThrough> {
 
     private readonly numberFormat = computed(() => {
         try {
-            return new Intl.NumberFormat(this.locale, { maximumFractionDigits: 2 });
+            return new Intl.NumberFormat(this.locale(), { maximumFractionDigits: 2 });
         } catch {
             return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
         }

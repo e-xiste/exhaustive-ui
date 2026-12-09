@@ -1,5 +1,5 @@
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, ElementRef, inject, input, LOCALE_ID, NgModule, output, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, ElementRef, inject, input, NgModule, output, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
@@ -230,8 +230,6 @@ export class Sparkline extends BaseComponent<SparklinePassThrough> {
 
     _componentStyle = inject(SparklineStyle);
 
-    private readonly appLocale = inject(LOCALE_ID);
-
     constructor() {
         super();
         this.bindHostAttrs(this.bindDirectiveInstance, () => this.ptms(['host', 'root']));
@@ -343,7 +341,7 @@ export class Sparkline extends BaseComponent<SparklinePassThrough> {
      */
     readonly valueFormatter = input<((value: number) => string) | undefined>();
     /**
-     * Locale of the default number format. Defaults to the application's `LOCALE_ID`.
+     * Locale of the default number format. Defaults to the `locale` of `provideExhaustive`, then the application's `LOCALE_ID`.
      * @group Props
      */
     readonly locale = input<string | undefined>();
@@ -567,7 +565,7 @@ export class Sparkline extends BaseComponent<SparklinePassThrough> {
 
     private readonly numberFormat = computed(() => {
         try {
-            return new Intl.NumberFormat(this.locale() || this.appLocale, { maximumFractionDigits: 2 });
+            return new Intl.NumberFormat(this.textLocale(), { maximumFractionDigits: 2 });
         } catch {
             return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
         }
@@ -575,7 +573,7 @@ export class Sparkline extends BaseComponent<SparklinePassThrough> {
 
     private readonly percentFormat = computed(() => {
         try {
-            return new Intl.NumberFormat(this.locale() || this.appLocale, { style: 'percent', maximumFractionDigits: 1 });
+            return new Intl.NumberFormat(this.textLocale(), { style: 'percent', maximumFractionDigits: 1 });
         } catch {
             return new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
         }

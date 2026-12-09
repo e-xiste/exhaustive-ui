@@ -55,6 +55,7 @@ import type {
 import { resolveFieldData, uuid } from '@exhaustive-ui/utils';
 import { DiagramEdgePath, getDiagramEdgePath, layoutDiagram } from './diagram-layout';
 import { DiagramStyle } from './style/diagramstyle';
+import { formatList, isEnglishLocale } from '@exhaustive-ui/core/utils';
 
 /**
  * Default texts of Diagram.
@@ -1593,7 +1594,7 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
             this.onEdgesChange.emit({ edges, action: 'remove', changed: removedEdges });
         }
         this.setSelection(new Set([...this.selectedNodes()].filter((id) => !removedIds.has(id))), new Set([...this.selectedEdges()].filter((id) => !removedEdgeIds.has(id))));
-        if (names.length) this.announce(this.format(this.labelOf('deleted'), names.join(', ')));
+        if (names.length) this.announce(this.format(this.labelOf('deleted'), isEnglishLocale(this.textLocale()) ? names.join(', ') : formatList(names, this.textLocale())));
         return true;
     }
 
