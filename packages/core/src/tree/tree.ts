@@ -25,8 +25,8 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { find, findSingle, focus, getOuterHeight, getOuterWidth, removeAccents, resolveFieldData } from '@exhaustive-ui/utils';
-import { BlockableUI, PrimeTemplate, ScrollerOptions, SharedModule, TranslationKeys, TreeDragDropService, TreeNode } from '@exhaustive-ui/core/api';
+import { find, findSingle, focus, getOuterHeight, getOuterWidth, resolveFieldData } from '@exhaustive-ui/utils';
+import { BlockableUI, foldLatin, PrimeTemplate, ScrollerOptions, SharedModule, TranslationKeys, TreeDragDropService, TreeNode } from '@exhaustive-ui/core/api';
 import { AutoFocusModule } from '@exhaustive-ui/core/autofocus';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
@@ -2030,7 +2030,7 @@ export class Tree extends BaseComponent<TreePassThrough> implements BlockableUI 
     /** A text folded for the filter: case and every accent ignored with `filterIgnoreAccents`, else case and the Latin accents ignored, as always. */
     private foldFilterText(text: string): string {
         const matcher = this.textMatcher();
-        return matcher.sensitivity === 'base' ? matcher.fold(text) : removeAccents(text).toLocaleLowerCase(this.$filterLocale());
+        return matcher.sensitivity === 'base' ? matcher.fold(text) : foldLatin(text, this.$filterLocale());
     }
 
     isFilterMatched(node: TreeNode, params: any) {

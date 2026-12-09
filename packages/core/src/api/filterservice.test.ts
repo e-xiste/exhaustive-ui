@@ -60,4 +60,16 @@ describe('FilterService', () => {
         expect(dateIsNot(null, '2026-12-09')).toBe(false);
         expect(dateBefore('2026-12-01', null)).toBe(true);
     });
+
+    it('folds case and Latin accents with the case rules of the filter locale', () => {
+        const service = TestBed.inject(FilterService);
+
+        expect(service.filters.contains('Éléphant', 'ele', 'fr')).toBe(true);
+        expect(service.filters.equals('ÉCOLE', 'ecole', 'fr')).toBe(true);
+        // the Turkish İ and I stay findable in tr, and İ still reads i elsewhere
+        expect(service.filters.startsWith('İzmir', 'iz', 'tr')).toBe(true);
+        expect(service.filters.startsWith('Irmak', 'ır', 'tr')).toBe(true);
+        expect(service.filters.contains('İzmir', 'izm', 'en')).toBe(true);
+        expect(service.filter([{ city: 'İzmir' }, { city: 'Ankara' }], ['city'], 'izm', 'contains', 'tr')).toEqual([{ city: 'İzmir' }]);
+    });
 });

@@ -8,6 +8,17 @@ import { equals, removeAccents, resolveFieldData } from '@exhaustive-ui/utils';
  */
 export const FILTER_IGNORE_ACCENTS = new InjectionToken<WritableSignal<boolean>>('FILTER_IGNORE_ACCENTS', { providedIn: 'root', factory: () => signal(false) });
 
+/**
+ * The historical folding of the text match modes: lower case for the locale, then the accents of the Latin-1 and Latin Extended-A letters removed.
+ * Lowering the case first keeps the Turkish `İ` and `I` findable in `tr`, and the dot that `İ` keeps in lower case elsewhere is dropped.
+ * @param value - The text.
+ * @param locale - The locale of the case rules.
+ * @group Functions
+ */
+export function foldLatin(value: unknown, locale?: string): string {
+    return removeAccents(String(value).toLocaleLowerCase(locale)).replace(/\u0307/g, '');
+}
+
 @Injectable({ providedIn: 'root' })
 export class FilterService {
     /**
@@ -57,8 +68,8 @@ export class FilterService {
                 return this.matcher(filterLocale).startsWith(value, filter);
             }
 
-            let filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
-            let stringValue = removeAccents(value.toString()).toLocaleLowerCase(filterLocale);
+            let filterValue = foldLatin(filter, filterLocale);
+            let stringValue = foldLatin(value, filterLocale);
 
             return stringValue.slice(0, filterValue.length) === filterValue;
         },
@@ -76,8 +87,8 @@ export class FilterService {
                 return this.matcher(filterLocale).contains(value, filter);
             }
 
-            let filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
-            let stringValue = removeAccents(value.toString()).toLocaleLowerCase(filterLocale);
+            let filterValue = foldLatin(filter, filterLocale);
+            let stringValue = foldLatin(value, filterLocale);
 
             return stringValue.indexOf(filterValue) !== -1;
         },
@@ -95,8 +106,8 @@ export class FilterService {
                 return !this.matcher(filterLocale).contains(value, filter);
             }
 
-            let filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
-            let stringValue = removeAccents(value.toString()).toLocaleLowerCase(filterLocale);
+            let filterValue = foldLatin(filter, filterLocale);
+            let stringValue = foldLatin(value, filterLocale);
 
             return stringValue.indexOf(filterValue) === -1;
         },
@@ -114,8 +125,8 @@ export class FilterService {
                 return this.matcher(filterLocale).endsWith(value, filter);
             }
 
-            let filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
-            let stringValue = removeAccents(value.toString()).toLocaleLowerCase(filterLocale);
+            let filterValue = foldLatin(filter, filterLocale);
+            let stringValue = foldLatin(value, filterLocale);
 
             return stringValue.indexOf(filterValue, stringValue.length - filterValue.length) !== -1;
         },
@@ -132,7 +143,7 @@ export class FilterService {
             if (value.getTime && filter.getTime) return value.getTime() === filter.getTime();
             else if (value == filter) return true;
             else if (this.ignoreAccents()) return this.matcher(filterLocale).equals(value, filter);
-            else return removeAccents(value.toString()).toLocaleLowerCase(filterLocale) == removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
+            else return foldLatin(value, filterLocale) == foldLatin(filter, filterLocale);
         },
 
         notEquals: (value: any, filter: any, filterLocale?: any): boolean => {
@@ -147,7 +158,7 @@ export class FilterService {
             if (value.getTime && filter.getTime) return value.getTime() !== filter.getTime();
             else if (value == filter) return false;
             else if (this.ignoreAccents()) return !this.matcher(filterLocale).equals(value, filter);
-            else return removeAccents(value.toString()).toLocaleLowerCase(filterLocale) != removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
+            else return foldLatin(value, filterLocale) != foldLatin(filter, filterLocale);
         },
 
         in: (value: any, filter: any[]): boolean => {
