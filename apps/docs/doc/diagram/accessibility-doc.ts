@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -30,7 +31,7 @@ import { Component } from '@angular/core';
                 panned into view.
             </p>
             <p>
-                The texts can also be set for the whole application in the <i>diagram</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                The texts can also be set for the whole application in the <i>diagram</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, which follows <i>setTranslation</i> while <i>labels</i> still wins:
                 <i>provideExhaustive(&#123; translation: &#123; diagram: &#123; zoomIn: 'Agrandir' &#125; &#125; &#125;)</i>. The texts with a number are ICU messages that choose the plural form of the locale, such as
                 <i>&#123;count, plural, one &#123;# nœud déplacé&#125; other &#123;# nœuds déplacés&#125;&#125;</i>.
             </p>

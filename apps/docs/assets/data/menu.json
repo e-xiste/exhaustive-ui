@@ -75,6 +75,10 @@
                     "routerLink": "/guides/animations"
                 },
                 {
+                    "name": "Internationalization",
+                    "routerLink": "/guides/i18n"
+                },
+                {
                     "name": "Naming Conventions",
                     "routerLink": "/guides/naming"
                 },

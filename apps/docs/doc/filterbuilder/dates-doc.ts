@@ -1,12 +1,13 @@
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
 @Component({
     selector: 'dates-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: `
         <app-docsectiontext>
             <p>
@@ -14,6 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 10, and a date picked in the editor is written to the expression as the ISO instant in UTC the adapter serializes. Pass the adapter to the utilities as <i>dateAdapter</i> so that <i>filterBuilderToPredicate</i> compares the calendar
                 days and <i>filterBuilderToText</i> formats them in the same zone.
             </p>
+            <p>The <a [routerLink]="'/guides/i18n'" fragment="dates">Internationalization guide</a> describes the date adapters, the time zones and a complete recipe for dates stored in UTC.</p>
         </app-docsectiontext>
         <app-code [code]="code" [hideToggleCode]="true"></app-code>
     `

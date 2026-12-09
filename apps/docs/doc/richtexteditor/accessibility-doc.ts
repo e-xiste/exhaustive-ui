@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -16,7 +17,8 @@ import { Component } from '@angular/core';
                 <a href="https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/" target="_blank" rel="noopener noreferrer" class="doc-link">WAI-ARIA toolbar pattern</a>: it has the <i>toolbar</i> role, a label and <i>aria-controls</i>, and only one button
                 is in the tab order. Every button has a label, its shortcut in <i>aria-keyshortcuts</i>, and the formatting buttons tell whether they apply to the selection with <i>aria-pressed</i>. A button that cannot apply, such as undo with
                 nothing to undo, has <i>aria-disabled</i>. The link panel is a labelled dialog whose field has a visible label and an error message linked with <i>aria-describedby</i>. When <i>showCount</i> is set, the count describes the editable
-                area and reaching <i>maxLength</i> is announced. Every text can be replaced through <i>labels</i>, or for the whole application with the <i>richTextEditor</i> section of the translation; the count messages are ICU plurals.
+                area and reaching <i>maxLength</i> is announced. Every text can be replaced through <i>labels</i>, or for the whole application with the <i>richTextEditor</i> section of the
+                <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>; the count messages are ICU plurals.
             </p>
         </app-docsectiontext>
 

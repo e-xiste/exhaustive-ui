@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -24,8 +25,9 @@ import { Component } from '@angular/core';
             <p>
                 Every text comes from the <i>labels</i> input: the <i>title</i> of the dialog, the <i>inputLabel</i> of the search input (or <i>ariaLabel</i> and <i>ariaLabelledBy</i>), the <i>listLabel</i> of the listbox, the <i>resultsMessage</i>,
                 <i>emptyMessage</i>, <i>loadingMessage</i> and <i>pageMessage</i> of the live region, and the hints. The empty message defaults to the <i>emptySearchMessage</i> of the translation configuration. The <i>commandPalette</i> section of
-                the translation sets them for the whole application, such as <i>provideExhaustive(&#123; translation: &#123; commandPalette: &#123; title: 'Palette de commandes' &#125; &#125; &#125;)</i>; <i>resultsMessage</i> is an ICU plural
-                message of <i>count</i>, with a form per plural category of the locale.
+                the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a> sets them for the whole application, such as
+                <i>provideExhaustive(&#123; translation: &#123; commandPalette: &#123; title: 'Palette de commandes' &#125; &#125; &#125;)</i>; <i>resultsMessage</i> is an ICU plural message of <i>count</i>, with a form per plural category of the
+                locale.
             </p>
         </app-docsectiontext>
 

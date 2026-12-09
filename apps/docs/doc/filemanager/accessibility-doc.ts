@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -23,8 +24,8 @@ import { Component } from '@angular/core';
             <p>
                 A polite live region announces the folder opened and its number of entries, the search results, and each operation: <i>Folder "Reports" created</i>, <i>3 items moved to Archive</i>, <i>"report.pdf" deleted</i>, the start, every
                 quarter and the end of the uploads, and the failures. The inline rename field is named <i>New name for report.pdf</i> and its errors are linked with <i>aria-describedby</i>. Every text is replaceable with <i>labels</i> or the
-                <i>fileManager</i> section of the translation, such as <i>provideExhaustive({{ '{' }} translation: {{ '{' }} fileManager: {{ '{' }} root: 'Accueil' {{ '}' }} {{ '}' }} {{ '}' }})</i>; the texts with a number, such as
-                <i>itemCount</i> or <i>moved</i>, are ICU plural messages.
+                <i>fileManager</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, such as
+                <i>provideExhaustive({{ '{' }} translation: {{ '{' }} fileManager: {{ '{' }} root: 'Accueil' {{ '}' }} {{ '}' }} {{ '}' }})</i>; the texts with a number, such as <i>itemCount</i> or <i>moved</i>, are ICU plural messages.
             </p>
         </app-docsectiontext>
 

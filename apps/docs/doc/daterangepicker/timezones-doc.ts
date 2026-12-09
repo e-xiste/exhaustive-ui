@@ -2,11 +2,12 @@ import { Code } from '@/domain/code';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'timezones-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: `
         <app-docsectiontext>
             <p>
@@ -14,6 +15,7 @@ import { Component } from '@angular/core';
                 <i>&#64;exhaustive-ui/core/date/luxon</i>, the range is shown and typed in the given zone and the model receives ISO instants in UTC. The presets, such as <i>today</i> and <i>last7Days</i>, and the <i>minDate</i>, <i>maxDate</i> and
                 <i>disabledDates</i> inputs follow the zone.
             </p>
+            <p>The <a [routerLink]="'/guides/i18n'" fragment="dates">Internationalization guide</a> describes the date adapters, the time zones and a complete recipe for dates stored in UTC.</p>
         </app-docsectiontext>
         <app-code [code]="code" [hideToggleCode]="true"></app-code>
     `

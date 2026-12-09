@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
@@ -6,7 +7,7 @@ import { Code } from '@/domain/code';
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -21,8 +22,8 @@ import { Code } from '@/domain/code';
             <p>
                 The buttons of a collapsed region are named by what they do: "Show 46 unchanged lines" as visible text, "Show 20 more lines at the top" and "Show 20 more lines at the bottom" for the arrow buttons. A polite live region announces the
                 lines shown, the change reached, such as "Change 2 of 5: 3 added, 1 removed", and the decisions of the review mode, such as "Change 2 accepted". In review mode the header row of each change is a group named by its position, and its
-                <i>Accept</i> and <i>Reject</i> buttons are toggle buttons with <i>aria-pressed</i>, next to a visible status. Translate every text with <i>labels</i>, or for the whole application with the <i>diffViewer</i> section of the translation
-                given to <i>provideExhaustive</i> or <i>setTranslation</i>. The counts, such as <i>changeCount</i> and <i>expandAll</i>, are ICU plural messages.
+                <i>Accept</i> and <i>Reject</i> buttons are toggle buttons with <i>aria-pressed</i>, next to a visible status. Translate every text with <i>labels</i>, or for the whole application with the <i>diffViewer</i> section of the
+                <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a> given to <i>provideExhaustive</i> or <i>setTranslation</i>. The counts, such as <i>changeCount</i> and <i>expandAll</i>, are ICU plural messages.
             </p>
         </app-docsectiontext>
 

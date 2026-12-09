@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -22,8 +23,8 @@ import { Component } from '@angular/core';
             <p>
                 The search input is labelled by its placeholder, controls the tree with <i>aria-controls</i> and is described by the number of matches. Every text comes from the <i>labels</i> input: the <i>tree</i> name, the search <i>filter</i>,
                 <i>matchCount</i>, <i>matchesAnnouncement</i> and <i>noMatches</i> (the <i>emptySearchMessage</i> of the translation configuration by default), the <i>copyValue</i> and <i>copyPath</i> names, the announcements, the summaries
-                <i>keys</i> and <i>items</i>, which are ICU plural messages, the <i>range</i> of a group and the parse error texts. For the whole application, set them in the <i>jsonViewer</i> section of the translation given to
-                <i>provideExhaustive</i> or <i>setTranslation</i>.
+                <i>keys</i> and <i>items</i>, which are ICU plural messages, the <i>range</i> of a group and the parse error texts. For the whole application, set them in the <i>jsonViewer</i> section of the
+                <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a> given to <i>provideExhaustive</i> or <i>setTranslation</i>.
             </p>
         </app-docsectiontext>
 

@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -18,7 +19,7 @@ import { Component } from '@angular/core';
             <p>
                 A polite live region announces "Listening" when the dictation starts, "Dictation stopped" when it ends and a readable message on an error, such as "Microphone access was denied", without moving the focus. Announcing the text itself is
                 left to the field it is written into. When speech recognition is not supported, the button is disabled and its accessible name ends with the reason. The texts are translated with <i>labels</i> or the <i>speechToTextButton</i> section
-                of the translation.
+                of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>.
             </p>
             <p>
                 The pulsing ring around the button while listening is not the only sign of the state, which the stop icon, the text and <i>aria-pressed</i> also give; when the user prefers reduced motion, the ring stays still. The error icon of text

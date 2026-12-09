@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -23,7 +24,8 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 While <i>streaming</i> is on, the root has <i>aria-busy="true"</i> and the caret is hidden from screen readers. The text is not announced token by token: announce the complete answer, or a short status such as "Answer ready", in a
-                live region of the application once streaming ends. Translate every text with <i>labels</i>, or for the whole application with the <i>markdown</i> section of the translation given to <i>provideExhaustive</i> or <i>setTranslation</i>.
+                live region of the application once streaming ends. Translate every text with <i>labels</i>, or for the whole application with the <i>markdown</i> section of the
+                <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a> given to <i>provideExhaustive</i> or <i>setTranslation</i>.
             </p>
         </app-docsectiontext>
 

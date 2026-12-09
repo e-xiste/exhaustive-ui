@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -21,7 +22,7 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 A polite live region announces the changes that have no other feedback: playing, paused and ended, a jump made with a shortcut, the volume changed with the arrow keys, muted and unmuted, a new speed, captions on and off, a chapter,
-                and errors. Every text comes from <i>labels</i> or from the <i>mediaPlayer</i> section of the translation, such as
+                and errors. Every text comes from <i>labels</i> or from the <i>mediaPlayer</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, such as
                 <i>provideExhaustive({{ '{' }} translation: {{ '{' }} mediaPlayer: {{ '{' }} play: 'Lire' {{ '}' }} {{ '}' }} {{ '}' }})</i>; the times read aloud use the ICU plural messages <i>hours</i>, <i>minutes</i> and <i>seconds</i>. Captions
                 are displayed by the component, in the language of their track, and the play indicator over the video is hidden from assistive technologies, as are the time tooltip and the loading spinner.
             </p>

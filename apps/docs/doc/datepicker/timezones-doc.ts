@@ -2,11 +2,12 @@ import { Code } from '@/domain/code';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'timezones-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: `
         <app-docsectiontext>
             <p>
@@ -15,6 +16,7 @@ import { Component } from '@angular/core';
                 <i>DateTime</i>, and so can <i>minDate</i>, <i>maxDate</i>, <i>disabledDates</i> and <i>defaultDate</i>. Today, the presets and the limits follow the zone. With <i>dataType="string"</i>, the model keeps the text of the input.
             </p>
             <p>The names of the months and the days and the first day of the week come from the locale, unless the translation sets them or the <i>firstDayOfWeek</i> input is set.</p>
+            <p>The <a [routerLink]="'/guides/i18n'" fragment="dates">Internationalization guide</a> describes the date adapters, the time zones and a complete recipe for dates stored in UTC.</p>
         </app-docsectiontext>
         <app-code [code]="code" [hideToggleCode]="true"></app-code>
     `
