@@ -4702,7 +4702,7 @@ Table displays data in tabular format.
 | exportFunction | Function | - | Export function. |
 | exportHeader | string | - | Custom export header of the column to be exported as CSV. |
 | stateKey | string | - | Unique identifier of a stateful table to use in state storage. |
-| stateStorage | "session" \| "local" | 'session' | Defines where a stateful table keeps its state, valid values are "session" for sessionStorage and "local" for localStorage. |
+| stateStorage | "local" \| "session" | 'session' | Defines where a stateful table keeps its state, valid values are "session" for sessionStorage and "local" for localStorage. |
 | editMode | "row" \| "cell" | 'cell' | Defines the editing mode, valid values are "cell" and "row". |
 | groupRowsBy | any | - | Field name to use in row grouping. |
 | size | "small" \| "large" | - | Defines the size of the table. |

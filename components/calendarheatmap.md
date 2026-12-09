@@ -95,6 +95,10 @@ export class CalendarheatmapDayclickDemo {
 }
 ```
 
+## Dates and time zones
+
+The dates are read through the DateAdapter of the application: each value falls on its calendar day in the display zone, and "today" is today in that zone. With the Luxon adapter in Paris, a value at 2026-12-09T23:30:00Z counts for December 10, and dayClick gives in day.dateValue the midnight of the day as the adapter writes it, 2026-12-09T23:00:00.000Z . The names of the months and days and the first day of the week come from the locale unless the translation sets them.
+
 ## Accessibility
 
 Screen Reader The SVG follows the grid pattern: it has the grid role and a row per day of the week, which starts with the name of the day as rowheader , even when the label is not displayed, then one gridcell per day, with aria-colindex for its week. The accessible name of each day has its full date and its value, "Sunday, March 15, 2026: 12 contributions", or "no data". The month labels are hidden from assistive technologies, since each day has its date. ariaLabel or ariaLabelledBy names the grid, and a visually hidden summary describes it: "365 days from Thursday, January 1, 2026 to Thursday, December 31, 2026, 241 with data, total 1,320, highest 12 on Sunday, March 15, 2026, 5 color levels, darker for higher values". The dates follow locale and dateFormat , the names of the months and days and the first day of the week come from the translation, and every text can be translated through labels . Colors are never the only cue: the value of a day is in its name and in the tooltip, which is hidden from assistive technologies. In forced colors mode the days get a border and the focused one the highlight color. The texts can also be set for the whole application in the calendarHeatmap section of the translation, which follows setTranslation while labels still wins: provideExhaustive({ translation: { calendarHeatmap: { less: 'Moins', more: 'Plus' } } }) . The texts with a number are ICU messages that choose the plural form of the locale, such as {count, plural, one {# jour} other {# jours}} .

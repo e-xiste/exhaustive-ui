@@ -236,7 +236,7 @@ export class SchedulerTemplateDemo {
 
 ## Locale
 
-Dates and times are formatted with Intl.DateTimeFormat in the locale , which defaults to the LOCALE_ID of the application; hour12 forces a 12 or 24-hour clock. firstDayOfWeek , from 0 for Sunday to 6 for Saturday, defaults to the firstDayOfWeek of the translation configuration, and the Today button to its today text. Every other text, the view names and the screen reader messages included, can be replaced through labels , or for every Scheduler through the scheduler section of the translation, which the labels input overrides. The messages with a number of events are ICU plural messages, such as {{ '{' }}count, plural, one {{ '{' }}# événement{{ '}' }} other {{ '{' }}# événements{{ '}' }}{{ '}' }} , chosen with the plural rules of the locale. Like any JavaScript date, the dates are read and displayed in the time zone of the browser: convert the dates of another time zone before passing them. The time grid follows the clock, so on the days of a daylight saving time change the events stay on their hour lines, and a day is always one calendar day when navigating or moving an event. The translation configuration sets the first day of the week and the Today text for every Scheduler, DatePicker included, and the scheduler section the texts of every Scheduler.
+Dates and times are formatted with Intl.DateTimeFormat in the locale , which defaults to the LOCALE_ID of the application; hour12 forces a 12 or 24-hour clock. firstDayOfWeek , from 0 for Sunday to 6 for Saturday, defaults to the firstDayOfWeek of the translation configuration when it is set, otherwise to the first day of the week of the locale (Sunday for English locales), and the Today button to the today text of the translation. Every other text, the view names and the screen reader messages included, can be replaced through labels , or for every Scheduler through the scheduler section of the translation, which the labels input overrides. The messages with a number of events are ICU plural messages, such as {{ '{' }}count, plural, one {{ '{' }}# événement{{ '}' }} other {{ '{' }}# événements{{ '}' }}{{ '}' }} , chosen with the plural rules of the locale. The dates are displayed in the time zone of the browser by default; see Dates and time zones to show them in another zone. The time grid follows the clock, so on the days of a daylight saving time change the events stay on their hour lines, and a day is always one calendar day when navigating or moving an event. The translation configuration sets the first day of the week and the Today text for every Scheduler, DatePicker included, and the scheduler section the texts of every Scheduler.
 
 ```typescript
 import { Component } from '@angular/core';
@@ -287,6 +287,10 @@ export class SchedulerLocaleDemo {
 }
 ```
 
+## Dates and time zones
+
+The dates are read and written through the DateAdapter of the application. The start and end of the events and the date input accept a Date , an ISO 8601 text or a value of the adapter, and are shown on the wall clock of its display zone, "today" and the current time line included. The outputs and the date written back carry what the adapter serializes: with the Luxon adapter in Paris, an event at 2026-12-09T08:00:00Z sits on the 09:00 line, and moving it half an hour later emits start: '2026-12-09T08:30:00.000Z' . On the days of a daylight saving time change, events stay on their hour lines.
+
 ## Accessibility
 
 Screen Reader The month view is an ARIA grid labelled by the title, with a columnheader per weekday and a gridcell per day. A cell is named by its full date and its number of events, the current date has aria-current="date" and the focused or selected days aria-selected . The agenda is a group labelled by the title, so several schedulers on a page do not add landmarks. In the week and day views, each day column is a group labelled by its column header and each slot a button named by its date and hours, such as "Thursday, 3 December 2026, 10:00 – 10:30". Events are buttons named by their title and time, "Review, Thu 3 Dec 10:00 – 11:00", and editable events are described by how to move them with the keyboard. The "+N more" button names the number of hidden events and their day, and opens a dialog that lists them all. A polite live region announces the new range after a navigation, "December 2026" or "Week of 29 Nov 2026", and every moved or resized event. Set ariaLabel to make the component a labelled region.
@@ -303,12 +307,12 @@ Scheduler is an event calendar with month, week, day and agenda views. Events ar
 | unstyled | boolean | undefined | Indicates whether the component should be rendered without styles. |
 | pt | SchedulerPassThrough | undefined | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
-| events | SchedulerEvent[] | [] | Events to display. The component never changes them: apply the changes emitted by onEventChange to the array. |
+| events | SchedulerEvent<any>[] | [] | Events to display. The component never changes them: apply the changes emitted by onEventChange to the array. Their dates are  `Date`  objects, ISO 8601 texts or values of the DateAdapter, shown on the wall clock of its display zone. |
 | view | SchedulerView | 'month' | Current view, two-way bindable. |
-| date | Date | new Date() | Date of the visible range, two-way bindable. Defaults to the current date. |
+| date | any | new Date() | Date of the visible range, two-way bindable: a Date, an ISO 8601 text, or the value type of the DateAdapter. Navigation writes back what the DateAdapter serializes. Defaults to the current date. |
 | views | SchedulerView[] | ['month', 'week', 'day', 'agenda'] | Views offered by the view switcher, in this order. The switcher is hidden when there is only one. |
 | locale | string | - | BCP 47 locale of the dates and times, such as  `fr-FR` . Defaults to the LOCALE_ID of the application. |
-| firstDayOfWeek | number | - | First day of the week, 0 for Sunday to 6 for Saturday. Defaults to firstDayOfWeek of the translation configuration. |
+| firstDayOfWeek | number | - | First day of the week, 0 for Sunday to 6 for Saturday. Defaults to firstDayOfWeek of the translation configuration when the application set it, otherwise to the first day of the week of the locale (Sunday for English locales). |
 | hour12 | boolean | - | Whether times use a 12-hour clock. Defaults to the convention of the locale. |
 | slotDuration | number | 30 | Duration of a time slot of the week and day views, in minutes. Drag and drop snaps to it. |
 | dayStartHour | number | 0 | First hour displayed in the week and day views. |
@@ -331,19 +335,19 @@ Scheduler is an event calendar with month, week, day and agenda views. Events ar
 
 | Name | Parameters | Description |
 |------|------------|-------------|
-| onEventClick | event: SchedulerEventClickEvent | Callback to invoke when an event is clicked or activated with Enter. |
-| onDateClick | event: SchedulerDateClickEvent | Callback to invoke when a day is clicked, in the month view or the all-day row. |
-| onSlotClick | event: SchedulerDateClickEvent | Callback to invoke when a time slot of the week or day view is clicked. |
-| onRangeSelect | event: SchedulerDateClickEvent | Callback to invoke when a range of days or slots is selected, when selectable. |
-| onEventChange | event: SchedulerEventChangeEvent | Callback to invoke after an event is moved or resized. Update the events with the new dates. |
-| onViewChange | event: SchedulerViewChangeEvent | Callback to invoke when the view or the visible range changes, and once at start, to load the events of the range. |
+| onEventClick | event: SchedulerEventClickEvent<any | Callback to invoke when an event is clicked or activated with Enter. |
+| onDateClick | event: SchedulerDateClickEvent<any | Callback to invoke when a day is clicked, in the month view or the all-day row. |
+| onSlotClick | event: SchedulerDateClickEvent<any | Callback to invoke when a time slot of the week or day view is clicked. |
+| onRangeSelect | event: SchedulerRangeSelectEvent<any | Callback to invoke when a range of days or slots is selected, when selectable. |
+| onEventChange | event: SchedulerEventChangeEvent<any | Callback to invoke after an event is moved or resized. Update the events with the new dates. |
+| onViewChange | event: SchedulerViewChangeEvent<any | Callback to invoke when the view or the visible range changes, and once at start, to load the events of the range. |
 
 ### Templates
 
 | Name | Type | Description |
 |------|------|-------------|
-| event | TemplateRef<SchedulerEventTemplateContext> | Custom content of an event. |
-| header | TemplateRef<SchedulerHeaderTemplateContext> | Custom header, replacing the toolbar. |
+| event | TemplateRef<SchedulerEventTemplateContext<Date>> | Custom content of an event. |
+| header | TemplateRef<SchedulerHeaderTemplateContext<any>> | Custom header, replacing the toolbar. |
 
 ### Methods
 
