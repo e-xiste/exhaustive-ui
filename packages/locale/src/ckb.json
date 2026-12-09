@@ -116,7 +116,7 @@
     "am": "پ.ن",
     "pm": "د.ن",
     "dateFormat": "yy/mm/dd",
-    "firstDayOfWeek": 0,
+    "firstDayOfWeek": 6,
     "today": "ئەمڕۆ",
     "weekHeader": "هەفتە",
     "weak": "لاواز",

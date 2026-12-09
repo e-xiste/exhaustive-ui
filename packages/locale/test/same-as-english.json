@@ -527,9 +527,14 @@
         "smartTextarea.tabKey"
     ],
     "ku": [
+        "commandPalette.escapeKey",
+        "filterBuilder.operatorPlaceholder",
+        "formBuilder.canvas",
         "formBuilder.dateFormatHint",
         "formBuilder.json",
+        "formBuilder.paneLabel",
         "jsonViewer.tree",
+        "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey"
     ],
