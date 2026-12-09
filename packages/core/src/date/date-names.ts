@@ -21,7 +21,7 @@ export interface DateNames {
 /**
  * The names of the months and the days and the first day of the week, as a signal. Each one comes from the translation when the application set it
  * (with a locale file, `provideExhaustive` or `setTranslation`), otherwise from the locale through the DateAdapter (`Intl`). English locales keep the
- * English texts of the translation, so `en-US` applications see no change.
+ * texts and the first day of the week of the translation (Sunday unless set), so English applications see no change; set `firstDayOfWeek: 1` for en-GB.
  * Must be called in an injection context.
  * @param own - The component's own locale, usually its `locale` input.
  * @group Functions
@@ -46,7 +46,7 @@ export function injectDateNames(own?: () => string | null | undefined): Signal<D
             dayNames: pick('dayNames', () => adapter.dayNames('long', resolved)),
             dayNamesShort: pick('dayNamesShort', () => adapter.dayNames('short', resolved)),
             dayNamesMin: pick('dayNamesMin', () => adapter.dayNames('narrow', resolved)),
-            firstDayOfWeek: provided.has('firstDayOfWeek') && typeof translation.firstDayOfWeek === 'number' ? translation.firstDayOfWeek : adapter.firstDayOfWeek(resolved)
+            firstDayOfWeek: (provided.has('firstDayOfWeek') || english) && typeof translation.firstDayOfWeek === 'number' ? translation.firstDayOfWeek : adapter.firstDayOfWeek(resolved)
         };
     });
 }
