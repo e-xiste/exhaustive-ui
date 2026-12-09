@@ -11,7 +11,7 @@ import { InputGroupAddon } from '@exhaustive-ui/core/inputgroupaddon';
 import { Theme } from '@exhaustive-ui/styled';
 import Aura from '@exhaustive-ui/themes/aura';
 import { SharedModule } from '@exhaustive-ui/core/api';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { Password, PasswordDirective, PasswordModule } from './password';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
@@ -1429,10 +1429,10 @@ describe('PasswordDirective', () => {
         });
 
         it('should have default values', () => {
-            expect(directive.promptLabel()).toBe('Enter a password');
-            expect(directive.weakLabel()).toBe('Weak');
-            expect(directive.mediumLabel()).toBe('Medium');
-            expect(directive.strongLabel()).toBe('Strong');
+            expect(directive.promptText()).toBe('Enter a password');
+            expect(directive.weakText()).toBe('Weak');
+            expect(directive.mediumText()).toBe('Medium');
+            expect(directive.strongText()).toBe('Strong');
             expect(directive.feedback()).toBe(true);
         });
     });
@@ -2711,5 +2711,52 @@ describe('Password themed layout', () => {
 
         const fluid = fixture.nativeElement.querySelector('p-password.fluid input') as HTMLInputElement;
         expect(Math.round(fluid.getBoundingClientRect().width)).toBe(400);
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [PasswordDirective],
+    template: `<input type="password" pPassword [weakLabel]="weakLabel()" />`
+})
+class TestTranslatedPasswordDirectiveComponent {
+    weakLabel = signal<string | undefined>(undefined);
+}
+
+describe('Password translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Password, TestTranslatedPasswordDirectiveComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should name the mask toggle from aria.passwordShow and aria.passwordHide and update it live', async () => {
+        const fixture = TestBed.createComponent(Password);
+        fixture.componentRef.setInput('toggleMask', true);
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="Show Password"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { passwordShow: 'Afficher le mot de passe', passwordHide: 'Masquer le mot de passe' } });
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="Afficher le mot de passe"]')).toBeTruthy();
+
+        fixture.componentInstance.onMaskToggle();
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="Masquer le mot de passe"]')).toBeTruthy();
+    });
+
+    it('should read the texts of the pPassword directive from the translation and let the inputs win', async () => {
+        const fixture = TestBed.createComponent(TestTranslatedPasswordDirectiveComponent);
+        await fixture.whenStable();
+        const directive = fixture.debugElement.query(By.directive(PasswordDirective)).injector.get(PasswordDirective);
+
+        TestBed.inject(Exhaustive).setTranslation({ passwordPrompt: 'Saisissez un mot de passe', weak: 'Faible', medium: 'Moyen', strong: 'Fort' });
+        expect([directive.promptText(), directive.weakText(), directive.mediumText(), directive.strongText()]).toEqual(['Saisissez un mot de passe', 'Faible', 'Moyen', 'Fort']);
+
+        fixture.componentInstance.weakLabel.set('Trop faible');
+        await fixture.whenStable();
+        expect(directive.weakText()).toBe('Trop faible');
     });
 });

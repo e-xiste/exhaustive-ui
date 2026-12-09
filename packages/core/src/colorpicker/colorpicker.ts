@@ -4,6 +4,7 @@ import { MotionOptions } from '@exhaustive-ui/motion';
 import { OverlayOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { AutoFocusModule } from '@exhaustive-ui/core/autofocus';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { MotionModule } from '@exhaustive-ui/core/motion';
@@ -87,6 +88,8 @@ export const COLORPICKER_VALUE_ACCESSOR: any = {
     }
 })
 export class ColorPicker extends BaseEditableHolder<ColorPickerPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     componentName = 'ColorPicker';
 
     bindDirectiveInstance = inject(Bind, { self: true });
@@ -198,7 +201,7 @@ export class ColorPicker extends BaseEditableHolder<ColorPickerPassThrough> {
     _componentStyle = inject(ColorPickerStyle);
 
     get ariaLabel() {
-        return this.config?.getTranslation(TranslationKeys.ARIA)[TranslationKeys.SELECT_COLOR];
+        return this.$translation().aria?.[TranslationKeys.SELECT_COLOR];
     }
 
     onHueMousedown(event: MouseEvent) {

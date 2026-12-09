@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { SharedModule, TreeNode } from '@exhaustive-ui/core/api';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { Overlay } from '@exhaustive-ui/core/overlay';
 import { TreeSelectNodeCollapseEvent, TreeSelectNodeExpandEvent } from '@exhaustive-ui/core/types/treeselect';
 import { BehaviorSubject } from 'rxjs';
@@ -2101,5 +2101,34 @@ describe('TreeSelect r22 regressions', () => {
         await settle();
         expect(changes.length).toBe(2);
         expect(changes[1].length).toBe(0);
+    });
+});
+
+describe('TreeSelect translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TreeSelect],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should name the trigger with the aria.treeSelectTrigger translation and update it live', async () => {
+        const fixture = TestBed.createComponent(TreeSelect);
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="treeselect trigger"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { treeSelectTrigger: "Ouvrir l'arbre" } });
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector(`[aria-label="Ouvrir l'arbre"]`)).toBeTruthy();
+    });
+
+    it('should not render an English word in the empty label', async () => {
+        const fixture = TestBed.createComponent(TreeSelect);
+        await fixture.whenStable();
+        const label = fixture.nativeElement.querySelector('.p-treeselect-label') as HTMLElement;
+        expect(label.textContent).not.toContain('empty');
+        expect(label.textContent?.trim()).toBe('');
     });
 });

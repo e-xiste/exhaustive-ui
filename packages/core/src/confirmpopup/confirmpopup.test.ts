@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, inject as inject_1 } from '@angular/core';
+import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, inject as inject_1, computed } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -9,6 +9,7 @@ import { ConfirmPopup } from './confirmpopup';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { SharedModule } from '@exhaustive-ui/core/api';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 // Basic ConfirmPopup Component Test
 @Component({
     changeDetection: ChangeDetectionStrategy.Eager,
@@ -2159,5 +2160,27 @@ describe('ConfirmPopup direction', () => {
         const container = document.querySelector('.p-confirmpopup') as HTMLElement;
         expect(container.parentElement).toBe(document.body);
         expect(container.matches(':dir(rtl)')).toBe(true);
+    });
+});
+
+describe('ConfirmPopup translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [ConfirmPopup],
+            providers: [ConfirmationService, OverlayService, provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the accept and reject labels when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(ConfirmPopup);
+        await fixture.whenStable();
+        const popup = fixture.componentInstance;
+        const labels = computed(() => [popup.acceptButtonLabel(), popup.rejectButtonLabel()]);
+        expect(labels()).toEqual(['Yes', 'No']);
+
+        TestBed.inject(Exhaustive).setTranslation({ accept: 'Oui', reject: 'Non' });
+
+        expect(labels()).toEqual(['Oui', 'Non']);
     });
 });

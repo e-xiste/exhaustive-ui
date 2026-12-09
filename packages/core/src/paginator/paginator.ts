@@ -23,6 +23,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Aria, PrimeTemplate, SelectItem, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Select, SelectChangeEvent } from '@exhaustive-ui/core/select';
 import { AngleDoubleLeftIcon, AngleDoubleRightIcon, AngleLeftIcon, AngleRightIcon } from '@exhaustive-ui/core/icons';
@@ -235,10 +236,11 @@ export class Paginator extends BaseComponent<PaginatorPassThrough> {
      */
     readonly dropdownScrollHeight = input<string>('200px');
     /**
-     * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}
+     * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}; ICU plurals such as `{totalRecords, plural, one {# record} other {# records}}` are supported. Defaults to the `currentPageReportTemplate` translation.
+     * @defaultValue '{currentPage} of {totalPages}'
      * @group Props
      */
-    readonly currentPageReportTemplate = input<string>('{currentPage} of {totalPages}');
+    readonly currentPageReportTemplate = input<string | undefined>();
     /**
      * Whether to display current page report.
      * @group Props
@@ -457,6 +459,8 @@ export class Paginator extends BaseComponent<PaginatorPassThrough> {
 
     translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
 
+    protected readonly $locale = injectLocale();
+
     getAriaLabel(labelType: keyof Aria): string | undefined {
         const aria = this.translation().aria;
         return aria ? aria[labelType] : undefined;
@@ -568,13 +572,18 @@ export class Paginator extends BaseComponent<PaginatorPassThrough> {
     readonly currentPage = computed<number>(() => (this.getPageCount() > 0 ? this.getPage() + 1 : 0));
 
     readonly currentPageReport = computed<string>(() =>
-        this.currentPageReportTemplate()
-            .replace('{currentPage}', String(this.currentPage()))
-            .replace('{totalPages}', String(this.getPageCount()))
-            .replace('{first}', String(this.totalRecords() > 0 ? this._first() + 1 : 0))
-            .replace('{last}', String(Math.min(this._first() + this._rows(), this.totalRecords())))
-            .replace('{rows}', String(this._rows()))
-            .replace('{totalRecords}', String(this.totalRecords()))
+        formatMessage(
+            this.currentPageReportTemplate() ?? this.translation().currentPageReportTemplate,
+            {
+                currentPage: this.currentPage(),
+                totalPages: this.getPageCount(),
+                first: this.totalRecords() > 0 ? this._first() + 1 : 0,
+                last: Math.min(this._first() + this._rows(), this.totalRecords()),
+                rows: this._rows(),
+                totalRecords: this.totalRecords()
+            },
+            this.$locale()
+        )
     );
 }
 

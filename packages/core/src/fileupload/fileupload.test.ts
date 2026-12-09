@@ -1,4 +1,4 @@
-import { HttpEventType } from '@angular/common/http';
+import { HttpEventType, provideHttpClient } from '@angular/common/http';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -3370,5 +3370,51 @@ describe('FileUpload Signal Query API', () => {
         expect(templates.length).toBe(2);
         expect(templates.map((t: any) => t.getType())).toEqual(['header', 'footer']);
         expect(templates[0].template).toBeDefined();
+    });
+});
+
+describe('FileUpload translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [FileUpload],
+            providers: [MessageService, provideHttpClient(), provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should read the validation messages from the translation, keep the English defaults and let the inputs win', async () => {
+        const fixture = TestBed.createComponent(FileUpload);
+        await fixture.whenStable();
+        const upload = fixture.componentInstance;
+        expect(upload.formatInvalidFileMessage('invalidFileSizeMessageSummary', 'a.png')).toBe('a.png: Invalid file size, ');
+        expect(upload.formatInvalidFileMessage('invalidFileSizeMessageDetail', '1 MB')).toBe('maximum upload size is 1 MB.');
+        expect(upload.formatInvalidFileMessage('invalidFileTypeMessageSummary', 'a.exe')).toBe('a.exe: Invalid file type, ');
+        expect(upload.formatInvalidFileMessage('invalidFileTypeMessageDetail', 'image/*')).toBe('allowed file types: image/*.');
+        expect(upload.formatInvalidFileMessage('invalidFileLimitMessageSummary', 2)).toBe('Maximum number of files exceeded, ');
+        expect(upload.formatInvalidFileMessage('invalidFileLimitMessageDetail', 2)).toBe('limit is 2 at most.');
+
+        TestBed.inject(Exhaustive).setTranslation({ invalidFileSizeMessageSummary: '{0} : taille invalide, ' });
+        expect(upload.formatInvalidFileMessage('invalidFileSizeMessageSummary', 'a.png')).toBe('a.png : taille invalide, ');
+
+        fixture.componentRef.setInput('invalidFileSizeMessageSummary', '{0} is too big, ');
+        expect(upload.formatInvalidFileMessage('invalidFileSizeMessageSummary', 'a.png')).toBe('a.png is too big, ');
+    });
+
+    it('should pick the plural form of the file limit message', async () => {
+        const fixture = TestBed.createComponent(FileUpload);
+        await fixture.whenStable();
+        const config = TestBed.inject(Exhaustive);
+        config.locale.set('fr');
+        config.setTranslation({ invalidFileLimitMessageDetail: '{count, plural, one {# fichier au plus.} other {# fichiers au plus.}}' });
+        expect(fixture.componentInstance.formatInvalidFileMessage('invalidFileLimitMessageDetail', 1)).toBe('1 fichier au plus.');
+        expect(fixture.componentInstance.formatInvalidFileMessage('invalidFileLimitMessageDetail', 3)).toBe('3 fichiers au plus.');
+    });
+
+    it('should name the progress bar from aria.uploadProgress', async () => {
+        const fixture = TestBed.createComponent(FileUpload);
+        await fixture.whenStable();
+        expect(fixture.componentInstance.uploadProgressLabel()).toBe('Upload Progress');
+        TestBed.inject(Exhaustive).setTranslation({ aria: { uploadProgress: 'Progression du transfert' } });
+        expect(fixture.componentInstance.uploadProgressLabel()).toBe('Progression du transfert');
     });
 });

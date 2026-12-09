@@ -4,6 +4,7 @@ import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angu
 import { form, FormField, required } from '@angular/forms/signals';
 import type { MentionSearchEvent, MentionSelectEvent } from '@exhaustive-ui/core/types/mention';
 import { Mention } from './mention';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 
 interface User {
     name: string;
@@ -813,5 +814,47 @@ describe('Mention', () => {
             expect(f.nativeElement.querySelector('.p-mention-option')).toBeNull();
             f.destroy();
         });
+    });
+});
+
+describe('Mention translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Mention],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should read the loading text from aria.loading and let the input win', async () => {
+        const fixture = TestBed.createComponent(Mention);
+        await fixture.whenStable();
+        const mention = fixture.componentInstance;
+        expect(mention.loadingMessageText()).toBe('Loading...');
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { loading: 'Chargement...' } });
+        expect(mention.loadingMessageText()).toBe('Chargement...');
+
+        fixture.componentRef.setInput('loadingMessage', 'Patience');
+        expect(mention.loadingMessageText()).toBe('Patience');
+    });
+
+    it('should announce the number of suggestions with the plural form of the locale', async () => {
+        const fixture = TestBed.createComponent(Mention);
+        fixture.componentRef.setInput('suggestions', ['ada', 'grace', 'linus']);
+        await fixture.whenStable();
+        const mention = fixture.componentInstance;
+        mention.overlayVisible.set(true);
+        expect(mention.liveMessage()).toBe('Search results are available (3)');
+
+        const config = TestBed.inject(Exhaustive);
+        config.locale.set('fr');
+        config.setTranslation({ searchMessage: '{count, plural, one {# résultat disponible} other {# résultats disponibles}}' });
+        expect(mention.liveMessage()).toBe('3 résultats disponibles');
+        fixture.componentRef.setInput('suggestions', ['ada']);
+        expect(mention.liveMessage()).toBe('1 résultat disponible');
+
+        config.setTranslation({ searchMessage: '{0} résultats' });
+        expect(mention.liveMessage()).toBe('1 résultats');
     });
 });

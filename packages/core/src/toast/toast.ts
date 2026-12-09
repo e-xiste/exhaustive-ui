@@ -4,6 +4,7 @@ import { MotionEvent, MotionOptions } from '@exhaustive-ui/motion';
 import { isEmpty, setAttribute, uuid } from '@exhaustive-ui/utils';
 import { MessageService, PrimeTemplate, SharedModule, ToastMessageOptions } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { CheckIcon, ExclamationTriangleIcon, InfoCircleIcon, TimesCircleIcon, TimesIcon } from '@exhaustive-ui/core/icons';
@@ -109,6 +110,8 @@ import { ToastStyle } from './style/toaststyle';
     providers: [ToastStyle]
 })
 export class ToastItem extends BaseComponent<ToastPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     private zone = inject(NgZone);
 
     protected readonly iconData = iconData;
@@ -216,7 +219,7 @@ export class ToastItem extends BaseComponent<ToastPassThrough> {
         event.preventDefault();
     };
 
-    readonly closeAriaLabel = computed(() => (this.config.translation.aria ? this.config.translation.aria.close : undefined));
+    readonly closeAriaLabel = computed(() => this.$translation().aria?.close);
 
     onDestroy() {
         this.isDestroyed.set(true);

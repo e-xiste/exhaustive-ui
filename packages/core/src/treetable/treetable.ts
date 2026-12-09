@@ -53,6 +53,7 @@ import {
 import { BlockableUI, FilterMetadata, FilterService, OverlayService, PrimeTemplate, ScrollerOptions, SharedModule, SortMeta, TreeNode, TreeTableNode } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Checkbox } from '@exhaustive-ui/core/checkbox';
 import { DomHandler } from '@exhaustive-ui/core/dom';
@@ -427,10 +428,11 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
      */
     readonly paginatorDropdownAppendTo = input<HTMLElement | ElementRef | TemplateRef<any> | string | null | undefined | any>();
     /**
-     * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}
+     * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}; ICU plurals such as `{totalRecords, plural, one {# record} other {# records}}` are supported. Defaults to the `currentPageReportTemplate` translation.
+     * @defaultValue '{currentPage} of {totalPages}'
      * @group Props
      */
-    readonly currentPageReportTemplate = input<string>('{currentPage} of {totalPages}');
+    readonly currentPageReportTemplate = input<string | undefined>();
     /**
      * Whether to display current page report.
      * @group Props
@@ -3569,6 +3571,8 @@ export class TTContextMenuRow extends BaseComponent {
     providers: [TreeTableStyle]
 })
 export class TTCheckbox extends BaseComponent {
+    protected readonly $translation = injectTranslation();
+
     tt = inject(TreeTable);
     tableService = inject(TreeTableService);
 
@@ -3599,7 +3603,7 @@ export class TTCheckbox extends BaseComponent {
     readonly checkboxAriaLabel = computed(() => {
         const ariaLabel = this.ariaLabel();
         if (ariaLabel || this.ariaLabelledBy()) return ariaLabel;
-        const aria = this.config.translation.aria;
+        const aria = this.$translation().aria;
         return aria ? (this.checked() ? aria.selectRow : aria.unselectRow) : undefined;
     });
 
@@ -3696,6 +3700,8 @@ export class TTCheckbox extends BaseComponent {
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TTHeaderCheckbox extends BaseComponent {
+    protected readonly $translation = injectTranslation();
+
     tt = inject(TreeTable);
     tableService = inject(TreeTableService);
 
@@ -3718,7 +3724,7 @@ export class TTHeaderCheckbox extends BaseComponent {
     readonly checkboxAriaLabel = computed(() => {
         const ariaLabel = this.ariaLabel();
         if (ariaLabel || this.ariaLabelledBy()) return ariaLabel;
-        const aria = this.config.translation.aria;
+        const aria = this.$translation().aria;
         return aria ? (this.checked() ? aria.selectAll : aria.unselectAll) : undefined;
     });
 
@@ -4317,6 +4323,8 @@ export class TTRow extends BaseComponent {
     hostDirectives: [Bind]
 })
 export class TreeTableToggler extends BaseComponent {
+    protected readonly $translation = injectTranslation();
+
     tt = inject(TreeTable);
 
     hostName = 'TreeTable';
@@ -4333,7 +4341,8 @@ export class TreeTableToggler extends BaseComponent {
     }
 
     get toggleButtonAriaLabel() {
-        return this.config.translation ? (this.rowNode().expanded ? this.config.translation?.aria?.collapseRow : this.config.translation?.aria?.expandRow) : undefined;
+        const aria = this.$translation().aria;
+        return this.rowNode().expanded ? aria?.collapseRow : aria?.expandRow;
     }
 
     onClick(event: Event) {

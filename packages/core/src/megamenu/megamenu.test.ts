@@ -4,7 +4,7 @@ import { By } from '@angular/platform-browser';
 
 import { RouterTestingModule } from '@angular/router/testing';
 import { MegaMenuItem, SharedModule } from '@exhaustive-ui/core/api';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { MegaMenu, MegaMenuSub } from './megamenu';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
@@ -2051,5 +2051,27 @@ describe('MegaMenu pTemplate fallbacks', () => {
         expect(fixture.debugElement.queryAll(By.css('.fallback-item')).map((el) => el.nativeElement.textContent)).toEqual(['a', 'b', 'c']);
         expect(fixture.debugElement.query(By.css('.menuicon-template'))).toBeNull();
         expect(fixture.debugElement.query(By.css('.buttonicon-template'))).toBeTruthy();
+    });
+});
+
+describe('MegaMenu translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [MegaMenu, RouterTestingModule],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the menu button label when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(MegaMenu);
+        fixture.componentRef.setInput('model', [{ label: 'Products' }]);
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="Navigation"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { navigation: 'Menu principal' } });
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector('[aria-label="Menu principal"]')).toBeTruthy();
     });
 });

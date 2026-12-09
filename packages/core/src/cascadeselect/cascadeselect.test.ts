@@ -2653,3 +2653,29 @@ describe('CascadeSelect - sublist next to the edge of the viewport (optimus-ui#3
         expect(box.left).toBeGreaterThanOrEqual(0);
     });
 });
+
+describe('CascadeSelect translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [CascadeSelect],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should pick the plural form of selectionMessage, keeping {0} messages working', async () => {
+        const fixture = TestBed.createComponent(CascadeSelect);
+        await fixture.whenStable();
+        const cascadeSelect = fixture.componentInstance;
+        expect(cascadeSelect.formatSelectionMessage(1)).toBe('1 item selected');
+
+        const config = TestBed.inject(Exhaustive);
+        config.setTranslation({ selectionMessage: '{0} élément sélectionné' });
+        expect(cascadeSelect.formatSelectionMessage(1)).toBe('1 élément sélectionné');
+
+        config.locale.set('fr');
+        config.setTranslation({ selectionMessage: '{count, plural, one {# élément sélectionné} other {# éléments sélectionnés}}' });
+        expect(cascadeSelect.formatSelectionMessage(1)).toBe('1 élément sélectionné');
+        expect(cascadeSelect.formatSelectionMessage(2)).toBe('2 éléments sélectionnés');
+    });
+});

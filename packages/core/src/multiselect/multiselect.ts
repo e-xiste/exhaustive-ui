@@ -30,6 +30,7 @@ import { deepEquals, equals, findLastIndex, findSingle, focus, getFirstFocusable
 import { FilterService, Footer, OverlayOptions, PrimeTemplate, ScrollerOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Checkbox } from '@exhaustive-ui/core/checkbox';
@@ -105,7 +106,7 @@ export const MULTISELECT_VALUE_ACCESSOR: any = {
             }
         </p-checkbox>
         @if (!template()) {
-            <span>{{ label() ?? 'empty' }}</span>
+            <span>{{ label() ?? emptyLabel }}</span>
         }
         <ng-container *ngTemplateOutlet="template(); context: { $implicit: option() }"></ng-container>
     `,
@@ -173,6 +174,9 @@ export class MultiSelectItem extends BaseComponent {
     readonly onMouseEnter = output<any>();
 
     _componentStyle = inject(MultiSelectStyle);
+
+    /** A non-breaking space that keeps the height of the label when it is empty, without words to translate. */
+    protected readonly emptyLabel = '\u00a0';
 
     onOptionClick(event: Event) {
         this.onClick.emit({
@@ -245,7 +249,7 @@ export class MultiSelectItem extends BaseComponent {
             <div [pBind]="ptm('label')" [class]="cx('label')" [attr.data-p]="labelDataP()">
                 @if (!selectedItemsTemplate() && !_selectedItemsTemplate()) {
                     @if (display() === 'comma') {
-                        <ng-container>{{ label() || 'empty' }}</ng-container>
+                        <ng-container>{{ label() || emptyLabel }}</ng-container>
                     }
                     @if (display() === 'chip') {
                         @if ((chipSelectedItems() && chipSelectedItems().length === maxSelectedLabels()) || hasUnknownLazySelection()) {
@@ -278,14 +282,14 @@ export class MultiSelectItem extends BaseComponent {
                             }
                         }
                         @if (!modelValue() || modelValue().length === 0) {
-                            <ng-container>{{ placeholder() || 'empty' }}</ng-container>
+                            <ng-container>{{ placeholder() || emptyLabel }}</ng-container>
                         }
                     }
                 }
                 @if (selectedItemsTemplate() || _selectedItemsTemplate()) {
                     <ng-container *ngTemplateOutlet="selectedItemsTemplate() || _selectedItemsTemplate(); context: { $implicit: selectedOptions(), removeChip: removeOption.bind(this) }"></ng-container>
                     @if (!modelValue() || modelValue().length === 0) {
-                        <ng-container>{{ placeholder() || 'empty' }}</ng-container>
+                        <ng-container>{{ placeholder() || emptyLabel }}</ng-container>
                     }
                 }
             </div>
@@ -980,6 +984,9 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
 
     _componentStyle = inject(MultiSelectStyle);
 
+    /** A non-breaking space that keeps the height of the label when it is empty, without words to translate. */
+    protected readonly emptyLabel = '\u00a0';
+
     bindDirectiveInstance = inject(Bind, { self: true });
 
     searchValue = signal<Nullable<string>>(undefined);
@@ -1303,6 +1310,8 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
 
     translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
 
+    protected readonly $locale = injectLocale();
+
     _id = computed(() => this.id() || uuid('pn_id_'));
 
     emptyMessageLabel = computed<string>(() => this.emptyMessage() || this.translation()[TranslationKeys.EMPTY_MESSAGE]);
@@ -1606,15 +1615,21 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
         return options.find((option) => option != null && !this.isOptionGroup(option) && equals(this.getOptionValue(option), value, this.equalityKey() || ''));
     }
 
+    /**
+     * Text shown when more items are selected than maxSelectedLabels: the selectedItemsLabel input, otherwise the selectionMessage translation.
+     * `{0}` and `{count}` are the number of selected items, and ICU plurals such as `{count, plural, one {# item selected} other {# items selected}}` are supported.
+     * A message without ICU argument keeps the former behavior: its first `{...}` placeholder is replaced by the count.
+     */
     getSelectedItemsLabel = computed(() => {
-        let pattern = /{(.*?)}/;
-        let message = this.selectedItemsLabel() ? this.selectedItemsLabel() : this.translation()[TranslationKeys.SELECTION_MESSAGE];
+        const message: string = (this.selectedItemsLabel() ? this.selectedItemsLabel() : this.translation()[TranslationKeys.SELECTION_MESSAGE]) ?? '';
+        const count = this.modelValue()?.length ?? 0;
 
-        if (pattern.test(message)) {
-            return message.replace(message.match(pattern)[0], this.modelValue().length + '');
+        if (/\{\s*\w+\s*,/.test(message)) {
+            return formatMessage(message, { 0: count, count }, this.$locale());
         }
 
-        return message;
+        const pattern = /{(.*?)}/;
+        return pattern.test(message) ? message.replace(message.match(pattern)![0], count + '') : message;
     });
 
     getOptionLabel(option: any) {

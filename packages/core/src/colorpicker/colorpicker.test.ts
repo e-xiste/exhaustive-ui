@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection } fr
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { ColorPickerChangeEvent } from '@exhaustive-ui/core/types/colorpicker';
 import { ColorPicker } from './colorpicker';
 
@@ -1947,5 +1947,26 @@ describe('Class Attribute', () => {
         const el = fixture.nativeElement.querySelector('p-colorpicker');
         expect(el.classList.contains('custom-colorpicker-class')).toBe(true);
         expect(el.classList.contains('p-colorpicker')).toBe(true);
+    });
+});
+
+describe('ColorPicker translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [ColorPicker],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the input label when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(ColorPicker);
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="Select a color"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { selectColor: 'Choisir une couleur' } });
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector('[aria-label="Choisir une couleur"]')).toBeTruthy();
     });
 });

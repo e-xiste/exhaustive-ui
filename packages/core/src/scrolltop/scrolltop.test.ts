@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, DebugElement, PLATFORM_ID, provideZonelessChangeDetection } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DebugElement, PLATFORM_ID, provideZonelessChangeDetection, computed } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
 import { BaseComponent } from '@exhaustive-ui/core/basecomponent';
 import { Button } from '@exhaustive-ui/core/button';
 import { ZIndexUtils } from '@exhaustive-ui/core/utils';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { ScrollPanel } from '@exhaustive-ui/core/scrollpanel';
 import { ScrollTop, ScrollTopModule } from './scrolltop';
 
@@ -1691,5 +1691,27 @@ describe('ScrollTop inside a ScrollPanel', () => {
         await fixture.whenStable();
 
         expect(scrollTop.visible()).toBe(true);
+    });
+});
+
+describe('ScrollTop translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [ScrollTop],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the button label when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(ScrollTop);
+        await fixture.whenStable();
+        const scrollTop = fixture.componentInstance;
+        const label = computed(() => scrollTop.scrollTopLabel());
+        expect(label()).toBe('Scroll Top');
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { scrollTop: 'Haut de page' } });
+
+        expect(label()).toBe('Haut de page');
     });
 });

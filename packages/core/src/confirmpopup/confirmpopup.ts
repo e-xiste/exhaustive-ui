@@ -24,8 +24,9 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MotionEvent, MotionOptions } from '@exhaustive-ui/motion';
 import { absolutePosition, addClass, appendChild, findSingle, focus, getOffset, isIOS, isTouchDevice, removeClass } from '@exhaustive-ui/utils';
-import { Confirmation, ConfirmationService, OverlayService, PrimeTemplate, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { Confirmation, ConfirmationService, OverlayService, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { ButtonModule } from '@exhaustive-ui/core/button';
 import { blockBodyScroll, ConnectedOverlayScrollHandler, unblockBodyScroll } from '@exhaustive-ui/core/dom';
@@ -291,6 +292,8 @@ export class ConfirmPopup extends BaseComponent<ConfirmPopupPassThrough> {
     private window: Window = this.document.defaultView as Window;
 
     _componentStyle = inject(ConfirmPopupStyle);
+
+    protected readonly $translation = injectTranslation();
 
     constructor() {
         super();
@@ -619,9 +622,9 @@ export class ConfirmPopup extends BaseComponent<ConfirmPopupPassThrough> {
         this.container.set(null);
     }
 
-    acceptButtonLabel = computed<string>(() => this.confirmation()?.acceptLabel || this.confirmation()?.acceptButtonProps?.label || this.config.getTranslation(TranslationKeys.ACCEPT));
+    acceptButtonLabel = computed<string>(() => this.confirmation()?.acceptLabel || this.confirmation()?.acceptButtonProps?.label || this.$translation().accept);
 
-    rejectButtonLabel = computed<string>(() => this.confirmation()?.rejectLabel || this.confirmation()?.rejectButtonProps?.label || this.config.getTranslation(TranslationKeys.REJECT));
+    rejectButtonLabel = computed<string>(() => this.confirmation()?.rejectLabel || this.confirmation()?.rejectButtonProps?.label || this.$translation().reject);
 
     onDestroy() {
         this.restoreAppend();

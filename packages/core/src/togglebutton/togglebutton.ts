@@ -3,6 +3,7 @@ import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, 
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { BindModule } from '@exhaustive-ui/core/bind';
@@ -18,6 +19,13 @@ export const TOGGLEBUTTON_VALUE_ACCESSOR: any = {
     useExisting: forwardRef(() => ToggleButton),
     multi: true
 };
+/**
+ * A bound label keeps its value, an explicit undefined included (stored as null): only an unbound label falls back to the translation.
+ */
+function boundLabel(value: string | null | undefined): string | null {
+    return value ?? null;
+}
+
 /**
  * ToggleButton is used to select a boolean value using a button.
  * @group Components
@@ -55,7 +63,7 @@ export const TOGGLEBUTTON_VALUE_ACCESSOR: any = {
                 <ng-container *ngTemplateOutlet="iconTemplate() || _iconTemplate(); context: { $implicit: checked() }"></ng-container>
             }
             @if (!isIconOnly()) {
-                <span [class]="cx('label')" [pBind]="ptm('label')">{{ checked() ? (hasOnLabel() ? onLabel() : ' ') : hasOffLabel() ? offLabel() : ' ' }}</span>
+                <span [class]="cx('label')" [pBind]="ptm('label')">{{ checked() ? (hasOnLabel() ? onLabelText() : ' ') : hasOffLabel() ? offLabelText() : ' ' }}</span>
             }
         }
     </span>`,
@@ -109,15 +117,17 @@ export class ToggleButton extends BaseEditableHolder<ToggleButtonPassThrough> {
         }
     }
     /**
-     * Label for the on state.
+     * Label for the on state. Defaults to the `aria.toggleOn` translation; bind an empty string or null for no label.
+     * @defaultValue 'Yes'
      * @group Props
      */
-    readonly onLabel = input<string>('Yes');
+    readonly onLabel = input<string | null | undefined, string | null | undefined>(undefined, { transform: boundLabel });
     /**
-     * Label for the off state.
+     * Label for the off state. Defaults to the `aria.toggleOff` translation; bind an empty string or null for no label.
+     * @defaultValue 'No'
      * @group Props
      */
-    readonly offLabel = input<string>('No');
+    readonly offLabel = input<string | null | undefined, string | null | undefined>(undefined, { transform: boundLabel });
     /**
      * Icon for the on state: a CSS class such as `pi pi-check`, or an icon of `@exhaustive-ui/icons` such as `check`, drawn inline as an svg.
      * @group Props
@@ -200,9 +210,17 @@ export class ToggleButton extends BaseEditableHolder<ToggleButtonPassThrough> {
         this.onModelTouched();
     }
 
-    readonly hasOnLabel = computed<boolean>(() => (this.onLabel() && this.onLabel().length > 0) as boolean);
+    protected readonly $translation = injectTranslation();
 
-    readonly hasOffLabel = computed<boolean>(() => (this.offLabel() && this.offLabel().length > 0) as boolean);
+    /** Text of the on state: the onLabel input when it is bound, otherwise the aria.toggleOn translation. */
+    readonly onLabelText = computed<string | null | undefined>(() => (this.onLabel() === undefined ? this.$translation().aria?.toggleOn : this.onLabel()));
+
+    /** Text of the off state: the offLabel input when it is bound, otherwise the aria.toggleOff translation. */
+    readonly offLabelText = computed<string | null | undefined>(() => (this.offLabel() === undefined ? this.$translation().aria?.toggleOff : this.offLabel()));
+
+    readonly hasOnLabel = computed<boolean>(() => !!this.onLabelText()?.length);
+
+    readonly hasOffLabel = computed<boolean>(() => !!this.offLabelText()?.length);
 
     readonly active = computed(() => this.checked() === true);
 

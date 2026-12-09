@@ -5,7 +5,7 @@ import { Popover } from '@exhaustive-ui/core/popover';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { Message } from './message';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
@@ -1979,5 +1979,28 @@ describe('IconData icons', () => {
         expect((el.querySelector('i.p-message-icon') as HTMLElement).classList.contains('pi-info-circle')).toBe(true);
         expect((el.querySelector('i.p-message-close-icon') as HTMLElement).classList.contains('pi-times')).toBe(true);
         expect(el.querySelector('svg.p-message-icon')).toBeNull();
+    });
+});
+
+describe('Message translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Message],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the close button label when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(Message);
+        fixture.componentRef.setInput('text', 'Saved');
+        fixture.componentRef.setInput('closable', true);
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="Close"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { close: 'Fermer' } });
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector('[aria-label="Fermer"]')).toBeTruthy();
     });
 });

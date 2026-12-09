@@ -5,6 +5,7 @@ import { MotionEvent, MotionOptions } from '@exhaustive-ui/motion';
 import { appendChild, focus } from '@exhaustive-ui/utils';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { blockBodyScroll, unblockBodyScroll } from '@exhaustive-ui/core/dom';
 import { FocusTrap } from '@exhaustive-ui/core/focustrap';
@@ -146,6 +147,8 @@ import { ImageStyle } from './style/imagestyle';
     hostDirectives: [Bind]
 })
 export class Image extends BaseComponent<ImagePassThrough> {
+    protected readonly $translation = injectTranslation();
+
     componentName = 'Image';
 
     bindDirectiveInstance = inject(Bind, { self: true });
@@ -525,7 +528,7 @@ export class Image extends BaseComponent<ImagePassThrough> {
     });
 
     get zoomImageAriaLabel() {
-        return this.config.translation.aria ? this.config.translation.aria.zoomImage : undefined;
+        return this.$translation().aria?.zoomImage;
     }
 
     handleToolbarClick(event: MouseEvent): void {
@@ -541,23 +544,23 @@ export class Image extends BaseComponent<ImagePassThrough> {
     }
 
     rightAriaLabel() {
-        return this.config.translation.aria ? this.config.translation.aria.rotateRight : undefined;
+        return this.$translation().aria?.rotateRight;
     }
 
     leftAriaLabel() {
-        return this.config.translation.aria ? this.config.translation.aria.rotateLeft : undefined;
+        return this.$translation().aria?.rotateLeft;
     }
 
     zoomInAriaLabel() {
-        return this.config.translation.aria ? this.config.translation.aria.zoomIn : undefined;
+        return this.$translation().aria?.zoomIn;
     }
 
     zoomOutAriaLabel() {
-        return this.config.translation.aria ? this.config.translation.aria.zoomOut : undefined;
+        return this.$translation().aria?.zoomOut;
     }
 
     closeAriaLabel() {
-        return this.config.translation.aria ? this.config.translation.aria.close : undefined;
+        return this.$translation().aria?.close;
     }
 
     @HostListener('document:keydown.escape') onKeydownHandler() {

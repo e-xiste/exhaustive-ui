@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DebugElement, NO_ERRORS_SCHEMA, pro
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
-import { Router } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { MenuItem, PrimeTemplate } from '@exhaustive-ui/core/api';
 import { Exhaustive } from '@exhaustive-ui/core/config';
@@ -1495,5 +1495,40 @@ describe('Breadcrumb', () => {
                 expect(itemEl.classList.contains('INDEX_ZERO')).toBe(true);
             }
         });
+    });
+});
+
+describe('Breadcrumb translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Breadcrumb],
+            providers: [provideZonelessChangeDetection(), provideRouter([])]
+        }).compileComponents();
+    });
+
+    it('should update the nav and home labels when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(Breadcrumb);
+        fixture.componentRef.setInput('home', { icon: 'pi pi-home' });
+        fixture.componentRef.setInput('model', [{ label: 'Electronics' }]);
+        await fixture.whenStable();
+        const nav: HTMLElement = fixture.nativeElement.querySelector('nav');
+        expect(nav.getAttribute('aria-label')).toBe('Breadcrumb');
+        expect(fixture.nativeElement.querySelector('[aria-label="Home"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { breadcrumb: "Fil d'Ariane", home: 'Accueil' } });
+        await fixture.whenStable();
+
+        expect(nav.getAttribute('aria-label')).toBe("Fil d'Ariane");
+        expect(fixture.nativeElement.querySelector('[aria-label="Accueil"]')).toBeTruthy();
+    });
+
+    it('should keep an explicit ariaLabel over the aria.breadcrumb translation', async () => {
+        const fixture = TestBed.createComponent(Breadcrumb);
+        fixture.componentRef.setInput('model', [{ label: 'Electronics' }]);
+        fixture.componentRef.setInput('ariaLabel', 'Main path');
+        TestBed.inject(Exhaustive).setTranslation({ aria: { breadcrumb: "Fil d'Ariane" } });
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('nav').getAttribute('aria-label')).toBe('Main path');
     });
 });

@@ -6,7 +6,7 @@ import { By } from '@angular/platform-browser';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { Rating } from './rating';
 
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { PrimeTemplate } from '@exhaustive-ui/core/api';
@@ -1775,5 +1775,44 @@ describe('Rating accessible name', () => {
 
         expect(element.getAttribute('aria-label')).toBe('Static label');
         expect(element.getAttribute('aria-labelledby')).toBe('static-id');
+    });
+});
+
+describe('Rating translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Rating],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    const starLabels = (fixture: ComponentFixture<Rating>) => Array.from(fixture.nativeElement.querySelectorAll('input[type="radio"]') as NodeListOf<HTMLInputElement>).map((star) => star.getAttribute('aria-label'));
+
+    it('should name the stars with the plural English default', async () => {
+        const fixture = TestBed.createComponent(Rating);
+        fixture.componentRef.setInput('stars', 3);
+        await fixture.whenStable();
+        expect(starLabels(fixture)).toEqual(['1 star', '2 stars', '3 stars']);
+    });
+
+    it('should update the star labels when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(Rating);
+        fixture.componentRef.setInput('stars', 3);
+        await fixture.whenStable();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { star: '1 étoile', stars: '{star} étoiles' } });
+        await fixture.whenStable();
+
+        expect(starLabels(fixture)).toEqual(['1 étoile', '2 étoiles', '3 étoiles']);
+    });
+
+    it('should pick the plural form of the locale for aria.stars', async () => {
+        TestBed.inject(Exhaustive).locale.set('pl');
+        TestBed.inject(Exhaustive).setTranslation({ aria: { star: '1 gwiazdka', stars: '{count, plural, one {# gwiazdka} few {# gwiazdki} many {# gwiazdek} other {# gwiazdki}}' } });
+        const fixture = TestBed.createComponent(Rating);
+        fixture.componentRef.setInput('stars', 5);
+        await fixture.whenStable();
+        expect(starLabels(fixture)).toEqual(['1 gwiazdka', '2 gwiazdki', '3 gwiazdki', '4 gwiazdki', '5 gwiazdek']);
     });
 });
