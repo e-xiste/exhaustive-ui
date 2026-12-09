@@ -809,7 +809,9 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     private readonly formatters = computed(() => {
         const locale = this.resolvedLocale();
         const hour12 = this.hour12();
-        const make = (options: Intl.DateTimeFormatOptions) => {
+        // the scheduler lays out Gregorian days, so names stay Gregorian for locales such as fa-IR or ar-SA
+        const make = (dateOptions: Intl.DateTimeFormatOptions) => {
+            const options: Intl.DateTimeFormatOptions = { calendar: 'gregory', ...dateOptions };
             try {
                 return new Intl.DateTimeFormat(locale, options);
             } catch {

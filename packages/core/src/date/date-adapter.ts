@@ -112,20 +112,20 @@ export abstract class DateAdapter<D = unknown> {
         });
     }
 
-    /** Formats the value with `Intl.DateTimeFormat`, in the display zone. */
+    /** Formats the value with `Intl.DateTimeFormat`, in the display zone and the Gregorian calendar (the calendar of the components) unless `options.calendar` says otherwise. */
     format(value: D, options: Intl.DateTimeFormatOptions, locale?: string): string {
-        return dateTimeFormat(locale, { ...options, timeZone: options.timeZone ?? this.intlTimeZone() }).format(this.toTimestamp(value));
+        return dateTimeFormat(locale, { calendar: 'gregory', ...options, timeZone: options.timeZone ?? this.intlTimeZone() }).format(this.toTimestamp(value));
     }
 
-    /** Names of the months, from January. */
+    /** Names of the months of the Gregorian calendar, from January, even for a locale whose default calendar is another one (`fa-IR`, `ar-SA`). */
     monthNames(style: DateNameStyle = 'long', locale?: string): string[] {
-        const format = dateTimeFormat(locale, { month: style, timeZone: 'UTC' });
+        const format = dateTimeFormat(locale, { month: style, timeZone: 'UTC', calendar: 'gregory' });
         return Array.from({ length: 12 }, (_, month) => format.format(Date.UTC(2021, month, 15)));
     }
 
     /** Names of the days of the week, from Sunday. */
     dayNames(style: DateNameStyle = 'long', locale?: string): string[] {
-        const format = dateTimeFormat(locale, { weekday: style, timeZone: 'UTC' });
+        const format = dateTimeFormat(locale, { weekday: style, timeZone: 'UTC', calendar: 'gregory' });
         // 2021-01-03 is a Sunday
         return Array.from({ length: 7 }, (_, day) => format.format(Date.UTC(2021, 0, 3 + day)));
     }

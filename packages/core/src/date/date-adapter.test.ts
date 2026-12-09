@@ -162,6 +162,13 @@ describe('DateAdapter', () => {
             expect(adapter.dayNames('narrow', 'en')).toEqual(['S', 'M', 'T', 'W', 'T', 'F', 'S']);
         });
 
+        it('names the Gregorian months for locales with another default calendar', () => {
+            const gregorianJanuary = new Intl.DateTimeFormat('fa-IR', { month: 'long', calendar: 'gregory', timeZone: 'UTC' }).format(Date.UTC(2021, 0, 15));
+            expect(adapter.monthNames('long', 'fa-IR')[0]).toBe(gregorianJanuary);
+            expect(adapter.format(new Date(Date.UTC(2026, 0, 15, 12)), { month: 'long' }, 'fa-IR')).toBe(gregorianJanuary);
+            expect(adapter.monthNames('long', 'ar-SA')[0]).toBe(new Intl.DateTimeFormat('ar-SA', { month: 'long', calendar: 'gregory', timeZone: 'UTC' }).format(Date.UTC(2021, 0, 15)));
+        });
+
         it('finds the first day of the week', () => {
             expect(localeFirstDayOfWeek('en-US')).toBe(0);
             expect(localeFirstDayOfWeek('fr-FR')).toBe(1);

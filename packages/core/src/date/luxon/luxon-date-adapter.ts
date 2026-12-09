@@ -119,7 +119,7 @@ export class LuxonDateAdapter extends DateAdapter<DateTime> {
     }
 
     override monthNames(style: DateNameStyle = 'long', locale?: string): string[] {
-        return Info.months(style, { locale });
+        return Info.months(style, { locale, outputCalendar: 'gregory' });
     }
 
     override dayNames(style: DateNameStyle = 'long', locale?: string): string[] {
