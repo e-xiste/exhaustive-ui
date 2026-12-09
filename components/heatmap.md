@@ -195,7 +195,7 @@ export class HeatmapTemplateDemo {
 
 ## Accessibility
 
-Screen Reader The SVG follows the grid pattern: it has the grid role, a row of columnheader labels and a row per y category that starts with its rowheader , then one gridcell per value, with aria-rowindex and aria-colindex . The accessible name of each cell has its labels and its value, "Tue, 10h: 42", or "no data" for an empty cell. ariaLabel or ariaLabelledBy names the grid, and a visually hidden summary describes it: "7 rows by 24 columns, values from 4 to 110, 5 color levels, darker for higher values". Every text can be translated through labels , and locale or valueFormatter format the numbers. The tooltip is hidden from assistive technologies, which get the same text from the cell. Colors are never the only cue: the value is in the name of every cell and in the tooltip, and showValues displays it. Axis labels and values keep a 4.5:1 contrast in the light and dark color schemes, and in forced colors mode the cells get a border and the focused one the highlight color.
+Screen Reader The SVG follows the grid pattern: it has the grid role, a row of columnheader labels and a row per y category that starts with its rowheader , then one gridcell per value, with aria-rowindex and aria-colindex . The accessible name of each cell has its labels and its value, "Tue, 10h: 42", or "no data" for an empty cell. ariaLabel or ariaLabelledBy names the grid, and a visually hidden summary describes it: "7 rows by 24 columns, values from 4 to 110, 5 color levels, darker for higher values". Every text can be translated through labels , and locale or valueFormatter format the numbers. The tooltip is hidden from assistive technologies, which get the same text from the cell. Colors are never the only cue: the value is in the name of every cell and in the tooltip, and showValues displays it. Axis labels and values keep a 4.5:1 contrast in the light and dark color schemes, and in forced colors mode the cells get a border and the focused one the highlight color. The texts can also be set for the whole application in the heatmap section of the translation, which follows setTranslation while labels still wins: provideExhaustive({ translation: { heatmap: { empty: 'aucune donnée' } } }) . The texts with a number are ICU messages that choose the plural form of the locale, such as {count, plural, one {# cellule vide} other {# cellules vides}} .
 
 ## Heatmap
 
@@ -229,7 +229,7 @@ Heatmap shows a value per cell of a matrix of x and y categories with a color sc
 | locale | string | - | Locale of the default number format. Defaults to the application's  `LOCALE_ID` . |
 | ariaLabel | string | - | Accessible name of the grid. |
 | ariaLabelledBy | string | - | Id of the element that labels the grid. |
-| labels | Partial<HeatmapLabels> | - | Texts of the component. Missing keys keep their default. |
+| labels | Partial<HeatmapLabels> | - | Texts of the component. They win over the  `heatmap`  section of the translation; missing keys keep the translated or default text. |
 
 ### Emits
 

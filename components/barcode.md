@@ -184,7 +184,7 @@ export class BarcodeDownloadDemo {
 
 ## Accessibility
 
-Screen Reader The SVG has the img role and an accessible name made of the barcode text of labels , the format and the encoded value with its check digit, for example "Barcode EAN-13: 4006381333931", so that a screen reader user gets the number without a scanner. ariaLabel replaces it, for example with what the barcode is for, and ariaLabelledBy refers to a visible caption. The bars and the printed digits are inside the image and are not read one by one. When the value cannot be encoded, the error state is plain text that tells what is wrong, and a polite live region announces it when the value changes, "Invalid barcode value. Its check digit is wrong.". The warning icon is hidden from assistive technologies. Every text can be translated through labels . The bars stay black on white in dark mode, the contrast scanners need; the error state follows the color scheme.
+Screen Reader The SVG has the img role and an accessible name made of the barcode text of labels , the format and the encoded value with its check digit, for example "Barcode EAN-13: 4006381333931", so that a screen reader user gets the number without a scanner. ariaLabel replaces it, for example with what the barcode is for, and ariaLabelledBy refers to a visible caption. The bars and the printed digits are inside the image and are not read one by one. When the value cannot be encoded, the error state is plain text that tells what is wrong, and a polite live region announces it when the value changes, "Invalid barcode value. Its check digit is wrong.". The warning icon is hidden from assistive technologies. Every text can be translated through labels . The bars stay black on white in dark mode, the contrast scanners need; the error state follows the color scheme. The texts can also be set for the whole application in the barcode section of the translation, which follows setTranslation while labels still wins: provideExhaustive({ translation: { barcode: { barcode: 'Code-barres' } } }) .
 
 ## Barcode
 
@@ -206,7 +206,7 @@ Barcode draws a linear barcode as SVG: Code 128, EAN-13, EAN-8, UPC-A, UPC-E, Co
 | checksum | boolean | false | Whether to add the optional check character of Code 39 (modulo 43) and ITF (modulo 10). EAN, UPC, ITF-14 and Code 128 always have their check digit. |
 | ariaLabel | string | - | Accessible name of the barcode. Defaults to the  `barcode`  label followed by the format and the value, for example "Barcode EAN-13: 4006381333931". |
 | ariaLabelledBy | string | - | Id of the element that labels the barcode. |
-| labels | Partial<BarcodeLabels> | - | Texts of the component. Missing keys keep their default. |
+| labels | Partial<BarcodeLabels> | - | Texts of the component. They win over the  `barcode`  section of the translation; missing keys keep the translated or default text. |
 | dt | object | undefined | Defines scoped design tokens of the component. |
 | unstyled | boolean | undefined | Indicates whether the component should be rendered without styles. |
 | pt | BarcodePassThrough | undefined | Used to pass attributes to DOM elements inside the component. |

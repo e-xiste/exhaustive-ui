@@ -351,7 +351,7 @@ export class GaugeDashboardDemo {
 
 ## Accessibility
 
-Screen Reader Gauge has the meter role with aria-valuenow , aria-valuemin and aria-valuemax , and an aria-valuetext made of the formatted value and the label of its range, for example "72 %, High". ariaValueText replaces it. The label caption names the gauge through aria-labelledby ; ariaLabel and ariaLabelledBy name it without a visible caption, and the default name is "Gauge", the gauge text of labels . A null value has no aria-valuenow and reads "No value". The SVG is hidden from assistive technologies: the meter carries the information. The value is displayed with the label of its range, so that the colors of the ranges are never the only information; when showValue hides them, display the value elsewhere. Some older screen readers do not support the meter role yet: role set to img turns the gauge into an image whose accessible name ends with the value text, "CPU: 72 %, High". The gauge does not announce its changes, as a live value would interrupt the user all the time. When reaching a range matters, a critical level for example, announce it with a message or a toast. The transitions of the arc, the needle and the pointer are disabled when the user prefers reduced motion.
+Screen Reader Gauge has the meter role with aria-valuenow , aria-valuemin and aria-valuemax , and an aria-valuetext made of the formatted value and the label of its range, for example "72 %, High". ariaValueText replaces it. The label caption names the gauge through aria-labelledby ; ariaLabel and ariaLabelledBy name it without a visible caption, and the default name is "Gauge", the gauge text of labels . A null value has no aria-valuenow and reads "No value". The SVG is hidden from assistive technologies: the meter carries the information. The value is displayed with the label of its range, so that the colors of the ranges are never the only information; when showValue hides them, display the value elsewhere. Some older screen readers do not support the meter role yet: role set to img turns the gauge into an image whose accessible name ends with the value text, "CPU: 72 %, High". The gauge does not announce its changes, as a live value would interrupt the user all the time. When reaching a range matters, a critical level for example, announce it with a message or a toast. The transitions of the arc, the needle and the pointer are disabled when the user prefers reduced motion. The texts can also be set for the whole application in the gauge section of the translation, which follows setTranslation while labels still wins: provideExhaustive({ translation: { gauge: { noValue: 'Aucune valeur' } } }) .
 
 ## Gauge
 
@@ -387,7 +387,7 @@ Gauge displays a value on a scale, as an arc, a dial with a needle or a linear b
 | ariaLabel | string | - | Accessible name of the gauge. Defaults to the  `label` , else to the  `gauge`  text of  `labels` . |
 | ariaLabelledBy | string | - | Id of the element that labels the gauge. |
 | ariaValueText | string | - | Text read by screen readers for the value. Defaults to the formatted value followed by the label of its range, for example "72 %, Warning". |
-| labels | Partial<GaugeLabels> | - | Texts of the component. Missing keys keep their default. |
+| labels | Partial<GaugeLabels> | - | Texts of the component. They win over the  `gauge`  section of the translation; missing keys keep the translated or default text. |
 
 ### Templates
 
