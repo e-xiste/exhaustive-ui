@@ -16,11 +16,12 @@ import { Component } from '@angular/core';
                 <a href="https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/" target="_blank" rel="noopener noreferrer" class="doc-link">WAI-ARIA toolbar pattern</a>: it has the <i>toolbar</i> role, a label and <i>aria-controls</i>, and only one button
                 is in the tab order. Every button has a label, its shortcut in <i>aria-keyshortcuts</i>, and the formatting buttons tell whether they apply to the selection with <i>aria-pressed</i>. A button that cannot apply, such as undo with
                 nothing to undo, has <i>aria-disabled</i>. The link panel is a labelled dialog whose field has a visible label and an error message linked with <i>aria-describedby</i>. When <i>showCount</i> is set, the count describes the editable
-                area and reaching <i>maxLength</i> is announced. Every text can be replaced through <i>labels</i>.
+                area and reaching <i>maxLength</i> is announced. Every text can be replaced through <i>labels</i>, or for the whole application with the <i>richTextEditor</i> section of the translation; the count messages are ICU plurals.
             </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>
+        <app-code [code]="translationCode" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>
 
         <h3>Toolbar Keyboard Support</h3>
         <div class="doc-tablewrapper" tabindex="0">
@@ -138,5 +139,13 @@ export class AccessibilityDoc {
         html: `<label id="body-label">Message</label>
 <p-rich-text-editor ariaLabelledBy="body-label" ariaDescribedBy="body-hint" />
 <small id="body-hint">Markdown shortcuts are supported.</small>`
+    };
+
+    translationCode: Code = {
+        typescript: `provideExhaustive({
+    translation: {
+        richTextEditor: { bold: 'Gras', boldGlyph: 'G', countNoLimit: '{count, plural, one {# caractère} other {# caractères}}' }
+    }
+});`
     };
 }

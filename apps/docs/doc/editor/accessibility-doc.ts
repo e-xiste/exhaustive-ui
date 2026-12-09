@@ -1,3 +1,5 @@
+import { AppCode } from '@/components/doc/app.code';
+import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { RouterModule } from '@angular/router';
@@ -5,7 +7,7 @@ import { RouterModule } from '@angular/router';
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppDocSectionText, RouterModule],
+    imports: [AppCode, AppDocSectionText, RouterModule],
     template: ` <div>
         <app-docsectiontext>
             <p>
@@ -13,11 +15,20 @@ import { RouterModule } from '@angular/router';
                 <a href="https://github.com/slab/quill/issues/1031">dropdowns</a> in the toolbar that may be overcome with a custom toolbar.
             </p>
             <p>
-                The buttons and dropdowns of the default toolbar are named by the <i>bold</i>, <i>italic</i>, <i>underline</i>, <i>heading</i>, <i>font</i>, <i>textColor</i>, <i>backgroundColor</i>, <i>textAlign</i>, <i>orderedList</i>,
-                <i>unorderedList</i>, <i>insertLink</i>, <i>insertImage</i>, <i>insertCodeBlock</i> and <i>removeStyles</i> keys of the <i>aria</i> property of the <a routerLink="/configuration" fragment="locale">locale</a> API. In a custom toolbar,
-                an <i>aria-label</i> on a <i>select</i> names the dropdown button that Quill draws in its place.
+                The buttons, dropdowns and options of the default toolbar take their texts from the <i>labels</i> input, then from the <i>editor</i> section of the <a routerLink="/configuration" fragment="locale">translation</a>, which follows
+                <i>setTranslation</i>, with the keys of <i>EditorLabels</i>: <i>bold</i>, <i>heading</i>, <i>heading1</i>, <i>normal</i>, <i>sansSerif</i>, <i>alignCenter</i> and so on. The older keys of the <i>aria</i> property, such as
+                <i>aria.bold</i>, still apply where the section leaves a text unset. In a custom toolbar, an <i>aria-label</i> on a <i>select</i> names the dropdown button that Quill draws in its place.
             </p>
         </app-docsectiontext>
+        <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>
     </div>`
 })
-export class AccessibilityDoc {}
+export class AccessibilityDoc {
+    code: Code = {
+        typescript: `provideExhaustive({
+    translation: {
+        editor: { bold: 'Gras', heading1: 'Titre', heading2: 'Sous-titre', normal: 'Normal', alignCenter: 'Centré' }
+    }
+});`
+    };
+}

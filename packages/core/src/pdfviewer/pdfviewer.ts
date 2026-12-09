@@ -28,6 +28,7 @@ import {
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import type {
     PdfViewerDocumentInfo,
     PdfViewerError,
@@ -78,12 +79,12 @@ export const PDFVIEWER_DEFAULT_LABELS: PdfViewerLabels = {
     closeSearch: 'Close search',
     matchCount: '{0} of {1}',
     noMatches: 'No results found',
-    matchesAnnouncement: '{0} matches',
+    matchesAnnouncement: '{count, plural, one {# match} other {# matches}}',
     download: 'Download',
     fullscreen: 'Full screen',
     exitFullscreen: 'Exit full screen',
     loading: 'Loading document',
-    loaded: 'Document loaded, {0} pages',
+    loaded: '{count, plural, one {Document loaded, # page} other {Document loaded, # pages}}',
     pageAnnouncement: 'Page {0} of {1}',
     zoomAnnouncement: 'Zoom {0}%',
     passwordTitle: 'This document is protected',
@@ -967,7 +968,13 @@ export class PdfViewer extends BaseComponent<PdfViewerPassThrough> {
 
     readonly ready = computed(() => this.status() === 'ready');
 
-    readonly mergedLabels = computed<PdfViewerLabels>(() => ({ ...PDFVIEWER_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * Texts of the component: the labels input, then the `pdfViewer` section of the translation, then English.
+     */
+    readonly mergedLabels = injectLabels<PdfViewerLabels>('pdfViewer', PDFVIEWER_DEFAULT_LABELS, this.labels);
+
+    /** Locale of the plural rules of the announcements. */
+    private readonly locale = injectLocale();
 
     /** The zoom factor shown, 1 being the printed size. */
     readonly scale = computed(() => {
@@ -1264,7 +1271,7 @@ export class PdfViewer extends BaseComponent<PdfViewerPassThrough> {
         if (first < 0 && total) first = 0;
         this.matchCounts.set(counts);
         this.currentMatch.set(first);
-        this.announce(total ? format(this.labelOf('matchesAnnouncement'), total) : this.labelOf('noMatches'));
+        this.announce(total ? formatMessage(this.labelOf('matchesAnnouncement'), { 0: total, count: total }, this.locale()) : this.labelOf('noMatches'));
         this.onSearch.emit({ query, total, current: first });
         if (first >= 0) this.revealMatch(first);
     }
@@ -1636,7 +1643,7 @@ export class PdfViewer extends BaseComponent<PdfViewerPassThrough> {
             this.observePages();
             this.scrollToPage(page);
         });
-        this.announce(format(this.labelOf('loaded'), numPages));
+        this.announce(formatMessage(this.labelOf('loaded'), { 0: numPages, count: numPages }, this.locale()));
         this.readSizes(doc, serial);
         if (this.query()) this.search(this.query());
 

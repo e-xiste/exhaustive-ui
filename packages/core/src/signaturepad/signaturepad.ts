@@ -25,6 +25,7 @@ import { SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { injectLabels } from '@exhaustive-ui/core/config';
 import { Fluid } from '@exhaustive-ui/core/fluid';
 import type {
     SignaturePadChangeEvent,
@@ -572,7 +573,10 @@ export class SignaturePad extends BaseEditableHolder<SignaturePadPassThrough> {
 
     private removeMediaListener: (() => void) | undefined;
 
-    readonly mergedLabels = computed<SignaturePadLabels>(() => ({ ...SIGNATUREPAD_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * Texts of the component: the labels input, then the `signaturePad` section of the translation, then English.
+     */
+    readonly mergedLabels = injectLabels<SignaturePadLabels>('signaturePad', SIGNATUREPAD_DEFAULT_LABELS, this.labels);
 
     readonly hasTabs = computed(() => this.allowTyping() && !this.readonly());
 

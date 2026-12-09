@@ -225,7 +225,7 @@ export interface SignaturePadChangeEvent {
 }
 
 /**
- * Texts of the component. `{0}` is replaced by a value.
+ * Texts of the component, replaceable with the labels input or the `signaturePad` section of the translation. `{0}` is replaced by a value.
  * @group Interface
  */
 export interface SignaturePadLabels {

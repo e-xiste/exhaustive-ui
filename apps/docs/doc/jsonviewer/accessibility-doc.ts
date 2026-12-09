@@ -22,7 +22,8 @@ import { Component } from '@angular/core';
             <p>
                 The search input is labelled by its placeholder, controls the tree with <i>aria-controls</i> and is described by the number of matches. Every text comes from the <i>labels</i> input: the <i>tree</i> name, the search <i>filter</i>,
                 <i>matchCount</i>, <i>matchesAnnouncement</i> and <i>noMatches</i> (the <i>emptySearchMessage</i> of the translation configuration by default), the <i>copyValue</i> and <i>copyPath</i> names, the announcements, the summaries
-                <i>keys</i>, <i>oneKey</i>, <i>items</i> and <i>oneItem</i>, the <i>range</i> of a group and the parse error texts.
+                <i>keys</i> and <i>items</i>, which are ICU plural messages, the <i>range</i> of a group and the parse error texts. For the whole application, set them in the <i>jsonViewer</i> section of the translation given to
+                <i>provideExhaustive</i> or <i>setTranslation</i>.
             </p>
         </app-docsectiontext>
 
@@ -115,9 +116,14 @@ import { Component } from '@angular/core';
 })
 export class AccessibilityDoc {
     code: Code = {
-        html: `<p-json-viewer [value]="data" [labels]="{ tree: 'Réponse', filter: 'Rechercher', copyValue: 'Copier la valeur de {0}', copyPath: 'Copier le chemin de {0}', keys: '{0} clés', items: '{0} éléments' }" filter />
+        html: `<p-json-viewer [value]="data" [labels]="{ tree: 'Réponse', filter: 'Rechercher', copyValue: 'Copier la valeur de {0}', copyPath: 'Copier le chemin de {0}', keys: '{count, plural, one {# clé} other {# clés}}', items: '{count, plural, one {# élément} other {# éléments}}' }" filter />
 
 <h2 id="payload-title">Payload</h2>
-<p-json-viewer [value]="payload" ariaLabelledBy="payload-title" />`
+<p-json-viewer [value]="payload" ariaLabelledBy="payload-title" />`,
+        typescript: `provideExhaustive({
+    translation: {
+        jsonViewer: { tree: 'Réponse', keys: '{count, plural, one {# clé} other {# clés}}', noMatches: 'Aucun résultat' }
+    }
+});`
     };
 }

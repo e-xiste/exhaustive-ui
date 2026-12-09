@@ -4,6 +4,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, content
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { injectLabels } from '@exhaustive-ui/core/config';
 import type {
     HighlightJsLike,
     MarkdownBlock,
@@ -490,7 +491,7 @@ export class Markdown extends BaseComponent<MarkdownPassThrough> {
      */
     readonly codeTemplateLanguages = input<string[] | null | undefined>();
     /**
-     * Texts of the component, merged with the default ones.
+     * Texts of the component, merged with the `markdown` section of the translation and the default ones.
      * @group Props
      */
     readonly labels = input<Partial<MarkdownLabels> | null | undefined>();
@@ -567,7 +568,10 @@ export class Markdown extends BaseComponent<MarkdownPassThrough> {
         equal: (a, b) => a.length === b.length && a.every((heading, index) => heading.id === b[index].id && heading.text === b[index].text && heading.level === b[index].level)
     });
 
-    readonly mergedLabels = computed<MarkdownLabels>(() => ({ ...MARKDOWN_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * Texts of the component: the labels input, then the `markdown` section of the translation, then English.
+     */
+    readonly mergedLabels = injectLabels<MarkdownLabels>('markdown', MARKDOWN_DEFAULT_LABELS, this.labels);
 
     readonly announcement = signal('');
 
