@@ -182,6 +182,8 @@ export function validateLocale(lang, messages, english, sameAsEnglish = []) {
     };
 
     visit(messages, english, '');
+    // dateFormat is a DatePicker pattern (d, dd, o, oo, D, DD, m, mm, M, MM, y, yy, 'literal'), not a text to translate.
+    if (typeof messages.dateFormat === 'string' && /[^dmyoDM\s/.,\-]/.test(messages.dateFormat.replace(/'[^']*'/g, ''))) problems.push(`dateFormat: "${messages.dateFormat}" is not a DatePicker pattern such as dd/mm/yy`);
     for (const key of allowed) if (!lookup(messages, key)) problems.push(`${key}: listed in same-as-english.json but not a key`);
     return problems;
 }
