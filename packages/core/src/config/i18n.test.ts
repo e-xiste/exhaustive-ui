@@ -115,6 +115,14 @@ describe('i18n', () => {
             expect(fixture.nativeElement.textContent).toContain('Titre / Fermer');
         });
 
+        it('merges nested groups of texts key by key', () => {
+            const texts = TestBed.runInInjectionContext(() => {
+                TestBed.inject(Exhaustive).setTranslation({ filterBuilder: { operators: { and: 'ET' } } });
+                return injectLabels<{ operators: { and: string; or: string }; title: string }>('filterBuilder', { operators: { and: 'AND', or: 'OR' }, title: 'Filters' }, () => ({ title: 'Filtres', operators: { or: undefined } }));
+            });
+            expect(texts()).toEqual({ operators: { and: 'ET', or: 'OR' }, title: 'Filtres' });
+        });
+
         it('takes the locale of provideExhaustive, then the own locale', async () => {
             const fixture = create([provideExhaustive({ locale: 'fr-FR' })]);
             await fixture.whenStable();
