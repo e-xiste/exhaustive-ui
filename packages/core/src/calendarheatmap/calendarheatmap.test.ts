@@ -277,6 +277,63 @@ describe('CalendarHeatmap', () => {
         });
     });
 
+    describe('Translation', () => {
+        const summary = () => host.querySelector(`#${grid().getAttribute('aria-describedby')}`)!.textContent;
+        const legendLabels = () => Array.from(host.querySelectorAll('.p-calendarheatmap-legend-label')).map((label) => label.textContent?.trim());
+
+        it('uses the calendarHeatmap section of the translation and follows its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            config.setTranslation({ calendarHeatmap: { less: 'Moins', more: 'Plus', empty: 'rien' } });
+            await fixture.whenStable();
+            expect(legendLabels()).toEqual(['Moins', 'Plus']);
+            expect(day('2026-08-01').getAttribute('aria-label')).toBe('Saturday, August 1, 2026: rien');
+
+            config.setTranslation({ calendarHeatmap: { less: 'Weniger', more: 'Mehr' } });
+            await fixture.whenStable();
+            expect(legendLabels()).toEqual(['Weniger', 'Mehr']);
+        });
+
+        it('prefers the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ calendarHeatmap: { less: 'Moins', more: 'Plus' } });
+            await set({ labels: { less: 'Fewer' } });
+            expect(legendLabels()).toEqual(['Fewer', 'Plus']);
+        });
+
+        it('chooses the plural form of the summary for the count and the locale', async () => {
+            await set({ year: undefined, start: '2026-01-01', end: '2026-01-01', steps: 1 });
+            expect(summary()).toMatch(/^1 day from .*, 1 color level, darker for higher values$/);
+
+            await set({ end: '2026-01-02', steps: 2 });
+            expect(summary()).toMatch(/^2 days from .*, 2 color levels, darker for higher values$/);
+
+            await set({
+                locale: 'fr-FR',
+                labels: {
+                    summary: '{count, plural, one {# jour} other {# jours}} du {start} au {end}',
+                    scale: '{steps, plural, one {# niveau} other {# niveaux}} de couleur'
+                }
+            });
+            expect(summary()).toMatch(/^2 jours du .*, 2 niveaux de couleur$/);
+
+            await set({ end: '2026-01-01', steps: 1 });
+            expect(summary()).toMatch(/^1 jour du .*, 1 niveau de couleur$/);
+        });
+
+        it('translates every text of the summary', async () => {
+            TestBed.inject(Exhaustive).setTranslation({
+                calendarHeatmap: {
+                    summary: 'S {count} {start} {end}',
+                    active: 'A {count} {total}',
+                    highest: 'H {value} {date}',
+                    scale: 'C {steps}'
+                }
+            });
+            await set({ dateFormat: { year: 'numeric' } });
+            expect(summary()).toBe('S 365 2026 2026, A 4 21, H 12 2026, C 5');
+        });
+    });
+
     describe('Keyboard', () => {
         it('moves by week with left and right, by day with up and down', async () => {
             await focusDay('2026-01-01');
