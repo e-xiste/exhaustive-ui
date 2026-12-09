@@ -583,7 +583,7 @@ export class InputchipsSignalformsDemo {
 
 ## Accessibility
 
-Screen Reader The chips are the options of a horizontal listbox , followed by a text input. Label the component with a label element pointing at inputId , with ariaLabelledBy or with ariaLabel : the input and the list get the same name (the list falls back to the listLabel text). Each chip reports its position in the list, and the list is described by the keys that remove a chip. The remove icon is hidden from screen readers, since the keyboard removes the focused chip. A polite live region announces the chips added and removed, duplicates, rejected values and the max limit. All these texts can be replaced, or translated, with the labels input.
+Screen Reader The chips are the options of a horizontal listbox , followed by a text input. Label the component with a label element pointing at inputId , with ariaLabelledBy or with ariaLabel : the input and the list get the same name (the list falls back to the listLabel text). Each chip reports its position in the list, and the list is described by the keys that remove a chip. The remove icon is hidden from screen readers, since the keyboard removes the focused chip. A polite live region announces the chips added and removed, duplicates, rejected values and the max limit. All these texts can be replaced, or translated, with the labels input, or for the whole application with the inputChips section of the translation, such as provideExhaustive({ translation: { inputChips: { listLabel: 'Valeurs' } } }) . The messages with a number are ICU plural messages, such as {count, plural, one {# value added} other {# values added}} .
 
 ## Input Chips
 
@@ -620,7 +620,7 @@ InputChips enters several free-text values, such as tags or email addresses, eac
 | tabindex | number | - | Index of the text input in the tab order. |
 | ariaLabel | string | - | Accessible label of the input and of the list of chips. |
 | ariaLabelledBy | string | - | Identifier of the element that labels the input and the list of chips. |
-| labels | Partial<InputChipsLabels> | - | Texts of the component, merged with the English defaults. |
+| labels | Partial<InputChipsLabels> | - | Texts of the component, merged with the  `inputChips`  section of the translation and the English defaults. |
 
 ### Emits
 

@@ -164,7 +164,7 @@ export class SmarttextareaSignalformsDemo {
 
 ## Accessibility
 
-Screen Reader SmartTextarea renders a native textarea , labelled with inputId and a label , ariaLabelledBy or ariaLabel . The textarea is described by a hidden hint, "Suggestions appear as you type. Press Tab to accept one, Escape to dismiss it.", added to ariaDescribedBy . The ghost text is hidden from assistive technologies: a polite live region announces each suggestion with its key, such as "Suggestion: your quick answer. Press Tab to accept.", and "Suggestion accepted" once accepted. announce turns these announcements off. While a suggestion is shown, the accept key accepts it instead of its usual action, so Tab moves the focus out of the field only when there is no suggestion; choose ArrowRight with acceptKey to keep Tab for the focus. No suggestion is asked during an IME composition, nor in a read-only or disabled field, and suggestions turns them off. The ghost text has a 4.5:1 contrast or more in both color schemes, and the texts are translated with labels , and the smartTextareaHint , aiSuggestion and aiSuggestionAccepted keys of the aria translation.
+Screen Reader SmartTextarea renders a native textarea , labelled with inputId and a label , ariaLabelledBy or ariaLabel . The textarea is described by a hidden hint, "Suggestions appear as you type. Press Tab to accept one, Escape to dismiss it.", added to ariaDescribedBy . The ghost text is hidden from assistive technologies: a polite live region announces each suggestion with its key, such as "Suggestion: your quick answer. Press Tab to accept.", and "Suggestion accepted" once accepted. announce turns these announcements off. While a suggestion is shown, the accept key accepts it instead of its usual action, so Tab moves the focus out of the field only when there is no suggestion; choose ArrowRight with acceptKey to keep Tab for the focus. No suggestion is asked during an IME composition, nor in a read-only or disabled field, and suggestions turns them off. The ghost text has a 4.5:1 contrast or more in both color schemes, and the texts are translated with labels , or for the whole application with the smartTextarea section of the translation, such as provideExhaustive({ translation: { smartTextarea: { accepted: 'Suggestion acceptée' } } }) ; the smartTextareaHint , aiSuggestion and aiSuggestionAccepted keys of the aria translation still apply when the section does not set them.
 
 ## Smart Textarea
 
@@ -206,7 +206,7 @@ SmartTextarea suggests the end of the sentence being typed as ghost text after t
 | suggestions | boolean | true | Whether suggestions are asked for. The field stays a plain textarea when false. |
 | announce | boolean | true | Whether the suggestions are announced to screen readers, politely, once complete. |
 | showKeyHint | boolean | true | Whether the accept key is shown after the suggestion. |
-| labels | Partial<SmartTextareaLabels> | - | Texts of the component, merged with the translation and the defaults. |
+| labels | Partial<SmartTextareaLabels> | - | Texts of the component, merged with the  `smartTextarea`  section of the translation and the defaults. |
 | autoResize | boolean | false | Whether the textarea grows with its content. |
 | rows | number | - | Number of visible lines of the textarea. |
 | cols | number | - | Visible width of the textarea in characters. |

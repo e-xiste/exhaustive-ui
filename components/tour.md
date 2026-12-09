@@ -303,7 +303,7 @@ export class TourSpotlightDemo {
 
 ## Labels
 
-Every text of the component, screen reader announcements included, can be replaced through labels . Missing keys keep their English default; the close button uses the aria.close text of the locale. Placeholders such as {{ '{0}' }} receive the values. showCounter and showDots hide the counter and the dots.
+Every text of the component, screen reader announcements included, can be replaced through labels . Missing keys keep their English default; the close button uses the aria.close text of the locale. Placeholders such as {{ '{0}' }} receive the values. showCounter and showDots hide the counter and the dots. To translate every Tour of the application, set the tour section of the translation, as in {{ translationExample }} ; labels wins over it.
 
 ```typescript
 import { Component } from '@angular/core';
@@ -323,6 +323,8 @@ import { play, shareAlt } from '@exhaustive-ui/icons/round';
     imports: [TourModule, ButtonModule]
 })
 export class TourLabelsDemo {
+    translationExample = "provideExhaustive({ translation: { tour: { next: 'Suivant', prev: 'Retour' } } })";
+
     shareAlt = shareAlt;
     play = play;
 
@@ -378,7 +380,7 @@ Tour guides the user through the interface, one step at a time: a spotlight high
 | missingTarget | TourMissingTarget | 'center' | What to do with a step whose target is not found: show it in the middle of the screen, or skip it. A warning is logged in both cases. |
 | showCounter | boolean | true | Whether the step counter, such as "2 / 5", is displayed. |
 | showDots | boolean | true | Whether the progress dots are displayed. |
-| labels | Partial<TourLabels> | - | Texts of the component. Missing keys keep their default. |
+| labels | Partial<TourLabels> | - | Texts of the component, merged with the  `tour`  section of the translation and the defaults. Missing keys keep their default. |
 | appendTo | HTMLElement \| "body" \| "self" \| ElementRef<any> | 'body' | Target element to attach the tour to,  `body`  by default, or  `self`  to keep it inside the component. |
 | autoZIndex | boolean | true | Whether to automatically manage layering. |
 | baseZIndex | number | 0 | Base zIndex value to use in layering. |

@@ -254,7 +254,7 @@ export class FileinputSizesDemo {
 
 ## Labels
 
-Every text of the component, error messages and screen reader announcements included, can be replaced through labels . Missing keys keep their English default. Placeholders such as {{ '{0}' }} receive the values. Sizes use the fileSizeTypes units of the locale.
+Every text of the component, error messages and screen reader announcements included, can be replaced through labels . Missing keys keep their English default. Placeholders such as {{ '{0}' }} receive the values. Sizes use the fileSizeTypes units of the locale. Counts use ICU plural messages, such as {{ pluralExample }} . To translate every FileInput of the application, set the fileInput section of the translation, as in {{ translationExample }} ; labels wins over it.
 
 ```typescript
 import { Component } from '@angular/core';
@@ -270,12 +270,16 @@ import { FileInputLabels, FileInputModule } from '@exhaustive-ui/core/fileinput'
     imports: [FileInputModule]
 })
 export class FileinputLabelsDemo {
+    pluralExample = '{count, plural, one {# file added} other {# files added}}';
+
+    translationExample = "provideExhaustive({ translation: { fileInput: { browse: 'parcourez' } } })";
+
     labels: Partial<FileInputLabels> = {
         dropzone: 'Déposez vos fichiers ici ou',
         browse: 'parcourez',
         remove: 'Retirer',
         maxFileSizeError: 'Trop lourd : {0}, maximum {1}',
-        addedMessage: '{0} fichier(s) ajouté(s)',
+        addedMessage: '{count, plural, one {# fichier ajouté} other {# fichiers ajoutés}}',
         removedMessage: '{0} retiré',
         listLabel: 'Fichiers sélectionnés'
     };

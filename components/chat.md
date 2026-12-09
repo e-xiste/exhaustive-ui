@@ -441,10 +441,17 @@ Chat does not talk to a model itself: wire send , stop and retry to your backend
 
 ## Accessibility
 
-Screen Reader The conversation is a scrollable group named "Conversation" that can be focused to scroll it with the keyboard; it is not a landmark, so that a page can hold several chats. Each message is an article named by its author, "You" or "Assistant" by default or the author.name of the message; the name of the user is visually hidden. Avatars are decorative and hidden from screen readers. The answers are rendered with Markdown: headings, lists, tables and code blocks keep their native semantics. The text of an answer is not announced token by token. A visually hidden log region, polite, receives each answer once it is complete, as plain text: an answer whose status leaves streaming , or a complete answer added at the end of the conversation. The messages present at start and the older messages loaded with the history are not announced, and an answer in error is announced with its error. announceMessages turns this off. While an answer is generated, the conversation and the answer are aria-busy and a polite status announces "Generating an answer"; stopping it announces "Generation stopped". The textarea of the composer is named "Message" and described by the character counter when maxLength is set. The send button is named "Send"; it keeps the focus and becomes "Stop generating" while an answer is generated. It is never disabled while it has the focus: when there is nothing to send it is aria-disabled . The icon buttons of the messages are named "Copy", "Regenerate", "Good response", "Bad response" and "Edit"; the thumbs are toggle buttons with aria-pressed , and a copy announces "Copied". The actions of a message are grouped and named "Message actions". The suggestions and the attachments are lists named "Suggestions" and "Attached files", and each remove button is named "Remove" followed by the file name. Every text, announcements included, can be translated with labels .
+Screen Reader The conversation is a scrollable group named "Conversation" that can be focused to scroll it with the keyboard; it is not a landmark, so that a page can hold several chats. Each message is an article named by its author, "You" or "Assistant" by default or the author.name of the message; the name of the user is visually hidden. Avatars are decorative and hidden from screen readers. The answers are rendered with Markdown: headings, lists, tables and code blocks keep their native semantics. The text of an answer is not announced token by token. A visually hidden log region, polite, receives each answer once it is complete, as plain text: an answer whose status leaves streaming , or a complete answer added at the end of the conversation. The messages present at start and the older messages loaded with the history are not announced, and an answer in error is announced with its error. announceMessages turns this off. While an answer is generated, the conversation and the answer are aria-busy and a polite status announces "Generating an answer"; stopping it announces "Generation stopped". The textarea of the composer is named "Message" and described by the character counter when maxLength is set. The send button is named "Send"; it keeps the focus and becomes "Stop generating" while an answer is generated. It is never disabled while it has the focus: when there is nothing to send it is aria-disabled . The icon buttons of the messages are named "Copy", "Regenerate", "Good response", "Bad response" and "Edit"; the thumbs are toggle buttons with aria-pressed , and a copy announces "Copied". The actions of a message are grouped and named "Message actions". The suggestions and the attachments are lists named "Suggestions" and "Attached files", and each remove button is named "Remove" followed by the file name. Every text, announcements included, can be translated with labels , or for the whole application with the chat section of the translation given to provideExhaustive . The count of older messages loaded is an ICU plural message.
 
 ```typescript
 <p-chat [messages]="messages()" [labels]="{ messages: 'Conversation avec l’assistant', input: 'Votre message', send: 'Envoyer', stop: 'Arrêter', user: 'Vous' }" />
+
+// or for every Chat of the application
+provideExhaustive({
+    translation: {
+        chat: { send: 'Envoyer', historyLoaded: '{count, plural, one {# ancien message chargé} other {# anciens messages chargés}}' }
+    }
+});
 ```
 
 ## Chat
@@ -483,7 +490,7 @@ Chat is an accessible conversation UI for AI assistants: streamed Markdown answe
 | hasMoreHistory | boolean | false | Whether there are older messages to load when the conversation is scrolled to its start. |
 | loadingHistory | boolean | false | Whether older messages are loading. |
 | announceMessages | boolean | true | Whether the complete answers are announced to screen readers. |
-| labels | Partial<ChatLabels> | - | Texts of the component, merged with the default ones. |
+| labels | Partial<ChatLabels> | - | Texts of the component, merged with the  `chat`  section of the translation and the default ones. |
 
 ### Emits
 

@@ -485,7 +485,15 @@ export class InfinitescrollScrollerDemo {
 
 ## Accessibility
 
-Screen Reader Mark the list up with the WAI-ARIA feed pattern : the container has the feed role and a label, each item is an article that can take the focus, labelled by its title, with aria-posinset for its position and aria-setsize for the total, or -1 while it is unknown. The directive sets aria-busy="true" on its host while loading is true, so that assistive technologies wait for the new page before reading the changes. A polite live region next to the host announces "Loading more items" when a page is asked for, then "10 items loaded" when the new items are in the list, and "End of the list" when hasMore becomes false. The texts are replaced through labels , where {{ '{' }}count{{ '}' }} stands for the number of new items, and announce turns the announcements off when the application makes its own.
+Screen Reader Mark the list up with the WAI-ARIA feed pattern : the container has the feed role and a label, each item is an article that can take the focus, labelled by its title, with aria-posinset for its position and aria-setsize for the total, or -1 while it is unknown. The directive sets aria-busy="true" on its host while loading is true, so that assistive technologies wait for the new page before reading the changes. A polite live region next to the host announces "Loading more items" when a page is asked for, then "10 items loaded" when the new items are in the list, and "End of the list" when hasMore becomes false. The texts are replaced through labels , or for the whole application with the infiniteScroll section of the translation given to provideExhaustive . {{ '{' }}count{{ '}' }} stands for the number of new items, in an ICU plural message such as {{ '{' }}count, plural, one {{ '{' }}# item loaded{{ '}' }} other {{ '{' }}# items loaded{{ '}' }}{{ '}' }} , and announce turns the announcements off when the application makes its own.
+
+```typescript
+provideExhaustive({
+    translation: {
+        infiniteScroll: { loading: 'Chargement de la suite', loaded: '{count, plural, one {# élément chargé} other {# éléments chargés}}', end: 'Fin de la liste' }
+    }
+});
+```
 
 ## Infinite Scroll
 
@@ -511,7 +519,7 @@ InfiniteScroll asks for more content when the end of a list comes within a dista
 | itemSelector | string | - | CSS selector of the items of the list, used to count them, keep the scroll position and move the focus. By default the direct children of the host. |
 | keyboardNavigation | boolean | true | Whether Page Down, Page Up, Ctrl+Home and Ctrl+End move the focus between the items, as in the WAI-ARIA feed pattern. Page Down on the last item loads more. |
 | announce | boolean | true | Whether loads are announced to screen readers through a polite live region. |
-| labels | Partial<InfiniteScrollLabels> | - | Texts announced to screen readers, merged with the defaults.  `{count}`  is replaced with the number of new items. |
+| labels | Partial<InfiniteScrollLabels> | - | Texts announced to screen readers, merged with the  `infiniteScroll`  section of the translation and the defaults.  `{count}`  is replaced with the number of new items. |
 
 ### Emits
 
