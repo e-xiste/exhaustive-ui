@@ -4313,10 +4313,10 @@ export class TTRow extends BaseComponent {
         >
             @if (!tt.togglerIconTemplate() && !tt._togglerIconTemplate()) {
                 @if (rowNode().node.expanded) {
-                    <svg data-p-icon="chevron-down" [pBind]="ptm('nodetoggleicon')" [attr.aria-hidden]="true" />
+                    <svg data-p-icon="chevron-down" [class]="cx('nodeToggleIcon')" [pBind]="ptm('nodetoggleicon')" [attr.aria-hidden]="true" />
                 }
                 @if (!rowNode().node.expanded) {
-                    <svg data-p-icon="chevron-right" [pBind]="ptm('nodetoggleicon')" [attr.aria-hidden]="true" />
+                    <svg data-p-icon="chevron-right" [class]="cx('nodeToggleIcon')" [pBind]="ptm('nodetoggleicon')" [attr.aria-hidden]="true" />
                 }
             }
             <ng-template *ngTemplateOutlet="tt.togglerIconTemplate() || tt._togglerIconTemplate(); context: { $implicit: rowNode().node.expanded }"></ng-template>

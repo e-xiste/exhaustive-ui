@@ -191,8 +191,8 @@ export const style = /*css*/ `
         margin-inline-start: auto;
     }
 
-    .p-megamenu-vertical .p-megamenu-root-list > .p-megamenu-item > .p-megamenu-item-content .p-megamenu-submenu-icon:dir(rtl) {
-        transform: rotate(180deg);
+    .p-megamenu-submenu-icon:dir(rtl) {
+        scale: -1 1;
     }
 
     .p-megamenu-grid {

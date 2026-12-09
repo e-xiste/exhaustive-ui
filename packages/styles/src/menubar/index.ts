@@ -77,6 +77,10 @@ export const style = /*css*/ `
         height: dt('menubar.submenu.icon.size');
     }
 
+    .p-menubar-submenu-icon:dir(rtl) {
+        scale: -1 1;
+    }
+
     .p-menubar-item.p-focus > .p-menubar-item-content {
         color: dt('menubar.item.focus.color');
         background: dt('menubar.item.focus.background');

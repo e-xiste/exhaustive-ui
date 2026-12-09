@@ -41,6 +41,10 @@ export const style = /*css*/ `
         transform: translateX(100%);
     }
 
+    .p-steps-item:first-child:dir(rtl)::before {
+        transform: translateX(-100%);
+    }
+
     .p-steps-item:last-child::before {
         width: 50%;
     }

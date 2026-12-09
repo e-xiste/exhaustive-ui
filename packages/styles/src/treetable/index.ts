@@ -447,6 +447,6 @@ export const style = /*css*/ `
     }
 
     .p-treetable-node-toggle-icon:dir(rtl) {
-        transform: rotate(180deg);
+        scale: -1 1;
     }
 `;

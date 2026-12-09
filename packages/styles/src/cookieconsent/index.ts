@@ -305,7 +305,7 @@ export const style = /*css*/ `
     }
 
     .p-cookieconsent-category-toggle-icon:dir(rtl) {
-        transform: rotate(180deg);
+        scale: -1 1;
     }
 
     .p-cookieconsent-category-toggle[aria-expanded='true'] .p-cookieconsent-category-toggle-icon {

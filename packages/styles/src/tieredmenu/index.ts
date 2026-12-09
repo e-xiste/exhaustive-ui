@@ -72,6 +72,10 @@ export const style = /*css*/ `
         height: dt('tieredmenu.submenu.icon.size');
     }
 
+    .p-tieredmenu-submenu-icon:dir(rtl) {
+        scale: -1 1;
+    }
+
     .p-tieredmenu-item.p-focus > .p-tieredmenu-item-content {
         color: dt('tieredmenu.item.focus.color');
         background: dt('tieredmenu.item.focus.background');

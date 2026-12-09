@@ -64,7 +64,7 @@ export const style = /*css*/ `
     }
 
     .p-panelmenu-submenu-icon:dir(rtl) {
-        transform: rotate(180deg);
+        scale: -1 1;
     }
 
     .p-panelmenu-header:not(.p-disabled):focus-visible .p-panelmenu-header-content {

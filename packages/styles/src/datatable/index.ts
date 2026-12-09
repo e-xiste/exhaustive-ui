@@ -615,6 +615,6 @@ export const style = /*css*/ `
     }
 
     .p-datatable-row-toggle-icon:dir(rtl) {
-        transform: rotate(180deg);
+        scale: -1 1;
     }
 `;

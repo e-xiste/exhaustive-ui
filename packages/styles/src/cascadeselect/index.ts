@@ -204,7 +204,7 @@ export const style = /*css*/ `
     }
 
     .p-cascadeselect-group-icon:dir(rtl) {
-        transform: rotate(180deg);
+        scale: -1 1;
     }
 
     .p-cascadeselect-mobile-active .p-cascadeselect-option-list {

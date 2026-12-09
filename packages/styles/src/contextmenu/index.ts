@@ -73,6 +73,10 @@ export const style = /*css*/ `
         height: dt('contextmenu.submenu.icon.size');
     }
 
+    .p-contextmenu-submenu-icon:dir(rtl) {
+        scale: -1 1;
+    }
+
     .p-contextmenu-item.p-focus > .p-contextmenu-item-content {
         color: dt('contextmenu.item.focus.color');
         background: dt('contextmenu.item.focus.background');
