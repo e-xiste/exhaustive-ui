@@ -15,9 +15,9 @@ import { check, copy, externalLink } from '@exhaustive-ui/icons/round';
         <section class="home-hero" aria-labelledby="hero-title">
             <div class="home-field" aria-hidden="true"></div>
             <div class="home-hero-content">
-                <a routerLink="/exhaustive-icons" class="home-pill">
+                <a routerLink="/guides/i18n" class="home-pill">
                     <span
-                        ><strong class="site-grad-text">ExhaustiveUI {{ version }} is out</strong> with Exhaustive Icons</span
+                        ><strong class="site-grad-text">ExhaustiveUI {{ version }} is out</strong> in 62 languages</span
                     >
                     <span class="home-pill-action">See what's new</span>
                 </a>
