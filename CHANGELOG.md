@@ -4,6 +4,41 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## 22.21.0 (2026-12-09)
+
+An internationalization release: every text, date, number and layout of the library follows the language and the direction of the application. The [Internationalization guide](https://exhaustive-ui.com/guides/i18n) covers it, and its [Upgrading](https://exhaustive-ui.com/guides/i18n#upgrading) section lists the visible changes for existing applications.
+
+### Features
+
+- **i18n:** every component takes its texts from the translation and follows `Exhaustive.setTranslation()` live. Each component has its own section of the translation (`provideExhaustive({ translation: { treemap: { root: 'Tout' } } })`) and a `labels` input; nested sections are merged, not replaced. New `locale` option of `provideExhaustive`, and `injectTranslation`, `injectLabels`, `injectLocale` and `formatMessage` for application code.
+- **i18n:** count texts are ICU messages with `plural`, `select` and `selectordinal`, following the plural rules of each language ("1 item selected", "2 files added"). The former singular keys are deprecated and still win when set.
+- **date:** a `DateAdapter` in `@exhaustive-ui/core/date` converts the model values of the date components. The default `NativeDateAdapter` keeps `Date` values unchanged and can read and write ISO texts in the local or UTC zone (`provideNativeDateAdapter({ zone, valueType })`). The optional `LuxonDateAdapter` in `@exhaustive-ui/core/date/luxon` (`provideLuxonDateAdapter`, peer `luxon ^3.4.0`) shows dates stored in UTC in any IANA time zone. DatePicker, DateRangePicker, Scheduler, CalendarHeatmap, FormField, FormRenderer, Table filters, FilterBuilder, Chat, FileManager, the exports and StampDesigner use it.
+- **date:** month and day names and the first day of the week come from `Intl` for the locale when the translation does not set them (English locales keep Sunday).
+- **i18n:** text sorting uses `Intl.Collator` with numeric order ("item 2" before "item 10"), matching follows the case rules of the locale (Turkish i), and `provideExhaustive({ filterIgnoreAccents: true })` makes "e" find "é". File sizes and lists are formatted for the locale.
+- **i18n:** every component works right-to-left: logical CSS properties, mirrored directional icons, ArrowLeft and ArrowRight swapped in keyboard navigation, user text isolated next to library text. New `isRtl` and `logicalArrowKey` helpers in `@exhaustive-ui/core/utils`.
+- **i18n:** a shared `keyNames` group translates the key names of shortcut hints (`injectKeyNames`, `keyName`); the texts the Editor's Quill theme draws in CSS come from the `editor` section.
+- **locale:** the 62 languages are complete (about 430 texts added to each) and checked in CI. `review-status.json` records which ones a native speaker has reviewed; all still need one, and reviews are welcome.
+
+### Bug Fixes
+
+- **locale:** `@exhaustive-ui/locale/js/<lang>.js` and `cjs/<lang>.js`, the imports the README documents, failed with `ERR_PACKAGE_PATH_NOT_EXPORTED`; they are now exported.
+- **locale:** `ku` held Sorani in Arabic script; it is now Kurmanji in Latin script, which is what the code means. Applications that used it for Sorani should load `ckb`, whose week now starts on Saturday as in CLDR.
+- **date:** in `fa-IR` and `ar-SA`, month and day names were Persian or Islamic for Gregorian dates; they are always Gregorian now.
+- **date:** a date-only text in DateRangePicker and custom presets is local midnight instead of UTC midnight, which fixes ranges shifted by a day west of UTC.
+- **rtl:** the TieredMenu mobile indent, the border of a left Drawer and the TreeTable toggle icon were wrong in right-to-left; expanded chevrons were rotated upside down.
+
+### Upgrading
+
+See the [Upgrading](https://exhaustive-ui.com/guides/i18n#upgrading) section of the guide. The main visible changes: English text fixes from plurals; in `fr-FR` and other locales without a translation of the names, weeks start on the locale's first day and names come from `Intl`; sorting without a configured locale uses `LOCALE_ID` instead of the browser locale; `ku` is Kurmanji; arrow keys swap in right-to-left pages.
+
+### Tooling
+
+- CI fails on an incomplete locale file, on hardcoded user-visible strings in the library (`pnpm i18n:audit:check`) and on new physical CSS properties (`pnpm rtl:check`).
+
+### Documentation
+
+- **docs:** an [Internationalization guide](https://exhaustive-ui.com/guides/i18n) (quick start, runtime language switch, component texts, plurals, dates and time zones with a UTC recipe, sorting and numbers, languages, contributing, API), a rewritten [right-to-left guide](https://exhaustive-ui.com/guides/rtl), and links from the component pages. Both are in `llms.txt` and the MCP server.
+
 ## 22.20.0 (2026-12-08)
 
 ### Features
