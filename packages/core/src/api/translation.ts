@@ -50,6 +50,9 @@ export interface Translation {
     passwordPrompt?: string;
     emptyMessage?: string;
     emptyFilterMessage?: string;
+    /**
+     * Label of the basic FileUpload when several files are chosen. `{0}` is the number of files.
+     */
     fileChosenMessage?: string;
     noFileChosenMessage?: string;
     pending?: string;
@@ -70,7 +73,13 @@ export interface Translation {
     nextSecond?: string;
     am?: string;
     pm?: string;
+    /**
+     * Text announced when search or filter results are shown, such as in AutoComplete, CascadeSelect, Listbox and Mention. `{0}` is the number of results.
+     */
     searchMessage?: string;
+    /**
+     * Text announced, or shown by MultiSelect, for the selected items. `{0}` and `{count}` are their number; ICU plurals such as `{count, plural, one {# item selected} other {# items selected}}` are supported.
+     */
     selectionMessage?: string;
     emptySelectionMessage?: string;
     emptySearchMessage?: string;
