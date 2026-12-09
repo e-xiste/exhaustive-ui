@@ -6,6 +6,7 @@ import { ApplicationConfig, inject, provideAppInitializer, provideZonelessChange
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { ConfirmationService, MessageService } from '@exhaustive-ui/core/api';
 import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideI18nAudit } from './i18n-audit';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -16,6 +17,8 @@ export const appConfig: ApplicationConfig = {
             theme: AppTheme,
             ripple: false
         }),
+        // Dev only: applies the pseudo-locale of the i18n audit when the URL has ?i18n-audit=pseudo
+        provideI18nAudit(),
         provideAppInitializer(() => {
             const demoCodeService = inject(DemoCodeService);
             demoCodeService.loadDemos();
