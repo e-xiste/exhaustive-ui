@@ -127,6 +127,21 @@ export interface XlsxOptions {
      * `deflate` compresses the file with the `CompressionStream` of the browser when it exists, `store` never compresses. Defaults to `deflate`.
      */
     compression?: ZipCompression;
+    /**
+     * Reads the dates of the cells (its values, such as a Luxon `DateTime`, ISO 8601 texts, `Date` objects and timestamps) and writes the date and time
+     * of its display zone: pass `inject(DateAdapter)` from `@exhaustive-ui/core/date`. Without it, the dates are written with the clock of the device.
+     */
+    dateAdapter?: XlsxDateAdapter;
+}
+
+/**
+ * The part of a `DateAdapter` (from `@exhaustive-ui/core/date`) that the workbook uses.
+ * @group Interface
+ */
+export interface XlsxDateAdapter {
+    deserialize(value: unknown): unknown;
+    isValid(value: unknown): boolean;
+    toParts(value: any): { year: number; month: number; day: number; hour: number; minute: number; second: number; millisecond: number };
 }
 
 /**
@@ -171,6 +186,22 @@ export function toExcelDate(date: Date): number {
     const utc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes(), date.getSeconds(), date.getMilliseconds());
 
     return utc / 86400000 + 25569;
+}
+
+/** Excel serial date of a date read by a DateAdapter, from its date and time in the display zone; undefined when it is not a date. */
+function toExcelDateIn(adapter: XlsxDateAdapter, value: unknown): number | undefined {
+    let read = adapter.deserialize(value);
+    if ((read === null || read === undefined) && typeof value === 'string') {
+        // A text that is not ISO 8601 is read as Date.parse reads it
+        const parsed = toDate(value);
+        read = parsed && !Number.isNaN(parsed.getTime()) ? adapter.deserialize(parsed) : null;
+    }
+    if (read === null || read === undefined) return undefined;
+    const { year, month, day, hour, minute, second, millisecond } = adapter.toParts(read);
+    const utc = new Date(Date.UTC(2000, 0, 1, hour, minute, second, millisecond));
+    utc.setUTCFullYear(year, month - 1, day);
+
+    return utc.getTime() / 86400000 + 25569;
 }
 
 /** Makes the names of the sheets valid and unique: no `\ / ? * [ ] :`, no apostrophe at the ends, 1 to 31 characters. */
@@ -330,7 +361,7 @@ function writeString(ref: string, text: string, styles: StyleRegistry, strings: 
     return { xml: `<c r="${ref}"${style ? ` s="${style}"` : ''} t="s"><v>${strings.add(text)}</v></c>`, length: displayLength(text) };
 }
 
-function writeCell(ref: string, raw: XlsxCellValue | XlsxCell, column: XlsxColumn | undefined, styles: StyleRegistry, strings: SharedStrings, bold = false): WrittenCell | undefined {
+function writeCell(ref: string, raw: XlsxCellValue | XlsxCell, column: XlsxColumn | undefined, styles: StyleRegistry, strings: SharedStrings, bold = false, dateAdapter?: XlsxDateAdapter): WrittenCell | undefined {
     let value: XlsxCellValue = raw as XlsxCellValue;
     let type = column?.type;
     let numFmt = column?.numFmt;
@@ -343,7 +374,7 @@ function writeCell(ref: string, raw: XlsxCellValue | XlsxCell, column: XlsxColum
 
     if (value == null || value === '' || (typeof value === 'number' && Number.isNaN(value))) return undefined;
 
-    if (!type) type = typeof value === 'number' ? 'number' : typeof value === 'boolean' ? 'boolean' : value instanceof Date ? 'date' : 'string';
+    if (!type) type = typeof value === 'number' ? 'number' : typeof value === 'boolean' ? 'boolean' : value instanceof Date || dateAdapter?.isValid(value) ? 'date' : 'string';
     const styleOf = (format: string | undefined) => {
         const id = styles.style(format, bold, false);
 
@@ -366,10 +397,16 @@ function writeCell(ref: string, raw: XlsxCellValue | XlsxCell, column: XlsxColum
         }
         case 'date':
         case 'datetime': {
-            const date = toDate(value);
-            if (!date || Number.isNaN(date.getTime())) break;
+            let serial: number | undefined;
+            if (dateAdapter) {
+                serial = toExcelDateIn(dateAdapter, value);
+            } else {
+                const date = toDate(value);
+                serial = date && !Number.isNaN(date.getTime()) ? toExcelDate(date) : undefined;
+            }
+            if (serial === undefined) break;
 
-            return { xml: `<c r="${ref}"${styleOf(numFmt ?? DEFAULT_FORMATS[type])}><v>${toExcelDate(date)}</v></c>`, length: type === 'date' ? 10 : 16 };
+            return { xml: `<c r="${ref}"${styleOf(numFmt ?? DEFAULT_FORMATS[type])}><v>${serial}</v></c>`, length: type === 'date' ? 10 : 16 };
         }
         case 'boolean': {
             if (typeof value !== 'boolean') break;
@@ -387,7 +424,7 @@ interface WrittenSheet {
     filterRange?: string;
 }
 
-function writeSheet(sheet: XlsxSheet, index: number, styles: StyleRegistry, strings: SharedStrings): WrittenSheet {
+function writeSheet(sheet: XlsxSheet, index: number, styles: StyleRegistry, strings: SharedStrings, dateAdapter?: XlsxDateAdapter): WrittenSheet {
     const rows = sheet.rows ?? [];
     let columns = sheet.columns;
     if (!columns?.length) {
@@ -421,9 +458,9 @@ function writeSheet(sheet: XlsxSheet, index: number, styles: StyleRegistry, stri
         const reference = (columnIndex: number) => `${columnName(columnIndex)}${rowNumber + 1}`;
         const cells: (WrittenCell | undefined)[] = [];
         if (Array.isArray(row)) {
-            row.forEach((value, columnIndex) => (cells[columnIndex] = writeCell(reference(columnIndex), value, columns![columnIndex], styles, strings)));
+            row.forEach((value, columnIndex) => (cells[columnIndex] = writeCell(reference(columnIndex), value, columns![columnIndex], styles, strings, false, dateAdapter)));
         } else if (row != null) {
-            columns.forEach((column, columnIndex) => (cells[columnIndex] = column.key ? writeCell(reference(columnIndex), resolveKey(row, column.key), column, styles, strings) : undefined));
+            columns.forEach((column, columnIndex) => (cells[columnIndex] = column.key ? writeCell(reference(columnIndex), resolveKey(row, column.key), column, styles, strings, false, dateAdapter) : undefined));
         }
         pushRow(cells);
     }
@@ -462,13 +499,14 @@ function writeSheet(sheet: XlsxSheet, index: number, styles: StyleRegistry, stri
 
 /**
  * The files of the package of a workbook, before they are zipped.
+ * @param options - The `dateAdapter` that writes the dates in its display zone.
  */
-export function createXlsxEntries(workbook: XlsxWorkbook): ZipEntry[] {
+export function createXlsxEntries(workbook: XlsxWorkbook, options?: Pick<XlsxOptions, 'dateAdapter'>): ZipEntry[] {
     const sheets = workbook.sheets?.length ? workbook.sheets : [{ rows: [] }];
     const names = sanitizeSheetNames(sheets.map((sheet) => sheet.name));
     const styles = new StyleRegistry();
     const strings = new SharedStrings();
-    const written = sheets.map((sheet, index) => writeSheet(sheet, index, styles, strings));
+    const written = sheets.map((sheet, index) => writeSheet(sheet, index, styles, strings, options?.dateAdapter));
 
     const sheetCount = sheets.length;
     const definedNames = written
@@ -522,29 +560,30 @@ function toBlob(bytes: Uint8Array): Blob {
 /**
  * Creates an Excel workbook (.xlsx), compressed when the platform has `CompressionStream`.
  * @param workbook - Sheets of the workbook.
- * @param options - Compression of the file.
+ * @param options - Compression of the file, and the `dateAdapter` that writes the dates in its display zone.
  * @returns A promise of the file.
  * @group Method
  */
 export async function createXlsx(workbook: XlsxWorkbook, options?: XlsxOptions): Promise<Blob> {
-    return toBlob(await zip(createXlsxEntries(workbook), options?.compression));
+    return toBlob(await zip(createXlsxEntries(workbook, options), options?.compression));
 }
 
 /**
  * Creates an uncompressed Excel workbook (.xlsx) synchronously.
  * @param workbook - Sheets of the workbook.
+ * @param options - The `dateAdapter` that writes the dates in its display zone.
  * @returns The file.
  * @group Method
  */
-export function createXlsxSync(workbook: XlsxWorkbook): Blob {
-    return toBlob(zipSync(createXlsxEntries(workbook)));
+export function createXlsxSync(workbook: XlsxWorkbook, options?: Pick<XlsxOptions, 'dateAdapter'>): Blob {
+    return toBlob(zipSync(createXlsxEntries(workbook, options)));
 }
 
 /**
  * Creates an Excel workbook and saves it with the download of the browser. Does nothing outside the browser.
  * @param workbook - Sheets of the workbook.
  * @param filename - Name of the file, `.xlsx` is added when missing. Defaults to `download`.
- * @param options - Compression of the file.
+ * @param options - Compression of the file, and the `dateAdapter` that writes the dates in its display zone.
  * @group Method
  */
 export async function downloadXlsx(workbook: XlsxWorkbook, filename = 'download', options?: XlsxOptions): Promise<void> {

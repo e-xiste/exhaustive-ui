@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { columnName, createXlsx, createXlsxEntries, createXlsxSync, crc32, downloadXlsx, escapeXml, sanitizeSheetNames, toExcelDate, XLSX_MIME_TYPE, type XlsxWorkbook } from '@exhaustive-ui/core/xlsx';
+import { NativeDateAdapter } from '@exhaustive-ui/core/date';
+import { LuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
+import { DateTime } from 'luxon';
 import { canDeflate, zip, zipSync } from './zip';
 
 interface ReadEntry {
@@ -607,5 +610,42 @@ describe('xlsx', () => {
 
             expect(names).toEqual(['Report.XLSX', 'download.xlsx']);
         });
+    });
+});
+
+describe('xlsx dates and time zones', () => {
+    const workbook: XlsxWorkbook = {
+        sheets: [
+            {
+                columns: [{ type: 'datetime' }, {}, { type: 'date' }, {}],
+                rows: [['2026-12-09T23:00:00Z', DateTime.fromISO('2026-03-29T01:30:00Z'), '2026-12-10', new Date(Date.UTC(2026, 11, 9, 23))]]
+            }
+        ]
+    };
+    const serial = (year: number, month: number, day: number, hour = 0, minute = 0) => toExcelDate(new Date(year, month - 1, day, hour, minute));
+
+    it('writes the wall clock of Paris with the Luxon adapter', async () => {
+        const c = cells(await unzip(createXlsxSync(workbook, { dateAdapter: new LuxonDateAdapter({ zone: 'Europe/Paris' }) })));
+        expect(Number(c['A1'].value)).toBeCloseTo(serial(2026, 12, 10), 8);
+        // The DateTime is a date; on the day Paris moves to summer time, 01:30 UTC is 03:30
+        expect(Number(c['B1'].value)).toBeCloseTo(serial(2026, 3, 29, 3, 30), 8);
+        expect(Number(c['C1'].value)).toBeCloseTo(serial(2026, 12, 10), 8);
+        expect(Number(c['D1'].value)).toBeCloseTo(serial(2026, 12, 10), 8);
+    });
+
+    it('writes the wall clock of UTC with the native adapter in UTC', async () => {
+        const c = cells(await unzip(createXlsxSync(workbook, { dateAdapter: new NativeDateAdapter({ zone: 'utc', valueType: 'iso' }) })));
+        expect(Number(c['A1'].value)).toBeCloseTo(serial(2026, 12, 9, 23), 8);
+        expect(Number(c['C1'].value)).toBeCloseTo(serial(2026, 12, 10), 8);
+        expect(Number(c['D1'].value)).toBeCloseTo(serial(2026, 12, 9, 23), 8);
+    });
+
+    it('writes the clock of the device with the default adapter, as without one', async () => {
+        const local = new Date(2026, 11, 9, 23);
+        const sheet: XlsxWorkbook = { sheets: [{ rows: [[local, 'not a date']] }] };
+        const withAdapter = cells(await unzip(createXlsxSync(sheet, { dateAdapter: new NativeDateAdapter() })));
+        const without = cells(await unzip(createXlsxSync(sheet)));
+        expect(withAdapter).toEqual(without);
+        expect(Number(without['A1'].value)).toBeCloseTo(serial(2026, 12, 9, 23), 8);
     });
 });

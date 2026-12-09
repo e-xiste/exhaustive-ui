@@ -2681,7 +2681,8 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         };
 
         const { downloadXlsx } = await import('@exhaustive-ui/core/xlsx');
-        await downloadXlsx(workbook, options?.filename ?? this.exportFilename());
+        // The dates are written with the date and time of the display zone of the DateAdapter
+        await downloadXlsx(workbook, options?.filename ?? this.exportFilename(), { dateAdapter: this.dateAdapter });
     }
 
     onLazyItemLoad(event: LazyLoadMeta) {
