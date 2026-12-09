@@ -1,5 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { QRCodeRefreshEvent, QRCodeStatus } from '@exhaustive-ui/core/types/qrcode';
 import { QRCode } from './qrcode';
 import { encodeQRCode, excavateQRCode, isFinderModule, modulesPath } from './qrcoderender';
@@ -519,6 +520,39 @@ describe('QRCode', () => {
             templateFixture.componentInstance.state.set('active');
             await templateFixture.whenStable();
             expect(element.querySelector('.custom-status')).toBeNull();
+        });
+    });
+
+    describe('Translation', () => {
+        const overlay = () => host.querySelector('.p-qrcode-overlay') as HTMLElement | null;
+
+        it('uses the qrCode section of the translation and follows its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            config.setTranslation({ qrCode: { qrcode: 'Code QR', expired: 'Code expiré', refresh: 'Actualiser' } });
+            fixture.componentRef.setInput('status', 'expired');
+            await fixture.whenStable();
+            expect(svg()!.getAttribute('aria-label')).toBe('Code QR');
+            expect(overlay()!.textContent).toContain('Code expiré');
+            expect(overlay()!.querySelector('button')!.textContent!.trim()).toBe('Actualiser');
+
+            config.setTranslation({ qrCode: { qrcode: 'QR-Code', refresh: 'Aktualisieren' } });
+            await fixture.whenStable();
+            expect(svg()!.getAttribute('aria-label')).toBe('QR-Code');
+            expect(overlay()!.querySelector('button')!.textContent!.trim()).toBe('Aktualisieren');
+        });
+
+        it('prefers the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ qrCode: { qrcode: 'Code QR', loading: 'Chargement', scanned: 'Scanné' } });
+            fixture.componentRef.setInput('labels', { qrcode: 'Ticket' });
+            fixture.componentRef.setInput('status', 'loading');
+            await fixture.whenStable();
+            expect(svg()!.getAttribute('aria-label')).toBe('Ticket');
+            expect(host.querySelector('[aria-live="polite"]')!.textContent!.trim()).toBe('Chargement');
+
+            fixture.componentRef.setInput('status', 'scanned');
+            await fixture.whenStable();
+            expect(overlay()!.textContent).toContain('Scanné');
         });
     });
 

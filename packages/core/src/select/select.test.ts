@@ -12,7 +12,7 @@ import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { form, FormField, pattern, required } from '@angular/forms/signals';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { Base } from '@exhaustive-ui/core/base';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { Dialog } from '@exhaustive-ui/core/dialog';
 import { FloatLabel } from '@exhaustive-ui/core/floatlabel';
 import { IftaLabel } from '@exhaustive-ui/core/iftalabel';
@@ -6015,7 +6015,7 @@ describe('Select - lazy loading with a filter', () => {
         fixture.changeDetectorRef.markForCheck();
         await settle(0);
 
-        expect(label()).toBe('1 items selected');
+        expect(label()).toBe('1 item selected');
         expect(select().selectedOption()).toBeNull();
         expect(host.value()).toBe(500);
     });
@@ -6043,7 +6043,7 @@ describe('Select - lazy loading with a filter', () => {
         fixture.changeDetectorRef.markForCheck();
         await settle(0);
 
-        expect(label()).toBe('1 items selected');
+        expect(label()).toBe('1 item selected');
         expect(select().selectedOption()).toBeNull();
     });
 
@@ -6055,5 +6055,26 @@ describe('Select - lazy loading with a filter', () => {
         expect(select().isOptionGroup(undefined)).toBeFalsy();
         await open();
         expect(renderedOptions()).toContain('Item 0');
+    });
+});
+
+describe('Select translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Select],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should name the trigger with the aria.dropdownTrigger translation and update it live', async () => {
+        const fixture = TestBed.createComponent(Select);
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="dropdown trigger"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { dropdownTrigger: 'Ouvrir la liste' } });
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector('[aria-label="Ouvrir la liste"]')).toBeTruthy();
     });
 });

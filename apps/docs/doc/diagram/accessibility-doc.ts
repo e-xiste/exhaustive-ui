@@ -29,6 +29,11 @@ import { Component } from '@angular/core';
                 The dash of animated edges stands still and the transitions are removed when the user prefers reduced motion. The edges and the handles have a contrast of at least 3:1 with the canvas in the four presets. A node that gets the focus is
                 panned into view.
             </p>
+            <p>
+                The texts can also be set for the whole application in the <i>diagram</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                <i>provideExhaustive(&#123; translation: &#123; diagram: &#123; zoomIn: 'Agrandir' &#125; &#125; &#125;)</i>. The texts with a number are ICU messages that choose the plural form of the locale, such as
+                <i>&#123;count, plural, one &#123;# nœud déplacé&#125; other &#123;# nœuds déplacés&#125;&#125;</i>.
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>

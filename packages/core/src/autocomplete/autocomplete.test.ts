@@ -11,6 +11,7 @@ import type { Mock } from 'vitest';
 import { AUTOCOMPLETE_VALUE_ACCESSOR, AutoComplete, AutoCompleteModule } from './autocomplete';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 const mockCountries = [
     { name: 'Afghanistan', code: 'AF' },
     { name: 'Albania', code: 'AL' },
@@ -3730,5 +3731,38 @@ describe('AutoComplete virtual scroll overlay', () => {
         await settle();
 
         expect(autocomplete.modelValue()).toEqual(['flower2']);
+    });
+});
+
+describe('AutoComplete translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [AutoComplete],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should pick the plural form of selectionMessage, keeping {0} messages working', async () => {
+        const fixture = TestBed.createComponent(AutoComplete);
+        await fixture.whenStable();
+        const autocomplete = fixture.componentInstance;
+        expect(autocomplete.formatSelectionMessage(1)).toBe('1 item selected');
+        expect(autocomplete.formatSelectionMessage(3)).toBe('3 items selected');
+
+        const config = TestBed.inject(Exhaustive);
+        config.setTranslation({ selectionMessage: '{0} éléments sélectionnés' });
+        expect(autocomplete.formatSelectionMessage(3)).toBe('3 éléments sélectionnés');
+
+        config.locale.set('pl');
+        config.setTranslation({ selectionMessage: '{count, plural, one {# element wybrany} few {# elementy wybrane} many {# elementów wybranych} other {# elementu wybranego}}' });
+        expect(autocomplete.formatSelectionMessage(3)).toBe('3 elementy wybrane');
+    });
+
+    it('should let the selectionMessage input win over the translation', async () => {
+        const fixture = TestBed.createComponent(AutoComplete);
+        fixture.componentRef.setInput('selectionMessage', '{count} picked');
+        await fixture.whenStable();
+        expect(fixture.componentInstance.formatSelectionMessage(2)).toBe('2 picked');
     });
 });

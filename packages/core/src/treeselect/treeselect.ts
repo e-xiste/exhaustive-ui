@@ -28,6 +28,7 @@ import { OverlayOptions, PrimeTemplate, ScrollerOptions, SharedModule, TreeNode 
 import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Chip } from '@exhaustive-ui/core/chip';
 import { Fluid } from '@exhaustive-ui/core/fluid';
@@ -90,7 +91,7 @@ const TREESELECT_INSTANCE = new InjectionToken<TreeSelect>('TREESELECT_INSTANCE'
                     <ng-container *ngTemplateOutlet="valueTemplate() || _valueTemplate(); context: { $implicit: value(), placeholder: placeholder() }"></ng-container>
                 } @else {
                     @if (display() === 'comma') {
-                        {{ label() || 'empty' }}
+                        {{ label() || emptyLabel }}
                     } @else {
                         @for (node of value(); track node) {
                             <div [class]="cx('chipItem')" [pBind]="ptm('chipItem')">
@@ -98,7 +99,7 @@ const TREESELECT_INSTANCE = new InjectionToken<TreeSelect>('TREESELECT_INSTANCE'
                             </div>
                         }
                         @if (emptyValue()) {
-                            {{ placeholder() || 'empty' }}
+                            {{ placeholder() || emptyLabel }}
                         }
                     }
                 }
@@ -114,7 +115,7 @@ const TREESELECT_INSTANCE = new InjectionToken<TreeSelect>('TREESELECT_INSTANCE'
                 </span>
             }
         }
-        <div [class]="cx('dropdown')" role="button" aria-haspopup="tree" [attr.aria-expanded]="overlayVisible() ?? false" [attr.aria-label]="'treeselect trigger'" [pBind]="ptm('dropdown')">
+        <div [class]="cx('dropdown')" role="button" aria-haspopup="tree" [attr.aria-expanded]="overlayVisible() ?? false" [attr.aria-label]="$translation().aria?.treeSelectTrigger" [pBind]="ptm('dropdown')">
             @if (!triggerIconTemplate() && !_triggerIconTemplate() && !dropdownIconTemplate() && !_dropdownIconTemplate()) {
                 <svg data-p-icon="chevron-down" [class]="cx('dropdownIcon')" [pBind]="ptm('dropdownIcon')" />
             }
@@ -257,6 +258,11 @@ export class TreeSelect extends BaseEditableHolder<TreeSelectPassThrough> {
     bindDirectiveInstance = inject(Bind, { self: true });
 
     _componentStyle = inject(TreeSelectStyle);
+
+    protected readonly $translation = injectTranslation();
+
+    /** A non-breaking space that keeps the height of the label when it is empty, without words to translate. */
+    protected readonly emptyLabel = '\u00a0';
 
     constructor() {
         super();

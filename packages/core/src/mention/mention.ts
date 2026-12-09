@@ -24,6 +24,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OverlayOptions, ScrollerOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { SpinnerIcon } from '@exhaustive-ui/core/icons';
@@ -447,12 +448,12 @@ export class Mention<T = any> extends BaseInput<MentionPassThrough> {
      */
     readonly emptyMessage = input<string | undefined>();
     /**
-     * Text announced to screen readers when suggestions are shown, `{0}` being their number. Defaults to the searchMessage of the translation.
+     * Text announced to screen readers when suggestions are shown, `{0}` and `{count}` being their number (ICU plurals supported). Defaults to the searchMessage of the translation.
      * @group Props
      */
     readonly searchMessage = input<string | undefined>();
     /**
-     * Text shown and announced while loading.
+     * Text shown and announced while loading. Defaults to the aria.loading translation.
      * @defaultValue 'Loading...'
      * @group Props
      */
@@ -609,6 +610,8 @@ export class Mention<T = any> extends BaseInput<MentionPassThrough> {
 
     readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
 
+    protected readonly $locale = injectLocale();
+
     readonly _id = uuid('pn_id_');
 
     readonly listId = computed(() => `${this.inputId() || this._id}_list`);
@@ -625,9 +628,9 @@ export class Mention<T = any> extends BaseInput<MentionPassThrough> {
 
     readonly listLabel = computed<string | undefined>(() => this.translation()?.[TranslationKeys.ARIA]?.['listLabel']);
 
-    readonly emptyMessageText = computed(() => this.emptyMessage() || this.translation()?.emptySearchMessage || 'No results found');
+    readonly emptyMessageText = computed(() => this.emptyMessage() || this.translation()?.emptySearchMessage || '');
 
-    readonly loadingMessageText = computed(() => this.loadingMessage() || 'Loading...');
+    readonly loadingMessageText = computed(() => this.loadingMessage() || this.translation()?.aria?.loading || '');
 
     readonly liveMessage = computed(() => {
         if (!this.overlayVisible()) {
@@ -635,8 +638,8 @@ export class Mention<T = any> extends BaseInput<MentionPassThrough> {
         }
         const count = this.suggestionList().length;
         if (count) {
-            const text = this.searchMessage() || this.translation()?.searchMessage || '{0} results are available';
-            return text.includes('{0}') ? text.replaceAll('{0}', String(count)) : `${text} (${count})`;
+            const text = this.searchMessage() || this.translation()?.searchMessage || '';
+            return /\{(0|count)\b/.test(text) ? formatMessage(text, { 0: count, count }, this.$locale()) : `${text} (${count})`;
         }
         return this.loading() ? this.loadingMessageText() : this.emptyMessageText();
     });

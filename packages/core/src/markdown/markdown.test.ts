@@ -1,5 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { MarkdownBlock, MarkdownCopyEvent, MarkdownHeading, MarkdownInline } from '@exhaustive-ui/core/types/markdown';
 import { highlightJs, Markdown, MARKDOWN_DEFAULT_LABELS, provideMarkdownHighlighter } from './markdown';
 import { createMarkdownParseCache, parseMarkdown, repairMarkdownInline, sanitizeMarkdownUrl, slugifyMarkdownHeading } from './markdown.parser';
@@ -835,6 +836,49 @@ describe('Markdown', () => {
             expect(button.textContent!.trim()).toBe('Copier');
             expect(button.getAttribute('aria-label')).toBe('Copier le code css');
             expect(host.querySelector('.p-markdown-table-container')!.getAttribute('aria-label')).toBe('Tableau');
+        });
+
+        it('should read the markdown section of the translation and follow setTranslation', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ markdown: { copy: 'Copier', table: 'Tableau' } });
+            await setValue('```css\na{}\n```\n\n| a |\n|---|\n| b |');
+            const button = host.querySelector('.p-markdown-copy-button')!;
+            expect(button.textContent!.trim()).toBe('Copier');
+            expect(host.querySelector('.p-markdown-table-container')!.getAttribute('aria-label')).toBe('Tableau');
+
+            config.setTranslation({ markdown: { copy: 'Kopieren' } });
+            await render();
+            expect(button.textContent!.trim()).toBe('Kopieren');
+            expect(button.getAttribute('aria-label')).toBe('Copy css code');
+        });
+
+        it('should prefer the labels input to the markdown section', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ markdown: { copy: 'Copier', copyCode: 'Copier le code' } });
+            fixture.componentRef.setInput('labels', { copy: 'Own copy', copyCode: undefined });
+            await setValue('```\nhello\n```');
+            const button = host.querySelector('.p-markdown-copy-button')!;
+            expect(button.textContent!.trim()).toBe('Own copy');
+            expect(button.getAttribute('aria-label')).toBe('Copier le code');
+        });
+
+        it('should let every text be overridden', async () => {
+            fixture.componentRef.setInput('headingAnchors', true);
+            fixture.componentRef.setInput('labels', { copyCode: 'Copier le code', copied: 'Copié', copiedAnnouncement: 'Code copié', copyFailed: 'Copie impossible', anchor: 'Lien vers {0}' });
+            await setValue('# Titre\n\n```\nhello\n```');
+            expect(host.querySelector('.p-markdown-anchor')!.getAttribute('aria-label')).toBe('Lien vers Titre');
+            const button = host.querySelector<HTMLButtonElement>('.p-markdown-copy-button')!;
+            expect(button.getAttribute('aria-label')).toBe('Copier le code');
+            const copy = vi.spyOn(document, 'execCommand').mockReturnValue(true);
+            button.click();
+            fixture.detectChanges();
+            expect(button.textContent!.trim()).toBe('Copié');
+            expect(host.querySelector('[aria-live]')!.textContent!.trim()).toBe('Code copié');
+            copy.mockReturnValue(false);
+            component.copiedBlock.set(null);
+            button.click();
+            fixture.detectChanges();
+            expect(host.querySelector('[aria-live]')!.textContent!.trim()).toBe('Copie impossible');
+            copy.mockRestore();
         });
     });
 

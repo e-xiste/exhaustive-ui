@@ -23,13 +23,14 @@ import {
 } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import type { TreemapColorMode, TreemapDrillEvent, TreemapLabels, TreemapNode, TreemapNodeEvent, TreemapPassThrough, TreemapTextTone, TreemapTileTemplateContext } from '@exhaustive-ui/core/types/treemap';
 import { buildTreemapHierarchy, fillTreemapText, findTreemapItem, layoutTreemap, mirrorRect, parseTreemapColor, TreemapItem, treemapPath, TreemapRect, treemapScaleStep, treemapTextTone } from './treemap.utils';
 import { TreemapStyle } from './style/treemapstyle';
 
 /**
- * Default texts of Treemap.
+ * Default texts of Treemap. `{name}` placeholders are replaced by the values, and ICU plural messages choose the form for the count.
  * @group Constants
  */
 export const TREEMAP_DEFAULT_LABELS: TreemapLabels = {
@@ -37,7 +38,7 @@ export const TREEMAP_DEFAULT_LABELS: TreemapLabels = {
     root: 'All',
     breadcrumb: 'Levels of {label}',
     share: '{percent} of {parent}',
-    view: '{label}, {count} items',
+    view: '{label}, {count, plural, one {# item} other {# items}}',
     list: 'Treemap data',
     empty: 'No data'
 };
@@ -393,7 +394,7 @@ export class Treemap<T = any> extends BaseComponent<TreemapPassThrough> {
      */
     readonly ariaLabelledBy = input<string | undefined>();
     /**
-     * Texts of the component. Missing keys keep their default.
+     * Texts of the component. They win over the `treemap` section of the translation; missing keys keep the translated or default text.
      * @group Props
      */
     readonly labels = input<Partial<TreemapLabels> | undefined>();
@@ -461,7 +462,13 @@ export class Treemap<T = any> extends BaseComponent<TreemapPassThrough> {
     /** Text tones of custom colors that only the browser can parse, such as var() or oklch(). */
     readonly probedTones = signal<Record<string, TreemapTextTone>>({});
 
-    readonly mergedLabels = computed<TreemapLabels>(() => ({ ...TREEMAP_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * The texts in use: the `labels` input, then the `treemap` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<TreemapLabels>('treemap', TREEMAP_DEFAULT_LABELS, this.labels);
+
+    /** Locale of the plural forms of the texts: the locale of the configuration, then `LOCALE_ID`. */
+    private readonly textLocale = injectLocale();
 
     readonly items = computed<TreemapItem<T>[]>(() => {
         const value = this.value();
@@ -715,7 +722,7 @@ export class Treemap<T = any> extends BaseComponent<TreemapPassThrough> {
         this.viewKey.set(item?.key ?? null);
         const children = (item?.children ?? this.items()).filter((child) => child.value > 0);
 
-        this.announcement.set(fillTreemapText(this.mergedLabels().view, { label: item?.node.label ?? this.mergedLabels().root, count: children.length }));
+        this.announcement.set(formatMessage(this.mergedLabels().view, { label: item?.node.label ?? this.mergedLabels().root, count: children.length }, this.textLocale()));
         this.drill.emit({ node: item?.node ?? null, path: treemapPath(item).map((ancestor) => ancestor.node) });
         if (focusKey !== null) {
             this.focusedKey.set(focusKey || null);

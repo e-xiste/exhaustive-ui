@@ -8,6 +8,7 @@ import { GalleriaResponsiveOptions } from '@exhaustive-ui/core/types/galleria';
 import { Galleria, GalleriaContent, GalleriaItem, GalleriaItemSlot, GalleriaModule, GalleriaThumbnails } from './galleria';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 // Mock data for testing
 const mockImages = [
     { itemImageSrc: 'https://primefaces.org/cdn/primeng/images/galleria/galleria1.jpg', thumbnailImageSrc: 'https://primefaces.org/cdn/primeng/images/galleria/galleria1s.jpg', alt: 'Image 1', title: 'Title 1' },
@@ -2239,5 +2240,33 @@ describe('Galleria region name', () => {
             });
             expect(tabs[0].getAttribute('aria-selected')).toBe('true');
         });
+    });
+});
+
+describe('Galleria translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [GalleriaModule],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the indicator and navigator labels when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(Galleria);
+        fixture.componentRef.setInput('value', [{ src: 'a.jpg' }, { src: 'b.jpg' }]);
+        fixture.componentRef.setInput('showIndicators', true);
+        fixture.componentRef.setInput('showThumbnails', false);
+        fixture.componentRef.setInput('showItemNavigators', true);
+        await fixture.whenStable();
+        const root: HTMLElement = fixture.nativeElement;
+        expect(root.querySelector('[aria-label="1"]')).toBeTruthy();
+        expect(root.querySelector('[aria-label="Next Page"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { pageLabel: 'Image {page}', nextPageLabel: 'Suivante' } });
+        await fixture.whenStable();
+
+        expect(root.querySelector('[aria-label="Image 1"]')).toBeTruthy();
+        expect(root.querySelector('[aria-label="Suivante"]')).toBeTruthy();
     });
 });

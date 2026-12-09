@@ -240,7 +240,7 @@ export interface ImageCropperImageErrorEvent {
 }
 
 /**
- * Texts of the component. `{0}`, `{1}`... are replaced by values.
+ * Texts of the component, replaceable with the labels input or the `imageCropper` section of the translation. `{0}`, `{1}`... are replaced by values.
  * @group Interface
  */
 export interface ImageCropperLabels {
@@ -269,11 +269,11 @@ export interface ImageCropperLabels {
      */
     zoom: string;
     /**
-     * Announced when the rotation changes. {0} rotation in degrees.
+     * Announced when the rotation changes. `{count}` (or `{0}`) is the rotation in degrees, usually in an ICU plural such as `{count, plural, one {# degree} other {# degrees}}`.
      */
     rotation: string;
     /**
-     * Announced when the crop area is resized. {0} width, {1} height, in pixels of the source image.
+     * Announced when the crop area is resized. `{width}` (or `{0}`) and `{height}` (or `{1}`) are the size in pixels of the source image; the height usually picks the plural, such as `{height, plural, one {# pixel} other {# pixels}}`.
      */
     size: string;
     /**

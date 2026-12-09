@@ -25,6 +25,7 @@ import { SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { formatMessage, injectLabels } from '@exhaustive-ui/core/config';
 import { InputText } from '@exhaustive-ui/core/inputtext';
 import { Select, SelectChangeEvent } from '@exhaustive-ui/core/select';
 import type {
@@ -74,6 +75,7 @@ export const PHONEINPUT_VALIDATOR: any = {
  */
 export const PHONEINPUT_DEFAULT_LABELS: PhoneInputLabels = {
     countryLabel: 'Country',
+    countryValue: '{0}: {1} {2}',
     searchLabel: 'Search a country',
     emptyMessage: 'No country found',
     noCountry: '🌐',
@@ -84,8 +86,6 @@ export const PHONEINPUT_DEFAULT_LABELS: PhoneInputLabels = {
 
 /** E.164 numbers have at most 15 digits, the dial code included. */
 const MAX_E164_DIGITS = 15;
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.replace(`{${index}}`, String(value)), text);
 
 const toCodes = (codes: readonly string[] | null | undefined): string[] | undefined => (codes ? codes.map((code) => code.toUpperCase()) : undefined);
 
@@ -334,7 +334,7 @@ export class PhoneInput extends BaseInput<PhoneInputPassThrough> implements Vali
      */
     readonly scrollHeight = input<string>('16rem');
     /**
-     * Texts of the component, merged with the English defaults.
+     * Texts of the component, merged with the `phoneInput` section of the translation and the English defaults.
      * @group Props
      */
     readonly labels = input<Partial<PhoneInputLabels> | undefined>();
@@ -408,7 +408,10 @@ export class PhoneInput extends BaseInput<PhoneInputPassThrough> implements Vali
 
     readonly filterFields = ['name', 'dialCode', 'code'];
 
-    readonly mergedLabels = computed<PhoneInputLabels>(() => ({ ...PHONEINPUT_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * Texts of the component: the labels input, then the `phoneInput` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<PhoneInputLabels>('phoneInput', PHONEINPUT_DEFAULT_LABELS, this.labels);
 
     readonly $locale = computed(() => this.locale() || this.document?.documentElement?.lang || 'en');
 
@@ -511,7 +514,7 @@ export class PhoneInput extends BaseInput<PhoneInputPassThrough> implements Vali
     readonly countryAriaLabel = computed(() => {
         const country = this.selectedCountry();
         const label = this.labelOf('countryLabel');
-        return country ? `${label}: ${country.name} ${country.dialCode}` : label;
+        return country ? formatMessage(this.labelOf('countryValue'), [label, country.name, country.dialCode]) : label;
     });
 
     readonly inputAriaLabel = computed(() => this.ariaLabel() || (this.ariaLabelledBy() || this.inputId() ? undefined : this.labelOf('numberLabel')));
@@ -740,7 +743,7 @@ export class PhoneInput extends BaseInput<PhoneInputPassThrough> implements Vali
         const country = this.selectedCountry();
         this.onCountryChange.emit({ originalEvent: event, country, source });
         if (announce && country) {
-            this.announce(format(this.labelOf('countryDetectedMessage'), `${country.name} ${country.dialCode}`));
+            this.announce(formatMessage(this.labelOf('countryDetectedMessage'), [`${country.name} ${country.dialCode}`]));
         }
     }
 

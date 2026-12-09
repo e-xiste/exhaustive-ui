@@ -20,11 +20,11 @@ import {
     ViewContainerRef,
     ViewEncapsulation
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { AI_ASSIST_ADAPTER, fieldCaretRect, formatAIAssistText, replaceFieldText, runAIAssist, toAIAssistAdapter } from '@exhaustive-ui/core/aiassist';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { injectLabels, injectTranslation } from '@exhaustive-ui/core/config';
 import { Button, ButtonDirective, ButtonLabel } from '@exhaustive-ui/core/button';
 import type { AIAssistAdapter, AIAssistCompleteFn, AIAssistStatus } from '@exhaustive-ui/core/types/aiassist';
 import type {
@@ -73,6 +73,9 @@ export const INLINEAIASSIST_DEFAULT_LABELS: InlineAIAssistLabels = {
     professional: 'Make it professional',
     friendly: 'Make it friendly'
 };
+
+/** The entries of an object whose value is defined. */
+const definedEntries = <T extends object>(value: T | null | undefined): Partial<T> => Object.fromEntries(Object.entries(value ?? {}).filter(([, entry]) => entry !== undefined)) as Partial<T>;
 
 const DEFAULT_INSTRUCTIONS: Record<InlineAIAssistDefaultAction, string> = {
     improve: 'Rewrite the text to make it clearer and better written, keeping its meaning.',
@@ -338,7 +341,7 @@ export class InlineAIAssist extends BaseComponent<InlineAIAssistPassThrough> {
 
     private readonly globalAdapter = inject(AI_ASSIST_ADAPTER);
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    private readonly translation = injectTranslation();
 
     readonly icons = ICONS;
 
@@ -433,7 +436,7 @@ export class InlineAIAssist extends BaseComponent<InlineAIAssistPassThrough> {
      */
     readonly announce = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
-     * Texts of the component, merged with the translation and the defaults.
+     * Texts of the component, merged with the `inlineAiAssist` section of the translation and the defaults.
      * @group Props
      */
     readonly labels = input<Partial<InlineAIAssistLabels> | null | undefined>();
@@ -526,15 +529,18 @@ export class InlineAIAssist extends BaseComponent<InlineAIAssistPassThrough> {
 
     readonly busy = computed(() => this.status() === 'loading' || this.status() === 'streaming');
 
-    readonly mergedLabels = computed<InlineAIAssistLabels>(() => {
-        const aria = this.translation()?.aria;
-        return {
-            ...INLINEAIASSIST_DEFAULT_LABELS,
-            ...(aria?.aiAssist ? { trigger: aria.aiAssist } : {}),
-            ...(aria?.aiAssistant ? { assistant: aria.aiAssistant } : {}),
-            ...(aria?.aiPrompt ? { promptLabel: aria.aiPrompt } : {}),
-            ...(this.labels() ?? {})
-        };
+    /**
+     * Texts of the component: the labels input, then the `inlineAiAssist` section of the translation, then the aiAssist, aiAssistant and aiPrompt texts of its aria section, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<InlineAIAssistLabels>('inlineAiAssist', INLINEAIASSIST_DEFAULT_LABELS, () => {
+        const translation = this.translation();
+        const section = translation.inlineAiAssist ?? {};
+        const aria = translation.aria;
+        const legacy: Partial<InlineAIAssistLabels> = {};
+        if (aria?.aiAssist && section['trigger'] === undefined) legacy.trigger = aria.aiAssist;
+        if (aria?.aiAssistant && section['assistant'] === undefined) legacy.assistant = aria.aiAssistant;
+        if (aria?.aiPrompt && section['promptLabel'] === undefined) legacy.promptLabel = aria.aiPrompt;
+        return { ...legacy, ...definedEntries(this.labels()) };
     });
 
     readonly actionList = computed<InlineAIAssistAction[]>(() => {

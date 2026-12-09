@@ -2,6 +2,7 @@ import { ElementRef, inject, Injectable, PLATFORM_ID, signal, TemplateRef } from
 import { FilterMatchMode, OverlayOptions, Translation } from '@exhaustive-ui/core/api';
 import { Subject } from 'rxjs';
 import type { ExhaustiveConfigType, ThemeConfigType, ZIndex } from './exhaustive.types';
+import { mergeTranslation } from './merge';
 import { ThemeProvider } from './themeprovider';
 
 @Injectable({ providedIn: 'root' })
@@ -95,18 +96,25 @@ export class Exhaustive extends ThemeProvider {
         passwordPrompt: 'Enter a password',
         emptyMessage: 'No results found',
         searchMessage: 'Search results are available',
-        selectionMessage: '{0} items selected',
+        selectionMessage: '{count, plural, one {# item selected} other {# items selected}}',
         emptySelectionMessage: 'No selected item',
         emptySearchMessage: 'No results found',
         emptyFilterMessage: 'No results found',
         fileChosenMessage: 'Files',
         noFileChosenMessage: 'No file chosen',
+        currentPageReportTemplate: '{currentPage} of {totalPages}',
+        invalidFileSizeMessageSummary: '{0}: Invalid file size, ',
+        invalidFileSizeMessageDetail: 'maximum upload size is {0}.',
+        invalidFileTypeMessageSummary: '{0}: Invalid file type, ',
+        invalidFileTypeMessageDetail: 'allowed file types: {0}.',
+        invalidFileLimitMessageSummary: 'Maximum number of files exceeded, ',
+        invalidFileLimitMessageDetail: 'limit is {0} at most.',
         aria: {
             trueLabel: 'True',
             falseLabel: 'False',
             nullLabel: 'Not Selected',
             star: '1 star',
-            stars: '{star} stars',
+            stars: '{star, plural, one {# star} other {# stars}}',
             selectAll: 'All items selected',
             unselectAll: 'All items unselected',
             close: 'Close',
@@ -181,7 +189,15 @@ export class Exhaustive extends ThemeProvider {
             insertCodeBlock: 'Insert Code Block',
             removeStyles: 'Remove Styles',
             uploadProgress: 'Upload Progress',
-            comparisonSlider: 'Comparison Slider'
+            comparisonSlider: 'Comparison Slider',
+            passwordHide: 'Hide Password',
+            passwordShow: 'Show Password',
+            dropdownTrigger: 'dropdown trigger',
+            treeSelectTrigger: 'treeselect trigger',
+            loading: 'Loading...',
+            toggleOn: 'Yes',
+            toggleOff: 'No',
+            breadcrumb: 'Breadcrumb'
         }
     };
 
@@ -244,22 +260,4 @@ export class Exhaustive extends ThemeProvider {
                 csp
             } as ThemeConfigType);
     }
-}
-
-/** Merges plain objects key by key; arrays and other values replace the previous ones, and undefined values are skipped. */
-function mergeTranslation<T>(base: T, value: T): T {
-    if (!isPlainObject(base) || !isPlainObject(value)) {
-        return value === undefined ? base : value;
-    }
-    const result: Record<string, unknown> = { ...base };
-    for (const [key, entry] of Object.entries(value)) {
-        if (entry !== undefined) {
-            result[key] = mergeTranslation(result[key], entry);
-        }
-    }
-    return result as T;
-}
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

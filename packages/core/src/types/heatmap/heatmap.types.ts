@@ -272,23 +272,23 @@ export interface HeatmapLabels {
      */
     empty: string;
     /**
-     * Summary of the grid, from `{rows}`, `{columns}`, `{min}` and `{max}`.
-     * @defaultValue '{rows} rows by {columns} columns, values from {min} to {max}'
+     * Summary of the grid, from `{rows}`, `{columns}`, `{min}` and `{max}`. ICU plural messages choose the form for the number: `{rows, plural, one {# row} other {# rows}}`, `#` is the number.
+     * @defaultValue '{rows, plural, one {# row} other {# rows}} by {columns, plural, one {# column} other {# columns}}, values from {min} to {max}'
      */
     summary: string;
     /**
-     * Part of the summary with the number of empty cells, `{count}`.
-     * @defaultValue '{count} empty cells'
+     * Part of the summary with the number of empty cells, `{count}`. An ICU plural message on `count`, `#` is the number.
+     * @defaultValue '{count, plural, one {# empty cell} other {# empty cells}}'
      */
     emptyCount: string;
     /**
-     * Part of the summary that explains a sequential scale, from `{steps}`.
-     * @defaultValue '{steps} color levels, darker for higher values'
+     * Part of the summary that explains a sequential scale, from `{steps}`, the number of colors. An ICU plural message on `steps`, `#` is the number.
+     * @defaultValue '{steps, plural, one {# color level} other {# color levels}}, darker for higher values'
      */
     sequential: string;
     /**
-     * Part of the summary that explains a diverging scale, from `{steps}` and `{center}`.
-     * @defaultValue '{steps} color levels, two colors below and above {center}'
+     * Part of the summary that explains a diverging scale, from `{steps}`, the number of colors, and `{center}`. An ICU plural message on `steps`, `#` is the number.
+     * @defaultValue '{steps, plural, one {# color level} other {# color levels}}, two colors below and above {center}'
      */
     diverging: string;
     /**

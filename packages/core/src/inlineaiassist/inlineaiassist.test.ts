@@ -2,6 +2,7 @@ import { Component, provideZonelessChangeDetection, signal, viewChild } from '@a
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { fakeAIAssistAdapter } from '@exhaustive-ui/core/aiassist';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { AIAssistAdapter, AIAssistInlineRequest, AIAssistRequest } from '@exhaustive-ui/core/types/aiassist';
 import type { InlineAIAssistAction } from '@exhaustive-ui/core/types/inlineaiassist';
 import { Observable } from 'rxjs';
@@ -148,6 +149,56 @@ describe('InlineAIAssist', () => {
             await render(f);
             expect(f.nativeElement.querySelector('button')).toBeNull();
             f.destroy();
+        });
+    });
+
+    describe('Translation', () => {
+        const trigger = (f: ComponentFixture<any> = fixture) => f.nativeElement.querySelector('.p-inlineaiassist-trigger-button') as HTMLButtonElement;
+
+        it('should use the inlineAiAssist section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ inlineAiAssist: { trigger: 'Demander à l’IA', promptLabel: 'Demander à l’IA de modifier ou d’écrire', improve: 'Améliorer le texte', assistant: 'Assistant IA' } });
+            await render();
+            expect(trigger().textContent).toContain('Demander à l’IA');
+            await open();
+            expect(panel()!.getAttribute('aria-label')).toBe('Assistant IA');
+            expect(prompt().getAttribute('aria-label')).toBe('Demander à l’IA de modifier ou d’écrire');
+            expect(options()[0].textContent!.trim()).toBe('Améliorer le texte');
+            config.setTranslation({ inlineAiAssist: { improve: 'Mieux écrire', shorten: 'Raccourcir' } });
+            await render();
+            expect(options()[0].textContent!.trim()).toBe('Mieux écrire');
+            expect(options()[2].textContent!.trim()).toBe('Raccourcir');
+        });
+
+        it('should prefer the section to the legacy aria texts, and those to the defaults', async () => {
+            const config = TestBed.inject(Exhaustive);
+            config.setTranslation({ aria: { aiAssist: 'IA', aiAssistant: 'Assistant' } });
+            await render();
+            expect(trigger().textContent).toContain('IA');
+            config.setTranslation({ inlineAiAssist: { trigger: 'Demander' } });
+            await render();
+            expect(trigger().textContent).toContain('Demander');
+            await open();
+            expect(panel()!.getAttribute('aria-label')).toBe('Assistant');
+        });
+
+        it('should prefer the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ inlineAiAssist: { trigger: 'Demander à l’IA' } });
+            const f = TestBed.createComponent(InlineAIAssist);
+            f.componentRef.setInput('labels', { trigger: 'IA' });
+            await render(f);
+            expect(trigger(f).textContent!.trim()).toBe('IA');
+            f.destroy();
+        });
+
+        it('should translate the free prompt option and the placeholder', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ inlineAiAssist: { custom: 'Demander : {0}', promptPlaceholder: 'Demandez…' } });
+            await open();
+            expect(prompt().placeholder).toBe('Demandez…');
+            prompt().value = 'traduire';
+            prompt().dispatchEvent(new Event('input', { bubbles: true }));
+            await render();
+            expect(options().at(-1)!.textContent!.trim()).toBe('Demander : traduire');
         });
     });
 

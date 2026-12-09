@@ -9,6 +9,7 @@ import { Chip, ChipModule } from './chip';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { PrimeTemplate } from '@exhaustive-ui/core/api';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 const TEST_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const TEST_IMAGE_2 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
@@ -1798,5 +1799,28 @@ describe('IconData icons', () => {
         expect(remove.classList.contains('pi-times')).toBe(true);
         expect(remove.querySelector('svg')).toBeNull();
         expect(fixture.nativeElement.querySelector('svg[data-pi]')).toBeNull();
+    });
+});
+
+describe('Chip translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Chip],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the remove label when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(Chip);
+        fixture.componentRef.setInput('label', 'Angular');
+        fixture.componentRef.setInput('removable', true);
+        await fixture.whenStable();
+        expect(fixture.nativeElement.querySelector('[aria-label="Remove"]')).toBeTruthy();
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { removeLabel: 'Retirer' } });
+        await fixture.whenStable();
+
+        expect(fixture.nativeElement.querySelector('[aria-label="Retirer"]')).toBeTruthy();
     });
 });

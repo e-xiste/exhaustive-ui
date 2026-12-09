@@ -3,6 +3,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject,
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { formatMessage, injectLabels } from '@exhaustive-ui/core/config';
 import type { StampConfig, StampDesignerLabels, StampExportOptions, StampExportType, StampPassThrough } from '@exhaustive-ui/core/types/stampdesigner';
 import { uuid } from '@exhaustive-ui/utils';
 import { downloadStampFile, stampLayout, stampTexts, stampToBlob, stampToDataURL, stampToSVG } from './stamprender';
@@ -14,6 +15,7 @@ import { StampStyle } from './style/stampdesignerstyle';
  */
 export const STAMPDESIGNER_DEFAULT_LABELS: StampDesignerLabels = {
     stamp: 'Stamp',
+    stampName: '{0}: {1}',
     emptyStamp: 'Empty stamp',
     designer: 'Stamp designer',
     preview: 'Preview',
@@ -58,6 +60,12 @@ export const STAMPDESIGNER_DEFAULT_LABELS: StampDesignerLabels = {
     borderWidth: 'Border width',
     cornerRadius: 'Corner radius',
     font: 'Font',
+    fontSans: 'Sans serif',
+    fontSerif: 'Serif',
+    fontMono: 'Typewriter',
+    fontRounded: 'Wide',
+    fontCondensed: 'Condensed',
+    fontSlab: 'Slab',
     textSize: 'Text size',
     ink: 'Ink',
     color: 'Ink color',
@@ -210,7 +218,7 @@ export class Stamp extends BaseComponent<StampPassThrough> {
      */
     readonly decorative = input<boolean, unknown>(false, { transform: booleanAttribute });
     /**
-     * Texts of the accessible name, merged with the English defaults.
+     * Texts of the accessible name, merged with the `stampDesigner` section of the translation and the English defaults.
      * @group Props
      */
     readonly labels = input<Partial<StampDesignerLabels> | undefined>();
@@ -222,11 +230,16 @@ export class Stamp extends BaseComponent<StampPassThrough> {
      */
     readonly layout = computed(() => stampLayout(this.value(), this.uid));
 
+    /**
+     * Texts of the component: the labels input, then the `stampDesigner` section of the translation, then English.
+     */
+    readonly mergedLabels = injectLabels<StampDesignerLabels>('stampDesigner', STAMPDESIGNER_DEFAULT_LABELS, this.labels);
+
     readonly accessibleName = computed(() => {
         if (this.ariaLabel()) return this.ariaLabel();
-        const labels = { ...STAMPDESIGNER_DEFAULT_LABELS, ...(this.labels() ?? {}) };
+        const labels = this.mergedLabels();
         const texts = stampTexts(this.value() ?? {});
-        return texts.length ? `${labels.stamp}: ${texts.join(', ')}` : labels.emptyStamp;
+        return texts.length ? formatMessage(labels.stampName, [labels.stamp, texts.join(', ')]) : labels.emptyStamp;
     });
 
     readonly dataP = computed(() => this.cn({ [this.value()?.shape ?? 'round']: true }));

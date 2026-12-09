@@ -26,7 +26,10 @@ import { Component } from '@angular/core';
                 buttons with <i>aria-pressed</i>, and a copy announces "Copied". The actions of a message are grouped and named "Message actions". The suggestions and the attachments are lists named "Suggestions" and "Attached files", and each remove
                 button is named "Remove" followed by the file name.
             </p>
-            <p>Every text, announcements included, can be translated with <i>labels</i>.</p>
+            <p>
+                Every text, announcements included, can be translated with <i>labels</i>, or for the whole application with the <i>chat</i> section of the translation given to <i>provideExhaustive</i>. The count of older messages loaded is an ICU
+                plural message.
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>
@@ -80,6 +83,13 @@ import { Component } from '@angular/core';
 })
 export class AccessibilityDoc {
     code: Code = {
-        typescript: `<p-chat [messages]="messages()" [labels]="{ messages: 'Conversation avec l’assistant', input: 'Votre message', send: 'Envoyer', stop: 'Arrêter', user: 'Vous' }" />`
+        typescript: `<p-chat [messages]="messages()" [labels]="{ messages: 'Conversation avec l’assistant', input: 'Votre message', send: 'Envoyer', stop: 'Arrêter', user: 'Vous' }" />
+
+// or for every Chat of the application
+provideExhaustive({
+    translation: {
+        chat: { send: 'Envoyer', historyLoaded: '{count, plural, one {# ancien message chargé} other {# anciens messages chargés}}' }
+    }
+});`
     };
 }

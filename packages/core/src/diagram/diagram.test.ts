@@ -1,5 +1,6 @@
 import { Component, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { DiagramConnectEvent, DiagramConnection, DiagramEdge, DiagramEdgesChangeEvent, DiagramNode, DiagramNodesChangeEvent, DiagramSelectionChangeEvent, DiagramViewport } from '@exhaustive-ui/core/types/diagram';
 import { Diagram, DiagramHandle, DiagramNodeTemplate } from './diagram';
 import { getDiagramEdgePath, layoutDiagram } from './diagram-layout';
@@ -1109,6 +1110,87 @@ describe('Diagram', () => {
             key(nodeEl('a'), 'ArrowRight');
             await render();
             expect(live()).toBe('Order received déplacé en 10, 0');
+        });
+    });
+
+    describe('Translation', () => {
+        it('should use the diagram section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            config.setTranslation({ diagram: { zoomIn: 'Agrandir', diagram: 'Schéma', node: 'nœud', edge: 'lien', edgeLabelWithText: 'De {0} à {1}, {2}' } });
+            await render();
+            expect(host.querySelector('.p-diagram-control-button')!.getAttribute('aria-label')).toBe('Agrandir');
+            expect(host.querySelector('.p-diagram-control-button')!.getAttribute('title')).toBe('Agrandir');
+            expect(host.getAttribute('aria-label')).toBe('Schéma');
+            expect(nodeEl('a').getAttribute('aria-roledescription')).toBe('nœud');
+            expect(edgeEl('ab').getAttribute('aria-roledescription')).toBe('lien');
+            expect(edgeEl('ab').getAttribute('aria-label')).toBe('De Order received à Check stock, New');
+
+            config.setTranslation({ diagram: { zoomIn: 'Vergrößern' } });
+            await render();
+            expect(host.querySelector('.p-diagram-control-button')!.getAttribute('aria-label')).toBe('Vergrößern');
+        });
+
+        it('should prefer the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ diagram: { zoomIn: 'Agrandir', zoomOut: 'Réduire' } });
+            fixture.componentRef.setInput('labels', { zoomIn: 'Plus grand' });
+            await render();
+            const buttons = Array.from(host.querySelectorAll('.p-diagram-control-button')).map((button) => button.getAttribute('aria-label'));
+            expect(buttons.slice(0, 2)).toEqual(['Plus grand', 'Réduire']);
+        });
+
+        it('should choose the plural form of the move of several nodes for the count and the locale', async () => {
+            const config = TestBed.inject(Exhaustive);
+            const five = (): DiagramNode[] => ['a', 'b', 'c', 'd', 'e'].map((id, index) => ({ id, position: { x: index * 200, y: 0 }, data: { label: id }, width: 100, height: 40 }));
+
+            fixture.componentRef.setInput('nodes', five());
+            fixture.componentRef.setInput('edges', []);
+            await render();
+            component.setSelected(['a', 'b', 'c', 'd', 'e']);
+            await render();
+            key(nodeEl('a'), 'ArrowUp');
+            await render();
+            expect(live()).toBe('Moved 5 nodes');
+
+            config.locale.set('pl');
+            config.setTranslation({ diagram: { movedMany: 'Przesunięto {count, plural, one {# węzeł} few {# węzły} many {# węzłów} other {# węzła}}' } });
+            key(nodeEl('a'), 'ArrowUp');
+            await render();
+            expect(live()).toBe('Przesunięto 5 węzłów');
+
+            component.setSelected(['a', 'b']);
+            await render();
+            key(nodeEl('a'), 'ArrowUp');
+            await render();
+            expect(live()).toBe('Przesunięto 2 węzły');
+
+            config.setTranslation({ diagram: { movedMany: '{0} déplacés' } });
+            key(nodeEl('a'), 'ArrowUp');
+            await render();
+            expect(live()).toBe('2 déplacés');
+        });
+
+        it('should translate the outline, the instructions and the controls', async () => {
+            TestBed.inject(Exhaustive).setTranslation({
+                diagram: {
+                    nodeInstructions: 'Flèches pour déplacer',
+                    edges: 'Liens',
+                    outline: 'Nœuds et liens',
+                    noConnection: 'Aucun lien sortant',
+                    connectsToWithLabel: 'Relié à {0}, {1}',
+                    showOutline: 'Afficher la liste',
+                    fitView: 'Ajuster'
+                }
+            });
+            await render();
+            const instructions = host.querySelector(`[id="${nodeEl('a').getAttribute('aria-describedby')}"]`)!;
+            expect(instructions.textContent).toBe('Flèches pour déplacer');
+            expect(host.querySelector('[aria-label="Liens"]')).not.toBeNull();
+            expect(host.querySelector('[aria-label="Afficher la liste"]')).not.toBeNull();
+            expect(host.querySelector('[aria-label="Ajuster"]')).not.toBeNull();
+            const outline = host.querySelector('ul[aria-label="Nœuds et liens"]')!;
+            expect(outline.textContent).toContain('Relié à Check stock, New');
+            expect(outline.textContent).toContain('Aucun lien sortant');
         });
     });
 

@@ -21,6 +21,7 @@ import {
     ViewEncapsulation
 } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
+import { injectLabels } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Button } from '@exhaustive-ui/core/button';
@@ -322,7 +323,7 @@ export class QRCode extends BaseComponent<QRCodePassThrough> {
      */
     readonly includeValueInLabel = input<boolean, unknown>(false, { transform: booleanAttribute });
     /**
-     * Texts of the component. Missing keys keep their default.
+     * Texts of the component. They win over the `qrCode` section of the translation; missing keys keep the translated or default text.
      * @group Props
      */
     readonly labels = input<Partial<QRCodeLabels> | undefined>();
@@ -434,7 +435,10 @@ export class QRCode extends BaseComponent<QRCodePassThrough> {
     /** Width and height of the canvas, in device pixels. */
     readonly pixelSize = computed(() => Math.round(this.size() * this.dpr()));
 
-    readonly mergedLabels = computed<QRCodeLabels>(() => ({ ...QRCODE_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * The texts in use: the `labels` input, then the `qrCode` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<QRCodeLabels>('qrCode', QRCODE_DEFAULT_LABELS, this.labels);
 
     readonly label = computed(() => {
         if (this.ariaLabelledBy()) return null;

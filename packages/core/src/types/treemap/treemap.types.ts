@@ -153,7 +153,10 @@ export interface TreemapLabels {
     breadcrumb: string;
     /** Share of a node in its parent, read in its accessible name, for example "{percent} of {parent}". */
     share: string;
-    /** Announced after a drill down or up, for example "{label}, {count} items". */
+    /**
+     * Announced after a drill down or up, from `{label}` and `{count}`, the number of tiles. An ICU message: `{count, plural, one {...} other {...}}` chooses the form for the count, `#` is the count.
+     * @defaultValue '{label}, {count, plural, one {# item} other {# items}}'
+     */
     view: string;
     /** Accessible name of the visually hidden list of the data. */
     list: string;

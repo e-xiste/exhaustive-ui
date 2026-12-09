@@ -1608,3 +1608,53 @@ describe('Paginator translation', () => {
         expect(pageButton.getAttribute('aria-label')).toBe('Page n°1');
     });
 });
+
+describe('Paginator translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [Paginator],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    async function create() {
+        const fixture = TestBed.createComponent(Paginator);
+        fixture.componentRef.setInput('totalRecords', 25);
+        fixture.componentRef.setInput('rows', 10);
+        fixture.componentRef.setInput('showCurrentPageReport', true);
+        await fixture.whenStable();
+        return fixture;
+    }
+
+    const report = (fixture: ComponentFixture<Paginator>) => (fixture.nativeElement.querySelector('.p-paginator-current') as HTMLElement).textContent?.trim();
+
+    it('should read the current page report from the translation and update it live', async () => {
+        const fixture = await create();
+        expect(report(fixture)).toBe('1 of 3');
+
+        TestBed.inject(Exhaustive).setTranslation({ currentPageReportTemplate: 'Page {currentPage} sur {totalPages}' });
+        await fixture.whenStable();
+
+        expect(report(fixture)).toBe('Page 1 sur 3');
+    });
+
+    it('should let the currentPageReportTemplate input win over the translation', async () => {
+        const fixture = await create();
+        TestBed.inject(Exhaustive).setTranslation({ currentPageReportTemplate: 'Page {currentPage} sur {totalPages}' });
+        fixture.componentRef.setInput('currentPageReportTemplate', '{first} - {last} of {totalRecords}');
+        await fixture.whenStable();
+        expect(report(fixture)).toBe('1 - 10 of 25');
+    });
+
+    it('should pick the plural form of the locale', async () => {
+        const config = TestBed.inject(Exhaustive);
+        config.locale.set('pl');
+        config.setTranslation({ currentPageReportTemplate: '{totalRecords, plural, one {# rekord} few {# rekordy} many {# rekordów} other {# rekordu}}' });
+        const fixture = await create();
+        expect(report(fixture)).toBe('25 rekordów');
+        fixture.componentRef.setInput('totalRecords', 22);
+        await fixture.whenStable();
+        expect(report(fixture)).toBe('22 rekordy');
+    });
+});

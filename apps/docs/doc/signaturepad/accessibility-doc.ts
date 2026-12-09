@@ -18,7 +18,7 @@ import { Component } from '@angular/core';
                 The component is a group named "Signature", or by <i>ariaLabel</i> or <i>ariaLabelledBy</i>. The pad is an image whose name tells its status, "Signature pad, empty", "Signature pad, signed" or "Signature pad, typed signature: Ada
                 Lovelace", and which is described by instructions. A polite live region announces "Signature added", "Signature cleared", "Last stroke undone" and "Stroke restored". The undo and redo buttons have a name and a tooltip, and
                 <i>aria-keyshortcuts</i>; buttons that can not act yet stay focusable with <i>aria-disabled</i>. <i>aria-invalid</i> follows the invalid state and <i>aria-required</i> is set on the typed field. Every text can be translated with
-                <i>labels</i>.
+                <i>labels</i>, or for the whole application with the <i>signaturePad</i> section of the translation, such as <i>provideExhaustive(&#123; translation: &#123; signaturePad: &#123; clear: 'Effacer' &#125; &#125; &#125;)</i>.
             </p>
         </app-docsectiontext>
 

@@ -32,6 +32,7 @@ import { deepEquals, equals, findLastIndex, findSingle, focus, getFirstFocusable
 import { FilterService, OverlayOptions, PrimeTemplate, ScrollerOptions, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
 import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { unblockBodyScroll } from '@exhaustive-ui/core/dom';
@@ -273,7 +274,7 @@ export class SelectItem extends BaseComponent {
             }
         }
 
-        <div [class]="cx('dropdown')" [pBind]="ptm('dropdown')" role="button" aria-label="dropdown trigger" aria-haspopup="listbox" [attr.aria-expanded]="overlayVisible() ?? false" [attr.data-pc-section]="'trigger'">
+        <div [class]="cx('dropdown')" [pBind]="ptm('dropdown')" role="button" [attr.aria-label]="translation().aria?.dropdownTrigger" aria-haspopup="listbox" [attr.aria-expanded]="overlayVisible() ?? false" [attr.data-pc-section]="'trigger'">
             @if (loading()) {
                 @if (loadingIconTemplate() || _loadingIconTemplate()) {
                     <ng-container *ngTemplateOutlet="loadingIconTemplate() || _loadingIconTemplate()"></ng-container>
@@ -1043,6 +1044,8 @@ export class Select extends BaseInput<SelectPassThrough> {
 
     translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
 
+    protected readonly $locale = injectLocale();
+
     _id = computed(() => this.id() || uuid('pn_id_'));
 
     emptyMessageLabel = computed<string>(() => this.emptyMessage() || this.translation()[TranslationKeys.EMPTY_MESSAGE]);
@@ -1130,7 +1133,7 @@ export class Select extends BaseInput<SelectPassThrough> {
                 return this.getOptionLabel(lazySelectedOption);
             }
             // the label of the value is unknown: tell that one is selected, as MultiSelect does
-            return this.translation()[TranslationKeys.SELECTION_MESSAGE].replace('{0}', '1');
+            return formatMessage(this.translation()[TranslationKeys.SELECTION_MESSAGE], { 0: 1, count: 1 }, this.$locale());
         }
 
         return this._placeholder() || 'p-emptylabel';

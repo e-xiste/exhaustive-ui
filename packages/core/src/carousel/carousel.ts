@@ -23,6 +23,7 @@ import {
 import { addClass, find, findSingle, getAttribute, removeClass, setAttribute, uuid } from '@exhaustive-ui/utils';
 import { Footer, Header, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { ButtonModule, ButtonProps } from '@exhaustive-ui/core/button';
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from '@exhaustive-ui/core/icons';
@@ -178,6 +179,8 @@ import { CarouselStyle } from './style/carouselstyle';
     }
 })
 export class Carousel extends BaseComponent {
+    protected readonly $translation = injectTranslation();
+
     componentName = 'Carousel';
 
     bindDirectiveInstance = inject(Bind, { self: true });
@@ -905,23 +908,23 @@ export class Carousel extends BaseComponent {
     }
 
     ariaPrevButtonLabel() {
-        return this.config.translation.aria ? this.config.translation.aria?.prevPageLabel : undefined;
+        return this.$translation().aria?.prevPageLabel;
     }
 
     ariaSlideLabel() {
-        return this.config.translation.aria ? this.config.translation.aria?.slide : undefined;
+        return this.$translation().aria?.slide;
     }
 
     ariaNextButtonLabel() {
-        return this.config.translation.aria ? this.config.translation.aria?.nextPageLabel : undefined;
+        return this.$translation().aria?.nextPageLabel;
     }
 
     ariaSlideNumber(value) {
-        return this.config.translation.aria ? this.config.translation.aria?.slideNumber?.replace(/{slideNumber}/g, value) : undefined;
+        return this.$translation().aria?.slideNumber?.replace(/{slideNumber}/g, value);
     }
 
     ariaPageLabel(value) {
-        return this.config.translation.aria ? this.config.translation.aria?.pageLabel?.replace(/{page}/g, value) : undefined;
+        return this.$translation().aria?.pageLabel?.replace(/{page}/g, value);
     }
 
     getIndicatorPTOptions(key: string, index: number) {

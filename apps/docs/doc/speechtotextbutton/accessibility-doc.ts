@@ -17,7 +17,8 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 A polite live region announces "Listening" when the dictation starts, "Dictation stopped" when it ends and a readable message on an error, such as "Microphone access was denied", without moving the focus. Announcing the text itself is
-                left to the field it is written into. When speech recognition is not supported, the button is disabled and its accessible name ends with the reason. The texts are translated with <i>labels</i> or the <i>aria</i> translation.
+                left to the field it is written into. When speech recognition is not supported, the button is disabled and its accessible name ends with the reason. The texts are translated with <i>labels</i> or the <i>speechToTextButton</i> section
+                of the translation.
             </p>
             <p>
                 The pulsing ring around the button while listening is not the only sign of the state, which the stop icon, the text and <i>aria-pressed</i> also give; when the user prefers reduced motion, the ring stays still. The error icon of text

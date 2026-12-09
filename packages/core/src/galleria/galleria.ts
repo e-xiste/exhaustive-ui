@@ -27,6 +27,7 @@ import { MotionEvent, MotionOptions } from '@exhaustive-ui/motion';
 import { addClass, find, findSingle, focus, getAttribute, removeClass, setAttribute, uuid } from '@exhaustive-ui/utils';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { blockBodyScroll, unblockBodyScroll } from '@exhaustive-ui/core/dom';
 import { FocusTrap } from '@exhaustive-ui/core/focustrap';
@@ -571,6 +572,8 @@ export class Galleria extends BaseComponent<GalleriaPassThrough> {
     hostDirectives: [Bind]
 })
 export class GalleriaContent extends BaseComponent<GalleriaPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     galleria = inject(Galleria);
 
     hostName: string = 'Galleria';
@@ -663,7 +666,7 @@ export class GalleriaContent extends BaseComponent<GalleriaPassThrough> {
     }
 
     closeAriaLabel() {
-        return this.config.translation.aria ? this.config.translation.aria.close : undefined;
+        return this.$translation().aria?.close;
     }
 
     getPTOptions(key: string) {
@@ -832,6 +835,8 @@ export class GalleriaItemSlot extends BaseComponent<GalleriaPassThrough> {
     hostDirectives: [Bind]
 })
 export class GalleriaItem extends BaseComponent<GalleriaPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     galleria = inject(Galleria);
 
     hostName: string = 'Galleria';
@@ -995,23 +1000,23 @@ export class GalleriaItem extends BaseComponent<GalleriaPassThrough> {
     }
 
     ariaSlideLabel() {
-        return this.galleria.config.translation.aria ? this.galleria.config.translation.aria.slide : undefined;
+        return this.$translation().aria?.slide;
     }
 
     ariaSlideNumber(value: any) {
-        return this.galleria.config.translation.aria ? this.galleria.config.translation.aria.slideNumber?.replace(/{slideNumber}/g, value) : undefined;
+        return this.$translation().aria?.slideNumber?.replace(/{slideNumber}/g, value);
     }
 
     ariaPageLabel(value: any) {
-        return this.galleria.config.translation.aria ? this.galleria.config.translation.aria.pageLabel?.replace(/{page}/g, value) : undefined;
+        return this.$translation().aria?.pageLabel?.replace(/{page}/g, value);
     }
 
     ariaPrevButtonLabel() {
-        return this.galleria.config.translation.aria ? this.galleria.config.translation.aria.prevPageLabel : undefined;
+        return this.$translation().aria?.prevPageLabel;
     }
 
     ariaNextButtonLabel() {
-        return this.galleria.config.translation.aria ? this.galleria.config.translation.aria.nextPageLabel : undefined;
+        return this.$translation().aria?.nextPageLabel;
     }
 }
 
@@ -1090,6 +1095,8 @@ export class GalleriaItem extends BaseComponent<GalleriaPassThrough> {
     hostDirectives: [Bind]
 })
 export class GalleriaThumbnails extends BaseComponent<GalleriaPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     galleria = inject(Galleria);
 
     hostName: string = 'Galleria';
@@ -1597,15 +1604,15 @@ export class GalleriaThumbnails extends BaseComponent<GalleriaPassThrough> {
     }
 
     ariaPrevButtonLabel() {
-        return this.galleria.config.translation.aria ? this.galleria.config.translation.aria.prevPageLabel : undefined;
+        return this.$translation().aria?.prevPageLabel;
     }
 
     ariaNextButtonLabel() {
-        return this.galleria.config.translation.aria ? this.galleria.config.translation.aria.nextPageLabel : undefined;
+        return this.$translation().aria?.nextPageLabel;
     }
 
     ariaPageLabel(value: any) {
-        return this.galleria.config.translation.aria ? this.galleria.config.translation.aria.pageLabel?.replace(/{page}/g, value) : undefined;
+        return this.$translation().aria?.pageLabel?.replace(/{page}/g, value);
     }
 }
 

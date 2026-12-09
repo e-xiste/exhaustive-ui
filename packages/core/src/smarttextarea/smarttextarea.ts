@@ -1,12 +1,12 @@
 import { isPlatformBrowser, NgStyle } from '@angular/common';
 import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, ElementRef, forwardRef, inject, input, NgModule, numberAttribute, output, signal, viewChild, ViewEncapsulation } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { AI_ASSIST_ADAPTER, formatAIAssistText, limitWords, replaceFieldText, runAIAssist, toAIAssistAdapter } from '@exhaustive-ui/core/aiassist';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { injectLabels, injectTranslation } from '@exhaustive-ui/core/config';
 import { Textarea } from '@exhaustive-ui/core/textarea';
 import type { AIAssistAdapter, AIAssistCompleteFn, AIAssistStatus } from '@exhaustive-ui/core/types/aiassist';
 import type { SmartTextareaAcceptEvent, SmartTextareaAcceptKey, SmartTextareaErrorEvent, SmartTextareaLabels, SmartTextareaPassThrough, SmartTextareaSuggestEvent } from '@exhaustive-ui/core/types/smarttextarea';
@@ -19,6 +19,9 @@ export const SMARTTEXTAREA_VALUE_ACCESSOR: any = {
     useExisting: forwardRef(() => SmartTextarea),
     multi: true
 };
+
+/** The entries of an object whose value is defined. */
+const definedEntries = <T extends object>(value: T | null | undefined): Partial<T> => Object.fromEntries(Object.entries(value ?? {}).filter(([, entry]) => entry !== undefined)) as Partial<T>;
 
 /**
  * Default texts of SmartTextarea.
@@ -221,7 +224,7 @@ export class SmartTextarea extends BaseInput<SmartTextareaPassThrough> {
 
     private readonly globalAdapter = inject(AI_ASSIST_ADAPTER);
 
-    private readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    private readonly translation = injectTranslation();
 
     constructor() {
         super();
@@ -307,7 +310,7 @@ export class SmartTextarea extends BaseInput<SmartTextareaPassThrough> {
      */
     readonly showKeyHint = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
-     * Texts of the component, merged with the translation and the defaults.
+     * Texts of the component, merged with the `smartTextarea` section of the translation and the defaults.
      * @group Props
      */
     readonly labels = input<Partial<SmartTextareaLabels> | null | undefined>();
@@ -443,15 +446,18 @@ export class SmartTextarea extends BaseInput<SmartTextareaPassThrough> {
 
     readonly activeAdapter = computed(() => toAIAssistAdapter(this.adapter()) ?? this.globalAdapter);
 
-    readonly mergedLabels = computed<SmartTextareaLabels>(() => {
-        const aria = this.translation()?.aria;
-        return {
-            ...SMARTTEXTAREA_DEFAULT_LABELS,
-            ...(aria?.smartTextareaHint ? { hint: aria.smartTextareaHint } : {}),
-            ...(aria?.aiSuggestion ? { suggestion: aria.aiSuggestion } : {}),
-            ...(aria?.aiSuggestionAccepted ? { accepted: aria.aiSuggestionAccepted } : {}),
-            ...(this.labels() ?? {})
-        };
+    /**
+     * Texts of the component: the labels input, then the `smartTextarea` section of the translation, then the smartTextareaHint, aiSuggestion and aiSuggestionAccepted texts of its aria section, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<SmartTextareaLabels>('smartTextarea', SMARTTEXTAREA_DEFAULT_LABELS, () => {
+        const translation = this.translation();
+        const section = translation.smartTextarea ?? {};
+        const aria = translation.aria;
+        const legacy: Partial<SmartTextareaLabels> = {};
+        if (aria?.smartTextareaHint && section['hint'] === undefined) legacy.hint = aria.smartTextareaHint;
+        if (aria?.aiSuggestion && section['suggestion'] === undefined) legacy.suggestion = aria.aiSuggestion;
+        if (aria?.aiSuggestionAccepted && section['accepted'] === undefined) legacy.accepted = aria.aiSuggestionAccepted;
+        return { ...legacy, ...definedEntries(this.labels()) };
     });
 
     readonly acceptKeyName = computed(() => {

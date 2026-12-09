@@ -23,6 +23,7 @@ import {
 import { AbstractControl, FormsModule, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { DeepPartial, injectLabels } from '@exhaustive-ui/core/config';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Button } from '@exhaustive-ui/core/button';
@@ -625,10 +626,10 @@ export class FilterBuilder extends BaseInput<FilterBuilderPassThrough> implement
      */
     readonly ariaLabelledBy = input<string | undefined>();
     /**
-     * Texts of the component, merged with the English defaults.
+     * Texts of the component, merged with the `filterBuilder` section of the translation and the English defaults. The `operators` and `multiselectOperators` groups are merged key by key.
      * @group Props
      */
-    readonly labels = input<Partial<FilterBuilderLabels> | undefined>();
+    readonly labels = input<DeepPartial<FilterBuilderLabels> | undefined>();
 
     /******************** Outputs ********************/
 
@@ -685,15 +686,10 @@ export class FilterBuilder extends BaseInput<FilterBuilderPassThrough> implement
 
     private onValidatorChange: () => void = () => {};
 
-    readonly mergedLabels = computed<FilterBuilderLabels>(() => {
-        const labels = this.labels() ?? {};
-        return {
-            ...FILTERBUILDER_DEFAULT_LABELS,
-            ...labels,
-            operators: { ...FILTERBUILDER_DEFAULT_LABELS.operators, ...(labels.operators ?? {}) },
-            multiselectOperators: { ...FILTERBUILDER_DEFAULT_LABELS.multiselectOperators, ...(labels.multiselectOperators ?? {}) }
-        };
-    });
+    /**
+     * Texts of the component: the labels input, then the `filterBuilder` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<FilterBuilderLabels>('filterBuilder', FILTERBUILDER_DEFAULT_LABELS, this.labels);
 
     readonly fieldOptions = computed(() => this.fields().map((field) => ({ name: field.name, label: field.label })));
 

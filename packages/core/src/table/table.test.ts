@@ -4997,3 +4997,44 @@ describe('Table container wider content', () => {
         fixture.nativeElement.remove();
     });
 });
+
+describe('Table translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TableModule],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should pass the translated current page report to its paginator', async () => {
+        const fixture = TestBed.createComponent(Table);
+        fixture.componentRef.setInput('value', [{ id: 1 }, { id: 2 }, { id: 3 }]);
+        fixture.componentRef.setInput('paginator', true);
+        fixture.componentRef.setInput('rows', 2);
+        fixture.componentRef.setInput('showCurrentPageReport', true);
+        await fixture.whenStable();
+        const report = () => (fixture.nativeElement.querySelector('.p-paginator-current') as HTMLElement).textContent?.trim();
+        expect(report()).toBe('1 of 2');
+
+        TestBed.inject(Exhaustive).setTranslation({ currentPageReportTemplate: 'Page {currentPage} sur {totalPages}' });
+        await fixture.whenStable();
+        expect(report()).toBe('Page 1 sur 2');
+
+        fixture.componentRef.setInput('currentPageReportTemplate', '{currentPage}/{totalPages}');
+        await fixture.whenStable();
+        expect(report()).toBe('1/2');
+    });
+
+    it('should announce reordering with the aria.columnMoved and aria.rowMoved translations', async () => {
+        const fixture = TestBed.createComponent(Table);
+        await fixture.whenStable();
+        const table = fixture.componentInstance;
+        table.announceReorder('columnMoved', 2, 5);
+        expect(table.reorderAnnouncement()).toBe('Column moved to position 2 of 5');
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { rowMoved: 'Ligne déplacée en position {position} sur {total}' } });
+        table.announceReorder('rowMoved', 1, 3);
+        expect(table.reorderAnnouncement()).toBe('Ligne déplacée en position 1 sur 3');
+    });
+});

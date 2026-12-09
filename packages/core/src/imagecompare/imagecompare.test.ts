@@ -4,6 +4,7 @@ import { ChangeDetectionStrategy, Component, DebugElement, provideZonelessChange
 import type { Mock } from 'vitest';
 import { ImageCompare, ImageCompareModule } from './imagecompare';
 import { SharedModule } from '@exhaustive-ui/core/api';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 
 // Using image paths from photoservice.ts to ensure consistency
 const mockImages = {
@@ -843,5 +844,27 @@ describe('ImageCompare', () => {
                 expect(rootElement.nativeElement.classList.contains('HOOK_ROOT_CLASS')).toBe(true);
             });
         });
+    });
+});
+
+describe('ImageCompare translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [ImageCompare],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the slider label when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(ImageCompare);
+        await fixture.whenStable();
+        const slider = () => fixture.nativeElement.querySelector('input[type="range"]') as HTMLInputElement;
+        expect(slider().getAttribute('aria-label')).toBe('Comparison Slider');
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { comparisonSlider: 'Curseur de comparaison' } });
+        await fixture.whenStable();
+
+        expect(slider().getAttribute('aria-label')).toBe('Curseur de comparaison');
     });
 });

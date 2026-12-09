@@ -111,7 +111,184 @@ export interface Translation {
      * Texts of EmojiPicker, by key of `EmojiPickerLabels` (search, frequent, skinTone, food-drink...), with {0} placeholders; missing keys fall back to the names of the dataset, then to English.
      */
     emojiPicker?: { [key: string]: string };
+    /**
+     * Texts of Barcode, by key of `BarcodeLabels`; missing keys fall back to English.
+     */
+    barcode?: TranslationSection;
+    /**
+     * Texts of CalendarHeatmap, by key of `CalendarHeatmapLabels`; missing keys fall back to English.
+     */
+    calendarHeatmap?: TranslationSection;
+    /**
+     * Texts of Chat, by key of `ChatLabels`; missing keys fall back to English.
+     */
+    chat?: TranslationSection;
+    /**
+     * Texts of CommandPalette, by key of `CommandPaletteLabels`; missing keys fall back to English.
+     */
+    commandPalette?: TranslationSection;
+    /**
+     * Texts of CopyButton, by key of `CopyButtonLabels`; missing keys fall back to English.
+     */
+    copyButton?: TranslationSection;
+    /**
+     * Texts of DashboardGrid, by key of `DashboardGridLabels`; missing keys fall back to English.
+     */
+    dashboardGrid?: TranslationSection;
+    /**
+     * Texts of DateRangePicker, by key of `DateRangePickerLabels`; missing keys fall back to English.
+     */
+    dateRangePicker?: TranslationSection;
+    /**
+     * Texts of Diagram, by key of `DiagramLabels`; missing keys fall back to English.
+     */
+    diagram?: TranslationSection;
+    /**
+     * Texts of DiffViewer, by key of `DiffViewerLabels`; missing keys fall back to English.
+     */
+    diffViewer?: TranslationSection;
+    /**
+     * Texts of FileInput, by key of `FileInputLabels`; missing keys fall back to English.
+     */
+    fileInput?: TranslationSection;
+    /**
+     * Texts of FilterBuilder, by key of `FilterBuilderLabels`; missing keys fall back to English.
+     */
+    filterBuilder?: TranslationSection;
+    /**
+     * Texts of FormField, by key of `FormFieldLabels`; missing keys fall back to English.
+     */
+    formField?: TranslationSection;
+    /**
+     * Texts of Gauge, by key of `GaugeLabels`; missing keys fall back to English.
+     */
+    gauge?: TranslationSection;
+    /**
+     * Texts of Heatmap, by key of `HeatmapLabels`; missing keys fall back to English.
+     */
+    heatmap?: TranslationSection;
+    /**
+     * Texts of ImageCropper, by key of `ImageCropperLabels`; missing keys fall back to English.
+     */
+    imageCropper?: TranslationSection;
+    /**
+     * Texts of InfiniteScroll, by key of `InfiniteScrollLabels`; missing keys fall back to English.
+     */
+    infiniteScroll?: TranslationSection;
+    /**
+     * Texts of InlineAiAssist, by key of `InlineAIAssistLabels`; missing keys fall back to English.
+     */
+    inlineAiAssist?: TranslationSection;
+    /**
+     * Texts of InputChips, by key of `InputChipsLabels`; missing keys fall back to English.
+     */
+    inputChips?: TranslationSection;
+    /**
+     * Texts of JsonViewer, by key of `JsonViewerLabels`; missing keys fall back to English.
+     */
+    jsonViewer?: TranslationSection;
+    /**
+     * Texts of Kanban, by key of `KanbanLabels`; missing keys fall back to English.
+     */
+    kanban?: TranslationSection;
+    /**
+     * Texts of Map, by key of `MapLabels`; missing keys fall back to English.
+     */
+    map?: TranslationSection;
+    /**
+     * Texts of Markdown, by key of `MarkdownLabels`; missing keys fall back to English.
+     */
+    markdown?: TranslationSection;
+    /**
+     * Texts of PdfViewer, by key of `PdfViewerLabels`; missing keys fall back to English.
+     */
+    pdfViewer?: TranslationSection;
+    /**
+     * Texts of PhoneInput, by key of `PhoneInputLabels`; missing keys fall back to English.
+     */
+    phoneInput?: TranslationSection;
+    /**
+     * Texts of QRCode, by key of `QRCodeLabels`; missing keys fall back to English.
+     */
+    qrCode?: TranslationSection;
+    /**
+     * Texts of RichTextEditor, by key of `RichTextEditorLabels`; missing keys fall back to English.
+     */
+    richTextEditor?: TranslationSection;
+    /**
+     * Texts of Scheduler, by key of `SchedulerLabels`; missing keys fall back to English.
+     */
+    scheduler?: TranslationSection;
+    /**
+     * Texts of SignaturePad, by key of `SignaturePadLabels`; missing keys fall back to English.
+     */
+    signaturePad?: TranslationSection;
+    /**
+     * Texts of SmartPasteButton, by key of `SmartPasteButtonLabels`; missing keys fall back to English.
+     */
+    smartPasteButton?: TranslationSection;
+    /**
+     * Texts of SmartTextarea, by key of `SmartTextareaLabels`; missing keys fall back to English.
+     */
+    smartTextarea?: TranslationSection;
+    /**
+     * Texts of Sparkline, by key of `SparklineLabels`; missing keys fall back to English.
+     */
+    sparkline?: TranslationSection;
+    /**
+     * Texts of SpeechToTextButton, by key of `SpeechToTextButtonLabels`; missing keys fall back to English.
+     */
+    speechToTextButton?: TranslationSection;
+    /**
+     * Texts of StampDesigner, by key of `StampDesignerLabels`; missing keys fall back to English.
+     */
+    stampDesigner?: TranslationSection;
+    /**
+     * Texts of Tour, by key of `TourLabels`; missing keys fall back to English.
+     */
+    tour?: TranslationSection;
+    /**
+     * Texts of Treemap, by key of `TreemapLabels`; missing keys fall back to English.
+     */
+    treemap?: TranslationSection;
+    /**
+     * Texts of Editor, by key of `EditorLabels`; missing keys fall back to English.
+     */
+    editor?: TranslationSection;
+    /**
+     * Template of the current page report of Paginator, also used by Table, TreeTable and DataView. Placeholders: `{currentPage}`, `{totalPages}`, `{first}`, `{last}`, `{rows}` and `{totalRecords}`; ICU plurals such as `{totalRecords, plural, one {# record} other {# records}}` are supported.
+     */
+    currentPageReportTemplate?: string;
+    /**
+     * Summary of the FileUpload message for a file that is too large. `{0}` is the name of the file.
+     */
+    invalidFileSizeMessageSummary?: string;
+    /**
+     * Detail of the FileUpload message for a file that is too large. `{0}` is the maximum size.
+     */
+    invalidFileSizeMessageDetail?: string;
+    /**
+     * Summary of the FileUpload message for a file of a type that is not accepted. `{0}` is the name of the file.
+     */
+    invalidFileTypeMessageSummary?: string;
+    /**
+     * Detail of the FileUpload message for a file of a type that is not accepted. `{0}` is the list of the accepted types.
+     */
+    invalidFileTypeMessageDetail?: string;
+    /**
+     * Summary of the FileUpload message when too many files are chosen.
+     */
+    invalidFileLimitMessageSummary?: string;
+    /**
+     * Detail of the FileUpload message when too many files are chosen. `{0}` and `{count}` are the maximum number of files.
+     */
+    invalidFileLimitMessageDetail?: string;
 }
+/**
+ * Texts of one component in the translation: strings, lists of strings, and nested groups of strings, by key of the labels of the component.
+ * @group Types
+ */
+export type TranslationSection = { [key: string]: string | readonly string[] | TranslationSection | undefined };
 /**
  * Texts of the date range presets. `{0}` and `{1}` are replaced by the first and the last day, `{2}` by the label of the preset.
  * @group Interface
@@ -240,6 +417,38 @@ export interface Aria {
     smartTextareaHint?: string;
     smartPaste?: string;
     smartPasteFilled?: string;
+    /**
+     * Name of the button of Password that hides the password.
+     */
+    passwordHide?: string;
+    /**
+     * Name of the button of Password that shows the password.
+     */
+    passwordShow?: string;
+    /**
+     * Name of the button of Select that opens the list of options.
+     */
+    dropdownTrigger?: string;
+    /**
+     * Name of the button of TreeSelect that opens the tree.
+     */
+    treeSelectTrigger?: string;
+    /**
+     * Text announced while suggestions are loading, such as in Mention.
+     */
+    loading?: string;
+    /**
+     * Label of ToggleButton when it is on and no `onLabel` is given.
+     */
+    toggleOn?: string;
+    /**
+     * Label of ToggleButton when it is off and no `offLabel` is given.
+     */
+    toggleOff?: string;
+    /**
+     * Name of the navigation landmark of Breadcrumb when no `ariaLabel` is given.
+     */
+    breadcrumb?: string;
 }
 /**
  * Texts of FormRenderer. `{0}`, `{1}` and `{2}` are replaced as described in FormRendererLabels.

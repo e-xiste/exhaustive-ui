@@ -22,9 +22,9 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import type {
     JsonViewerCopyEvent,
@@ -57,7 +57,7 @@ export const JSONVIEWER_DEFAULT_LABELS: JsonViewerLabels = {
     filter: 'Search keys and values',
     matchCount: '{0} of {1}',
     noMatches: 'No results found',
-    matchesAnnouncement: '{0} matches',
+    matchesAnnouncement: '{count, plural, one {{total} match} other {{total} matches}}',
     previousMatch: 'Previous match',
     nextMatch: 'Next match',
     copyValue: 'Copy value of {0}',
@@ -65,14 +65,14 @@ export const JSONVIEWER_DEFAULT_LABELS: JsonViewerLabels = {
     valueCopied: 'Value copied',
     pathCopied: 'Path {0} copied',
     copyFailed: 'The text could not be copied',
-    showMore: 'Show {0} more characters',
+    showMore: '{count, plural, one {Show # more character} other {Show # more characters}}',
     showLess: 'Show less',
-    keys: '{0} keys',
-    oneKey: '1 key',
-    items: '{0} items',
-    oneItem: '1 item',
+    keys: '{count, plural, one {# key} other {# keys}}',
+    items: '{count, plural, one {# item} other {# items}}',
     range: '[{0} … {1}]',
     circular: '[Circular]',
+    invalidDate: 'Invalid Date',
+    anonymousFunction: 'anonymous',
     parseError: 'Invalid JSON',
     parseErrorPosition: 'Line {0}, column {1}',
     empty: 'No data'
@@ -112,8 +112,6 @@ interface JsonViewerSearch {
 }
 
 type ParsedValue = { state: 'value'; value: unknown } | { state: 'empty' } | { state: 'error'; error: JsonViewerParseError };
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.split(`{${index}}`).join(String(value)), text);
 
 /** Matches whose ancestors are expanded by a search; the next ones are revealed when they become the current match. */
 const AUTO_EXPAND_MATCHES = 50;
@@ -332,7 +330,7 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
             }
             const count = search.matches.length;
             untracked(() => {
-                this.announceTimer = setTimeout(() => this.announce(count ? format(this.labelOf('matchesAnnouncement'), count + (search.partial ? '+' : '')) : this.labelOf('noMatches')), 500);
+                this.announceTimer = setTimeout(() => this.announce(count ? this.matchesText(count, search.partial) : this.labelOf('noMatches')), 500);
             });
         });
     }
@@ -587,16 +585,23 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
 
     readonly downIcon = DOWN_ICON;
 
-    readonly translation = toSignal(this.config.translationObserver, { initialValue: this.config.translation });
+    readonly translation = injectTranslation();
 
-    readonly mergedLabels = computed<JsonViewerLabels>(() => {
+    /**
+     * Texts of the component: the labels input, then the `jsonViewer` section of the translation, then the older `emptySearchMessage` key for `noMatches`, then English.
+     */
+    readonly mergedLabels = injectLabels<JsonViewerLabels>('jsonViewer', JSONVIEWER_DEFAULT_LABELS, () => {
         const translation = this.translation();
-        return {
-            ...JSONVIEWER_DEFAULT_LABELS,
-            ...(translation?.emptySearchMessage ? { noMatches: translation.emptySearchMessage } : {}),
-            ...(this.labels() ?? {})
-        };
+        const own = this.labels();
+        // The older flat key applies only where the section leaves the text unset, and the labels input wins over both.
+        const legacy = (translation.jsonViewer as Partial<JsonViewerLabels> | undefined)?.noMatches === undefined ? translation.emptySearchMessage : undefined;
+        return own?.noMatches === undefined ? { ...own, noMatches: legacy } : own;
     });
+
+    /**
+     * Locale of the plural rules and numbers of the texts.
+     */
+    readonly textLocale = injectLocale();
 
     readonly parsed = computed<ParsedValue>(() => {
         const value = this.value();
@@ -674,7 +679,7 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
         if (!search || !search.matches.length) {
             return this.labelOf('noMatches');
         }
-        return format(this.labelOf('matchCount'), Math.min(this.currentMatch(), search.matches.length - 1) + 1, search.matches.length + (search.partial ? '+' : ''));
+        return this.formatLabel('matchCount', [Math.min(this.currentMatch(), search.matches.length - 1) + 1, search.matches.length + (search.partial ? '+' : '')]);
     });
 
     readonly rows = computed<JsonViewerRow[]>(() => {
@@ -692,7 +697,7 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
 
     readonly errorPositionText = computed(() => {
         const error = this.parseError();
-        return error && error.line !== null ? format(this.labelOf('parseErrorPosition'), error.line, error.column ?? 1) : '';
+        return error && error.line !== null ? this.formatLabel('parseErrorPosition', [error.line, error.column ?? 1]) : '';
     });
 
     readonly excerptBefore = computed(() => this.excerptPart(0));
@@ -757,15 +762,15 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
             case 'bigint':
                 return `${value}n`;
             case 'date':
-                return isNaN((value as Date).getTime()) ? 'Invalid Date' : (value as Date).toISOString();
+                return isNaN((value as Date).getTime()) ? this.labelOf('invalidDate') : (value as Date).toISOString();
             case 'function':
-                return `ƒ ${(value as { name?: string }).name || 'anonymous'}()`;
+                return `ƒ ${(value as { name?: string }).name || this.labelOf('anonymousFunction')}()`;
             case 'circular':
                 return this.labelOf('circular');
             case 'object':
-                return size ? `{${size === 1 ? this.labelOf('oneKey') : format(this.labelOf('keys'), size)}}` : '{}';
+                return size ? `{${this.countText('keys', 'oneKey', size)}}` : '{}';
             case 'array':
-                return size ? `[${size === 1 ? this.labelOf('oneItem') : format(this.labelOf('items'), size)}]` : '[]';
+                return size ? `[${this.countText('items', 'oneItem', size)}]` : '[]';
             default:
                 return String(value);
         }
@@ -939,7 +944,7 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
                         posinset: index + 1,
                         setsize: groups.length,
                         keyText: null,
-                        text: format(this.labelOf('range'), group.from, group.to),
+                        text: this.formatLabel('range', [group.from, group.to]),
                         hidden: 0,
                         full: false,
                         keyMatch: false,
@@ -969,7 +974,37 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
     /******************** Template helpers ********************/
 
     labelOf(key: keyof JsonViewerLabels): string {
-        return this.mergedLabels()[key];
+        return this.mergedLabels()[key] ?? '';
+    }
+
+    /**
+     * Fills the `{0}`, `{1}` placeholders of a text.
+     */
+    formatLabel(key: keyof JsonViewerLabels, values: (string | number)[]): string {
+        return formatMessage(this.labelOf(key), values, this.textLocale());
+    }
+
+    /**
+     * Summary of an object or array: the older one-key text when the application set it, the plural message otherwise.
+     */
+    countText(key: 'keys' | 'items', oneKey: 'oneKey' | 'oneItem', count: number): string {
+        const one = this.mergedLabels()[oneKey];
+        return count === 1 && one ? one : formatMessage(this.labelOf(key), { 0: count, count }, this.textLocale());
+    }
+
+    /**
+     * Announcement of the number of matches, with a `+` when the search stopped before the end.
+     */
+    matchesText(count: number, partial: boolean): string {
+        const locale = this.textLocale();
+        let total: string;
+        try {
+            total = new Intl.NumberFormat(locale).format(count);
+        } catch {
+            total = String(count);
+        }
+        total += partial ? '+' : '';
+        return formatMessage(this.labelOf('matchesAnnouncement'), { 0: total, count, total }, locale);
     }
 
     partsOf(text: string, match: boolean): { text: string; match: boolean }[] {
@@ -994,7 +1029,7 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
     }
 
     moreText(row: JsonViewerRow): string {
-        return format(this.labelOf('showMore'), row.hidden);
+        return formatMessage(this.labelOf('showMore'), { 0: row.hidden, count: row.hidden }, this.textLocale());
     }
 
     isCopied(row: JsonViewerRow, kind: 'value' | 'path'): boolean {
@@ -1004,7 +1039,7 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
 
     copyLabel(row: JsonViewerRow, kind: 'value' | 'path'): string {
         const name = row.keyText ?? (row.key !== null ? String(row.key) : this.rootName() || this.labelOf('tree'));
-        return format(this.labelOf(kind === 'value' ? 'copyValue' : 'copyPath'), name);
+        return this.formatLabel(kind === 'value' ? 'copyValue' : 'copyPath', [name]);
     }
 
     private excerptPart(part: 0 | 1 | 2): string {
@@ -1159,7 +1194,7 @@ export class JsonViewer extends BaseComponent<JsonViewerPassThrough> {
     copy(row: JsonViewerRow, kind: 'value' | 'path') {
         const text = kind === 'path' ? this.pathOf(row) : stringifyJsonViewerValue(row.value, 2, this.labelOf('circular'));
         const success = this.clipboard.copy(text);
-        this.announce(success ? (kind === 'path' ? format(this.labelOf('pathCopied'), text) : this.labelOf('valueCopied')) : this.labelOf('copyFailed'));
+        this.announce(success ? (kind === 'path' ? this.formatLabel('pathCopied', [text]) : this.labelOf('valueCopied')) : this.labelOf('copyFailed'));
         this.copied.set(success ? { id: row.id, kind } : null);
         clearTimeout(this.copiedTimer);
         if (success) {

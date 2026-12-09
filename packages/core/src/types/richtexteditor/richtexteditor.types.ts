@@ -103,7 +103,7 @@ export type RichTextEditorToolbar = (RichTextEditorToolbarItem | '|')[];
 export type RichTextEditorFormat = 'html' | 'json';
 
 /**
- * Texts of the component. Every key is optional in the `labels` input and merged with the English defaults.
+ * Texts of the component. Every key is optional in the `labels` input and in the `richTextEditor` section of the translation, and merged with the English defaults.
  * @group Interface
  */
 export interface RichTextEditorLabels {
@@ -212,15 +212,31 @@ export interface RichTextEditorLabels {
      */
     linkInvalid: string;
     /**
-     * Character count, `{0}` is the number of characters and `{1}` the maximum.
+     * Letter shown on the bold button, such as `G` in French.
+     */
+    boldGlyph: string;
+    /**
+     * Letter shown on the italic button.
+     */
+    italicGlyph: string;
+    /**
+     * Letter shown on the underline button.
+     */
+    underlineGlyph: string;
+    /**
+     * Letter shown on the strikethrough button.
+     */
+    strikeGlyph: string;
+    /**
+     * Character count with a maximum: `{0}` or `{count}` is the number of characters, `{1}` or `{max}` the maximum. ICU plurals are supported.
      */
     count: string;
     /**
-     * Character count without a maximum, `{0}` is the number of characters.
+     * Character count without a maximum: `{count}` (or `{0}`) is the number of characters, as an ICU plural such as `{count, plural, one {# character} other {# characters}}`.
      */
     countNoLimit: string;
     /**
-     * Announced when the maximum number of characters is reached, `{0}` is the maximum.
+     * Announced when the maximum number of characters is reached: `{count}` (or `{0}`) is the maximum, as an ICU plural such as `Limit of {count, plural, one {# character} other {# characters}} reached`.
      */
     limitReached: string;
 }

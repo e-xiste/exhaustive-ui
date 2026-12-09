@@ -26,6 +26,7 @@ import {
 } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import type {
     DiagramConnectEvent,
@@ -81,7 +82,7 @@ export const DIAGRAM_DEFAULT_LABELS: DiagramLabels = {
     connected: 'Connected {0} to {1}',
     invalidConnection: 'This connection is not allowed',
     moved: 'Moved {0} to {1}, {2}',
-    movedMany: 'Moved {0} nodes',
+    movedMany: 'Moved {count, plural, one {# node} other {# nodes}}',
     notMovable: '{0} can not be moved',
     selected: '{0} selected',
     deselected: '{0} deselected',
@@ -97,8 +98,6 @@ export const DIAGRAM_DEFAULT_LABELS: DiagramLabels = {
     noConnection: 'No outgoing connection',
     empty: 'The diagram is empty'
 };
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.replace(`{${index}}`, String(value)), text);
 
 const DEFAULT_WIDTH = 160;
 
@@ -561,7 +560,11 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
 
     _componentStyle = inject(DiagramStyle);
 
-    readonly format = format;
+    /** Locale of the plural forms of the texts: the locale of the configuration, then `LOCALE_ID`. */
+    private readonly textLocale = injectLocale();
+
+    /** Fills the `{0}`, `{1}`... placeholders of a text with the values. */
+    readonly format = (text: string, ...values: (string | number)[]): string => formatMessage(text, values, this.textLocale());
 
     readonly markers = [
         { id: 'arrow', closed: false, selected: false },
@@ -775,7 +778,7 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
      */
     readonly keyboardStep = input<number, unknown>(10, { transform: (value: unknown) => Math.max(1, numberAttribute(value, 10)) });
     /**
-     * Texts of the component, merged with the English defaults.
+     * Texts of the component. They win over the `diagram` section of the translation; missing keys keep the translated or default text.
      * @group Props
      */
     readonly labels = input<Partial<DiagramLabels> | undefined>();
@@ -886,7 +889,10 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
 
     readonly spacePan = signal(false);
 
-    readonly mergedLabels = computed<DiagramLabels>(() => ({ ...DIAGRAM_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * The texts in use: the `labels` input, then the `diagram` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<DiagramLabels>('diagram', DIAGRAM_DEFAULT_LABELS, this.labels);
 
     readonly viewportValue = computed<DiagramViewport>(() => {
         const value = this.viewport();
@@ -978,7 +984,7 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
             const target = byId.get(edge.target);
             if (!byId.has(edge.source) || !target) continue;
             const name = this.labelOfNode(target);
-            const text = edge.label ? format(this.labelOf('connectsToWithLabel'), name, edge.label) : format(this.labelOf('connectsTo'), name);
+            const text = edge.label ? this.format(this.labelOf('connectsToWithLabel'), name, edge.label) : this.format(this.labelOf('connectsTo'), name);
             const list = outgoing.get(edge.source) ?? [];
             list.push({ id: edge.id, text });
             outgoing.set(edge.source, list);
@@ -1073,11 +1079,11 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
     edgeLabel(edge: DiagramEdge): string {
         const source = this.labelOfId(edge.source);
         const target = this.labelOfId(edge.target);
-        return edge.label ? format(this.labelOf('edgeLabelWithText'), source, target, edge.label) : format(this.labelOf('edgeLabel'), source, target);
+        return edge.label ? this.format(this.labelOf('edgeLabelWithText'), source, target, edge.label) : this.format(this.labelOf('edgeLabel'), source, target);
     }
 
     handleLabel(nodeId: string, handle: DiagramHandle): string {
-        return format(this.labelOf('handleLabel'), this.labelOfId(nodeId), this.labelOf(handle.side()));
+        return this.format(this.labelOf('handleLabel'), this.labelOfId(nodeId), this.labelOf(handle.side()));
     }
 
     /******************** Template helpers ********************/
@@ -1436,7 +1442,7 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
     }
 
     announceZoom() {
-        this.announce(format(this.labelOf('zoomLevel'), Math.round(this.viewportValue().zoom * 100)));
+        this.announce(this.format(this.labelOf('zoomLevel'), Math.round(this.viewportValue().zoom * 100)));
     }
 
     /**
@@ -1517,7 +1523,7 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
         if (selected) nodes.delete(node.id);
         else nodes.add(node.id);
         this.setSelection(nodes, edges);
-        if (announce) this.announce(format(this.labelOf(selected ? 'deselected' : 'selected'), this.labelOfNode(node)));
+        if (announce) this.announce(this.format(this.labelOf(selected ? 'deselected' : 'selected'), this.labelOfNode(node)));
     }
 
     private toggleEdge(edge: DiagramEdge, additive: boolean, announce: boolean) {
@@ -1529,7 +1535,7 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
         if (selected) edges.delete(edge.id);
         else edges.add(edge.id);
         this.setSelection(nodes, edges);
-        if (announce) this.announce(format(this.labelOf(selected ? 'deselected' : 'selected'), this.edgeLabel(edge)));
+        if (announce) this.announce(this.format(this.labelOf(selected ? 'deselected' : 'selected'), this.edgeLabel(edge)));
     }
 
     /******************** Changes ********************/
@@ -1587,7 +1593,7 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
             this.onEdgesChange.emit({ edges, action: 'remove', changed: removedEdges });
         }
         this.setSelection(new Set([...this.selectedNodes()].filter((id) => !removedIds.has(id))), new Set([...this.selectedEdges()].filter((id) => !removedEdgeIds.has(id))));
-        if (names.length) this.announce(format(this.labelOf('deleted'), names.join(', ')));
+        if (names.length) this.announce(this.format(this.labelOf('deleted'), names.join(', ')));
         return true;
     }
 
@@ -1626,7 +1632,7 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
             this.onEdgesChange.emit({ edges: next, action: 'add', changed: [edge] });
         }
         this.onConnect.emit({ connection, edge, keyboard });
-        this.announce(format(this.labelOf('connected'), this.labelOfId(connection.source), this.labelOfId(connection.target)));
+        this.announce(this.format(this.labelOf('connected'), this.labelOfId(connection.source), this.labelOfId(connection.target)));
         return edge;
     }
 
@@ -2162,7 +2168,7 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
         const dy = key === 'ArrowUp' ? -step : key === 'ArrowDown' ? step : 0;
         const group = this.selectedNodes().has(node.id) ? (this.nodes() ?? []).filter((other) => this.selectedNodes().has(other.id) && this.canDrag(other)) : this.canDrag(node) ? [node] : [];
         if (!group.length) {
-            this.announce(format(this.labelOf('notMovable'), this.labelOfNode(node)));
+            this.announce(this.format(this.labelOf('notMovable'), this.labelOfNode(node)));
             return;
         }
         const positions = new Map<string, DiagramXYPosition>();
@@ -2178,8 +2184,8 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
         }
         this.commitPositions(positions);
         const moved = this.nodeById().get(node.id) ?? node;
-        if (group.length > 1) this.announce(format(this.labelOf('movedMany'), group.length));
-        else this.announce(format(this.labelOf('moved'), this.labelOfNode(moved), Math.round(moved.position.x), Math.round(moved.position.y)));
+        if (group.length > 1) this.announce(formatMessage(this.labelOf('movedMany'), { 0: group.length, count: group.length }, this.textLocale()));
+        else this.announce(this.format(this.labelOf('moved'), this.labelOfNode(moved), Math.round(moved.position.x), Math.round(moved.position.y)));
         this.ensureVisible(moved);
     }
 
@@ -2222,11 +2228,11 @@ export class Diagram<T = any> extends BaseComponent<DiagramPassThrough> {
                 const connection = this.connectionBetween(handle, target);
                 if (!connection || !this.canConnect(connection)) continue;
                 const name = this.labelOfNode(node);
-                options.push({ id: `${node.id}\u0000${target.handleId() ?? targets.indexOf(target)}`, label: targets.length > 1 ? format(this.labelOf('connectOption'), name, this.labelOf(target.side())) : name, connection });
+                options.push({ id: `${node.id}\u0000${target.handleId() ?? targets.indexOf(target)}`, label: targets.length > 1 ? this.format(this.labelOf('connectOption'), name, this.labelOf(target.side())) : name, connection });
             }
         }
         if (!options.length) {
-            this.announce(format(this.labelOf('noTarget'), this.labelOfId(nodeId)));
+            this.announce(this.format(this.labelOf('noTarget'), this.labelOfId(nodeId)));
             return;
         }
         const host = (this.el.nativeElement as HTMLElement).getBoundingClientRect();

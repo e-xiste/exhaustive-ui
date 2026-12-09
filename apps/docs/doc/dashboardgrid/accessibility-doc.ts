@@ -24,6 +24,11 @@ import { Component } from '@angular/core';
                 The resize handles are drawn for the pointer and hidden from assistive technologies, since Shift and the arrow keys resize a tile. Static tiles are not focusable. Keep the content of a tile reachable: its buttons, links and fields
                 work as usual, and the keys pressed in them never move the tile. The tiles glide to their new place unless the user prefers reduced motion.
             </p>
+            <p>
+                The texts can also be set for the whole application in the <i>dashboardGrid</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                <i>provideExhaustive(&#123; translation: &#123; dashboardGrid: &#123; removed: '&#123;label&#125; retirée' &#125; &#125; &#125;)</i>. The texts with a number are ICU messages that choose the plural form of the locale, such as
+                <i>&#123;width, plural, one &#123;# colonne&#125; other &#123;# colonnes&#125;&#125;</i>.
+            </p>
         </app-docsectiontext>
 
         <app-code [code]="code" [hideToggleCode]="true" [hideCodeSandbox]="true" [hideStackBlitz]="true"></app-code>

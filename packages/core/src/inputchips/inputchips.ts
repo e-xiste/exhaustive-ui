@@ -25,6 +25,7 @@ import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Chip } from '@exhaustive-ui/core/chip';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { Fluid } from '@exhaustive-ui/core/fluid';
 import { TimesCircleIcon } from '@exhaustive-ui/core/icons';
 import type {
@@ -57,15 +58,13 @@ export const INPUTCHIPS_DEFAULT_LABELS: InputChipsLabels = {
     listLabel: 'Values',
     removeHint: 'Press Delete or Backspace to remove',
     addedMessage: '{0} added',
-    addedManyMessage: '{0} values added',
+    addedManyMessage: '{count, plural, one {# value added} other {# values added}}',
     removedMessage: '{0} removed',
     duplicateMessage: '{0} is already in the list',
     maxMessage: 'Maximum of {0} reached',
-    maxChipLengthMessage: 'Too long, {0} characters maximum',
+    maxChipLengthMessage: '{count, plural, one {Too long, # character maximum} other {Too long, # characters maximum}}',
     invalidMessage: '{0} is not valid'
 };
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.replace(`{${index}}`, String(value)), text);
 
 /**
  * Signal Forms set the constraint inputs to null when the field has no such rule.
@@ -280,7 +279,7 @@ export class InputChips extends BaseEditableHolder<InputChipsPassThrough> {
      */
     readonly ariaLabelledBy = input<string | undefined>();
     /**
-     * Texts of the component, merged with the English defaults.
+     * Texts of the component, merged with the `inputChips` section of the translation and the English defaults.
      * @group Props
      */
     readonly labels = input<Partial<InputChipsLabels> | undefined>();
@@ -366,7 +365,12 @@ export class InputChips extends BaseEditableHolder<InputChipsPassThrough> {
 
     readonly removable = computed(() => !this.$disabled() && !this.readonly());
 
-    readonly mergedLabels = computed<InputChipsLabels>(() => ({ ...INPUTCHIPS_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * Texts of the component: the labels input, then the `inputChips` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<InputChipsLabels>('inputChips', INPUTCHIPS_DEFAULT_LABELS, this.labels);
+
+    private readonly locale = injectLocale();
 
     readonly dataP = computed(() =>
         this.cn({
@@ -407,7 +411,7 @@ export class InputChips extends BaseEditableHolder<InputChipsPassThrough> {
         const value = values[index];
         this.updateValue(values.filter((_, i) => i !== index));
         this.onRemove.emit({ originalEvent: event, value, index });
-        this.announce(format(this.labelOf('removedMessage'), value));
+        this.announce(this.format('removedMessage', value));
     }
 
     /**
@@ -433,6 +437,11 @@ export class InputChips extends BaseEditableHolder<InputChipsPassThrough> {
 
     labelOf(key: keyof InputChipsLabels): string {
         return this.mergedLabels()[key];
+    }
+
+    /** A text of the component with its placeholders filled: `{0}` is the value, `{count}` the same value as a number for the plural messages. */
+    private format(key: keyof InputChipsLabels, value: string | number): string {
+        return formatMessage(this.labelOf(key), typeof value === 'number' ? { 0: value, count: value } : [value], this.locale());
     }
 
     chipId(index: number): string {
@@ -721,15 +730,15 @@ export class InputChips extends BaseEditableHolder<InputChipsPassThrough> {
 
         const messages: string[] = [];
         if (added.length === 1) {
-            messages.push(format(this.labelOf('addedMessage'), added[0].value));
+            messages.push(this.format('addedMessage', added[0].value));
         } else if (added.length > 1) {
-            messages.push(format(this.labelOf('addedManyMessage'), added.length));
+            messages.push(this.format('addedManyMessage', added.length));
         }
         const rejectMessage = rejected ? this.rejectMessage(rejected.value, rejected.reason) : '';
         if (rejectMessage) {
             messages.push(rejectMessage);
         } else if (!rejected && added.length && this.max() !== undefined && values.length >= this.max()!) {
-            messages.push(format(this.labelOf('maxMessage'), this.max()!));
+            messages.push(this.format('maxMessage', this.max()!));
         }
         if (messages.length) {
             this.announce(messages.join('. '));
@@ -754,13 +763,13 @@ export class InputChips extends BaseEditableHolder<InputChipsPassThrough> {
     private rejectMessage(value: string, reason: InputChipsRejectReason): string {
         switch (reason) {
             case 'max':
-                return format(this.labelOf('maxMessage'), this.max()!);
+                return this.format('maxMessage', this.max()!);
             case 'maxChipLength':
-                return format(this.labelOf('maxChipLengthMessage'), this.maxChipLength()!);
+                return this.format('maxChipLengthMessage', this.maxChipLength()!);
             case 'duplicate':
-                return format(this.labelOf('duplicateMessage'), value);
+                return this.format('duplicateMessage', value);
             case 'invalid':
-                return format(this.labelOf('invalidMessage'), value);
+                return this.format('invalidMessage', value);
             default:
                 return '';
         }

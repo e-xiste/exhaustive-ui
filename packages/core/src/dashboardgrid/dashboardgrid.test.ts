@@ -1,5 +1,6 @@
 import { Component, provideZonelessChangeDetection, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { DashboardGridBreakpointChangeEvent, DashboardGridItem, DashboardGridLayoutChangeEvent } from '@exhaustive-ui/core/types/dashboardgrid';
 import { DashboardGrid, DashboardGridItemTemplate } from './dashboardgrid';
 
@@ -425,6 +426,102 @@ describe('DashboardGrid', () => {
             key(sales, 'ArrowRight');
             await render();
             expect(live()).toBe('Sales en colonne 2, ligne 1');
+        });
+    });
+
+    describe('Translation', () => {
+        beforeEach(async () => {
+            fixture.componentRef.setInput('editable', true);
+            await render();
+        });
+
+        it('should use the dashboardGrid section of the translation and follow its changes', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            config.setTranslation({ dashboardGrid: { instructions: 'Espace pour saisir la tuile', pickedUp: '{label} saisie', moved: '{label} en colonne {column}, ligne {row}' } });
+            await render();
+            const sales = tile('Sales');
+            expect(host.querySelector('[id$="_instructions"]')!.textContent).toBe('Espace pour saisir la tuile');
+            sales.focus();
+            key(sales, 'Enter');
+            await render();
+            expect(live()).toBe('Sales saisie');
+
+            config.setTranslation({ dashboardGrid: { moved: '{0} nach Spalte {1}, Zeile {2}' } });
+            key(sales, 'ArrowRight');
+            await render();
+            expect(live()).toBe('Sales nach Spalte 2, Zeile 1');
+        });
+
+        it('should prefer the labels input to the translation', async () => {
+            TestBed.inject(Exhaustive).setTranslation({ dashboardGrid: { pickedUp: '{label} saisie', cancelled: 'Annulé' } });
+            fixture.componentRef.setInput('labels', { pickedUp: '{label} picked' });
+            await render();
+            const sales = tile('Sales');
+            sales.focus();
+            key(sales, 'Enter');
+            await render();
+            expect(live()).toBe('Sales picked');
+            key(sales, 'Escape');
+            await render();
+            expect(live()).toBe('Annulé');
+        });
+
+        it('should choose the plural forms of the sizes for the numbers and the locale', async () => {
+            const config = TestBed.inject(Exhaustive);
+
+            fixture.componentRef.setInput('layout', [{ id: 'a', label: 'Note', x: 0, y: 0, w: 1, h: 1 }]);
+            await render();
+            const note = tile('Note');
+            note.focus();
+            key(note, 'Enter');
+            await render();
+            expect(live()).toBe('Picked up Note, column 1, row 1, 1 column wide and 1 row high');
+            key(note, 'ArrowRight', { shiftKey: true });
+            await render();
+            expect(live()).toBe('Resized Note to 2 columns wide and 1 row high');
+
+            config.locale.set('pl');
+            config.setTranslation({ dashboardGrid: { resized: '{label}: {width, plural, one {# kolumna} few {# kolumny} many {# kolumn} other {# kolumny}}' } });
+            key(note, 'ArrowRight', { shiftKey: true });
+            await render();
+            expect(live()).toBe('Note: 3 kolumny');
+            key(note, 'ArrowRight', { shiftKey: true });
+            key(note, 'ArrowRight', { shiftKey: true });
+            await render();
+            expect(live()).toBe('Note: 5 kolumn');
+        });
+
+        it('should translate every announcement', async () => {
+            TestBed.inject(Exhaustive).setTranslation({
+                dashboardGrid: { dropped: 'Posée {label} {column} {row} {width} {height}', blocked: '{label} bloquée', sizeLimit: '{label} au maximum', added: 'Ajout {label}', removed: 'Retrait {0}' }
+            });
+            await render();
+            const traffic = tile('Traffic');
+            traffic.focus();
+            key(traffic, 'Enter');
+            for (let i = 0; i < 5; i++) key(traffic, 'ArrowRight');
+            await render();
+            expect(live()).toBe('Traffic bloquée');
+            key(traffic, 'Enter');
+            await render();
+            expect(live()).toBe('Posée Traffic 5 1 4 2');
+
+            component.addItem({ id: 'new', label: 'Revenue', w: 4, h: 2 });
+            await render();
+            expect(live()).toBe('Ajout Revenue');
+            component.removeItem('new');
+            await render();
+            expect(live()).toBe('Retrait Revenue');
+
+            fixture.componentRef.setInput('layout', [{ id: 'a', label: 'Chart', x: 0, y: 0, w: 2, h: 2, maxW: 2 }]);
+            await render();
+            const chart = tile('Chart');
+            chart.focus();
+            key(chart, 'Enter');
+            key(chart, 'ArrowRight', { shiftKey: true });
+            await render();
+            expect(live()).toBe('Chart au maximum');
         });
     });
 

@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, NgModule, TemplateRef, ViewEncapsulation, contentChild, contentChildren, output } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterModule } from '@angular/router';
-import { MenuItem, PrimeTemplate, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { MenuItem, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { Badge } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { ChevronRightIcon, HomeIcon } from '@exhaustive-ui/core/icons';
@@ -19,7 +20,7 @@ import { BreadCrumbStyle } from './style/breadcrumbstyle';
     selector: 'p-breadcrumb',
     imports: [CommonModule, RouterModule, RouterLink, RouterLinkActive, TooltipModule, ChevronRightIcon, HomeIcon, SharedModule, Bind, Badge, SvgIcon],
     template: `
-        <nav [pBind]="ptm('root')" [class]="cn(cx('root'), styleClass())" [style]="style()" [attr.aria-label]="ariaLabel()">
+        <nav [pBind]="ptm('root')" [class]="cn(cx('root'), styleClass())" [style]="style()" [attr.aria-label]="navAriaLabel()">
             <ol [class]="cx('list')" [pBind]="ptm('list')">
                 @if (home() && home()?.visible !== false) {
                     <li [attr.id]="home().id" [class]="cn(cx('homeItem'), home().styleClass)" [ngStyle]="home().style" pTooltip [tooltipOptions]="home().tooltipOptions" [pBind]="ptm('homeItem')" [unstyled]="unstyled()">
@@ -226,6 +227,8 @@ import { BreadCrumbStyle } from './style/breadcrumbstyle';
     hostDirectives: [Bind]
 })
 export class Breadcrumb extends BaseComponent<BreadcrumbPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     protected readonly iconData = iconData;
 
     componentName = 'Breadcrumb';
@@ -262,11 +265,11 @@ export class Breadcrumb extends BaseComponent<BreadcrumbPassThrough> {
      */
     readonly homeAriaLabel = input<string | undefined>();
     /**
-     * Defines a string that labels the nav landmark for accessibility. Give each breadcrumb on a page a distinct label.
+     * Defines a string that labels the nav landmark for accessibility. Give each breadcrumb on a page a distinct label. Defaults to the `aria.breadcrumb` translation.
      * @defaultValue 'Breadcrumb'
      * @group Props
      */
-    readonly ariaLabel = input<string | undefined>('Breadcrumb');
+    readonly ariaLabel = input<string | undefined>();
     /**
      * Fired when an item is selected.
      * @param {BreadcrumbItemClickEvent} event - custom click event.
@@ -278,13 +281,18 @@ export class Breadcrumb extends BaseComponent<BreadcrumbPassThrough> {
 
     router = inject(Router);
 
+    /**
+     * Name of the nav landmark: the ariaLabel input, otherwise the aria.breadcrumb translation.
+     */
+    readonly navAriaLabel = computed(() => this.ariaLabel() ?? this.$translation().aria?.breadcrumb);
+
     get homeLinkAriaLabel(): string | undefined {
         if (this.homeAriaLabel()) {
             return this.homeAriaLabel();
         }
 
         // A visible label already names the link, so an aria-label would only override it.
-        return this.home()?.label ? undefined : this.config.getTranslation(TranslationKeys.ARIA)?.home;
+        return this.home()?.label ? undefined : this.$translation().aria?.home;
     }
 
     onClick(event: MouseEvent, item: MenuItem) {

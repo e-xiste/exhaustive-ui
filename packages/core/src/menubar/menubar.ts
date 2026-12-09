@@ -26,6 +26,7 @@ import { findLastIndex, findSingle, focus, getViewport, isEmpty, isNotEmpty, isP
 import { MenuItem, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BadgeModule } from '@exhaustive-ui/core/badge';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { iconData, SvgIcon } from '@exhaustive-ui/core/icon';
 import { AngleDownIcon, AngleRightIcon, BarsIcon } from '@exhaustive-ui/core/icons';
@@ -402,7 +403,7 @@ export class MenubarSub extends BaseComponent<MenubarPassThrough> {
                 [attr.aria-haspopup]="model()!.length > 0 ? true : false"
                 [attr.aria-expanded]="mobileActive()"
                 [attr.aria-controls]="_id()"
-                [attr.aria-label]="config.translation.aria.navigation"
+                [attr.aria-label]="$translation().aria?.navigation"
                 [class]="cx('button')"
                 [pBind]="ptm('button')"
                 (click)="menuButtonClick($event)"
@@ -459,6 +460,8 @@ export class MenubarSub extends BaseComponent<MenubarPassThrough> {
     hostDirectives: [Bind]
 })
 export class Menubar extends BaseComponent<MenubarPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     private menubarService = inject(MenubarService);
 
     componentName = 'Menubar';

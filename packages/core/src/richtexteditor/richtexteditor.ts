@@ -25,6 +25,7 @@ import { SharedModule } from '@exhaustive-ui/core/api';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { Fluid } from '@exhaustive-ui/core/fluid';
 import type {
     RichTextEditorFocusEvent,
@@ -79,9 +80,13 @@ export const RICHTEXTEDITOR_DEFAULT_LABELS: RichTextEditorLabels = {
     linkRemove: 'Remove link',
     linkCancel: 'Cancel',
     linkInvalid: 'Enter a valid URL, such as https://example.com',
+    boldGlyph: 'B',
+    italicGlyph: 'I',
+    underlineGlyph: 'U',
+    strikeGlyph: 'S',
     count: '{0} / {1}',
-    countNoLimit: '{0} characters',
-    limitReached: 'Limit of {0} characters reached'
+    countNoLimit: '{count, plural, one {# character} other {# characters}}',
+    limitReached: 'Limit of {count, plural, one {# character} other {# characters}} reached'
 };
 
 /**
@@ -103,11 +108,11 @@ const TOGGLES = new Set<string>(['bold', 'italic', 'underline', 'strike', 'code'
 
 const BUTTONS = new Set<string>([...TOGGLES, 'link', 'undo', 'redo', 'clear']);
 
-const GLYPHS: Partial<Record<ButtonName, string>> = {
-    bold: 'B',
-    italic: 'I',
-    underline: 'U',
-    strike: 'S'
+const GLYPHS: Partial<Record<ButtonName, keyof RichTextEditorLabels>> = {
+    bold: 'boldGlyph',
+    italic: 'italicGlyph',
+    underline: 'underlineGlyph',
+    strike: 'strikeGlyph'
 };
 
 const ICONS: Partial<Record<ButtonName, string>> = {
@@ -152,8 +157,6 @@ const SHORTCUTS: Partial<Record<ButtonName, string>> = {
 };
 
 const ALIGNMENTS: Partial<Record<ButtonName, string>> = { alignLeft: 'left', alignCenter: 'center', alignRight: 'right', alignJustify: 'justify' };
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.replace(`{${index}}`, String(value)), text);
 
 /**
  * Turns the text typed in the link panel into a safe href, or null when it is not a valid link.
@@ -403,10 +406,15 @@ export class RichTextEditor extends BaseEditableHolder<RichTextEditorPassThrough
      */
     readonly size = input<'small' | 'large' | undefined>();
     /**
-     * Texts of the component, merged with the English defaults.
+     * Texts of the component, merged with the `richTextEditor` section of the translation and the English defaults.
      * @group Props
      */
     readonly labels = input<Partial<RichTextEditorLabels> | undefined>();
+    /**
+     * Locale of the plural rules and numbers of the character count, such as `fr`. Defaults to the locale of `provideExhaustive`, then to `LOCALE_ID`.
+     * @group Props
+     */
+    readonly locale = input<string | undefined>();
     /**
      * Identifier of the editable element.
      * @group Props
@@ -522,7 +530,12 @@ export class RichTextEditor extends BaseEditableHolder<RichTextEditorPassThrough
 
     readonly controlsDisabled = computed(() => this.$disabled() || this.readonly());
 
-    readonly mergedLabels = computed<RichTextEditorLabels>(() => ({ ...RICHTEXTEDITOR_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /**
+     * Texts of the component: the labels input, then the `richTextEditor` section of the translation, then English.
+     */
+    readonly mergedLabels = injectLabels<RichTextEditorLabels>('richTextEditor', RICHTEXTEDITOR_DEFAULT_LABELS, this.labels);
+
+    readonly $locale = injectLocale(this.locale);
 
     readonly toolbarEntries = computed<ToolbarEntry[]>(() => {
         const items = this.toolbar() ?? RICHTEXTEDITOR_DEFAULT_TOOLBAR;
@@ -568,7 +581,8 @@ export class RichTextEditor extends BaseEditableHolder<RichTextEditorPassThrough
 
     readonly countText = computed(() => {
         const max = this.maxLength();
-        return max ? format(this.labelOf('count'), this.characters(), max) : format(this.labelOf('countNoLimit'), this.characters());
+        const count = this.characters();
+        return max ? this.message('count', { 0: count, 1: max, count, max }) : this.message('countNoLimit', { 0: count, count });
     });
 
     readonly dataP = computed(() =>
@@ -752,7 +766,13 @@ export class RichTextEditor extends BaseEditableHolder<RichTextEditorPassThrough
     }
 
     glyphOf(name: ButtonName): string | undefined {
-        return GLYPHS[name];
+        const key = GLYPHS[name];
+        return key ? this.labelOf(key) : undefined;
+    }
+
+    /** A text of the labels with its placeholders filled, plurals chosen for the locale. */
+    message(key: keyof RichTextEditorLabels, params: Record<string, unknown>): string {
+        return formatMessage(this.labelOf(key), params, this.$locale());
     }
 
     iconOf(name: ButtonName): string | undefined {
@@ -1230,7 +1250,7 @@ export class RichTextEditor extends BaseEditableHolder<RichTextEditorPassThrough
     limitReached(limit: number) {
         if (!this.limitAnnounced) {
             this.limitAnnounced = true;
-            this.announce(format(this.labelOf('limitReached'), limit));
+            this.announce(this.message('limitReached', { 0: limit, count: limit }));
         }
     }
 }

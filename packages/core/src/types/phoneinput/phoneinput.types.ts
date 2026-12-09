@@ -260,6 +260,8 @@ export interface PhoneInputLibphonenumberOptions {
 export interface PhoneInputLabels {
     /** First part of the accessible name of the country Select, followed by the selected country and its dial code. */
     countryLabel: string;
+    /** Accessible name of the country Select once a country is selected; `{0}` is countryLabel, `{1}` the name of the country, `{2}` its dial code. */
+    countryValue: string;
     /** Accessible name of the search field of the country list. */
     searchLabel: string;
     /** Shown when the search matches no country. */

@@ -23,8 +23,9 @@ import {
 } from '@angular/core';
 import { MotionEvent, MotionOptions } from '@exhaustive-ui/motion';
 import { addStyle, appendChild, getOuterHeight, getOuterWidth, getViewport, removeClass, setAttribute, uuid } from '@exhaustive-ui/utils';
-import { OverlayService, PrimeTemplate, SharedModule, TranslationKeys } from '@exhaustive-ui/core/api';
+import { OverlayService, PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { injectTranslation } from '@exhaustive-ui/core/config';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { Button, ButtonProps } from '@exhaustive-ui/core/button';
 import { blockBodyScroll, DomHandler, unblockBodyScroll } from '@exhaustive-ui/core/dom';
@@ -193,6 +194,8 @@ const DIALOG_INSTANCE = new InjectionToken<Dialog>('DIALOG_INSTANCE');
     hostDirectives: [Bind]
 })
 export class Dialog extends BaseComponent<DialogPassThrough> {
+    protected readonly $translation = injectTranslation();
+
     componentName = 'Dialog';
 
     protected readonly iconData = iconData;
@@ -659,15 +662,15 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
     private previouslyFocusedElement: HTMLElement | null = null;
 
     get maximizeLabel(): string {
-        return this.config.getTranslation(TranslationKeys.ARIA)['maximizeLabel'];
+        return this.$translation().aria?.maximizeLabel ?? '';
     }
 
     get minimizeLabel(): string {
-        return this.config.getTranslation(TranslationKeys.ARIA)['minimizeLabel'];
+        return this.$translation().aria?.minimizeLabel ?? '';
     }
 
     get closeLabel(): string {
-        return this.config.getTranslation(TranslationKeys.ARIA)['close'];
+        return this.$translation().aria?.close ?? '';
     }
     zone: NgZone = inject(NgZone);
 

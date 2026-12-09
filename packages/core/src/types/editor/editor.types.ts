@@ -2,6 +2,109 @@ import { TemplateRef } from '@angular/core';
 import { PassThrough, PassThroughOption } from '@exhaustive-ui/core/api';
 
 /**
+ * Texts of the default toolbar of Editor. Every key is optional in the `labels` input and in the `editor` section of the translation, and merged with the English defaults.
+ * @group Interface
+ */
+export interface EditorLabels {
+    /**
+     * Name of the bold button.
+     */
+    bold: string;
+    /**
+     * Name of the italic button.
+     */
+    italic: string;
+    /**
+     * Name of the underline button.
+     */
+    underline: string;
+    /**
+     * Name of the heading picker.
+     */
+    heading: string;
+    /**
+     * Name of the font picker.
+     */
+    font: string;
+    /**
+     * Name of the text color picker.
+     */
+    textColor: string;
+    /**
+     * Name of the background color picker.
+     */
+    backgroundColor: string;
+    /**
+     * Name of the alignment picker.
+     */
+    textAlign: string;
+    /**
+     * Name of the ordered list button.
+     */
+    orderedList: string;
+    /**
+     * Name of the unordered list button.
+     */
+    unorderedList: string;
+    /**
+     * Name of the link button.
+     */
+    insertLink: string;
+    /**
+     * Name of the image button.
+     */
+    insertImage: string;
+    /**
+     * Name of the code block button.
+     */
+    insertCodeBlock: string;
+    /**
+     * Name of the button that removes the formatting.
+     */
+    removeStyles: string;
+    /**
+     * Option of the heading picker for a heading of level 1.
+     */
+    heading1: string;
+    /**
+     * Option of the heading picker for a heading of level 2.
+     */
+    heading2: string;
+    /**
+     * Option of the heading picker for a normal paragraph.
+     */
+    normal: string;
+    /**
+     * Option of the font picker for the sans serif font.
+     */
+    sansSerif: string;
+    /**
+     * Option of the font picker for the serif font.
+     */
+    serif: string;
+    /**
+     * Option of the font picker for the monospace font.
+     */
+    monospace: string;
+    /**
+     * Name of the left alignment option.
+     */
+    alignLeft: string;
+    /**
+     * Name of the center alignment option.
+     */
+    alignCenter: string;
+    /**
+     * Name of the right alignment option.
+     */
+    alignRight: string;
+    /**
+     * Name of the justify alignment option.
+     */
+    alignJustify: string;
+}
+
+/**
  * Custom passthrough(pt) options.
  * @template I Type of instance.
  *

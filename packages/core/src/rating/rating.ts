@@ -5,6 +5,7 @@ import { focus, getFirstFocusableElement, uuid } from '@exhaustive-ui/utils';
 import { PrimeTemplate, SharedModule } from '@exhaustive-ui/core/api';
 import { AutoFocus } from '@exhaustive-ui/core/autofocus';
 import { PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { BaseEditableHolder } from '@exhaustive-ui/core/baseeditableholder';
 import { Bind } from '@exhaustive-ui/core/bind';
 import { BindModule } from '@exhaustive-ui/core/bind';
@@ -96,6 +97,10 @@ export const RATING_VALUE_ACCESSOR: any = {
     hostDirectives: [Bind]
 })
 export class Rating extends BaseEditableHolder<RatingPassThrough> {
+    protected readonly $translation = injectTranslation();
+
+    protected readonly $locale = injectLocale();
+
     componentName = 'Rating';
 
     protected readonly iconData = iconData;
@@ -274,8 +279,12 @@ export class Rating extends BaseEditableHolder<RatingPassThrough> {
         });
     }
 
-    starAriaLabel(value) {
-        return value === 1 ? this.config.translation.aria?.star : this.config.translation.aria?.stars?.replace(/{star}/g, value);
+    /**
+     * Name of a star: the aria.star translation for 1, otherwise the aria.stars translation, where `{star}`, `{0}` and `{count}` are the number of stars (ICU plurals supported).
+     */
+    starAriaLabel(value: number) {
+        const aria = this.$translation().aria;
+        return value === 1 ? aria?.star : formatMessage(aria?.stars, { star: value, 0: value, count: value }, this.$locale());
     }
 
     /**

@@ -23,6 +23,7 @@ import {
 } from '@angular/core';
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { formatMessage, injectLabels, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { BarsIcon, ChevronDownIcon, ChevronRightIcon, PlusIcon } from '@exhaustive-ui/core/icons';
 import type {
@@ -52,7 +53,7 @@ export const KANBAN_DEFAULT_LABELS: KanbanLabels = {
     moved: 'Moved to {0}, position {1} of {2}',
     dropped: 'Dropped {0} in {1}, position {2} of {3}',
     cancelled: 'Cancelled, {0} returned to {1}, position {2} of {3}',
-    limitReached: '{0} is full, {1} of {2} cards',
+    limitReached: '{column} is full, {count} of {limit, plural, one {# card} other {# cards}}',
     dropRefused: '{0} can not be moved to {1}',
     columnPickedUp: 'Picked up column {0}, position {1} of {2}',
     columnMoved: 'Column moved to position {0} of {1}',
@@ -64,12 +65,11 @@ export const KANBAN_DEFAULT_LABELS: KanbanLabels = {
     expand: 'Expand {0}',
     moveColumn: 'Move column {0}',
     empty: 'No cards',
-    count: '{0} cards',
-    countLimit: '{0} of {1} cards',
-    overLimit: 'over the limit'
+    count: '{count, plural, one {# card} other {# cards}}',
+    countLimit: '{count} of {limit, plural, one {# card} other {# cards}}',
+    overLimit: 'over the limit',
+    cardRoleDescription: 'draggable card'
 };
-
-const format = (text: string, ...values: (string | number)[]) => values.reduce<string>((acc, value, index) => acc.replace(`{${index}}`, String(value)), text);
 
 type CardGrab = { kind: 'card'; key: any; item: any; originColumnId: string; originIndex: number };
 type ColumnGrab = { kind: 'column'; columnId: string; originIndex: number };
@@ -194,7 +194,7 @@ type ColumnGrab = { kind: 'column'; columnId: string; originIndex: number };
                                         role="button"
                                         [attr.id]="cardDomId(item)"
                                         [attr.tabindex]="0"
-                                        [attr.aria-roledescription]="'draggable card'"
+                                        [attr.aria-roledescription]="labelOf('cardRoleDescription')"
                                         [attr.aria-describedby]="isColumnDisabled(column) ? undefined : uid + '_card_instructions'"
                                         [attr.aria-pressed]="isCardGrabbed(item) ? 'true' : 'false'"
                                         [attr.aria-disabled]="isColumnDisabled(column) || undefined"
@@ -362,7 +362,7 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
      */
     readonly dragStartDelay = input<DragStartDelay>({ touch: 250, mouse: 0 });
     /**
-     * Texts of the component, merged with the English defaults.
+     * Texts of the component. They win over the `kanban` section of the translation; missing keys keep the translated or default text.
      * @group Props
      */
     readonly labels = input<Partial<KanbanLabels> | undefined>();
@@ -465,9 +465,16 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
 
     readonly uid = uuid('pn_id_');
 
-    readonly format = format;
+    /** Locale of the plural forms of the texts: the locale of the configuration, then `LOCALE_ID`. */
+    private readonly textLocale = injectLocale();
 
-    readonly mergedLabels = computed<KanbanLabels>(() => ({ ...KANBAN_DEFAULT_LABELS, ...(this.labels() ?? {}) }));
+    /** Fills the `{0}`, `{1}`... placeholders of a text with the values. */
+    readonly format = (text: string, ...values: (string | number)[]): string => formatMessage(text, values, this.textLocale());
+
+    /**
+     * The texts in use: the `labels` input, then the `kanban` section of the translation, then the English defaults.
+     */
+    readonly mergedLabels = injectLabels<KanbanLabels>('kanban', KANBAN_DEFAULT_LABELS, this.labels);
 
     readonly canReorderColumns = computed(() => this.reorderColumns() && !this.disabled());
 
@@ -560,9 +567,9 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
     countText(column: KanbanColumn<T>): string {
         const count = column.items.length;
         if (column.limit == null) {
-            return format(this.labelOf('count'), count);
+            return formatMessage(this.labelOf('count'), { 0: count, count }, this.textLocale());
         }
-        const text = format(this.labelOf('countLimit'), count, column.limit);
+        const text = formatMessage(this.labelOf('countLimit'), { 0: count, 1: column.limit, count, limit: column.limit }, this.textLocale());
         return count > column.limit ? `${text}, ${this.labelOf('overLimit')}` : text;
     }
 
@@ -630,9 +637,9 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
         const to = this.view().find((column) => column.id === toId);
         if (!to) return '';
         if (reason === 'limit') {
-            return format(this.labelOf('limitReached'), to.title, to.items.length, to.limit!);
+            return formatMessage(this.labelOf('limitReached'), { 0: to.title, 1: to.items.length, 2: to.limit!, column: to.title, count: to.items.length, limit: to.limit! }, this.textLocale());
         }
-        return format(this.labelOf('dropRefused'), this.labelOfItem(item), to.title);
+        return this.format(this.labelOf('dropRefused'), this.labelOfItem(item), to.title);
     }
 
     /******************** Pointer ********************/
@@ -683,7 +690,7 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
         const next = this.moveCard(this.columns() ?? [], fromId, event.previousIndex, toId, event.currentIndex);
         this.commitCardMove(event.item.data, fromId, event.previousIndex, next);
         const to = next.find((column) => column.id === toId)!;
-        this.announce(format(this.labelOf('dropped'), this.labelOfItem(event.item.data), to.title, event.currentIndex + 1, to.items.length));
+        this.announce(this.format(this.labelOf('dropped'), this.labelOfItem(event.item.data), to.title, event.currentIndex + 1, to.items.length));
     }
 
     onColumnDrop(event: CdkDragDrop<unknown, unknown, string>) {
@@ -753,7 +760,7 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
                     return;
                 }
                 this.grab.set({ kind: 'card', key: this.keyOf(item), item, originColumnId: column.id, originIndex: index });
-                this.announce(format(this.labelOf('pickedUp'), this.labelOfItem(item), index + 1, column.items.length, column.title));
+                this.announce(this.format(this.labelOf('pickedUp'), this.labelOfItem(item), index + 1, column.items.length, column.title));
                 break;
             case 'ArrowUp':
             case 'ArrowDown':
@@ -806,14 +813,14 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
                 this.view.set(this.moveColumn(columns, index, target));
                 this.focusAfterRender(this.columnDomId(column) + '_handle');
             }
-            this.announce(format(this.labelOf('columnMoved'), target + 1, columns.length));
+            this.announce(this.format(this.labelOf('columnMoved'), target + 1, columns.length));
             return;
         }
 
         if (!grab && (event.key === ' ' || event.key === 'Enter')) {
             event.preventDefault();
             this.grab.set({ kind: 'column', columnId: column.id, originIndex: index });
-            this.announce(format(this.labelOf('columnPickedUp'), column.title, index + 1, columns.length));
+            this.announce(this.format(this.labelOf('columnPickedUp'), column.title, index + 1, columns.length));
         }
     }
 
@@ -881,7 +888,7 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
             this.view.set(this.moveCard(this.view(), column.id, index, column.id, target));
             this.focusAfterRender(this.cardDomId(item));
         }
-        this.announce(format(this.labelOf('moved'), column.title, target + 1, count));
+        this.announce(this.format(this.labelOf('moved'), column.title, target + 1, count));
     }
 
     private moveGrabbedAcross(item: T, column: KanbanColumn<T>, index: number, step: number) {
@@ -905,7 +912,7 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
         const next = this.moveCard(columns, column.id, index, target.id, toIndex);
         this.view.set(next);
         this.focusAfterRender(this.cardDomId(item));
-        this.announce(format(this.labelOf('moved'), target.title, toIndex + 1, target.items.length + 1));
+        this.announce(this.format(this.labelOf('moved'), target.title, toIndex + 1, target.items.length + 1));
     }
 
     /**
@@ -941,7 +948,7 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
         if (moved) {
             this.commitCardMove(grab.item, grab.originColumnId, grab.originIndex, next);
         }
-        this.announce(format(this.labelOf('dropped'), this.labelOfItem(grab.item), to.title, position.index + 1, to.items.length));
+        this.announce(this.format(this.labelOf('dropped'), this.labelOfItem(grab.item), to.title, position.index + 1, to.items.length));
     }
 
     private dropGrabbedColumn() {
@@ -952,7 +959,7 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
         if (index !== grab.originIndex) {
             this.commitColumnMove(grab.columnId, grab.originIndex, next);
         }
-        this.announce(format(this.labelOf('columnDropped'), next[index].title, index + 1, next.length));
+        this.announce(this.format(this.labelOf('columnDropped'), next[index].title, index + 1, next.length));
     }
 
     private cancelGrab(announce: boolean, refocus = true) {
@@ -969,7 +976,7 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
                 this.focusAfterRender(this.cardDomId(grab.item));
             }
             if (announce && column) {
-                this.announce(format(this.labelOf('cancelled'), this.labelOfItem(grab.item), column.title, grab.originIndex + 1, column.items.length));
+                this.announce(this.format(this.labelOf('cancelled'), this.labelOfItem(grab.item), column.title, grab.originIndex + 1, column.items.length));
             }
         } else {
             const column = columns[grab.originIndex];
@@ -978,7 +985,7 @@ export class Kanban<T = any> extends BaseComponent<KanbanPassThrough> {
                 this.focusAfterRender(this.columnDomId(column) + '_handle');
             }
             if (announce && column) {
-                this.announce(format(this.labelOf('columnCancelled'), column.title, grab.originIndex + 1, columns.length));
+                this.announce(this.format(this.labelOf('columnCancelled'), column.title, grab.originIndex + 1, columns.length));
             }
         }
     }

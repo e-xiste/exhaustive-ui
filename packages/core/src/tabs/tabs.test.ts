@@ -1,9 +1,9 @@
 import { Theme } from '@exhaustive-ui/styled';
 import { Base } from '@exhaustive-ui/core/base';
-import { ChangeDetectionStrategy, Component, DebugElement, Input, provideZonelessChangeDetection, signal, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DebugElement, Input, provideZonelessChangeDetection, signal, ViewEncapsulation, computed } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { Tooltip } from '@exhaustive-ui/core/tooltip';
 import { TabList } from './tablist';
 import { Tabs } from './tabs';
@@ -1655,5 +1655,40 @@ describe('Tab aria-controls', () => {
         fixture.detectChanges();
         await fixture.whenStable();
         expect(tabs[0].nativeElement.hasAttribute('aria-controls')).toBe(false);
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [TabsModule],
+    template: `
+        <p-tabs value="0" scrollable>
+            <p-tablist>
+                <p-tab value="0">Header</p-tab>
+            </p-tablist>
+        </p-tabs>
+    `
+})
+class TestTranslatedTabsComponent {}
+
+describe('TabList translation', () => {
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TestTranslatedTabsComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should update the scroll button labels when the translation changes after render', async () => {
+        const fixture = TestBed.createComponent(TestTranslatedTabsComponent);
+        await fixture.whenStable();
+        const tabList: TabList = fixture.debugElement.query(By.directive(TabList)).componentInstance;
+        const labels = computed(() => [tabList.prevButtonAriaLabel, tabList.nextButtonAriaLabel]);
+        expect(labels()).toEqual(['Previous', 'Next']);
+
+        TestBed.inject(Exhaustive).setTranslation({ aria: { previous: 'Précédent', next: 'Suivant' } });
+
+        expect(labels()).toEqual(['Précédent', 'Suivant']);
     });
 });
