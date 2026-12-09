@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -16,7 +17,7 @@ import { Component } from '@angular/core';
                 keyboard removes the focused chip. A polite live region announces the chips added and removed, duplicates, rejected values and the <i>max</i> limit.
             </p>
             <p>
-                All these texts can be replaced, or translated, with the <i>labels</i> input, or for the whole application with the <i>inputChips</i> section of the translation, such as
+                All these texts can be replaced, or translated, with the <i>labels</i> input, or for the whole application with the <i>inputChips</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, such as
                 <i>provideExhaustive(&#123; translation: &#123; inputChips: &#123; listLabel: 'Valeurs' &#125; &#125; &#125;)</i>. The messages with a number are ICU plural messages, such as
                 <i>&#123;count, plural, one &#123;# value added&#125; other &#123;# values added&#125;&#125;</i>.
             </p>

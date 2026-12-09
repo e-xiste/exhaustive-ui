@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -17,8 +18,8 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 A polite live region next to the host announces "Loading more items" when a page is asked for, then "10 items loaded" when the new items are in the list, and "End of the list" when <i>hasMore</i> becomes false. The texts are replaced
-                through <i>labels</i>, or for the whole application with the <i>infiniteScroll</i> section of the translation given to <i>provideExhaustive</i>. <i>{{ '{' }}count{{ '}' }}</i> stands for the number of new items, in an ICU plural
-                message such as <i>{{ '{' }}count, plural, one {{ '{' }}# item loaded{{ '}' }} other {{ '{' }}# items loaded{{ '}' }}{{ '}' }}</i
+                through <i>labels</i>, or for the whole application with the <i>infiniteScroll</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a> given to <i>provideExhaustive</i>.
+                <i>{{ '{' }}count{{ '}' }}</i> stands for the number of new items, in an ICU plural message such as <i>{{ '{' }}count, plural, one {{ '{' }}# item loaded{{ '}' }} other {{ '{' }}# items loaded{{ '}' }}{{ '}' }}</i
                 >, and <i>announce</i> turns the announcements off when the application makes its own.
             </p>
         </app-docsectiontext>

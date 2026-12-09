@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -17,7 +18,7 @@ import { Component } from '@angular/core';
             </p>
             <p>
                 A polite live region announces the result of every key: "Crop area at 25% from the left and 40% from the top", "Zoom 150%", "Rotation 90 degrees" or "Crop area 640 by 480 pixels". The loading message is a status, and the error message
-                an alert. Every text can be translated with <i>labels</i>, or for the whole application with the <i>imageCropper</i> section of the translation, such as
+                an alert. Every text can be translated with <i>labels</i>, or for the whole application with the <i>imageCropper</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, such as
                 <i>provideExhaustive(&#123; translation: &#123; imageCropper: &#123; empty: 'Aucune image' &#125; &#125; &#125;)</i>; the rotation and size messages are ICU plurals. The arrow keys and the coordinates are physical directions, also in
                 right-to-left layouts, since the image itself is not mirrored. Zoom and rotation changes made with the keyboard or the methods are animated, except when the user prefers reduced motion.
             </p>

@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -25,8 +26,8 @@ import { Component } from '@angular/core';
                 work as usual, and the keys pressed in them never move the tile. The tiles glide to their new place unless the user prefers reduced motion.
             </p>
             <p>
-                The texts can also be set for the whole application in the <i>dashboardGrid</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
-                <i>provideExhaustive(&#123; translation: &#123; dashboardGrid: &#123; removed: '&#123;label&#125; retirée' &#125; &#125; &#125;)</i>. The texts with a number are ICU messages that choose the plural form of the locale, such as
+                The texts can also be set for the whole application in the <i>dashboardGrid</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, which follows <i>setTranslation</i> while <i>labels</i> still
+                wins: <i>provideExhaustive(&#123; translation: &#123; dashboardGrid: &#123; removed: '&#123;label&#125; retirée' &#125; &#125; &#125;)</i>. The texts with a number are ICU messages that choose the plural form of the locale, such as
                 <i>&#123;width, plural, one &#123;# colonne&#125; other &#123;# colonnes&#125;&#125;</i>.
             </p>
         </app-docsectiontext>

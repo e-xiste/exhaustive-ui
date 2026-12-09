@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -21,7 +22,7 @@ import { Component } from '@angular/core';
             </p>
             <p>The bars stay black on white in dark mode, the contrast scanners need; the error state follows the color scheme.</p>
             <p>
-                The texts can also be set for the whole application in the <i>barcode</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                The texts can also be set for the whole application in the <i>barcode</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, which follows <i>setTranslation</i> while <i>labels</i> still wins:
                 <i>provideExhaustive(&#123; translation: &#123; barcode: &#123; barcode: 'Code-barres' &#125; &#125; &#125;)</i>.
             </p>
         </app-docsectiontext>

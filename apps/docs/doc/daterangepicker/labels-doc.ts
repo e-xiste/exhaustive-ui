@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DateRangePickerModule, type DateRangePickerLabels } from '@exhaustive-ui/core/daterangepicker';
 import { AppCode } from '@/components/doc/app.code';
@@ -7,7 +8,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 @Component({
     selector: 'labels-doc',
     standalone: true,
-    imports: [FormsModule, DateRangePickerModule, AppCode, AppDocSectionText],
+    imports: [FormsModule, DateRangePickerModule, AppCode, AppDocSectionText, RouterLink],
     template: `
         <app-docsectiontext>
             <p>
@@ -15,7 +16,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 week come from the locale of the configuration, set with <i>setTranslation</i>; <i>dateFormat</i>, <i>firstDayOfWeek</i> and <i>rangeSeparator</i> override them for one component.
             </p>
             <p>
-                To translate every DateRangePicker of the application, set the <i>dateRangePicker</i> section of the translation, such as
+                To translate every DateRangePicker of the application, set the <i>dateRangePicker</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, such as
                 <i>provideExhaustive({{ '{' }} translation: {{ '{' }} dateRangePicker: {{ '{' }} presetsLabel: 'Périodes', custom: 'Personnalisée' {{ '}' }} {{ '}' }} {{ '}' }})</i>: the <i>labels</i> input wins over it, and it wins over the
                 <i>datePresets</i> section shared with DatePicker. A later <i>setTranslation</i> updates the texts at once.
             </p>

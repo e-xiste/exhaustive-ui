@@ -10,27 +10,23 @@ import { Component } from '@angular/core';
     template: `
         <app-docsectiontext>
             <p>
-                The ExhaustiveUI components natively support Right-to-Left (RTL) text direction through a modern CSS implementation utilizing FlexBox and classes like <i>*-inline-start</i> and <i>*-block-end</i>. Consequently, no JavaScript
-                configuration is necessary; setting the document's text direction to RTL is sufficient to enable this feature.
+                Components follow the direction of the page. For Arabic, Hebrew, Persian or Urdu, set <i>dir="rtl"</i> on the <i>html</i> element, or on any container to render only a part of the page right-to-left. There is nothing to configure in
+                ExhaustiveUI: components read the direction from the computed style, so changing <i>dir</i> at runtime takes effect at once. The CSS <i>direction</i> property works the same way, but the <i>dir</i> attribute is preferred, as it also
+                tells the browser and assistive technologies how to read the text.
             </p>
-            <p>The RTL setting can either be set using the <i>dir</i> attribute or with the <i>direction</i> style property.</p>
+            <app-code [code]="markupCode" [hideToggleCode]="true"></app-code>
+            <app-code [code]="cssCode" [hideToggleCode]="true"></app-code>
         </app-docsectiontext>
-
-        <div class="doc-section-description font-bold mb-4">With Markup</div>
-        <app-code [code]="markupCode" [hideToggleCode]="true"></app-code>
-
-        <div class="doc-section-description my-4 font-bold">With CSS</div>
-        <app-code [code]="cssCode" [hideToggleCode]="true"></app-code>
     `
 })
 export class ConfigurationDoc {
     markupCode: Code = {
-        html: `<html dir="rtl">`
+        html: `<html lang="ar" dir="rtl">`
     };
 
     cssCode: Code = {
         scss: `html {
-    direction: rtl
+    direction: rtl;
 }`
     };
 }

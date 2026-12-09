@@ -2,12 +2,13 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MapMarker, MapModule } from '@exhaustive-ui/core/map';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText, MapModule],
+    imports: [AppCode, AppDocSectionText, MapModule, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>List of Places</h3>
@@ -25,8 +26,8 @@ import { MapMarker, MapModule } from '@exhaustive-ui/core/map';
             </p>
             <p>
                 Every text comes from the <i>labels</i> input: the map name and role description, the instructions, the zoom buttons, the close button, the zoom announcement, the scroll hint, the loading and error messages, and the list texts. To
-                translate every map of the application, set the <i>map</i> section of the translation, such as <i>provideExhaustive({{ '{' }} translation: {{ '{' }} map: {{ '{' }} map: 'Carte', zoomIn: 'Zoomer' {{ '}' }} {{ '}' }} {{ '}' }})</i>; the
-                <i>labels</i> input wins over it, and it wins over the flat aria texts.
+                translate every map of the application, set the <i>map</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, such as
+                <i>provideExhaustive({{ '{' }} translation: {{ '{' }} map: {{ '{' }} map: 'Carte', zoomIn: 'Zoomer' {{ '}' }} {{ '}' }} {{ '}' }})</i>; the <i>labels</i> input wins over it, and it wins over the flat aria texts.
             </p>
         </app-docsectiontext>
 

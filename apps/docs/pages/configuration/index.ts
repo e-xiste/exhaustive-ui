@@ -4,13 +4,9 @@ import { FilterLocaleDoc } from '@/doc/configuration/filterlocale-doc';
 import { FilterModeDoc } from '@/doc/configuration/filtermode-doc';
 import { InputVariantDoc } from '@/doc/configuration/inputvariant-doc';
 import { ApiDoc } from '@/doc/configuration/locale/apidoc';
-import { CoverageDoc } from '@/doc/configuration/locale/coveragedoc';
-import { RepositoryDoc } from '@/doc/configuration/locale/repositorydoc';
-import { RuntimeDoc } from '@/doc/configuration/locale/runtimedoc';
 import { TranslationDoc } from '@/doc/configuration/locale/translationdoc';
 import { ProviderDoc } from '@/doc/configuration/provider-doc';
 import { RippleDoc } from '@/doc/configuration/ripple-doc';
-import { RtlDoc } from '@/doc/configuration/rtl-doc';
 import { OverlayAppendToDoc } from '@/doc/configuration/overlayappendto-doc';
 import { ThemeDoc } from '@/doc/configuration/theme-doc';
 import { ZIndexDoc } from '@/doc/configuration/zindex-doc';
@@ -82,11 +78,6 @@ export class ConfigurationDemo {
             component: FilterLocaleDoc
         },
         {
-            id: 'rtl',
-            label: 'Right-to-left',
-            component: RtlDoc
-        },
-        {
             id: 'locale',
             label: 'Locale',
             children: [
@@ -94,21 +85,6 @@ export class ConfigurationDemo {
                     id: 'translation',
                     label: 'Translation',
                     component: TranslationDoc
-                },
-                {
-                    id: 'Runtime',
-                    label: 'Runtime',
-                    component: RuntimeDoc
-                },
-                {
-                    id: 'repository',
-                    label: 'Repository',
-                    component: RepositoryDoc
-                },
-                {
-                    id: 'coverage',
-                    label: 'Coverage',
-                    component: CoverageDoc
                 },
                 {
                     id: 'api',

@@ -131,7 +131,7 @@ function registerTools(server: McpServer, ctx: ToolContext): void {
         'get_guide',
         {
             title: 'Get guide docs',
-            description: 'Read an ExhaustiveUI guide (installation, configuration, theming, Tailwind, icons, pass through, accessibility, migration...).',
+            description: 'Read an ExhaustiveUI guide (installation, configuration, theming, Tailwind, icons, pass through, accessibility, internationalization, migration...).',
             inputSchema: getGuideInput,
             annotations: readOnly
         },

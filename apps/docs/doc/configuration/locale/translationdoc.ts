@@ -1,41 +1,35 @@
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
 
 @Component({
     selector: 'translation-doc',
     standalone: true,
-    imports: [AppDocSectionText, AppCode],
+    imports: [AppDocSectionText, AppCode, RouterLink],
     template: `
         <app-docsectiontext>
-            <p>A translation is specified using the translation property during initialization.</p>
+            <p>
+                The <i>translation</i> property sets the texts of the components, merged into the English defaults, and <i>locale</i> the locale of numbers, dates, plurals and sorting. The <i>&#64;exhaustive-ui/locale</i> package has the translations
+                of 62 languages.
+            </p>
             <app-code [code]="code" [hideToggleCode]="true"></app-code>
             <p>
-                The names of the keyboard keys written in shortcut hints, such as <i>Ctrl+K</i> in CommandPalette or InlineAIAssist, are shared by every component in the <i>keyNames</i> group: <i>ctrl</i>, <i>alt</i>, <i>shift</i>, <i>meta</i>,
-                <i>enter</i>, <i>escape</i>, <i>backspace</i>, <i>delete</i>, <i>tab</i>, <i>space</i>, <i>home</i>, <i>end</i>, <i>pageUp</i>, <i>pageDown</i> and the four arrows. On Apple devices the modifiers are written as the symbols ⌘ ⌃ ⌥ ⇧,
-                which are not translated.
+                The <a [routerLink]="'/guides/i18n'">Internationalization guide</a> covers the rest: changing the language at runtime, the texts of each component, plurals, dates and time zones, numbers and sorting, right-to-left languages and the
+                review status of each language.
             </p>
-            <app-code [code]="keyNamesCode" [hideToggleCode]="true"></app-code>
         </app-docsectiontext>
     `
 })
 export class TranslationDoc {
     code: Code = {
-        typescript: `provideExhaustive({
-    translation: {
-        accept: 'Aceptar',
-        reject: 'Rechazar',
-        //translations
-    }
-})`
-    };
+        typescript: `import { provideExhaustive } from '@exhaustive-ui/core/config';
+import { fr } from '@exhaustive-ui/locale/js/fr.js';
 
-    keyNamesCode: Code = {
-        typescript: `provideExhaustive({
-    translation: {
-        keyNames: { ctrl: 'Strg', shift: 'Umschalt', space: 'Leertaste', escape: 'Esc' }
-    }
+provideExhaustive({
+    translation: fr,
+    locale: 'fr-FR'
 })`
     };
 }

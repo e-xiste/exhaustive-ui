@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -21,8 +22,8 @@ import { Component } from '@angular/core';
             </p>
             <p>The lines, bars and markers keep a 3:1 contrast with the background in the light and dark color schemes. Colors are never the only cue: negative bars are also below the zero line, losses below the middle.</p>
             <p>
-                The texts can also be set for the whole application in the <i>sparkline</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
-                <i>provideExhaustive(&#123; translation: &#123; sparkline: &#123; last: 'dernière &#123;last&#125;' &#125; &#125; &#125;)</i>. The texts with a number are ICU messages that choose the plural form of the locale, such as
+                The texts can also be set for the whole application in the <i>sparkline</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, which follows <i>setTranslation</i> while <i>labels</i> still
+                wins: <i>provideExhaustive(&#123; translation: &#123; sparkline: &#123; last: 'dernière &#123;last&#125;' &#125; &#125; &#125;)</i>. The texts with a number are ICU messages that choose the plural form of the locale, such as
                 <i>&#123;count, plural, one &#123;# valeur&#125; other &#123;# valeurs&#125;&#125;</i>.
             </p>
         </app-docsectiontext>

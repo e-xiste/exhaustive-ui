@@ -15,8 +15,8 @@ import { RouterModule } from '@angular/router';
                 <a href="https://github.com/slab/quill/issues/1031">dropdowns</a> in the toolbar that may be overcome with a custom toolbar.
             </p>
             <p>
-                The buttons, dropdowns and options of the default toolbar take their texts from the <i>labels</i> input, then from the <i>editor</i> section of the <a routerLink="/configuration" fragment="locale">translation</a>, which follows
-                <i>setTranslation</i>, with the keys of <i>EditorLabels</i>: <i>bold</i>, <i>heading</i>, <i>heading1</i>, <i>normal</i>, <i>sansSerif</i>, <i>alignCenter</i> and so on. The older keys of the <i>aria</i> property, such as
+                The buttons, dropdowns and options of the default toolbar take their texts from the <i>labels</i> input, then from the <i>editor</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, which
+                follows <i>setTranslation</i>, with the keys of <i>EditorLabels</i>: <i>bold</i>, <i>heading</i>, <i>heading1</i>, <i>normal</i>, <i>sansSerif</i>, <i>alignCenter</i> and so on. The older keys of the <i>aria</i> property, such as
                 <i>aria.bold</i>, still apply where the section leaves a text unset. In a custom toolbar, an <i>aria-label</i> on a <i>select</i> names the dropdown button that Quill draws in its place.
             </p>
         </app-docsectiontext>

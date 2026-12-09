@@ -183,6 +183,12 @@ const GUIDE_PAGES = [
         description: 'Built-in CSS animations for ExhaustiveUI components.'
     },
     {
+        route: 'guides/i18n',
+        docPath: 'guides/i18n',
+        title: 'Internationalization',
+        description: 'Translate the components, format numbers and dates in the locale and the time zone of your users, and support right-to-left languages.'
+    },
+    {
         route: 'guides/naming',
         docPath: 'guides/naming',
         title: 'Naming Conventions',

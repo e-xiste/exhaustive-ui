@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SchedulerEvent, SchedulerLabels, SchedulerModule } from '@exhaustive-ui/core/scheduler';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
@@ -7,14 +8,15 @@ import { Code } from '@/domain/code';
 @Component({
     selector: 'locale-doc',
     standalone: true,
-    imports: [SchedulerModule, AppCode, AppDocSectionText],
+    imports: [SchedulerModule, AppCode, AppDocSectionText, RouterLink],
     template: `
         <app-docsectiontext>
             <p>
                 Dates and times are formatted with <i>Intl.DateTimeFormat</i> in the <i>locale</i>, which defaults to the <i>LOCALE_ID</i> of the application; <i>hour12</i> forces a 12 or 24-hour clock. <i>firstDayOfWeek</i>, from 0 for Sunday to 6
                 for Saturday, defaults to the <i>firstDayOfWeek</i> of the translation configuration when it is set, otherwise to the first day of the week of the locale (Sunday for English locales), and the Today button to the <i>today</i> text of
-                the translation. Every other text, the view names and the screen reader messages included, can be replaced through <i>labels</i>, or for every Scheduler through the <i>scheduler</i> section of the translation, which the
-                <i>labels</i> input overrides. The messages with a number of events are ICU plural messages, such as <i>{{ '{' }}count, plural, one {{ '{' }}# événement{{ '}' }} other {{ '{' }}# événements{{ '}' }}{{ '}' }}</i
+                the translation. Every other text, the view names and the screen reader messages included, can be replaced through <i>labels</i>, or for every Scheduler through the <i>scheduler</i> section of the
+                <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, which the <i>labels</i> input overrides. The messages with a number of events are ICU plural messages, such as
+                <i>{{ '{' }}count, plural, one {{ '{' }}# événement{{ '}' }} other {{ '{' }}# événements{{ '}' }}{{ '}' }}</i
                 >, chosen with the plural rules of the locale.
             </p>
             <p>

@@ -2,11 +2,12 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'accessibility-doc',
     standalone: true,
-    imports: [AppCode, AppDocSectionText],
+    imports: [AppCode, AppDocSectionText, RouterLink],
     template: ` <div>
         <app-docsectiontext>
             <h3>Screen Reader</h3>
@@ -22,7 +23,7 @@ import { Component } from '@angular/core';
             </p>
             <p>The code keeps dark modules on a light background in dark mode, the contrast scanners need; the overlay follows the color scheme. Its fade in is disabled when the user prefers reduced motion.</p>
             <p>
-                The texts can also be set for the whole application in the <i>qrCode</i> section of the translation, which follows <i>setTranslation</i> while <i>labels</i> still wins:
+                The texts can also be set for the whole application in the <i>qrCode</i> section of the <a [routerLink]="'/guides/i18n'" fragment="component-texts">translation</a>, which follows <i>setTranslation</i> while <i>labels</i> still wins:
                 <i>provideExhaustive(&#123; translation: &#123; qrCode: &#123; refresh: 'Actualiser' &#125; &#125; &#125;)</i>.
             </p>
         </app-docsectiontext>
