@@ -1,6 +1,9 @@
 import { Component, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Exhaustive } from '@exhaustive-ui/core/config';
+import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { DateTime } from 'luxon';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import type { FileManagerItem, FileManagerMemoryNode, FileManagerProvider, FileManagerUploadProgress } from '@exhaustive-ui/core/types/filemanager';
 import { Observable } from 'rxjs';
 import { FileManager, FILEMANAGER_PROVIDER, provideFileManagerProvider } from './filemanager';
@@ -985,5 +988,37 @@ describe('FileManager', () => {
             expect(item.hasAttribute('aria-label')).toBe(false);
             expect(item.querySelector('.p-filemanager-tree-label')!.textContent!.trim()).toBe('Home');
         });
+    });
+});
+
+describe('FileManager dates and time zones', () => {
+    function create(providers: any[]) {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [FileManager], providers: [provideZonelessChangeDetection(), ...providers] });
+        const fixture = TestBed.createComponent(FileManager);
+        fixture.componentRef.setInput('locale', 'en-US');
+        return fixture.componentInstance;
+    }
+    const item = (modified: unknown) => ({ name: 'a.txt', path: '/a.txt', type: 'file', modified }) as any;
+
+    it('formats the dates in the zone of the device with the default adapter', () => {
+        const manager = create([]);
+        const date = new Date(2026, 11, 9, 23, 0);
+        const expected = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+        expect(manager.dateOf(item(date))).toBe(expected);
+        expect(manager.detailValue({ label: 'Created', value: date })).toBe(expected);
+        expect(manager.dateOf(item(undefined))).toBe('');
+    });
+
+    it('formats the dates in Paris with the Luxon adapter', () => {
+        const manager = create([provideLuxonDateAdapter({ zone: 'Europe/Paris' })]);
+        expect(manager.dateOf(item('2026-12-09T23:00:00Z'))).toBe('Dec 10, 2026, 12:00 AM');
+        expect(manager.dateOf(item(Date.UTC(2026, 2, 29, 1, 30)))).toBe('Mar 29, 2026, 3:30 AM');
+        expect(manager.detailValue({ label: 'Created', value: DateTime.fromISO('2026-12-09T23:00:00Z') })).toBe('Dec 10, 2026, 12:00 AM');
+    });
+
+    it('formats the dates in UTC with the native adapter in UTC', () => {
+        const manager = create([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })]);
+        expect(manager.dateOf(item('2026-12-09T23:00:00Z'))).toBe('Dec 9, 2026, 11:00 PM');
     });
 });

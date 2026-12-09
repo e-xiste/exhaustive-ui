@@ -8,6 +8,7 @@ import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { ButtonDirective } from '@exhaustive-ui/core/button';
 import { injectLabels } from '@exhaustive-ui/core/config';
 import { ColorPicker } from '@exhaustive-ui/core/colorpicker';
+import { DateAdapter } from '@exhaustive-ui/core/date';
 import { DatePicker } from '@exhaustive-ui/core/datepicker';
 import { Fluid } from '@exhaustive-ui/core/fluid';
 import { InputText } from '@exhaustive-ui/core/inputtext';
@@ -437,7 +438,7 @@ type LineAction = 'up' | 'down' | 'remove';
 
             <div [class]="cx('aside')" [pBind]="ptm('aside')">
                 <div [class]="cx('preview')" [pBind]="ptm('preview')">
-                    <p-stamp #stamp [value]="value()" [labels]="mergedLabels()" [pt]="ptm('pcStamp')" [unstyled]="unstyled()" />
+                    <p-stamp #stamp [value]="shownValue()" [labels]="mergedLabels()" [pt]="ptm('pcStamp')" [unstyled]="unstyled()" />
                 </div>
                 @if (showExport()) {
                     <div [class]="cx('exports')" role="group" [attr.aria-label]="labelOf('export')" [pBind]="ptm('exports')">
@@ -492,6 +493,8 @@ export class StampDesigner extends BaseEditableHolder<StampDesignerPassThrough> 
     bindDirectiveInstance = inject(Bind, { self: true });
 
     _componentStyle = inject(StampDesignerStyle);
+
+    private readonly dateAdapter = inject(DateAdapter);
 
     pcFluid: Fluid | null = inject(Fluid, { optional: true, host: true, skipSelf: true });
 
@@ -642,13 +645,24 @@ export class StampDesigner extends BaseEditableHolder<StampDesignerPassThrough> 
     readonly separatorOptions = computed(() => (['none', 'star', 'dot', 'diamond'] as const).map((value) => ({ value, label: this.labelOf(value) })));
 
     readonly dateFormatOptions = computed(() => {
-        const sample = this.value().date ?? stampIsoDate(new Date(2026, 11, 2));
+        const sample = this.shownValue().date ?? stampIsoDate(new Date(2026, 11, 2));
         return this.dateFormats().map((value) => ({ value, label: formatStampDate(sample, value, this.value().dateLocale) }));
     });
 
-    readonly hasDate = computed(() => !!parseStampDate(this.value().date));
+    readonly hasDate = computed(() => !!parseStampDate(this.shownValue().date));
 
-    readonly dateValue = computed(() => parseStampDate(this.value().date));
+    /** The date for the DatePicker: midnight of the stamped day in the display zone of the DateAdapter. */
+    readonly dateValue = computed(() => {
+        const date = parseStampDate(this.shownValue().date);
+        return date ? this.dateAdapter.fromParts({ year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() }) : null;
+    });
+
+    /** The value as the stamp shows it: a date with a time (a Date, an ISO instant, a value of the DateAdapter) becomes its calendar day in the display zone. */
+    readonly shownValue = computed<Required<StampConfig>>(() => {
+        const value = this.value();
+        const day = this.calendarDay(value.date);
+        return day === value.date ? value : { ...value, date: day };
+    });
 
     readonly inkHex = computed(() => {
         const color = stampInkColor(this.value().color);
@@ -728,7 +742,7 @@ export class StampDesigner extends BaseEditableHolder<StampDesignerPassThrough> 
     applyTemplate(template: StampTemplate | string) {
         const found = typeof template === 'string' ? this.templates().find((item) => item.id === template) : template;
         if (!found || this.$disabled()) return;
-        const config = { ...normalizeStampConfig(null), ...found.config, date: found.dated ? stampIsoDate(new Date()) : (found.config.date ?? null) };
+        const config = { ...normalizeStampConfig(null), ...found.config, date: found.dated ? this.today() : (found.config.date ?? null) };
         this.keys.set((config.lines ?? []).map(() => nextKey()));
         this.commit(config);
         this.announce(format(this.labelOf('templateApplied'), this.templateName(found)));
@@ -793,7 +807,7 @@ export class StampDesigner extends BaseEditableHolder<StampDesignerPassThrough> 
      * @group Method
      */
     toSVG(options: Pick<StampExportOptions, 'size' | 'background'> = {}): string {
-        return stampToSVG(this.value(), { size: this.exportSize(), ...options });
+        return stampToSVG(this.shownValue(), { size: this.exportSize(), ...options });
     }
 
     /**
@@ -804,7 +818,7 @@ export class StampDesigner extends BaseEditableHolder<StampDesignerPassThrough> 
      */
     toDataURL(type: StampExportType = 'png', options: StampExportOptions = {}): Promise<string> {
         if (type === 'png' && !isPlatformBrowser(this.platformId)) return Promise.reject(new Error('StampDesigner: PNG export is only available in the browser.'));
-        return stampToDataURL(this.value(), type, { size: this.exportSize(), scale: this.exportScale(), ...options });
+        return stampToDataURL(this.shownValue(), type, { size: this.exportSize(), scale: this.exportScale(), ...options });
     }
 
     /**
@@ -815,7 +829,7 @@ export class StampDesigner extends BaseEditableHolder<StampDesignerPassThrough> 
      */
     toBlob(type: StampExportType = 'png', options: StampExportOptions = {}): Promise<Blob> {
         if (type === 'png' && !isPlatformBrowser(this.platformId)) return Promise.reject(new Error('StampDesigner: PNG export is only available in the browser.'));
-        return stampToBlob(this.value(), type, { size: this.exportSize(), scale: this.exportScale(), ...options });
+        return stampToBlob(this.shownValue(), type, { size: this.exportSize(), scale: this.exportScale(), ...options });
     }
 
     /**
@@ -841,14 +855,29 @@ export class StampDesigner extends BaseEditableHolder<StampDesignerPassThrough> 
     }
 
     toggleDate(on: boolean) {
-        this.patch({ date: on ? (this.value().date ?? stampIsoDate(new Date())) : null });
+        this.patch({ date: on ? (this.value().date ?? this.today()) : null });
         this.onModelTouched();
     }
 
-    onDatePicked(date: Date | null) {
-        if (date instanceof Date && !isNaN(date.getTime())) {
-            this.patch({ date: stampIsoDate(date) });
+    /** Stores the picked day (a Date, an ISO text or a value of the DateAdapter) as yyyy-MM-dd, read in the display zone. */
+    onDatePicked(date: unknown) {
+        const read = this.dateAdapter.deserialize(date);
+        if (read !== null) {
+            this.patch({ date: this.dateAdapter.toIsoDate(read) });
         }
+    }
+
+    /** Today in the display zone of the DateAdapter, as yyyy-MM-dd. */
+    private today(): string {
+        return this.dateAdapter.toIsoDate(this.dateAdapter.now());
+    }
+
+    /** The calendar day of a stamp date in the display zone: a yyyy-MM-dd text is kept, a date with a time is read by the DateAdapter. */
+    private calendarDay(date: unknown): string | Date | null {
+        if (date === null || date === undefined || date === '') return null;
+        if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date.trim())) return date;
+        const read = this.dateAdapter.deserialize(date);
+        return read === null ? (date as string | Date) : this.dateAdapter.toIsoDate(read);
     }
 
     onLineAction(action: LineAction, index: number) {

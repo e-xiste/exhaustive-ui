@@ -1,3 +1,4 @@
+import { DatesDoc } from '@/doc/table/dates-doc';
 import { AppDoc } from '@/components/doc/app.doc';
 import { AccessibilityDoc } from '@/doc/table/accessibility-doc';
 import { BasicDoc } from '@/doc/table/basic-doc';
@@ -371,6 +372,7 @@ export class TableDemo {
                 }
             ]
         },
+        { id: 'dates', label: 'Dates and Time Zones', component: DatesDoc },
         {
             id: 'accessibility',
             label: 'Accessibility',

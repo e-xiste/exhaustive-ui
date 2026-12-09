@@ -3,6 +3,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
 import { Exhaustive } from '@exhaustive-ui/core/config';
+import { DateAdapter, NativeDateAdapter, provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { LuxonDateAdapter, provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import type { FilterBuilderExpression, FilterBuilderField } from '@exhaustive-ui/core/types/filterbuilder';
 import { FilterBuilder, FilterBuilderEditor } from './filterbuilder';
 import {
@@ -902,5 +904,67 @@ describe('FilterBuilder', () => {
             await write({ foo: 1 } as any);
             expect(component.value()).toEqual({ logic: 'and', filters: [] });
         });
+    });
+});
+
+describe('FilterBuilder dates and time zones', () => {
+    const DATED = [
+        { id: 1, released: '2026-12-09T23:00:00Z' },
+        { id: 2, released: '2026-12-09T12:00:00Z' }
+    ];
+    const ids = (expression: FilterBuilderExpression, dateAdapter?: DateAdapter) => DATED.filter(filterBuilderToPredicate(expression, FIELDS, { dateAdapter })).map((item) => item.id);
+    const equalsDay = (value: unknown): FilterBuilderExpression => ({ logic: 'and', filters: [{ field: 'released', operator: 'equals', value }] });
+
+    it('compares the calendar days in the display zone of the adapter', () => {
+        const paris = new LuxonDateAdapter({ zone: 'Europe/Paris' });
+        expect(ids(equalsDay('2026-12-10'), paris)).toEqual([1]);
+        expect(ids(equalsDay('2026-12-09'), paris)).toEqual([2]);
+        expect(ids({ logic: 'and', filters: [{ field: 'released', operator: 'after', value: '2026-12-09' }] }, paris)).toEqual([1]);
+        const utc = new NativeDateAdapter({ zone: 'utc', valueType: 'iso' });
+        expect(ids(equalsDay('2026-12-09'), utc)).toEqual([1, 2]);
+        expect(ids(equalsDay('2026-12-10'), utc)).toEqual([]);
+    });
+
+    it('formats the dates of the summary in the display zone of the adapter', () => {
+        const expression = equalsDay('2026-12-09T23:00:00Z');
+        expect(filterBuilderToText(expression, FIELDS, { dateAdapter: new LuxonDateAdapter({ zone: 'Europe/Paris' }), locale: 'en-US' })).toBe('Released is Dec 10, 2026');
+        expect(filterBuilderToText(expression, FIELDS, { dateAdapter: new NativeDateAdapter({ zone: 'utc' }), locale: 'en-US' })).toBe('Released is Dec 9, 2026');
+        expect(filterBuilderToText(expression, FIELDS, { dateAdapter: new LuxonDateAdapter({ zone: 'Europe/Paris' }), locale: 'fr-FR' })).toBe('Released is 10 déc. 2026');
+    });
+
+    const create = (providers: any[]) => {
+        TestBed.configureTestingModule({ imports: [FilterBuilder], providers: [provideZonelessChangeDetection(), ...providers] });
+        const fixture = TestBed.createComponent(FilterBuilder);
+        fixture.componentRef.setInput('fields', FIELDS);
+        const component = fixture.componentInstance;
+        component.writeValue(equalsDay(null));
+        fixture.detectChanges();
+        const ruleId = (component.root().children[0] as any).id as string;
+        return { component, ruleId };
+    };
+
+    it('keeps Date values with the default adapter', () => {
+        const { component, ruleId } = create([]);
+        const picked = new Date(2026, 11, 10);
+        component.setValue(ruleId, picked);
+        expect((component.value().filters[0] as any).value).toEqual(picked);
+        expect(component.toPickerDate('2026-12-10')).toEqual(new Date(2026, 11, 10));
+    });
+
+    it('reads and writes the dates through the Luxon adapter, in Paris', () => {
+        const { component, ruleId } = create([provideLuxonDateAdapter({ zone: 'Europe/Paris' })]);
+        const shown = component.toPickerDate('2026-12-09T23:00:00Z') as any;
+        expect(shown.toISODate()).toBe('2026-12-10');
+        component.setValue(ruleId, shown);
+        expect((component.value().filters[0] as any).value).toBe('2026-12-09T23:00:00.000Z');
+    });
+
+    it('reads and writes the dates through the native adapter in UTC with ISO values', () => {
+        const { component, ruleId } = create([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })]);
+        const shown = component.toPickerDate('2026-12-09T23:00:00Z') as Date;
+        expect(shown.getUTCDate()).toBe(9);
+        expect(shown.getUTCHours()).toBe(23);
+        component.setValue(ruleId, new Date(Date.UTC(2026, 11, 9)));
+        expect((component.value().filters[0] as any).value).toBe('2026-12-09T00:00:00.000Z');
     });
 });

@@ -24,6 +24,7 @@ import {
 import { SharedModule } from '@exhaustive-ui/core/api';
 import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
+import { DateAdapter } from '@exhaustive-ui/core/date';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { InfiniteScroll } from '@exhaustive-ui/core/infinitescroll';
 import { Markdown, markdownPlainText, parseMarkdown } from '@exhaustive-ui/core/markdown';
@@ -231,7 +232,7 @@ export function chatPlainText(markdown: string | null | undefined): string {
                                                 <span [class]="cx('author')" [attr.id]="idOf(message, 'author')" [pBind]="ptm('author')">{{ authorOf(message) }}</span>
                                             }
                                             @if (message.createdAt != null) {
-                                                <time [class]="cx('time')" [attr.datetime]="isoOf(message.createdAt)" [pBind]="ptm('time')">{{ message.createdAt | date: dateFormat() }}</time>
+                                                <time [class]="cx('time')" [attr.datetime]="isoOf(message.createdAt)" [pBind]="ptm('time')">{{ wallClockOf(message.createdAt) | date: dateFormat() }}</time>
                                             }
                                         </div>
                                     }
@@ -823,6 +824,8 @@ export class Chat extends BaseComponent<ChatPassThrough> {
 
     private readonly locale = injectLocale();
 
+    private readonly dateAdapter = inject(DateAdapter);
+
     readonly mergedLabels = injectLabels<ChatLabels>('chat', CHAT_DEFAULT_LABELS, this.labels);
 
     readonly historyLabels = computed<InfiniteScrollLabels>(() => ({
@@ -935,9 +938,24 @@ export class Chat extends BaseComponent<ChatPassThrough> {
         return this.copyButton() || (this.editable() && index === this.lastUserIndex());
     }
 
-    isoOf(value: Date | string | number): string | null {
-        const date = value instanceof Date ? value : new Date(value);
-        return isNaN(date.getTime()) ? null : date.toISOString();
+    /** The ISO 8601 instant of a message date, for the `datetime` attribute. */
+    isoOf(value: unknown): string | null {
+        const date = this.readDate(value);
+        return date === null ? null : this.dateAdapter.toIsoString(date);
+    }
+
+    /** A message date on the wall clock of the display zone of the DateAdapter, which the date pipe formats. */
+    wallClockOf(value: unknown): Date | null {
+        const date = this.readDate(value);
+        return date === null ? null : this.dateAdapter.toWallClockDate(date);
+    }
+
+    /** A message date read by the DateAdapter; a text that is not ISO 8601 is read as `Date.parse` reads it. */
+    private readDate(value: unknown): unknown {
+        const date = this.dateAdapter.deserialize(value);
+        if (date !== null || typeof value !== 'string') return date;
+        const parsed = new Date(value);
+        return isNaN(parsed.getTime()) ? null : this.dateAdapter.deserialize(parsed);
     }
 
     sizeOf(bytes: number): string {

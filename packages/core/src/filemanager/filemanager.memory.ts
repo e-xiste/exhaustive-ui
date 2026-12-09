@@ -1,5 +1,5 @@
 import type { FileManagerDetail, FileManagerItem, FileManagerMemoryNode, FileManagerMemoryOptions, FileManagerProvider, FileManagerUploadOptions } from '@exhaustive-ui/core/types/filemanager';
-import { fileManagerJoinPath, fileManagerMimeType, fileManagerNormalizePath, fileManagerParentPath, fileManagerUniqueName } from './filemanager.utils';
+import { fileManagerJoinPath, fileManagerMimeType, fileManagerNormalizePath, fileManagerParentPath, fileManagerToDate, fileManagerUniqueName } from './filemanager.utils';
 
 interface MemoryEntry {
     name: string;
@@ -24,12 +24,13 @@ const sizeOf = (content: string | Blob | undefined) => (content === undefined ? 
 
 const toEntry = (node: FileManagerMemoryNode): MemoryEntry => {
     const type = node.type ?? (node.children ? 'folder' : 'file');
-    const modified = node.modified !== undefined ? new Date(node.modified) : new Date();
+    const read = fileManagerToDate(node.modified);
+    const modified = read ? new Date(read.getTime()) : new Date();
     return {
         name: node.name,
         type,
         size: type === 'file' ? (node.size ?? sizeOf(node.content) ?? 0) : undefined,
-        modified: isNaN(modified.getTime()) ? new Date() : modified,
+        modified,
         mimeType: type === 'file' ? node.mimeType || fileManagerMimeType(node.name) || undefined : undefined,
         thumbnail: node.thumbnail,
         content: node.content,

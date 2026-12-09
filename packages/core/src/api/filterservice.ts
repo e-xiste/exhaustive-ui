@@ -211,11 +211,9 @@ export class FilterService {
                 return true;
             }
 
-            if (value === undefined || value === null) {
-                return false;
-            }
-
-            return value.toDateString() === filter.toDateString();
+            const day = dayOf(value);
+            const wanted = dayOf(filter);
+            return day !== undefined && wanted !== undefined && day === wanted;
         },
 
         dateIsNot: (value: any, filter: any): boolean => {
@@ -223,11 +221,9 @@ export class FilterService {
                 return true;
             }
 
-            if (value === undefined || value === null) {
-                return false;
-            }
-
-            return value.toDateString() !== filter.toDateString();
+            const day = dayOf(value);
+            const wanted = dayOf(filter);
+            return day !== undefined && wanted !== undefined && day !== wanted;
         },
 
         dateBefore: (value: any, filter: any): boolean => {
@@ -235,11 +231,9 @@ export class FilterService {
                 return true;
             }
 
-            if (value === undefined || value === null) {
-                return false;
-            }
-
-            return value.getTime() < filter.getTime();
+            const day = dayOf(value);
+            const wanted = dayOf(filter);
+            return day !== undefined && wanted !== undefined && day < wanted;
         },
 
         dateAfter: (value: any, filter: any): boolean => {
@@ -247,18 +241,44 @@ export class FilterService {
                 return true;
             }
 
-            if (value === undefined || value === null) {
-                return false;
-            }
-            // Compare a copy: the row's own Date must not be modified by filtering.
-            const date = new Date(value.getTime());
-            date.setHours(0, 0, 0, 0);
-
-            return date.getTime() > filter.getTime();
+            // The row's own Date is only read: filtering must not modify it.
+            const day = dayOf(value);
+            const wanted = dayOf(filter);
+            return day !== undefined && wanted !== undefined && day > wanted;
         }
     };
 
     register(rule: string, fn: Function) {
         this.filters[rule] = fn;
     }
+}
+
+/**
+ * A Date from a filter or field value: a `Date`, an ISO 8601 text (a date alone, such as `2026-12-09`, is midnight in local time), a timestamp, or an object
+ * with `toJSDate()` (a Luxon `DateTime`) or `toDate()`.
+ */
+function toDate(value: any): Date | null {
+    if (value === undefined || value === null || value === '') {
+        return null;
+    }
+    let date: Date | null = null;
+    if (value instanceof Date) {
+        date = value;
+    } else if (typeof value === 'number') {
+        date = new Date(value);
+    } else if (typeof value === 'string') {
+        const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+        date = day ? new Date(Number(day[1]), Number(day[2]) - 1, Number(day[3])) : new Date(value);
+    } else if (typeof value.toJSDate === 'function') {
+        date = value.toJSDate();
+    } else if (typeof value.toDate === 'function') {
+        date = value.toDate();
+    }
+    return date instanceof Date && !isNaN(date.getTime()) ? date : null;
+}
+
+/** The calendar day of a value in local time, as a number such as 20261209. */
+function dayOf(value: any): number | undefined {
+    const date = toDate(value);
+    return date ? date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate() : undefined;
 }

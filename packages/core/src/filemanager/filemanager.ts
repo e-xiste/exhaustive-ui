@@ -34,6 +34,7 @@ import { Breadcrumb } from '@exhaustive-ui/core/breadcrumb';
 import { Button } from '@exhaustive-ui/core/button';
 import { ConfirmDialog } from '@exhaustive-ui/core/confirmdialog';
 import { ContextMenu } from '@exhaustive-ui/core/contextmenu';
+import { DateAdapter } from '@exhaustive-ui/core/date';
 import { Drawer } from '@exhaustive-ui/core/drawer';
 import { Splitter } from '@exhaustive-ui/core/splitter';
 import { Table, TableModule } from '@exhaustive-ui/core/table';
@@ -1059,7 +1060,18 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
 
     readonly previewContext = computed<FileManagerPreviewTemplateContext>(() => ({ $implicit: this.previewItem(), selection: this.selection() }));
 
-    private readonly dateFormatter = computed(() => new Intl.DateTimeFormat(this.locale(), { dateStyle: 'medium', timeStyle: 'short' }));
+    private readonly dateAdapter = inject(DateAdapter);
+
+    /** A date (a Date, an ISO 8601 text, a timestamp or a value of the DateAdapter) formatted in the display zone of the adapter. */
+    private formatDate(value: unknown): string {
+        let date = this.dateAdapter.deserialize(value);
+        if (date === null && typeof value === 'string') {
+            // A text that is not ISO 8601 is read as Date.parse reads it
+            const parsed = fileManagerToDate(value);
+            date = parsed ? this.dateAdapter.deserialize(parsed) : null;
+        }
+        return date === null ? '' : this.dateAdapter.format(date, { dateStyle: 'medium', timeStyle: 'short' }, this.locale());
+    }
 
     private loadToken = 0;
 
@@ -1210,8 +1222,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
     }
 
     dateOf(item: FileManagerItem): string {
-        const date = fileManagerToDate(item.modified);
-        return date ? this.dateFormatter().format(date) : '';
+        return this.formatDate(item.modified);
     }
 
     metaOf(item: FileManagerItem): string {
@@ -1226,7 +1237,7 @@ export class FileManager extends BaseComponent<FileManagerPassThrough> {
     detailValue(detail: FileManagerDetail): string {
         const value = detail.value;
         if (value === null || value === undefined) return '';
-        if (value instanceof Date) return this.dateFormatter().format(value);
+        if (value instanceof Date || this.dateAdapter.isValid(value)) return this.formatDate(value);
         if (typeof value === 'number') return new Intl.NumberFormat(this.locale()).format(value);
         return String(value);
     }

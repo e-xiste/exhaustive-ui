@@ -27,6 +27,7 @@ import { DeepPartial, injectLabels } from '@exhaustive-ui/core/config';
 import { BaseInput } from '@exhaustive-ui/core/baseinput';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Button } from '@exhaustive-ui/core/button';
+import { DateAdapter } from '@exhaustive-ui/core/date';
 import { DatePicker } from '@exhaustive-ui/core/datepicker';
 import { PlusIcon, TrashIcon } from '@exhaustive-ui/core/icons';
 import { InputNumber } from '@exhaustive-ui/core/inputnumber';
@@ -564,6 +565,8 @@ export class FilterBuilder extends BaseInput<FilterBuilderPassThrough> implement
 
     _componentStyle = inject(FilterBuilderStyle);
 
+    private readonly dateAdapter = inject(DateAdapter);
+
     constructor() {
         super();
         this.bindHostAttrs(this.bindDirectiveInstance, () => this.ptms(['host', 'root']));
@@ -761,7 +764,7 @@ export class FilterBuilder extends BaseInput<FilterBuilderPassThrough> implement
                 const invalid = !complete && (showAll || touched.has(child.id));
                 const values = (index: number) => {
                     const raw = Array.isArray(child.value) ? child.value[index] : undefined;
-                    return type === 'date' ? toDate(raw) : (raw ?? null);
+                    return type === 'date' ? this.toPickerDate(raw) : (raw ?? null);
                 };
                 const valueLabel = format(labels.valueLabel, ruleNumber, number);
                 const view: RuleView = {
@@ -782,7 +785,7 @@ export class FilterBuilder extends BaseInput<FilterBuilderPassThrough> implement
                     editor,
                     options: filterBuilderOptionsOf(field),
                     placeholder: field?.placeholder ?? labels.valuePlaceholder,
-                    value: kind === 'list' ? (Array.isArray(child.value) ? child.value : []) : type === 'date' ? toDate(child.value) : (child.value ?? null),
+                    value: kind === 'list' ? (Array.isArray(child.value) ? child.value : []) : type === 'date' ? this.toPickerDate(child.value) : (child.value ?? null),
                     start: values(0),
                     end: values(1),
                     complete,
@@ -978,9 +981,28 @@ export class FilterBuilder extends BaseInput<FilterBuilderPassThrough> implement
         this.commit();
     }
 
+    /** The value of the DatePicker for a stored date: a value of the DateAdapter, read from a Date, an ISO text or a value of the adapter. */
+    toPickerDate(value: unknown): unknown {
+        const read = this.dateAdapter.deserialize(value);
+        if (read !== null) return read;
+        // Texts that are not ISO 8601, such as `Dec 5, 2026`, are read as Date.parse reads them
+        const legacy = toDate(value);
+        return legacy ? this.dateAdapter.deserialize(legacy) : null;
+    }
+
+    /** The value written to the expression for a date picked by the user: what the DateAdapter serializes. */
+    private toModelDate(value: unknown): unknown {
+        if (value === null || value === undefined || value === '') return value ?? null;
+        const read = this.dateAdapter.deserialize(value);
+        return read === null ? value : this.dateAdapter.serialize(read);
+    }
+
     setValue(ruleId: string, value: any, part = -1) {
         const rule = this.findRule(ruleId);
         if (!rule) return;
+        if (filterBuilderFieldType(this.fields().find((item) => item.name === rule.field)) === 'date') {
+            value = Array.isArray(value) ? value.map((item) => this.toModelDate(item)) : this.toModelDate(value);
+        }
         if (part === 0 || part === 1) {
             const range = Array.isArray(rule.value) ? [...rule.value] : [null, null];
             range[part] = value ?? null;

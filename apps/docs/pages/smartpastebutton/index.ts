@@ -1,3 +1,4 @@
+import { DatesDoc } from '@/doc/smartpastebutton/dates-doc';
 import { AccessibilityDoc } from '@/doc/smartpastebutton/accessibility-doc';
 import { AdapterDoc } from '@/doc/smartpastebutton/adapter-doc';
 import { BasicDoc } from '@/doc/smartpastebutton/basic-doc';
@@ -37,6 +38,7 @@ export class SmartPasteButtonDemo {
                 { id: 'signalforms', label: 'Signal Forms', component: SignalFormsDoc }
             ]
         },
+        { id: 'dates', label: 'Dates and Time Zones', component: DatesDoc },
         { id: 'accessibility', label: 'Accessibility', component: AccessibilityDoc }
     ];
 }

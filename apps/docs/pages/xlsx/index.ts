@@ -1,3 +1,4 @@
+import { DatesDoc } from '@/doc/xlsx/dates-doc';
 import { ApiDoc } from '@/doc/xlsx/api-doc';
 import { BasicDoc } from '@/doc/xlsx/basic-doc';
 import { BlobDoc } from '@/doc/xlsx/blob-doc';
@@ -27,6 +28,7 @@ export class XlsxDemo {
         { id: 'multiplesheets', label: 'Multiple Sheets', component: MultipleSheetsDoc },
         { id: 'blob', label: 'Blob', component: BlobDoc },
         { id: 'table', label: 'Table', component: TableDoc },
+        { id: 'dates', label: 'Dates and Time Zones', component: DatesDoc },
         { id: 'security', label: 'Security', component: SecurityDoc },
         { id: 'api', label: 'API', component: ApiDoc }
     ];

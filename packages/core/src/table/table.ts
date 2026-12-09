@@ -39,6 +39,7 @@ import { formatMessage, injectLocale } from '@exhaustive-ui/core/config';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { Button, ButtonModule } from '@exhaustive-ui/core/button';
 import { CheckboxChangeEvent, CheckboxModule } from '@exhaustive-ui/core/checkbox';
+import { DateAdapter } from '@exhaustive-ui/core/date';
 import { DatePickerModule } from '@exhaustive-ui/core/datepicker';
 import { ConnectedOverlayScrollHandler, DomHandler } from '@exhaustive-ui/core/dom';
 import { ArrowDownIcon } from '@exhaustive-ui/core/icons/arrowdown';
@@ -104,6 +105,9 @@ import { Subject, Subscription } from 'rxjs';
 import { TableStyle } from './style/tablestyle';
 
 const TABLE_INSTANCE = new InjectionToken<Table>('TABLE_INSTANCE');
+
+/** Match modes of the FilterService that compare calendar days. */
+const DATE_MATCH_MODES = new Set<string>([FilterMatchMode.DATE_IS, FilterMatchMode.DATE_IS_NOT, FilterMatchMode.DATE_BEFORE, FilterMatchMode.DATE_AFTER]);
 
 @Injectable()
 export class TableService {
@@ -1461,6 +1465,8 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
 
     filterService = inject(FilterService);
 
+    private readonly dateAdapter = inject(DateAdapter);
+
     tableService = inject(TableService);
 
     zone = inject(NgZone);
@@ -2474,7 +2480,22 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         let dataFieldValue = ObjectUtils.resolveFieldData(rowData, field);
         let filterConstraint = (<any>this.filterService).filters[filterMatchMode];
 
+        if (DATE_MATCH_MODES.has(filterMatchMode)) {
+            // The date match modes compare calendar days in local time: give them the wall clock of the display zone of the DateAdapter
+            dataFieldValue = this.toWallClockDate(dataFieldValue);
+            filterValue = this.toWallClockDate(filterValue);
+        }
+
         return filterConstraint(dataFieldValue, filterValue, this.filterLocale());
+    }
+
+    /** A date (a Date, an ISO text or a value of the DateAdapter) on the wall clock of the display zone, or the value as it is when it is not a date. */
+    private toWallClockDate(value: any): any {
+        if (value === null || value === undefined || value === '') {
+            return value;
+        }
+        const date = this.dateAdapter.deserialize(value);
+        return date === null ? value : this.dateAdapter.toWallClockDate(date);
     }
 
     hasFilter() {
@@ -2660,7 +2681,8 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         };
 
         const { downloadXlsx } = await import('@exhaustive-ui/core/xlsx');
-        await downloadXlsx(workbook, options?.filename ?? this.exportFilename());
+        // The dates are written with the date and time of the display zone of the DateAdapter
+        await downloadXlsx(workbook, options?.filename ?? this.exportFilename(), { dateAdapter: this.dateAdapter });
     }
 
     onLazyItemLoad(event: LazyLoadMeta) {

@@ -30,6 +30,7 @@ import { Exhaustive, formatMessage, injectLabels, injectLocale, injectTranslatio
 import { Button } from '@exhaustive-ui/core/button';
 import { Checkbox } from '@exhaustive-ui/core/checkbox';
 import { ColorPicker } from '@exhaustive-ui/core/colorpicker';
+import { DateAdapter } from '@exhaustive-ui/core/date';
 import { DatePicker } from '@exhaustive-ui/core/datepicker';
 import { FileInput } from '@exhaustive-ui/core/fileinput';
 import { FORM_FIELD_MESSAGES, readControlErrors, renderMessage, resolveError, UIFormField } from '@exhaustive-ui/core/formfield';
@@ -81,7 +82,6 @@ import {
     formSchemaOptions,
     formSchemaOptionsSource,
     formSchemaSteps,
-    formSchemaToDate,
     normalizeOptions
 } from './formrenderer.utils';
 import { FormRendererStyle } from './style/formrendererstyle';
@@ -660,6 +660,11 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
 
     _componentStyle = inject(FormRendererStyle);
 
+    private readonly dateAdapter = inject(DateAdapter);
+
+    /** Options of the conditions: dates compared by calendar day in the display zone of the DateAdapter. */
+    private readonly conditionOptions = { dateAdapter: this.dateAdapter };
+
     private readonly providedValidators = inject(FORM_RENDERER_VALIDATORS, { optional: true });
 
     private readonly providedLoaders = inject(FORM_RENDERER_LOADERS, { optional: true });
@@ -943,13 +948,13 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
         const visit = (fields: FormSchemaField[] | undefined, prefix: string, scope: FormRendererValue, parent: FieldState) => {
             for (const field of fields ?? []) {
                 const path = prefix + field.key;
-                const visible = parent.visible && formSchemaEvaluate(field.visibleWhen, scope, conditionFields, true);
+                const visible = parent.visible && formSchemaEvaluate(field.visibleWhen, scope, conditionFields, true, this.conditionOptions);
                 const readonly = parent.readonly || readonlyAll || !!field.readOnly;
                 const state: FieldState = {
                     visible,
                     readonly,
-                    disabled: parent.disabled || disabledAll || !!field.disabled || formSchemaEvaluate(field.disabledWhen, scope, conditionFields, false),
-                    required: !!field.required || formSchemaEvaluate(field.requiredWhen, scope, conditionFields, false)
+                    disabled: parent.disabled || disabledAll || !!field.disabled || formSchemaEvaluate(field.disabledWhen, scope, conditionFields, false, this.conditionOptions),
+                    required: !!field.required || formSchemaEvaluate(field.requiredWhen, scope, conditionFields, false, this.conditionOptions)
                 };
                 states.set(path, state);
                 if (field.type === 'group') {
@@ -963,7 +968,7 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
         };
         for (const step of this.steps()) {
             for (const section of step.sections) {
-                const visible = formSchemaEvaluate(section.visibleWhen, raw, conditionFields, true);
+                const visible = formSchemaEvaluate(section.visibleWhen, raw, conditionFields, true, this.conditionOptions);
                 visit(section.fields, '', raw, { ...VISIBLE, visible });
             }
         }
@@ -1040,7 +1045,7 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
     }
 
     sectionVisible(section: FormSchemaSection): boolean {
-        return formSchemaEvaluate(section.visibleWhen, this.rawValue(), this.conditionFields(), true);
+        return formSchemaEvaluate(section.visibleWhen, this.rawValue(), this.conditionFields(), true, this.conditionOptions);
     }
 
     arrayItems(path: string): AbstractControl[] {
@@ -1063,9 +1068,27 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
         return typeof value === 'number' ? value : typeof value === 'string' && value.trim() !== '' && !isNaN(Number(value)) ? Number(value) : undefined;
     }
 
-    dateOf(value: unknown): Date | null {
-        const date = formSchemaToDate(value);
-        return date instanceof Date ? date : null;
+    /** A date of the schema (a minimum, a maximum), as a value of the DateAdapter for the DatePicker. */
+    dateOf(value: unknown): any {
+        return this.readDate(value);
+    }
+
+    /** A Date, an ISO 8601 text or a value of the DateAdapter read by the adapter; other values, such as timestamps, are not dates of the schema. */
+    private readDate(value: unknown): unknown {
+        if (value === null || value === undefined || typeof value === 'number' || typeof value === 'boolean') return null;
+        return this.dateAdapter.deserialize(value);
+    }
+
+    /** The date and time of a value on the wall clock of the display zone, to compare it with the minimum and the maximum. */
+    private wallClockOf(value: unknown): Date | null {
+        const date = this.readDate(value);
+        return date === null ? null : this.dateAdapter.toWallClockDate(date);
+    }
+
+    /** A date written in a control: what the DateAdapter serializes, or the value as it is when it is not a date. */
+    private toControlDate(value: unknown): unknown {
+        const date = this.readDate(value);
+        return date === null ? value : this.dateAdapter.serialize(date);
     }
 
     optionsOf(path: string, field: FormSchemaField): FormSchemaOption[] {
@@ -1156,7 +1179,7 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
                 value[field.key] = Array.isArray(field.default)
                     ? field.default.map((item) => this.mergeValues(this.defaultsOf(field.fields), item ?? {}))
                     : Array.from({ length: Math.max(0, field.minItems ?? 0) }, () => this.defaultsOf(field.fields));
-            else value[field.key] = formSchemaInitialValue(field);
+            else value[field.key] = this.incoming(field, undefined);
         }
         return value;
     }
@@ -1208,9 +1231,13 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
 
     /** A value written in a control: dates read from their strings, the empty value of the type for nothing. */
     private incoming(field: FormSchemaField, value: any): any {
-        if (value === undefined) return formSchemaInitialValue(field);
-        if (field.type === 'date' || field.type === 'time') return formSchemaToDate(value);
-        if (field.type === 'daterange' && Array.isArray(value)) return value.map(formSchemaToDate);
+        const dated = field.type === 'date' || field.type === 'time' || field.type === 'daterange';
+        if (value === undefined) {
+            if (!dated || field.default === undefined) return formSchemaInitialValue(field);
+            value = field.default;
+        }
+        if (field.type === 'date' || field.type === 'time') return this.toControlDate(value);
+        if (field.type === 'daterange' && Array.isArray(value)) return value.map((item) => this.toControlDate(item));
         return value;
     }
 
@@ -1224,12 +1251,12 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
         if (field.pattern) validators.push(Validators.pattern(field.pattern));
         if (isNumber && this.numberOf(field.minimum) !== undefined) validators.push(Validators.min(this.numberOf(field.minimum)!));
         if (isNumber && this.numberOf(field.maximum) !== undefined) validators.push(Validators.max(this.numberOf(field.maximum)!));
-        if (isDate && this.dateOf(field.minimum)) {
-            const min = this.dateOf(field.minimum)!;
+        if (isDate && this.wallClockOf(field.minimum)) {
+            const min = this.wallClockOf(field.minimum)!;
             validators.push((control) => (this.datesOf(control.value).some((date) => date < min) ? { mindate: { minDate: min } } : null));
         }
-        if (isDate && this.dateOf(field.maximum)) {
-            const max = this.dateOf(field.maximum)!;
+        if (isDate && this.wallClockOf(field.maximum)) {
+            const max = this.wallClockOf(field.maximum)!;
             const end = new Date(max.getFullYear(), max.getMonth(), max.getDate() + 1);
             validators.push((control) => (this.datesOf(control.value).some((date) => date >= end) ? { maxdate: { maxDate: max } } : null));
         }
@@ -1271,8 +1298,9 @@ export class FormRenderer extends BaseComponent<FormRendererPassThrough> {
         };
     }
 
+    /** The dates of a control value, on the wall clock of the display zone. */
     private datesOf(value: unknown): Date[] {
-        return (Array.isArray(value) ? value : [value]).filter((date): date is Date => date instanceof Date);
+        return (Array.isArray(value) ? value : [value]).map((item) => this.wallClockOf(item)).filter((date): date is Date => date !== null);
     }
 
     /** The control of a key: a sibling in the same group or item, or a path from the root. */

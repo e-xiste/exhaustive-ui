@@ -1,8 +1,13 @@
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 import { form, FormField } from '@angular/forms/signals';
 import { Exhaustive } from '@exhaustive-ui/core/config';
+import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
+import { DatePicker } from '@exhaustive-ui/core/datepicker';
+import { DateTime } from 'luxon';
 import type { StampConfig, StampDesignerChangeEvent, StampDesignerExportEvent } from '@exhaustive-ui/core/types/stampdesigner';
 import { Stamp } from './stamp';
 import { StampDesigner } from './stampdesigner';
@@ -936,5 +941,69 @@ describe('StampDesigner', () => {
             expect(host.querySelector('p-stamp svg')).not.toBeNull();
             expect(host.querySelector('[aria-live]')).not.toBeNull();
         });
+    });
+});
+
+describe('StampDesigner dates and time zones', () => {
+    async function create(providers: any[], date: unknown) {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({ imports: [StampDesigner], providers: [provideZonelessChangeDetection(), ...providers] }).compileComponents();
+        const fixture = TestBed.createComponent(StampDesigner);
+        const designer = fixture.componentInstance;
+        designer.writeValue({ lines: ['PAID'], date: date as any, dateLabel: 'Received on {date}' });
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        const label = () => (fixture.nativeElement as HTMLElement).querySelector('.p-stamp')!.getAttribute('aria-label');
+        const picker = () => fixture.debugElement.query(By.directive(DatePicker)).componentInstance as DatePicker;
+        /** Picks a day of the month shown, as a click on the day does. */
+        const pick = async (day: number) => {
+            const shown = picker();
+            shown.onDateSelect(new Event('click'), { day, month: shown.currentMonth(), year: shown.currentYear(), selectable: true });
+            fixture.detectChanges();
+            await fixture.whenStable();
+            fixture.detectChanges();
+        };
+        return { designer, label, fixture, picker, pick };
+    }
+
+    it('keeps the calendar days of the device with the default adapter', async () => {
+        const { designer, label, pick } = await create([], new Date(2026, 11, 2, 23, 30));
+        expect(label()).toBe('Stamp: PAID, Received on 02/12/2026');
+        expect(designer.dateValue()).toEqual(new Date(2026, 11, 2));
+        await pick(3);
+        expect(designer.value().date).toBe('2026-12-03');
+    });
+
+    it('stamps the day in Paris with the Luxon adapter', async () => {
+        const { designer, label, fixture, picker, pick } = await create([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], '2026-12-09T23:00:00Z');
+        expect(label()).toBe('Stamp: PAID, Received on 10/12/2026');
+        // The model keeps the value it was given
+        expect(designer.value().date).toBe('2026-12-09T23:00:00Z');
+        expect((designer.dateValue() as DateTime).toISO()).toBe('2026-12-10T00:00:00.000+01:00');
+        expect(picker().inputFieldValue()).toBe('2026-12-10');
+        // The DatePicker writes the picked day as the UTC ISO text of midnight in Paris, stored as that day
+        await pick(15);
+        expect(designer.value().date).toBe('2026-12-15');
+        expect(label()).toBe('Stamp: PAID, Received on 15/12/2026');
+        designer.onDatePicked('2026-03-28T23:30:00Z');
+        fixture.detectChanges();
+        expect(designer.value().date).toBe('2026-03-29');
+        expect(label()).toBe('Stamp: PAID, Received on 29/03/2026');
+        designer.toggleDate(false);
+        designer.toggleDate(true);
+        expect(designer.value().date).toBe(DateTime.now().setZone('Europe/Paris').toISODate());
+        expect(stampDateText(designer.shownValue())).toBe(`Received on ${DateTime.now().setZone('Europe/Paris').toFormat('dd/MM/yyyy')}`);
+    });
+
+    it('stamps the day in UTC with the native adapter in UTC', async () => {
+        const { designer, label, pick } = await create([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })], '2026-12-09T23:00:00Z');
+        expect(label()).toBe('Stamp: PAID, Received on 09/12/2026');
+        expect((designer.dateValue() as Date).toISOString()).toBe('2026-12-09T00:00:00.000Z');
+        await pick(15);
+        expect(designer.value().date).toBe('2026-12-15');
+        // A day without time has no zone
+        designer.writeValue({ lines: ['PAID'], date: '2026-12-02', dateLabel: 'Received on {date}' });
+        expect(stampDateText(designer.shownValue())).toBe('Received on 02/12/2026');
     });
 });

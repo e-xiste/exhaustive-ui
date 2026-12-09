@@ -1,3 +1,4 @@
+import { DatesDoc } from '@/doc/jsonviewer/dates-doc';
 import { AccessibilityDoc } from '@/doc/jsonviewer/accessibility-doc';
 import { BasicDoc } from '@/doc/jsonviewer/basic-doc';
 import { CopyDoc } from '@/doc/jsonviewer/copy-doc';
@@ -37,6 +38,7 @@ export class JsonViewerDemo {
         { id: 'parse', label: 'Parsing a JSON String', component: ParseDoc },
         { id: 'template', label: 'Template', component: TemplateDoc },
         { id: 'theming', label: 'Theming', component: ThemingDoc },
+        { id: 'dates', label: 'Dates and Time Zones', component: DatesDoc },
         { id: 'accessibility', label: 'Accessibility', component: AccessibilityDoc }
     ];
 }

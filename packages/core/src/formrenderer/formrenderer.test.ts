@@ -1,7 +1,11 @@
 import { Component, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { By } from '@angular/platform-browser';
+import { DatePicker } from '@exhaustive-ui/core/datepicker';
 import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
+import { provideNativeDateAdapter } from '@exhaustive-ui/core/date';
+import { provideLuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import type { FormRendererInvalidSubmitEvent, FormRendererLoaderFn, FormRendererSubmitEvent, FormRendererValue, FormSchema } from '@exhaustive-ui/core/types/formrenderer';
 import { FormRenderer, FormRendererField } from './formrenderer';
 import { formSchemaConditionFields, formSchemaDefaultValue, formSchemaEvaluate, formSchemaFields, formSchemaSteps, formSchemaValidate, provideFormRendererLoaders, provideFormRendererValidators } from './formrenderer.utils';
@@ -638,5 +642,91 @@ describe('FormRenderer advanced', () => {
         await settle(fixture);
         expect(renderer.optionsOf('city', host.schema.fields![6]).map((option) => option.value)).toEqual(['Berlin']);
         expect(host.group.get('city')!.value).toBeNull();
+    });
+});
+
+describe('FormRenderer dates and time zones', () => {
+    const DATE_SCHEMA: FormSchema = {
+        version: 1,
+        fields: [
+            { key: 'when', type: 'date', label: 'When', minimum: '2026-12-10', maximum: '2026-12-20' },
+            { key: 'note', type: 'text', label: 'Note', visibleWhen: { logic: 'and', filters: [{ field: 'when', operator: 'equals', value: '2026-12-10' }] } },
+            { key: 'start', type: 'date', label: 'Start', default: '2026-12-24' }
+        ]
+    };
+
+    let current: ComponentFixture<FormRenderer>;
+
+    /** Picks a day of December 2026 in the DatePicker of a field, as a click on the day does. */
+    async function pick(key: string, day: number): Promise<DatePicker> {
+        const field = current.nativeElement.querySelector(`[data-p-field="${key}"]`) as HTMLElement;
+        const picker = current.debugElement.queryAll(By.directive(DatePicker)).find((item) => field.contains(item.nativeElement))!.componentInstance as DatePicker;
+        picker.onDateSelect(new Event('click'), { day, month: 11, year: 2026, selectable: true });
+        await settle(current);
+        return picker;
+    }
+
+    async function create(providers: any[], value: FormRendererValue) {
+        await TestBed.configureTestingModule({ imports: [FormRenderer], providers: [provideZonelessChangeDetection(), ...providers] }).compileComponents();
+        current = TestBed.createComponent(FormRenderer);
+        current.componentRef.setInput('schema', DATE_SCHEMA);
+        current.componentRef.setInput('value', value);
+        await settle(current);
+        return current.componentInstance;
+    }
+
+    it('keeps Date values with the default adapter', async () => {
+        const renderer = await create([], { when: new Date(2026, 11, 10, 8) });
+        expect(renderer.formGroup().get('when')!.value).toEqual(new Date(2026, 11, 10, 8));
+        expect(renderer.formGroup().get('start')!.value).toEqual(new Date(2026, 11, 24));
+        expect(renderer.formGroup().get('when')!.errors).toBeNull();
+        expect(renderer.outputValue()['note']).toBeNull();
+        expect(renderer.dateOf('2026-12-10')).toEqual(new Date(2026, 11, 10));
+        await pick('when', 15);
+        expect(renderer.formGroup().get('when')!.value).toEqual(new Date(2026, 11, 15));
+        expect(renderer.outputValue()['when']).toEqual(new Date(2026, 11, 15));
+    });
+
+    it('reads, validates and writes the dates through the Luxon adapter, in Paris', async () => {
+        const renderer = await create([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], { when: '2026-12-09T23:00:00Z' });
+        const when = renderer.formGroup().get('when')!;
+        expect(when.value).toBe('2026-12-09T23:00:00.000Z');
+        expect(renderer.formGroup().get('start')!.value).toBe('2026-12-23T23:00:00.000Z');
+        expect(renderer.dateOf('2026-12-10').toISO()).toBe('2026-12-10T00:00:00.000+01:00');
+        // December 10 at 00:00 in Paris: on the minimum day, and the condition sees December 10
+        expect(when.errors).toBeNull();
+        expect('note' in renderer.outputValue()).toBe(true);
+        when.setValue('2026-12-09T22:00:00Z');
+        expect(when.errors?.['mindate']).toBeTruthy();
+        when.setValue('2026-12-20T22:59:00Z');
+        expect(when.errors).toBeNull();
+        when.setValue('2026-12-20T23:00:00Z');
+        expect(when.errors?.['maxdate']).toBeTruthy();
+    });
+
+    it('shows the value of the Luxon adapter in Paris in the DatePicker and writes a picked day as the UTC ISO text', async () => {
+        const renderer = await create([provideLuxonDateAdapter({ zone: 'Europe/Paris' })], { when: '2026-12-09T23:00:00Z' });
+        const shown = current.debugElement.queryAll(By.directive(DatePicker))[0].componentInstance as DatePicker;
+        expect(shown.inputFieldValue()).toContain('10');
+        await pick('when', 15);
+        expect(renderer.formGroup().get('when')!.value).toBe('2026-12-14T23:00:00.000Z');
+        expect(renderer.outputValue()['when']).toBe('2026-12-14T23:00:00.000Z');
+        expect(renderer.formGroup().get('when')!.errors).toBeNull();
+        // The minimum is December 10 in Paris: an earlier day is brought back to it
+        await pick('when', 9);
+        expect(renderer.formGroup().get('when')!.value).toBe('2026-12-09T23:00:00.000Z');
+    });
+
+    it('reads, validates and writes the dates through the native adapter in UTC with ISO values', async () => {
+        const renderer = await create([provideNativeDateAdapter({ zone: 'utc', valueType: 'iso' })], { when: '2026-12-09T23:00:00Z' });
+        const when = renderer.formGroup().get('when')!;
+        expect(when.value).toBe('2026-12-09T23:00:00.000Z');
+        expect(renderer.formGroup().get('start')!.value).toBe('2026-12-24T00:00:00.000Z');
+        // December 9 at 23:00 in UTC: before the minimum, and the condition does not see December 10
+        expect(when.errors?.['mindate']).toBeTruthy();
+        expect('note' in renderer.outputValue()).toBe(false);
+        await pick('when', 15);
+        expect(when.value).toBe('2026-12-15T00:00:00.000Z');
+        expect(when.errors).toBeNull();
     });
 });
