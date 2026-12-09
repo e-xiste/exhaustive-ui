@@ -1,7 +1,7 @@
 import type { SchedulerEvent } from '@exhaustive-ui/core/types/scheduler';
 
 /**
- * Date helpers of the Scheduler, on native Date in local time. Days are added through the calendar fields, so that
+ * Date helpers of the Scheduler, on native Date objects whose local fields show the wall clock of the display zone of the DateAdapter. Days are added through the calendar fields, so that
  * a day stays a day across daylight saving time changes.
  * @internal
  */
@@ -51,7 +51,7 @@ export const isValidDate = (value: unknown): value is Date => value instanceof D
  * An event with its resolved end and kind.
  */
 export interface NormalizedEvent {
-    event: SchedulerEvent;
+    event: SchedulerEvent<any>;
     start: Date;
     end: Date;
     allDay: boolean;
@@ -61,23 +61,29 @@ export interface NormalizedEvent {
     order: number;
 }
 
-export const normalizeEvent = (event: SchedulerEvent, order: number, editable: boolean): NormalizedEvent | null => {
-    if (!event || !isValidDate(event.start)) {
+/**
+ * Resolves the start, the end and the kind of an event. `read` turns its start and end into `Date` objects whose local fields show the wall clock of the
+ * display zone, null when they are not valid dates; by default only valid `Date` objects are read.
+ */
+export const normalizeEvent = (event: SchedulerEvent<any>, order: number, editable: boolean, read: (value: unknown) => Date | null = (value) => (isValidDate(value) ? value : null)): NormalizedEvent | null => {
+    const eventStart = event ? read(event.start) : null;
+    if (!eventStart) {
         return null;
     }
+    const eventEnd = read(event.end);
     const allDay = !!event.allDay;
-    let start = event.start;
+    let start = eventStart;
     let end: Date;
     if (allDay) {
-        start = startOfDay(event.start);
-        if (isValidDate(event.end) && event.end.getTime() > start.getTime()) {
-            const endDay = startOfDay(event.end);
-            end = event.end.getTime() > endDay.getTime() ? addDays(endDay, 1) : endDay;
+        start = startOfDay(eventStart);
+        if (eventEnd && eventEnd.getTime() > start.getTime()) {
+            const endDay = startOfDay(eventEnd);
+            end = eventEnd.getTime() > endDay.getTime() ? addDays(endDay, 1) : endDay;
         } else {
             end = addDays(start, 1);
         }
     } else {
-        end = isValidDate(event.end) && event.end.getTime() > start.getTime() ? event.end : addMinutes(start, 60);
+        end = eventEnd && eventEnd.getTime() > start.getTime() ? eventEnd : addMinutes(start, 60);
     }
     return { event, start, end, allDay, allDayRow: allDay || end.getTime() - start.getTime() >= DAY, editable: event.editable ?? editable, order };
 };

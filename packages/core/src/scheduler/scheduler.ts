@@ -29,6 +29,7 @@ import { BaseComponent } from '@exhaustive-ui/core/basecomponent';
 import { Bind, BindModule } from '@exhaustive-ui/core/bind';
 import { formatMessage, injectLabels, injectLocale, injectTranslation } from '@exhaustive-ui/core/config';
 import { Button } from '@exhaustive-ui/core/button';
+import { DateAdapter, injectDateNames } from '@exhaustive-ui/core/date';
 import { ChevronLeftIcon, ChevronRightIcon } from '@exhaustive-ui/core/icons';
 import { Popover } from '@exhaustive-ui/core/popover';
 import { SelectButton } from '@exhaustive-ui/core/selectbutton';
@@ -55,7 +56,6 @@ import {
     dayDiff,
     dayKey,
     isSameDay,
-    isValidDate,
     isWeekend,
     layoutDay,
     LIGHT_TEXT,
@@ -99,6 +99,14 @@ export const SCHEDULER_DEFAULT_LABELS: SchedulerLabels = {
     moved: '{0} moved to {1}',
     editableHint: 'Alt and arrow keys move the event, Alt Shift and up or down arrow resize it'
 };
+
+function isEnglish(locale: string): boolean {
+    try {
+        return new Intl.Locale(locale).language === 'en';
+    } catch {
+        return locale.toLowerCase().startsWith('en');
+    }
+}
 
 /** A visible day. */
 export interface SchedulerDay {
@@ -492,6 +500,8 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
 
     private readonly translation = injectTranslation();
 
+    private readonly dateAdapter = inject(DateAdapter);
+
     constructor() {
         super();
         this.bindHostAttrs(this.bindDirectiveInstance, () => this.ptms(['host', 'root']));
@@ -511,7 +521,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
             const key = `${view}|${start.getTime()}|${end.getTime()}`;
             if (key !== this.lastRangeKey) {
                 this.lastRangeKey = key;
-                untracked(() => this.onViewChange.emit({ view, start, end }));
+                untracked(() => this.onViewChange.emit({ view, start: this.toValue(start), end: this.toValue(end) }));
             }
         });
 
@@ -526,11 +536,12 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     /******************** Inputs ********************/
 
     /**
-     * Events to display. The component never changes them: apply the changes emitted by onEventChange to the array.
+     * Events to display. The component never changes them: apply the changes emitted by onEventChange to the array. Their dates are `Date` objects, ISO
+     * 8601 texts or values of the DateAdapter, shown on the wall clock of its display zone.
      * @defaultValue []
      * @group Props
      */
-    readonly events = input<SchedulerEvent[] | null | undefined>([]);
+    readonly events = input<SchedulerEvent<any>[] | null | undefined>([]);
     /**
      * Current view, two-way bindable.
      * @defaultValue 'month'
@@ -538,10 +549,11 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
      */
     readonly view = model<SchedulerView>('month');
     /**
-     * Date of the visible range, two-way bindable. Defaults to the current date.
+     * Date of the visible range, two-way bindable: a Date, an ISO 8601 text, or the value type of the DateAdapter. Navigation writes back what the
+     * DateAdapter serializes. Defaults to the current date.
      * @group Props
      */
-    readonly date = model<Date>(new Date());
+    readonly date = model<any>(new Date());
     /**
      * Views offered by the view switcher, in this order. The switcher is hidden when there is only one.
      * @defaultValue ['month', 'week', 'day', 'agenda']
@@ -554,7 +566,8 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
      */
     readonly locale = input<string | undefined>();
     /**
-     * First day of the week, 0 for Sunday to 6 for Saturday. Defaults to firstDayOfWeek of the translation configuration.
+     * First day of the week, 0 for Sunday to 6 for Saturday. Defaults to firstDayOfWeek of the translation configuration when the application set it,
+     * otherwise to the first day of the week of the locale (Sunday for English locales).
      * @group Props
      */
     readonly firstDayOfWeek = input<number | undefined, unknown>(undefined, { transform: (value: unknown) => (value === undefined || value === null || value === '' ? undefined : numberAttribute(value)) });
@@ -665,37 +678,37 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
      * @param {SchedulerEventClickEvent} event - Custom event.
      * @group Emits
      */
-    readonly onEventClick = output<SchedulerEventClickEvent>();
+    readonly onEventClick = output<SchedulerEventClickEvent<any>>();
     /**
      * Callback to invoke when a day is clicked, in the month view or the all-day row.
      * @param {SchedulerDateClickEvent} event - Custom event.
      * @group Emits
      */
-    readonly onDateClick = output<SchedulerDateClickEvent>();
+    readonly onDateClick = output<SchedulerDateClickEvent<any>>();
     /**
      * Callback to invoke when a time slot of the week or day view is clicked.
      * @param {SchedulerDateClickEvent} event - Custom event.
      * @group Emits
      */
-    readonly onSlotClick = output<SchedulerDateClickEvent>();
+    readonly onSlotClick = output<SchedulerDateClickEvent<any>>();
     /**
      * Callback to invoke when a range of days or slots is selected, when selectable.
      * @param {SchedulerRangeSelectEvent} event - Custom event.
      * @group Emits
      */
-    readonly onRangeSelect = output<SchedulerRangeSelectEvent>();
+    readonly onRangeSelect = output<SchedulerRangeSelectEvent<any>>();
     /**
      * Callback to invoke after an event is moved or resized. Update the events with the new dates.
      * @param {SchedulerEventChangeEvent} event - Custom event.
      * @group Emits
      */
-    readonly onEventChange = output<SchedulerEventChangeEvent>();
+    readonly onEventChange = output<SchedulerEventChangeEvent<any>>();
     /**
      * Callback to invoke when the view or the visible range changes, and once at start, to load the events of the range.
      * @param {SchedulerViewChangeEvent} event - Custom event.
      * @group Emits
      */
-    readonly onViewChange = output<SchedulerViewChangeEvent>();
+    readonly onViewChange = output<SchedulerViewChangeEvent<any>>();
 
     /******************** Templates ********************/
 
@@ -710,7 +723,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
      * @param {SchedulerHeaderTemplateContext} context - header context.
      * @group Templates
      */
-    readonly headerTemplate = contentChild<TemplateRef<SchedulerHeaderTemplateContext>>('header', { descendants: false });
+    readonly headerTemplate = contentChild<TemplateRef<SchedulerHeaderTemplateContext<any>>>('header', { descendants: false });
 
     readonly morePopover = viewChild<Popover>('morePopover');
 
@@ -727,7 +740,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     readonly announcement = signal('');
 
     /** Day of the cell or slot that has the keyboard focus. */
-    readonly activeDate = linkedSignal(() => startOfDay(isValidDate(this.date()) ? this.date() : new Date()));
+    readonly activeDate = linkedSignal(() => startOfDay(this.viewDate()));
 
     /** Slot that has the keyboard focus in the time grid. */
     readonly activeSlot = linkedSignal(() => this.clampSlot(Math.floor(((this.scrollToHour() - this.startHour()) * 60) / this.slot())));
@@ -743,7 +756,8 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
 
     readonly moreKey = signal<string | null>(null);
 
-    readonly now = signal(new Date());
+    /** The current time, on the wall clock of the display zone. */
+    readonly now = signal(this.wallNow());
 
     private lastRangeKey = '';
 
@@ -783,10 +797,17 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
 
     readonly resolvedLocale = computed(() => this.locale() || this.appLocale || 'en-US');
 
+    /** Names and first day of the week of the translation when the application set them, otherwise of the locale. */
+    private readonly dateNames = injectDateNames(this.locale);
+
     readonly weekStart = computed(() => {
-        const value = this.firstDayOfWeek() ?? this.translation()?.firstDayOfWeek ?? 0;
+        // English locales keep the first day of the translation, Sunday by default, as they keep its English names.
+        const value = this.firstDayOfWeek() ?? (isEnglish(this.messageLocale()) ? (this.translation()?.firstDayOfWeek ?? 0) : this.dateNames().firstDayOfWeek);
         return ((Math.trunc(value) % 7) + 7) % 7;
     });
+
+    /** The date input on the wall clock of the display zone, or now when it is empty or not a valid date. */
+    readonly viewDate = computed(() => this.toWallClock(this.date()) ?? this.wallNow());
 
     readonly slot = computed(() => Math.max(5, Math.min(240, this.slotDuration() || 30)));
 
@@ -818,7 +839,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     });
 
     readonly rangeStart = computed(() => {
-        const date = isValidDate(this.date()) ? this.date() : new Date();
+        const date = this.viewDate();
         switch (this.view()) {
             case 'month':
                 return startOfWeek(startOfMonth(date), this.weekStart());
@@ -831,7 +852,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
 
     readonly rangeEnd = computed(() => {
         const start = this.rangeStart();
-        const date = isValidDate(this.date()) ? this.date() : new Date();
+        const date = this.viewDate();
         switch (this.view()) {
             case 'month': {
                 const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0);
@@ -851,7 +872,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
         const start = this.rangeStart();
         const count = dayDiff(start, this.rangeEnd());
         const view = this.view();
-        const month = (isValidDate(this.date()) ? this.date() : new Date()).getMonth();
+        const month = this.viewDate().getMonth();
         const today = this.now();
         const { longDate, weekdayShort } = this.formatters();
         const hideWeekends = !this.showWeekends() && (view === 'month' || view === 'week');
@@ -906,7 +927,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     readonly normalized = computed<NormalizedEvent[]>(() => {
         const editable = this.editable();
         return (this.events() ?? [])
-            .map((event, index) => normalizeEvent(event, index, editable))
+            .map((event, index) => normalizeEvent(event, index, editable, (value) => this.toWallClock(value)))
             .filter((item): item is NormalizedEvent => !!item)
             .sort(compareEvents);
     });
@@ -1023,7 +1044,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
         const start = this.rangeStart();
         switch (this.view()) {
             case 'month':
-                return monthYear.format(isValidDate(this.date()) ? this.date() : new Date());
+                return monthYear.format(this.viewDate());
             case 'day':
                 return longDate.format(start);
             case 'week': {
@@ -1047,8 +1068,8 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
         $implicit: this.title(),
         title: this.title(),
         view: this.view(),
-        start: this.rangeStart(),
-        end: this.rangeEnd(),
+        start: this.toValue(this.rangeStart()),
+        end: this.toValue(this.rangeEnd()),
         today: () => this.today(),
         prev: () => this.prev(),
         next: () => this.next(),
@@ -1071,7 +1092,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     onAfterViewInit() {
         if (!isPlatformBrowser(this.platformId)) return;
         const window = this.document.defaultView;
-        this.nowTimer = window?.setInterval(() => this.now.set(new Date()), MINUTE);
+        this.nowTimer = window?.setInterval(() => this.now.set(this.wallNow()), MINUTE);
     }
 
     onDestroy() {
@@ -1086,7 +1107,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
      * @group Method
      */
     today() {
-        this.date.set(new Date());
+        this.date.set(this.dateAdapter.serialize(this.dateAdapter.now()));
         this.announceNavigation();
     }
 
@@ -1120,7 +1141,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     }
 
     private navigate(direction: number) {
-        const date = isValidDate(this.date()) ? this.date() : new Date();
+        const date = this.viewDate();
         let next: Date;
         switch (this.view()) {
             case 'month':
@@ -1137,7 +1158,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
                 while (!this.showWeekends() && isWeekend(next)) next = addDays(next, direction);
         }
         this.selection.set(null);
-        this.date.set(next);
+        this.date.set(this.toValue(next));
         this.announceNavigation();
     }
 
@@ -1254,12 +1275,12 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     onDayClick(event: MouseEvent, day: SchedulerDay) {
         if (this.suppressClick) return;
         this.activeDate.set(day.date);
-        this.onDateClick.emit({ originalEvent: event, start: day.date, end: addDays(day.date, 1), allDay: true });
+        this.onDateClick.emit({ originalEvent: event, start: this.toValue(day.date), end: this.toValue(addDays(day.date, 1)), allDay: true });
     }
 
     onAllDayClick(event: MouseEvent, day: SchedulerDay) {
         if (this.suppressClick) return;
-        this.onDateClick.emit({ originalEvent: event, start: day.date, end: addDays(day.date, 1), allDay: true });
+        this.onDateClick.emit({ originalEvent: event, start: this.toValue(day.date), end: this.toValue(addDays(day.date, 1)), allDay: true });
     }
 
     handleSlotClick(event: Event, day: SchedulerDay, slot: SchedulerSlot) {
@@ -1267,7 +1288,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
         this.activeDate.set(day.date);
         this.activeSlot.set(slot.index);
         const start = atMinutes(day.date, slot.minutes);
-        this.onSlotClick.emit({ originalEvent: event, start, end: atMinutes(day.date, slot.minutes + this.slot()), allDay: false });
+        this.onSlotClick.emit({ originalEvent: event, start: this.toValue(start), end: this.toValue(atMinutes(day.date, slot.minutes + this.slot())), allDay: false });
     }
 
     onCellFocus(day: SchedulerDay) {
@@ -1337,7 +1358,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
                 if (selection && this.selectable()) {
                     this.emitRangeSelect(event, selection);
                 } else {
-                    this.onDateClick.emit({ originalEvent: event, start: day, end: addDays(day, 1), allDay: true });
+                    this.onDateClick.emit({ originalEvent: event, start: this.toValue(day), end: this.toValue(addDays(day, 1)), allDay: true });
                 }
                 break;
             }
@@ -1383,7 +1404,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
                     this.emitRangeSelect(event, selection);
                 } else {
                     const minutes = this.slots()[slot]?.minutes ?? 0;
-                    this.onSlotClick.emit({ originalEvent: event, start: atMinutes(day, minutes), end: atMinutes(day, minutes + this.slot()), allDay: false });
+                    this.onSlotClick.emit({ originalEvent: event, start: this.toValue(atMinutes(day, minutes)), end: this.toValue(atMinutes(day, minutes + this.slot())), allDay: false });
                 }
                 break;
             }
@@ -1514,7 +1535,7 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
         const visible = this.dayByKey().has(dayKey(day));
         this.activeDate.set(day);
         if (!visible) {
-            this.date.set(day);
+            this.date.set(this.toValue(day));
             this.activeDate.set(day);
             this.announceNavigation();
         }
@@ -1536,13 +1557,13 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
     }
 
     private emitRangeSelect(event: Event | undefined, selection: SchedulerSelection) {
-        this.onRangeSelect.emit({ originalEvent: event, start: selection.start, end: selection.end, allDay: selection.allDay });
+        this.onRangeSelect.emit({ originalEvent: event, start: this.toValue(selection.start), end: this.toValue(selection.end), allDay: selection.allDay });
         this.clearSelection();
     }
 
     private emitChange(event: Event | undefined, item: NormalizedEvent, start: Date, end: Date, type: 'move' | 'resize') {
         if (start.getTime() === item.start.getTime() && end.getTime() === item.end.getTime()) return;
-        this.onEventChange.emit({ originalEvent: event, event: item.event, start, end, oldStart: item.start, oldEnd: item.end, type });
+        this.onEventChange.emit({ originalEvent: event, event: item.event, start: this.toValue(start), end: this.toValue(end), oldStart: this.toValue(item.start), oldEnd: this.toValue(item.end), type });
         this.announce(this.formatLabel('moved', item.event.title, this.describeTime(start, end, item.allDay)));
         if (event instanceof KeyboardEvent) {
             const id = String(item.event.id);
@@ -1823,6 +1844,21 @@ export class Scheduler extends BaseComponent<SchedulerPassThrough> {
         const day = this.dayByKey().get(key);
         if (!day || !overlaps(preview.start, preview.end, day.date, addDays(day.date, 1))) return [];
         return [{ key: 'ghost', item: preview.item, isStart: true, isEnd: true, timeText: '' }];
+    }
+
+    /** A date of the model on the wall clock of the display zone, null when it is empty or not a valid date. */
+    private toWallClock(value: unknown): Date | null {
+        const read = this.dateAdapter.deserialize(value);
+        return read === null ? null : this.dateAdapter.toWallClockDate(read);
+    }
+
+    /** A date on the wall clock of the display zone as the DateAdapter writes it to the model and the outputs. */
+    private toValue(date: Date): any {
+        return this.dateAdapter.serialize(this.dateAdapter.fromWallClockDate(date));
+    }
+
+    private wallNow(): Date {
+        return this.dateAdapter.toWallClockDate(this.dateAdapter.now());
     }
 
     private formatRange(formatter: Intl.DateTimeFormat, start: Date, end: Date) {
