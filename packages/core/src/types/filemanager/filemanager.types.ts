@@ -177,9 +177,9 @@ export interface FileManagerItem {
      */
     size?: number;
     /**
-     * Date of the last change.
+     * Date of the last change: a Date, an ISO 8601 text, a timestamp or the value type of the DateAdapter. It is shown in the display zone of the adapter.
      */
-    modified?: Date | string | number;
+    modified?: Date | string | number | unknown;
     /**
      * MIME type of a file, such as `image/png`; guessed from the extension when missing.
      */
@@ -242,9 +242,9 @@ export interface FileManagerDetail {
      */
     label: string;
     /**
-     * Its value; dates and numbers are formatted with the locale.
+     * Its value; dates (a Date or a value of the DateAdapter) and numbers are formatted with the locale, the dates in the display zone of the adapter.
      */
-    value: string | number | Date | null | undefined;
+    value: string | number | Date | null | undefined | unknown;
 }
 
 /**
@@ -317,9 +317,9 @@ export interface FileManagerMemoryNode {
      */
     size?: number;
     /**
-     * Date of the last change.
+     * Date of the last change: a Date, an ISO 8601 text, a timestamp or the value type of the DateAdapter. It is shown in the display zone of the adapter.
      */
-    modified?: Date | string | number;
+    modified?: Date | string | number | unknown;
     /**
      * MIME type of the file.
      */

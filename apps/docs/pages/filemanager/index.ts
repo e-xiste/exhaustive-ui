@@ -1,3 +1,4 @@
+import { DatesDoc } from '@/doc/filemanager/dates-doc';
 import { AccessibilityDoc } from '@/doc/filemanager/accessibility-doc';
 import { BasicDoc } from '@/doc/filemanager/basic-doc';
 import { DragDropDoc } from '@/doc/filemanager/dragdrop-doc';
@@ -39,6 +40,7 @@ export class FileManagerDemo {
         { id: 'dragdrop', label: 'Drag and Drop', component: DragDropDoc },
         { id: 'template', label: 'Templates', component: TemplateDoc },
         { id: 'toolbar', label: 'Customizing the Toolbar and Menu', component: ToolbarDoc },
+        { id: 'dates', label: 'Dates and Time Zones', component: DatesDoc },
         { id: 'accessibility', label: 'Accessibility', component: AccessibilityDoc }
     ];
 }

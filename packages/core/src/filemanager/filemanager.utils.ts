@@ -283,9 +283,10 @@ export function fileManagerFormatSize(bytes: number | null | undefined, units: s
  * A Date from the `modified` value of an entry, or null.
  * @group Utils
  */
-export function fileManagerToDate(value: Date | string | number | null | undefined): Date | null {
+export function fileManagerToDate(value: unknown): Date | null {
     if (value === null || value === undefined || value === '') return null;
-    const date = value instanceof Date ? value : new Date(value);
+    // Other values, such as a Luxon DateTime, are read through their valueOf, the timestamp
+    const date = value instanceof Date ? value : new Date(value as string | number);
     return isNaN(date.getTime()) ? null : date;
 }
 
