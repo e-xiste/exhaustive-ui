@@ -201,7 +201,13 @@ export const style = /*css*/ `
     }
 
     .p-spreadsheet-grid:focus-visible {
-        box-shadow: inset 0 0 0 dt('spreadsheet.focus.ring.width') dt('spreadsheet.focus.ring.color');
+        outline: none;
+    }
+
+    /* the ring goes around the whole sheet: drawn on the grid, the cells would cover most of it */
+    .p-spreadsheet:has(> .p-spreadsheet-grid:focus-visible) {
+        outline: dt('spreadsheet.focus.ring.width') dt('spreadsheet.focus.ring.style') dt('spreadsheet.focus.ring.color');
+        outline-offset: dt('spreadsheet.focus.ring.offset');
     }
 
     .p-spreadsheet-content {
