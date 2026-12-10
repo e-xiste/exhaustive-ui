@@ -17,7 +17,9 @@
         "keyNames.shift",
         "keyNames.tab",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "ar-TN": [
         "formBuilder.dateFormatHint",
@@ -37,7 +39,9 @@
         "keyNames.shift",
         "keyNames.tab",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "bg": [
         "formBuilder.json",
@@ -57,7 +61,9 @@
         "keyNames.tab",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "bn": [
         "formBuilder.dateFormatHint",
@@ -82,7 +88,9 @@
         "richTextEditor.strikeGlyph",
         "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "bs": [
         "aria.filterLabel",
@@ -111,7 +119,14 @@
         "richTextEditor.link",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.format",
+        "spreadsheet.formula",
+        "spreadsheet.formulaBar",
+        "spreadsheet.formulaDescription",
+        "spreadsheet.statusBar",
+        "spreadsheet.true"
     ],
     "ca": [
         "aria.toggleOff",
@@ -148,6 +163,8 @@
         "richTextEditor.linkUrl",
         "scheduler.agenda",
         "smartPasteButton.no",
+        "spreadsheet.format",
+        "spreadsheet.formats.text",
         "stampDesigner.text"
     ],
     "ckb": [
@@ -168,7 +185,9 @@
         "keyNames.shift",
         "keyNames.tab",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "cs": [
         "diagram.diagram",
@@ -198,6 +217,7 @@
         "scheduler.agenda",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
+        "spreadsheet.formats.text",
         "stampDesigner.text"
     ],
     "da": [
@@ -250,6 +270,9 @@
         "smartPasteButton.stop",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
+        "spreadsheet.format",
+        "spreadsheet.statusBar",
+        "spreadsheet.sum",
         "stampDesigner.fontSans",
         "stampDesigner.fontSerif",
         "stampDesigner.oval",
@@ -293,6 +316,9 @@
         "richTextEditor.link",
         "richTextEditor.linkUrl",
         "smartTextarea.tabKey",
+        "spreadsheet.format",
+        "spreadsheet.formats.text",
+        "spreadsheet.statusBar",
         "stampDesigner.oval",
         "stampDesigner.text"
     ],
@@ -333,6 +359,9 @@
         "richTextEditor.link",
         "richTextEditor.linkUrl",
         "smartTextarea.tabKey",
+        "spreadsheet.format",
+        "spreadsheet.formats.text",
+        "spreadsheet.statusBar",
         "stampDesigner.oval",
         "stampDesigner.text"
     ],
@@ -373,6 +402,9 @@
         "richTextEditor.link",
         "richTextEditor.linkUrl",
         "smartTextarea.tabKey",
+        "spreadsheet.format",
+        "spreadsheet.formats.text",
+        "spreadsheet.statusBar",
         "stampDesigner.oval",
         "stampDesigner.text"
     ],
@@ -395,7 +427,9 @@
         "keyNames.tab",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "es": [
         "aria.toggleOff",
@@ -466,7 +500,9 @@
         "richTextEditor.strikeGlyph",
         "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "fi": [
         "formBuilder.json",
@@ -529,6 +565,8 @@
         "richTextEditor.linkUrl",
         "signaturePad.signature",
         "smartTextarea.tabKey",
+        "spreadsheet.format",
+        "spreadsheet.formats.date",
         "stampDesigner.date",
         "stampDesigner.double",
         "stampDesigner.rectangle",
@@ -575,7 +613,9 @@
         "richTextEditor.strikeGlyph",
         "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "hi": [
         "formBuilder.dateFormatHint",
@@ -601,7 +641,9 @@
         "richTextEditor.strikeGlyph",
         "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "hr": [
         "aria.font",
@@ -626,6 +668,11 @@
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.formula",
+        "spreadsheet.formulaBar",
+        "spreadsheet.formulaDescription",
+        "spreadsheet.true",
         "stampDesigner.font"
     ],
     "ht": [
@@ -705,6 +752,12 @@
         "scheduler.agenda",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
+        "spreadsheet.edit",
+        "spreadsheet.false",
+        "spreadsheet.format",
+        "spreadsheet.formats.boolean",
+        "spreadsheet.statusBar",
+        "spreadsheet.true",
         "stampDesigner.font",
         "stampDesigner.fontSans",
         "stampDesigner.fontSerif",
@@ -728,7 +781,9 @@
         "keyNames.shift",
         "keyNames.tab",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "it": [
         "aria.toggleOff",
@@ -756,7 +811,10 @@
         "richTextEditor.linkUrl",
         "scheduler.agenda",
         "smartPasteButton.no",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.formula",
+        "spreadsheet.formulaBar",
+        "spreadsheet.formulaDescription"
     ],
     "ja": [
         "formBuilder.dateFormatHint",
@@ -778,7 +836,9 @@
         "keyNames.tab",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "kk": [
         "formBuilder.json",
@@ -797,7 +857,9 @@
         "keyNames.shift",
         "keyNames.tab",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "km": [
         "formBuilder.json",
@@ -822,7 +884,9 @@
         "richTextEditor.strikeGlyph",
         "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "ko": [
         "formBuilder.dateFormatHint",
@@ -843,7 +907,9 @@
         "keyNames.tab",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "ku": [
         "commandPalette.escapeKey",
@@ -868,7 +934,10 @@
         "keyNames.tab",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.format",
+        "spreadsheet.true"
     ],
     "ky": [
         "formBuilder.json",
@@ -892,7 +961,9 @@
         "richTextEditor.strikeGlyph",
         "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "lt": [
         "formBuilder.json",
@@ -912,7 +983,9 @@
         "keyNames.tab",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "lv": [
         "formBuilder.json",
@@ -932,7 +1005,12 @@
         "keyNames.tab",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.formula",
+        "spreadsheet.formulaBar",
+        "spreadsheet.formulaDescription",
+        "spreadsheet.true"
     ],
     "ms": [
         "editor.monospace",
@@ -968,6 +1046,17 @@
         "scheduler.agenda",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
+        "spreadsheet.cellEditor",
+        "spreadsheet.edit",
+        "spreadsheet.false",
+        "spreadsheet.format",
+        "spreadsheet.formats.boolean",
+        "spreadsheet.formula",
+        "spreadsheet.formulaBar",
+        "spreadsheet.formulaDescription",
+        "spreadsheet.import",
+        "spreadsheet.statusBar",
+        "spreadsheet.true",
         "stampDesigner.fontSans",
         "stampDesigner.fontSerif",
         "stampDesigner.fontSlab"
@@ -991,7 +1080,9 @@
         "keyNames.tab",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "nb-NO": [
         "chat.send",
@@ -1087,6 +1178,8 @@
         "scheduler.week",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
+        "spreadsheet.spreadsheet",
+        "spreadsheet.statusBar",
         "treemap.view"
     ],
     "pl": [
@@ -1224,6 +1317,11 @@
         "richTextEditor.link",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.formats.boolean",
+        "spreadsheet.formats.text",
+        "spreadsheet.formulaDescription",
+        "spreadsheet.true",
         "stampDesigner.font",
         "stampDesigner.separator",
         "stampDesigner.text",
@@ -1277,6 +1375,9 @@
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.formats.text",
+        "spreadsheet.true",
         "stampDesigner.text"
     ],
     "sl": [
@@ -1301,7 +1402,12 @@
         "keyNames.tab",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.formula",
+        "spreadsheet.formulaBar",
+        "spreadsheet.formulaDescription",
+        "spreadsheet.true"
     ],
     "sq": [
         "editor.normal",
@@ -1324,7 +1430,11 @@
         "keyNames.tab",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.formulaBar",
+        "spreadsheet.formulaDescription",
+        "spreadsheet.true"
     ],
     "sr-RS": [
         "commandPalette.escapeKey",
@@ -1384,6 +1494,9 @@
         "mediaPlayer.seeked",
         "pdfViewer.zoom",
         "richTextEditor.linkUrl",
+        "spreadsheet.format",
+        "spreadsheet.formats.text",
+        "spreadsheet.statusBar",
         "stampDesigner.fontSans",
         "stampDesigner.fontSerif",
         "stampDesigner.oval",
@@ -1412,7 +1525,9 @@
         "richTextEditor.strikeGlyph",
         "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "tl": [
         "aria.font",
@@ -1476,6 +1591,16 @@
         "smartPasteButton.label",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
+        "spreadsheet.average",
+        "spreadsheet.false",
+        "spreadsheet.format",
+        "spreadsheet.formats.boolean",
+        "spreadsheet.formula",
+        "spreadsheet.formulaBar",
+        "spreadsheet.formulaDescription",
+        "spreadsheet.spreadsheet",
+        "spreadsheet.statusBar",
+        "spreadsheet.true",
         "stampDesigner.border",
         "stampDesigner.font",
         "stampDesigner.fontSans",
@@ -1546,7 +1671,9 @@
         "keyNames.tab",
         "richTextEditor.linkUrl",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "uz": [
         "filterBuilder.operatorPlaceholder",
@@ -1573,6 +1700,12 @@
         "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
         "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.format",
+        "spreadsheet.formula",
+        "spreadsheet.formulaBar",
+        "spreadsheet.formulaDescription",
+        "spreadsheet.true",
         "stampDesigner.oval"
     ],
     "vi": [
@@ -1598,7 +1731,9 @@
         "richTextEditor.strikeGlyph",
         "richTextEditor.underlineGlyph",
         "smartTextarea.enterKey",
-        "smartTextarea.tabKey"
+        "smartTextarea.tabKey",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "zh-CN": [
         "formBuilder.dateFormatHint",
@@ -1616,7 +1751,9 @@
         "keyNames.pageDown",
         "keyNames.pageUp",
         "keyNames.shift",
-        "keyNames.tab"
+        "keyNames.tab",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ],
     "zh-TW": [
         "formBuilder.dateFormatHint",
@@ -1634,6 +1771,8 @@
         "keyNames.pageDown",
         "keyNames.pageUp",
         "keyNames.shift",
-        "keyNames.tab"
+        "keyNames.tab",
+        "spreadsheet.false",
+        "spreadsheet.true"
     ]
 }

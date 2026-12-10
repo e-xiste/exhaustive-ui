@@ -367,6 +367,10 @@
                             "routerLink": "/scheduler"
                         },
                         {
+                            "name": "Spreadsheet",
+                            "routerLink": "/spreadsheet"
+                        },
+                        {
                             "name": "Table",
                             "routerLink": "/table"
                         },

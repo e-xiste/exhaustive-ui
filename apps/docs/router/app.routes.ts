@@ -273,6 +273,7 @@ export const routes: Routes = [
             },
             { path: 'slider', loadChildren: () => import('@/pages/slider/routes') },
             { path: 'sparkline', loadChildren: () => import('@/pages/sparkline/routes') },
+            { path: 'spreadsheet', loadChildren: () => import('@/pages/spreadsheet/routes') },
             {
                 path: 'speeddial',
                 loadChildren: () => import('@/pages/speeddial/routes')

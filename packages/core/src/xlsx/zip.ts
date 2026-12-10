@@ -167,3 +167,82 @@ export async function zip(entries: ZipEntry[], compression: ZipCompression = 'de
 
     return assemble(prepared);
 }
+
+/** Inflates raw deflate data, giving up past `limit` bytes so that a small archive can not fill the memory. */
+async function inflateRaw(data: Uint8Array, limit: number): Promise<Uint8Array> {
+    if (typeof DecompressionStream === 'undefined') throw new Error('DecompressionStream is not available');
+    const reader = new Blob([data as BlobPart])
+        .stream()
+        .pipeThrough(new DecompressionStream('deflate-raw' as CompressionFormat))
+        .getReader();
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > limit) {
+            await reader.cancel();
+            throw new Error('ZIP archive too large');
+        }
+        chunks.push(value);
+    }
+    const result = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) {
+        result.set(chunk, offset);
+        offset += chunk.byteLength;
+    }
+
+    return result;
+}
+
+/**
+ * Reads the files of a ZIP archive: stored entries, and deflated ones inflated with the `DecompressionStream('deflate-raw')` of the platform.
+ * No encryption, no ZIP64.
+ * @param bytes - The archive.
+ * @param options - `maxSize`: largest total size of the files once inflated, 512 MB by default.
+ * @returns The files, by path.
+ * @throws When the data is not a ZIP archive, an entry uses another compression, or the files are larger than `maxSize`.
+ */
+export async function unzip(bytes: Uint8Array, options: { maxSize?: number } = {}): Promise<Map<string, Uint8Array>> {
+    let room = options.maxSize ?? 512 * 1024 * 1024;
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    // The end of central directory record is in the last 64 KB + 22 bytes
+    let end = -1;
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) {
+            end = i;
+            break;
+        }
+    }
+    if (end < 0) throw new Error('Not a ZIP archive');
+    const count = view.getUint16(end + 10, true);
+    let offset = view.getUint32(end + 16, true);
+    const decoder = new TextDecoder();
+    const files = new Map<string, Uint8Array>();
+    for (let index = 0; index < count; index++) {
+        if (view.getUint32(offset, true) !== 0x02014b50) throw new Error('Invalid ZIP central directory');
+        const method = view.getUint16(offset + 10, true);
+        const compressedSize = view.getUint32(offset + 20, true);
+        const nameLength = view.getUint16(offset + 28, true);
+        const extraLength = view.getUint16(offset + 30, true);
+        const commentLength = view.getUint16(offset + 32, true);
+        const localOffset = view.getUint32(offset + 42, true);
+        const name = decoder.decode(bytes.subarray(offset + 46, offset + 46 + nameLength));
+        offset += 46 + nameLength + extraLength + commentLength;
+        if (name.endsWith('/')) continue;
+        if (view.getUint32(localOffset, true) !== 0x04034b50) throw new Error('Invalid ZIP entry');
+        const dataStart = localOffset + 30 + view.getUint16(localOffset + 26, true) + view.getUint16(localOffset + 28, true);
+        const data = bytes.subarray(dataStart, dataStart + compressedSize);
+        let file: Uint8Array;
+        if (method === 0) file = data;
+        else if (method === 8) file = await inflateRaw(data, room);
+        else throw new Error(`Unsupported ZIP compression ${method}`);
+        room -= file.byteLength;
+        if (room < 0) throw new Error('ZIP archive too large');
+        files.set(name, file);
+    }
+
+    return files;
+}
