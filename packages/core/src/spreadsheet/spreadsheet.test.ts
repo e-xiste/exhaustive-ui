@@ -278,6 +278,34 @@ describe('Spreadsheet', () => {
             expect(activeRef()).toBe('A21');
         });
 
+        it('points aria-activedescendant only to a rendered cell', async () => {
+            host.data.set(Array.from({ length: 500 }, (_, r) => [r]));
+            await render();
+            expect(grid().getAttribute('aria-activedescendant')).toBe(cell('A1')!.id);
+            grid().scrollTop = 32 * 300;
+            grid().dispatchEvent(new Event('scroll'));
+            await render();
+            expect(cell('A1')).toBeNull();
+            expect(grid().getAttribute('aria-activedescendant')).toBeNull();
+            await key('ArrowDown');
+            expect(grid().getAttribute('aria-activedescendant')).toBe(cell('A2')!.id);
+        });
+
+        it('stops resizing a column on pointercancel, putting the width back', async () => {
+            const resizer = q('[data-p-resize-col="1"]')!;
+            const before = sheet.columnOffsets()[2] - sheet.columnOffsets()[1];
+            resizer.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: 300 }));
+            document.dispatchEvent(new PointerEvent('pointermove', { clientX: 360 }));
+            await render();
+            expect(sheet.columnOffsets()[2] - sheet.columnOffsets()[1]).toBe(before + 60);
+            document.dispatchEvent(new PointerEvent('pointercancel'));
+            await render();
+            expect(sheet.columnOffsets()[2] - sheet.columnOffsets()[1]).toBe(before);
+            document.dispatchEvent(new PointerEvent('pointermove', { clientX: 400 }));
+            await render();
+            expect(sheet.columnOffsets()[2] - sheet.columnOffsets()[1]).toBe(before);
+        });
+
         it('keeps frozen rows and columns rendered when scrolling', async () => {
             host.data.set(Array.from({ length: 500 }, (_, r) => Array.from({ length: 30 }, (_, c) => `${r}:${c}`)));
             host.frozenRows.set(1);
@@ -1210,6 +1238,44 @@ class ContrastHost {
         [1, 2]
     ];
 }
+
+@Component({
+    standalone: true,
+    imports: [Spreadsheet],
+    template: `<div dir="rtl"><p-spreadsheet [rowCount]="200" [colCount]="6" scrollHeight="12rem" [showToolbar]="false" /></div>`
+})
+class RtlHost {}
+
+describe('Spreadsheet pointer', () => {
+    it('finds the cell under the pointer from right to left, with the scrollbar on the left', async () => {
+        TestBed.configureTestingModule({ imports: [RtlHost], providers: [provideZonelessChangeDetection(), provideExhaustive({ theme: { preset: Aura } })] });
+        const fixture = TestBed.createComponent(RtlHost);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        await flush();
+        fixture.detectChanges();
+        const sheet = fixture.debugElement.query((debug) => debug.componentInstance instanceof Spreadsheet).componentInstance as Spreadsheet;
+        const grid = fixture.nativeElement.querySelector('[role="grid"]') as HTMLElement;
+        // the browser of the tests hides its scrollbars: a classic scrollbar of 16 pixels, on the left as right to left puts it, is simulated
+        const width = grid.clientWidth;
+        Object.defineProperty(grid, 'clientLeft', { configurable: true, get: () => 16 });
+        Object.defineProperty(grid, 'clientWidth', { configurable: true, get: () => width - 16 });
+        for (const [row, col, ref] of [
+            [2, 2, 'C3'],
+            [0, 0, 'A1'],
+            [4, 5, 'F5']
+        ] as const) {
+            const target = fixture.nativeElement.querySelector(`#${sheet.uid}_r${row}c${col}`) as HTMLElement;
+            const box = target.getBoundingClientRect();
+            grid.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: box.right - 6, clientY: box.top + box.height / 2 }));
+            document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+            fixture.detectChanges();
+            await flush();
+            expect(sheet.nameBoxText()).toBe(ref);
+        }
+        fixture.destroy();
+    });
+});
 
 describe('Spreadsheet contrast', () => {
     const presets = { Aura, Lara, Nora, Material };

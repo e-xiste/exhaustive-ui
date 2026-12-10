@@ -514,7 +514,7 @@ interface Suggestion {
             [attr.aria-readonly]="readonly() || null"
             [attr.aria-disabled]="$disabled() || null"
             [attr.aria-invalid]="$invalid() || null"
-            [attr.aria-activedescendant]="editing() || $disabled() ? null : activeCellId()"
+            [attr.aria-activedescendant]="editing() || $disabled() ? null : activeDescendant()"
             [style.max-height]="scrollHeight()"
             (scroll)="onScroll()"
             (keydown)="onGridKeydown($event)"
@@ -1080,6 +1080,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         this.resizeObserver?.disconnect();
         this.removeDocumentListeners?.();
         this.stopDrag();
+        this.stopResize?.();
         clearTimeout(this.announceTimer);
     }
 
@@ -1255,6 +1256,14 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
     readonly cellTextPt = computed(() => this.ptm('cellText'));
 
     readonly activeCellId = computed(() => `${this.uid}_r${this.active().row}c${this.active().col}`);
+
+    /** The active cell for `aria-activedescendant`, only while it is rendered: a scrolled out cell has no element to point to. */
+    readonly activeDescendant = computed(() => {
+        const { row, col } = this.active();
+        const view = this.view();
+        const line = view.frozen.find((r) => r.row === row) ?? view.rows.find((r) => r.row === row);
+        return line?.cells.some((cell) => cell.col === col) ? this.activeCellId() : null;
+    });
 
     readonly nameBoxText = computed(() => {
         const range = this.range();
@@ -2214,7 +2223,9 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         const viewport = this.viewportRef()!.nativeElement;
         const rect = viewport.getBoundingClientRect();
         const rtl = this.isRtl();
-        const x = (rtl ? rect.right - clientX : clientX - rect.left) - this.rowHeaderSpace() - (rtl ? viewport.offsetWidth - viewport.clientWidth : 0);
+        // measured from the inline start of the padding box: clientLeft covers the border and a scrollbar on the left, as browsers put it in right to left
+        const start = rect.left + viewport.clientLeft;
+        const x = (rtl ? start + viewport.clientWidth - clientX : clientX - start) - this.rowHeaderSpace();
         const y = clientY - rect.top - this.headerHeight();
         const rowH = this.rowHeight();
         const frozenHeight = this.frozenRowCount() * rowH;
@@ -2976,19 +2987,34 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         const startWidth = offsets[col + 1] - offsets[col];
         const rtl = this.isRtl();
         const doc = this.document;
+        this.stopResize?.();
         const move = (e: PointerEvent) => {
             const delta = (e.clientX - startX) * (rtl ? -1 : 1);
             this.setColumnWidth(col, startWidth + delta);
         };
-        const up = () => {
+        const stop = () => {
             doc.removeEventListener('pointermove', move);
             doc.removeEventListener('pointerup', up);
+            doc.removeEventListener('pointercancel', cancel);
+            this.stopResize = undefined;
+        };
+        const up = () => {
+            stop();
             const widths = this.columnOffsets();
             this.announce(formatMessage(this.texts().columnResized, { column: columnLetters(col), width: Math.round(widths[col + 1] - widths[col]) }, this.messageLocale()));
         };
+        // a cancelled pointer, such as a touch taken by the browser, puts the width back
+        const cancel = () => {
+            stop();
+            this.setColumnWidth(col, startWidth);
+        };
         doc.addEventListener('pointermove', move);
         doc.addEventListener('pointerup', up);
+        doc.addEventListener('pointercancel', cancel);
+        this.stopResize = stop;
     }
+
+    private stopResize?: () => void;
 
     private setColumnWidth(col: number, width: number): void {
         this.widths.update((widths) => ({ ...widths, [col]: Math.max(MIN_COLUMN_WIDTH, Math.round(width)) }));
