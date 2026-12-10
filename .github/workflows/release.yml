@@ -54,21 +54,33 @@ jobs:
               run: |
                   pnpm recursive publish --filter './packages/*' --no-git-checks --report-summary --tag ${{ inputs.tag }}
 
-            # dist-tags are not covered by the trusted publisher permissions: this step uses the NPM_TOKEN secret.
+    # dist-tags are not covered by the trusted publisher permissions, so they are set with the NPM_TOKEN secret, in a
+    # job of their own: with id-token: write, npm authenticates through OIDC instead of the token and the registry
+    # answers "This trusted publisher cannot manage dist-tags" (22.21.1).
+    dist-tags:
+        needs: publish
+        if: ${{ inputs.extra_tags != '' }}
+        runs-on: ubuntu-latest
+        environment: npm
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
             - name: Add extra dist-tags
-              if: ${{ inputs.extra_tags != '' }}
               env:
                   EXTRA_TAGS: ${{ inputs.extra_tags }}
                   NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
               run: |
                   echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
                   for dir in packages/*/; do
+                      if [ "$(node -p "require('./${dir}package.json').private === true")" = "true" ]; then continue; fi
                       name=$(node -p "require('./${dir}package.json').name")
                       version=$(node -p "require('./${dir}package.json').version")
                       for tag in $EXTRA_TAGS; do
                           npm dist-tag add "$name@$version" "$tag"
                       done
                   done
+                  rm -f ~/.npmrc
 
     mcp-registry:
         needs: publish

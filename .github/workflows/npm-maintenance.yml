@@ -57,7 +57,7 @@ jobs:
                   set -euo pipefail
                   echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
                   if [ "$PACKAGES" = "all" ]; then
-                      PACKAGES="core locale mcp motion styled styles tailwindcss themes utils"
+                      PACKAGES="core icons locale mcp motion styled styles tailwindcss themes utils"
                   fi
                   for short in $PACKAGES; do
                       case "$short" in *[!a-z0-9-]*) echo "invalid package name: $short"; exit 1 ;; esac
