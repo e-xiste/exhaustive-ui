@@ -4,6 +4,9 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { By } from '@angular/platform-browser';
 import { provideExhaustive, Exhaustive } from '@exhaustive-ui/core/config';
 import { ColorPickerChangeEvent } from '@exhaustive-ui/core/types/colorpicker';
+import { Base } from '@exhaustive-ui/core/base';
+import { Theme } from '@exhaustive-ui/styled';
+import Aura from '@exhaustive-ui/themes/aura';
 import { ColorPicker } from './colorpicker';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
@@ -1968,5 +1971,63 @@ describe('ColorPicker translation', () => {
         await fixture.whenStable();
 
         expect(fixture.nativeElement.querySelector('[aria-label="Choisir une couleur"]')).toBeTruthy();
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [ColorPicker, FormsModule],
+    template: `<div style="height: calc(100vh - 60px)"></div>
+        <p-colorpicker [(ngModel)]="color" />`
+})
+class TestBottomColorPickerComponent {
+    color = '#ff0000';
+}
+
+describe('ColorPicker near the bottom of the viewport', () => {
+    afterEach(() => {
+        Theme._theme = undefined;
+        Theme._tokens = {};
+        Theme.clearLoadedStyleNames();
+        Base.clearLoadedStyleNames();
+        document.head.querySelectorAll('style[data-exhaustive-style-id]').forEach((style) => style.remove());
+    });
+
+    it('opens the panel above the preview when there is no room below', async () => {
+        TestBed.configureTestingModule({
+            imports: [TestBottomColorPickerComponent],
+            providers: [provideZonelessChangeDetection(), provideExhaustive({ theme: { preset: Aura } })]
+        });
+        const fixture = TestBed.createComponent(TestBottomColorPickerComponent);
+        await fixture.whenStable();
+        window.scrollTo(0, 0);
+        const preview = fixture.nativeElement.querySelector('.p-colorpicker-preview') as HTMLElement;
+
+        preview.click();
+        await fixture.whenStable();
+        await vi.waitFor(() => expect(fixture.nativeElement.querySelector('.p-colorpicker-panel')).toBeTruthy());
+        await new Promise((resolve) => setTimeout(resolve, 300));
+
+        const panel = (fixture.nativeElement.querySelector('.p-colorpicker-panel') as HTMLElement).getBoundingClientRect();
+        const field = preview.getBoundingClientRect();
+
+        expect(field.bottom + panel.height).toBeGreaterThan(window.innerHeight);
+        expect(panel.bottom).toBeLessThanOrEqual(field.top);
+        expect(panel.top).toBeGreaterThanOrEqual(0);
+        fixture.destroy();
+    });
+
+    it('keeps the inline panel in the flow of the page', async () => {
+        TestBed.configureTestingModule({
+            imports: [ColorPicker],
+            providers: [provideZonelessChangeDetection(), provideExhaustive({ theme: { preset: Aura } })]
+        });
+        const fixture = TestBed.createComponent(ColorPicker);
+        fixture.componentRef.setInput('inline', true);
+        await fixture.whenStable();
+        const panel = fixture.nativeElement.querySelector('.p-colorpicker-panel') as HTMLElement;
+
+        expect(getComputedStyle(panel).position).toBe('static');
+        expect(Math.round(fixture.nativeElement.getBoundingClientRect().height)).toBe(Math.round(panel.getBoundingClientRect().height));
     });
 });
