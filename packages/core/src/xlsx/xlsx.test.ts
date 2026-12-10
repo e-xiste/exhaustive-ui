@@ -3,7 +3,8 @@ import { columnName, createXlsx, createXlsxEntries, createXlsxSync, crc32, downl
 import { NativeDateAdapter } from '@exhaustive-ui/core/date';
 import { LuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import { DateTime } from 'luxon';
-import { canDeflate, zip, zipSync } from './zip';
+import { readXlsx } from './xlsx-read';
+import { canDeflate, unzip as unzipFiles, zip, zipSync } from './zip';
 
 interface ReadEntry {
     name: string;
@@ -647,5 +648,89 @@ describe('xlsx dates and time zones', () => {
         const without = cells(await unzip(createXlsxSync(sheet)));
         expect(withAdapter).toEqual(without);
         expect(Number(without['A1'].value)).toBeCloseTo(serial(2026, 12, 9, 23), 8);
+    });
+});
+
+describe('formulas, frozen panes and reading', () => {
+    it('writes formulas with their cached results and asks for a recalculation', async () => {
+        const entries = await unzip(
+            createXlsxSync({
+                sheets: [{ rows: [[1, 2, { value: 3, formula: 'SUM(A1:B1)' }, { value: 'ok', formula: '=IF(C1>2,"ok","no")' }, { value: null, formula: '1/0', error: '#DIV/0!' }, { value: true, formula: 'C1=3' }]] }]
+            })
+        );
+        const sheet = entries.get('xl/worksheets/sheet1.xml')!.text;
+        expect(sheet).toContain('<c r="C1"><f>SUM(A1:B1)</f><v>3</v></c>');
+        expect(sheet).toContain('<c r="D1" t="str"><f>IF(C1&gt;2,&quot;ok&quot;,&quot;no&quot;)</f><v>ok</v></c>');
+        expect(sheet).toContain('<c r="E1" t="e"><f>1/0</f><v>#DIV/0!</v></c>');
+        expect(sheet).toContain('<c r="F1" t="b"><f>C1=3</f><v>1</v></c>');
+        expect(entries.get('xl/workbook.xml')!.text).toContain('<calcPr fullCalcOnLoad="1"/>');
+    });
+
+    it('writes frozen rows and columns', async () => {
+        const entries = await unzip(createXlsxSync({ sheets: [{ rows: [[1]], frozenRows: 2, frozenColumns: 1 }] }));
+        expect(entries.get('xl/worksheets/sheet1.xml')!.text).toContain('<pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/>');
+        const noPane = await unzip(createXlsxSync({ sheets: [{ rows: [[1]] }] }));
+        expect(noPane.get('xl/worksheets/sheet1.xml')!.text).not.toContain('<pane');
+        expect(noPane.get('xl/workbook.xml')!.text).not.toContain('calcPr');
+    });
+
+    it('reads back what it writes: values, formulas, formats, bold, panes and widths', async () => {
+        const blob = await createXlsx({
+            sheets: [
+                {
+                    name: 'Budget',
+                    columns: [{ width: 20 }, { width: 12 }],
+                    rows: [
+                        [{ value: 'Channel', bold: true }, 'Q1', { value: 0.25, type: 'percent' }],
+                        ['Search', 12400, { value: new Date(2026, 11, 10), type: 'date' }],
+                        ['Total', { value: 12400, formula: 'SUM(B2:B2)' }, { value: null, formula: 'FOO(1)', error: '#NAME?' }]
+                    ],
+                    frozenRows: 1,
+                    frozenColumns: 1,
+                    rightToLeft: true
+                }
+            ]
+        });
+        const workbook = await readXlsx(blob);
+        const sheet = workbook.sheets[0];
+        expect(sheet.name).toBe('Budget');
+        expect(sheet.frozenRows).toBe(1);
+        expect(sheet.frozenColumns).toBe(1);
+        expect(sheet.rightToLeft).toBe(true);
+        expect(sheet.columnWidths[0]).toBe(20);
+        expect(sheet.rows[0][0]).toEqual({ value: 'Channel', bold: true });
+        expect(sheet.rows[0][2]).toMatchObject({ value: 0.25, numFmt: '0.00%' });
+        expect(sheet.rows[1][1]).toEqual({ value: 12400 });
+        expect(sheet.rows[1][2]).toMatchObject({ value: toExcelDate(new Date(2026, 11, 10)), isDate: true });
+        expect(sheet.rows[2][1]).toEqual({ value: 12400, formula: 'SUM(B2:B2)' });
+        expect(sheet.rows[2][2]).toMatchObject({ formula: 'FOO(1)', error: '#NAME?' });
+    });
+
+    it('expands shared formulas and reads inline strings', async () => {
+        const sheetXml =
+            '<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>' +
+            '<row r="1"><c r="A1"><v>1</v></c><c r="B1"><f t="shared" ref="B1:B3" si="0">A1*2</f><v>2</v></c></row>' +
+            '<row r="2"><c r="A2"><v>2</v></c><c r="B2"><f t="shared" si="0"/><v>4</v></c></row>' +
+            '<row r="3"><c r="A3" t="inlineStr"><is><t>x</t></is></c></row>' +
+            '</sheetData></worksheet>';
+        const files = [
+            { name: '[Content_Types].xml', data: '<Types/>' },
+            { name: 'xl/workbook.xml', data: '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheets><sheet name="S" sheetId="1"/></sheets></workbook>' },
+            { name: 'xl/worksheets/sheet1.xml', data: sheetXml }
+        ];
+        const shift = (formula: string, rows: number) => formula.replace(/A(\d+)/, (_, n) => `A${Number(n) + rows}`);
+        const workbook = await readXlsx(await zip(files), { shiftFormula: shift });
+        expect(workbook.sheets[0].rows[1][1]).toEqual({ value: 4, formula: 'A2*2' });
+        expect(workbook.sheets[0].rows[2][0]).toEqual({ value: 'x' });
+        const without = await readXlsx(zipSync(files));
+        expect(without.sheets[0].rows[1][1]).toEqual({ value: 4 });
+    });
+
+    it('unzips stored and deflated entries, and refuses other files', async () => {
+        const files = await unzipFiles(await zip([{ name: 'a.txt', data: 'hello '.repeat(100) }, { name: 'b.txt', data: 'b' }]));
+        expect(new TextDecoder().decode(files.get('a.txt'))).toBe('hello '.repeat(100));
+        expect(new TextDecoder().decode(files.get('b.txt'))).toBe('b');
+        await expect(unzipFiles(new TextEncoder().encode('not a zip file at all, really not'))).rejects.toThrow('Not a ZIP archive');
+        await expect(readXlsx(zipSync([{ name: 'x.txt', data: 'x' }]))).rejects.toThrow('Not an Excel workbook');
     });
 });

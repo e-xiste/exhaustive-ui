@@ -167,3 +167,54 @@ export async function zip(entries: ZipEntry[], compression: ZipCompression = 'de
 
     return assemble(prepared);
 }
+
+async function inflateRaw(data: Uint8Array): Promise<Uint8Array> {
+    if (typeof DecompressionStream === 'undefined') throw new Error('DecompressionStream is not available');
+    const stream = new Blob([data as BlobPart]).stream().pipeThrough(new DecompressionStream('deflate-raw' as CompressionFormat));
+
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+/**
+ * Reads the files of a ZIP archive: stored entries, and deflated ones inflated with the `DecompressionStream('deflate-raw')` of the platform.
+ * No encryption, no ZIP64.
+ * @param bytes - The archive.
+ * @returns The files, by path.
+ * @throws When the data is not a ZIP archive, or an entry uses another compression.
+ */
+export async function unzip(bytes: Uint8Array): Promise<Map<string, Uint8Array>> {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    // The end of central directory record is in the last 64 KB + 22 bytes
+    let end = -1;
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) {
+            end = i;
+            break;
+        }
+    }
+    if (end < 0) throw new Error('Not a ZIP archive');
+    const count = view.getUint16(end + 10, true);
+    let offset = view.getUint32(end + 16, true);
+    const decoder = new TextDecoder();
+    const files = new Map<string, Uint8Array>();
+    for (let index = 0; index < count; index++) {
+        if (view.getUint32(offset, true) !== 0x02014b50) throw new Error('Invalid ZIP central directory');
+        const method = view.getUint16(offset + 10, true);
+        const compressedSize = view.getUint32(offset + 20, true);
+        const nameLength = view.getUint16(offset + 28, true);
+        const extraLength = view.getUint16(offset + 30, true);
+        const commentLength = view.getUint16(offset + 32, true);
+        const localOffset = view.getUint32(offset + 42, true);
+        const name = decoder.decode(bytes.subarray(offset + 46, offset + 46 + nameLength));
+        offset += 46 + nameLength + extraLength + commentLength;
+        if (name.endsWith('/')) continue;
+        if (view.getUint32(localOffset, true) !== 0x04034b50) throw new Error('Invalid ZIP entry');
+        const dataStart = localOffset + 30 + view.getUint16(localOffset + 26, true) + view.getUint16(localOffset + 28, true);
+        const data = bytes.subarray(dataStart, dataStart + compressedSize);
+        if (method === 0) files.set(name, data);
+        else if (method === 8) files.set(name, await inflateRaw(data));
+        else throw new Error(`Unsupported ZIP compression ${method}`);
+    }
+
+    return files;
+}

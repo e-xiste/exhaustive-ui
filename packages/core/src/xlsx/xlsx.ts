@@ -33,6 +33,15 @@ export interface XlsxCell {
      * Whether the cell is bold.
      */
     bold?: boolean;
+    /**
+     * Formula of the cell, without the leading `=`, in the syntax of Excel files (English function names, `,` between arguments). `value` is then the
+     * result cached in the file, shown until the application recalculates.
+     */
+    formula?: string;
+    /**
+     * Error code of the cached result of a formula, such as `#DIV/0!`.
+     */
+    error?: string;
 }
 
 /**
@@ -105,6 +114,14 @@ export interface XlsxSheet {
      * Whether the sheet is displayed from right to left.
      */
     rightToLeft?: boolean;
+    /**
+     * Number of rows that stay visible at the top when scrolling. Replaces `frozenHeader` when set.
+     */
+    frozenRows?: number;
+    /**
+     * Number of columns that stay visible at the start when scrolling.
+     */
+    frozenColumns?: number;
 }
 
 /**
@@ -372,6 +389,8 @@ function writeCell(ref: string, raw: XlsxCellValue | XlsxCell, column: XlsxColum
         bold = raw.bold ?? bold;
     }
 
+    if (isCell(raw) && raw.formula) return writeFormula(ref, raw, numFmt, bold, styles);
+
     if (value == null || value === '' || (typeof value === 'number' && Number.isNaN(value))) return undefined;
 
     if (!type) type = typeof value === 'number' ? 'number' : typeof value === 'boolean' ? 'boolean' : value instanceof Date || dateAdapter?.isValid(value) ? 'date' : 'string';
@@ -418,10 +437,39 @@ function writeCell(ref: string, raw: XlsxCellValue | XlsxCell, column: XlsxColum
     return writeString(ref, value instanceof Date ? value.toISOString() : String(value), styles, strings, numFmt, bold);
 }
 
+const EXCEL_ERRORS = new Set(['#NULL!', '#DIV/0!', '#VALUE!', '#REF!', '#NAME?', '#NUM!', '#N/A']);
+
+/** A formula cell, with its cached result so that the file shows values before it is recalculated. */
+function writeFormula(ref: string, cell: XlsxCell, numFmt: string | undefined, bold: boolean, styles: StyleRegistry): WrittenCell {
+    const id = styles.style(numFmt, bold, false);
+    const style = id ? ` s="${id}"` : '';
+    const f = `<f>${escapeXml(cell.formula!.replace(/^=/, ''))}</f>`;
+    const value = cell.value;
+    let xml: string;
+    let length = 8;
+    if (cell.error) {
+        xml = `<c r="${ref}"${style} t="e">${f}<v>${escapeXml(EXCEL_ERRORS.has(cell.error) ? cell.error : '#VALUE!')}</v></c>`;
+    } else if (typeof value === 'number' && Number.isFinite(value)) {
+        xml = `<c r="${ref}"${style}>${f}<v>${value}</v></c>`;
+        length = String(value).length;
+    } else if (typeof value === 'boolean') {
+        xml = `<c r="${ref}"${style} t="b">${f}<v>${value ? 1 : 0}</v></c>`;
+    } else if (typeof value === 'string' && value !== '') {
+        xml = `<c r="${ref}"${style} t="str">${f}<v>${escapeCellText(value)}</v></c>`;
+        length = displayLength(value);
+    } else {
+        xml = `<c r="${ref}"${style}>${f}</c>`;
+    }
+
+    return { xml, length };
+}
+
 interface WrittenSheet {
     xml: string;
     /** Range of the auto filter, such as `$A$1:$C$10`, for the defined name of the workbook. */
     filterRange?: string;
+    /** Whether the sheet has formulas, so the workbook asks to be recalculated when opened. */
+    formulas: boolean;
 }
 
 function writeSheet(sheet: XlsxSheet, index: number, styles: StyleRegistry, strings: SharedStrings, dateAdapter?: XlsxDateAdapter): WrittenSheet {
@@ -467,11 +515,18 @@ function writeSheet(sheet: XlsxSheet, index: number, styles: StyleRegistry, stri
 
     const lastColumn = columnName(columnCount - 1);
     const lastRow = Math.max(rowNumber, 1);
-    const frozen = hasHeader && sheet.frozenHeader !== false;
+    const frozenRows = sheet.frozenRows !== undefined || sheet.frozenColumns !== undefined ? Math.max(0, Math.floor(sheet.frozenRows ?? 0)) : hasHeader && sheet.frozenHeader !== false ? 1 : 0;
+    const frozenColumns = Math.max(0, Math.floor(sheet.frozenColumns ?? 0));
     const filter = hasHeader && sheet.autoFilter !== false;
 
     let view = `<sheetView workbookViewId="0"${index === 0 ? ' tabSelected="1"' : ''}${sheet.rightToLeft ? ' rightToLeft="1"' : ''}`;
-    view += frozen ? '><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView>' : '/>';
+    if (frozenRows || frozenColumns) {
+        const pane = frozenRows && frozenColumns ? 'bottomRight' : frozenRows ? 'bottomLeft' : 'topRight';
+        const topLeft = `${columnName(frozenColumns)}${frozenRows + 1}`;
+        view += `><pane${frozenColumns ? ` xSplit="${frozenColumns}"` : ''}${frozenRows ? ` ySplit="${frozenRows}"` : ''} topLeftCell="${topLeft}" activePane="${pane}" state="frozen"/><selection pane="${pane}" activeCell="${topLeft}" sqref="${topLeft}"/></sheetView>`;
+    } else {
+        view += '/>';
+    }
 
     const cols = Array.from({ length: columnCount }, (_, columnIndex) => {
         const custom = columns![columnIndex]?.width;
@@ -494,7 +549,7 @@ function writeSheet(sheet: XlsxSheet, index: number, styles: StyleRegistry, stri
         '<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/>' +
         '</worksheet>';
 
-    return { xml, filterRange: filter ? `$A$1:$${lastColumn}$${lastRow}` : undefined };
+    return { xml, filterRange: filter ? `$A$1:$${lastColumn}$${lastRow}` : undefined, formulas: rowXml.some((row) => row.includes('<f>')) };
 }
 
 /**
@@ -519,6 +574,7 @@ export function createXlsxEntries(workbook: XlsxWorkbook, options?: Pick<XlsxOpt
         '<bookViews><workbookView activeTab="0"/></bookViews>' +
         `<sheets>${names.map((name, index) => `<sheet name="${escapeXml(name)}" sheetId="${index + 1}" r:id="rId${index + 1}"/>`).join('')}</sheets>` +
         (definedNames ? `<definedNames>${definedNames}</definedNames>` : '') +
+        (written.some((sheet) => sheet.formulas) ? '<calcPr fullCalcOnLoad="1"/>' : '') +
         '</workbook>';
 
     const workbookRels =
