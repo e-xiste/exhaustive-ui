@@ -172,6 +172,7 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [Speed Dial](https://exhaustive-ui.com/llms/cards/speeddial.md): SpeedDial is a floating button with a popup menu.
 - [SplitButton](https://exhaustive-ui.com/llms/cards/splitbutton.md): SplitButton groups a set of commands in an overlay with a default action item.
 - [Splitter](https://exhaustive-ui.com/llms/cards/splitter.md): Splitter is utilized to separate and resize panels.
+- [Spreadsheet](https://exhaustive-ui.com/llms/cards/spreadsheet.md): Spreadsheet is a keyboard-first spreadsheet with an Excel compatible formula engine: 45 functions and your own, a formula bar with suggestions and colored references, rows and columns virtualized for 100,000 rows, frozen panes, copy and paste with Excel and Google Sheets, fill, undo, and .xlsx and .csv import and export.
 - [StampDesigner](https://exhaustive-ui.com/llms/cards/stampdesigner.md): StampDesigner creates a company or official rubber stamp: type the texts, pick a round, oval or rectangular shape, a border and an ink, see a live preview and download a PNG or an SVG.
 - [Stepper](https://exhaustive-ui.com/llms/cards/stepper.md): The Stepper component displays a wizard-like workflow by guiding users through the multi-step progression.
 - [StyleClass](https://exhaustive-ui.com/llms/cards/styleclass.md): StyleClass manages css classes declaratively to during enter/leave animations or just to toggle classes on an element.
