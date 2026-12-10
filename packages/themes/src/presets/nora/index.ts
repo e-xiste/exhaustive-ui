@@ -107,6 +107,7 @@ import slider from '@exhaustive-ui/themes/nora/slider';
 import smartpastebutton from '@exhaustive-ui/themes/nora/smartpastebutton';
 import smarttextarea from '@exhaustive-ui/themes/nora/smarttextarea';
 import sparkline from '@exhaustive-ui/themes/nora/sparkline';
+import spreadsheet from '@exhaustive-ui/themes/nora/spreadsheet';
 import speeddial from '@exhaustive-ui/themes/nora/speeddial';
 import speechtotextbutton from '@exhaustive-ui/themes/nora/speechtotextbutton';
 import splitbutton from '@exhaustive-ui/themes/nora/splitbutton';
@@ -242,6 +243,7 @@ export default {
         smartpastebutton,
         smarttextarea,
         sparkline,
+        spreadsheet,
         speeddial,
         speechtotextbutton,
         splitter,

@@ -727,7 +727,12 @@ describe('formulas, frozen panes and reading', () => {
     });
 
     it('unzips stored and deflated entries, and refuses other files', async () => {
-        const files = await unzipFiles(await zip([{ name: 'a.txt', data: 'hello '.repeat(100) }, { name: 'b.txt', data: 'b' }]));
+        const files = await unzipFiles(
+            await zip([
+                { name: 'a.txt', data: 'hello '.repeat(100) },
+                { name: 'b.txt', data: 'b' }
+            ])
+        );
         expect(new TextDecoder().decode(files.get('a.txt'))).toBe('hello '.repeat(100));
         expect(new TextDecoder().decode(files.get('b.txt'))).toBe('b');
         await expect(unzipFiles(new TextEncoder().encode('not a zip file at all, really not'))).rejects.toThrow('Not a ZIP archive');

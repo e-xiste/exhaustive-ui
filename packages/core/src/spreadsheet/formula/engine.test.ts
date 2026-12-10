@@ -38,23 +38,7 @@ describe('SpreadsheetEngine', () => {
             const formula = 'SUM( $A$1:B5 , "a""b" ) & LOG10(2)*1:1+A:A';
             const tokens = tokenizeFormula(formula);
             expect(tokens.map((t) => t.text).join('')).toBe(formula);
-            expect(tokens.filter((t) => t.type !== 'whitespace').map((t) => t.type)).toEqual([
-                'function',
-                'open',
-                'range',
-                'separator',
-                'string',
-                'close',
-                'operator',
-                'function',
-                'open',
-                'number',
-                'close',
-                'operator',
-                'rows',
-                'operator',
-                'columns'
-            ]);
+            expect(tokens.filter((t) => t.type !== 'whitespace').map((t) => t.type)).toEqual(['function', 'open', 'range', 'separator', 'string', 'close', 'operator', 'function', 'open', 'number', 'close', 'operator', 'rows', 'operator', 'columns']);
         });
 
         it('tells names, booleans and cells apart', () => {
@@ -153,7 +137,12 @@ describe('SpreadsheetEngine', () => {
             expect(calc('=PRODUCT(A2:A8)', nums)).toBe(24);
             expect(calc('=AVERAGE(A2:A3)', [['a'], [null]])).toBe(err('#DIV/0!'));
             expect(calc('=MAX(A2:A3)', [['a']])).toBe(0);
-            expect(calc('=SUM(B:B)', [[null, 5], [null, 6]])).toBe(11);
+            expect(
+                calc('=SUM(B:B)', [
+                    [null, 5],
+                    [null, 6]
+                ])
+            ).toBe(11);
             expect(calc('=SUM(A:A)', [[5]])).toBe(err('#CIRC!'));
             expect(calc('=SUM(2:3)', [[5, 6], [7]])).toBe(18);
         });
@@ -246,7 +235,13 @@ describe('SpreadsheetEngine', () => {
             expect(calc('=VLOOKUP("b*",A2:C4,3,FALSE)', table)).toBe('yellow');
             expect(calc('=VLOOKUP("apple",A2:C4,4,FALSE)', table)).toBe(err('#REF!'));
             expect(calc('=VLOOKUP("apple",A2:C4,0,FALSE)', table)).toBe(err('#VALUE!'));
-            expect(calc('=VLOOKUP(2,A2:B4,2)', [[1, 'one'], [3, 'three'], [5, 'five']])).toBe('one');
+            expect(
+                calc('=VLOOKUP(2,A2:B4,2)', [
+                    [1, 'one'],
+                    [3, 'three'],
+                    [5, 'five']
+                ])
+            ).toBe('one');
             expect(calc('=XLOOKUP("cherry",A2:A4,B2:B4)', table)).toBe(3);
             expect(calc('=XLOOKUP("kiwi",A2:A4,B2:B4,"none")', table)).toBe('none');
             expect(calc('=XLOOKUP("kiwi",A2:A4,B2:B4)', table)).toBe(err('#N/A'));
@@ -333,7 +328,12 @@ describe('SpreadsheetEngine', () => {
         });
 
         it('follows ranges, whole columns and new formulas', () => {
-            const engine = new SpreadsheetEngine({ data: [['=SUM(B:B)', 1], [null, 2]] });
+            const engine = new SpreadsheetEngine({
+                data: [
+                    ['=SUM(B:B)', 1],
+                    [null, 2]
+                ]
+            });
             expect(engine.getValue('A1')).toBe(3);
             engine.setCell('B10', 7);
             expect(engine.getValue('A1')).toBe(10);
@@ -494,12 +494,12 @@ describe('SpreadsheetEngine', () => {
 
         it('reads numbers of the locale', () => {
             expect(parseLocaleNumber('1 234,5', 'fr-FR')).toBe(1234.5);
-            expect(parseLocaleNumber('1 234,5', 'fr-FR')).toBe(1234.5);
+            expect(parseLocaleNumber('1\u202f234,5', 'fr-FR')).toBe(1234.5);
             expect(parseLocaleNumber('1,234.5', 'en-US')).toBe(1234.5);
             expect(parseLocaleNumber('1.234,5', 'de-DE')).toBe(1234.5);
             expect(parseLocaleNumber('1,5', 'en-US')).toBeUndefined();
             expect(parseLocaleNumber('-,5', 'fr-FR')).toBe(-0.5);
-            expect(parseLocaleNumber('١٢٣', 'ar')).toBe(123);
+            expect(parseLocaleNumber('\u0661\u0662\u0663', 'ar')).toBe(123);
             expect(parseLocaleNumber('abc', 'en-US')).toBeUndefined();
         });
 
@@ -523,7 +523,7 @@ describe('SpreadsheetEngine', () => {
     describe('property check', () => {
         it('matches hand-computed sums, products and averages of random sheets', () => {
             let seed = 42;
-            const random = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+            const random = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
             for (let round = 0; round < 25; round++) {
                 const rows = 2 + Math.floor(random() * 20);
                 const cols = 1 + Math.floor(random() * 6);

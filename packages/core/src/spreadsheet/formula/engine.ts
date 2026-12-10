@@ -160,9 +160,7 @@ export class SpreadsheetEngine {
 
     /** The functions of the engine, sorted by name. */
     getFunctions(): SpreadsheetFunctionInfo[] {
-        return [...this.functions.entries()]
-            .map(([name, fn]) => ({ name, category: fn.category, params: fn.params, description: this.descriptions.get(name) }))
-            .sort((a, b) => a.name.localeCompare(b.name));
+        return [...this.functions.entries()].map(([name, fn]) => ({ name, category: fn.category, params: fn.params, description: this.descriptions.get(name) })).sort((a, b) => a.name.localeCompare(b.name));
     }
 
     /**
@@ -402,7 +400,10 @@ export class SpreadsheetEngine {
         for (const [name, fn] of Object.entries(BUILTIN_FUNCTIONS)) this.functions.set(name, fn);
         for (const [name, fn] of Object.entries(this.customs)) {
             if (fn && typeof fn.evaluate === 'function') {
-                this.functions.set(name.toUpperCase(), customFunction(fn, (date) => toSerialDate(this.dateToParts(date))));
+                this.functions.set(
+                    name.toUpperCase(),
+                    customFunction(fn, (date) => toSerialDate(this.dateToParts(date)))
+                );
                 if (fn.description) this.descriptions.set(name.toUpperCase(), fn.description);
             }
         }
@@ -684,4 +685,3 @@ function check(value: number): number {
     if (!Number.isFinite(value)) fail(SpreadsheetError.NUM);
     return cleanNumber(value);
 }
-

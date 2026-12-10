@@ -108,6 +108,7 @@ import slider from '@exhaustive-ui/themes/aura/slider';
 import smartpastebutton from '@exhaustive-ui/themes/aura/smartpastebutton';
 import smarttextarea from '@exhaustive-ui/themes/aura/smarttextarea';
 import sparkline from '@exhaustive-ui/themes/aura/sparkline';
+import spreadsheet from '@exhaustive-ui/themes/aura/spreadsheet';
 import speeddial from '@exhaustive-ui/themes/aura/speeddial';
 import speechtotextbutton from '@exhaustive-ui/themes/aura/speechtotextbutton';
 import splitbutton from '@exhaustive-ui/themes/aura/splitbutton';
@@ -243,6 +244,7 @@ export default {
         smartpastebutton,
         smarttextarea,
         sparkline,
+        spreadsheet,
         speeddial,
         speechtotextbutton,
         splitbutton,

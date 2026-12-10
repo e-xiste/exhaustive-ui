@@ -120,6 +120,7 @@ export interface Tokens {
     speeddial: TokenMetaData;
     splitbutton: TokenMetaData;
     splitter: TokenMetaData;
+    spreadsheet: TokenMetaData;
     stampdesigner: TokenMetaData;
     stepper: TokenMetaData;
     steps: TokenMetaData;
@@ -23006,6 +23007,527 @@ export default {
                 token: 'splitter.handle.focus.ring.shadow',
                 variable: '--p-splitter-handle-focus-ring-shadow',
                 description: 'Focus ring shadow of handle'
+            }
+        ]
+    },
+    spreadsheet: {
+        description: 'Spreadsheet Design Tokens',
+        tokens: [
+            {
+                name: 'spreadsheet.root.width',
+                token: 'spreadsheet.width',
+                variable: '--p-spreadsheet-width',
+                description: 'Width of the component'
+            },
+            {
+                name: 'spreadsheet.root.background',
+                token: 'spreadsheet.background',
+                variable: '--p-spreadsheet-background',
+                description: 'Background of the component'
+            },
+            {
+                name: 'spreadsheet.root.color',
+                token: 'spreadsheet.color',
+                variable: '--p-spreadsheet-color',
+                description: 'Text color of the component'
+            },
+            {
+                name: 'spreadsheet.root.borderColor',
+                token: 'spreadsheet.border.color',
+                variable: '--p-spreadsheet-border-color',
+                description: 'Border color of the component'
+            },
+            {
+                name: 'spreadsheet.root.borderRadius',
+                token: 'spreadsheet.border.radius',
+                variable: '--p-spreadsheet-border-radius',
+                description: 'Border radius of the component'
+            },
+            {
+                name: 'spreadsheet.root.fontSize',
+                token: 'spreadsheet.font.size',
+                variable: '--p-spreadsheet-font-size',
+                description: 'Font size of the component'
+            },
+            {
+                name: 'spreadsheet.root.transitionDuration',
+                token: 'spreadsheet.transition.duration',
+                variable: '--p-spreadsheet-transition-duration',
+                description: 'Transition duration of the component'
+            },
+            {
+                name: 'spreadsheet.root.disabledOpacity',
+                token: 'spreadsheet.disabled.opacity',
+                variable: '--p-spreadsheet-disabled-opacity',
+                description: 'Opacity of the disabled component'
+            },
+            {
+                name: 'spreadsheet.root.invalidBorderColor',
+                token: 'spreadsheet.invalid.border.color',
+                variable: '--p-spreadsheet-invalid-border-color',
+                description: 'Border color of the invalid component'
+            },
+            {
+                name: 'spreadsheet.root.focusRing.width',
+                token: 'spreadsheet.focus.ring.width',
+                variable: '--p-spreadsheet-focus-ring-width',
+                description: 'Width of the focus ring of the component'
+            },
+            {
+                name: 'spreadsheet.root.focusRing.style',
+                token: 'spreadsheet.focus.ring.style',
+                variable: '--p-spreadsheet-focus-ring-style',
+                description: 'Style of the focus ring of the component'
+            },
+            {
+                name: 'spreadsheet.root.focusRing.color',
+                token: 'spreadsheet.focus.ring.color',
+                variable: '--p-spreadsheet-focus-ring-color',
+                description: 'Color of the focus ring of the component'
+            },
+            {
+                name: 'spreadsheet.root.focusRing.offset',
+                token: 'spreadsheet.focus.ring.offset',
+                variable: '--p-spreadsheet-focus-ring-offset',
+                description: 'Offset of the focus ring of the component'
+            },
+            {
+                name: 'spreadsheet.root.focusRing.shadow',
+                token: 'spreadsheet.focus.ring.shadow',
+                variable: '--p-spreadsheet-focus-ring-shadow',
+                description: 'Shadow of the focus ring of the component'
+            },
+            {
+                name: 'spreadsheet.root.sm.fontSize',
+                token: 'spreadsheet.sm.font.size',
+                variable: '--p-spreadsheet-sm-font-size',
+                description: 'Font size of the small size of the component'
+            },
+            {
+                name: 'spreadsheet.root.lg.fontSize',
+                token: 'spreadsheet.lg.font.size',
+                variable: '--p-spreadsheet-lg-font-size',
+                description: 'Font size of the large size of the component'
+            },
+            {
+                name: 'spreadsheet.toolbar.padding',
+                token: 'spreadsheet.toolbar.padding',
+                variable: '--p-spreadsheet-toolbar-padding',
+                description: 'Padding of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.gap',
+                token: 'spreadsheet.toolbar.gap',
+                variable: '--p-spreadsheet-toolbar-gap',
+                description: 'Gap between the items of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.labelColor',
+                token: 'spreadsheet.toolbar.label.color',
+                variable: '--p-spreadsheet-toolbar-label-color',
+                description: 'Color of the labels of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.button.size',
+                token: 'spreadsheet.toolbar.button.size',
+                variable: '--p-spreadsheet-toolbar-button-size',
+                description: 'Size of the buttons of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.button.padding',
+                token: 'spreadsheet.toolbar.button.padding',
+                variable: '--p-spreadsheet-toolbar-button-padding',
+                description: 'Padding of the buttons of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.button.borderRadius',
+                token: 'spreadsheet.toolbar.button.border.radius',
+                variable: '--p-spreadsheet-toolbar-button-border-radius',
+                description: 'Border radius of the buttons of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.button.color',
+                token: 'spreadsheet.toolbar.button.color',
+                variable: '--p-spreadsheet-toolbar-button-color',
+                description: 'Color of the buttons of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.button.hoverColor',
+                token: 'spreadsheet.toolbar.button.hover.color',
+                variable: '--p-spreadsheet-toolbar-button-hover-color',
+                description: 'Hover color of the buttons of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.button.pressedColor',
+                token: 'spreadsheet.toolbar.button.pressed.color',
+                variable: '--p-spreadsheet-toolbar-button-pressed-color',
+                description: 'Pressed color of the buttons of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.button.hoverBackground',
+                token: 'spreadsheet.toolbar.button.hover.background',
+                variable: '--p-spreadsheet-toolbar-button-hover-background',
+                description: 'Hover background of the buttons of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.button.pressedBackground',
+                token: 'spreadsheet.toolbar.button.pressed.background',
+                variable: '--p-spreadsheet-toolbar-button-pressed-background',
+                description: 'Pressed background of the buttons of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.button.pressedBorderColor',
+                token: 'spreadsheet.toolbar.button.pressed.border.color',
+                variable: '--p-spreadsheet-toolbar-button-pressed-border-color',
+                description: 'Pressed border color of the buttons of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.background',
+                token: 'spreadsheet.toolbar.background',
+                variable: '--p-spreadsheet-toolbar-background',
+                description: 'Background of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.borderColor',
+                token: 'spreadsheet.toolbar.border.color',
+                variable: '--p-spreadsheet-toolbar-border-color',
+                description: 'Border color of the toolbar'
+            },
+            {
+                name: 'spreadsheet.toolbar.selectBackground',
+                token: 'spreadsheet.toolbar.select.background',
+                variable: '--p-spreadsheet-toolbar-select-background',
+                description: 'Background of the format select'
+            },
+            {
+                name: 'spreadsheet.toolbar.selectBorderColor',
+                token: 'spreadsheet.toolbar.select.border.color',
+                variable: '--p-spreadsheet-toolbar-select-border-color',
+                description: 'Border color of the format select'
+            },
+            {
+                name: 'spreadsheet.formulaBar.height',
+                token: 'spreadsheet.formula.bar.height',
+                variable: '--p-spreadsheet-formula-bar-height',
+                description: 'Height of the formula bar'
+            },
+            {
+                name: 'spreadsheet.formulaBar.fontFamily',
+                token: 'spreadsheet.formula.bar.font.family',
+                variable: '--p-spreadsheet-formula-bar-font-family',
+                description: 'Font family of the name box and the formulas'
+            },
+            {
+                name: 'spreadsheet.formulaBar.nameBoxWidth',
+                token: 'spreadsheet.formula.bar.name.box.width',
+                variable: '--p-spreadsheet-formula-bar-name-box-width',
+                description: 'Width of the name box'
+            },
+            {
+                name: 'spreadsheet.formulaBar.labelColor',
+                token: 'spreadsheet.formula.bar.label.color',
+                variable: '--p-spreadsheet-formula-bar-label-color',
+                description: 'Color of the fx label'
+            },
+            {
+                name: 'spreadsheet.formulaBar.background',
+                token: 'spreadsheet.formula.bar.background',
+                variable: '--p-spreadsheet-formula-bar-background',
+                description: 'Background of the formula bar'
+            },
+            {
+                name: 'spreadsheet.formulaBar.borderColor',
+                token: 'spreadsheet.formula.bar.border.color',
+                variable: '--p-spreadsheet-formula-bar-border-color',
+                description: 'Border color of the formula bar'
+            },
+            {
+                name: 'spreadsheet.header.fontSize',
+                token: 'spreadsheet.header.font.size',
+                variable: '--p-spreadsheet-header-font-size',
+                description: 'Font size of the column and row headers'
+            },
+            {
+                name: 'spreadsheet.header.captionFontWeight',
+                token: 'spreadsheet.header.caption.font.weight',
+                variable: '--p-spreadsheet-header-caption-font-weight',
+                description: 'Font weight of the column captions'
+            },
+            {
+                name: 'spreadsheet.header.background',
+                token: 'spreadsheet.header.background',
+                variable: '--p-spreadsheet-header-background',
+                description: 'Background of the column and row headers'
+            },
+            {
+                name: 'spreadsheet.header.color',
+                token: 'spreadsheet.header.color',
+                variable: '--p-spreadsheet-header-color',
+                description: 'Text color of the column and row headers'
+            },
+            {
+                name: 'spreadsheet.header.borderColor',
+                token: 'spreadsheet.header.border.color',
+                variable: '--p-spreadsheet-header-border-color',
+                description: 'Border color of the column and row headers'
+            },
+            {
+                name: 'spreadsheet.header.captionColor',
+                token: 'spreadsheet.header.caption.color',
+                variable: '--p-spreadsheet-header-caption-color',
+                description: 'Color of the column captions'
+            },
+            {
+                name: 'spreadsheet.header.selectedBackground',
+                token: 'spreadsheet.header.selected.background',
+                variable: '--p-spreadsheet-header-selected-background',
+                description: 'Background of the headers of the selection'
+            },
+            {
+                name: 'spreadsheet.header.selectedColor',
+                token: 'spreadsheet.header.selected.color',
+                variable: '--p-spreadsheet-header-selected-color',
+                description: 'Text color of the headers of the selection'
+            },
+            {
+                name: 'spreadsheet.cell.background',
+                token: 'spreadsheet.cell.background',
+                variable: '--p-spreadsheet-cell-background',
+                description: 'Background of the cells'
+            },
+            {
+                name: 'spreadsheet.cell.padding',
+                token: 'spreadsheet.cell.padding',
+                variable: '--p-spreadsheet-cell-padding',
+                description: 'Padding of the cells'
+            },
+            {
+                name: 'spreadsheet.cell.errorColor',
+                token: 'spreadsheet.cell.error.color',
+                variable: '--p-spreadsheet-cell-error-color',
+                description: 'Text color of the cells with an error'
+            },
+            {
+                name: 'spreadsheet.cell.invalidColor',
+                token: 'spreadsheet.cell.invalid.color',
+                variable: '--p-spreadsheet-cell-invalid-color',
+                description: 'Text color of the invalid cells'
+            },
+            {
+                name: 'spreadsheet.cell.readonlyColor',
+                token: 'spreadsheet.cell.readonly.color',
+                variable: '--p-spreadsheet-cell-readonly-color',
+                description: 'Text color of the read-only cells'
+            },
+            {
+                name: 'spreadsheet.gridline.color',
+                token: 'spreadsheet.gridline.color',
+                variable: '--p-spreadsheet-gridline-color',
+                description: 'Color of the lines between the cells'
+            },
+            {
+                name: 'spreadsheet.frozen.dividerWidth',
+                token: 'spreadsheet.frozen.divider.width',
+                variable: '--p-spreadsheet-frozen-divider-width',
+                description: 'Width of the line after the frozen rows and columns'
+            },
+            {
+                name: 'spreadsheet.frozen.dividerColor',
+                token: 'spreadsheet.frozen.divider.color',
+                variable: '--p-spreadsheet-frozen-divider-color',
+                description: 'Color of the line after the frozen rows and columns'
+            },
+            {
+                name: 'spreadsheet.activeCell.outlineColor',
+                token: 'spreadsheet.active.cell.outline.color',
+                variable: '--p-spreadsheet-active-cell-outline-color',
+                description: 'Outline color of the active cell'
+            },
+            {
+                name: 'spreadsheet.activeCell.outlineWidth',
+                token: 'spreadsheet.active.cell.outline.width',
+                variable: '--p-spreadsheet-active-cell-outline-width',
+                description: 'Outline width of the active cell'
+            },
+            {
+                name: 'spreadsheet.selection.background',
+                token: 'spreadsheet.selection.background',
+                variable: '--p-spreadsheet-selection-background',
+                description: 'Background of the selected cells'
+            },
+            {
+                name: 'spreadsheet.fillHandle.size',
+                token: 'spreadsheet.fill.handle.size',
+                variable: '--p-spreadsheet-fill-handle-size',
+                description: 'Size of the fill handle'
+            },
+            {
+                name: 'spreadsheet.fillHandle.background',
+                token: 'spreadsheet.fill.handle.background',
+                variable: '--p-spreadsheet-fill-handle-background',
+                description: 'Background of the fill handle'
+            },
+            {
+                name: 'spreadsheet.fillHandle.borderColor',
+                token: 'spreadsheet.fill.handle.border.color',
+                variable: '--p-spreadsheet-fill-handle-border-color',
+                description: 'Border color of the fill handle'
+            },
+            {
+                name: 'spreadsheet.editor.background',
+                token: 'spreadsheet.editor.background',
+                variable: '--p-spreadsheet-editor-background',
+                description: 'Background of the cell editor'
+            },
+            {
+                name: 'spreadsheet.editor.color',
+                token: 'spreadsheet.editor.color',
+                variable: '--p-spreadsheet-editor-color',
+                description: 'Text color of the cell editor'
+            },
+            {
+                name: 'spreadsheet.editor.shadow',
+                token: 'spreadsheet.editor.shadow',
+                variable: '--p-spreadsheet-editor-shadow',
+                description: 'Shadow of the cell editor'
+            },
+            {
+                name: 'spreadsheet.reference.color1',
+                token: 'spreadsheet.reference.color1',
+                variable: '--p-spreadsheet-reference-color1',
+                description: 'First color of the references of a formula'
+            },
+            {
+                name: 'spreadsheet.reference.color2',
+                token: 'spreadsheet.reference.color2',
+                variable: '--p-spreadsheet-reference-color2',
+                description: 'Second color of the references of a formula'
+            },
+            {
+                name: 'spreadsheet.reference.color3',
+                token: 'spreadsheet.reference.color3',
+                variable: '--p-spreadsheet-reference-color3',
+                description: 'Third color of the references of a formula'
+            },
+            {
+                name: 'spreadsheet.reference.color4',
+                token: 'spreadsheet.reference.color4',
+                variable: '--p-spreadsheet-reference-color4',
+                description: 'Fourth color of the references of a formula'
+            },
+            {
+                name: 'spreadsheet.reference.color5',
+                token: 'spreadsheet.reference.color5',
+                variable: '--p-spreadsheet-reference-color5',
+                description: 'Fifth color of the references of a formula'
+            },
+            {
+                name: 'spreadsheet.suggestions.background',
+                token: 'spreadsheet.suggestions.background',
+                variable: '--p-spreadsheet-suggestions-background',
+                description: 'Background of the function suggestions and the signature hint'
+            },
+            {
+                name: 'spreadsheet.suggestions.borderColor',
+                token: 'spreadsheet.suggestions.border.color',
+                variable: '--p-spreadsheet-suggestions-border-color',
+                description: 'Border color of the function suggestions'
+            },
+            {
+                name: 'spreadsheet.suggestions.color',
+                token: 'spreadsheet.suggestions.color',
+                variable: '--p-spreadsheet-suggestions-color',
+                description: 'Text color of the function suggestions'
+            },
+            {
+                name: 'spreadsheet.suggestions.borderRadius',
+                token: 'spreadsheet.suggestions.border.radius',
+                variable: '--p-spreadsheet-suggestions-border-radius',
+                description: 'Border radius of the function suggestions'
+            },
+            {
+                name: 'spreadsheet.suggestions.shadow',
+                token: 'spreadsheet.suggestions.shadow',
+                variable: '--p-spreadsheet-suggestions-shadow',
+                description: 'Shadow of the function suggestions'
+            },
+            {
+                name: 'spreadsheet.suggestions.padding',
+                token: 'spreadsheet.suggestions.padding',
+                variable: '--p-spreadsheet-suggestions-padding',
+                description: 'Padding of the function suggestions'
+            },
+            {
+                name: 'spreadsheet.suggestions.descriptionColor',
+                token: 'spreadsheet.suggestions.description.color',
+                variable: '--p-spreadsheet-suggestions-description-color',
+                description: 'Color of the descriptions of the functions'
+            },
+            {
+                name: 'spreadsheet.suggestions.option.padding',
+                token: 'spreadsheet.suggestions.option.padding',
+                variable: '--p-spreadsheet-suggestions-option-padding',
+                description: 'Padding of the options of the function suggestions'
+            },
+            {
+                name: 'spreadsheet.suggestions.option.borderRadius',
+                token: 'spreadsheet.suggestions.option.border.radius',
+                variable: '--p-spreadsheet-suggestions-option-border-radius',
+                description: 'Border radius of the options of the function suggestions'
+            },
+            {
+                name: 'spreadsheet.suggestions.option.activeBackground',
+                token: 'spreadsheet.suggestions.option.active.background',
+                variable: '--p-spreadsheet-suggestions-option-active-background',
+                description: 'Active background of the options of the function suggestions'
+            },
+            {
+                name: 'spreadsheet.suggestions.option.activeColor',
+                token: 'spreadsheet.suggestions.option.active.color',
+                variable: '--p-spreadsheet-suggestions-option-active-color',
+                description: 'Active color of the options of the function suggestions'
+            },
+            {
+                name: 'spreadsheet.statusBar.padding',
+                token: 'spreadsheet.status.bar.padding',
+                variable: '--p-spreadsheet-status-bar-padding',
+                description: 'Padding of the status bar'
+            },
+            {
+                name: 'spreadsheet.statusBar.gap',
+                token: 'spreadsheet.status.bar.gap',
+                variable: '--p-spreadsheet-status-bar-gap',
+                description: 'Gap between the items of the status bar'
+            },
+            {
+                name: 'spreadsheet.statusBar.fontSize',
+                token: 'spreadsheet.status.bar.font.size',
+                variable: '--p-spreadsheet-status-bar-font-size',
+                description: 'Font size of the status bar'
+            },
+            {
+                name: 'spreadsheet.statusBar.color',
+                token: 'spreadsheet.status.bar.color',
+                variable: '--p-spreadsheet-status-bar-color',
+                description: 'Text color of the status bar'
+            },
+            {
+                name: 'spreadsheet.statusBar.valueColor',
+                token: 'spreadsheet.status.bar.value.color',
+                variable: '--p-spreadsheet-status-bar-value-color',
+                description: 'Color of the values of the status bar'
+            },
+            {
+                name: 'spreadsheet.statusBar.background',
+                token: 'spreadsheet.status.bar.background',
+                variable: '--p-spreadsheet-status-bar-background',
+                description: 'Background of the status bar'
+            },
+            {
+                name: 'spreadsheet.statusBar.borderColor',
+                token: 'spreadsheet.status.bar.border.color',
+                variable: '--p-spreadsheet-status-bar-border-color',
+                description: 'Border color of the status bar'
             }
         ]
     },

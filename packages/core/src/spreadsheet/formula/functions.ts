@@ -895,4 +895,3 @@ export function customFunction(definition: SpreadsheetFunction, toSerial: (date:
 export function functionSignature(name: string, params: readonly string[], separator: ',' | ';' = ','): string {
     return `${name}(${params.join(`${separator} `)})`;
 }
-

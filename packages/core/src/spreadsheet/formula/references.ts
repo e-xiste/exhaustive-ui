@@ -16,7 +16,6 @@ export const SPREADSHEET_MAX_COLUMNS = 16384;
  */
 export const SPREADSHEET_MAX_ROWS = 1048576;
 
-
 /** Letters of a column from its zero-based index: 0 is A, 26 is AA. */
 export function columnLetters(index: number): string {
     let name = '';

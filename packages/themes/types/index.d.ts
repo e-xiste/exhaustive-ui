@@ -110,6 +110,7 @@ import type { SliderDesignTokens } from './slider';
 import type { SmartPasteButtonDesignTokens } from './smartpastebutton';
 import type { SmartTextareaDesignTokens } from './smarttextarea';
 import type { SparklineDesignTokens } from './sparkline';
+import type { SpreadsheetDesignTokens } from './spreadsheet';
 import type { SpeedDialDesignTokens } from './speeddial';
 import type { SpeechToTextButtonDesignTokens } from './speechtotextbutton';
 import type { SplitButtonDesignTokens } from './splitbutton';
@@ -281,6 +282,7 @@ export interface ComponentsDesignTokens {
     smartpastebutton?: SmartPasteButtonDesignTokens;
     smarttextarea?: SmartTextareaDesignTokens;
     sparkline?: SparklineDesignTokens;
+    spreadsheet?: SpreadsheetDesignTokens;
     speeddial?: SpeedDialDesignTokens;
     speechtotextbutton?: SpeechToTextButtonDesignTokens;
     splitbutton?: SplitButtonDesignTokens;
