@@ -1,9 +1,9 @@
 import type { DateAdapter } from '@exhaustive-ui/core/date';
 import type { SpreadsheetCellInput, SpreadsheetColumnType } from '@exhaustive-ui/core/types/spreadsheet';
 import { fromSerialDate } from './formula/dates';
-import { formatEditNumber, localizeFormula } from './formula/locale';
+import { formatEditNumber, localizeFormula, parseSpreadsheetInput } from './formula/locale';
 import type { FormulaSyntax } from './formula/tokenizer';
-import { SpreadsheetError, textToNumber } from './formula/values';
+import { SpreadsheetError, unquoteText } from './formula/values';
 import type { EngineValue } from './formula/values';
 
 /** Display type of a cell once its format, its column and its value are known: `general` shows the value as it is. */
@@ -82,11 +82,14 @@ export class SpreadsheetFormatter {
 
     /** Text of a raw value in the editor: a formula with the separators of the locale, a number with its decimal separator, a date in ISO 8601. */
     editText(raw: SpreadsheetCellInput, value: EngineValue, type: DisplayType, syntax: FormulaSyntax): string {
-        if (raw === null || raw === undefined) return '';
+        if (raw === null || raw === undefined || raw === '') return '';
         if (typeof raw === 'string') {
             if (raw.startsWith('=')) return localizeFormula(raw, syntax);
-            // a text that would be read as something else keeps it with the apostrophe of Excel
-            if (textToNumber(raw) !== undefined || /^(true|false)$/i.test(raw.trim()) || /^\d{1,4}[./-]\d{1,2}[./-]\d{1,4}/.test(raw.trim())) return `'${raw}`;
+            // a text that typing would read as something else, with the locale, gets the apostrophe of Excel
+            const parsed = parseSpreadsheetInput(raw, this.locale, syntax);
+            const upper = raw.trim().toLocaleUpperCase(this.locale);
+            const isBoolean = !!upper && (upper === this.booleans.true.toLocaleUpperCase(this.locale) || upper === this.booleans.false.toLocaleUpperCase(this.locale));
+            if (parsed.date || isBoolean || typeof parsed.value !== 'string' || unquoteText(parsed.value) !== unquoteText(raw)) return `'${unquoteText(raw)}`;
             return raw;
         }
         if (typeof raw === 'boolean') return raw ? 'TRUE' : 'FALSE';

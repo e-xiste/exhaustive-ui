@@ -594,6 +594,67 @@ describe('Spreadsheet', () => {
             expect(sheet.getValue('F3')).toBe(true);
         });
 
+        it('keeps a text that starts with = as a text, and gives back the apostrophe to edit it', async () => {
+            sheet.select('F1');
+            await render();
+            await key("'");
+            await type("'=1+1");
+            await key('Enter', {}, editor()!);
+            expect(sheet.getCell('F1')).toBe("'=1+1");
+            expect(sheet.getValue('F1')).toBe('=1+1');
+            expect(cell('F1')!.textContent).toContain('=1+1');
+            sheet.select('F1');
+            await render();
+            await key('F2');
+            expect(editor()!.value).toBe("'=1+1");
+            await key('Escape', {}, editor()!);
+        });
+
+        it('adds the apostrophe to the texts that typing would read otherwise, with the locale', async () => {
+            const editText = async (ref: string) => {
+                sheet.select(ref);
+                await render();
+                await key('F2');
+                const text = editor()!.value;
+                await key('Escape', {}, editor()!);
+                return text;
+            };
+            sheet.setCell('F1', '1,234');
+            sheet.setCell('F2', '2026-12-10');
+            sheet.setCell('F3', 'hello');
+            sheet.setCell('F4', 'TRUE');
+            expect(await editText('F1')).toBe("'1,234");
+            expect(await editText('F2')).toBe("'2026-12-10");
+            expect(await editText('F3')).toBe('hello');
+            expect(await editText('F4')).toBe("'TRUE");
+            host.locale.set('fr-FR');
+            await render();
+            sheet.setCell('F1', '1,5');
+            sheet.setCell('F2', '1 234');
+            sheet.setCell('F3', '1,234');
+            sheet.setCell('F4', 'true');
+            expect(await editText('F1')).toBe("'1,5");
+            expect(await editText('F2')).toBe("'1 234");
+            expect(await editText('F3')).toBe("'1,234");
+            expect(await editText('F4')).toBe("'true");
+        });
+
+        it('keeps anything typed in a text cell as a text', async () => {
+            host.columns.set([...COLUMNS, { header: 'Code', type: 'text' }]);
+            await render();
+            sheet.select('E1');
+            await render();
+            await key('0');
+            await type('00123');
+            await key('Enter', {}, editor()!);
+            expect(sheet.getCell('E1')).toBe('00123');
+            await key('=');
+            await type('=1+1');
+            await key('Enter', {}, editor()!);
+            expect(sheet.getCell('E2')).toBe("'=1+1");
+            expect(sheet.getValue('E2')).toBe('=1+1');
+        });
+
         it('refuses to edit read-only cells and read-only sheets', async () => {
             host.columns.set([{ header: 'Channel', readonly: true }, ...COLUMNS.slice(1)]);
             await render();

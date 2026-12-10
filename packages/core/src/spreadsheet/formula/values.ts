@@ -4,6 +4,25 @@
 import type { SpreadsheetErrorCode, SpreadsheetErrorValue } from '@exhaustive-ui/core/types/spreadsheet';
 
 /**
+ * The text of a raw text value. A raw text that starts with an apostrophe followed by `=` or another apostrophe is a quoted text, as typed in
+ * Excel: `'=1+1` is the text `=1+1`, not a formula, and `''x` is the text `'x`. Any other text is its own value.
+ * @param raw - A raw text of the data.
+ * @group Functions
+ */
+export function unquoteText(raw: string): string {
+    return raw.charCodeAt(0) === 39 && (raw.charCodeAt(1) === 61 || raw.charCodeAt(1) === 39) ? raw.slice(1) : raw;
+}
+
+/**
+ * The raw value that holds a text: a text that starts with `=` or an apostrophe is quoted with an apostrophe, so that it is not read as a formula.
+ * @param text - The text.
+ * @group Functions
+ */
+export function quoteText(text: string): string {
+    return text.charCodeAt(0) === 61 || text.charCodeAt(0) === 39 ? `'${text}` : text;
+}
+
+/**
  * An error value of a cell, such as `#DIV/0!`. Errors propagate through operations and functions, and `IFERROR` catches them.
  * Use the shared instances, such as `SpreadsheetError.VALUE`, in custom functions.
  * @group Components

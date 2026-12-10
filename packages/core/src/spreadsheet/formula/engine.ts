@@ -4,7 +4,7 @@ import { BUILTIN_FUNCTIONS, BuiltinFunction, customFunction, FunctionContext, po
 import { FormulaNode, parseFormula } from './parser';
 import { parseCellRef, SPREADSHEET_MAX_COLUMNS, SPREADSHEET_MAX_ROWS } from './references';
 import { deleteMapper, insertMapper, moveMapper, refRange, rewriteFormula } from './rewrite';
-import { cleanNumber, compareValues, ErrorSignal, fail, SpreadsheetError, EngineValue, toNumber, toText } from './values';
+import { cleanNumber, compareValues, ErrorSignal, fail, SpreadsheetError, EngineValue, toNumber, toText, unquoteText } from './values';
 
 /** A formula cell of the dependency graph. */
 interface FormulaCell {
@@ -376,6 +376,7 @@ export class SpreadsheetEngine {
             case 'number':
                 return Number.isFinite(raw) ? raw : SpreadsheetError.NUM;
             case 'string':
+                return unquoteText(raw);
             case 'boolean':
                 return raw;
         }

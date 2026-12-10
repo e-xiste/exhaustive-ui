@@ -63,7 +63,7 @@ import { formulaSyntax, numberSymbols, parseSpreadsheetInput } from './formula/l
 import { cellRef, columnLetters, normalizeRange, parseCellRef, parseRangeRef, SPREADSHEET_MAX_COLUMNS, SPREADSHEET_MAX_ROWS } from './formula/references';
 import { refRange, shiftFormula } from './formula/rewrite';
 import { isRefToken, parseRefToken, tokenizeFormula } from './formula/tokenizer';
-import { EngineValue, SpreadsheetError } from './formula/values';
+import { EngineValue, quoteText, SpreadsheetError, unquoteText } from './formula/values';
 import { DisplayFormat, SpreadsheetFormatter } from './spreadsheet.format';
 import { parseCsv, parseHtmlTable, parseTsv, toCsv, toHtmlTable, toTsv } from './spreadsheet.text';
 import { SpreadsheetStyle } from './style/spreadsheetstyle';
@@ -1637,7 +1637,8 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
                 }
                 if (cell.error) return cell.error;
                 if (cell.isDate && typeof cell.value === 'number') return this.serialToDate(cell.value);
-                return cell.value;
+                // a text that starts with = stays a text
+                return typeof cell.value === 'string' ? quoteText(cell.value) : cell.value;
             });
         });
         const widths: Record<number, number> = {};
@@ -1686,7 +1687,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         const formats: SpreadsheetFormats = {};
         const data = parseCsv(text, separator).map((line, row) =>
             line.map((field, col) => {
-                const { value, format } = this.parseTyped(field);
+                const { value, format } = this.parseTyped(field, row, col);
                 if (format) formats[cellRef(row, col)] = { type: format };
                 return value;
             })
@@ -1747,6 +1748,12 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
             else high = mid - 1;
         }
         return Math.max(0, low);
+    }
+
+    /** The type of a cell: its own format, then its column. */
+    private cellType(row: number, col: number): string | undefined {
+        const own = this.formats()[cellRef(row, col)]?.type;
+        return own && own !== 'auto' ? own : this.columns()?.[col]?.type;
     }
 
     isReadonlyCell(row: number, col: number): boolean {
@@ -1894,8 +1901,9 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         return { $implicit: cell.value, raw: cell.raw, row, col: cell.col, ref: cellRef(row, cell.col) };
     }
 
-    /** Reads a typed text with the locale, the translated booleans included. */
-    private parseTyped(text: string): { value: SpreadsheetCellInput; format?: SpreadsheetFormatType } {
+    /** Reads a typed text with the locale, the translated booleans included. In a cell of the text type, anything typed is a text, as in Excel. */
+    private parseTyped(text: string, row?: number, col?: number): { value: SpreadsheetCellInput; format?: SpreadsheetFormatType } {
+        if (row !== undefined && col !== undefined && this.cellType(row, col) === 'text' && text !== '' && !text.startsWith("'")) return { value: quoteText(text) };
         const texts = this.texts();
         const trimmed = text.trim().toLocaleUpperCase(this.formatLocale());
         if (trimmed && trimmed === texts.true.toLocaleUpperCase(this.formatLocale())) return { value: true };
@@ -1931,7 +1939,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         if (raw instanceof Date) return { value: raw, type: display.type === 'datetime' ? 'datetime' : 'date', numFmt, bold };
         if (typeof raw === 'number') return { value: raw, type: 'number', numFmt, bold };
         if (typeof raw === 'boolean') return { value: raw, type: 'boolean', bold };
-        return { value: raw, type: 'string', bold };
+        return { value: typeof raw === 'string' ? unquoteText(raw) : raw, type: 'string', bold };
     }
 
     /******************** Changes and history ********************/
@@ -2473,7 +2481,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
     commitEdit(move: { dRow: number; dCol: number } | null, refocus = true): boolean {
         const editing = this.editing();
         if (!editing) return true;
-        const parsed = this.parseTyped(closeParentheses(this.editValue()));
+        const parsed = this.cellType(editing.row, editing.col) === 'text' && !this.editValue().startsWith("'") ? this.parseTyped(this.editValue(), editing.row, editing.col) : this.parseTyped(closeParentheses(this.editValue()));
         const ref = cellRef(editing.row, editing.col);
         const event: SpreadsheetCellEditEndEvent = {
             ref,
@@ -3294,7 +3302,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
                 const row = top + i;
                 const col = left + j;
                 if (this.isReadonlyCell(row, col)) return;
-                const parsed = this.parseTyped(field);
+                const parsed = this.parseTyped(field, row, col);
                 changes.push({ row, col, value: parsed.value });
                 if (parsed.format && !this.columns()?.[col]?.type) formatChanges[cellRef(row, col)] = { ...this.formats()[cellRef(row, col)], type: parsed.format };
             })

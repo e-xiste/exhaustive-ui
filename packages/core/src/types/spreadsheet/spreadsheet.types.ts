@@ -11,7 +11,8 @@ import type { ContextMenuPassThrough } from '@exhaustive-ui/core/types/contextme
 export type SpreadsheetCellInput = string | number | boolean | Date | null;
 
 /**
- * The data of a sheet: rows of raw cell values. Rows may have different lengths; missing cells are empty.
+ * The data of a sheet: rows of raw cell values. Rows may have different lengths; missing cells are empty. A text that starts with `=` is a
+ * formula; to hold such a text, quote it with an apostrophe as in Excel: `"'=1+1"` is the text `=1+1`, and `"''x"` the text `'x`.
  * @group Types
  */
 export type SpreadsheetData = SpreadsheetCellInput[][];

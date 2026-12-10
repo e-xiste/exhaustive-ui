@@ -518,6 +518,18 @@ describe('SpreadsheetEngine', () => {
             expect(parseSpreadsheetInput('10.12.26 14:30', 'de-DE')).toMatchObject({ date: { year: 2026, month: 12, day: 10, hour: 14, minute: 30 }, format: 'datetime' });
             expect(parseSpreadsheetInput('31/02/2026', 'fr-FR')).toEqual({ value: '31/02/2026' });
         });
+
+        it('keeps the apostrophe of a text that would be read as a formula', () => {
+            expect(parseSpreadsheetInput("'=1+1", 'en-US')).toEqual({ value: "'=1+1" });
+            expect(parseSpreadsheetInput("''x", 'en-US')).toEqual({ value: "''x" });
+            expect(parseSpreadsheetInput("'x", 'en-US')).toEqual({ value: 'x' });
+            const engine = new SpreadsheetEngine({ data: [["'=1+1", "''x", "'s-Hertogenbosch", '=A1&"!"', '=LEN(A1)']] });
+            expect(engine.getValue('A1')).toBe('=1+1');
+            expect(engine.getValue('B1')).toBe("'x");
+            expect(engine.getValue('C1')).toBe("'s-Hertogenbosch");
+            expect(engine.getValue('D1')).toBe('=1+1!');
+            expect(engine.getValue('E1')).toBe(4);
+        });
     });
 
     describe('property check', () => {

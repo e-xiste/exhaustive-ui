@@ -1,6 +1,6 @@
 import type { SpreadsheetDateParts } from '@exhaustive-ui/core/types/spreadsheet';
 import { CANONICAL_SYNTAX, FormulaSyntax, isRefToken, tokenizeFormula } from './tokenizer';
-import { numberToText } from './values';
+import { numberToText, quoteText } from './values';
 
 /**
  * Separators of the numbers of a locale.
@@ -213,7 +213,8 @@ export function parseLocaleNumber(text: string, locale: string | undefined): num
  */
 export function parseSpreadsheetInput(text: string, locale: string | undefined, syntax: FormulaSyntax = CANONICAL_SYNTAX): SpreadsheetParsedInput {
     if (text === '') return { value: null };
-    if (text.startsWith("'")) return { value: text.slice(1) || null };
+    // the apostrophe of Excel makes a text of anything; it stays in the raw value when the text would otherwise be read as a formula
+    if (text.startsWith("'")) return { value: quoteText(text.slice(1)) || null };
     if (text.startsWith('=') && text.length > 1) return { value: canonicalizeFormula(text, syntax) };
     const trimmed = text.trim();
     if (!trimmed) return { value: text };
