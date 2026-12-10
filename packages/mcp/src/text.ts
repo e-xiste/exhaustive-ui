@@ -111,6 +111,7 @@ const SYNONYMS: Record<string, string[]> = {
     forms: ['form'],
     compare: ['diffviewer', 'imagecompare'],
     changes: ['diffviewer'],
+    formula: ['spreadsheet'],
     highlight: ['markdown', 'syntax', 'diffviewer'],
     icon: ['icons', 'exhaustive-icons'],
     icons: ['icon'],
@@ -245,7 +246,7 @@ const SYNONYMS: Record<string, string[]> = {
     widget: ['dashboardgrid', 'tile'],
     widgets: ['widget'],
     wysiwyg: ['richtexteditor', 'editor'],
-    spreadsheet: ['xlsx', 'excel'],
+    spreadsheet: ['xlsx', 'excel', 'sheet', 'formula', 'grid'],
     xlsx: ['excel', 'export', 'spreadsheet']
 };
 

@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'spreadsheet',
+        name: 'Spreadsheet',
+        route: '/spreadsheet',
+        since: '22.22',
+        summary: 'An Excel compatible spreadsheet with formulas and suggestions, 100,000 virtualized rows, frozen panes, clipboard with Excel and Google Sheets, fill, undo, and .xlsx and .csv files.'
+    },
+    {
         id: 'animatednumber',
         name: 'AnimatedNumber',
         route: '/animatednumber',

@@ -306,7 +306,7 @@ export interface SpreadsheetCellClickEvent {
 
 /**
  * Context of the `#cell` template.
- * @group Templates
+ * @group Interface
  */
 export interface SpreadsheetCellTemplateContext {
     /** The computed value. */
