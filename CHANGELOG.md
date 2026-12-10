@@ -4,6 +4,17 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## 22.21.1 (2026-12-10)
+
+The first native reviews of the translations. Reviews of the other languages are welcome: each one has an [open issue](https://github.com/e-xiste/exhaustive-ui/issues?q=is%3Aissue+is%3Aopen+label%3Atranslation).
+
+### Bug Fixes
+
+- **locale:** native review of Simplified Chinese (`zh-CN`): the same terms for the filter operators, the sort order and one-time codes across the components, Monday as the first day of the week, and more natural wording in the Scheduler, FileManager, FormBuilder and ImageEditor texts ([#104](https://github.com/e-xiste/exhaustive-ui/pull/104), thanks [@lb1192176991-lab](https://github.com/lb1192176991-lab)).
+- **locale:** native review of French (`fr`): the short name of July is "Juil" ([#107](https://github.com/e-xiste/exhaustive-ui/pull/107)).
+
+`zh-CN` and `fr` are now marked `reviewed-by-maintainer` in `review-status.json`.
+
 ## 22.21.0 (2026-12-09)
 
 An internationalization release: every text, date, number and layout of the library follows the language and the direction of the application. The [Internationalization guide](https://exhaustive-ui.com/guides/i18n) covers it, and its [Upgrading](https://exhaustive-ui.com/guides/i18n#upgrading) section lists the visible changes for existing applications.
