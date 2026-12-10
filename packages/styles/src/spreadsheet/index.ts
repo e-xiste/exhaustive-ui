@@ -29,7 +29,10 @@ export const style = /*css*/ `
         border-color: dt('spreadsheet.invalid.border.color');
     }
 
-    .p-spreadsheet-disabled {
+    /* the controls and the grid are dimmed; the labels and the status bar stay readable */
+    .p-spreadsheet-disabled > .p-spreadsheet-toolbar,
+    .p-spreadsheet-disabled > .p-spreadsheet-grid,
+    .p-spreadsheet-disabled > .p-spreadsheet-formula-bar > :not(.p-spreadsheet-formula-label) {
         opacity: dt('spreadsheet.disabled.opacity');
     }
 

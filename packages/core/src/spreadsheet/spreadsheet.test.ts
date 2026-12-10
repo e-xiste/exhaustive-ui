@@ -433,6 +433,19 @@ describe('Spreadsheet', () => {
             expect(host.edits).toEqual(['start A6', 'end A6']);
         });
 
+        it('keeps the keys typed before the cell editor has the focus', async () => {
+            sheet.select('A6');
+            await render();
+            // a fast typist: every key reaches the grid before the editor is rendered and focused
+            for (const k of ['=', '1', '+', '2']) grid().dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+            await render();
+            expect(sheet.editValue()).toBe('=1+2');
+            await key('Enter');
+            expect(sheet.getCell('A6')).toBe('=1+2');
+            expect(sheet.getValue('A6')).toBe(3);
+            expect(activeRef()).toBe('A7');
+        });
+
         it('edits with F2, reads numbers with the locale and cancels with Escape', async () => {
             sheet.select('B2');
             await render();
@@ -996,7 +1009,7 @@ describe('Spreadsheet text formats', () => {
 @Component({
     standalone: true,
     imports: [Spreadsheet],
-    template: `<p-spreadsheet [data]="data" [rowCount]="4" [colCount]="3" />`
+    template: `<p-spreadsheet [data]="data" [rowCount]="4" [colCount]="3" /><p-spreadsheet class="disabled-sheet" disabled [rowCount]="2" [colCount]="2" />`
 })
 class ContrastHost {
     data: SpreadsheetData = [
@@ -1063,6 +1076,17 @@ describe('Spreadsheet contrast', () => {
                 check(root.querySelector('.p-spreadsheet-cell-selected:not(.p-spreadsheet-cell-error)'), 'selected cell');
                 check(root.querySelector('.p-spreadsheet-status-bar'), 'status bar');
                 check(root.querySelector('.p-spreadsheet-formula-label'), 'fx label');
+                // a disabled sheet dims its controls, but its labels and status bar stay readable
+                const disabled = fixture.nativeElement.querySelector('.disabled-sheet.p-spreadsheet, .disabled-sheet .p-spreadsheet') as HTMLElement;
+                const opacity = (element: Element) => {
+                    let value = 1;
+                    for (let node: Element | null = element; node && node !== document.body; node = node.parentElement) value *= Number(getComputedStyle(node).opacity);
+                    return value;
+                };
+                expect(opacity(disabled.querySelector('.p-spreadsheet-grid')!)).toBeLessThan(1);
+                expect(opacity(disabled.querySelector('.p-spreadsheet-formula-label')!)).toBe(1);
+                expect(opacity(disabled.querySelector('.p-spreadsheet-status-bar')!)).toBe(1);
+                check(disabled.querySelector('.p-spreadsheet-status-bar'), 'disabled status bar');
                 fixture.destroy();
             });
         }

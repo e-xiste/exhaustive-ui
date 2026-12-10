@@ -2200,6 +2200,10 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
 
     onGridKeydown(event: KeyboardEvent): void {
         if (event.target !== this.viewportRef()?.nativeElement || this.$disabled()) return;
+        if (this.editing()?.source === 'cell') {
+            this.onEarlyEditorKey(event);
+            return;
+        }
         const key = logicalArrowKey(event.key, this.el.nativeElement);
         const mod = event.ctrlKey || event.metaKey;
         const { row, col } = this.active();
@@ -2312,6 +2316,33 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         }
     }
 
+    /** Keys typed quickly after the first character reach the grid before the cell editor has the focus: they go to the edited text. */
+    private onEarlyEditorKey(event: KeyboardEvent): void {
+        const mod = event.ctrlKey || event.metaKey;
+        const input = this.cellEditorRef()?.nativeElement;
+        if (input && (event.key === 'Enter' || event.key === 'Tab' || event.key === 'Escape')) {
+            event.preventDefault();
+            event.stopPropagation();
+            input.value = this.editValue();
+            input.focus({ preventScroll: true });
+            input.setSelectionRange(input.value.length, input.value.length);
+            input.dispatchEvent(new KeyboardEvent('keydown', { key: event.key, shiftKey: event.shiftKey, ctrlKey: event.ctrlKey, metaKey: event.metaKey, altKey: event.altKey, bubbles: true, cancelable: true }));
+            return;
+        } else if (event.key === 'Backspace') {
+            this.editValue.set(this.editValue().slice(0, -1));
+        } else if (event.key.length === 1 && !event.altKey && !mod) {
+            this.editValue.set(this.editValue() + event.key);
+        } else {
+            return;
+        }
+        this.caret.set(this.editValue().length);
+        this.point = null;
+        this.suggestionsDismissed.set(false);
+        this.suggestionIndex.set(0);
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
     private extendTo(target: Address): void {
         const clamped = { row: Math.max(0, Math.min(target.row, this.maxRows() - 1)), col: Math.max(0, Math.min(target.col, this.maxCols() - 1)) };
         this.setSelection(this.active(), clamped);
@@ -2409,7 +2440,8 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
                     const input = this.cellEditorRef()?.nativeElement;
                     if (!input) return;
                     input.focus({ preventScroll: true });
-                    input.setSelectionRange(text.length, text.length);
+                    const length = this.editValue().length;
+                    input.setSelectionRange(length, length);
                 },
                 { injector: this.injector }
             );
