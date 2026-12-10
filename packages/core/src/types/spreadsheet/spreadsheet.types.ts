@@ -101,10 +101,10 @@ export type SpreadsheetFunctionCategory = 'math' | 'statistical' | 'logical' | '
  */
 export interface SpreadsheetFunction {
     /**
-     * Computes the result. A `Date` is turned into a date serial number; a thrown exception or an unsupported value gives `#VALUE!`.
+     * Computes the result from the arguments, each a `SpreadsheetArgument`. A `Date` is turned into a date serial number; a thrown exception or an unsupported value gives `#VALUE!`.
      * Return `SpreadsheetError.NA` and the other shared errors for an error result.
      */
-    evaluate: (...args: SpreadsheetArgument[]) => SpreadsheetValue | Date | undefined;
+    evaluate: (...args: any[]) => SpreadsheetValue | Date | undefined;
     /** Names of the parameters shown in the signature, such as `['amount', '[rate]']`. Optional ones are in brackets, `…` repeats the previous one. */
     params?: string[];
     /** Description shown in the suggestions of the formula editor. Translate it in the application. */

@@ -98,6 +98,7 @@ import type { SignaturePadPassThrough } from '@exhaustive-ui/core/types/signatur
 import type { SkeletonPassThrough } from '@exhaustive-ui/core/types/skeleton';
 import type { SliderPassThrough } from '@exhaustive-ui/core/types/slider';
 import type { SparklinePassThrough } from '@exhaustive-ui/core/types/sparkline';
+import type { SpreadsheetPassThrough } from '@exhaustive-ui/core/types/spreadsheet';
 import type { SpeedDialPassThrough } from '@exhaustive-ui/core/types/speeddial';
 import type { SpeechToTextButtonPassThrough } from '@exhaustive-ui/core/types/speechtotextbutton';
 import type { InlineAIAssistPassThrough } from '@exhaustive-ui/core/types/inlineaiassist';
@@ -235,6 +236,7 @@ export interface GlobalPassThrough {
     skeleton?: SkeletonPassThrough;
     slider?: SliderPassThrough;
     sparkline?: SparklinePassThrough;
+    spreadsheet?: SpreadsheetPassThrough;
     speedDial?: SpeedDialPassThrough;
     speechToTextButton?: SpeechToTextButtonPassThrough;
     inlineAIAssist?: InlineAIAssistPassThrough;
