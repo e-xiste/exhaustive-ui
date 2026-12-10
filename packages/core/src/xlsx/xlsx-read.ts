@@ -56,6 +56,11 @@ export interface XlsxReadOptions {
      * Without it, the cells of a shared formula other than the first one keep only their cached value.
      */
     shiftFormula?: (formula: string, rows: number, cols: number) => string;
+    /**
+     * Largest total size of the files of the workbook once inflated, 512 MB by default: a larger file is refused, as a protection against archives
+     * made to fill the memory.
+     */
+    maxSize?: number;
 }
 
 // Built-in number formats of the specification (ECMA-376 18.8.30)
@@ -153,9 +158,20 @@ function stringText(item: Element): string {
  * @throws When the file is not a workbook.
  * @group Method
  */
+/**
+ * A formula as the engines read it: without the `_xlfn.` and `_xlws.` prefixes that files put on the functions added after 2007.
+ * @param formula - A formula of a file.
+ */
+export function fromFileFormula(formula: string): string {
+    return formula
+        .split(/("(?:[^"]|"")*")/)
+        .map((part, index) => (index % 2 ? part : part.replace(/_xl(?:fn|ws)\./gi, '')))
+        .join('');
+}
+
 export async function readXlsx(file: Blob | ArrayBuffer | Uint8Array, options: XlsxReadOptions = {}): Promise<XlsxReadWorkbook> {
     const bytes = file instanceof Uint8Array ? file : new Uint8Array(file instanceof ArrayBuffer ? file : await file.arrayBuffer());
-    const files = await unzip(bytes);
+    const files = await unzip(bytes, { maxSize: options.maxSize });
     const decoder = new TextDecoder();
     const read = (path: string) => {
         const data = files.get(path);
@@ -194,12 +210,15 @@ export async function readXlsx(file: Blob | ArrayBuffer | Uint8Array, options: X
         const path = targets.get(relId) ?? `xl/worksheets/sheet${sheets.length + 1}.xml`;
         const doc = read(path);
         if (!doc) continue;
-        const rows: (XlsxReadCell | null)[][] = [];
+        const found: [number, [number, XlsxReadCell][]][] = [];
+        let lastRow = -1;
+        let lastCol = -1;
         const sharedFormulas = new Map<string, { formula: string; row: number; col: number }>();
         for (const rowElement of children(doc, 'row')) {
-            let rowIndex = Number(rowElement.getAttribute('r') ?? rows.length + 1) - 1;
-            if (!(rowIndex >= 0)) rowIndex = rows.length;
-            const cells: (XlsxReadCell | null)[] = [];
+            const previous = found.length ? found[found.length - 1][0] + 1 : 0;
+            let rowIndex = Number(rowElement.getAttribute('r') ?? previous + 1) - 1;
+            if (!(rowIndex >= 0)) rowIndex = previous;
+            const cells: [number, XlsxReadCell][] = [];
             let nextCol = 0;
             for (const c of Array.from(rowElement.children)) {
                 if (c.localName !== 'c') continue;
@@ -256,12 +275,29 @@ export async function readXlsx(file: Blob | ArrayBuffer | Uint8Array, options: X
                     if (typeof cell.value === 'number' && isDateFormat(style.numFmt)) cell.isDate = true;
                 }
                 if (style?.bold) cell.bold = true;
-                if (cell.value === null && !cell.formula && !cell.error && !cell.numFmt && !cell.bold) continue;
-                while (cells.length < col) cells.push(null);
-                cells[col] = cell;
+                if (cell.formula) cell.formula = fromFileFormula(cell.formula);
+                const content = cell.value !== null || !!cell.formula || !!cell.error;
+                if (!content && !cell.numFmt && !cell.bold) continue;
+                if (content) {
+                    lastRow = Math.max(lastRow, rowIndex);
+                    lastCol = Math.max(lastCol, col);
+                }
+                cells.push([col, cell]);
+            }
+            if (cells.length) found.push([rowIndex, cells]);
+        }
+        // cells that only carry a style, such as a whole formatted column, are kept inside the data only
+        const rows: (XlsxReadCell | null)[][] = [];
+        for (const [rowIndex, cells] of found) {
+            if (rowIndex > lastRow) continue;
+            const line: (XlsxReadCell | null)[] = [];
+            for (const [col, cell] of cells) {
+                if (col > lastCol) continue;
+                while (line.length < col) line.push(null);
+                line[col] = cell;
             }
             while (rows.length < rowIndex) rows.push([]);
-            rows[rowIndex] = cells;
+            rows[rowIndex] = line;
         }
         const pane = children(doc, 'pane')[0];
         const frozen = pane && (pane.getAttribute('state') === 'frozen' || pane.getAttribute('state') === 'frozenSplit');

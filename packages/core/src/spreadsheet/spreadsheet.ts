@@ -1596,7 +1596,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         const offsets = this.columnOffsets();
         return {
             name: this.ariaLabel() || undefined,
-            columns: Array.from({ length: Math.max(width, 1) }, (_, col) => ({ width: Math.round(((offsets[col + 1] ?? offsets[col] + DEFAULT_COLUMN_WIDTH) - (offsets[col] ?? 0)) / 7) })),
+            columns: Array.from({ length: Math.max(width, 1) }, (_, col) => ({ width: pixelsToChars((offsets[col + 1] ?? offsets[col] + DEFAULT_COLUMN_WIDTH) - (offsets[col] ?? 0)) })),
             rows: rows as XlsxSheet['rows'],
             frozenRows: this.frozenRowCount(),
             frozenColumns: this.frozenColCount(),
@@ -1635,14 +1635,15 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
                     imported.set(ref, { value: cell.value, error: cell.error });
                     return `=${cell.formula}`;
                 }
-                if (cell.error) return cell.error;
+                // an error without a formula is an error value, held as a formula of the error literal
+                if (cell.error) return SpreadsheetError.of(cell.error) ? `=${SpreadsheetError.of(cell.error)!.code}` : quoteText(cell.error);
                 if (cell.isDate && typeof cell.value === 'number') return this.serialToDate(cell.value);
                 // a text that starts with = stays a text
                 return typeof cell.value === 'string' ? quoteText(cell.value) : cell.value;
             });
         });
         const widths: Record<number, number> = {};
-        for (const [col, chars] of Object.entries(sheet.columnWidths)) widths[Number(col)] = Math.max(MIN_COLUMN_WIDTH, Math.round(Number(chars) * 7 + 5));
+        for (const [col, chars] of Object.entries(sheet.columnWidths)) widths[Number(col)] = Math.max(MIN_COLUMN_WIDTH, charsToPixels(Number(chars)));
         this.replaceAll(data, formats, widths, [sheet.frozenRows, sheet.frozenColumns], imported);
         this.announce(formatMessage(this.texts().fileImported, { name }, this.messageLocale()));
     }
@@ -1930,8 +1931,14 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         const numFmt = numFmtOf(display, this.formatLocale());
         const bold = own?.bold || undefined;
         if (typeof raw === 'string' && raw.startsWith('=')) {
-            if (this.engine.hasSyntaxError(row, col)) return { value: raw, type: 'string', bold };
             const imported = this.importedResults.get(cellRef(row, col));
+            if (this.engine.hasSyntaxError(row, col)) {
+                // a formula of the file that the engine can not read, such as Sheet2!A1, goes back with its cached result
+                if (imported) return { value: imported.value, formula: raw.slice(1), error: imported.error, numFmt, bold };
+                return { value: raw, type: 'string', bold };
+            }
+            // an error value, such as an imported #N/A, is written as an error cell
+            if (value instanceof SpreadsheetError && raw.slice(1).trim().toUpperCase() === value.code) return { value: null, error: value.code, numFmt, bold };
             if (imported && value === SpreadsheetError.NAME) return { value: imported.value, formula: raw.slice(1), error: imported.error, numFmt, bold };
             if (value instanceof SpreadsheetError) return { value: null, formula: raw.slice(1), error: value.code, numFmt, bold };
             return { value, formula: raw.slice(1), numFmt, bold };
@@ -3463,14 +3470,31 @@ function numFmtOf(display: DisplayFormat, locale: string | undefined): string | 
 }
 
 /** The format of a cell from the Excel number format of a file. */
+/** Width of a column of a file, in characters of the default font (7 pixels, with 5 pixels of padding), as Excel computes it. */
+function pixelsToChars(pixels: number): number {
+    return Math.max(0, Math.round(((pixels - 5) / 7) * 100) / 100);
+}
+
+/** Pixels of a width of a file: the inverse of `pixelsToChars`. */
+function charsToPixels(chars: number): number {
+    return Math.round(chars * 7 + 5);
+}
+
 function formatFromCode(code: string): SpreadsheetCellFormat | undefined {
-    const cleaned = code.replace(/"[^"]*"/g, (quoted) => (/[$€£¥]/.test(quoted) ? '$' : '')).replace(/\\./g, '');
+    // [$-409] and [$-F800] name a locale, [Red] a color and [<0] a condition: they are not part of the type
+    const withoutLocale = code.replace(/\[\$-[^\]]*\]/g, '');
+    const cleaned = withoutLocale
+        .replace(/"[^"]*"/g, (quoted) => (/[$€£¥]/.test(quoted) ? '$' : ''))
+        .replace(/\\./g, '')
+        .replace(/\[[^\]]*\]/g, (tag) => (/^\[[hms]+\]$/i.test(tag) ? tag.slice(1, -1) : ''));
     if (/%/.test(cleaned)) return { type: 'percent' };
-    if (/\[\$[^\]]*\]|[$€£¥]/.test(code)) {
-        const currency = /€/.test(code) ? 'EUR' : /£/.test(code) ? 'GBP' : /¥/.test(code) ? 'JPY' : (/\[\$([A-Z]{3})/.exec(code)?.[1] ?? 'USD');
+    if (/[dy]/i.test(cleaned) || (/[mhs]/i.test(cleaned) && !/[#0?]/.test(cleaned))) return { type: /[hs]/i.test(cleaned) ? 'datetime' : 'date' };
+    const tag = /\[\$([^\]-]+)(?:-[^\]]*)?\]/.exec(withoutLocale)?.[1];
+    if (tag || /[$€£¥]/.test(withoutLocale)) {
+        const symbols = tag ?? withoutLocale;
+        const currency = tag && /^[A-Z]{3}$/.test(tag) ? tag : /€/.test(symbols) ? 'EUR' : /£/.test(symbols) ? 'GBP' : /¥/.test(symbols) ? 'JPY' : 'USD';
         return { type: 'currency', currency };
     }
-    if (/[dy]/i.test(cleaned) || (/m/i.test(cleaned) && !/[#0]/.test(cleaned))) return { type: /h/i.test(cleaned) ? 'datetime' : 'date' };
     if (/[#0]/.test(cleaned)) return { type: 'number' };
     if (cleaned.trim() === '@') return { type: 'text' };
     return undefined;

@@ -14,7 +14,7 @@ import type {
     SpreadsheetPassThrough,
     SpreadsheetSelectionChangeEvent
 } from '@exhaustive-ui/core/types/spreadsheet';
-import { createXlsx } from '@exhaustive-ui/core/xlsx';
+import { createXlsx, readXlsx } from '@exhaustive-ui/core/xlsx';
 import Aura from '@exhaustive-ui/themes/aura';
 import Lara from '@exhaustive-ui/themes/lara';
 import Material from '@exhaustive-ui/themes/material';
@@ -931,6 +931,55 @@ describe('Spreadsheet', () => {
             expect(sheet.getValue('B1')).toEqual(SpreadsheetError.NAME);
             const exported = sheet.toXlsxSheet();
             expect(exported.rows[0][1]).toMatchObject({ value: 42, formula: 'CUSTOMFN(A1)' });
+        });
+
+        it('imports texts that start with =, error values and formulas it can not read, and exports them back', async () => {
+            const blob = await createXlsx({
+                sheets: [
+                    {
+                        rows: [
+                            ['=not a formula', { value: null, error: '#N/A' }, { value: null, formula: 'B1+1' }, { value: 7, formula: 'Sheet2!A1' }, { value: 'ab', formula: 'CONCAT("a","b")' }],
+                            [
+                                { value: 46366, numFmt: '[$-F800]dddd, mmmm dd, yyyy' },
+                                { value: 46366.5, numFmt: '[$-409]m/d/yyyy h:mm' },
+                                { value: 0.5, numFmt: '[$-F400]h:mm:ss AM/PM' },
+                                { value: 3, numFmt: '[$€-407]#,##0.00' }
+                            ]
+                        ]
+                    }
+                ]
+            });
+            await sheet.importXlsx(blob);
+            await render();
+            expect(sheet.getValue('A1')).toBe('=not a formula');
+            expect(sheet.getValue('B1')).toEqual(SpreadsheetError.NA);
+            expect(sheet.getValue('C1')).toEqual(SpreadsheetError.NA);
+            expect(sheet.getCell('E1')).toBe('=CONCAT("a","b")');
+            expect(sheet.getValue('E1')).toBe('ab');
+            expect(host.formats()['A2']).toEqual({ type: 'date' });
+            expect(host.formats()['B2']).toEqual({ type: 'datetime' });
+            expect(host.formats()['C2']).toEqual({ type: 'datetime' });
+            expect(host.formats()['D2']).toEqual({ type: 'currency', currency: 'EUR' });
+            const exported = sheet.toXlsxSheet();
+            expect(exported.rows[0][0]).toMatchObject({ value: '=not a formula', type: 'string' });
+            expect(exported.rows[0][1]).toMatchObject({ value: null, error: '#N/A' });
+            expect((exported.rows[0][1] as { formula?: string }).formula).toBeUndefined();
+            expect(exported.rows[0][3]).toMatchObject({ value: 7, formula: 'Sheet2!A1' });
+            // the cached results come back with an undo and a redo of the import
+            sheet.undo();
+            sheet.redo();
+            expect(sheet.toXlsxSheet().rows[0][3]).toMatchObject({ value: 7, formula: 'Sheet2!A1' });
+        });
+
+        it('keeps the column widths through xlsx round trips', async () => {
+            for (let i = 0; i < 3; i++) {
+                const blob = await createXlsx({ sheets: [sheet.toXlsxSheet()] });
+                await sheet.importXlsx(blob);
+                await render();
+            }
+            const workbook = await readXlsx(await createXlsx({ sheets: [sheet.toXlsxSheet()] }));
+            expect(workbook.sheets[0].columnWidths[0]).toBe(23.29);
+            expect(sheet.toXlsxSheet().columns![0].width).toBe(23.29);
         });
 
         it('writes and reads CSV with the locale separator', async () => {

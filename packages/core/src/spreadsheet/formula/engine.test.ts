@@ -258,6 +258,20 @@ describe('SpreadsheetEngine', () => {
             expect(calc('=INDEX(B2:B4,MATCH("banana",A2:A4,0))', table)).toBe(0.5);
         });
 
+        it('counts the 29 February 1900 and the day 0 as Excel does', () => {
+            expect(calc('=DATE(1900,2,29)')).toBe(60);
+            expect(calc('=DATE(1900,3,0)')).toBe(60);
+            expect(calc('=DATE(1900,3,1)')).toBe(61);
+            expect(calc('=DATE(1900,2,28)')).toBe(59);
+            expect(calc('=DATE(1900,1,1)')).toBe(1);
+            expect(calc('=DATE(1900,1,0)')).toBe(0);
+            expect(calc('=YEAR(0)')).toBe(1900);
+            expect(calc('=MONTH(0)')).toBe(1);
+            expect(calc('=DAY(0)')).toBe(0);
+            expect(calc('=DAY(60)')).toBe(29);
+            expect(toSerialDate(fromSerialDate(0))).toBe(0);
+        });
+
         it('computes dates as serial numbers', () => {
             expect(calc('=DATE(2026,12,10)')).toBe(46366);
             expect(calc('=DATE(2026,14,1)')).toBe(calc('=DATE(2027,2,1)'));

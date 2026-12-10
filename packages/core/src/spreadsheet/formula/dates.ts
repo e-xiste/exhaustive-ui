@@ -39,9 +39,11 @@ export function toSerialDate(parts: SpreadsheetDateParts): number {
     const months = parts.year * 12 + (parts.month - 1);
     const year = Math.floor(months / 12);
     const month = months - year * 12 + 1;
-    let serial = daysFromCivil(year, month, 1) + (parts.day - 1) + EPOCH_OFFSET;
-    // Excel counts the 29 February 1900 that does not exist
-    if (serial < 61) serial -= 1;
+    // Excel counts the 29 February 1900 that does not exist: its months before March 1900 start one day earlier, and the days roll over from there,
+    // so that DATE(1900,2,29) and DATE(1900,3,0) are both 60
+    let start = daysFromCivil(year, month, 1) + EPOCH_OFFSET;
+    if (start < 61) start -= 1;
+    const serial = start + (parts.day - 1);
     const time = ((parts.hour ?? 0) * 3600000 + (parts.minute ?? 0) * 60000 + (parts.second ?? 0) * 1000 + (parts.millisecond ?? 0)) / 86400000;
     return serial + time;
 }
@@ -60,6 +62,9 @@ export function fromSerialDate(serial: number): Required<SpreadsheetDateParts> {
     let date: { year: number; month: number; day: number };
     if (days === 60) {
         date = { year: 1900, month: 2, day: 29 };
+    } else if (days === 0) {
+        // the day 0 of Excel is the 0 January 1900
+        date = { year: 1900, month: 1, day: 0 };
     } else {
         date = civilFromDays((days < 60 ? days + 1 : days) - EPOCH_OFFSET);
     }

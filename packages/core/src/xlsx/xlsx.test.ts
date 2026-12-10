@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { columnName, createXlsx, createXlsxEntries, createXlsxSync, crc32, downloadXlsx, escapeXml, sanitizeSheetNames, toExcelDate, XLSX_MIME_TYPE, type XlsxWorkbook } from '@exhaustive-ui/core/xlsx';
+import { columnName, createXlsx, createXlsxEntries, createXlsxSync, crc32, downloadXlsx, escapeXml, sanitizeSheetNames, toExcelDate, toFileFormula, XLSX_MIME_TYPE, type XlsxWorkbook } from '@exhaustive-ui/core/xlsx';
 import { NativeDateAdapter } from '@exhaustive-ui/core/date';
 import { LuxonDateAdapter } from '@exhaustive-ui/core/date/luxon';
 import { DateTime } from 'luxon';
-import { readXlsx } from './xlsx-read';
+import { fromFileFormula, readXlsx } from './xlsx-read';
 import { canDeflate, unzip as unzipFiles, zip, zipSync } from './zip';
 
 interface ReadEntry {
@@ -737,5 +737,53 @@ describe('formulas, frozen panes and reading', () => {
         expect(new TextDecoder().decode(files.get('b.txt'))).toBe('b');
         await expect(unzipFiles(new TextEncoder().encode('not a zip file at all, really not'))).rejects.toThrow('Not a ZIP archive');
         await expect(readXlsx(zipSync([{ name: 'x.txt', data: 'x' }]))).rejects.toThrow('Not an Excel workbook');
+    });
+
+    it('refuses archives that inflate past the size limit', async () => {
+        const bomb = await zip([{ name: 'a.txt', data: '0'.repeat(200_000) }]);
+        await expect(unzipFiles(bomb, { maxSize: 100_000 })).rejects.toThrow('ZIP archive too large');
+        expect((await unzipFiles(bomb, { maxSize: 300_000 })).get('a.txt')!.byteLength).toBe(200_000);
+    });
+
+    it('writes error cells and the _xlfn. prefix of recent functions, and reads them back without it', async () => {
+        const blob = await createXlsx({
+            sheets: [
+                {
+                    rows: [
+                        [
+                            { value: null, error: '#N/A' },
+                            { value: 'ab', formula: 'CONCAT("a","b")&"CONCAT(x)"' },
+                            { value: 1, formula: 'IFS(TRUE,1)+SUM(1)' }
+                        ]
+                    ]
+                }
+            ]
+        });
+        const xml = (await unzip(new Uint8Array(await blob.arrayBuffer()))).get('xl/worksheets/sheet1.xml')!.text;
+        expect(xml).toContain('<c r="A1" t="e"><v>#N/A</v></c>');
+        expect(xml).toContain('<f>_xlfn.CONCAT(&quot;a&quot;,&quot;b&quot;)&amp;&quot;CONCAT(x)&quot;</f>');
+        expect(xml).toContain('<f>_xlfn.IFS(TRUE,1)+SUM(1)</f>');
+        expect(toFileFormula('SORT(A1:A3)+_xlfn.DAYS(1,2)')).toBe('_xlfn._xlws.SORT(A1:A3)+_xlfn.DAYS(1,2)');
+        const sheet = (await readXlsx(blob)).sheets[0];
+        expect(sheet.rows[0][0]).toEqual({ value: null, error: '#N/A' });
+        expect(sheet.rows[0][1]).toMatchObject({ formula: 'CONCAT("a","b")&"CONCAT(x)"' });
+        expect(fromFileFormula('_xlfn._xlws.SORT(A1:A3)&"_xlfn.x"')).toBe('SORT(A1:A3)&"_xlfn.x"');
+    });
+
+    it('does not fill the rows up to an empty styled cell far below the data', async () => {
+        const sheetXml =
+            '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>' +
+            '<row r="1"><c r="A1"><v>1</v></c><c r="B1" s="1"/><c r="XFD1" s="1"/></row>' +
+            '<row r="1048576"><c r="A1048576" s="1"/></row>' +
+            '</sheetData></worksheet>';
+        const styles = '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts><font/><font><b/></font></fonts><cellXfs><xf numFmtId="0"/><xf numFmtId="0" fontId="1"/></cellXfs></styleSheet>';
+        const files = [
+            { name: 'xl/workbook.xml', data: '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheets><sheet name="S" sheetId="1"/></sheets></workbook>' },
+            { name: 'xl/styles.xml', data: styles },
+            { name: 'xl/worksheets/sheet1.xml', data: sheetXml }
+        ];
+        const rows = (await readXlsx(await zip(files))).sheets[0].rows;
+        expect(rows.length).toBe(1);
+        expect(rows[0]).toEqual([{ value: 1 }]);
     });
 });

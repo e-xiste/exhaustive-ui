@@ -390,6 +390,11 @@ function writeCell(ref: string, raw: XlsxCellValue | XlsxCell, column: XlsxColum
     }
 
     if (isCell(raw) && raw.formula) return writeFormula(ref, raw, numFmt, bold, styles);
+    if (isCell(raw) && raw.error) {
+        const id = styles.style(numFmt, bold, false);
+
+        return { xml: `<c r="${ref}"${id ? ` s="${id}"` : ''} t="e"><v>${escapeXml(EXCEL_ERRORS.has(raw.error) ? raw.error : '#VALUE!')}</v></c>`, length: raw.error.length };
+    }
 
     if (value == null || value === '' || (typeof value === 'number' && Number.isNaN(value))) return undefined;
 
@@ -439,11 +444,70 @@ function writeCell(ref: string, raw: XlsxCellValue | XlsxCell, column: XlsxColum
 
 const EXCEL_ERRORS = new Set(['#NULL!', '#DIV/0!', '#VALUE!', '#REF!', '#NAME?', '#NUM!', '#N/A']);
 
+/** Functions added to Excel after 2007, which files name with the `_xlfn.` prefix. */
+const FUTURE_FUNCTIONS = new Set([
+    'AGGREGATE',
+    'CONCAT',
+    'DAYS',
+    'IFNA',
+    'IFS',
+    'MAXIFS',
+    'MINIFS',
+    'SWITCH',
+    'TEXTJOIN',
+    'XLOOKUP',
+    'XMATCH',
+    'UNIQUE',
+    'SORT',
+    'SORTBY',
+    'FILTER',
+    'SEQUENCE',
+    'LET',
+    'LAMBDA',
+    'ISOWEEKNUM',
+    'STDEV.S',
+    'STDEV.P',
+    'VAR.S',
+    'VAR.P',
+    'MODE.SNGL',
+    'PERCENTILE.INC',
+    'PERCENTILE.EXC',
+    'QUARTILE.INC',
+    'QUARTILE.EXC',
+    'RANK.EQ',
+    'RANK.AVG',
+    'CEILING.MATH',
+    'FLOOR.MATH',
+    'NETWORKDAYS.INTL',
+    'WORKDAY.INTL'
+]);
+/** Dynamic array functions, named `_xlfn._xlws.` in files. */
+const WORKSHEET_FUNCTIONS = new Set(['SORT', 'FILTER']);
+
+/**
+ * Writes a formula as files store it: the functions added after 2007 get their `_xlfn.` prefix, outside the strings.
+ * @param formula - A formula without the leading `=`.
+ */
+export function toFileFormula(formula: string): string {
+    return formula
+        .split(/("(?:[^"]|"")*")/)
+        .map((part, index) =>
+            index % 2
+                ? part
+                : part.replace(/(^|[^A-Za-z0-9_.])([A-Za-z][A-Za-z0-9.]*)(\s*\()/g, (match, before: string, name: string, open: string) => {
+                      const upper = name.toUpperCase();
+                      if (!FUTURE_FUNCTIONS.has(upper)) return match;
+                      return `${before}_xlfn.${WORKSHEET_FUNCTIONS.has(upper) ? '_xlws.' : ''}${name}${open}`;
+                  })
+        )
+        .join('');
+}
+
 /** A formula cell, with its cached result so that the file shows values before it is recalculated. */
 function writeFormula(ref: string, cell: XlsxCell, numFmt: string | undefined, bold: boolean, styles: StyleRegistry): WrittenCell {
     const id = styles.style(numFmt, bold, false);
     const style = id ? ` s="${id}"` : '';
-    const f = `<f>${escapeXml(cell.formula!.replace(/^=/, ''))}</f>`;
+    const f = `<f>${escapeXml(toFileFormula(cell.formula!.replace(/^=/, '')))}</f>`;
     const value = cell.value;
     let xml: string;
     let length = 8;
