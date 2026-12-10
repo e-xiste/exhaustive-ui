@@ -737,6 +737,74 @@ describe('Spreadsheet', () => {
             expect(sheet.getCell('B4')).toBe('=SUM(B1:B3)');
         });
 
+        it('refuses a cut and paste that would change a read-only cell or leave the sheet', async () => {
+            host.columns.set([{ header: 'Channel', readonly: true }, { header: 'Q1' }]);
+            await render();
+            // the target is read-only
+            sheet.select('B1');
+            await render();
+            let { data } = clipboardEvent('cut');
+            sheet.select('A1');
+            await render();
+            clipboardEvent('paste', data);
+            await render();
+            expect(sheet.getCell('A1')).toBe('Search');
+            expect(sheet.getCell('B1')).toBe(12400);
+            // the source is read-only
+            sheet.select('A2');
+            await render();
+            ({ data } = clipboardEvent('cut'));
+            sheet.select('F2');
+            await render();
+            clipboardEvent('paste', data);
+            await render();
+            expect(sheet.getCell('A2')).toBe('Social');
+            expect(sheet.getCell('F2')).toBeNull();
+            // past the last row
+            const before = sheet.canUndo();
+            sheet.select('B1:B3');
+            await render();
+            ({ data } = clipboardEvent('cut'));
+            sheet.select(`F${sheet.maxRows() - 1}`);
+            await render();
+            clipboardEvent('paste', data);
+            await render();
+            expect(sheet.getCell('B1')).toBe(12400);
+            expect(sheet.canUndo()).toBe(before);
+        });
+
+        it('does nothing for a cut pasted in place, and forgets a cut when the data changes', async () => {
+            sheet.select('B1');
+            await render();
+            let { data } = clipboardEvent('cut');
+            clipboardEvent('paste', data);
+            await render();
+            expect(sheet.getCell('B1')).toBe(12400);
+            expect(sheet.canUndo()).toBe(false);
+            ({ data } = clipboardEvent('cut'));
+            host.data.set([['New', 1]]);
+            await render();
+            sheet.select('F1');
+            await render();
+            clipboardEvent('paste', data);
+            await render();
+            // the new data is not moved: the text of the clip is pasted as a copy
+            expect(sheet.getCell('B1')).toBe(1);
+            expect(sheet.getCell('A1')).toBe('New');
+        });
+
+        it('cuts a paste to the size of the sheet', async () => {
+            const rows = sheet.maxRows();
+            sheet.select(`A${rows}`);
+            await render();
+            const data = new DataTransfer();
+            data.setData('text/plain', 'a\r\nb\r\nc');
+            clipboardEvent('paste', data);
+            await render();
+            expect(sheet.getCell(rows - 1, 0)).toBe('a');
+            expect(sheet.nameBoxText()).toBe(`A${rows}`);
+        });
+
         it('pastes text from other applications, read with the locale', async () => {
             sheet.select('F1');
             await render();
@@ -1003,6 +1071,21 @@ describe('Spreadsheet text formats', () => {
             ['b', 'c']
         ]);
         expect(parseHtmlTable('<p>no table</p>')).toBeNull();
+    });
+
+    it('quotes a TSV field only when its quote is closed at the end of the field', () => {
+        expect(parseTsv('"abc\tdef\r\nghi\tjkl')).toEqual([
+            ['"abc', 'def'],
+            ['ghi', 'jkl']
+        ]);
+        expect(parseTsv('"a""b"\t"x\ny"\t"c"d')).toEqual([['a"b', 'x\ny', '"c"d']]);
+        expect(parseTsv('a\t\tb')).toEqual([['a', '', 'b']]);
+    });
+
+    it('caps the spans of merged cells and the size of an HTML table', () => {
+        expect(parseHtmlTable('<table><tr><td rowspan="100000">a</td></tr></table>')!.rows.length).toBe(65534);
+        expect(parseHtmlTable('<table><tr><td colspan="100000">a</td></tr></table>')!.rows[0].length).toBe(1000);
+        expect(parseHtmlTable('<table><tr><td colspan="9">a</td><td>b</td></tr><tr><td>c</td></tr><tr><td>d</td></tr></table>', { rows: 2, cols: 3 })!.rows).toEqual([['a', '', ''], ['c']]);
     });
 });
 

@@ -98,7 +98,48 @@ export function toTsv(rows: readonly (readonly string[])[]): string {
  * @group Functions
  */
 export function parseTsv(text: string): string[][] {
-    const rows = parseCsv(text.replace(/\r?\n$/, ''), '\t');
+    const source = text.replace(/\r?\n$/, '');
+    const rows: string[][] = [];
+    let row: string[] = [];
+    let i = 0;
+    const endOfField = (j: number) => j >= source.length || source[j] === '\t' || source[j] === '\r' || source[j] === '\n';
+    while (i <= source.length) {
+        let field = '';
+        // as in Excel and Google Sheets, a field is quoted only when its closing quote is followed by the end of the field
+        let closed = -1;
+        if (source[i] === '"') {
+            for (let j = i + 1; j < source.length; j++) {
+                if (source[j] !== '"') continue;
+                if (source[j + 1] === '"') {
+                    j++;
+                    continue;
+                }
+                if (endOfField(j + 1)) closed = j;
+                break;
+            }
+        }
+        if (closed >= 0) {
+            field = source.slice(i + 1, closed).replace(/""/g, '"');
+            i = closed + 1;
+        } else {
+            let j = i;
+            while (!endOfField(j)) j++;
+            field = source.slice(i, j);
+            i = j;
+        }
+        row.push(field);
+        if (i >= source.length) {
+            rows.push(row);
+            break;
+        }
+        if (source[i] === '\t') {
+            i++;
+            continue;
+        }
+        rows.push(row);
+        row = [];
+        i += source[i] === '\r' && source[i + 1] === '\n' ? 2 : 1;
+    }
     return rows.length ? rows : [['']];
 }
 
@@ -120,25 +161,31 @@ export function toHtmlTable(rows: readonly (readonly string[])[], id?: string): 
 /**
  * Reads the first table of an HTML text, such as what Excel or Google Sheets put on the clipboard, with its merged cells spread. Returns null when
  * there is no table or no `DOMParser`.
+ * @param html - The HTML text.
+ * @param limit - Largest number of rows and columns to read; the spans of merged cells are also capped as in HTML (1,000 columns, 65,534 rows).
  * @group Functions
  */
-export function parseHtmlTable(html: string): { rows: string[][]; id: string | null } | null {
+export function parseHtmlTable(html: string, limit: { rows?: number; cols?: number } = {}): { rows: string[][]; id: string | null } | null {
     if (typeof DOMParser === 'undefined') return null;
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const table = doc.querySelector('table');
     if (!table) return null;
+    const maxRows = Math.max(0, limit.rows ?? Infinity);
+    const maxCols = Math.max(0, limit.cols ?? Infinity);
     const rows: string[][] = [];
     const taken: boolean[][] = [];
     Array.from(table.querySelectorAll('tr')).forEach((tr, r) => {
+        if (r >= maxRows) return;
         rows[r] ??= [];
         taken[r] ??= [];
         let c = 0;
         for (const cell of Array.from(tr.children)) {
             if (cell.localName !== 'td' && cell.localName !== 'th') continue;
             while (taken[r][c]) c++;
+            if (c >= maxCols) break;
             const text = (cell as HTMLElement).innerText ?? cell.textContent ?? '';
-            const colspan = Math.max(1, Number(cell.getAttribute('colspan')) || 1);
-            const rowspan = Math.max(1, Number(cell.getAttribute('rowspan')) || 1);
+            const colspan = Math.min(Math.max(1, Number(cell.getAttribute('colspan')) || 1), 1000, maxCols - c);
+            const rowspan = Math.min(Math.max(1, Number(cell.getAttribute('rowspan')) || 1), 65534, maxRows - r);
             for (let dr = 0; dr < rowspan; dr++) {
                 rows[r + dr] ??= [];
                 taken[r + dr] ??= [];

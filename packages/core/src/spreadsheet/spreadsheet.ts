@@ -296,9 +296,13 @@ interface HistoryEntry {
     formats?: { before: SpreadsheetFormats; after: SpreadsheetFormats };
     widths?: { before: Record<number, number>; after: Record<number, number> };
     frozen?: { before: [number, number]; after: [number, number] };
+    /** Cached results of imported formulas, when the change moved or removed some. */
+    imported?: { before: ImportedResults; after: ImportedResults };
     range: SpreadsheetRange;
     active: Address;
 }
+
+type ImportedResults = Map<string, { value: string | number | boolean | null; error?: string }>;
 
 interface ClipState {
     id: string;
@@ -1012,7 +1016,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
     private lastEmitted: SpreadsheetData | null = null;
 
     /** Cached results of formulas read from a file, by reference, kept for the export of the formulas the engine does not support. */
-    private importedResults = new Map<string, { value: string | number | boolean | null; error?: string }>();
+    private importedResults: ImportedResults = new Map();
 
     private destroyed = false;
 
@@ -1620,7 +1624,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         if (!sheet) return;
         const data: SpreadsheetData = [];
         const formats: SpreadsheetFormats = {};
-        this.importedResults.clear();
+        const imported: ImportedResults = new Map();
         sheet.rows.forEach((cells, row) => {
             data[row] = cells.map((cell, col) => {
                 if (!cell) return null;
@@ -1628,7 +1632,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
                 const format = cell.numFmt ? formatFromCode(cell.numFmt) : undefined;
                 if (format || cell.bold) formats[ref] = { ...format, ...(cell.bold ? { bold: true } : {}) };
                 if (cell.formula) {
-                    this.importedResults.set(ref, { value: cell.value, error: cell.error });
+                    imported.set(ref, { value: cell.value, error: cell.error });
                     return `=${cell.formula}`;
                 }
                 if (cell.error) return cell.error;
@@ -1638,7 +1642,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         });
         const widths: Record<number, number> = {};
         for (const [col, chars] of Object.entries(sheet.columnWidths)) widths[Number(col)] = Math.max(MIN_COLUMN_WIDTH, Math.round(Number(chars) * 7 + 5));
-        this.replaceAll(data, formats, widths, [sheet.frozenRows, sheet.frozenColumns]);
+        this.replaceAll(data, formats, widths, [sheet.frozenRows, sheet.frozenColumns], imported);
         this.announce(formatMessage(this.texts().fileImported, { name }, this.messageLocale()));
     }
 
@@ -1714,13 +1718,14 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
     }
 
     private loadData(data: SpreadsheetData, resetHistory: boolean): void {
+        if (this.clip()?.cut) this.clip.set(null);
         this.engine.load(Array.isArray(data) ? data : []);
         this.lastEmitted = this.engine.data;
         if (resetHistory) {
             this.past = [];
             this.future = [];
             this.historyVersion.update((v) => v + 1);
-            this.importedResults.clear();
+            this.importedResults = new Map();
         }
         this.version.update((v) => v + 1);
     }
@@ -1948,11 +1953,15 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
             formats = { before, after };
         }
         if (!cells.length && !formats) return;
-        this.push({ cells, formats, range: this.range(), active: this.active() });
-        if (cells.length) {
-            for (const change of cells) this.importedResults.delete(cellRef(change.row, change.col));
-            this.engine.setCells(cells.map((change) => ({ row: change.row, col: change.col, value: change.after })));
+        let imported: HistoryEntry['imported'];
+        if (cells.some((change) => this.importedResults.has(cellRef(change.row, change.col)))) {
+            const after = new Map(this.importedResults);
+            for (const change of cells) after.delete(cellRef(change.row, change.col));
+            imported = { before: this.importedResults, after };
         }
+        this.push({ cells, formats, imported, range: this.range(), active: this.active() });
+        if (imported) this.importedResults = imported.after;
+        if (cells.length) this.engine.setCells(cells.map((change) => ({ row: change.row, col: change.col, value: change.after })));
         if (formats) this.formats.set(formats.after);
         this.afterChange(cells);
     }
@@ -1989,6 +1998,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         }
         if (entry.formats) this.formats.set(entry.formats[side]);
         if (entry.widths) this.widths.set(entry.widths[side]);
+        if (entry.imported) this.importedResults = entry.imported[side];
         if (entry.frozen) {
             this.frozenRows.set(entry.frozen[side][0]);
             this.frozenColumns.set(entry.frozen[side][1]);
@@ -2010,14 +2020,22 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         change();
         const formatsAfter = shiftFormats(formatsBefore, axis, at, delta);
         const widthsAfter = axis === 'col' ? shiftWidths(widthsBefore, at, delta) : widthsBefore;
-        this.push({ snapshot: { before, after: this.engine.data }, formats: { before: formatsBefore, after: formatsAfter }, widths: { before: widthsBefore, after: widthsAfter }, range: this.range(), active: this.active() });
+        const importedAfter: ImportedResults = new Map(Object.entries(shiftFormats(Object.fromEntries(this.importedResults), axis, at, delta)));
+        this.push({
+            snapshot: { before, after: this.engine.data },
+            formats: { before: formatsBefore, after: formatsAfter },
+            widths: { before: widthsBefore, after: widthsAfter },
+            imported: { before: this.importedResults, after: importedAfter },
+            range: this.range(),
+            active: this.active()
+        });
         this.formats.set(formatsAfter);
         this.widths.set(widthsAfter);
-        this.importedResults.clear();
+        this.importedResults = importedAfter;
         this.afterChange([]);
     }
 
-    private replaceAll(data: SpreadsheetData, formats: SpreadsheetFormats, widths: Record<number, number>, frozen: [number, number]): void {
+    private replaceAll(data: SpreadsheetData, formats: SpreadsheetFormats, widths: Record<number, number>, frozen: [number, number], imported: ImportedResults = new Map()): void {
         this.commitEdit(null);
         const before = this.engine.data;
         const entry: HistoryEntry = {
@@ -2025,12 +2043,14 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
             formats: { before: this.formats(), after: formats },
             widths: { before: this.widths(), after: widths },
             frozen: { before: [this.frozenRowCount(), this.frozenColCount()], after: frozen },
+            imported: { before: this.importedResults, after: imported },
             range: this.range(),
             active: this.active()
         };
         this.engine.load(data);
         entry.snapshot!.after = this.engine.data;
         this.push(entry);
+        this.importedResults = imported;
         this.formats.set(formats);
         this.widths.set(widths);
         this.frozenRows.set(frozen[0]);
@@ -3182,22 +3202,59 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
     pasteData(text: string, html: string): void {
         if (!this.editable()) return;
         const clip = this.clip();
-        const table = html ? parseHtmlTable(html) : null;
-        const internal = clip && ((table?.id && table.id === clip.id) || (!table?.id && text.replace(/\r?\n$/, '') === clip.text));
         const range = this.range();
+        const table = html ? parseHtmlTable(html, { rows: this.maxRows() - range.top, cols: this.maxCols() - range.left }) : null;
+        const internal = clip && ((table?.id && table.id === clip.id) || (!table?.id && text.replace(/\r?\n$/, '') === clip.text));
         const { row: top, col: left } = { row: range.top, col: range.left };
         if (internal && clip) {
             const height = clip.raw.length;
             const width = clip.raw[0]?.length ?? 0;
             if (clip.cut) {
+                if (top === clip.range.top && left === clip.range.left) {
+                    // a paste in place changes nothing
+                    this.clip.set(null);
+                    this.setSelection({ row: top, col: left }, { row: top + height - 1, col: left + width - 1 });
+                    return;
+                }
+                if (top + height > this.maxRows() || left + width > this.maxCols()) {
+                    this.announce(formatMessage(this.texts().invalidReference, { ref: `${cellRef(top, left)}:${cellRef(top + height - 1, left + width - 1)}` }, this.messageLocale()));
+                    return;
+                }
+                for (let i = 0; i < height; i++) {
+                    for (let j = 0; j < width; j++) {
+                        if (this.isReadonlyCell(clip.range.top + i, clip.range.left + j) || this.isReadonlyCell(top + i, left + j)) {
+                            this.announce(this.texts().cellReadonly);
+                            return;
+                        }
+                    }
+                }
                 const before = this.engine.data;
                 const formatsBefore = this.formats();
                 this.engine.moveRange(clip.range, top, left);
                 const formatsAfter = { ...formatsBefore };
-                clip.formats.forEach((line, i) => line.forEach((_, j) => delete formatsAfter[cellRef(clip.range.top + i, clip.range.left + j)]));
-                clip.formats.forEach((line, i) => line.forEach((format, j) => (format ? (formatsAfter[cellRef(top + i, left + j)] = format) : delete formatsAfter[cellRef(top + i, left + j)])));
-                this.push({ snapshot: { before, after: this.engine.data }, formats: { before: formatsBefore, after: formatsAfter }, range, active: this.active() });
+                const importedAfter: ImportedResults = new Map(this.importedResults);
+                const moved: ImportedResults = new Map();
+                clip.formats.forEach((line, i) =>
+                    line.forEach((_, j) => {
+                        const ref = cellRef(clip.range.top + i, clip.range.left + j);
+                        delete formatsAfter[ref];
+                        const result = importedAfter.get(ref);
+                        if (result) moved.set(cellRef(top + i, left + j), result);
+                        importedAfter.delete(ref);
+                    })
+                );
+                clip.formats.forEach((line, i) =>
+                    line.forEach((format, j) => {
+                        const ref = cellRef(top + i, left + j);
+                        if (format) formatsAfter[ref] = format;
+                        else delete formatsAfter[ref];
+                        importedAfter.delete(ref);
+                    })
+                );
+                for (const [ref, result] of moved) importedAfter.set(ref, result);
+                this.push({ snapshot: { before, after: this.engine.data }, formats: { before: formatsBefore, after: formatsAfter }, imported: { before: this.importedResults, after: importedAfter }, range, active: this.active() });
                 this.formats.set(formatsAfter);
+                this.importedResults = importedAfter;
                 this.clip.set(null);
                 this.afterChange([]);
                 this.setSelection({ row: top, col: left }, { row: top + height - 1, col: left + width - 1 });
@@ -3228,8 +3285,8 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
             this.announce(formatMessage(this.texts().cellsPasted, { count: changes.length }, this.messageLocale()));
             return;
         }
-        const rows = text ? parseTsv(text) : (table?.rows ?? []);
-        if (!rows.length) return;
+        const rows = (text ? parseTsv(text) : (table?.rows ?? [])).slice(0, Math.max(0, this.maxRows() - top)).map((line) => line.slice(0, Math.max(0, this.maxCols() - left)));
+        if (!rows.length || !rows[0].length) return;
         const changes: { row: number; col: number; value: SpreadsheetCellInput }[] = [];
         const formatChanges: Record<string, SpreadsheetCellFormat | undefined> = {};
         rows.forEach((line, i) =>
@@ -3343,8 +3400,8 @@ function cycleRefPart(part: string): string {
 }
 
 /** Moves the formats keyed by reference when rows or columns are inserted (delta > 0) or deleted (delta < 0). */
-function shiftFormats(formats: SpreadsheetFormats, axis: 'row' | 'col', at: number, delta: number): SpreadsheetFormats {
-    const result: SpreadsheetFormats = {};
+function shiftFormats<T>(formats: Record<string, T>, axis: 'row' | 'col', at: number, delta: number): Record<string, T> {
+    const result: Record<string, T> = {};
     for (const [ref, format] of Object.entries(formats)) {
         const address = parseCellRef(ref);
         if (!address) continue;
