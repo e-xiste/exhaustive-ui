@@ -2760,3 +2760,47 @@ describe('Password translation', () => {
         expect(directive.weakText()).toBe('Trop faible');
     });
 });
+
+@Component({
+    standalone: true,
+    imports: [Password, FormsModule],
+    template: `<div style="height: calc(100vh - 60px)"></div>
+        <p-password [(ngModel)]="value" />`
+})
+class TestBottomPasswordComponent {
+    value = '';
+}
+
+describe('Password near the bottom of the viewport', () => {
+    afterEach(() => {
+        Theme._theme = undefined;
+        Theme._tokens = {};
+        Theme.clearLoadedStyleNames();
+        Base.clearLoadedStyleNames();
+        document.head.querySelectorAll('style[data-exhaustive-style-id]').forEach((style) => style.remove());
+    });
+
+    it('opens the strength meter above the input when there is no room below', async () => {
+        TestBed.configureTestingModule({
+            imports: [TestBottomPasswordComponent],
+            providers: [provideZonelessChangeDetection(), provideExhaustive({ theme: { preset: Aura } })]
+        });
+        const fixture = TestBed.createComponent(TestBottomPasswordComponent);
+        await fixture.whenStable();
+        window.scrollTo(0, 0);
+        const input = fixture.nativeElement.querySelector('p-password input') as HTMLInputElement;
+
+        input.focus();
+        await fixture.whenStable();
+        await vi.waitFor(() => expect(fixture.nativeElement.querySelector('.p-password-overlay')).toBeTruthy());
+        await new Promise((resolve) => setTimeout(resolve, 300));
+
+        const panel = (fixture.nativeElement.querySelector('.p-password-overlay') as HTMLElement).getBoundingClientRect();
+        const field = input.getBoundingClientRect();
+
+        expect(field.bottom + panel.height).toBeGreaterThan(window.innerHeight);
+        expect(panel.bottom).toBeLessThanOrEqual(field.top);
+        expect(panel.top).toBeGreaterThanOrEqual(0);
+        fixture.destroy();
+    });
+});

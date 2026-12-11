@@ -4,6 +4,12 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Bug Fixes
+
+- **colorpicker, password:** the panel opens above the field when there is no room below it, as in Select. Both panels were absolutely positioned inside their overlay, which then measured a height of 0 and always opened below, past the bottom of the viewport.
+
 ## 22.22.0 (2026-12-10)
 
 A new Spreadsheet component: formulas compatible with Excel, 100,000 rows, and files and clipboard that Excel and Google Sheets understand, with no dependency.
