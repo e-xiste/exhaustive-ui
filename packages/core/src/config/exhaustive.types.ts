@@ -281,6 +281,16 @@ export type ExhaustiveConfigType = {
     overlayAppendTo?: HTMLElement | ElementRef | TemplateRef<any> | string | null | undefined | any;
     inputVariant?: 'outlined' | 'filled';
     overlayOptions?: OverlayOptions;
+    /**
+     * Shows the overlays of Select, MultiSelect, AutoComplete... in the browser top layer with the native Popover API
+     * (`popover="manual"`): they stay next to their target in the DOM, are never clipped by an `overflow` or `transform`
+     * ancestor and show above the page without z-index. `appendTo`, `autoZIndex` and `baseZIndex` are then not used.
+     * Browsers without the Popover API keep the legacy behaviour. The option applies to the whole application, so that
+     * all the layered components stack the same way.
+     * @defaultValue false
+     * @experimental
+     */
+    topLayer?: boolean;
     translation?: Translation;
     /**
      * BCP 47 locale used to format numbers, dates, lists and plurals when a component is not given its own, such as `fr-FR`. Defaults to the `LOCALE_ID` of the application.

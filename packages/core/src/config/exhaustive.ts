@@ -16,6 +16,8 @@ export class Exhaustive extends ThemeProvider {
 
     overlayOptions = signal<OverlayOptions>({});
 
+    topLayer = signal<boolean>(false);
+
     csp = signal<{ nonce: string | undefined }>({ nonce: undefined });
 
     unstyled = signal<boolean | undefined>(undefined);
@@ -256,13 +258,14 @@ export class Exhaustive extends ThemeProvider {
     }
 
     setConfig(config: ExhaustiveConfigType): void {
-        const { csp, ripple, inputVariant, theme, overlayOptions, translation, locale, filterIgnoreAccents, filterMatchModeOptions, overlayAppendTo, zIndex, ptOptions, pt, unstyled } = config || {};
+        const { csp, ripple, inputVariant, theme, overlayOptions, topLayer, translation, locale, filterIgnoreAccents, filterMatchModeOptions, overlayAppendTo, zIndex, ptOptions, pt, unstyled } = config || {};
 
         if (csp) this.csp.set(csp);
         if (overlayAppendTo) this.overlayAppendTo.set(overlayAppendTo);
         if (ripple) this.ripple.set(ripple);
         if (inputVariant) this.inputVariant.set(inputVariant);
         if (overlayOptions) this.overlayOptions.set(overlayOptions);
+        if (topLayer !== undefined) this.topLayer.set(topLayer);
         if (translation) this.setTranslation(translation);
         if (locale) this.locale.set(locale);
         if (filterIgnoreAccents !== undefined) this.filterIgnoreAccents.set(filterIgnoreAccents);
