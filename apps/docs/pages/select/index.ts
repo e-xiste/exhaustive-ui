@@ -1,3 +1,4 @@
+import { TopLayerDoc } from '@/doc/select/toplayer-doc';
 import { AccessibilityDoc } from '@/doc/select/accessibility-doc';
 import { BasicDoc } from '@/doc/select/basic-doc';
 import { CheckmarkDoc } from '@/doc/select/checkmark-doc';
@@ -96,6 +97,12 @@ export class SelectDemo {
             id: 'lazyvirtualscroll',
             label: 'Lazy Virtual Scroll',
             component: LazyVirtualScrollDoc
+        },
+        {
+            id: 'toplayer',
+            label: 'Top Layer',
+            component: TopLayerDoc,
+            stability: 'experimental'
         },
         {
             id: 'filled',
