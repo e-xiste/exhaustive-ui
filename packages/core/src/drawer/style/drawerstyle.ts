@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { style as drawer_style } from '@exhaustive-ui/styles/drawer';
 import { BaseStyle } from '@exhaustive-ui/core/base';
+import { topLayerStyle } from '@exhaustive-ui/core/utils';
 
 const style = /*css*/ `
 ${drawer_style}
@@ -113,6 +114,8 @@ const classes = {
 @Injectable()
 export class DrawerStyle extends BaseStyle {
     name = 'drawer';
+
+    css = topLayerStyle;
 
     style = style;
 
