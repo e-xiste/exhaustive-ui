@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { style } from '@exhaustive-ui/styles/dialog';
 import { BaseStyle } from '@exhaustive-ui/core/base';
+import { topLayerStyle } from '@exhaustive-ui/core/utils';
 
 /* Position */
 const inlineStyles = {
@@ -58,6 +59,8 @@ const classes = {
 @Injectable()
 export class DialogStyle extends BaseStyle {
     name = 'dialog';
+
+    css = topLayerStyle;
 
     style = style;
 

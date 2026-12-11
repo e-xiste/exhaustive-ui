@@ -6127,3 +6127,107 @@ describe('Select - locale (i18n)', () => {
         expect(component.isOptionMatched('Irmak')).toBe(true);
     });
 });
+
+@Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [Select, Dialog, FormsModule],
+    template: `
+        <div id="clipping" style="overflow: hidden; height: 60px; transform: translateZ(0)">
+            <p-select id="in-page" [options]="options" [(ngModel)]="value" />
+        </div>
+        <p-dialog header="Dialog" [(visible)]="dialogVisible" [style]="{ width: '400px' }">
+            <div style="height: 60px; overflow: auto">
+                <p-select id="in-dialog" [options]="options" [(ngModel)]="value" />
+            </div>
+        </p-dialog>
+    `
+})
+class TestPopoverSelectComponent {
+    options = ['One', 'Two', 'Three', 'Four', 'Five'];
+    value: string | null = null;
+    dialogVisible = signal(false);
+}
+
+describe('Select - overlay in the top layer (topLayer option)', () => {
+    let fixture: ComponentFixture<TestPopoverSelectComponent>;
+
+    const waitFor = async (cond: () => boolean) => {
+        for (let i = 0; i < 100 && !cond(); i++) {
+            await settle(fixture, 20);
+        }
+        return cond();
+    };
+
+    const openSelect = async (id: string) => {
+        const host = document.querySelector(`#${id}`) as HTMLElement;
+        const select = fixture.debugElement.query(By.css(`#${id}`)).componentInstance as Select;
+        host.querySelector<HTMLElement>('.p-select-dropdown')!.click();
+        // the outside click listener is bound once the enter motion is done
+        expect(await waitFor(() => !!select.overlayViewChild()?.documentClickListener())).toBe(true);
+        const overlay = host.querySelector('.p-overlay') as HTMLElement;
+        return { host, select, overlay };
+    };
+
+    beforeEach(async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TestPopoverSelectComponent],
+            providers: [provideZonelessChangeDetection(), provideExhaustive({ theme: { preset: Aura }, topLayer: true })]
+        }).compileComponents();
+        fixture = TestBed.createComponent(TestPopoverSelectComponent);
+        await settle(fixture);
+    });
+
+    afterEach(() => {
+        fixture.destroy();
+        resetTheme();
+        document.querySelectorAll('.p-dialog-mask').forEach((el) => el.remove());
+    });
+
+    it('opens past a clipping container, selects an option and closes on an outside click', async () => {
+        const { host, select, overlay } = await openSelect('in-page');
+        const clipping = document.querySelector('#clipping')!.getBoundingClientRect();
+        const last = overlay.querySelectorAll<HTMLElement>('.p-select-option')[4];
+        const lastRect = last.getBoundingClientRect();
+
+        expect(overlay.matches(':popover-open')).toBe(true);
+        expect(lastRect.top).toBeGreaterThan(clipping.bottom);
+        expect(document.elementFromPoint(lastRect.left + 5, lastRect.top + lastRect.height / 2)).toBe(last);
+
+        last.click();
+        expect(await waitFor(() => !host.querySelector('.p-overlay'))).toBe(true);
+        expect(fixture.componentInstance.value).toBe('Five');
+        expect(select.overlayVisible()).toBe(false);
+
+        await openSelect('in-page');
+        document.body.click();
+        expect(await waitFor(() => !host.querySelector('.p-overlay'))).toBe(true);
+        expect(select.overlayVisible()).toBe(false);
+    });
+
+    it('shows its overlay above a Dialog and past the scrolling content of the Dialog', async () => {
+        fixture.componentInstance.dialogVisible.set(true);
+        expect(await waitFor(() => !!document.querySelector('#in-dialog .p-select-dropdown'))).toBe(true);
+        await settle(fixture, 300);
+
+        const { host, overlay } = await openSelect('in-dialog');
+        const dialog = document.querySelector('.p-dialog')!.getBoundingClientRect();
+        const options = [...overlay.querySelectorAll<HTMLElement>('.p-select-option')];
+        const first = options[0].getBoundingClientRect();
+        const last = options[4].getBoundingClientRect();
+
+        expect(overlay.matches(':popover-open')).toBe(true);
+        // above the Dialog, which has its own z-index
+        expect(first.top).toBeLessThan(dialog.bottom);
+        expect(document.elementFromPoint(first.left + 5, first.top + first.height / 2)).toBe(options[0]);
+        // past the 60px high scrolling content of the Dialog
+        expect(last.top).toBeGreaterThan(host.parentElement!.getBoundingClientRect().bottom);
+        expect(document.elementFromPoint(last.left + 5, last.top + last.height / 2)).toBe(options[4]);
+
+        options[1].click();
+        expect(await waitFor(() => !host.querySelector('.p-overlay'))).toBe(true);
+        expect(fixture.componentInstance.value).toBe('Two');
+        expect(fixture.componentInstance.dialogVisible()).toBe(true);
+    });
+});

@@ -11,7 +11,8 @@ import { Dialog } from './dialog';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { SharedModule } from '@exhaustive-ui/core/api';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
+import { userEvent } from 'vitest/browser';
 // Basic Dialog Test Component
 @Component({
     changeDetection: ChangeDetectionStrategy.Eager,
@@ -2497,5 +2498,232 @@ describe('Dialog translation', () => {
 
         expect(root.querySelector('[aria-label="Fermer"]')).toBeTruthy();
         expect(root.querySelector('[aria-label="Agrandir"]')).toBeTruthy();
+    });
+});
+
+@Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [Dialog],
+    template: `
+        <button class="opener" (click)="visible.set(true)">Open</button>
+        <button class="page-button" style="position: fixed; bottom: 0; left: 0">Page</button>
+        <div class="clip" style="position: relative; z-index: 5000; width: 40px; height: 40px; overflow: hidden; transform: translateZ(0)">
+            <p-dialog [(visible)]="visible" [modal]="modal()" [appendTo]="appendTo()" [closeOnEscape]="closeOnEscape()" header="Top layer" [style]="{ width: '300px' }" (onHide)="hidden.set(hidden() + 1)">
+                <button class="inside" (click)="nested.set(true)">Inside</button>
+                <p-dialog [(visible)]="nested" [modal]="true" header="Nested" [style]="{ width: '200px' }">
+                    <button class="nested-inside">Nested</button>
+                </p-dialog>
+            </p-dialog>
+        </div>
+    `
+})
+class TopLayerDialogHostComponent {
+    visible = signal(false);
+    nested = signal(false);
+    modal = signal(true);
+    appendTo = signal<any>(undefined);
+    closeOnEscape = signal(true);
+    hidden = signal(0);
+}
+
+describe('Dialog in the top layer (topLayer option)', () => {
+    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    let fixture: ComponentFixture<TopLayerDialogHostComponent>;
+    let host: TopLayerDialogHostComponent;
+
+    async function create(providers: any[] = [provideNoopAnimations()], inputs: Partial<Record<'topLayer' | 'modal' | 'appendTo' | 'closeOnEscape', any>> = {}) {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TopLayerDialogHostComponent],
+            providers: [provideZonelessChangeDetection(), ...providers]
+        }).compileComponents();
+        // on unless the test leaves it to the providers with topLayer: undefined
+        const { topLayer, ...rest } = { topLayer: true, ...inputs };
+        topLayer !== undefined && TestBed.inject(Exhaustive).topLayer.set(topLayer);
+        fixture = TestBed.createComponent(TopLayerDialogHostComponent);
+        host = fixture.componentInstance;
+        Object.entries(rest).forEach(([name, value]) => (host as any)[name].set(value));
+        await fixture.whenStable();
+    }
+
+    async function open() {
+        const opener = fixture.nativeElement.querySelector('.opener') as HTMLButtonElement;
+        opener.focus();
+        opener.click();
+        await fixture.whenStable();
+        await wait(100);
+        return { opener, dialog: fixture.nativeElement.querySelector('dialog.p-top-layer') as HTMLDialogElement, container: document.querySelector('.p-dialog') as HTMLElement };
+    }
+
+    async function close() {
+        host.visible.set(false);
+        await fixture.whenStable();
+        await wait(400);
+    }
+
+    const hit = (element: Element) => {
+        const rect = element.getBoundingClientRect();
+        return document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    };
+
+    afterEach(() => {
+        fixture?.destroy();
+        document.body.classList.remove('p-overflow-hidden');
+    });
+
+    it('should open a modal dialog in place in a native <dialog>, without z-index, unclipped', async () => {
+        await create();
+        const { dialog, container } = await open();
+
+        expect(dialog.matches(':modal')).toBe(true);
+        expect(fixture.nativeElement.querySelector('.clip').contains(dialog)).toBe(true);
+        expect(dialog.contains(container)).toBe(true);
+        expect(container.style.zIndex).toBe('');
+        expect(container.getBoundingClientRect().width).toBeGreaterThan(200);
+        expect(container.contains(hit(container))).toBe(true);
+    });
+
+    it('should make the rest of the page inert while it is modal', async () => {
+        await create();
+        await open();
+        const pageButton = fixture.nativeElement.querySelector('.page-button') as HTMLButtonElement;
+
+        pageButton.focus();
+
+        expect(document.activeElement).not.toBe(pageButton);
+        expect(hit(pageButton)).not.toBe(pageButton);
+    });
+
+    it('should stay in place with appendTo', async () => {
+        await create(undefined, { appendTo: 'body' });
+        const { dialog } = await open();
+
+        expect(fixture.nativeElement.querySelector('.clip').contains(dialog)).toBe(true);
+        expect(dialog.matches(':modal')).toBe(true);
+    });
+
+    it('should leave the top layer once closed and give the focus back to the opener', async () => {
+        await create();
+        const { opener, dialog } = await open();
+        expect(dialog.matches(':modal')).toBe(true);
+
+        await close();
+
+        expect(document.querySelector('dialog.p-top-layer')).toBeNull();
+        expect(document.querySelector('.p-dialog')).toBeNull();
+        expect(document.activeElement).toBe(opener);
+        expect(host.hidden()).toBe(1);
+    });
+
+    it('should close on the Escape key, unless closeOnEscape is false', async () => {
+        await create(undefined, { closeOnEscape: false });
+        const { dialog } = await open();
+
+        await userEvent.keyboard('{Escape}');
+        await fixture.whenStable();
+        await wait(100);
+        expect(host.visible()).toBe(true);
+        expect(dialog.matches(':modal')).toBe(true);
+
+        host.closeOnEscape.set(true);
+        await close();
+        await open();
+        await userEvent.keyboard('{Escape}');
+        await fixture.whenStable();
+        await wait(400);
+        expect(host.visible()).toBe(false);
+        expect(document.querySelector('dialog.p-top-layer')).toBeNull();
+    });
+
+    it('should hide when the browser closes the native dialog', async () => {
+        await create();
+        const { dialog } = await open();
+
+        dialog.close();
+        await wait(50);
+        await fixture.whenStable();
+        await wait(400);
+
+        expect(host.visible()).toBe(false);
+        expect(host.hidden()).toBe(1);
+        expect(document.querySelector('dialog.p-top-layer')).toBeNull();
+    });
+
+    it('should show the dialog opened last above, and close only it on the Escape key', async () => {
+        await create();
+        const { dialog } = await open();
+        (document.querySelector('.inside') as HTMLButtonElement).click();
+        await fixture.whenStable();
+        await wait(100);
+        const nestedContainer = document.querySelector('.nested-inside')!.closest('.p-dialog') as HTMLElement;
+
+        expect(dialog.querySelectorAll('dialog.p-top-layer').length).toBe(1);
+        expect(nestedContainer.contains(hit(nestedContainer))).toBe(true);
+
+        await userEvent.keyboard('{Escape}');
+        await fixture.whenStable();
+        await wait(100);
+        expect(host.nested()).toBe(false);
+        expect(host.visible()).toBe(true);
+        expect(dialog.matches(':modal')).toBe(true);
+    });
+
+    it('should show a non-modal dialog as a popover and leave the page usable', async () => {
+        await create(undefined, { modal: false });
+        const { dialog, container } = await open();
+        const pageButton = fixture.nativeElement.querySelector('.page-button') as HTMLButtonElement;
+
+        expect(dialog.matches(':popover-open')).toBe(true);
+        expect(dialog.matches(':modal')).toBe(false);
+        expect(container.contains(hit(container))).toBe(true);
+        expect(hit(pageButton)).toBe(pageButton);
+    });
+
+    it('should leave the top layer when destroyed while open', async () => {
+        await create();
+        const { dialog } = await open();
+        expect(dialog.matches(':modal')).toBe(true);
+
+        fixture.destroy();
+
+        expect(document.querySelector('dialog.p-top-layer')).toBeNull();
+    });
+
+    it('should be enabled for the whole application with provideExhaustive', async () => {
+        await create([provideNoopAnimations(), provideExhaustive({ topLayer: true })], { topLayer: undefined });
+        const { dialog } = await open();
+
+        expect(dialog.matches(':modal')).toBe(true);
+    });
+
+    it('should play the enter and leave motion in the top layer', async () => {
+        await create([]);
+        const opener = fixture.nativeElement.querySelector('.opener') as HTMLButtonElement;
+
+        opener.click();
+        await fixture.whenStable();
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        const container = document.querySelector('.p-dialog') as HTMLElement;
+        expect(container.className).toContain('p-dialog-enter-active');
+        expect((container.closest('dialog.p-top-layer') as HTMLDialogElement).matches(':modal')).toBe(true);
+
+        await wait(600);
+        host.visible.set(false);
+        await fixture.whenStable();
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        expect(container.className).toContain('p-dialog-leave-active');
+        expect((container.closest('dialog.p-top-layer') as HTMLDialogElement).matches(':modal')).toBe(true);
+
+        await wait(600);
+        expect(document.querySelector('dialog.p-top-layer')).toBeNull();
+        expect(host.hidden()).toBe(1);
+    });
+
+    it('should keep the legacy behaviour without the topLayer option', async () => {
+        await create(undefined, { topLayer: undefined });
+        const { dialog, container } = await open();
+
+        expect(dialog).toBeNull();
+        expect(container.style.zIndex).not.toBe('');
     });
 });

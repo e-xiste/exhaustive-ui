@@ -4,6 +4,13 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **config, overlay:** new experimental `topLayer` option. With `provideExhaustive({ topLayer: true })`, the overlay of Select, MultiSelect, AutoComplete, CascadeSelect, TreeSelect, Password, ColorPicker, Mention and DateRangePicker is shown in the browser top layer with the native Popover API (`popover="manual"`): it stays next to its target in the DOM, is no longer clipped by an `overflow` or `transform` ancestor and shows above the rest of the page, such as a Dialog or a component of another library, without `appendTo` or z-index; staying in place also keeps it usable inside a modal `<dialog>`. Its outside click, escape key and focus handling, its events and its enter and leave motion are unchanged. The option applies to the whole application, so that all the layered components stack the same way. It is off by default, and browsers without the Popover API keep the legacy behaviour; server-side rendering outputs the same popover markup as the browser. The Popover API is Baseline only since January 2025, so the option may still change in a minor release.
+- **dialog, drawer:** with the `topLayer` option, Dialog, ConfirmDialog, DynamicDialog and Drawer are shown in the browser top layer: the component and its mask are wrapped in place in a native `<dialog>` opened with `showModal()`, or as a manual popover when not modal, so they show above the page and the dialogs opened before them without `appendTo` or z-index, and the rest of the page is inert while a modal one is open. Their escape key, which still closes only the topmost one, mask, focus handling, events and motion are unchanged. Server-side rendering and browsers without the Popover API keep the legacy behaviour.
+
 ## 22.22.0 (2026-12-10)
 
 A new Spreadsheet component: formulas compatible with Excel, 100,000 rows, and files and clipboard that Excel and Google Sheets understand, with no dependency.

@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
     booleanAttribute,
     ChangeDetectionStrategy,
@@ -31,7 +31,7 @@ import { TimesIcon } from '@exhaustive-ui/core/icons';
 import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import { DrawerPassThrough } from '@exhaustive-ui/core/types/drawer';
-import { ZIndexUtils } from '@exhaustive-ui/core/utils';
+import { closeTopLayer, openInTopLayer, supportsTopLayer, ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { DrawerStyle } from './style/drawerstyle';
 
 const DRAWER_INSTANCE = new InjectionToken<Drawer>('DRAWER_INSTANCE');
@@ -288,6 +288,18 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
 
     $appendTo = computed(() => this.appendTo() || this.config.overlayAppendTo());
 
+    /**
+     * Shown in the top layer with the `topLayer` option, with its mask, in a native `<dialog>` opened in place with
+     * `showModal()`, or as a popover when it is not modal. The server and browsers without the Popover API keep the legacy
+     * behaviour.
+     */
+    readonly $native = computed<boolean>(() => this.config.topLayer() && isPlatformBrowser(this.platformId) && supportsTopLayer());
+
+    private topLayer: HTMLDialogElement | null = null;
+
+    /** Layering index of a drawer in the top layer, which finds the topmost one for the escape key without being applied. */
+    private zIndexForLayering: number | undefined;
+
     _headerTemplate = computed<TemplateRef<void> | undefined>(
         () =>
             this.templates()
@@ -339,7 +351,9 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
         const container = this.container();
         container?.setAttribute(this.$attrSelector, '');
 
-        if (this.autoZIndex()) {
+        if (this.topLayer) {
+            this.zIndexForLayering = ZIndexUtils.generateZIndex('modal', this.baseZIndex() || this.config.zIndex.modal);
+        } else if (this.autoZIndex()) {
             ZIndexUtils.set('modal', container, this.baseZIndex() || this.config.zIndex.modal);
         }
 
@@ -376,7 +390,7 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
             this.mask.set(mask);
 
             if (mask) {
-                const style = `z-index: ${zIndex};${this.getMaskStyle()}`;
+                const style = this.topLayer ? this.getMaskStyle() : `z-index: ${zIndex};${this.getMaskStyle()}`;
                 setAttribute(mask, 'style', style);
                 setAttribute(mask, 'data-p', this.dataP());
                 addClass(mask, this.cx('mask'));
@@ -392,7 +406,7 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
                 );
             }
 
-            this.renderer.appendChild(this.document.body, mask);
+            this.topLayer ? this.topLayer.prepend(mask!) : this.renderer.appendChild(this.document.body, mask);
             if (this.blockScroll()) {
                 blockBodyScroll();
             }
@@ -428,9 +442,8 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
         this.unbindMaskClickListener();
 
         const mask = this.mask();
-        if (mask) {
-            this.renderer.removeChild(this.document.body, mask);
-        }
+        // removed directly: the renderer of a drawer being destroyed may never remove it
+        mask?.remove();
 
         if (this.blockScroll()) {
             unblockBodyScroll();
@@ -459,6 +472,7 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
 
     onAfterLeave() {
         this.hide(false);
+        this.leaveTopLayer();
         ZIndexUtils.clear(this.container());
         this.unbindGlobalListeners();
         this.modalVisible.set(false);
@@ -466,13 +480,25 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
     }
 
     appendContainer() {
-        if (this.$appendTo() && this.$appendTo() !== 'self') {
+        if (this.$native()) {
+            this.topLayer = openInTopLayer(this.container()!, !!this.modal(), () => this.visible.set(false));
+        } else if (this.$appendTo() && this.$appendTo() !== 'self') {
             if (this.$appendTo() === 'body') {
                 appendChild(this.document.body, this.container()!);
             } else {
                 appendChild(this.$appendTo(), this.container()!);
             }
         }
+    }
+
+    leaveTopLayer() {
+        if (this.zIndexForLayering !== undefined) {
+            ZIndexUtils.revertZIndex(this.zIndexForLayering);
+            this.zIndexForLayering = undefined;
+        }
+
+        closeTopLayer(this.topLayer);
+        this.topLayer = null;
     }
 
     bindDocumentEscapeListener() {
@@ -497,8 +523,13 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
             return false;
         }
 
-        const zIndex = parseInt(container.style.zIndex, 10);
         const currentZIndex = ZIndexUtils.getCurrent();
+
+        if (this.zIndexForLayering !== undefined) {
+            return this.zIndexForLayering === currentZIndex;
+        }
+
+        const zIndex = parseInt(container.style.zIndex, 10);
 
         return this.autoZIndex() ? zIndex === currentZIndex : currentZIndex === 0;
     }
@@ -538,7 +569,9 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
         }
 
         const container = this.container();
-        if (this.$appendTo() && container) {
+        if (this.topLayer) {
+            this.leaveTopLayer();
+        } else if (this.$appendTo() && container) {
             this.renderer.appendChild(this.el.nativeElement, container);
         }
 
