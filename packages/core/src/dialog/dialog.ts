@@ -36,7 +36,7 @@ import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { DialogHeaderTemplateContext, DialogPassThrough } from '@exhaustive-ui/core/types/dialog';
-import { ZIndexUtils } from '@exhaustive-ui/core/utils';
+import { closeTopLayer, openInTopLayer, supportsTopLayer, ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { DialogStyle } from './style/dialogstyle';
 
 const DIALOG_INSTANCE = new InjectionToken<Dialog>('DIALOG_INSTANCE');
@@ -546,6 +546,12 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
 
     $appendTo = computed(() => this.appendTo() || this.config.overlayAppendTo());
 
+    /**
+     * Shown in the top layer with the `topLayer` option, in a native `<dialog>` opened in place with `showModal()`, or as a
+     * popover when it is not modal. The server and browsers without the Popover API keep the legacy behaviour.
+     */
+    readonly $native = computed<boolean>(() => this.config.topLayer() && isPlatformBrowser(this.platformId) && supportsTopLayer());
+
     renderMask = linkedSignal<boolean, boolean>({
         source: this.visible,
         computation: (visible, previous) => visible || (previous?.value ?? false)
@@ -660,6 +666,8 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
     private zIndexForLayering = signal<number | undefined>(undefined);
 
     private previouslyFocusedElement: HTMLElement | null = null;
+
+    private topLayer: HTMLDialogElement | null = null;
 
     get maximizeLabel(): string {
         return this.$translation().aria?.maximizeLabel ?? '';
@@ -783,7 +791,7 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
     }
 
     moveOnTop() {
-        if (this.autoZIndex()) {
+        if (this.autoZIndex() && !this.$native()) {
             ZIndexUtils.set('modal', this.container(), this.baseZIndex() + this.config.zIndex.modal);
             (this.wrapper() as HTMLElement).style.zIndex = String(parseInt((this.container() as HTMLDivElement).style.zIndex, 10) - 1);
         } else {
@@ -1064,13 +1072,22 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
     }
 
     appendContainer() {
-        if (this.$appendTo() !== 'self') {
+        if (this.$native()) {
+            this.topLayer = openInTopLayer(this.wrapper() as HTMLElement, !!this.modal(), () => this.visible.set(false));
+        } else if (this.$appendTo() !== 'self') {
             appendChild(this.$appendTo() || this.document.body, this.wrapper() as HTMLElement);
         }
     }
 
+    leaveTopLayer() {
+        closeTopLayer(this.topLayer);
+        this.topLayer = null;
+    }
+
     restoreAppend() {
-        if (this.container() && this.$appendTo() !== 'self') {
+        if (this.topLayer) {
+            this.leaveTopLayer();
+        } else if (this.container() && this.$appendTo() !== 'self') {
             this.renderer.appendChild(this.el.nativeElement, this.wrapper());
         }
     }
@@ -1105,6 +1122,7 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
     }
 
     onAfterLeave() {
+        this.leaveTopLayer();
         const container = this.container();
         const previouslyFocusedElement = this.previouslyFocusedElement;
         this.previouslyFocusedElement = null;
