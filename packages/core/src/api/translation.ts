@@ -238,6 +238,10 @@ export interface Translation {
      */
     signaturePad?: TranslationSection;
     /**
+     * Texts of Spreadsheet, by key of `SpreadsheetLabels`; missing keys fall back to English. Function names stay in English.
+     */
+    spreadsheet?: TranslationSection;
+    /**
      * Texts of SmartPasteButton, by key of `SmartPasteButtonLabels`; missing keys fall back to English.
      */
     smartPasteButton?: TranslationSection;

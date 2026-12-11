@@ -107,6 +107,7 @@ import slider from '@exhaustive-ui/themes/lara/slider';
 import smartpastebutton from '@exhaustive-ui/themes/lara/smartpastebutton';
 import smarttextarea from '@exhaustive-ui/themes/lara/smarttextarea';
 import sparkline from '@exhaustive-ui/themes/lara/sparkline';
+import spreadsheet from '@exhaustive-ui/themes/lara/spreadsheet';
 import speeddial from '@exhaustive-ui/themes/lara/speeddial';
 import speechtotextbutton from '@exhaustive-ui/themes/lara/speechtotextbutton';
 import splitbutton from '@exhaustive-ui/themes/lara/splitbutton';
@@ -242,6 +243,7 @@ export default {
         smartpastebutton,
         smarttextarea,
         sparkline,
+        spreadsheet,
         speeddial,
         speechtotextbutton,
         splitter,

@@ -8,11 +8,12 @@ import { EmojiPicker, EmojiPickerLoader, EmojiPickerSelectEvent } from '@exhaust
 import { createMemoryFileProvider, FileManagerModule } from '@exhaustive-ui/core/filemanager';
 import { FormRendererModule, FormRendererValue, FormSchema } from '@exhaustive-ui/core/formrenderer';
 import { MediaPlayer, MediaPlayerSource, MediaPlayerTrack } from '@exhaustive-ui/core/mediaplayer';
+import { SpreadsheetColumn, SpreadsheetData, SpreadsheetModule } from '@exhaustive-ui/core/spreadsheet';
 import { Treemap, TreemapNode } from '@exhaustive-ui/core/treemap';
 import { HomeCodeCard } from './codecard.component';
 import { NEW_COMPONENTS, NewComponent } from './newcomponents.data';
 
-type ShowcaseId = 'diffviewer' | 'mediaplayer' | 'emojipicker' | 'treemap' | 'calendarheatmap' | 'animatednumber' | 'filemanager' | 'formrenderer';
+type ShowcaseId = 'spreadsheet' | 'diffviewer' | 'mediaplayer' | 'emojipicker' | 'treemap' | 'calendarheatmap' | 'animatednumber' | 'filemanager' | 'formrenderer';
 
 interface Snippet {
     fileName: string;
@@ -41,6 +42,35 @@ const component = (id: string): NewComponent => {
 
 /** The tabs of the showcase, with the snippets of their right column: written against the real inputs and outputs. */
 const TABS: ShowcaseTab[] = [
+    {
+        id: 'spreadsheet',
+        component: component('spreadsheet'),
+        description:
+            'A spreadsheet with Excel-compatible formulas: function suggestions as you type, references picked with a click, only the cells that depend on a change recalculated. Copy and paste with Excel and Google Sheets, undo, and .xlsx and .csv files, with no dependency.',
+        snippets: [
+            {
+                fileName: 'budget.component.html',
+                language: 'html',
+                code: `<p-spreadsheet
+  [(data)]="budget"
+  [columns]="columns"
+  [frozenRows]="1"
+  fileName="budget-2027"
+  (cellChange)="save($event)"
+/>`
+            },
+            {
+                fileName: 'budget.component.ts',
+                language: 'ts',
+                code: `// Formulas are texts that start with =, as in Excel.
+budget = signal<SpreadsheetData>([
+  ['Search', 12400, 13100, '=SUM(B1:C1)'],
+  ['Social', 8000, 9200, '=SUM(B2:C2)'],
+  ['Total', '=SUM(B1:B2)', '=SUM(C1:C2)', '=SUM(D1:D2)']
+]);`
+            }
+        ]
+    },
     {
         id: 'diffviewer',
         component: component('diffviewer'),
@@ -258,7 +288,7 @@ provider: FileManagerProvider = {
 @Component({
     selector: 'showcase-section',
     standalone: true,
-    imports: [RouterModule, AnimatedNumber, Button, CalendarHeatmap, DiffViewer, EmojiPicker, FileManagerModule, FormRendererModule, MediaPlayer, Treemap, HomeCodeCard],
+    imports: [RouterModule, AnimatedNumber, Button, CalendarHeatmap, DiffViewer, EmojiPicker, FileManagerModule, FormRendererModule, MediaPlayer, SpreadsheetModule, Treemap, HomeCodeCard],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <section class="home-section home-showcase" aria-labelledby="showcase-title">
@@ -298,6 +328,9 @@ provider: FileManagerProvider = {
                             @defer (on viewport) {
                                 <div class="home-showcase-demo">
                                     @switch (tab.id) {
+                                        @case ('spreadsheet') {
+                                            <p-spreadsheet [(data)]="sheet" [columns]="sheetColumns" [rowCount]="6" [colCount]="5" [showToolbar]="false" locale="en-US" size="small" fileName="budget-2027" ariaLabel="Marketing budget" />
+                                        }
                                         @case ('diffviewer') {
                                             <p-diff-viewer
                                                 [oldValue]="diffBefore"
@@ -393,7 +426,23 @@ export class ShowcaseSection {
 
     readonly total = NEW_COMPONENTS.length;
 
-    readonly active = signal<ShowcaseId>('diffviewer');
+    readonly active = signal<ShowcaseId>('spreadsheet');
+
+    readonly sheetColumns: SpreadsheetColumn[] = [
+        { header: 'Channel', width: 112 },
+        { header: 'Q1', type: 'currency', currency: 'USD', format: { maximumFractionDigits: 0 }, width: 92 },
+        { header: 'Q2', type: 'currency', currency: 'USD', format: { maximumFractionDigits: 0 }, width: 92 },
+        { header: 'Total', type: 'currency', currency: 'USD', format: { maximumFractionDigits: 0 }, width: 100 },
+        { header: 'Share', type: 'percent', format: { maximumFractionDigits: 1 }, width: 80 }
+    ];
+
+    readonly sheet = signal<SpreadsheetData>([
+        ['Search', 12400, 13100, '=SUM(B1:C1)', '=D1/$D$5'],
+        ['Social', 8000, 9200, '=SUM(B2:C2)', '=D2/$D$5'],
+        ['Email', 2500, 2300, '=SUM(B3:C3)', '=D3/$D$5'],
+        ['Events', 6000, 9500, '=SUM(B4:C4)', '=D4/$D$5'],
+        ['Total', '=SUM(B1:B4)', '=SUM(C1:C4)', '=SUM(D1:D4)', '=SUM(E1:E4)']
+    ]);
 
     readonly filePath = signal('/');
 

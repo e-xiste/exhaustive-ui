@@ -10,6 +10,14 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 
 - **colorpicker, password:** the panel opens above the field when there is no room below it, as in Select. Both panels were absolutely positioned inside their overlay, which then measured a height of 0 and always opened below, past the bottom of the viewport.
 
+## 22.22.0 (2026-12-10)
+
+A new Spreadsheet component: formulas compatible with Excel, 100,000 rows, and files and clipboard that Excel and Google Sheets understand, with no dependency.
+
+### Features
+
+- **spreadsheet:** new Spreadsheet component, a keyboard-first spreadsheet with an Excel compatible formula engine (45 functions and custom ones, incremental recalculation, circular reference detection), a formula bar with suggestions, signature hints and colored references, two-axis virtualization for 100,000 rows, frozen panes, clipboard interoperability with Excel and Google Sheets, fill, undo and redo, a context menu, and .xlsx and .csv import and export. The xlsx entry point now writes formulas and frozen panes and reads workbooks with `readXlsx`.
+
 ## 22.21.1 (2026-12-10)
 
 The first native reviews of the translations. Reviews of the other languages are welcome: each one has an [open issue](https://github.com/e-xiste/exhaustive-ui/issues?q=is%3Aissue+is%3Aopen+label%3Atranslation).
