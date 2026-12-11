@@ -107,6 +107,7 @@ import slider from '@exhaustive-ui/themes/material/slider';
 import smartpastebutton from '@exhaustive-ui/themes/material/smartpastebutton';
 import smarttextarea from '@exhaustive-ui/themes/material/smarttextarea';
 import sparkline from '@exhaustive-ui/themes/material/sparkline';
+import spreadsheet from '@exhaustive-ui/themes/material/spreadsheet';
 import speeddial from '@exhaustive-ui/themes/material/speeddial';
 import speechtotextbutton from '@exhaustive-ui/themes/material/speechtotextbutton';
 import splitbutton from '@exhaustive-ui/themes/material/splitbutton';
@@ -242,6 +243,7 @@ export default {
         smartpastebutton,
         smarttextarea,
         sparkline,
+        spreadsheet,
         speeddial,
         speechtotextbutton,
         splitter,

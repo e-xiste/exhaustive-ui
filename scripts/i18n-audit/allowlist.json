@@ -13,5 +13,9 @@
     { "file": "packages/core/src/stampdesigner/stampdesigner.ts", "reason": "Date format patterns offered by StampDesigner." },
     { "file": "packages/core/src/stampdesigner/stamprender.ts", "reason": "Fallback font names behind the fontSans... labels, and sample content of the Company template, which the user edits." },
     { "file": "packages/core/src/basecomponent/basecomponent.ts", "text": "UnknownComponent", "reason": "Internal component name for the pass-through hooks." },
-    { "file": "packages/core/src/xlsx/xlsx.ts", "text": "m/d/yyyy h:mm", "reason": "Excel number format code, localized by Excel." }
+    { "file": "packages/core/src/xlsx/xlsx.ts", "text": "m/d/yyyy h:mm", "reason": "Excel number format code, localized by Excel." },
+    { "file": "packages/core/src/xlsx/xlsx-read.ts", "reason": "Built-in Excel number format codes of the specification, read from files and never shown." },
+    { "file": "packages/core/src/spreadsheet/formula/parser.ts", "reason": "Messages of FormulaSyntaxError for the developer; the cell shows the #ERROR! code and the translated errors.error label." },
+    { "file": "packages/core/src/spreadsheet/spreadsheet.ts", "text": "fx", "reason": "Universal function symbol of the formula bar, hidden from assistive technologies; the input is labelled by the formulaBar label." },
+    { "file": "packages/core/src/spreadsheet/spreadsheet.ts", "text": "m/d/yyyy h:mm", "reason": "Excel number format code written in exported files, localized by Excel." }
 ]

@@ -326,6 +326,9 @@ export * as SmartTextareaStyle from '@exhaustive-ui/styles/smarttextarea';
 // Sparkline
 export * as SparklineStyle from '@exhaustive-ui/styles/sparkline';
 
+// Spreadsheet
+export * as SpreadsheetStyle from '@exhaustive-ui/styles/spreadsheet';
+
 // SpeedDial
 export * as SpeedDialStyle from '@exhaustive-ui/styles/speeddial';
 
