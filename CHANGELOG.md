@@ -4,11 +4,11 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
-## Unreleased
+## 22.22.1 (2026-12-11)
 
 ### Bug Fixes
 
-- **colorpicker, password:** the panel opens above the field when there is no room below it, as in Select. Both panels were absolutely positioned inside their overlay, which then measured a height of 0 and always opened below, past the bottom of the viewport.
+- **colorpicker, password:** the panel opens above the field when there is no room below it, as in Select. Both panels were absolutely positioned inside their overlay, which then measured a height of 0 and always opened below, past the bottom of the viewport ([#115](https://github.com/e-xiste/exhaustive-ui/pull/115), thanks [@yelhouti](https://github.com/yelhouti)).
 
 ## 22.22.0 (2026-12-10)
 
