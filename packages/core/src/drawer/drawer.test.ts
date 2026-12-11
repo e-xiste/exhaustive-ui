@@ -3,7 +3,13 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
 import { PrimeTemplate } from '@exhaustive-ui/core/api';
+import { AutoComplete } from '@exhaustive-ui/core/autocomplete';
 import { Dialog } from '@exhaustive-ui/core/dialog';
+import { Base } from '@exhaustive-ui/core/base';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
+import { Theme } from '@exhaustive-ui/styled';
+import Aura from '@exhaustive-ui/themes/aura';
+import { userEvent } from 'vitest/browser';
 import { Drawer } from './drawer';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
@@ -1793,5 +1799,221 @@ describe('Nested Drawers (optimus-ui#849)', () => {
         await fixture.whenStable();
         await new Promise((resolve) => setTimeout(resolve, 400));
         fixture.destroy();
+    });
+});
+
+@Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [Drawer, Dialog, AutoComplete],
+    template: `
+        <button class="opener" (click)="visible.set(true)">Open</button>
+        <button class="page-button" style="position: fixed; bottom: 0; right: 0">Page</button>
+        <div style="position: relative; z-index: 5000; width: 40px; height: 40px; overflow: hidden; transform: translateZ(0)">
+            <p-drawer [(visible)]="visible" [modal]="modal()" [closeOnEscape]="closeOnEscape()" header="Top layer">
+                <button class="inside" (click)="dialogVisible.set(true)">Inside</button>
+                <p-autocomplete [suggestions]="suggestions()" (completeMethod)="suggestions.set(['Apple', 'Banana'])" [delay]="0" />
+                <p-dialog [(visible)]="dialogVisible" [modal]="true" header="Dialog over the drawer">
+                    <button class="dialog-inside">Dialog</button>
+                </p-dialog>
+            </p-drawer>
+        </div>
+    `
+})
+class TopLayerDrawerHostComponent {
+    visible = signal(false);
+    dialogVisible = signal(false);
+    modal = signal(true);
+    closeOnEscape = signal(true);
+    suggestions = signal<string[]>([]);
+}
+
+function resetTheme() {
+    Theme._theme = undefined;
+    Theme._tokens = {};
+    Theme.clearLoadedStyleNames();
+    Base.clearLoadedStyleNames();
+    document.head.querySelectorAll('style[data-exhaustive-style-id]').forEach((style) => style.remove());
+}
+
+describe('Drawer in the top layer (topLayer option)', () => {
+    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    let fixture: ComponentFixture<TopLayerDrawerHostComponent>;
+    let host: TopLayerDrawerHostComponent;
+
+    async function create(providers: any[] = [], inputs: Partial<Record<'topLayer' | 'modal' | 'closeOnEscape', any>> = {}) {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TopLayerDrawerHostComponent],
+            providers: [provideZonelessChangeDetection(), provideNoopAnimations(), provideExhaustive({ theme: { preset: Aura } }), ...providers]
+        }).compileComponents();
+        // on unless the test leaves it to the providers with topLayer: undefined
+        const { topLayer, ...rest } = { topLayer: true, ...inputs };
+        topLayer !== undefined && TestBed.inject(Exhaustive).topLayer.set(topLayer);
+        fixture = TestBed.createComponent(TopLayerDrawerHostComponent);
+        host = fixture.componentInstance;
+        Object.entries(rest).forEach(([name, value]) => (host as any)[name].set(value));
+        await fixture.whenStable();
+    }
+
+    async function open() {
+        const opener = fixture.nativeElement.querySelector('.opener') as HTMLButtonElement;
+        opener.focus();
+        opener.click();
+        await fixture.whenStable();
+        await wait(600);
+        return { opener, dialog: fixture.nativeElement.querySelector('dialog.p-top-layer') as HTMLDialogElement, drawer: document.querySelector('.p-drawer') as HTMLElement };
+    }
+
+    const hit = (element: Element) => {
+        const rect = element.getBoundingClientRect();
+        return document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    };
+
+    afterEach(() => {
+        fixture?.destroy();
+        resetTheme();
+        document.body.classList.remove('p-overflow-hidden');
+    });
+
+    it('should open a modal drawer and its mask in place in a native <dialog>, the page inert', async () => {
+        await create();
+        const { dialog, drawer } = await open();
+        const pageButton = fixture.nativeElement.querySelector('.page-button') as HTMLButtonElement;
+
+        expect(dialog.matches(':modal')).toBe(true);
+        expect(fixture.nativeElement.contains(dialog)).toBe(true);
+        expect(dialog.contains(drawer)).toBe(true);
+        expect(dialog.querySelector('.p-drawer-mask')).toBeTruthy();
+        expect(drawer.style.zIndex).toBe('');
+        expect(drawer.contains(hit(drawer.querySelector('.inside')!))).toBe(true);
+        expect(hit(pageButton)).toBe(dialog.querySelector('.p-drawer-mask'));
+    });
+
+    it('should leave the top layer and remove its mask once closed', async () => {
+        await create();
+        const { dialog, opener } = await open();
+        expect(dialog.matches(':modal')).toBe(true);
+
+        await userEvent.keyboard('{Escape}');
+        await fixture.whenStable();
+        await wait(600);
+
+        expect(host.visible()).toBe(false);
+        expect(document.querySelector('dialog.p-top-layer')).toBeNull();
+        expect(document.querySelector('.p-drawer-mask')).toBeNull();
+        expect(document.activeElement).toBe(opener);
+    });
+
+    it('should show a Dialog opened from it above it, and close only the Dialog on the Escape key', async () => {
+        await create();
+        await open();
+        (document.querySelector('.inside') as HTMLButtonElement).click();
+        await fixture.whenStable();
+        await wait(600);
+        const dialogButton = document.querySelector('.dialog-inside') as HTMLButtonElement;
+
+        expect(dialogButton.closest('dialog.p-top-layer')!.matches(':modal')).toBe(true);
+        expect(hit(dialogButton)).toBe(dialogButton);
+
+        await userEvent.keyboard('{Escape}');
+        await fixture.whenStable();
+        await wait(600);
+        expect(host.dialogVisible()).toBe(false);
+        expect(host.visible()).toBe(true);
+    });
+
+    it('should show a non-modal drawer as a popover and leave the page usable', async () => {
+        await create([], { modal: false });
+        const { dialog, drawer } = await open();
+        const pageButton = fixture.nativeElement.querySelector('.page-button') as HTMLButtonElement;
+
+        expect(dialog.matches(':popover-open')).toBe(true);
+        expect(drawer.contains(hit(drawer.querySelector('.inside')!))).toBe(true);
+        expect(hit(pageButton)).toBe(pageButton);
+    });
+
+    it('should leave the top layer when destroyed while open', async () => {
+        await create();
+        const { dialog } = await open();
+        expect(dialog.matches(':modal')).toBe(true);
+
+        fixture.destroy();
+
+        expect(document.querySelector('dialog.p-top-layer')).toBeNull();
+        expect(document.querySelector('.p-drawer-mask')).toBeNull();
+    });
+
+    it('should stay open when the browser closes the native dialog on repeated Escape presses, unless it closes on Escape', async () => {
+        await create([], { closeOnEscape: false });
+        const { dialog } = await open();
+        const inside = document.querySelector('.inside') as HTMLButtonElement;
+        inside.focus();
+
+        // the browser lets a page cancel only so many Escape presses in a row before it closes the dialog anyway
+        for (let press = 0; press < 4; press++) {
+            await userEvent.keyboard('{Escape}');
+            await fixture.whenStable();
+            await wait(50);
+        }
+
+        expect(host.visible()).toBe(true);
+        expect(dialog.matches(':modal')).toBe(true);
+        expect(document.activeElement).toBe(inside);
+    });
+
+    it('should not open a second native dialog when reopened during its leave motion', async () => {
+        await create();
+        await open();
+
+        host.visible.set(false);
+        await fixture.whenStable();
+        await wait(40);
+        host.visible.set(true);
+        await fixture.whenStable();
+        await wait(600);
+
+        expect(document.querySelectorAll('dialog.p-top-layer').length).toBe(1);
+
+        host.visible.set(false);
+        await fixture.whenStable();
+        await wait(800);
+        const pageButton = fixture.nativeElement.querySelector('.page-button') as HTMLButtonElement;
+
+        expect(document.querySelector('dialog.p-top-layer')).toBeNull();
+        expect(document.querySelector('dialog:modal')).toBeNull();
+        expect(document.querySelector('.p-drawer-mask')).toBeNull();
+        expect(hit(pageButton)).toBe(pageButton);
+    });
+
+    it('should leave the escape key to an overlay opened from it', async () => {
+        await create();
+        await open();
+        const input = document.querySelector('.p-drawer input') as HTMLInputElement;
+
+        await userEvent.type(input, 'a');
+        await fixture.whenStable();
+        await wait(100);
+        expect(document.querySelector('.p-autocomplete-overlay')).toBeTruthy();
+
+        await userEvent.keyboard('{Escape}');
+        await fixture.whenStable();
+        await wait(400);
+        expect(document.querySelector('.p-autocomplete-overlay')).toBeNull();
+        expect(host.visible()).toBe(true);
+
+        await userEvent.keyboard('{Escape}');
+        await fixture.whenStable();
+        expect(host.visible()).toBe(false);
+    });
+
+    it('should be enabled with provideExhaustive and keep the legacy behaviour without the option', async () => {
+        await create([provideExhaustive({ topLayer: true })], { topLayer: undefined });
+        expect((await open()).dialog.matches(':modal')).toBe(true);
+        fixture.destroy();
+
+        await create([], { topLayer: undefined });
+        const legacy = await open();
+        expect(legacy.dialog).toBeNull();
+        expect(legacy.drawer.style.zIndex).not.toBe('');
     });
 });
