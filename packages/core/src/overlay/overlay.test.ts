@@ -1,4 +1,7 @@
-import { ChangeDetectionStrategy, Component, DebugElement, input, provideZonelessChangeDetection, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DebugElement, input, provideZonelessChangeDetection, signal, ɵgetDocument, ɵsetDocument } from '@angular/core';
+import { ɵgetDOM, ɵsetRootDomAdapter } from '@angular/common';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideServerRendering, renderApplication } from '@angular/platform-server';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -8,7 +11,7 @@ import { Select } from '@exhaustive-ui/core/select';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { SharedModule } from '@exhaustive-ui/core/api';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 describe('Overlay', () => {
     describe('PassThrough API', () => {
         @Component({
@@ -695,6 +698,375 @@ describe('Overlay toggled quickly inside a Panel (optimus-ui#571)', () => {
         await new Promise((resolve) => setTimeout(resolve, 500));
         expect(overlay.visible()).toBe(false);
         expect(document.querySelectorAll('.p-select-overlay').length).toBe(0);
+        fixture.destroy();
+    });
+});
+
+describe('Overlay in the top layer (topLayer option)', () => {
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        standalone: true,
+        imports: [Overlay],
+        template: `<div style="height: 3000px" [attr.dir]="dir()">
+            <div class="clipping" style="overflow: hidden; height: 40px; width: 300px; margin-left: 100px; transform: translateZ(0); position: relative; z-index: 5000" [style.margin-top.px]="offset()">
+                <div class="overlay-target" style="width: 100px; height: 30px">
+                    <p-overlay [(visible)]="visible" [target]="'@parent'" [appendTo]="appendTo()" [options]="{ mode: mode() }">
+                        <div class="overlay-body" style="height: 200px" [style.width.px]="bodyWidth()">Options</div>
+                    </p-overlay>
+                </div>
+            </div>
+        </div>`
+    })
+    class TestPopoverOverlayComponent {
+        visible = signal(false);
+        mode = signal<'overlay' | 'modal' | undefined>(undefined);
+        appendTo = signal<any>(undefined);
+        dir = signal<'ltr' | 'rtl'>('ltr');
+        offset = signal(100);
+        bodyWidth = signal(100);
+    }
+
+    type Setup = { topLayer?: boolean; mode?: 'overlay' | 'modal'; appendTo?: any; dir?: 'ltr' | 'rtl'; offset?: number; bodyWidth?: number };
+
+    const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+    async function create(setup: Setup = {}, animations = false) {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TestPopoverOverlayComponent],
+            providers: [provideZonelessChangeDetection(), ...(animations ? [] : [provideNoopAnimations()])]
+        }).compileComponents();
+        const { topLayer = true, ...inputs } = setup;
+        TestBed.inject(Exhaustive).topLayer.set(topLayer);
+        const fixture = TestBed.createComponent(TestPopoverOverlayComponent);
+        Object.entries(inputs).forEach(([key, value]) => (fixture.componentInstance as any)[key].set(value));
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const overlay = fixture.debugElement.query(By.directive(Overlay)).componentInstance as Overlay;
+        const target = fixture.nativeElement.querySelector('.overlay-target') as HTMLElement;
+        return { fixture, overlay, target };
+    }
+
+    async function open(setup: Setup = {}) {
+        const created = await create(setup);
+        created.fixture.componentInstance.visible.set(true);
+        await created.fixture.whenStable();
+        // the listeners are bound once the enter motion is done
+        for (let i = 0; i < 100 && !created.overlay.scrollHandler(); i++) {
+            await new Promise((resolve) => setTimeout(resolve, 20));
+        }
+        return { ...created, el: created.overlay.overlayEl() as HTMLElement };
+    }
+
+    afterEach(() => {
+        window.scrollTo(0, 0);
+    });
+
+    it('should show the overlay in the top layer, in place and without z-index', async () => {
+        const { fixture, el, target } = await open();
+
+        expect(el.getAttribute('popover')).toBe('manual');
+        expect(el.matches(':popover-open')).toBe(true);
+        expect(target.contains(el)).toBe(true);
+        expect(el.style.zIndex).toBe('');
+        expect(getComputedStyle(el).position).toBe('fixed');
+        fixture.destroy();
+    });
+
+    it('should undo the browser popover box', async () => {
+        const { fixture, el } = await open();
+        const style = getComputedStyle(el);
+
+        expect(style.borderTopWidth).toBe('0px');
+        expect(style.paddingTop).toBe('0px');
+        expect(style.overflow).toBe('visible');
+        expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+        expect(el.getBoundingClientRect().height).toBe(200);
+        fixture.destroy();
+    });
+
+    it('should not be clipped by an overflow hidden, transformed ancestor with a high z-index and sit below its target', async () => {
+        const { fixture, el, target } = await open();
+        const targetRect = target.getBoundingClientRect();
+        const rect = el.getBoundingClientRect();
+
+        expect(Math.abs(rect.top - targetRect.bottom)).toBeLessThan(10);
+        expect(rect.left).toBe(targetRect.left);
+        expect(rect.width).toBe(targetRect.width);
+        // the clipping box is 40px high: this point is outside of it, the top layer still paints the overlay there
+        expect(el.contains(document.elementFromPoint(rect.left + 10, targetRect.bottom + 100))).toBe(true);
+        fixture.destroy();
+    });
+
+    it('should not show a backdrop, even when the application styles the backdrop of its dialogs', async () => {
+        const style = document.createElement('style');
+        style.textContent = '::backdrop { background: rgba(0, 0, 0, 0.5); }';
+        document.head.appendChild(style);
+        const { fixture, el, target } = await open();
+        const targetRect = target.getBoundingClientRect();
+
+        expect(getComputedStyle(el, '::backdrop').display).toBe('none');
+
+        // no backdrop covering the viewport: the target and the page next to the overlay are still hit
+        expect(target.contains(document.elementFromPoint(targetRect.left + 5, targetRect.top + 5))).toBe(true);
+        const beside = document.elementFromPoint(el.getBoundingClientRect().right + 50, targetRect.bottom + 100);
+        expect(beside).toBeTruthy();
+        expect(el.contains(beside)).toBe(false);
+        style.remove();
+        fixture.destroy();
+    });
+
+    it('should move to the top layer when the topLayer option is turned on while the overlay is open', async () => {
+        const { fixture, overlay } = await open({ topLayer: false });
+
+        TestBed.inject(Exhaustive).topLayer.set(true);
+        await fixture.whenStable();
+
+        const el = overlay.overlayEl() as HTMLElement;
+        expect(el.getAttribute('popover')).toBe('manual');
+        expect(el.matches(':popover-open')).toBe(true);
+        fixture.destroy();
+    });
+
+    it('should keep the overlay in place when appendTo is set', async () => {
+        const { fixture, el, target } = await open({ appendTo: 'body' });
+
+        expect(target.contains(el)).toBe(true);
+        expect(el.matches(':popover-open')).toBe(true);
+        fixture.destroy();
+    });
+
+    it('should open above its target when there is no room below', async () => {
+        const { fixture, el, target } = await open({ offset: window.innerHeight - 160 });
+        const targetRect = target.getBoundingClientRect();
+        const rect = el.getBoundingClientRect();
+
+        expect(targetRect.bottom + 200).toBeGreaterThan(window.innerHeight);
+        expect(Math.abs(rect.bottom - targetRect.top)).toBeLessThan(10);
+        expect(el.style.transformOrigin).toContain('bottom');
+        fixture.destroy();
+    });
+
+    it('should align with the end edge of its target in RTL and stay in the viewport', async () => {
+        const { fixture, el, target } = await open({ dir: 'rtl', bodyWidth: 150 });
+        const targetRect = target.getBoundingClientRect();
+        const rect = el.getBoundingClientRect();
+
+        expect(rect.width).toBe(150);
+        expect(rect.right).toBe(targetRect.right);
+        fixture.destroy();
+    });
+
+    it('should follow its target when the page scrolls', async () => {
+        const { fixture, overlay, target } = await open();
+        const gap = () => overlay.overlayEl().getBoundingClientRect().top - target.getBoundingClientRect().bottom;
+        const initialGap = gap();
+
+        window.scrollTo(0, 50);
+        window.dispatchEvent(new Event('scroll'));
+        await frame();
+
+        expect(target.getBoundingClientRect().top).toBeLessThan(100);
+        expect(Math.abs(gap() - initialGap)).toBeLessThan(1);
+        fixture.destroy();
+    });
+
+    it('should cover the viewport in modal mode', async () => {
+        const { fixture, el } = await open({ mode: 'modal' });
+        const rect = el.getBoundingClientRect();
+
+        expect(el.matches(':popover-open')).toBe(true);
+        expect(el.classList).toContain('p-overlay-modal');
+        expect(rect.top).toBe(0);
+        expect(rect.left).toBe(0);
+        expect(rect.width).toBe(document.documentElement.clientWidth);
+        expect(rect.height).toBe(document.documentElement.clientHeight);
+        fixture.destroy();
+    });
+
+    it('should play the enter and leave motion while the overlay is in the top layer', async () => {
+        const { fixture, overlay } = await create({}, true);
+        const motion = () => overlay.overlayEl()?.querySelector('.p-motion') as HTMLElement | null;
+        const waitFor = async (cond: () => boolean) => {
+            for (let i = 0; i < 120 && !cond(); i++) await frame();
+            return cond();
+        };
+
+        fixture.componentInstance.visible.set(true);
+        await fixture.whenStable();
+        expect(await waitFor(() => !!motion()?.classList.contains('p-anchored-overlay-enter-active'))).toBe(true);
+        expect(overlay.overlayEl().matches(':popover-open')).toBe(true);
+        // the motion measured the content: the overlay was already open
+        expect(parseFloat(motion()!.style.getPropertyValue('--pui-motion-height'))).toBe(200);
+        expect(await waitFor(() => !!overlay.scrollHandler())).toBe(true);
+
+        const el = overlay.overlayEl() as HTMLElement;
+        fixture.componentInstance.visible.set(false);
+        await fixture.whenStable();
+        expect(await waitFor(() => !!motion()?.classList.contains('p-anchored-overlay-leave-active'))).toBe(true);
+        expect(el.matches(':popover-open')).toBe(true);
+
+        expect(await waitFor(() => !overlay.overlayEl())).toBe(true);
+        expect(el.matches(':popover-open')).toBe(false);
+        fixture.destroy();
+    });
+
+    it('should leave the top layer when hidden and when destroyed', async () => {
+        const { fixture, overlay, el } = await open();
+
+        fixture.componentInstance.visible.set(false);
+        await fixture.whenStable();
+        for (let i = 0; i < 100 && overlay.modalVisible(); i++) {
+            await new Promise((resolve) => setTimeout(resolve, 20));
+        }
+        expect(el.matches(':popover-open')).toBe(false);
+        expect(fixture.nativeElement.querySelector('[data-pc-section="root"]')).toBeFalsy();
+
+        fixture.componentInstance.visible.set(true);
+        await fixture.whenStable();
+        const reopened = overlay.overlayEl() as HTMLElement;
+        expect(reopened.matches(':popover-open')).toBe(true);
+        fixture.destroy();
+        expect(reopened.matches(':popover-open')).toBe(false);
+    });
+
+    it('should keep the legacy behaviour without the topLayer option', async () => {
+        const { fixture, el } = await open({ topLayer: false });
+
+        expect(el.hasAttribute('popover')).toBe(false);
+        expect(el.style.zIndex).not.toBe('');
+        expect(getComputedStyle(el).position).toBe('absolute');
+        fixture.destroy();
+    });
+
+    it('should be enabled for the whole application with provideExhaustive', async () => {
+        @Component({
+            changeDetection: ChangeDetectionStrategy.Eager,
+            standalone: true,
+            imports: [Overlay],
+            template: `<div>
+                <p-overlay [visible]="true" [target]="'@parent'"><div>Options</div></p-overlay>
+            </div>`
+        })
+        class TestTopLayerOptionComponent {}
+
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TestTopLayerOptionComponent],
+            providers: [provideZonelessChangeDetection(), provideNoopAnimations(), provideExhaustive({ topLayer: true })]
+        }).compileComponents();
+        const fixture = TestBed.createComponent(TestTopLayerOptionComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const el = (fixture.debugElement.query(By.directive(Overlay)).componentInstance as Overlay).overlayEl() as HTMLElement;
+
+        expect(el.matches(':popover-open')).toBe(true);
+        fixture.destroy();
+    });
+});
+
+@Component({
+    selector: 'app-ssr-root',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [Overlay],
+    template: `<div class="overlay-target">
+        <p-overlay [visible]="true" [target]="'@parent'">
+            <div class="overlay-body">Options</div>
+        </p-overlay>
+    </div>`
+})
+class TestServerRenderedPopoverOverlayComponent {}
+
+describe('Overlay in the top layer rendered on the server', () => {
+    // The server platform replaces the global DOM adapter, document and DOM classes (Node, Event...) with its emulated ones;
+    // the other tests run in the same page, so put the browser ones back.
+    const domAdapter = ɵgetDOM();
+    const doc = ɵgetDocument();
+    const domClasses = Object.getOwnPropertyNames(globalThis)
+        .map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)?.value] as const)
+        .filter(([, value]) => typeof value === 'function');
+
+    afterEach(() => {
+        ɵsetRootDomAdapter(domAdapter);
+        ɵsetDocument(doc);
+        domClasses.forEach(([name, value]) => globalThis[name] !== value && (globalThis[name] = value));
+    });
+
+    it('renders the same popover markup as the browser, without opening it', async () => {
+        const html = await renderApplication((context) => bootstrapApplication(TestServerRenderedPopoverOverlayComponent, { providers: [provideZonelessChangeDetection(), provideServerRendering(), provideExhaustive({ topLayer: true })] }, context), {
+            document: '<html><head></head><body><app-ssr-root></app-ssr-root></body></html>',
+            url: '/'
+        });
+        const body = new DOMParser().parseFromString(html, 'text/html').body;
+        const root = body.querySelector('.p-overlay') as HTMLElement;
+
+        expect(body.querySelector('.overlay-body')!.textContent).toBe('Options');
+        expect(root.getAttribute('popover')).toBe('manual');
+        expect(root.getAttribute('style')).toContain('position: fixed');
+        expect(root.style.zIndex).toBe('');
+    });
+});
+
+describe('Overlay in a modal dialog (topLayer option)', () => {
+    @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
+        standalone: true,
+        imports: [Overlay],
+        template: `<dialog #dialog style="padding: 0; overflow: hidden; height: 60px; width: 200px; margin: 50px">
+            <div class="overlay-target" style="width: 100px; height: 30px">
+                <p-overlay [(visible)]="visible" [target]="'@parent'" appendTo="body">
+                    <div class="overlay-body" style="width: 100px; height: 200px">Options</div>
+                </p-overlay>
+            </div>
+        </dialog>`
+    })
+    class TestOverlayInModalDialogComponent {
+        visible = signal(false);
+    }
+
+    async function openInModalDialog(topLayer: boolean) {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TestOverlayInModalDialogComponent],
+            providers: [provideZonelessChangeDetection(), provideNoopAnimations()]
+        }).compileComponents();
+        TestBed.inject(Exhaustive).topLayer.set(topLayer);
+        const fixture = TestBed.createComponent(TestOverlayInModalDialogComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const dialog = fixture.nativeElement.querySelector('dialog') as HTMLDialogElement;
+        dialog.showModal();
+        fixture.componentInstance.visible.set(true);
+        await fixture.whenStable();
+        const overlay = fixture.debugElement.query(By.directive(Overlay)).componentInstance as Overlay;
+        for (let i = 0; i < 100 && !overlay.scrollHandler(); i++) {
+            await new Promise((resolve) => setTimeout(resolve, 20));
+        }
+        const el = overlay.overlayEl() as HTMLElement;
+        const body = el.querySelector('.overlay-body') as HTMLElement;
+        const rect = body.getBoundingClientRect();
+        // a point of the overlay below the 60px high dialog
+        const hit = document.elementFromPoint(rect.left + 10, rect.bottom - 10);
+        return { fixture, dialog, el, body, hit };
+    }
+
+    it('keeps the overlay in the dialog, above it and interactive, even with appendTo', async () => {
+        const { fixture, dialog, el, body, hit } = await openInModalDialog(true);
+
+        // in place: a descendant of the modal dialog is not made inert by it
+        expect(dialog.contains(el)).toBe(true);
+        expect(el.matches(':popover-open')).toBe(true);
+        expect(hit).toBe(body);
+        dialog.close();
+        fixture.destroy();
+    });
+
+    it('is inert behind the modal dialog without the topLayer option and with appendTo body', async () => {
+        const { fixture, dialog, el, body, hit } = await openInModalDialog(false);
+
+        expect(dialog.contains(el)).toBe(false);
+        expect(hit).not.toBe(body);
+        dialog.close();
         fixture.destroy();
     });
 });

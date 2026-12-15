@@ -1,7 +1,26 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, linkedSignal, model, NgModule, NgZone, signal, TemplateRef, ViewEncapsulation, viewChild, contentChild, contentChildren, output } from '@angular/core';
+import {
+    afterRenderEffect,
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    ElementRef,
+    inject,
+    input,
+    linkedSignal,
+    model,
+    NgModule,
+    NgZone,
+    signal,
+    TemplateRef,
+    ViewEncapsulation,
+    viewChild,
+    contentChild,
+    contentChildren,
+    output
+} from '@angular/core';
 import { MotionEvent, MotionOptions } from '@exhaustive-ui/motion';
-import { absolutePosition, addClass, appendChild, focus, getOuterWidth, getTargetElement, isTouchDevice, relativePosition, removeClass } from '@exhaustive-ui/utils';
+import { absolutePosition, addClass, appendChild, focus, getCSSVariableByRegex, getOuterWidth, getTargetElement, isRTL, isTouchDevice, relativePosition, removeClass } from '@exhaustive-ui/utils';
 import { OverlayModeType, OverlayOnBeforeHideEvent, OverlayOnBeforeShowEvent, OverlayOnHideEvent, OverlayOnShowEvent, OverlayOptions, OverlayService, PrimeTemplate, ResponsiveOverlayOptions, SharedModule } from '@exhaustive-ui/core/api';
 import { BaseComponent, PARENT_INSTANCE } from '@exhaustive-ui/core/basecomponent';
 import { Bind } from '@exhaustive-ui/core/bind';
@@ -27,7 +46,7 @@ import { OverlayStyle } from './style/overlaystyle';
             <ng-container *ngTemplateOutlet="contentTemplate() || _contentTemplate(); context: { $implicit: { mode: null } }"></ng-container>
         } @else {
             @if (modalVisible()) {
-                <div #overlay [class]="cn(cx('root'), $styleClass)" [style]="sx('root')" [pBind]="ptm('root')" (click)="onOverlayClick()">
+                <div #overlay [class]="cn(cx('root'), $styleClass)" [style]="sx('root')" [attr.popover]="$popover() ? 'manual' : null" [pBind]="ptm('root')" (click)="onOverlayClick()">
                     <p-motion
                         [visible]="visible()"
                         name="p-anchored-overlay"
@@ -271,6 +290,17 @@ export class Overlay extends BaseComponent {
         return value === undefined ? 0 : value;
     });
 
+    /**
+     * Shown in the top layer with the `topLayer` option. The server renders the popover markup too, so it matches the
+     * browser, where an unopened popover stays hidden. A browser without the Popover API keeps the legacy behaviour.
+     */
+    readonly $popover = computed<boolean>(() => this.config.topLayer() && (!isPlatformBrowser(this.platformId) || typeof HTMLElement.prototype.showPopover === 'function'));
+
+    /**
+     * Whether the overlay is laid out apart from its target: in the top layer or appended elsewhere than the host.
+     */
+    readonly $detached = computed<boolean>(() => this.$popover() || this.$appendTo() !== 'self');
+
     readonly $listener = computed<any>(() => this.listener() || this.overlayOptions()?.listener);
 
     readonly $responsive = computed<ResponsiveOverlayOptions | undefined>(() => this.responsive() || this.overlayOptions()?.responsive);
@@ -328,6 +358,12 @@ export class Overlay extends BaseComponent {
     constructor() {
         super();
         this.bindHostAttrs(this.bindDirectiveInstance, () => this.ptm('host'));
+
+        // Open the popover as soon as its root is rendered: the enter motion starts a frame later and measures the
+        // content, which a closed popover (display: none) would not let it do.
+        afterRenderEffect(() => {
+            this.overlayEl() && this.showPopover();
+        });
     }
 
     show(overlay?: HTMLElement, isFocus: boolean = false) {
@@ -374,6 +410,7 @@ export class Overlay extends BaseComponent {
         this.show(this.overlayEl(), true);
         this.hostAttrSelector() && this.overlayEl() && this.overlayEl().setAttribute(this.hostAttrSelector(), '');
         this.appendOverlay();
+        this.showPopover();
         this.alignOverlay();
         this.bindParentDragListener();
         this.setZIndex();
@@ -408,6 +445,7 @@ export class Overlay extends BaseComponent {
         this.hide(this.overlayEl(), true);
         this.container.set(null);
         this.unbindListeners();
+        this.hidePopover();
         this.appendOverlay();
         ZIndexUtils.clear(this.overlayEl());
         this.modalVisible.set(false);
@@ -421,13 +459,14 @@ export class Overlay extends BaseComponent {
     }
 
     setZIndex() {
-        if (this.$autoZIndex()) {
+        if (this.$autoZIndex() && !this.$popover()) {
             ZIndexUtils.set(this.overlayMode, this.overlayEl(), this.$baseZIndex() + this.config?.zIndex[this.overlayMode]);
         }
     }
 
     appendOverlay() {
-        if (this.$appendTo() && this.$appendTo() !== 'self') {
+        // the top layer already lifts the overlay out of clipping ancestors: keep it in place, next to its target
+        if (!this.$popover() && this.$appendTo() && this.$appendTo() !== 'self') {
             if (this.$appendTo() === 'body') {
                 appendChild(this.document.body, this.overlayEl());
             } else {
@@ -441,13 +480,53 @@ export class Overlay extends BaseComponent {
         if (isPlatformBrowser(this.platformId) && !this.modal) {
             if (this.overlayEl() && this.targetEl) {
                 this.overlayEl().style.minWidth = getOuterWidth(this.targetEl) + 'px';
-                if (this.$appendTo() === 'self') {
+                if (this.$popover()) {
+                    this.fixedPosition(this.overlayEl(), this.targetEl);
+                } else if (this.$appendTo() === 'self') {
                     relativePosition(this.overlayEl(), this.targetEl);
                 } else {
                     absolutePosition(this.overlayEl(), this.targetEl);
                 }
             }
         }
+    }
+
+    showPopover() {
+        const overlay = this.overlayEl();
+
+        if (this.$popover() && overlay?.isConnected && !overlay.matches(':popover-open')) {
+            overlay.showPopover();
+        }
+    }
+
+    hidePopover() {
+        const overlay = this.overlayEl();
+
+        if (this.$popover() && overlay?.isConnected && overlay.matches(':popover-open')) {
+            overlay.hidePopover();
+        }
+    }
+
+    /**
+     * Places a top layer overlay below its target, or above it when there is only room above, aligned with the start
+     * edge of the target and kept inside the viewport. A top layer element is positioned against the viewport
+     * (position: fixed), so the coordinates are the viewport ones of the target.
+     */
+    private fixedPosition(element: HTMLElement, target: HTMLElement) {
+        const view = this.document.defaultView!;
+        const viewportWidth = this.document.documentElement.clientWidth || view.innerWidth;
+        const viewportHeight = this.document.documentElement.clientHeight || view.innerHeight;
+        const targetRect = target.getBoundingClientRect();
+        const width = element.offsetWidth;
+        const height = element.offsetHeight;
+        const below = targetRect.bottom + height <= viewportHeight || targetRect.top < height;
+        const start = isRTL(element) ? targetRect.right - width : targetRect.left;
+        const gutter = getCSSVariableByRegex(/-anchor-gutter$/)?.value;
+
+        element.style.left = Math.max(0, Math.min(start, viewportWidth - width)) + 'px';
+        element.style.top = (below ? targetRect.bottom : Math.max(0, targetRect.top - height)) + 'px';
+        element.style.transformOrigin = below ? 'top' : 'bottom';
+        element.style.marginTop = below ? (gutter ?? '') : `calc(${gutter ?? '2px'} * -1)`;
     }
 
     bindListeners() {
@@ -466,7 +545,7 @@ export class Overlay extends BaseComponent {
     }
 
     bindParentDragListener() {
-        if (!this.parentDragSubscription() && this.$appendTo() !== 'self' && this.targetEl) {
+        if (!this.parentDragSubscription() && this.$detached() && this.targetEl) {
             this.parentDragSubscription.set(
                 this.overlayService.parentDragObservable.subscribe((container: Element) => {
                     if (container.contains(this.targetEl)) {
@@ -508,9 +587,13 @@ export class Overlay extends BaseComponent {
     /**
      * An overlay appended outside of a fixed container (e.g. a Select in a Dialog with appendTo="body") is positioned
      * against the page, while its target does not move when the page scrolls: realign it on page scroll.
+     * A top layer overlay is positioned against the viewport, while its target moves when the page scrolls: realign it too.
      */
     bindWindowScrollListener() {
-        if (this.windowScrollListener || this.$appendTo() === 'self' || !this.targetEl || !this.hasFixedAncestor(this.targetEl)) {
+        if (this.windowScrollListener || !this.targetEl) {
+            return;
+        }
+        if (!this.$popover() && (this.$appendTo() === 'self' || !this.hasFixedAncestor(this.targetEl))) {
             return;
         }
         this.windowScrollListener = this.renderer.listen(this.document.defaultView, 'scroll', () => this.alignOverlay());
@@ -624,8 +707,9 @@ export class Overlay extends BaseComponent {
 
     onDestroy() {
         this.hide(this.overlayEl(), true);
+        this.hidePopover();
 
-        if (this.overlayEl() && this.$appendTo() !== 'self') {
+        if (this.overlayEl() && !this.$popover() && this.$appendTo() !== 'self') {
             this.renderer.appendChild(this.el.nativeElement, this.overlayEl());
             ZIndexUtils.clear(this.overlayEl());
         }
