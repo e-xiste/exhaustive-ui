@@ -38,9 +38,7 @@ export const style = /*css*/ `
         box-shadow: dt('colorpicker.panel.shadow');
         width: 193px;
         height: 166px;
-        position: absolute;
-        top: 0;
-        left: 0; /* rtl-physical: placed by JS in page coordinates */
+        position: relative;
     }
 
     .p-colorpicker-panel-inline {

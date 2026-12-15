@@ -51,8 +51,7 @@ p-password.ng-invalid.ng-dirty .p-inputtext::placeholder {
 `;
 
 const inlineStyles = {
-    root: ({ instance }) => ({ position: instance.$appendTo() === 'self' ? 'relative' : undefined }),
-    overlay: { position: 'absolute' }
+    root: ({ instance }) => ({ position: instance.$appendTo() === 'self' ? 'relative' : undefined })
 };
 
 const classes = {
