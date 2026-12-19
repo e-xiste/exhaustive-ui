@@ -51,6 +51,7 @@ import type { FormBuilderDesignTokens } from './formbuilder';
 import type { FormFieldDesignTokens } from './formfield';
 import type { FormRendererDesignTokens } from './formrenderer';
 import type { GalleriaDesignTokens } from './galleria';
+import type { GanttDesignTokens } from './gantt';
 import type { GaugeDesignTokens } from './gauge';
 import type { HeatmapDesignTokens } from './heatmap';
 import type { IconFieldDesignTokens } from './iconfield';
@@ -223,6 +224,7 @@ export interface ComponentsDesignTokens {
     formfield?: FormFieldDesignTokens;
     formrenderer?: FormRendererDesignTokens;
     galleria?: GalleriaDesignTokens;
+    gantt?: GanttDesignTokens;
     gauge?: GaugeDesignTokens;
     heatmap?: HeatmapDesignTokens;
     iconfield?: IconFieldDesignTokens;

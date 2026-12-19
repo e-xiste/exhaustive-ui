@@ -339,6 +339,10 @@
                             "routerLink": "/diffviewer"
                         },
                         {
+                            "name": "Gantt",
+                            "routerLink": "/gantt"
+                        },
+                        {
                             "name": "JsonViewer",
                             "routerLink": "/jsonviewer"
                         },

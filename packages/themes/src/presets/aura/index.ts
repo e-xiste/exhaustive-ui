@@ -49,6 +49,7 @@ import formbuilder from '@exhaustive-ui/themes/aura/formbuilder';
 import formfield from '@exhaustive-ui/themes/aura/formfield';
 import formrenderer from '@exhaustive-ui/themes/aura/formrenderer';
 import galleria from '@exhaustive-ui/themes/aura/galleria';
+import gantt from '@exhaustive-ui/themes/aura/gantt';
 import gauge from '@exhaustive-ui/themes/aura/gauge';
 import heatmap from '@exhaustive-ui/themes/aura/heatmap';
 import iconfield from '@exhaustive-ui/themes/aura/iconfield';
@@ -185,6 +186,7 @@ export default {
         formfield,
         formrenderer,
         galleria,
+        gantt,
         gauge,
         heatmap,
         iconfield,

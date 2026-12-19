@@ -144,6 +144,9 @@ export * as FormRendererStyle from '@exhaustive-ui/styles/formrenderer';
 // Galleria
 export * as GalleriaStyle from '@exhaustive-ui/styles/galleria';
 
+// Gantt
+export * as GanttStyle from '@exhaustive-ui/styles/gantt';
+
 // Gauge
 export * as GaugeStyle from '@exhaustive-ui/styles/gauge';
 

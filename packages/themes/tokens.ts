@@ -56,6 +56,7 @@ export interface Tokens {
     formfield: TokenMetaData;
     formrenderer: TokenMetaData;
     galleria: TokenMetaData;
+    gantt: TokenMetaData;
     gauge: TokenMetaData;
     heatmap: TokenMetaData;
     iconfield: TokenMetaData;
@@ -11203,6 +11204,485 @@ export default {
                 token: 'galleria.close.button.icon.size',
                 variable: '--p-galleria-close-button-icon-size',
                 description: 'Size of close button icon'
+            }
+        ]
+    },
+    gantt: {
+        description: 'Gantt Design Tokens',
+        tokens: [
+            {
+                name: 'gantt.root.background',
+                token: 'gantt.background',
+                variable: '--p-gantt-background',
+                description: 'Background of the component'
+            },
+            {
+                name: 'gantt.root.color',
+                token: 'gantt.color',
+                variable: '--p-gantt-color',
+                description: 'Text color of the component'
+            },
+            {
+                name: 'gantt.root.borderColor',
+                token: 'gantt.border.color',
+                variable: '--p-gantt-border-color',
+                description: 'Border color of the component'
+            },
+            {
+                name: 'gantt.root.borderRadius',
+                token: 'gantt.border.radius',
+                variable: '--p-gantt-border-radius',
+                description: 'Border radius of the component'
+            },
+            {
+                name: 'gantt.root.fontSize',
+                token: 'gantt.font.size',
+                variable: '--p-gantt-font-size',
+                description: 'Font size of the component'
+            },
+            {
+                name: 'gantt.root.transitionDuration',
+                token: 'gantt.transition.duration',
+                variable: '--p-gantt-transition-duration',
+                description: 'Transition duration of the component'
+            },
+            {
+                name: 'gantt.root.disabledOpacity',
+                token: 'gantt.disabled.opacity',
+                variable: '--p-gantt-disabled-opacity',
+                description: 'Opacity of the disabled component'
+            },
+            {
+                name: 'gantt.root.focusRing.width',
+                token: 'gantt.focus.ring.width',
+                variable: '--p-gantt-focus-ring-width',
+                description: 'Width of the focus ring of the component'
+            },
+            {
+                name: 'gantt.root.focusRing.style',
+                token: 'gantt.focus.ring.style',
+                variable: '--p-gantt-focus-ring-style',
+                description: 'Style of the focus ring of the component'
+            },
+            {
+                name: 'gantt.root.focusRing.color',
+                token: 'gantt.focus.ring.color',
+                variable: '--p-gantt-focus-ring-color',
+                description: 'Color of the focus ring of the component'
+            },
+            {
+                name: 'gantt.root.focusRing.offset',
+                token: 'gantt.focus.ring.offset',
+                variable: '--p-gantt-focus-ring-offset',
+                description: 'Offset of the focus ring of the component'
+            },
+            {
+                name: 'gantt.root.focusRing.shadow',
+                token: 'gantt.focus.ring.shadow',
+                variable: '--p-gantt-focus-ring-shadow',
+                description: 'Shadow of the focus ring of the component'
+            },
+            {
+                name: 'gantt.root.sm.fontSize',
+                token: 'gantt.sm.font.size',
+                variable: '--p-gantt-sm-font-size',
+                description: 'Font size of the small size of the component'
+            },
+            {
+                name: 'gantt.root.lg.fontSize',
+                token: 'gantt.lg.font.size',
+                variable: '--p-gantt-lg-font-size',
+                description: 'Font size of the large size of the component'
+            },
+            {
+                name: 'gantt.toolbar.padding',
+                token: 'gantt.toolbar.padding',
+                variable: '--p-gantt-toolbar-padding',
+                description: 'Padding of the toolbar'
+            },
+            {
+                name: 'gantt.toolbar.gap',
+                token: 'gantt.toolbar.gap',
+                variable: '--p-gantt-toolbar-gap',
+                description: 'Gap between the items of the toolbar'
+            },
+            {
+                name: 'gantt.toolbar.background',
+                token: 'gantt.toolbar.background',
+                variable: '--p-gantt-toolbar-background',
+                description: 'Background of the toolbar'
+            },
+            {
+                name: 'gantt.toolbar.borderColor',
+                token: 'gantt.toolbar.border.color',
+                variable: '--p-gantt-toolbar-border-color',
+                description: 'Border color of the toolbar'
+            },
+            {
+                name: 'gantt.toolbar.button.size',
+                token: 'gantt.toolbar.button.size',
+                variable: '--p-gantt-toolbar-button-size',
+                description: 'Size of the buttons of the toolbar'
+            },
+            {
+                name: 'gantt.toolbar.button.padding',
+                token: 'gantt.toolbar.button.padding',
+                variable: '--p-gantt-toolbar-button-padding',
+                description: 'Padding of the buttons of the toolbar'
+            },
+            {
+                name: 'gantt.toolbar.button.borderRadius',
+                token: 'gantt.toolbar.button.border.radius',
+                variable: '--p-gantt-toolbar-button-border-radius',
+                description: 'Border radius of the buttons of the toolbar'
+            },
+            {
+                name: 'gantt.toolbar.button.color',
+                token: 'gantt.toolbar.button.color',
+                variable: '--p-gantt-toolbar-button-color',
+                description: 'Text color of the buttons of the toolbar'
+            },
+            {
+                name: 'gantt.toolbar.button.hoverBackground',
+                token: 'gantt.toolbar.button.hover.background',
+                variable: '--p-gantt-toolbar-button-hover-background',
+                description: 'Background of the hovered buttons of the toolbar'
+            },
+            {
+                name: 'gantt.toolbar.button.pressedBackground',
+                token: 'gantt.toolbar.button.pressed.background',
+                variable: '--p-gantt-toolbar-button-pressed-background',
+                description: 'Background of the pressed buttons of the toolbar'
+            },
+            {
+                name: 'gantt.toolbar.button.pressedColor',
+                token: 'gantt.toolbar.button.pressed.color',
+                variable: '--p-gantt-toolbar-button-pressed-color',
+                description: 'Text color of the pressed buttons of the toolbar'
+            },
+            {
+                name: 'gantt.header.fontSize',
+                token: 'gantt.header.font.size',
+                variable: '--p-gantt-header-font-size',
+                description: 'Font size of the header'
+            },
+            {
+                name: 'gantt.header.background',
+                token: 'gantt.header.background',
+                variable: '--p-gantt-header-background',
+                description: 'Background of the header'
+            },
+            {
+                name: 'gantt.header.color',
+                token: 'gantt.header.color',
+                variable: '--p-gantt-header-color',
+                description: 'Text color of the header'
+            },
+            {
+                name: 'gantt.header.topColor',
+                token: 'gantt.header.top.color',
+                variable: '--p-gantt-header-top-color',
+                description: 'Text color of the top row of the timeline header'
+            },
+            {
+                name: 'gantt.header.borderColor',
+                token: 'gantt.header.border.color',
+                variable: '--p-gantt-header-border-color',
+                description: 'Border color of the header'
+            },
+            {
+                name: 'gantt.list.cellPadding',
+                token: 'gantt.list.cell.padding',
+                variable: '--p-gantt-list-cell-padding',
+                description: 'Padding of the cells of the task list'
+            },
+            {
+                name: 'gantt.list.summaryFontWeight',
+                token: 'gantt.list.summary.font.weight',
+                variable: '--p-gantt-list-summary-font-weight',
+                description: 'Font weight of the summary tasks'
+            },
+            {
+                name: 'gantt.list.background',
+                token: 'gantt.list.background',
+                variable: '--p-gantt-list-background',
+                description: 'Background of the task list'
+            },
+            {
+                name: 'gantt.list.borderColor',
+                token: 'gantt.list.border.color',
+                variable: '--p-gantt-list-border-color',
+                description: 'Border color between the task list and the timeline'
+            },
+            {
+                name: 'gantt.list.mutedColor',
+                token: 'gantt.list.muted.color',
+                variable: '--p-gantt-list-muted-color',
+                description: 'Text color of the dates and durations'
+            },
+            {
+                name: 'gantt.row.focusWidth',
+                token: 'gantt.row.focus.width',
+                variable: '--p-gantt-row-focus-width',
+                description: 'Width of the focus ring of the active row'
+            },
+            {
+                name: 'gantt.row.focusColor',
+                token: 'gantt.row.focus.color',
+                variable: '--p-gantt-row-focus-color',
+                description: 'Color of the focus ring of the active row'
+            },
+            {
+                name: 'gantt.row.borderColor',
+                token: 'gantt.row.border.color',
+                variable: '--p-gantt-row-border-color',
+                description: 'Border color between the rows'
+            },
+            {
+                name: 'gantt.row.hoverBackground',
+                token: 'gantt.row.hover.background',
+                variable: '--p-gantt-row-hover-background',
+                description: 'Background of the hovered rows'
+            },
+            {
+                name: 'gantt.row.selectedBackground',
+                token: 'gantt.row.selected.background',
+                variable: '--p-gantt-row-selected-background',
+                description: 'Background of the selected row'
+            },
+            {
+                name: 'gantt.row.selectedColor',
+                token: 'gantt.row.selected.color',
+                variable: '--p-gantt-row-selected-color',
+                description: 'Text color of the selected row'
+            },
+            {
+                name: 'gantt.splitter.size',
+                token: 'gantt.splitter.size',
+                variable: '--p-gantt-splitter-size',
+                description: 'Width of the splitter'
+            },
+            {
+                name: 'gantt.splitter.hoverBackground',
+                token: 'gantt.splitter.hover.background',
+                variable: '--p-gantt-splitter-hover-background',
+                description: 'Background of the hovered splitter'
+            },
+            {
+                name: 'gantt.timeline.nonWorkingBackground',
+                token: 'gantt.timeline.non.working.background',
+                variable: '--p-gantt-timeline-non-working-background',
+                description: 'Background of the days that are not worked'
+            },
+            {
+                name: 'gantt.bar.height',
+                token: 'gantt.bar.height',
+                variable: '--p-gantt-bar-height',
+                description: 'Height of the task bars'
+            },
+            {
+                name: 'gantt.bar.borderRadius',
+                token: 'gantt.bar.border.radius',
+                variable: '--p-gantt-bar-border-radius',
+                description: 'Border radius of the task bars'
+            },
+            {
+                name: 'gantt.bar.background',
+                token: 'gantt.bar.background',
+                variable: '--p-gantt-bar-background',
+                description: 'Background of the task bars'
+            },
+            {
+                name: 'gantt.bar.borderColor',
+                token: 'gantt.bar.border.color',
+                variable: '--p-gantt-bar-border-color',
+                description: 'Border color of the task bars'
+            },
+            {
+                name: 'gantt.bar.progressBackground',
+                token: 'gantt.bar.progress.background',
+                variable: '--p-gantt-bar-progress-background',
+                description: 'Background of the progress of the task bars'
+            },
+            {
+                name: 'gantt.bar.labelColor',
+                token: 'gantt.bar.label.color',
+                variable: '--p-gantt-bar-label-color',
+                description: 'Text color of the labels beside the bars'
+            },
+            {
+                name: 'gantt.bar.selectedColor',
+                token: 'gantt.bar.selected.color',
+                variable: '--p-gantt-bar-selected-color',
+                description: 'Color of the ring of the selected bar'
+            },
+            {
+                name: 'gantt.bar.handleColor',
+                token: 'gantt.bar.handle.color',
+                variable: '--p-gantt-bar-handle-color',
+                description: 'Color of the progress handle'
+            },
+            {
+                name: 'gantt.critical.background',
+                token: 'gantt.critical.background',
+                variable: '--p-gantt-critical-background',
+                description: 'Background of the critical task bars'
+            },
+            {
+                name: 'gantt.critical.borderColor',
+                token: 'gantt.critical.border.color',
+                variable: '--p-gantt-critical-border-color',
+                description: 'Border color of the critical task bars'
+            },
+            {
+                name: 'gantt.critical.progressBackground',
+                token: 'gantt.critical.progress.background',
+                variable: '--p-gantt-critical-progress-background',
+                description: 'Background of the progress of the critical task bars'
+            },
+            {
+                name: 'gantt.critical.color',
+                token: 'gantt.critical.color',
+                variable: '--p-gantt-critical-color',
+                description: 'Color of the critical dependencies and texts'
+            },
+            {
+                name: 'gantt.summary.height',
+                token: 'gantt.summary.height',
+                variable: '--p-gantt-summary-height',
+                description: 'Height of the bars of the summary tasks'
+            },
+            {
+                name: 'gantt.summary.background',
+                token: 'gantt.summary.background',
+                variable: '--p-gantt-summary-background',
+                description: 'Background of the bars of the summary tasks'
+            },
+            {
+                name: 'gantt.milestone.size',
+                token: 'gantt.milestone.size',
+                variable: '--p-gantt-milestone-size',
+                description: 'Size of the milestones'
+            },
+            {
+                name: 'gantt.milestone.background',
+                token: 'gantt.milestone.background',
+                variable: '--p-gantt-milestone-background',
+                description: 'Background of the milestones'
+            },
+            {
+                name: 'gantt.link.width',
+                token: 'gantt.link.width',
+                variable: '--p-gantt-link-width',
+                description: 'Width of the dependency arrows'
+            },
+            {
+                name: 'gantt.link.color',
+                token: 'gantt.link.color',
+                variable: '--p-gantt-link-color',
+                description: 'Color of the dependency arrows'
+            },
+            {
+                name: 'gantt.link.hoverColor',
+                token: 'gantt.link.hover.color',
+                variable: '--p-gantt-link-hover-color',
+                description: 'Color of the hovered dependency arrows'
+            },
+            {
+                name: 'gantt.link.selectedColor',
+                token: 'gantt.link.selected.color',
+                variable: '--p-gantt-link-selected-color',
+                description: 'Color of the selected dependency arrow'
+            },
+            {
+                name: 'gantt.today.width',
+                token: 'gantt.today.width',
+                variable: '--p-gantt-today-width',
+                description: 'Width of the today line'
+            },
+            {
+                name: 'gantt.today.color',
+                token: 'gantt.today.color',
+                variable: '--p-gantt-today-color',
+                description: 'Color of the today line'
+            },
+            {
+                name: 'gantt.tooltip.padding',
+                token: 'gantt.tooltip.padding',
+                variable: '--p-gantt-tooltip-padding',
+                description: 'Padding of the tooltip'
+            },
+            {
+                name: 'gantt.tooltip.borderRadius',
+                token: 'gantt.tooltip.border.radius',
+                variable: '--p-gantt-tooltip-border-radius',
+                description: 'Border radius of the tooltip'
+            },
+            {
+                name: 'gantt.tooltip.fontSize',
+                token: 'gantt.tooltip.font.size',
+                variable: '--p-gantt-tooltip-font-size',
+                description: 'Font size of the tooltip'
+            },
+            {
+                name: 'gantt.tooltip.background',
+                token: 'gantt.tooltip.background',
+                variable: '--p-gantt-tooltip-background',
+                description: 'Background of the tooltip'
+            },
+            {
+                name: 'gantt.tooltip.color',
+                token: 'gantt.tooltip.color',
+                variable: '--p-gantt-tooltip-color',
+                description: 'Text color of the tooltip'
+            },
+            {
+                name: 'gantt.statusBar.padding',
+                token: 'gantt.status.bar.padding',
+                variable: '--p-gantt-status-bar-padding',
+                description: 'Padding of the status bar'
+            },
+            {
+                name: 'gantt.statusBar.height',
+                token: 'gantt.status.bar.height',
+                variable: '--p-gantt-status-bar-height',
+                description: 'Height of the status bar'
+            },
+            {
+                name: 'gantt.statusBar.gap',
+                token: 'gantt.status.bar.gap',
+                variable: '--p-gantt-status-bar-gap',
+                description: 'Gap between the items of the status bar'
+            },
+            {
+                name: 'gantt.statusBar.fontSize',
+                token: 'gantt.status.bar.font.size',
+                variable: '--p-gantt-status-bar-font-size',
+                description: 'Font size of the status bar'
+            },
+            {
+                name: 'gantt.statusBar.background',
+                token: 'gantt.status.bar.background',
+                variable: '--p-gantt-status-bar-background',
+                description: 'Background of the status bar'
+            },
+            {
+                name: 'gantt.statusBar.borderColor',
+                token: 'gantt.status.bar.border.color',
+                variable: '--p-gantt-status-bar-border-color',
+                description: 'Border color of the status bar'
+            },
+            {
+                name: 'gantt.statusBar.color',
+                token: 'gantt.status.bar.color',
+                variable: '--p-gantt-status-bar-color',
+                description: 'Text color of the status bar'
+            },
+            {
+                name: 'gantt.statusBar.valueColor',
+                token: 'gantt.status.bar.value.color',
+                variable: '--p-gantt-status-bar-value-color',
+                description: 'Text color of the task name in the status bar'
             }
         ]
     },

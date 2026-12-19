@@ -174,6 +174,10 @@ export interface Translation {
      */
     formField?: TranslationSection;
     /**
+     * Texts of Gantt, by key of `GanttLabels`; missing keys fall back to English.
+     */
+    gantt?: TranslationSection;
+    /**
      * Texts of Gauge, by key of `GaugeLabels`; missing keys fall back to English.
      */
     gauge?: TranslationSection;

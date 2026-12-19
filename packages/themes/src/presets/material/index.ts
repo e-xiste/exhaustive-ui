@@ -48,6 +48,7 @@ import formbuilder from '@exhaustive-ui/themes/material/formbuilder';
 import formfield from '@exhaustive-ui/themes/material/formfield';
 import formrenderer from '@exhaustive-ui/themes/material/formrenderer';
 import galleria from '@exhaustive-ui/themes/material/galleria';
+import gantt from '@exhaustive-ui/themes/material/gantt';
 import gauge from '@exhaustive-ui/themes/material/gauge';
 import heatmap from '@exhaustive-ui/themes/material/heatmap';
 import iconfield from '@exhaustive-ui/themes/material/iconfield';
@@ -185,6 +186,7 @@ export default {
         formfield,
         formrenderer,
         galleria,
+        gantt,
         gauge,
         heatmap,
         iconfield,

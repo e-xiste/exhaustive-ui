@@ -48,6 +48,7 @@ import formbuilder from '@exhaustive-ui/themes/lara/formbuilder';
 import formfield from '@exhaustive-ui/themes/lara/formfield';
 import formrenderer from '@exhaustive-ui/themes/lara/formrenderer';
 import galleria from '@exhaustive-ui/themes/lara/galleria';
+import gantt from '@exhaustive-ui/themes/lara/gantt';
 import gauge from '@exhaustive-ui/themes/lara/gauge';
 import heatmap from '@exhaustive-ui/themes/lara/heatmap';
 import iconfield from '@exhaustive-ui/themes/lara/iconfield';
@@ -185,6 +186,7 @@ export default {
         formfield,
         formrenderer,
         galleria,
+        gantt,
         gauge,
         heatmap,
         iconfield,

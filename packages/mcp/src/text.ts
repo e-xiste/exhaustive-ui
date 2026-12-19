@@ -142,7 +142,7 @@ const SYNONYMS: Record<string, string[]> = {
     overlaypanel: ['popover'],
     page: ['paginator', 'pagination', 'pages'],
     pages: ['paginator', 'pagination'],
-    planner: ['scheduler'],
+    planner: ['scheduler', 'gantt'],
     paginate: ['paginator', 'pagination'],
     pagination: ['paginator', 'page'],
     paginator: ['pagination', 'page'],
@@ -193,7 +193,7 @@ const SYNONYMS: Record<string, string[]> = {
     handwriting: ['signaturepad'],
     passthrough: ['pt'],
     scan: ['qrcode'],
-    schedule: ['scheduler'],
+    schedule: ['scheduler', 'gantt'],
     select: ['selection', 'selected', 'dropdown'],
     selected: ['selection', 'select'],
     selection: ['select', 'selected'],
@@ -247,6 +247,9 @@ const SYNONYMS: Record<string, string[]> = {
     widgets: ['widget'],
     wysiwyg: ['richtexteditor', 'editor'],
     spreadsheet: ['xlsx', 'excel', 'sheet', 'formula', 'grid'],
+    gantt: ['project', 'planning', 'schedule', 'timeline', 'dependency', 'milestone', 'critical'],
+    milestone: ['gantt', 'timeline'],
+    project: ['gantt', 'kanban'],
     xlsx: ['excel', 'export', 'spreadsheet']
 };
 

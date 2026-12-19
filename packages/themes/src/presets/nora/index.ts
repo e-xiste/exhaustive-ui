@@ -48,6 +48,7 @@ import formbuilder from '@exhaustive-ui/themes/nora/formbuilder';
 import formfield from '@exhaustive-ui/themes/nora/formfield';
 import formrenderer from '@exhaustive-ui/themes/nora/formrenderer';
 import galleria from '@exhaustive-ui/themes/nora/galleria';
+import gantt from '@exhaustive-ui/themes/nora/gantt';
 import gauge from '@exhaustive-ui/themes/nora/gauge';
 import heatmap from '@exhaustive-ui/themes/nora/heatmap';
 import iconfield from '@exhaustive-ui/themes/nora/iconfield';
@@ -185,6 +186,7 @@ export default {
         formfield,
         formrenderer,
         galleria,
+        gantt,
         gauge,
         heatmap,
         iconfield,

@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'gantt',
+        name: 'Gantt',
+        route: '/gantt',
+        since: '22.23',
+        summary: 'A project planning chart with summary tasks, milestones, the four dependency types, automatic scheduling on a working calendar, the critical path, 10,000 virtualized tasks, undo, and PNG and Excel exports.'
+    },
+    {
         id: 'spreadsheet',
         name: 'Spreadsheet',
         route: '/spreadsheet',

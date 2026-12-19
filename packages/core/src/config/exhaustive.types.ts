@@ -44,6 +44,7 @@ import type { FormBuilderPassThrough } from '@exhaustive-ui/core/types/formbuild
 import type { FormFieldPassThrough } from '@exhaustive-ui/core/types/formfield';
 import type { FormRendererPassThrough } from '@exhaustive-ui/core/types/formrenderer';
 import type { GalleriaPassThrough } from '@exhaustive-ui/core/types/galleria';
+import type { GanttPassThrough } from '@exhaustive-ui/core/types/gantt';
 import type { GaugePassThrough } from '@exhaustive-ui/core/types/gauge';
 import type { HeatmapPassThrough } from '@exhaustive-ui/core/types/heatmap';
 import type { IconFieldPassThrough } from '@exhaustive-ui/core/types/iconfield';
@@ -191,6 +192,7 @@ export interface GlobalPassThrough {
     formField?: FormFieldPassThrough;
     formRenderer?: FormRendererPassThrough;
     galleria?: GalleriaPassThrough;
+    gantt?: GanttPassThrough;
     gauge?: GaugePassThrough;
     heatmap?: HeatmapPassThrough;
     iconField?: IconFieldPassThrough;
