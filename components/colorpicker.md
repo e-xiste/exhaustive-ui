@@ -300,7 +300,7 @@ ColorPicker groups a collection of contents in tabs.
 | disabled | boolean | false | When present, it specifies that the component should have disabled state style. |
 | name | string | undefined | When present, it specifies that the name of the input. |
 | inline | boolean | - | Whether to display as an overlay or not. |
-| format | "hex" \| "rgb" \| "hsb" | 'hex' | Format to use in value binding. |
+| format | "rgb" \| "hex" \| "hsb" | 'hex' | Format to use in value binding. |
 | tabindex | string | - | Index of the element in tabbing order. |
 | inputId | string | - | Identifier of the focus input to match a label defined for the dropdown. |
 | autoZIndex | boolean | true | Whether to automatically manage layering. |
