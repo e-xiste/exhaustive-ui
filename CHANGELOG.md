@@ -4,7 +4,9 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
-## Unreleased
+## 22.23.0 (2026-12-19)
+
+A new Gantt component: automatic scheduling on a working calendar, the critical path, a keyboard equivalent for every drag, 10,000 virtualized tasks, and PNG and Excel exports, with no dependency.
 
 ### Features
 

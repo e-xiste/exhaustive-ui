@@ -6,14 +6,14 @@ import { CalendarHeatmap, CalendarHeatmapDatum } from '@exhaustive-ui/core/calen
 import { DiffViewer } from '@exhaustive-ui/core/diffviewer';
 import { EmojiPicker, EmojiPickerLoader, EmojiPickerSelectEvent } from '@exhaustive-ui/core/emojipicker';
 import { createMemoryFileProvider, FileManagerModule } from '@exhaustive-ui/core/filemanager';
-import { FormRendererModule, FormRendererValue, FormSchema } from '@exhaustive-ui/core/formrenderer';
+import { GanttColumn, GanttDependency, GanttModule, GanttTask } from '@exhaustive-ui/core/gantt';
 import { MediaPlayer, MediaPlayerSource, MediaPlayerTrack } from '@exhaustive-ui/core/mediaplayer';
 import { SpreadsheetColumn, SpreadsheetData, SpreadsheetModule } from '@exhaustive-ui/core/spreadsheet';
 import { Treemap, TreemapNode } from '@exhaustive-ui/core/treemap';
 import { HomeCodeCard } from './codecard.component';
 import { NEW_COMPONENTS, NewComponent } from './newcomponents.data';
 
-type ShowcaseId = 'spreadsheet' | 'diffviewer' | 'mediaplayer' | 'emojipicker' | 'treemap' | 'calendarheatmap' | 'animatednumber' | 'filemanager' | 'formrenderer';
+type ShowcaseId = 'gantt' | 'spreadsheet' | 'diffviewer' | 'mediaplayer' | 'emojipicker' | 'treemap' | 'calendarheatmap' | 'animatednumber' | 'filemanager';
 
 interface Snippet {
     fileName: string;
@@ -42,6 +42,40 @@ const component = (id: string): NewComponent => {
 
 /** The tabs of the showcase, with the snippets of their right column: written against the real inputs and outputs. */
 const TABS: ShowcaseTab[] = [
+    {
+        id: 'gantt',
+        component: component('gantt'),
+        description:
+            'A project plan with summary tasks, milestones and the four dependency types: drag a bar and its successors move along a working calendar, the critical path shows what sets the end date. Every drag has a keyboard equivalent; undo, PNG and Excel exports, with no dependency.',
+        snippets: [
+            {
+                fileName: 'plan.component.html',
+                language: 'html',
+                code: `<p-gantt
+  [(tasks)]="tasks"
+  [dependencies]="links"
+  [calendar]="{ holidays }"
+  [showCriticalPath]="true"
+  (taskChange)="save($event.task)"
+/>`
+            },
+            {
+                fileName: 'plan.component.ts',
+                language: 'ts',
+                code: `// Successors are placed by the scheduler.
+const start = new Date(2027, 0, 4);
+tasks = signal<GanttTask[]>([
+  { id: 'design', name: 'Design', start, duration: 6 },
+  { id: 'build', name: 'Build', start, duration: 10 },
+  { id: 'launch', name: 'Launch', start, type: 'milestone' }
+]);
+links: GanttDependency[] = [
+  { id: 1, from: 'design', to: 'build' },
+  { id: 2, from: 'build', to: 'launch', lag: 1 }
+];`
+            }
+        ]
+    },
     {
         id: 'spreadsheet',
         component: component('spreadsheet'),
@@ -254,33 +288,6 @@ provider: FileManagerProvider = {
 };`
             }
         ]
-    },
-    {
-        id: 'formrenderer',
-        component: component('formrenderer'),
-        description: 'Forms described in plain JSON and rendered with the controls of the library: validation, conditions, sections, steps and repeatable groups. Build the schema in code or with FormBuilder.',
-        snippets: [
-            {
-                fileName: 'signup.component.html',
-                language: 'html',
-                code: `<p-form-renderer
-  [schema]="schema"
-  [(value)]="value"
-  (onSubmit)="save($event.value)"
-/>`
-            },
-            {
-                fileName: 'signup.component.ts',
-                language: 'ts',
-                code: `schema: FormSchema = {
-  version: 1,
-  fields: [
-    { key: 'email', type: 'email', label: 'Email', required: true },
-    { key: 'plan', type: 'select', options: ['Free', 'Team'] }
-  ]
-};`
-            }
-        ]
     }
 ];
 
@@ -288,7 +295,7 @@ provider: FileManagerProvider = {
 @Component({
     selector: 'showcase-section',
     standalone: true,
-    imports: [RouterModule, AnimatedNumber, Button, CalendarHeatmap, DiffViewer, EmojiPicker, FileManagerModule, FormRendererModule, MediaPlayer, SpreadsheetModule, Treemap, HomeCodeCard],
+    imports: [RouterModule, AnimatedNumber, Button, CalendarHeatmap, DiffViewer, EmojiPicker, FileManagerModule, GanttModule, MediaPlayer, SpreadsheetModule, Treemap, HomeCodeCard],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <section class="home-section home-showcase" aria-labelledby="showcase-title">
@@ -328,6 +335,21 @@ provider: FileManagerProvider = {
                             @defer (on viewport) {
                                 <div class="home-showcase-demo">
                                     @switch (tab.id) {
+                                        @case ('gantt') {
+                                            <p-gantt
+                                                [(tasks)]="plan"
+                                                [dependencies]="planLinks"
+                                                [columns]="planColumns"
+                                                [listWidth]="190"
+                                                [showToolbar]="false"
+                                                [showStatusBar]="false"
+                                                [showCriticalPath]="true"
+                                                scrollHeight="100%"
+                                                size="small"
+                                                locale="en-US"
+                                                ariaLabel="Website relaunch plan"
+                                            />
+                                        }
                                         @case ('spreadsheet') {
                                             <p-spreadsheet [(data)]="sheet" [columns]="sheetColumns" [rowCount]="6" [colCount]="5" [showToolbar]="false" locale="en-US" size="small" fileName="budget-2027" ariaLabel="Marketing budget" />
                                         }
@@ -395,12 +417,6 @@ provider: FileManagerProvider = {
                                         @case ('filemanager') {
                                             <p-file-manager class="block h-full" style="height: 100%" [provider]="files" [(path)]="filePath" ariaLabel="Release files" />
                                         }
-                                        @case ('formrenderer') {
-                                            <p-form-renderer [schema]="formSchema" [(value)]="formValue" [headingLevel]="4" (onSubmit)="formSent.set(true)" />
-                                            @if (formSent()) {
-                                                <p class="home-showcase-status" aria-live="polite">Sent: {{ formValue.email }}</p>
-                                            }
-                                        }
                                     }
                                 </div>
                             } @placeholder {
@@ -426,7 +442,35 @@ export class ShowcaseSection {
 
     readonly total = NEW_COMPONENTS.length;
 
-    readonly active = signal<ShowcaseId>('spreadsheet');
+    readonly active = signal<ShowcaseId>('gantt');
+
+    readonly plan = signal<GanttTask[]>([
+        { id: 'discovery', name: 'Discovery', start: planDay(0) },
+        { id: 'interviews', name: 'Interviews', parent: 'discovery', start: planDay(0), duration: 4, progress: 100 },
+        { id: 'brief', name: 'Brief approved', parent: 'discovery', start: planDay(0), type: 'milestone' },
+        { id: 'design', name: 'Design', start: planDay(0) },
+        { id: 'wireframes', name: 'Wireframes', parent: 'design', start: planDay(0), duration: 5, progress: 60 },
+        { id: 'visual', name: 'Visual design', parent: 'design', start: planDay(0), duration: 6, progress: 10 },
+        { id: 'build', name: 'Build', start: planDay(0) },
+        { id: 'frontend', name: 'Front-end', parent: 'build', start: planDay(0), duration: 8 },
+        { id: 'content', name: 'Content', parent: 'build', start: planDay(0), duration: 5 },
+        { id: 'launch', name: 'Launch', start: planDay(0), type: 'milestone' }
+    ]);
+
+    readonly planColumns: GanttColumn[] = [
+        { field: 'name', header: 'Task', width: 130 },
+        { field: 'duration', header: 'Days', width: 52 }
+    ];
+
+    readonly planLinks: GanttDependency[] = [
+        { id: 1, from: 'interviews', to: 'brief' },
+        { id: 2, from: 'brief', to: 'wireframes' },
+        { id: 3, from: 'wireframes', to: 'visual' },
+        { id: 4, from: 'visual', to: 'frontend' },
+        { id: 5, from: 'brief', to: 'content' },
+        { id: 6, from: 'frontend', to: 'launch' },
+        { id: 7, from: 'content', to: 'launch' }
+    ];
 
     readonly sheetColumns: SpreadsheetColumn[] = [
         { header: 'Channel', width: 112 },
@@ -465,23 +509,6 @@ export class ShowcaseSection {
         { name: 'roadmap.xlsx', size: 42_800, modified: '2026-11-28' },
         { name: 'readme.md', content: '# ExhaustiveUI', modified: '2026-12-01' }
     ]);
-
-    readonly formSchema: FormSchema = {
-        version: 1,
-        columns: 2,
-        fields: [
-            { key: 'name', type: 'text', label: 'Name', required: true },
-            { key: 'email', type: 'email', label: 'Email', required: true },
-            { key: 'plan', type: 'select', label: 'Plan', options: ['Free', 'Team', 'Enterprise'], required: true },
-            { key: 'seats', type: 'number', label: 'Seats', minimum: 1, visibleWhen: { logic: 'and', filters: [{ field: 'plan', operator: 'notEquals', value: 'Free' }] } },
-            { key: 'newsletter', type: 'toggle', label: 'Release notes by email', colSpan: 2 }
-        ],
-        submitLabel: 'Sign up'
-    };
-
-    formValue: FormRendererValue = { plan: 'Team', seats: 5 };
-
-    readonly formSent = signal(false);
 
     readonly diffBefore = `import { load } from './api';
 
@@ -631,4 +658,10 @@ function summarize(days: CalendarHeatmapDatum[]): { label: string; value: string
         { label: 'Active days', value: format.format(days.filter((day) => day.value).length) },
         { label: 'Longest streak', value: `${longest} days` }
     ];
+}
+
+/** A day counted from the Monday of last week, so that the plan of the Gantt tab is always around today. */
+function planDay(offset: number): Date {
+    const today = new Date();
+    return new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7) - 7 + offset);
 }
