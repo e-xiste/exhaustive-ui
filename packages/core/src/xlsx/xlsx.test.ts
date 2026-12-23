@@ -684,6 +684,14 @@ describe('formulas, frozen panes and reading', () => {
         expect(none.get('xl/worksheets/sheet1.xml')!.text).not.toContain('mergeCells');
     });
 
+    it('normalizes merged ranges: reversed corners, single cells, out of the sheet and overlaps', async () => {
+        const merges = ['C3:A1', 'B2:B2', 'XFE1:XFF1', 'A1048576:B1048577', 'B2:D2', 'E5:F6', 'F6:G7', 'XFC1:XFD1'];
+        const entries = await unzip(createXlsxSync({ sheets: [{ rows: [['x']], merges }] }));
+        const sheet = entries.get('xl/worksheets/sheet1.xml')!.text;
+        // C3:A1 is written A1:C3; B2:D2 overlaps it; F6:G7 overlaps E5:F6; the others are one cell or past XFD / row 1,048,576
+        expect(sheet).toContain('<mergeCells count="3"><mergeCell ref="A1:C3"/><mergeCell ref="E5:F6"/><mergeCell ref="XFC1:XFD1"/></mergeCells>');
+    });
+
     it('reads back what it writes: values, formulas, formats, bold, panes and widths', async () => {
         const blob = await createXlsx({
             sheets: [

@@ -123,7 +123,8 @@ export interface XlsxSheet {
      */
     frozenColumns?: number;
     /**
-     * Ranges of merged cells, such as `A1:C1`, counted from the first row of the sheet (the header row included).
+     * Ranges of merged cells, such as `A1:C1`, counted from the first row of the sheet (the header row included). The corners may come in any
+     * order; a range of one cell, outside the sheet, or that overlaps a range given before it is left out.
      */
     merges?: string[];
 }
@@ -532,12 +533,38 @@ function writeFormula(ref: string, cell: XlsxCell, numFmt: string | undefined, b
     return { xml, length };
 }
 
-const MERGE_RANGE = /^\$?[A-Z]{1,3}\$?[1-9]\d{0,6}:\$?[A-Z]{1,3}\$?[1-9]\d{0,6}$/;
+const MERGE_RANGE = /^\$?([A-Z]{1,3})\$?([1-9]\d{0,6}):\$?([A-Z]{1,3})\$?([1-9]\d{0,6})$/;
+/** Last column (XFD) and last row of a sheet. */
+const MAX_COLUMN = 16_384;
+const MAX_ROW = 1_048_576;
 
-/** The merged cells of a sheet, without the ranges that are not `A1:B2` references. */
+function columnNumber(name: string): number {
+    let n = 0;
+    for (const char of name) n = n * 26 + (char.charCodeAt(0) - 64);
+    return n;
+}
+
+/**
+ * The `<mergeCells>` of a sheet. Each range is read with its corners in any order and written top left first; ranges of a single cell, outside the
+ * sheet or that are not ranges are dropped, and so is a range that overlaps one given before it (Excel refuses such a file).
+ */
 function mergeCells(merges: string[] | undefined): string {
-    const ranges = (merges ?? []).map((range) => String(range).trim().toUpperCase().replace(/\$/g, '')).filter((range) => MERGE_RANGE.test(range));
-    return ranges.length ? `<mergeCells count="${ranges.length}">${ranges.map((range) => `<mergeCell ref="${range}"/>`).join('')}</mergeCells>` : '';
+    const kept: { top: number; left: number; bottom: number; right: number }[] = [];
+    for (const raw of merges ?? []) {
+        const match = MERGE_RANGE.exec(String(raw).trim().toUpperCase());
+        if (!match) continue;
+        const c1 = columnNumber(match[1]);
+        const r1 = +match[2];
+        const c2 = columnNumber(match[3]);
+        const r2 = +match[4];
+        const range = { top: Math.min(r1, r2), left: Math.min(c1, c2), bottom: Math.max(r1, r2), right: Math.max(c1, c2) };
+        if (range.right > MAX_COLUMN || range.bottom > MAX_ROW) continue;
+        if (range.top === range.bottom && range.left === range.right) continue;
+        if (kept.some((k) => range.left <= k.right && range.right >= k.left && range.top <= k.bottom && range.bottom >= k.top)) continue;
+        kept.push(range);
+    }
+    const refs = kept.map((k) => `${columnName(k.left - 1)}${k.top}:${columnName(k.right - 1)}${k.bottom}`);
+    return refs.length ? `<mergeCells count="${refs.length}">${refs.map((ref) => `<mergeCell ref="${ref}"/>`).join('')}</mergeCells>` : '';
 }
 
 interface WrittenSheet {
