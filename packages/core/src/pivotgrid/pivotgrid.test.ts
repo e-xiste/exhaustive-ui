@@ -7,6 +7,7 @@ import Aura from '@exhaustive-ui/themes/aura';
 import Lara from '@exhaustive-ui/themes/lara';
 import Material from '@exhaustive-ui/themes/material';
 import Nora from '@exhaustive-ui/themes/nora';
+import { computePivot } from './engine/compute';
 import { PivotGrid, PIVOTGRID_DEFAULT_LABELS } from './pivotgrid';
 
 const flush = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -349,7 +350,10 @@ describe('PivotGrid', () => {
             expect(rows).toBeLessThan(40);
             expect(cells).toBeLessThan(40 * 16);
             expect(elapsed).toBeLessThan(1500);
-            console.info(`[pivotgrid] first render 10k x 50: ${elapsed.toFixed(1)}ms (includes aggregation), ${rows} rows, ${cells} cells in the DOM`);
+            const t0 = performance.now();
+            computePivot(data, [], layout);
+            const aggregation = performance.now() - t0;
+            console.info(`[pivotgrid] first render 10k x 50: ${elapsed.toFixed(1)}ms in all, of which ${aggregation.toFixed(1)}ms of aggregation, ${rows} rows, ${cells} cells in the DOM`);
 
             const viewport = grid() as HTMLElement;
             viewport.scrollTop = 36 * 5000;

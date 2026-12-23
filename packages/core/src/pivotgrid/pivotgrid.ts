@@ -340,7 +340,7 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                 @if (toolbarStartTemplate()) {
                     <ng-container *ngTemplateOutlet="toolbarStartTemplate()!" />
                 }
-                <button type="button" [class]="cx('toolbarButton')" [attr.aria-pressed]="fieldPanelOn()" [attr.aria-controls]="fieldPanelId" [disabled]="disabled()" (click)="toggleFieldPanel()" [pBind]="ptm('toolbarButton')">
+                <button type="button" [class]="cx('toolbarButton')" [attr.aria-pressed]="fieldPanelOn()" [attr.aria-controls]="fieldPanelOn() ? fieldPanelId : null" [disabled]="disabled()" (click)="toggleFieldPanel()" [pBind]="ptm('toolbarButton')">
                     <svg
                         [class]="cx('toolbarIcon', { flip: true })"
                         viewBox="0 0 24 24"
@@ -406,7 +406,7 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
         }
         <div [class]="cx('body')" [pBind]="ptm('body')">
             @if (fieldPanelOn()) {
-                <div [class]="cx('fieldPanel')" [attr.id]="fieldPanelId" role="region" [attr.aria-label]="texts().fieldPanel" [attr.aria-describedby]="dragHintId" [pBind]="ptm('fieldPanel')">
+                <div [class]="cx('fieldPanel')" [attr.id]="fieldPanelId" role="region" [attr.aria-label]="fieldPanelLabel()" [attr.aria-describedby]="dragHintId" [pBind]="ptm('fieldPanel')">
                     <span [attr.id]="dragHintId" hidden>{{ texts().dragHint }}</span>
                     <div>
                         <p [class]="cx('zoneTitle')" [attr.id]="zoneIds.available" [pBind]="ptm('zoneTitle')">{{ texts().availableFields }}</p>
@@ -459,7 +459,7 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                                     </button>
                                 </div>
                             } @empty {
-                                <div [class]="cx('zoneEmpty')">{{ texts().allFieldsUsed }}</div>
+                                <div [class]="cx('zoneEmpty')" role="listitem">{{ texts().allFieldsUsed }}</div>
                             }
                         </div>
                     </div>
@@ -537,7 +537,7 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                                     <div [class]="cx('dropIndicator')" aria-hidden="true"></div>
                                 }
                                 @if (!zoneChips()[zone].length) {
-                                    <div [class]="cx('zoneEmpty')">{{ texts().dropHere }}</div>
+                                    <div [class]="cx('zoneEmpty')" role="listitem">{{ texts().dropHere }}</div>
                                 }
                             </div>
                         </div>
@@ -608,7 +608,7 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                                 <div [class]="cx('dropIndicator')" aria-hidden="true"></div>
                             }
                             @if (!zoneChips().values.length) {
-                                <div [class]="cx('zoneEmpty')">{{ texts().dropHere }}</div>
+                                <div [class]="cx('zoneEmpty')" role="listitem">{{ texts().dropHere }}</div>
                             }
                         </div>
                     </div>
@@ -629,10 +629,6 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                 [attr.aria-multiselectable]="true"
                 [attr.aria-readonly]="true"
                 [attr.aria-disabled]="disabled() || null"
-                [attr.aria-activedescendant]="disabled() ? null : activeDescendant()"
-                (scroll)="onScroll()"
-                (focus)="onViewportFocus()"
-                (keydown)="onKeydown($event)"
                 (click)="onGridClick($event)"
                 (dblclick)="onGridDoubleClick($event)"
                 (contextmenu)="onContextMenu($event)"
@@ -649,7 +645,6 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                                         [attr.id]="cornerId"
                                         aria-colindex="1"
                                         [attr.aria-rowspan]="headerRows() > 1 ? headerRows() : null"
-                                        [attr.data-p-active]="activeDescendant() === cornerId || null"
                                         [style.width.px]="rowHeaderWidthPx()"
                                         [style.height.px]="headerHeight()"
                                         data-p-corner="true"
@@ -671,7 +666,6 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                                             [attr.aria-rowspan]="h.cell.rowSpan > 1 ? h.cell.rowSpan : null"
                                             [attr.aria-sort]="h.sort"
                                             [attr.aria-expanded]="h.cell.collapsible ? h.cell.expanded : null"
-                                            [attr.data-p-active]="activeDescendant() === h.id || null"
                                             [attr.data-p-header-row]="h.cell.row"
                                             [attr.data-p-header-col]="h.cell.column"
                                             [style.inset-inline-start.px]="h.x"
@@ -719,16 +713,7 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                                 [style.width.px]="totalWidth()"
                                 [pBind]="rowPt()"
                             >
-                                <div
-                                    [class]="row.headerClass"
-                                    role="rowheader"
-                                    [attr.id]="row.headerId"
-                                    aria-colindex="1"
-                                    [attr.data-p-active]="activeDescendant() === row.headerId || null"
-                                    [attr.data-p-col]="-1"
-                                    [style.width.px]="rowHeaderWidthPx()"
-                                    [pBind]="rowHeaderPt()"
-                                >
+                                <div [class]="row.headerClass" role="rowheader" [attr.id]="row.headerId" aria-colindex="1" [attr.data-p-col]="-1" [style.width.px]="rowHeaderWidthPx()" [pBind]="rowHeaderPt()">
                                     <span style="flex: none" [style.width.px]="row.indent" aria-hidden="true"></span>
                                     @if (row.group) {
                                         <span [class]="row.expanded ? cls().toggler : cls().togglerCollapsed" aria-hidden="true" data-p-toggler="true" [pBind]="togglerPt()">
@@ -752,7 +737,6 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                                             [attr.aria-colindex]="cell.column + 2"
                                             [attr.aria-label]="cell.label"
                                             [attr.aria-selected]="cell.selected || null"
-                                            [attr.data-p-active]="activeDescendant() === cell.id || null"
                                             [attr.data-p-selected]="cell.selected || null"
                                             [attr.data-p-col]="cell.column"
                                             [style.inset-inline-start.px]="cell.column * columnWidthPx()"
@@ -1196,6 +1180,10 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
 
     private pendingScroll = false;
 
+    private activeElement: Element | null = null;
+
+    private viewportListeners: (() => void)[] = [];
+
     constructor() {
         super();
         this.bindHostAttrs(this.bindDirectiveInstance, () => this.ptms(['host', 'root']));
@@ -1234,12 +1222,31 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
                 });
             }
         });
+
+        // The focused cell is marked on the DOM rather than in the template, so that moving the focus does not check every cell again; it runs
+        // again after the rows and the columns in view change.
+        afterRenderEffect({
+            write: () => {
+                const id = this.disabled() ? null : this.activeDescendant();
+                this.rowsView();
+                this.headerView();
+                untracked(() => this.markActive(id));
+            }
+        });
     }
 
     onAfterViewInit() {
         if (!isPlatformBrowser(this.platformId)) return;
         const viewport = this.viewportRef()?.nativeElement;
         if (!viewport) return;
+        // Listened outside of the template, so that a key or a scroll only checks what its signals change, not every cell
+        const listen = (type: string, listener: (event: any) => void, options?: AddEventListenerOptions) => {
+            viewport.addEventListener(type, listener, options);
+            this.viewportListeners.push(() => viewport.removeEventListener(type, listener, options));
+        };
+        listen('keydown', (event: KeyboardEvent) => this.onKeydown(event));
+        listen('scroll', () => this.onScroll(), { passive: true });
+        listen('focus', () => this.onViewportFocus());
         this.measure();
         if (typeof ResizeObserver !== 'undefined') {
             this.resizeObserver = new ResizeObserver(() => this.measure());
@@ -1249,6 +1256,7 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
 
     onDestroy() {
         this.destroyed = true;
+        for (const remove of this.viewportListeners) remove();
         this.resizeObserver?.disconnect();
         this.removeDragListeners?.();
         clearTimeout(this.announceTimer);
@@ -1721,6 +1729,9 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
         const text = value === null ? this.emptyCellText() : this.formatters()[cell.column.valueIndex](value);
         return `${this.rowLabel(cell.node)}, ${this.columnLabels()[cell.index]}: ${records}${text ? `, ${text}` : ''}`;
     });
+
+    /** Name of the field panel, with the name of the grid so that several pivot tables of a page have distinct regions. */
+    readonly fieldPanelLabel = computed(() => (this.ariaLabel() ? `${this.texts().fieldPanel}, ${this.ariaLabel()}` : this.texts().fieldPanel));
 
     readonly valueSummary = computed(() => this.valueHeaders().join(', '));
 
@@ -2801,6 +2812,18 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
                 else if (!focus.header && focus.column < 0) this.toggleRow(focus.node);
                 return;
         }
+    }
+
+    /** Points `aria-activedescendant` to the focused cell and marks it with `data-p-active`. */
+    private markActive(id: string | null): void {
+        const viewport = this.viewportRef()?.nativeElement;
+        if (!viewport) return;
+        const element = id ? this.document.getElementById(id) : null;
+        if (this.activeElement && this.activeElement !== element) this.activeElement.removeAttribute('data-p-active');
+        if (element) element.setAttribute('data-p-active', 'true');
+        this.activeElement = element;
+        if (element) viewport.setAttribute('aria-activedescendant', element.id);
+        else viewport.removeAttribute('aria-activedescendant');
     }
 
     onViewportFocus(): void {

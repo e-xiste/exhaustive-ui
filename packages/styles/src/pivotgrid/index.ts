@@ -21,9 +21,7 @@ export const style = /*css*/ `
         font-size: dt('pivotgrid.lg.font.size');
     }
 
-    .p-pivotgrid-disabled > .p-pivotgrid-toolbar,
-    .p-pivotgrid-disabled > .p-pivotgrid-body,
-    .p-pivotgrid-disabled > .p-pivotgrid-status-bar {
+    .p-pivotgrid-disabled > .p-pivotgrid-body {
         opacity: dt('pivotgrid.disabled.opacity');
     }
 
@@ -306,7 +304,7 @@ export const style = /*css*/ `
         box-shadow: inset 0 0 0 dt('pivotgrid.focus.width') dt('pivotgrid.focus.color');
     }
 
-    .p-pivotgrid-viewport:focus-visible:has([data-p-active]) {
+    .p-pivotgrid-viewport[aria-activedescendant]:focus-visible {
         box-shadow: none;
     }
 

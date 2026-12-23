@@ -9,6 +9,7 @@ export const PIVOT_EMPTY_KEY = '\u0000';
 /**
  * Parts of a calendar day.
  * @group Interface
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export interface PivotDayParts {
     year: number;
@@ -19,6 +20,7 @@ export interface PivotDayParts {
 /**
  * A level of an axis: a field placed in the rows or the columns, with its type and its grouping resolved.
  * @group Interface
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export interface PivotLevel {
     /** Key of the level: the name of the field, followed by `:` and the grouping for a date field (`orderDate:quarter`). */
@@ -37,12 +39,18 @@ export interface PivotLevel {
 
 const DATE_GROUPS: PivotDateGroup[] = ['year', 'quarter', 'month', 'week', 'day'];
 
-/** Whether a text is one of the date groups. */
+/**
+ * Whether a text is one of the date groups.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
+ */
 export function isPivotDateGroup(value: unknown): value is PivotDateGroup {
     return typeof value === 'string' && (DATE_GROUPS as string[]).includes(value);
 }
 
-/** Type of a field read from its first value that is not empty, among the first 64 records. */
+/**
+ * Type of a field read from its first value that is not empty, among the first 64 records.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
+ */
 export function inferFieldType(data: readonly any[], field: string): PivotFieldType {
     const n = Math.min(data.length, 64);
     for (let i = 0; i < n; i++) {
@@ -61,6 +69,7 @@ export function inferFieldType(data: readonly any[], field: string): PivotFieldT
  * @param axisField - The field placed in the rows or columns, or its name.
  * @param fields - The fields of the pivot.
  * @param data - The records, to infer the type of a field that does not give it.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export function resolvePivotLevel(axisField: PivotAxisField | string, fields: readonly PivotField[] | undefined, data: readonly any[]): PivotLevel {
     const spec: PivotAxisField = typeof axisField === 'string' ? { field: axisField } : axisField;
@@ -73,7 +82,10 @@ export function resolvePivotLevel(axisField: PivotAxisField | string, fields: re
     return { key: spec.field, field: spec.field, type, definition, header: spec.header };
 }
 
-/** Parts of a day read with the clock of the device: `Date` objects and timestamps in local time, ISO dates as written. */
+/**
+ * Parts of a day read with the clock of the device: `Date` objects and timestamps in local time, ISO dates as written.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
+ */
 export function defaultDayParts(value: unknown): PivotDayParts | null {
     if (value === null || value === undefined || value === '') return null;
     if (typeof value === 'string') {
@@ -85,7 +97,10 @@ export function defaultDayParts(value: unknown): PivotDayParts | null {
     return { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() };
 }
 
-/** Days since 1970-01-01 of a calendar day, without time zones. */
+/**
+ * Days since 1970-01-01 of a calendar day, without time zones.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
+ */
 export function pivotDayNumber(year: number, month: number, day: number): number {
     return Math.floor(Date.UTC(year, month - 1, day) / 86_400_000);
 }
@@ -98,6 +113,7 @@ function partsOfDay(dayNumber: number): PivotDayParts {
 /**
  * Week of a day: ISO 8601 weeks when the week starts on Monday, otherwise the week that holds the 1st of January is the first week of the year.
  * @param firstDayOfWeek - First day of the week, 0 for Sunday.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export function pivotWeek(year: number, month: number, day: number, firstDayOfWeek: number): { year: number; week: number } {
     const n = pivotDayNumber(year, month, day);
@@ -118,7 +134,10 @@ export function pivotWeek(year: number, month: number, day: number, firstDayOfWe
 
 const pad = (value: number, length = 2) => String(value).padStart(length, '0');
 
-/** The date member of a day in a group, with its key and its rank in the natural order. */
+/**
+ * The date member of a day in a group, with its key and its rank in the natural order.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
+ */
 export function pivotDateMember(parts: PivotDayParts, group: PivotDateGroup, firstDayOfWeek: number): { key: string; rank: number; member: PivotDateMember } {
     const { year, month, day } = parts;
     switch (group) {
@@ -139,7 +158,10 @@ export function pivotDateMember(parts: PivotDayParts, group: PivotDateGroup, fir
     }
 }
 
-/** Escapes a member key for a path: `%` and `/`. */
+/**
+ * Escapes a member key for a path: `%` and `/`.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
+ */
 export function escapePivotKey(key: string): string {
     return key.indexOf('%') < 0 && key.indexOf('/') < 0 ? key : key.replace(/%/g, '%25').replace(/\//g, '%2F');
 }
@@ -158,7 +180,10 @@ export function parsePivotPathKey(key: string): string[] {
     return key.split('/').map((part) => (part.indexOf('%') < 0 ? part : part.replace(/%2F/gi, '/').replace(/%25/g, '%')));
 }
 
-/** Key of a value as a member of a level that is not a date: text of the value, or the empty key. */
+/**
+ * Key of a value as a member of a level that is not a date: text of the value, or the empty key.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
+ */
 export function plainMemberKey(value: unknown): string {
     if (value === null || value === undefined) return PIVOT_EMPTY_KEY;
     switch (typeof value) {
@@ -174,7 +199,10 @@ export function plainMemberKey(value: unknown): string {
     }
 }
 
-/** Reads the member of a level in the records: its key, and the value and rank of a key. */
+/**
+ * Reads the member of a level in the records: its key, and the value and rank of a key.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
+ */
 export interface PivotKeyReader {
     /** Key of the member of a record. */
     read(record: any): string;
@@ -189,6 +217,7 @@ export interface PivotKeyReader {
  * @param level - The level.
  * @param dayParts - Reads the day of a date value.
  * @param firstDayOfWeek - First day of the week of the weeks, 0 for Sunday.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export function createKeyReader(level: PivotLevel, dayParts: (value: unknown) => PivotDayParts | null, firstDayOfWeek: number): PivotKeyReader {
     const field = level.field;

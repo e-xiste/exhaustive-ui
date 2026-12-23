@@ -4,6 +4,7 @@ import { PIVOT_EMPTY_KEY, type PivotLevel } from './members';
 /**
  * Order of an axis.
  * @group Interface
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export interface PivotAxisSort {
     /** Locale of the order of the texts. */
@@ -65,6 +66,7 @@ function naturalCompare(axis: PivotAxis, level: PivotLevel, locale: string | und
  * @param axis - The axis.
  * @param sort - The order.
  * @group Method
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export function sortPivotAxis(axis: PivotAxis, sort: PivotAxisSort = {}): PivotAxis {
     const childList = axis.childList.slice();
@@ -114,6 +116,7 @@ export function sortPivotAxis(axis: PivotAxis, sort: PivotAxisSort = {}): PivotA
 /**
  * The rows on the screen: the nodes in depth-first order without the children of the collapsed groups, then the grand total.
  * @group Interface
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export interface PivotVisibleRows {
     /** Node of each row. */
@@ -130,6 +133,7 @@ export interface PivotVisibleRows {
  * @param collapsed - Nodes of the collapsed groups.
  * @param grandTotal - Whether the grand total row ends the list. It is the only row when there is no row field.
  * @group Method
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export function pivotVisibleRows(axis: PivotAxis, collapsed: ReadonlySet<number>, grandTotal: boolean): PivotVisibleRows {
     const rows = new Int32Array(axis.size);
@@ -155,6 +159,7 @@ export function pivotVisibleRows(axis: PivotAxis, collapsed: ReadonlySet<number>
 /**
  * A column of the grid: a column node and a value.
  * @group Interface
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export interface PivotColumn {
     /** Column node, 0 for the grand total. */
@@ -170,6 +175,7 @@ export interface PivotColumn {
 /**
  * A cell of the column header.
  * @group Interface
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export interface PivotHeaderCell {
     /** Header row, from 0. */
@@ -197,6 +203,7 @@ export interface PivotHeaderCell {
 /**
  * The columns and the column header of a pivot.
  * @group Interface
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export interface PivotColumnLayout {
     columns: PivotColumn[];
@@ -212,6 +219,7 @@ export interface PivotColumnLayout {
  * @param axis - The columns of the pivot, ordered.
  * @param options - The collapsed groups, the number of values, and the totals to show.
  * @group Method
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export function pivotColumnLayout(axis: PivotAxis, options: { collapsed?: ReadonlySet<number>; valueCount: number; subtotals?: boolean; grandTotal?: boolean }): PivotColumnLayout {
     const collapsed = options.collapsed ?? new Set<number>();
@@ -328,6 +336,7 @@ export function pivotNodeOf(axis: PivotAxis, path: readonly string[]): number {
 /**
  * The largest and the smallest value shown in the cells of the last level of rows and columns, for a heat map; `rowNodes` null reads every row node.
  * @group Method
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export function pivotLeafRange(result: PivotResult, rowNodes: ArrayLike<number> | null, columns: readonly PivotColumn[], shown: (row: number, column: number, valueIndex: number) => number | null): Map<number, { min: number; max: number }> {
     const out = new Map<number, { min: number; max: number }>();

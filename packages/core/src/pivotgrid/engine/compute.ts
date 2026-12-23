@@ -306,7 +306,10 @@ function freezeAxis(builder: AxisBuilder, levels: PivotLevel[], readers: PivotKe
     return axis;
 }
 
-/** Positions among siblings and the depth-first numbering, after the children are ordered. No recursion. */
+/**
+ * Positions among siblings and the depth-first numbering, after the children are ordered. No recursion.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
+ */
 export function numberAxis(axis: PivotAxis): void {
     const { childStart, childList, posinset, setsize, enter, exit } = axis;
     posinset[0] = 1;
@@ -477,7 +480,10 @@ function applyFilters<T>(
     return keep;
 }
 
-/** The fields of the rows and the columns as levels. */
+/**
+ * The fields of the rows and the columns as levels.
+ * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
+ */
 export function resolvePivotLevels(axis: readonly (PivotAxisField | string)[] | undefined, fields: readonly PivotField[] | undefined, data: readonly any[]): PivotLevel[] {
     return (axis ?? []).filter((item) => !!item && (typeof item === 'string' || !!item.field)).map((item) => resolvePivotLevel(item, fields, data));
 }
