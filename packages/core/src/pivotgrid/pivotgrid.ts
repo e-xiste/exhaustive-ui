@@ -58,8 +58,8 @@ import { isRtl, logicalArrowKey } from '@exhaustive-ui/core/utils';
 import { columnName, downloadXlsx, type XlsxCell, type XlsxSheet } from '@exhaustive-ui/core/xlsx';
 import { uuid } from '@exhaustive-ui/utils';
 import { computePivot, pivotShownValue, type PivotAxis, type PivotResult } from './engine/compute';
-import { createKeyReader, inferFieldType, isPivotDateGroup, PIVOT_EMPTY_KEY, type PivotLevel, resolvePivotLevel } from './engine/members';
-import { pivotColumnLayout, pivotLeafRange, pivotNodeOf, pivotPath, pivotPathLabels, pivotVisibleRows, sortPivotAxis, type PivotColumn, type PivotHeaderCell } from './engine/view';
+import { createKeyReader, inferFieldType, isPivotDateGroup, PIVOT_EMPTY_KEY, pivotFilterMemberKey, type PivotLevel, resolvePivotLevel } from './engine/members';
+import { compareNumbers, pivotColumnLayout, pivotLeafRange, pivotNodeOf, pivotPath, pivotPathLabels, pivotVisibleRows, sortPivotAxis, type PivotColumn, type PivotHeaderCell } from './engine/view';
 import { PivotGridStyle } from './style/pivotgridstyle';
 
 /**
@@ -291,12 +291,35 @@ interface DragState {
     target: { zone: DropZone; index: number } | null;
 }
 
+/** Letters and marks of the right-to-left scripts. */
+const RTL_TEXT = /[\u0590-\u08ff\u200f\ufb1d-\ufdff\ufe70-\ufeff]/;
+
+const LATIN = /[A-Za-z]/;
+
+const BIDI_ISOLATES = /[\u2066-\u2069]/g;
+
+/**
+ * Formats a number, and in a right-to-left format isolates a currency written in Latin letters (`US$` in Arabic), which the bidirectional
+ * algorithm would otherwise split from its symbol (`$US`).
+ */
+function formatIsolated(formatter: Intl.NumberFormat, value: number): string {
+    const text = formatter.format(value);
+    if (!RTL_TEXT.test(text) || !LATIN.test(text)) return text;
+    return formatter
+        .formatToParts(value)
+        .map((part) => (part.type === 'currency' && LATIN.test(part.value) ? `\u2066${part.value}\u2069` : part.value))
+        .join('');
+}
+
 interface FilterState {
     key: string;
     field: string;
     label: string;
-    options: { label: string; value: string }[];
+    /** The members: `value` is the member key, `member` the value written in the filter. */
+    options: { label: string; value: string; member: unknown }[];
     selected: string[];
+    /** Whether the filter lists the members to keep (`include`) or those to leave out. */
+    mode: 'include' | 'exclude';
     operator: PivotLabelCondition['operator'] | 'none';
     text: string;
 }
@@ -412,7 +435,7 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                         <p [class]="cx('zoneTitle')" [attr.id]="zoneIds.available" [pBind]="ptm('zoneTitle')">{{ texts().availableFields }}</p>
                         <div [class]="cx('zone', { list: true, over: dropZone() === 'available' })" role="list" [attr.aria-labelledby]="zoneIds.available" data-p-zone="available" [pBind]="ptm('zone')">
                             @for (chip of availableChips(); track chip.key) {
-                                <div [class]="cx('chip', { dragging: dragKey() === chip.key, filtered: false })" role="listitem" [attr.data-p-chip]="chip.key" (pointerdown)="onChipPointerDown($event, chip)" [pBind]="ptm('chip')">
+                                <div [class]="cx('chip', { dragging: dragKey() === chip.key, filtered: chip.filtered })" role="listitem" [attr.data-p-chip]="chip.key" (pointerdown)="onChipPointerDown($event, chip)" [pBind]="ptm('chip')">
                                     <svg [class]="cx('grip')" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
                                         <circle cx="9" cy="6" r="1.6" />
                                         <circle cx="15" cy="6" r="1.6" />
@@ -422,6 +445,21 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                                         <circle cx="15" cy="18" r="1.6" />
                                     </svg>
                                     <bdi [class]="cx('chipLabel')">{{ chip.label }}</bdi>
+                                    @if (chip.filtered) {
+                                        <button
+                                            type="button"
+                                            [class]="cx('chipButton', { active: true })"
+                                            [attr.aria-label]="message('filterField', { field: chip.label })"
+                                            [attr.title]="message('filterField', { field: chip.label }) + ' (' + texts().filtered + ')'"
+                                            aria-pressed="true"
+                                            aria-haspopup="dialog"
+                                            [disabled]="!editable()"
+                                            (click)="openFilter($event, chip)"
+                                            [pBind]="ptm('chipButton')"
+                                        >
+                                            <svg [class]="cx('chipIcon')" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path [attr.d]="icons.filter" /></svg>
+                                        </button>
+                                    }
                                     <button
                                         type="button"
                                         [class]="cx('chipButton', { active: false })"
@@ -747,7 +785,7 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                                             @if (cellTemplate() && cell.context) {
                                                 <ng-container *ngTemplateOutlet="cellTemplate()!; context: cell.context" />
                                             } @else {
-                                                {{ cell.text }}
+                                                <bdi>{{ cell.text }}</bdi>
                                             }
                                         </div>
                                     }
@@ -1182,6 +1220,9 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
 
     private activeElement: Element | null = null;
 
+    /** The rows and the columns the focus was last placed in, to follow it to a new result. */
+    private focusContext: { rows: PivotAxis; columnAxis: PivotAxis; columns: PivotColumn[] } | null = null;
+
     private viewportListeners: (() => void)[] = [];
 
     constructor() {
@@ -1194,18 +1235,30 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
             untracked(() => this.selection.set(null));
         });
 
-        // the focused row stays the same node when rows are expanded, collapsed or sorted; a hidden node gives the focus to its visible ancestor
+        // The focus follows its row and its column by their paths of members, not by their node numbers: a new result (a filter, new data) numbers
+        // the nodes again. A row that is gone gives the focus to its closest ancestor that is left, a hidden row to its visible ancestor, and a
+        // column that is gone (collapsed, filtered out) to its group, or to the last column.
         effect(() => {
             const visible = this.visibleRows();
             const rows = this.sortedRows();
+            const columnAxis = this.sortedColumns();
+            const columns = this.columnLayout().columns;
             untracked(() => {
+                const previous = this.focusContext;
+                this.focusContext = { rows, columnAxis, columns };
                 const focus = this.focus();
-                if (focus.header || focus.node < 0) return;
-                let node = focus.node < rows.size ? focus.node : 0;
+                let column = focus.column;
+                if (column >= 0 && previous && previous.columns !== columns) column = this.remapColumn(previous.columns[column], previous.columnAxis, columnAxis, columns, column);
+                column = Math.min(column, columns.length - 1);
+                if (focus.header || focus.node < 0) {
+                    if (column !== focus.column) this.focus.set({ ...focus, column, headerRow: focus.header ? Math.min(focus.headerRow, this.columnLayout().headerRows - 1) : focus.headerRow });
+                    return;
+                }
+                let node = focus.node;
+                if (previous && previous.rows.pathKey !== rows.pathKey) node = this.remapNode(previous.rows, rows, node);
+                if (node >= rows.size) node = 0;
                 while (node > 0 && visible.rowOf[node] < 0) node = rows.parent[node];
                 if (visible.rowOf[node] < 0) node = visible.count ? visible.rows[0] : -1;
-                const columns = this.columnLayout().columns.length;
-                const column = Math.min(focus.column, columns - 1);
                 if (node !== focus.node || column !== focus.column) this.focus.set({ ...focus, node, column });
                 this.pendingScroll = true;
             });
@@ -1384,7 +1437,8 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
         return sortPivotAxis(result.rows, {
             locale: this.formatLocale(),
             directions: this.sortSpec()?.fields,
-            byValue: by ? { value: (node) => pivotShownValue(result, node, by.node, by.valueIndex, 'value'), direction: by.direction } : undefined
+            // the order of the values as the cells show them
+            byValue: by ? { value: (node) => pivotShownValue(result, node, by.node, by.valueIndex, this.showAsOf()[by.valueIndex]), direction: by.direction } : undefined
         });
     });
 
@@ -1441,7 +1495,7 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
             if (typeof format === 'function') return (v: number) => String(format(v, locale ?? this.messageLocale()));
             const counting = value.aggregate === 'count' || value.aggregate === 'distinctCount';
             const formatter = new Intl.NumberFormat(locale, format ?? { maximumFractionDigits: counting ? 0 : 2 });
-            return (v: number) => formatter.format(v);
+            return (v: number) => formatIsolated(formatter, v);
         });
     });
 
@@ -1826,6 +1880,14 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
         const data = this.data() ?? EMPTY_DATA;
         const fields = this.fieldList();
         const used = new Set([...layout.rows, ...layout.columns].map((item) => resolvePivotLevel(item, fields, data).key));
+        // filters of fields that are not in the rows or columns, by field
+        const offAxis = new Map<string, string>();
+        for (const [key, filter] of Object.entries(layout.filters ?? {})) {
+            if (used.has(key) || !filter || !this.isActiveFilter(filter)) continue;
+            const colon = key.lastIndexOf(':');
+            const field = colon > 0 && isPivotDateGroup(key.slice(colon + 1)) ? key.slice(0, colon) : key;
+            if (!offAxis.has(field)) offAxis.set(field, key);
+        }
         return fields
             .filter((field) => !field.hidden)
             .filter((field) => {
@@ -1833,7 +1895,17 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
                 if (type === 'date') return DATE_GROUPS.some((group) => !used.has(`${field.name}:${group}`));
                 return !used.has(field.name);
             })
-            .map((field, index) => ({ key: `available:${field.name}`, zone: 'available' as const, index, field: field.name, label: field.header ?? field.name, filterKey: field.name, filtered: false, isDate: false, dateGroup: undefined }));
+            .map((field, index) => ({
+                key: `available:${field.name}`,
+                zone: 'available' as const,
+                index,
+                field: field.name,
+                label: field.header ?? field.name,
+                filterKey: offAxis.get(field.name) ?? field.name,
+                filtered: offAxis.has(field.name),
+                isDate: false,
+                dateGroup: undefined
+            }));
     });
 
     readonly dragKey = computed(() => {
@@ -1900,7 +1972,7 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
      * Writes the pivot as shown in an Excel file: the header with its merged cells, the row headers indented, totals in bold and the number formats
      * of the values. Collapsed groups are written collapsed, or expanded with `expandAll`.
      * @param fileName - Name of the file, without extension; the `fileName` input by default.
-     * @param options - `expandAll` writes every group expanded.
+     * @param options - `expandAll` writes every row and column group expanded.
      * @group Method
      */
     async exportXlsx(fileName?: string, options: { expandAll?: boolean } = {}): Promise<void> {
@@ -1954,7 +2026,39 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
     /******************** Layout changes ********************/
 
     private updateLayout(patch: Partial<PivotLayout>): void {
-        this.layout.set({ ...this.layoutValue(), ...patch });
+        const previous = this.layoutValue();
+        const next = { ...previous, ...patch };
+        if ((patch.rows || patch.columns) && next.filters && !patch.filters) next.filters = this.keptFilters(previous, next);
+        this.layout.set(next);
+    }
+
+    /**
+     * The filters of a layout after a change of its rows or columns: a level that leaves them (a field removed or moved to the values, a date field
+     * grouped another way) drops its filter, which nothing would show any more. Filters an application gave for fields that were not in the rows
+     * or columns stay: the panel shows them on the field in the list of fields, where they can be changed or cleared.
+     */
+    private keptFilters(previous: PivotLayout, next: PivotLayout): Record<string, PivotFilter> | undefined {
+        const filters = next.filters;
+        if (!filters) return filters;
+        const before = new Set(this.levelKeys(previous));
+        const after = new Set(this.levelKeys(next));
+        const kept = Object.fromEntries(Object.entries(filters).filter(([key]) => !before.has(key) || after.has(key)));
+        return Object.keys(kept).length === Object.keys(filters).length ? filters : kept;
+    }
+
+    /** Keys of the levels of the rows and of the columns of a layout. */
+    private levelKeys(layout: Pick<PivotLayout, 'rows' | 'columns'>): string[] {
+        const fields = this.fieldList();
+        const data = this.data() ?? EMPTY_DATA;
+        return [...(layout.rows ?? []), ...(layout.columns ?? [])].filter((item) => !!item && (typeof item === 'string' || !!item.field)).map((item) => resolvePivotLevel(item, fields, data).key);
+    }
+
+    /** Whether a field can go to the rows or the columns without being there twice. */
+    canPlace(chip: PanelChip, zone: Zone): boolean {
+        if (zone === 'values') return true;
+        const item = this.axisItemFor(chip.field);
+        const key = resolvePivotLevel(item, this.fieldList(), this.data() ?? EMPTY_DATA).key;
+        return !this.levelKeys(this.layoutValue()).includes(key);
     }
 
     private nodesOf(axis: PivotAxis, keys: string[] | undefined): Set<number> {
@@ -1997,7 +2101,7 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
 
     /** Adds a field of the list to a zone. */
     addField(chip: PanelChip, zone: Zone, index?: number): void {
-        if (!this.editable()) return;
+        if (!this.editable() || !this.canPlace(chip, zone)) return;
         const layout = this.layoutValue();
         if (zone === 'values') {
             const values = [...layout.values];
@@ -2040,6 +2144,8 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
             this.announce(formatMessage(texts.fieldReordered, { field: chip.label, position: target + 1, zone: this.zoneName(zone) }, locale));
             return;
         }
+        // a value whose field is already a level of the rows or columns does not add it twice
+        if (chip.zone === 'values' && !this.canPlace(chip, zone)) return;
         const patch: Partial<PivotLayout> = { ...this.clearColumnSort() };
         const source = [...(layout[chip.zone] as unknown[])];
         const [item] = source.splice(chip.index, 1);
@@ -2128,8 +2234,9 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
                 }
             }
         ];
-        if (chip.zone !== 'rows') items.push({ label: formatMessage(texts.moveToRows, { field: chip.label }, locale), command: () => this.moveChip(chip, 'rows') });
-        if (chip.zone !== 'columns') items.push({ label: formatMessage(texts.moveToColumns, { field: chip.label }, locale), command: () => this.moveChip(chip, 'columns') });
+        const toAxis = (zone: Zone) => chip.zone !== zone && (chip.zone !== 'values' || this.canPlace(chip, zone));
+        if (toAxis('rows')) items.push({ label: formatMessage(texts.moveToRows, { field: chip.label }, locale), command: () => this.moveChip(chip, 'rows') });
+        if (toAxis('columns')) items.push({ label: formatMessage(texts.moveToColumns, { field: chip.label }, locale), command: () => this.moveChip(chip, 'columns') });
         if (chip.zone !== 'values') items.push({ label: formatMessage(texts.addToValues, { field: chip.label }, locale), command: () => this.moveChip(chip, 'values') });
         if (chip.isDate) {
             items.push({
@@ -2227,11 +2334,18 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
     /******************** Filters ********************/
 
     openFilter(event: MouseEvent, chip: PanelChip): void {
-        if (!this.editable() || chip.zone === 'available') return;
+        if (!this.editable() || (chip.zone === 'available' && !chip.filtered)) return;
         const fields = this.fieldList();
         const data = (this.data() ?? EMPTY_DATA) as any[];
-        const item = chip.zone === 'values' ? chip.field : this.layoutValue()[chip.zone][chip.index];
-        const level = resolvePivotLevel(item as PivotAxisField | string, fields, data);
+        let item: PivotAxisField | string;
+        if (chip.zone === 'available') {
+            // a filter of a field outside the rows and columns, by its key
+            const colon = chip.filterKey.lastIndexOf(':');
+            const group = colon > 0 ? chip.filterKey.slice(colon + 1) : undefined;
+            item = isPivotDateGroup(group) ? { field: chip.field, dateGroup: group } : chip.field;
+        } else item = chip.zone === 'values' ? chip.field : this.layoutValue()[chip.zone][chip.index];
+        const resolved = resolvePivotLevel(item, fields, data);
+        const level = chip.zone === 'available' ? { ...resolved, key: chip.filterKey } : resolved;
         const reader = createKeyReader(level, this.dayParts, this.firstDayOfWeek());
         const keys = new Set<string>();
         for (const record of data) keys.add(reader.read(record));
@@ -2243,18 +2357,20 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
             if (a.key === PIVOT_EMPTY_KEY || b.key === PIVOT_EMPTY_KEY) return a.key === b.key ? 0 : a.key === PIVOT_EMPTY_KEY ? 1 : -1;
             if (custom) return custom(a.value, b.value);
             if (level.type === 'date') return a.rank - b.rank;
-            if (level.type === 'number') return Number(a.value) - Number(b.value);
+            if (level.type === 'number') return compareNumbers(a.value, b.value) || collator.compare(a.label, b.label);
             return collator.compare(a.label, b.label);
         });
         const filter = this.layoutValue().filters?.[level.key];
-        const include = filter?.include ? new Set(filter.include.map((v) => (typeof v === 'string' ? v : v === null || v === undefined ? PIVOT_EMPTY_KEY : String(v)))) : null;
-        const exclude = new Set((filter?.exclude ?? []).map((v) => (typeof v === 'string' ? v : v === null || v === undefined ? PIVOT_EMPTY_KEY : String(v))));
+        // the same member keys as the engine
+        const include = filter?.include ? new Set(filter.include.map(pivotFilterMemberKey)) : null;
+        const exclude = new Set((filter?.exclude ?? []).map(pivotFilterMemberKey));
         this.filterState.set({
             key: level.key,
             field: chip.label,
             label: formatMessage(this.texts().filterField, { field: chip.label }, this.messageLocale()),
-            options: ranked.map((m) => ({ label: m.label, value: m.key })),
+            options: ranked.map((m) => ({ label: m.label, value: m.key, member: m.key === PIVOT_EMPTY_KEY ? null : level.type === 'date' ? m.key : (m.value ?? m.key) })),
             selected: ranked.filter((m) => (!include || include.has(m.key)) && !exclude.has(m.key)).map((m) => m.key),
+            mode: include ? 'include' : 'exclude',
             operator: filter?.label?.operator ?? 'none',
             text: filter?.label?.value ?? ''
         });
@@ -2270,11 +2386,13 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
         const state = this.filterState();
         if (!state) return;
         const selected = new Set(state.selected);
-        const excluded = state.options.filter((option) => !selected.has(option.value)).map((option) => (option.value === PIVOT_EMPTY_KEY ? null : option.value));
+        const excluded = state.options.filter((option) => !selected.has(option.value)).map((option) => option.member);
         const filter: PivotFilter = { ...(this.layoutValue().filters?.[state.key] ?? {}) };
+        // a filter keeps its mode: a list of members to keep stays one, so that members added to the data later stay out
         delete filter.include;
-        if (excluded.length) filter.exclude = excluded;
-        else delete filter.exclude;
+        delete filter.exclude;
+        if (excluded.length && state.mode === 'include') filter.include = state.options.filter((option) => selected.has(option.value)).map((option) => option.member);
+        else if (excluded.length) filter.exclude = excluded;
         if (state.operator !== 'none' && state.text) filter.label = { operator: state.operator, value: state.text };
         else delete filter.label;
         const filters = { ...(this.layoutValue().filters ?? {}) };
@@ -2666,7 +2784,7 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
                 }
                 const column = layout.columns[c];
                 const value = pivotShownValue(result, node, column.node, column.valueIndex, showAs[column.valueIndex]);
-                cells.push(value === null ? '' : formatters[column.valueIndex](value));
+                cells.push(value === null ? '' : formatters[column.valueIndex](value).replace(BIDI_ISOLATES, ''));
             }
             lines.push(cells.join('\t'));
         }
@@ -2792,7 +2910,8 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
                 goTo(Math.max(gridRow, H - 1) + page, gridColumn, event.shiftKey);
                 return;
             case 'PageUp':
-                goTo(Math.max(H, gridRow - page), gridColumn, event.shiftKey);
+                // in the header it goes to its first row; in the body it stops at the first row
+                goTo(focus.header ? 0 : Math.max(H, gridRow - page), gridColumn, event.shiftKey && !focus.header);
                 return;
             case 'Enter':
                 handled();
@@ -2812,6 +2931,30 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
                 else if (!focus.header && focus.column < 0) this.toggleRow(focus.node);
                 return;
         }
+    }
+
+    /** The node of a new axis with the path of a node of the previous one, or of its closest ancestor that is left. */
+    private remapNode(previous: PivotAxis, next: PivotAxis, node: number): number {
+        for (let n = node; n > 0 && n < previous.size; n = previous.parent[n]) {
+            const found = next.nodeOf.get(previous.pathKey[n]);
+            if (found !== undefined) return found;
+        }
+        return 0;
+    }
+
+    /** The index of a column in a new column layout: the same path and value, or the column of its closest ancestor. */
+    private remapColumn(column: PivotColumn | undefined, previous: PivotAxis, next: PivotAxis, columns: PivotColumn[], fallback: number): number {
+        if (!column) return fallback;
+        for (let n = column.node; n >= 0 && n < previous.size; n = previous.parent[n]) {
+            const node = next.nodeOf.get(previous.pathKey[n]);
+            if (node === undefined) continue;
+            const same = columns.findIndex((c) => c.node === node && c.valueIndex === column.valueIndex && (n !== column.node || c.kind === column.kind));
+            if (same >= 0) return same;
+            const any = columns.findIndex((c) => c.node === node && c.valueIndex === column.valueIndex);
+            if (any >= 0) return any;
+            if (n === 0) break;
+        }
+        return fallback;
     }
 
     /** Points `aria-activedescendant` to the focused cell and marks it with `data-p-active`. */
@@ -2900,11 +3043,11 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
     /**
      * The pivot as a sheet of the xlsx writer, to add to a workbook of your own: the merged header, the indented row headers, the totals in bold
      * and the number formats of the values.
-     * @param options - `expandAll` writes every group expanded.
+     * @param options - `expandAll` writes every row and column group expanded.
      * @group Method
      */
     toXlsxSheet(options: { expandAll?: boolean } = {}): XlsxSheet {
-        const layout = this.columnLayout();
+        const layout = options.expandAll ? pivotColumnLayout(this.sortedColumns(), { collapsed: new Set(), valueCount: this.result().values.length, subtotals: this.showSubtotals(), grandTotal: this.showColumnTotals() }) : this.columnLayout();
         const rowsAxis = this.sortedRows();
         const visible = options.expandAll ? pivotVisibleRows(rowsAxis, new Set(), this.showRowTotals()) : this.visibleRows();
         const columns = this.sortedColumns();

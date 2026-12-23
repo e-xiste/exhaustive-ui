@@ -451,6 +451,12 @@ export const style = /*css*/ `
         cursor: cell;
     }
 
+    .p-pivotgrid-cell > bdi {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
     .p-pivotgrid-row-group .p-pivotgrid-cell {
         font-weight: dt('pivotgrid.group.font.weight');
     }

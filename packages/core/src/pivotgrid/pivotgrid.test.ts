@@ -813,6 +813,160 @@ describe('PivotGrid', () => {
         });
     });
 
+    describe('regressions', () => {
+        const rowText = (cell: Element | null) => cell?.closest('[role="row"]')?.querySelector('[role="rowheader"]')?.textContent?.trim();
+
+        it('drops the filter of a field that leaves the rows or columns, and shows the filters of fields outside them', async () => {
+            host.layout.set({ ...mockupLayout(), filters: { region: { exclude: ['Asia Pacific'] }, channel: { exclude: ['Partner'] } } });
+            await render();
+            pivot.removeChip(pivot.zoneChips().rows[0]);
+            await render();
+            expect(host.layout().filters).toEqual({ channel: { exclude: ['Partner'] } });
+            expect(pivot.result().value(0, 0, 0)).toBe(total((s) => s.channel !== 'Partner'));
+            // the filter of Channel, which is in no zone, shows on its field and can be cleared
+            const filterChannel = button('Filter Channel')!;
+            expect(filterChannel.closest('[data-p-zone="available"]')).not.toBeNull();
+            filterChannel.click();
+            await render();
+            pivot.clearFilter();
+            await render();
+            expect(host.layout().filters?.['channel']).toBeUndefined();
+            expect(button('Filter Channel')).toBeNull();
+
+            host.layout.set({ rows: [{ field: 'date', dateGroup: 'quarter' }], columns: [], values: [{ field: 'revenue' }, { field: 'units' }], filters: { 'date:quarter': { include: ['2026-Q1'] } } });
+            await render();
+            pivot.setDateGroup(pivot.zoneChips().rows[0], 'month');
+            await render();
+            expect(host.layout().filters).toEqual({});
+            expect(pivot.result().recordCount).toBe(216);
+        });
+
+        it('sorts by a column in the order of the values as shown', async () => {
+            host.layout.set({ rows: ['country'], columns: ['channel'], values: [{ field: 'revenue' }], showAs: 'percentOfRowTotal' });
+            await render();
+            const columns = pivot.columnLayout().columns;
+            const online = columns.find((column) => column.kind === 'leaf' && pivot.result().columns.key[column.node] === 'Online')!;
+            pivot.sortByColumn(online.node, 0, 'desc');
+            await render();
+            const share = (country: string) => total((s) => s.country === country && s.channel === 'Online') / total((s) => s.country === country);
+            const expected = [...new Set(host.data().map((s) => s.country))].sort((a, b) => share(b) - share(a));
+            const shown = pivot.visibleRows();
+            const order = Array.from(shown.rows.subarray(0, shown.count))
+                .filter((node) => node > 0)
+                .map((node) => pivot.sortedRows().label[node]);
+            expect(order).toEqual(expected);
+        });
+
+        it('exports collapsed column groups expanded when asked', async () => {
+            host.layout.set({ ...mockupLayout(), columns: ['category', 'channel'] });
+            await render();
+            pivot.collapseAll(true);
+            await render();
+            expect(pivot.toXlsxSheet({}).rows[0].length).toBe(1 + 3 + 1);
+            const expanded = pivot.toXlsxSheet({ expandAll: true });
+            expect(expanded.rows[0].length).toBe(1 + 3 * 3 + 1);
+            expect((expanded.rows[1][1] as any).value).toBe('Online');
+        });
+
+        it('keeps a currency in Latin letters together in a right-to-left locale, and isolates every cell text', async () => {
+            host.locale.set('ar');
+            host.dir.set('rtl');
+            await render();
+            const text = pivot.formatters()[0](1960500);
+            expect(text).toContain('\u2066US$\u2069');
+            const cell = q('[role="gridcell"]')!;
+            expect(cell.querySelector('bdi')!.textContent).toContain('US$');
+            host.locale.set('en-US');
+            await render();
+            expect(pivot.formatters()[0](1960500)).toBe('$1,960,500');
+        });
+
+        it('copies the values without the marks that isolate them', async () => {
+            host.locale.set('ar');
+            await render();
+            const original = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+            let copied = '';
+            Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (text: string) => ((copied = text), Promise.resolve()) } });
+            try {
+                pivot.selectCell(pivot.visibleRows().rows[0], 0);
+                pivot.copySelection();
+            } finally {
+                if (original) Object.defineProperty(navigator, 'clipboard', original);
+                else delete (navigator as any).clipboard;
+            }
+            expect(copied).toContain('US$');
+            expect(copied).not.toMatch(/[\u2066-\u2069]/);
+        });
+
+        it('keeps the focus on the same row when a filter numbers the nodes again', async () => {
+            grid().focus();
+            await render();
+            pivot.focus.set({ header: false, headerRow: 0, node: pivot.result().rows.nodeOf.get('Asia Pacific/Japan')!, column: 0 });
+            await render();
+            expect(rowText(active())).toBe('Japan');
+            host.layout.set({ ...mockupLayout(), filters: { region: { exclude: ['Europe'] } } });
+            await render();
+            expect(rowText(active())).toBe('Japan');
+            expect(active()!.getAttribute('aria-colindex')).toBe('2');
+        });
+
+        it('keeps the focused column in the grid when the columns change', async () => {
+            host.layout.set({ ...mockupLayout(), columns: ['category', 'channel'] });
+            await render();
+            grid().focus();
+            await render();
+            const last = pivot.columnLayout().columns.length - 1;
+            pivot.focus.set({ header: false, headerRow: 0, node: pivot.visibleRows().rows[0], column: last });
+            await render();
+            pivot.collapseAll(true);
+            await render();
+            expect(pivot.focus().column).toBe(pivot.columnLayout().columns.length - 1);
+            expect(active()).not.toBeNull();
+            host.layout.set({ ...host.layout(), columns: [] });
+            await render();
+            expect(pivot.focus().column).toBe(0);
+            expect(active()).not.toBeNull();
+        });
+
+        it('keeps PageUp in the header', async () => {
+            grid().focus();
+            await render();
+            await key('Home', { ctrlKey: true });
+            await key('ArrowRight');
+            await key('PageUp');
+            expect(active()!.getAttribute('role')).toBe('columnheader');
+        });
+
+        it('keeps the mode of a filter and the member keys of the engine', async () => {
+            host.layout.set({ rows: ['quarter'], columns: [], values: [{ field: 'revenue' }], filters: { quarter: { include: [1, 2] } } });
+            await render();
+            button('Filter Quarter')!.click();
+            await render();
+            expect(pivot.filterState()!.selected).toEqual(['1', '2']);
+            pivot.patchFilter({ selected: ['1'] });
+            pivot.applyFilter();
+            await render();
+            expect(host.layout().filters).toEqual({ quarter: { include: [1] } });
+            expect(pivot.result().recordCount).toBe(54);
+        });
+
+        it('does not put a value field in the rows or columns when it is already there', async () => {
+            host.layout.set({ ...mockupLayout(), values: [{ field: 'revenue' }, { field: 'country', aggregate: 'count' }] });
+            await render();
+            const chip = pivot.zoneChips().values[1];
+            pivot.moveChip(chip, 'rows');
+            await render();
+            expect(host.layout().rows).toEqual(['region', 'country']);
+            expect(host.layout().values.length).toBe(2);
+            (qa('[data-p-grip]').filter((grip) => grip.closest('[data-p-zone="values"]'))[1] as HTMLElement).click();
+            await render();
+            const labels = pivot.fieldMenuItems().map((item) => item.label);
+            expect(labels).not.toContain('Move Country to rows');
+            expect(labels).not.toContain('Move Country to columns');
+            expect(labels).toContain('Remove Country');
+        });
+    });
+
     describe('labels, pass through and unstyled', () => {
         it('uses the labels input and the default texts', async () => {
             expect(Object.keys(PIVOTGRID_DEFAULT_LABELS).length).toBeGreaterThan(80);
