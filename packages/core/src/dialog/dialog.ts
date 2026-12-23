@@ -36,7 +36,7 @@ import { MotionModule } from '@exhaustive-ui/core/motion';
 import { Nullable, VoidListener } from '@exhaustive-ui/core/ts-helpers';
 import type { IconValue } from '@exhaustive-ui/core/types/icon';
 import { DialogHeaderTemplateContext, DialogPassThrough } from '@exhaustive-ui/core/types/dialog';
-import { ZIndexUtils } from '@exhaustive-ui/core/utils';
+import { closeTopLayer, openInTopLayer, supportsTopLayer, ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { DialogStyle } from './style/dialogstyle';
 
 const DIALOG_INSTANCE = new InjectionToken<Dialog>('DIALOG_INSTANCE');
@@ -546,6 +546,12 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
 
     $appendTo = computed(() => this.appendTo() || this.config.overlayAppendTo());
 
+    /**
+     * Shown in the top layer with the `topLayer` option, in a native `<dialog>` opened in place with `showModal()`, or as a
+     * popover when it is not modal. The server and browsers without the Popover API keep the legacy behaviour.
+     */
+    readonly $native = computed<boolean>(() => this.config.topLayer() && isPlatformBrowser(this.platformId) && supportsTopLayer());
+
     renderMask = linkedSignal<boolean, boolean>({
         source: this.visible,
         computation: (visible, previous) => visible || (previous?.value ?? false)
@@ -660,6 +666,8 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
     private zIndexForLayering = signal<number | undefined>(undefined);
 
     private previouslyFocusedElement: HTMLElement | null = null;
+
+    private topLayer: HTMLDialogElement | null = null;
 
     get maximizeLabel(): string {
         return this.$translation().aria?.maximizeLabel ?? '';
@@ -783,10 +791,13 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
     }
 
     moveOnTop() {
-        if (this.autoZIndex()) {
+        if (this.autoZIndex() && !this.$native()) {
             ZIndexUtils.set('modal', this.container(), this.baseZIndex() + this.config.zIndex.modal);
             (this.wrapper() as HTMLElement).style.zIndex = String(parseInt((this.container() as HTMLDivElement).style.zIndex, 10) - 1);
         } else {
+            // reopened during its leave motion in the top layer: give back the index it still holds
+            const previous = this.zIndexForLayering();
+            this.$native() && previous !== undefined && ZIndexUtils.revertZIndex(previous);
             this.zIndexForLayering.set(ZIndexUtils.generateZIndex('modal', (this.baseZIndex() ?? 0) + this.config.zIndex.modal));
         }
     }
@@ -1041,18 +1052,24 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
 
         this.documentEscapeListener.set(
             this.renderer.listen(documentTarget, 'keydown', (event) => {
-                if (event.key == 'Escape') {
-                    const container = this.container();
-                    if (!container) {
-                        return;
-                    }
-                    const currentZIndex = ZIndexUtils.getCurrent();
-                    if (parseInt(container.style.zIndex) == currentZIndex || this.zIndexForLayering() == currentZIndex) {
-                        this.close(event);
-                    }
+                if (event.key == 'Escape' && this.isTopmost()) {
+                    this.close(event);
                 }
             })
         );
+    }
+
+    /**
+     * Whether the dialog is above every other dialog and overlay, the one that the escape key closes.
+     */
+    private isTopmost(): boolean {
+        const container = this.container();
+        if (!container) {
+            return false;
+        }
+        const currentZIndex = ZIndexUtils.getCurrent();
+
+        return parseInt(container.style.zIndex) == currentZIndex || this.zIndexForLayering() == currentZIndex;
     }
 
     unbindDocumentEscapeListener() {
@@ -1064,13 +1081,29 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
     }
 
     appendContainer() {
-        if (this.$appendTo() !== 'self') {
+        if (this.$native()) {
+            const wrapper = this.wrapper() as HTMLElement;
+
+            // reopened during its leave motion: it is still in the top layer
+            if (!this.topLayer?.contains(wrapper)) {
+                this.leaveTopLayer();
+                // closed by the browser on Escape: close it only as the escape key would
+                this.topLayer = openInTopLayer(wrapper, !!this.modal(), () => this.closeOnEscape() && this.closable() && this.isTopmost() && this.visible.set(false));
+            }
+        } else if (this.$appendTo() !== 'self') {
             appendChild(this.$appendTo() || this.document.body, this.wrapper() as HTMLElement);
         }
     }
 
+    leaveTopLayer() {
+        closeTopLayer(this.topLayer);
+        this.topLayer = null;
+    }
+
     restoreAppend() {
-        if (this.container() && this.$appendTo() !== 'self') {
+        if (this.topLayer) {
+            this.leaveTopLayer();
+        } else if (this.container() && this.$appendTo() !== 'self') {
             this.renderer.appendChild(this.el.nativeElement, this.wrapper());
         }
     }
@@ -1105,6 +1138,7 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
     }
 
     onAfterLeave() {
+        this.leaveTopLayer();
         const container = this.container();
         const previouslyFocusedElement = this.previouslyFocusedElement;
         this.previouslyFocusedElement = null;
@@ -1151,6 +1185,7 @@ export class Dialog extends BaseComponent<DialogPassThrough> {
         const zIndexForLayering = this.zIndexForLayering();
         if (zIndexForLayering) {
             ZIndexUtils.revertZIndex(zIndexForLayering);
+            this.$native() && this.zIndexForLayering.set(undefined);
         }
 
         this.container.set(null);
