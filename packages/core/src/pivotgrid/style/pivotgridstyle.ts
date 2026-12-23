@@ -25,7 +25,7 @@ const classes = {
     fieldPanel: 'p-pivotgrid-field-panel',
     zoneTitle: 'p-pivotgrid-zone-title',
     zone: ({ list, over }) => ['p-pivotgrid-zone', { 'p-pivotgrid-zone-list': list, 'p-pivotgrid-zone-over': over }],
-    chip: ({ dragging, filtered }) => ['p-pivotgrid-chip', { 'p-pivotgrid-chip-dragging': dragging, 'p-pivotgrid-chip-filtered': filtered }],
+    chip: ({ dragging, filtered, value }) => ['p-pivotgrid-chip', { 'p-pivotgrid-chip-dragging': dragging, 'p-pivotgrid-chip-filtered': filtered, 'p-pivotgrid-chip-value': value }],
     chipLabel: 'p-pivotgrid-chip-label',
     chipButton: ({ active }) => ['p-pivotgrid-chip-button', { 'p-pivotgrid-chip-button-active': active }],
     grip: 'p-pivotgrid-grip',

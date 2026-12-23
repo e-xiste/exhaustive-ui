@@ -256,9 +256,17 @@ export const style = /*css*/ `
         height: 0.9375rem;
     }
 
+    .p-pivotgrid-chip-value {
+        flex-wrap: wrap;
+        row-gap: 0.125rem;
+        padding-block-end: 0.25rem;
+    }
+
     .p-pivotgrid-value-select {
-        flex: none;
-        width: 7rem;
+        order: 1;
+        flex: 1 1 100%;
+        margin-inline-start: 1.875rem;
+        margin-inline-end: 0.25rem;
         font-size: inherit;
     }
 

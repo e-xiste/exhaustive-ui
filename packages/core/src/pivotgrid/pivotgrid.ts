@@ -549,7 +549,7 @@ function axisSpec(item: PivotAxisField | string): PivotAxisField {
                                 @if (dropIndex('values') === i) {
                                     <div [class]="cx('dropIndicator')" aria-hidden="true"></div>
                                 }
-                                <div [class]="cx('chip', { dragging: dragKey() === chip.key, filtered: false })" role="listitem" [attr.data-p-chip]="chip.key" (pointerdown)="onChipPointerDown($event, chip)" [pBind]="ptm('chip')">
+                                <div [class]="cx('chip', { dragging: dragKey() === chip.key, filtered: false, value: true })" role="listitem" [attr.data-p-chip]="chip.key" (pointerdown)="onChipPointerDown($event, chip)" [pBind]="ptm('chip')">
                                     <button
                                         type="button"
                                         [class]="cx('chipButton', { active: false })"
