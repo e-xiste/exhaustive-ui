@@ -792,20 +792,20 @@ describe('PivotGrid', () => {
             expect(sheet.frozenRows).toBe(2);
             expect(sheet.frozenColumns).toBe(1);
             expect(q('[aria-live="polite"]')!.textContent).toContain('sales.xlsx exported');
-            const xml = (pivot as any).toSheet({});
+            const xml = pivot.toXlsxSheet({});
             expect(xml.merges).toContain('A1:A2');
             expect(xml.merges).toContain('B1:C1');
             expect(xml.merges).toContain('D1:D2');
-            expect(xml.rows[2][1].bold).toBe(true);
-            expect(xml.rows[3][1].bold).toBe(false);
-            expect(xml.rows[3][1].numFmt).toBe('"$"#,##0');
+            expect((xml.rows[2][1] as any).bold).toBe(true);
+            expect((xml.rows[3][1] as any).bold).toBe(false);
+            expect((xml.rows[3][1] as any).numFmt).toBe('"$"#,##0');
         });
 
         it('exports collapsed groups expanded on demand', async () => {
             pivot.collapseAll();
             await render();
-            expect((pivot as any).toSheet({}).rows.length).toBe(1 + 4);
-            expect((pivot as any).toSheet({ expandAll: true }).rows.length).toBe(1 + 13);
+            expect(pivot.toXlsxSheet({}).rows.length).toBe(1 + 4);
+            expect(pivot.toXlsxSheet({ expandAll: true }).rows.length).toBe(1 + 13);
         });
     });
 

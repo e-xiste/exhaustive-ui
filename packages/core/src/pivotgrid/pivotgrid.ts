@@ -108,6 +108,7 @@ export const PIVOTGRID_DEFAULT_LABELS: PivotGridLabels = {
     grandTotal: 'Grand total',
     total: '{name} total',
     empty: '(blank)',
+    noValue: 'no value',
     yes: 'Yes',
     no: 'No',
     quarterLabel: 'Q{quarter}',
@@ -128,18 +129,14 @@ export const PIVOTGRID_DEFAULT_LABELS: PivotGridLabels = {
     groupBy: 'Group by',
     dropHere: 'Drag a field here',
     allFieldsUsed: 'All fields are in use',
-    addValue: 'Add a value',
-    valueField: 'Value field',
     aggregation: 'Aggregation of {field}',
     records: '{count, plural, one {# record} other {# records}}',
     showRecords: 'Show records',
     idle: 'Select a cell to see the records behind it',
     recordsTitle: '{path}: {count, plural, one {# record} other {# records}}',
     close: 'Close',
-    search: 'Search',
     apply: 'Apply',
     clear: 'Clear',
-    cancel: 'Cancel',
     members: 'Values of {field}',
     condition: 'Label condition',
     conditionValue: 'Text of the condition',
@@ -1432,13 +1429,21 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
         const percent = new Intl.NumberFormat(locale, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
         return this.result().values.map((value, i) => {
             if (showAs[i] !== 'value') return (v: number) => percent.format(v);
-            const format = value.format;
+            const format = this.valueFormat(value);
             if (typeof format === 'function') return (v: number) => String(format(v, locale ?? this.messageLocale()));
             const counting = value.aggregate === 'count' || value.aggregate === 'distinctCount';
             const formatter = new Intl.NumberFormat(locale, format ?? { maximumFractionDigits: counting ? 0 : 2 });
             return (v: number) => formatter.format(v);
         });
     });
+
+    /** The format of a value: its own, or the number format of its field for the sums, averages, minimums and maximums. */
+    private valueFormat(value: PivotValue): PivotValue['format'] {
+        if (value.format) return value.format;
+        if (value.aggregate === 'count' || value.aggregate === 'distinctCount' || typeof value.aggregate === 'function') return undefined;
+        const field = this.fieldList().find((f) => f.name === value.field);
+        return field && (field.type ?? 'number') === 'number' && field.format && typeof field.format === 'object' ? (field.format as Intl.NumberFormatOptions) : undefined;
+    }
 
     /** The header of the levels of a field, as the field panel and the headers show it. */
     levelHeader(level: PivotLevel): string {
@@ -1641,7 +1646,7 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
                     text,
                     className: unstyled ? undefined : `p-pivotgrid-cell${total ? ' p-pivotgrid-cell-total' : ''}${column.kind !== 'leaf' ? ' p-pivotgrid-cell-total-column' : ''}${value === null ? ' p-pivotgrid-cell-empty' : ''}`,
                     background,
-                    label: formatMessage(texts.cellLabel, { row: rowLabel, column: columnLabels[j], value: headers[v] ?? '', text: text || texts.empty }, locale),
+                    label: formatMessage(texts.cellLabel, { row: rowLabel, column: columnLabels[j], value: headers[v] ?? '', text: text || texts.noValue }, locale),
                     selected,
                     total,
                     context: cellTemplate ? { $implicit: text, value, rawValue: blank ? null : result.value(node, column.node, v), rowPath: pivotPath(rows, node), columnPath: pivotPath(columns, column.node), valueIndex: v, total } : null
@@ -1889,7 +1894,7 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
      */
     async exportXlsx(fileName?: string, options: { expandAll?: boolean } = {}): Promise<void> {
         const name = fileName ?? this.fileName() ?? 'pivot';
-        await downloadXlsx({ sheets: [this.toSheet(options)] }, name, { dateAdapter: this.dateAdapter });
+        await downloadXlsx({ sheets: [this.toXlsxSheet(options)] }, name, { dateAdapter: this.dateAdapter });
         if (!this.destroyed) this.announce(formatMessage(this.texts().exported, { name: `${name}.xlsx` }, this.messageLocale()));
     }
 
@@ -2869,8 +2874,13 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
 
     /******************** Export ********************/
 
-    /** The pivot as a sheet of the xlsx writer. */
-    private toSheet(options: { expandAll?: boolean }): XlsxSheet {
+    /**
+     * The pivot as a sheet of the xlsx writer, to add to a workbook of your own: the merged header, the indented row headers, the totals in bold
+     * and the number formats of the values.
+     * @param options - `expandAll` writes every group expanded.
+     * @group Method
+     */
+    toXlsxSheet(options: { expandAll?: boolean } = {}): XlsxSheet {
         const layout = this.columnLayout();
         const rowsAxis = this.sortedRows();
         const visible = options.expandAll ? pivotVisibleRows(rowsAxis, new Set(), this.showRowTotals()) : this.visibleRows();
@@ -2929,7 +2939,7 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
     /** Excel number format of a value, from its `Intl` options. */
     private excelFormat(value: PivotValue, showAs: PivotShowAs): string | undefined {
         if (showAs !== 'value') return '0.0%';
-        const format = value.format;
+        const format = this.valueFormat(value);
         if (typeof format === 'function') return undefined;
         const counting = value.aggregate === 'count' || value.aggregate === 'distinctCount';
         try {

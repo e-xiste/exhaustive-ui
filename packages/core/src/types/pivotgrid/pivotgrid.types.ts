@@ -389,6 +389,7 @@ export interface PivotGridLabels {
     grandTotal: string;
     total: string;
     empty: string;
+    noValue: string;
     yes: string;
     no: string;
     quarterLabel: string;
@@ -409,18 +410,14 @@ export interface PivotGridLabels {
     groupBy: string;
     dropHere: string;
     allFieldsUsed: string;
-    addValue: string;
-    valueField: string;
     aggregation: string;
     records: string;
     showRecords: string;
     idle: string;
     recordsTitle: string;
     close: string;
-    search: string;
     apply: string;
     clear: string;
-    cancel: string;
     members: string;
     condition: string;
     conditionValue: string;
