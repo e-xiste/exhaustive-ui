@@ -534,8 +534,8 @@ describe('view', () => {
         expect(pivotShownValue(result, eu, q1, 0, 'percentOfRowTotal')).toBeCloseTo(result.value(eu, q1, 0)! / result.value(eu, 0, 0)!, 12);
         expect(pivotShownValue(result, eu, q1, 0, 'value')).toBe(result.value(eu, q1, 0));
         const layout = pivotColumnLayout(result.columns, { valueCount: 1 });
-        const all = Array.from({ length: result.rows.size }, (_, i) => i);
-        const range = pivotLeafRange(result, all, layout.columns, (r, c, v) => result.value(r, c, v));
+        const range = pivotLeafRange(result, null, layout.columns, (r, c, v) => result.value(r, c, v));
+        expect(pivotLeafRange(result, [1], layout.columns, (r, c, v) => result.value(r, c, v)).get(0)!.max).toBe(Math.max(...[1, 2, 3, 4].map((c) => result.value(1, c, 0)!)));
         const leafValues = [1, 2, 3].flatMap((r) => [1, 2, 3, 4].map((c) => result.value(r, c, 0)!));
         expect(range.get(0)).toEqual({ min: Math.min(...leafValues), max: Math.max(...leafValues) });
     });

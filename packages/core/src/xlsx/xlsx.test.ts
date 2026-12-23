@@ -674,6 +674,16 @@ describe('formulas, frozen panes and reading', () => {
         expect(noPane.get('xl/workbook.xml')!.text).not.toContain('calcPr');
     });
 
+    it('writes merged cells after the data and skips invalid ranges', async () => {
+        const entries = await unzip(createXlsxSync({ sheets: [{ rows: [['Region', 'Q1', null]], merges: ['B1:C1', 'a2:a3', '$D$1:$E$1', 'nope', 'A1'] }] }));
+        const sheet = entries.get('xl/worksheets/sheet1.xml')!.text;
+        expect(sheet).toContain('<mergeCells count="3"><mergeCell ref="B1:C1"/><mergeCell ref="A2:A3"/><mergeCell ref="D1:E1"/></mergeCells>');
+        expect(sheet.indexOf('</sheetData>')).toBeLessThan(sheet.indexOf('<mergeCells'));
+        expect(sheet.indexOf('<mergeCells')).toBeLessThan(sheet.indexOf('<pageMargins'));
+        const none = await unzip(createXlsxSync({ sheets: [{ rows: [[1]] }] }));
+        expect(none.get('xl/worksheets/sheet1.xml')!.text).not.toContain('mergeCells');
+    });
+
     it('reads back what it writes: values, formulas, formats, bold, panes and widths', async () => {
         const blob = await createXlsx({
             sheets: [

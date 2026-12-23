@@ -98,6 +98,7 @@ export interface Tokens {
     pdfviewer: TokenMetaData;
     phoneinput: TokenMetaData;
     picklist: TokenMetaData;
+    pivotgrid: TokenMetaData;
     popover: TokenMetaData;
     progressbar: TokenMetaData;
     progresscircle: TokenMetaData;
@@ -20042,6 +20043,485 @@ export default {
                 token: 'picklist.controls.gap',
                 variable: '--p-picklist-controls-gap',
                 description: 'Gap of controls'
+            }
+        ]
+    },
+    pivotgrid: {
+        description: 'PivotGrid Design Tokens',
+        tokens: [
+            {
+                name: 'pivotgrid.root.background',
+                token: 'pivotgrid.background',
+                variable: '--p-pivotgrid-background',
+                description: 'Background of the component'
+            },
+            {
+                name: 'pivotgrid.root.color',
+                token: 'pivotgrid.color',
+                variable: '--p-pivotgrid-color',
+                description: 'Text color of the component'
+            },
+            {
+                name: 'pivotgrid.root.borderColor',
+                token: 'pivotgrid.border.color',
+                variable: '--p-pivotgrid-border-color',
+                description: 'Border color of the component'
+            },
+            {
+                name: 'pivotgrid.root.borderRadius',
+                token: 'pivotgrid.border.radius',
+                variable: '--p-pivotgrid-border-radius',
+                description: 'Border radius of the component'
+            },
+            {
+                name: 'pivotgrid.root.fontSize',
+                token: 'pivotgrid.font.size',
+                variable: '--p-pivotgrid-font-size',
+                description: 'Font size of the component'
+            },
+            {
+                name: 'pivotgrid.root.transitionDuration',
+                token: 'pivotgrid.transition.duration',
+                variable: '--p-pivotgrid-transition-duration',
+                description: 'Transition duration of the component'
+            },
+            {
+                name: 'pivotgrid.root.disabledOpacity',
+                token: 'pivotgrid.disabled.opacity',
+                variable: '--p-pivotgrid-disabled-opacity',
+                description: 'Opacity of the disabled component'
+            },
+            {
+                name: 'pivotgrid.root.focusRing.width',
+                token: 'pivotgrid.focus.ring.width',
+                variable: '--p-pivotgrid-focus-ring-width',
+                description: 'Width of the focus ring of the component'
+            },
+            {
+                name: 'pivotgrid.root.focusRing.style',
+                token: 'pivotgrid.focus.ring.style',
+                variable: '--p-pivotgrid-focus-ring-style',
+                description: 'Style of the focus ring of the component'
+            },
+            {
+                name: 'pivotgrid.root.focusRing.color',
+                token: 'pivotgrid.focus.ring.color',
+                variable: '--p-pivotgrid-focus-ring-color',
+                description: 'Color of the focus ring of the component'
+            },
+            {
+                name: 'pivotgrid.root.focusRing.offset',
+                token: 'pivotgrid.focus.ring.offset',
+                variable: '--p-pivotgrid-focus-ring-offset',
+                description: 'Offset of the focus ring of the component'
+            },
+            {
+                name: 'pivotgrid.root.focusRing.shadow',
+                token: 'pivotgrid.focus.ring.shadow',
+                variable: '--p-pivotgrid-focus-ring-shadow',
+                description: 'Shadow of the focus ring of the component'
+            },
+            {
+                name: 'pivotgrid.root.sm.fontSize',
+                token: 'pivotgrid.sm.font.size',
+                variable: '--p-pivotgrid-sm-font-size',
+                description: 'Font size of the small component'
+            },
+            {
+                name: 'pivotgrid.root.lg.fontSize',
+                token: 'pivotgrid.lg.font.size',
+                variable: '--p-pivotgrid-lg-font-size',
+                description: 'Font size of the large component'
+            },
+            {
+                name: 'pivotgrid.toolbar.padding',
+                token: 'pivotgrid.toolbar.padding',
+                variable: '--p-pivotgrid-toolbar-padding',
+                description: 'Padding of the toolbar'
+            },
+            {
+                name: 'pivotgrid.toolbar.gap',
+                token: 'pivotgrid.toolbar.gap',
+                variable: '--p-pivotgrid-toolbar-gap',
+                description: 'Gap between the items of the toolbar'
+            },
+            {
+                name: 'pivotgrid.toolbar.button.size',
+                token: 'pivotgrid.toolbar.button.size',
+                variable: '--p-pivotgrid-toolbar-button-size',
+                description: 'Size of the buttons of the toolbar'
+            },
+            {
+                name: 'pivotgrid.toolbar.button.padding',
+                token: 'pivotgrid.toolbar.button.padding',
+                variable: '--p-pivotgrid-toolbar-button-padding',
+                description: 'Padding of the buttons of the toolbar'
+            },
+            {
+                name: 'pivotgrid.toolbar.button.borderRadius',
+                token: 'pivotgrid.toolbar.button.border.radius',
+                variable: '--p-pivotgrid-toolbar-button-border-radius',
+                description: 'Border radius of the buttons of the toolbar'
+            },
+            {
+                name: 'pivotgrid.toolbar.button.color',
+                token: 'pivotgrid.toolbar.button.color',
+                variable: '--p-pivotgrid-toolbar-button-color',
+                description: 'Text color of the buttons of the toolbar'
+            },
+            {
+                name: 'pivotgrid.toolbar.button.hoverBackground',
+                token: 'pivotgrid.toolbar.button.hover.background',
+                variable: '--p-pivotgrid-toolbar-button-hover-background',
+                description: 'Background of the hovered buttons of the toolbar'
+            },
+            {
+                name: 'pivotgrid.toolbar.button.pressedBackground',
+                token: 'pivotgrid.toolbar.button.pressed.background',
+                variable: '--p-pivotgrid-toolbar-button-pressed-background',
+                description: 'Background of the pressed buttons of the toolbar'
+            },
+            {
+                name: 'pivotgrid.toolbar.button.pressedColor',
+                token: 'pivotgrid.toolbar.button.pressed.color',
+                variable: '--p-pivotgrid-toolbar-button-pressed-color',
+                description: 'Text color of the pressed buttons of the toolbar'
+            },
+            {
+                name: 'pivotgrid.toolbar.background',
+                token: 'pivotgrid.toolbar.background',
+                variable: '--p-pivotgrid-toolbar-background',
+                description: 'Background of the toolbar'
+            },
+            {
+                name: 'pivotgrid.toolbar.borderColor',
+                token: 'pivotgrid.toolbar.border.color',
+                variable: '--p-pivotgrid-toolbar-border-color',
+                description: 'Border color of the toolbar'
+            },
+            {
+                name: 'pivotgrid.fieldPanel.width',
+                token: 'pivotgrid.field.panel.width',
+                variable: '--p-pivotgrid-field-panel-width',
+                description: 'Width of the field panel'
+            },
+            {
+                name: 'pivotgrid.fieldPanel.padding',
+                token: 'pivotgrid.field.panel.padding',
+                variable: '--p-pivotgrid-field-panel-padding',
+                description: 'Padding of the field panel'
+            },
+            {
+                name: 'pivotgrid.fieldPanel.gap',
+                token: 'pivotgrid.field.panel.gap',
+                variable: '--p-pivotgrid-field-panel-gap',
+                description: 'Gap between the zones of the field panel'
+            },
+            {
+                name: 'pivotgrid.fieldPanel.background',
+                token: 'pivotgrid.field.panel.background',
+                variable: '--p-pivotgrid-field-panel-background',
+                description: 'Background of the field panel'
+            },
+            {
+                name: 'pivotgrid.fieldPanel.borderColor',
+                token: 'pivotgrid.field.panel.border.color',
+                variable: '--p-pivotgrid-field-panel-border-color',
+                description: 'Border color of the field panel'
+            },
+            {
+                name: 'pivotgrid.fieldPanel.titleColor',
+                token: 'pivotgrid.field.panel.title.color',
+                variable: '--p-pivotgrid-field-panel-title-color',
+                description: 'Text color of the titles of the zones'
+            },
+            {
+                name: 'pivotgrid.zone.padding',
+                token: 'pivotgrid.zone.padding',
+                variable: '--p-pivotgrid-zone-padding',
+                description: 'Padding of the zones'
+            },
+            {
+                name: 'pivotgrid.zone.gap',
+                token: 'pivotgrid.zone.gap',
+                variable: '--p-pivotgrid-zone-gap',
+                description: 'Gap between the fields of a zone'
+            },
+            {
+                name: 'pivotgrid.zone.minHeight',
+                token: 'pivotgrid.zone.min.height',
+                variable: '--p-pivotgrid-zone-min-height',
+                description: 'Smallest height of the zones'
+            },
+            {
+                name: 'pivotgrid.zone.borderRadius',
+                token: 'pivotgrid.zone.border.radius',
+                variable: '--p-pivotgrid-zone-border-radius',
+                description: 'Border radius of the zones'
+            },
+            {
+                name: 'pivotgrid.zone.borderColor',
+                token: 'pivotgrid.zone.border.color',
+                variable: '--p-pivotgrid-zone-border-color',
+                description: 'Border color of the zones'
+            },
+            {
+                name: 'pivotgrid.zone.overBackground',
+                token: 'pivotgrid.zone.over.background',
+                variable: '--p-pivotgrid-zone-over-background',
+                description: 'Background of the zone under a dragged field'
+            },
+            {
+                name: 'pivotgrid.zone.overBorderColor',
+                token: 'pivotgrid.zone.over.border.color',
+                variable: '--p-pivotgrid-zone-over-border-color',
+                description: 'Border color of the zone under a dragged field'
+            },
+            {
+                name: 'pivotgrid.zone.emptyColor',
+                token: 'pivotgrid.zone.empty.color',
+                variable: '--p-pivotgrid-zone-empty-color',
+                description: 'Text color of an empty zone'
+            },
+            {
+                name: 'pivotgrid.zone.dropColor',
+                token: 'pivotgrid.zone.drop.color',
+                variable: '--p-pivotgrid-zone-drop-color',
+                description: 'Color of the place where a dragged field lands'
+            },
+            {
+                name: 'pivotgrid.chip.height',
+                token: 'pivotgrid.chip.height',
+                variable: '--p-pivotgrid-chip-height',
+                description: 'Height of the fields'
+            },
+            {
+                name: 'pivotgrid.chip.gap',
+                token: 'pivotgrid.chip.gap',
+                variable: '--p-pivotgrid-chip-gap',
+                description: 'Gap between the parts of a field'
+            },
+            {
+                name: 'pivotgrid.chip.borderRadius',
+                token: 'pivotgrid.chip.border.radius',
+                variable: '--p-pivotgrid-chip-border-radius',
+                description: 'Border radius of the fields'
+            },
+            {
+                name: 'pivotgrid.chip.button.size',
+                token: 'pivotgrid.chip.button.size',
+                variable: '--p-pivotgrid-chip-button-size',
+                description: 'Size of the buttons of the fields'
+            },
+            {
+                name: 'pivotgrid.chip.button.borderRadius',
+                token: 'pivotgrid.chip.button.border.radius',
+                variable: '--p-pivotgrid-chip-button-border-radius',
+                description: 'Border radius of the buttons of the fields'
+            },
+            {
+                name: 'pivotgrid.chip.button.color',
+                token: 'pivotgrid.chip.button.color',
+                variable: '--p-pivotgrid-chip-button-color',
+                description: 'Color of the buttons of the fields'
+            },
+            {
+                name: 'pivotgrid.chip.button.hoverBackground',
+                token: 'pivotgrid.chip.button.hover.background',
+                variable: '--p-pivotgrid-chip-button-hover-background',
+                description: 'Background of the hovered buttons of the fields'
+            },
+            {
+                name: 'pivotgrid.chip.button.hoverColor',
+                token: 'pivotgrid.chip.button.hover.color',
+                variable: '--p-pivotgrid-chip-button-hover-color',
+                description: 'Color of the hovered buttons of the fields'
+            },
+            {
+                name: 'pivotgrid.chip.button.activeColor',
+                token: 'pivotgrid.chip.button.active.color',
+                variable: '--p-pivotgrid-chip-button-active-color',
+                description: 'Color of the filter button of a filtered field'
+            },
+            {
+                name: 'pivotgrid.chip.background',
+                token: 'pivotgrid.chip.background',
+                variable: '--p-pivotgrid-chip-background',
+                description: 'Background of the fields'
+            },
+            {
+                name: 'pivotgrid.chip.borderColor',
+                token: 'pivotgrid.chip.border.color',
+                variable: '--p-pivotgrid-chip-border-color',
+                description: 'Border color of the fields'
+            },
+            {
+                name: 'pivotgrid.chip.color',
+                token: 'pivotgrid.chip.color',
+                variable: '--p-pivotgrid-chip-color',
+                description: 'Text color of the fields'
+            },
+            {
+                name: 'pivotgrid.header.fontSize',
+                token: 'pivotgrid.header.font.size',
+                variable: '--p-pivotgrid-header-font-size',
+                description: 'Font size of the column headers'
+            },
+            {
+                name: 'pivotgrid.header.fontWeight',
+                token: 'pivotgrid.header.font.weight',
+                variable: '--p-pivotgrid-header-font-weight',
+                description: 'Font weight of the column headers'
+            },
+            {
+                name: 'pivotgrid.header.background',
+                token: 'pivotgrid.header.background',
+                variable: '--p-pivotgrid-header-background',
+                description: 'Background of the column headers'
+            },
+            {
+                name: 'pivotgrid.header.color',
+                token: 'pivotgrid.header.color',
+                variable: '--p-pivotgrid-header-color',
+                description: 'Text color of the column headers'
+            },
+            {
+                name: 'pivotgrid.header.strongColor',
+                token: 'pivotgrid.header.strong.color',
+                variable: '--p-pivotgrid-header-strong-color',
+                description: 'Text color of the group and total headers'
+            },
+            {
+                name: 'pivotgrid.header.borderColor',
+                token: 'pivotgrid.header.border.color',
+                variable: '--p-pivotgrid-header-border-color',
+                description: 'Border color of the column headers'
+            },
+            {
+                name: 'pivotgrid.header.hoverBackground',
+                token: 'pivotgrid.header.hover.background',
+                variable: '--p-pivotgrid-header-hover-background',
+                description: 'Background of the hovered sortable headers'
+            },
+            {
+                name: 'pivotgrid.header.sortedColor',
+                token: 'pivotgrid.header.sorted.color',
+                variable: '--p-pivotgrid-header-sorted-color',
+                description: 'Color of the sort icon'
+            },
+            {
+                name: 'pivotgrid.row.borderColor',
+                token: 'pivotgrid.row.border.color',
+                variable: '--p-pivotgrid-row-border-color',
+                description: 'Border color of the cells'
+            },
+            {
+                name: 'pivotgrid.row.hoverBackground',
+                token: 'pivotgrid.row.hover.background',
+                variable: '--p-pivotgrid-row-hover-background',
+                description: 'Background of the hovered rows'
+            },
+            {
+                name: 'pivotgrid.cell.padding',
+                token: 'pivotgrid.cell.padding',
+                variable: '--p-pivotgrid-cell-padding',
+                description: 'Padding of the cells'
+            },
+            {
+                name: 'pivotgrid.cell.selectedBackground',
+                token: 'pivotgrid.cell.selected.background',
+                variable: '--p-pivotgrid-cell-selected-background',
+                description: 'Background of the selected cells'
+            },
+            {
+                name: 'pivotgrid.cell.selectedColor',
+                token: 'pivotgrid.cell.selected.color',
+                variable: '--p-pivotgrid-cell-selected-color',
+                description: 'Text color of the selected cells'
+            },
+            {
+                name: 'pivotgrid.cell.emptyColor',
+                token: 'pivotgrid.cell.empty.color',
+                variable: '--p-pivotgrid-cell-empty-color',
+                description: 'Text color of the empty cells and of the empty grid'
+            },
+            {
+                name: 'pivotgrid.group.fontWeight',
+                token: 'pivotgrid.group.font.weight',
+                variable: '--p-pivotgrid-group-font-weight',
+                description: 'Font weight of the group rows and the totals'
+            },
+            {
+                name: 'pivotgrid.total.background',
+                token: 'pivotgrid.total.background',
+                variable: '--p-pivotgrid-total-background',
+                description: 'Background of the total rows and columns'
+            },
+            {
+                name: 'pivotgrid.focus.width',
+                token: 'pivotgrid.focus.width',
+                variable: '--p-pivotgrid-focus-width',
+                description: 'Width of the outline of the focused cell'
+            },
+            {
+                name: 'pivotgrid.focus.color',
+                token: 'pivotgrid.focus.color',
+                variable: '--p-pivotgrid-focus-color',
+                description: 'Color of the outline of the focused cell'
+            },
+            {
+                name: 'pivotgrid.heatmap.color',
+                token: 'pivotgrid.heatmap.color',
+                variable: '--p-pivotgrid-heatmap-color',
+                description: 'Color of the heat map, mixed into the cells by their value'
+            },
+            {
+                name: 'pivotgrid.statusBar.padding',
+                token: 'pivotgrid.status.bar.padding',
+                variable: '--p-pivotgrid-status-bar-padding',
+                description: 'Padding of the status bar'
+            },
+            {
+                name: 'pivotgrid.statusBar.height',
+                token: 'pivotgrid.status.bar.height',
+                variable: '--p-pivotgrid-status-bar-height',
+                description: 'Height of the status bar'
+            },
+            {
+                name: 'pivotgrid.statusBar.gap',
+                token: 'pivotgrid.status.bar.gap',
+                variable: '--p-pivotgrid-status-bar-gap',
+                description: 'Gap between the items of the status bar'
+            },
+            {
+                name: 'pivotgrid.statusBar.fontSize',
+                token: 'pivotgrid.status.bar.font.size',
+                variable: '--p-pivotgrid-status-bar-font-size',
+                description: 'Font size of the status bar'
+            },
+            {
+                name: 'pivotgrid.statusBar.background',
+                token: 'pivotgrid.status.bar.background',
+                variable: '--p-pivotgrid-status-bar-background',
+                description: 'Background of the status bar'
+            },
+            {
+                name: 'pivotgrid.statusBar.borderColor',
+                token: 'pivotgrid.status.bar.border.color',
+                variable: '--p-pivotgrid-status-bar-border-color',
+                description: 'Border color of the status bar'
+            },
+            {
+                name: 'pivotgrid.statusBar.color',
+                token: 'pivotgrid.status.bar.color',
+                variable: '--p-pivotgrid-status-bar-color',
+                description: 'Text color of the status bar'
+            },
+            {
+                name: 'pivotgrid.statusBar.valueColor',
+                token: 'pivotgrid.status.bar.value.color',
+                variable: '--p-pivotgrid-status-bar-value-color',
+                description: 'Text color of the values of the status bar'
             }
         ]
     },

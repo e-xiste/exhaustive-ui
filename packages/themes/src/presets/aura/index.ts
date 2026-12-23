@@ -90,6 +90,7 @@ import panelmenu from '@exhaustive-ui/themes/aura/panelmenu';
 import password from '@exhaustive-ui/themes/aura/password';
 import phoneinput from '@exhaustive-ui/themes/aura/phoneinput';
 import picklist from '@exhaustive-ui/themes/aura/picklist';
+import pivotgrid from '@exhaustive-ui/themes/aura/pivotgrid';
 import popover from '@exhaustive-ui/themes/aura/popover';
 import progressbar from '@exhaustive-ui/themes/aura/progressbar';
 import progresscircle from '@exhaustive-ui/themes/aura/progresscircle';
@@ -227,6 +228,7 @@ export default {
         password,
         phoneinput,
         picklist,
+        pivotgrid,
         popover,
         progressbar,
         progresscircle,

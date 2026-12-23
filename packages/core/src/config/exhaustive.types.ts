@@ -81,6 +81,7 @@ import type { PanelPassThrough } from '@exhaustive-ui/core/types/panel';
 import type { PanelMenuPassThrough } from '@exhaustive-ui/core/types/panelmenu';
 import type { PdfViewerPassThrough } from '@exhaustive-ui/core/types/pdfviewer';
 import type { PhoneInputPassThrough } from '@exhaustive-ui/core/types/phoneinput';
+import type { PivotGridPassThrough } from '@exhaustive-ui/core/types/pivotgrid';
 import type { PopoverPassThrough } from '@exhaustive-ui/core/types/popover';
 import type { ProgressBarPassThrough } from '@exhaustive-ui/core/types/progressbar';
 import type { ProgressCirclePassThrough } from '@exhaustive-ui/core/types/progresscircle';
@@ -221,6 +222,7 @@ export interface GlobalPassThrough {
     overlayBadge?: OverlayBadgePassThrough;
     pdfViewer?: PdfViewerPassThrough;
     phoneInput?: PhoneInputPassThrough;
+    pivotGrid?: PivotGridPassThrough;
     progressBar?: ProgressBarPassThrough;
     progressCircle?: ProgressCirclePassThrough;
     progressSpinner?: ProgressSpinnerPassThrough;

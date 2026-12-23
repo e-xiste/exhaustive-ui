@@ -122,6 +122,10 @@ export interface XlsxSheet {
      * Number of columns that stay visible at the start when scrolling.
      */
     frozenColumns?: number;
+    /**
+     * Ranges of merged cells, such as `A1:C1`, counted from the first row of the sheet (the header row included).
+     */
+    merges?: string[];
 }
 
 /**
@@ -528,6 +532,14 @@ function writeFormula(ref: string, cell: XlsxCell, numFmt: string | undefined, b
     return { xml, length };
 }
 
+const MERGE_RANGE = /^\$?[A-Z]{1,3}\$?[1-9]\d{0,6}:\$?[A-Z]{1,3}\$?[1-9]\d{0,6}$/;
+
+/** The merged cells of a sheet, without the ranges that are not `A1:B2` references. */
+function mergeCells(merges: string[] | undefined): string {
+    const ranges = (merges ?? []).map((range) => String(range).trim().toUpperCase().replace(/\$/g, '')).filter((range) => MERGE_RANGE.test(range));
+    return ranges.length ? `<mergeCells count="${ranges.length}">${ranges.map((range) => `<mergeCell ref="${range}"/>`).join('')}</mergeCells>` : '';
+}
+
 interface WrittenSheet {
     xml: string;
     /** Range of the auto filter, such as `$A$1:$C$10`, for the defined name of the workbook. */
@@ -610,6 +622,7 @@ function writeSheet(sheet: XlsxSheet, index: number, styles: StyleRegistry, stri
         `<cols>${cols}</cols>` +
         `<sheetData>${rowXml.join('')}</sheetData>` +
         (filter ? `<autoFilter ref="${ref}"/>` : '') +
+        mergeCells(sheet.merges) +
         '<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/>' +
         '</worksheet>';
 

@@ -326,16 +326,17 @@ export function pivotNodeOf(axis: PivotAxis, path: readonly string[]): number {
 }
 
 /**
- * The largest and the smallest value shown in the cells of the last level of rows and columns, for a heat map.
+ * The largest and the smallest value shown in the cells of the last level of rows and columns, for a heat map; `rowNodes` null reads every row node.
  * @group Method
  */
-export function pivotLeafRange(result: PivotResult, rowNodes: ArrayLike<number>, columns: readonly PivotColumn[], shown: (row: number, column: number, valueIndex: number) => number | null): Map<number, { min: number; max: number }> {
+export function pivotLeafRange(result: PivotResult, rowNodes: ArrayLike<number> | null, columns: readonly PivotColumn[], shown: (row: number, column: number, valueIndex: number) => number | null): Map<number, { min: number; max: number }> {
     const out = new Map<number, { min: number; max: number }>();
     const lastRow = result.rows.levels.length;
     const lastColumn = result.columns.levels.length;
-    for (let i = 0; i < rowNodes.length; i++) {
-        const r = rowNodes[i];
-        if (result.rows.depth[r] !== lastRow || (lastRow === 0 && r !== 0)) continue;
+    const count = rowNodes ? rowNodes.length : result.rows.size;
+    for (let i = 0; i < count; i++) {
+        const r = rowNodes ? rowNodes[i] : i;
+        if (result.rows.depth[r] !== lastRow) continue;
         for (const column of columns) {
             if (lastColumn > 0 && (column.kind !== 'leaf' || column.collapsed)) continue;
             const v = shown(r, column.node, column.valueIndex);

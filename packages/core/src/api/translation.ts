@@ -226,6 +226,10 @@ export interface Translation {
      */
     phoneInput?: TranslationSection;
     /**
+     * Texts of PivotGrid, by key of `PivotGridLabels`; missing keys fall back to English.
+     */
+    pivotGrid?: TranslationSection;
+    /**
      * Texts of QRCode, by key of `QRCodeLabels`; missing keys fall back to English.
      */
     qrCode?: TranslationSection;
