@@ -65,7 +65,7 @@ function sales(): Sale[] {
                 <p-button label="Save" icon="pi pi-save" severity="secondary" size="small" (onClick)="save()" />
                 <p-button label="Restore" icon="pi pi-undo" severity="secondary" size="small" [disabled]="!saved()" (onClick)="restore()" />
             </div>
-            <p-pivot-grid [data]="data" [fields]="fields" [(layout)]="layout" ariaLabel="Sales" />
+            <p-pivot-grid [data]="data" [fields]="fields" [(layout)]="layout" ariaLabel="Sales with a saved layout" />
         </div>
         <app-code></app-code>
     `
