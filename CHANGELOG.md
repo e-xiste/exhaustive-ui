@@ -4,6 +4,13 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **pivotgrid:** new PivotGrid component, a dependency-free pivot table: rows and columns grouped by fields with subtotals and grand totals, sums, averages, counts, distinct counts, minimums, maximums or custom aggregates, several values, values shown as shares, date grouping by year, quarter, month, week or day in the locale, filters by values, labels, totals and top N, sorting by label or by the values of a column, drill-down to the records, a heat map, a field panel with drag and drop and a keyboard equivalent for every move, an APG treegrid with virtualized rows and columns (100,000 records aggregated in about 200 ms), and an Excel export with merged headers. The aggregation engine is exported as a pure function, `computePivot`.
+- **xlsx:** sheets accept `merges`, ranges of merged cells such as `A1:C1`.
+
 ## 22.23.0 (2026-12-19)
 
 A new Gantt component: automatic scheduling on a working calendar, the critical path, a keyboard equivalent for every drag, 10,000 virtualized tasks, and PNG and Excel exports, with no dependency.

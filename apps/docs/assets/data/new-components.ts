@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'pivotgrid',
+        name: 'PivotGrid',
+        route: '/pivotgrid',
+        since: '22.24',
+        summary: 'A pivot table with a drag and drop field panel, sums, averages, counts and custom aggregates, subtotals, date grouping, filters, sorting by value, drill-down to the records, a heat map, 100,000 records and an Excel export.'
+    },
+    {
         id: 'gantt',
         name: 'Gantt',
         route: '/gantt',

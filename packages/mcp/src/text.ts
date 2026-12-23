@@ -248,9 +248,10 @@ const SYNONYMS: Record<string, string[]> = {
     wysiwyg: ['richtexteditor', 'editor'],
     spreadsheet: ['xlsx', 'excel', 'sheet', 'formula', 'grid'],
     gantt: ['project', 'planning', 'schedule', 'timeline', 'dependency', 'milestone', 'critical'],
+    pivot: ['pivotgrid', 'aggregate', 'crosstab', 'summary', 'report'],
     milestone: ['gantt', 'timeline'],
     project: ['gantt', 'kanban'],
-    xlsx: ['excel', 'export', 'spreadsheet']
+    xlsx: ['excel', 'export', 'spreadsheet', 'pivotgrid']
 };
 
 /** Crude English stemmer, good enough to match "sorting" against "sortable". */
