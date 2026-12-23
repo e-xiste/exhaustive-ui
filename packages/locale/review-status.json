@@ -85,7 +85,7 @@
     },
     "fr": {
         "status": "reviewed-by-maintainer",
-        "notes": "Reviewed by the maintainer, a native speaker (#105)."
+        "notes": "Reviewed by the maintainer, a native speaker (#105). The spreadsheet and gantt sections were added after this review and still need one (#120)."
     },
     "gl": {
         "status": "translated-needs-native-review",
@@ -241,7 +241,7 @@
     },
     "zh-CN": {
         "status": "reviewed-by-maintainer",
-        "notes": "Native review by @lb1192176991-lab (#104): consistent filter and sort terms, Monday as first day, natural wording."
+        "notes": "Native review by @lb1192176991-lab (#104): consistent filter and sort terms, Monday as first day, natural wording. The spreadsheet and gantt sections were added after this review and still need one (#121)."
     },
     "zh-TW": {
         "status": "translated-needs-native-review",
