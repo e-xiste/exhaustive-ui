@@ -3258,6 +3258,8 @@ export class Gantt<T = any> extends BaseComponent<GanttPassThrough> {
         const editable = this.editable();
         const { predecessors, successors } = this.neighbours();
         const links = [...(predecessors[index] ?? []), ...(successors[index] ?? [])];
+        // Plain-text menu labels need FSI/PDI so task names cannot reorder the dependency arrow.
+        const isolatedName = (id: GanttId) => `\u2068${this.taskName(id)}\u2069`;
         const summary = schedule.at(index).summary;
         const items: MenuItem[] = [
             { id: 'linkTo', label: texts.linkTo, disabled: !editable, command: () => this.openLinkDialog(index) },
@@ -3267,7 +3269,7 @@ export class Gantt<T = any> extends BaseComponent<GanttPassThrough> {
                 disabled: !editable || !links.length,
                 items: links.map((dependency, k) => ({
                     id: `removeDependency-${k}`,
-                    label: formatMessage(texts.dependencyItem, { from: this.taskName(dependency.from), to: this.taskName(dependency.to), type: texts.dependencyTypes[dependency.type ?? 'FS'] }, locale),
+                    label: formatMessage(texts.dependencyItem, { from: isolatedName(dependency.from), to: isolatedName(dependency.to), type: texts.dependencyTypes[dependency.type ?? 'FS'] }, locale),
                     command: () => this.deleteDependency(dependency)
                 }))
             },

@@ -614,6 +614,15 @@ describe('Gantt', () => {
             gantt.closeLinkDialog();
         });
 
+        it('isolates task names around the arrow in an RTL dependency menu label', async () => {
+            host.dir.set('rtl');
+            host.labels.set({ dependencyItem: '{from} ← {to}' });
+            await render();
+            const remove = gantt.buildMenu(indexOf('b3')).find((item) => item.id === 'removeDependency')!;
+            const labels = remove.items!.map((item) => item.label);
+            expect(labels).toContain('\u2068Front-end development\u2069 ← \u2068QA and accessibility\u2069');
+        });
+
         it('removes a dependency from the context menu', async () => {
             const items = gantt.buildMenu(indexOf('b3'));
             const remove = items.find((item) => item.id === 'removeDependency')!;
