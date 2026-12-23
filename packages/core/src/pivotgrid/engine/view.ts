@@ -31,12 +31,26 @@ function collator(locale: string | undefined): Intl.Collator {
     return result;
 }
 
+/**
+ * Order of two members of a number level: the finite numbers first, in increasing order, then the members that are not numbers, equal to each
+ * other (the caller orders them by their labels). A consistent order, whatever the values hold.
+ * @group Method
+ */
+export function compareNumbers(a: unknown, b: unknown): number {
+    const x = typeof a === 'number' ? a : typeof a === 'string' && a.trim() !== '' ? Number(a) : Number.NaN;
+    const y = typeof b === 'number' ? b : typeof b === 'string' && b.trim() !== '' ? Number(b) : Number.NaN;
+    const fx = Number.isFinite(x);
+    const fy = Number.isFinite(y);
+    if (fx && fy) return x === y ? 0 : x < y ? -1 : 1;
+    return fx === fy ? 0 : fx ? -1 : 1;
+}
+
 /** The natural order of the members of a level: blanks last, then the comparer of the field, then the order of the type. */
 function naturalCompare(axis: PivotAxis, level: PivotLevel, locale: string | undefined): (a: number, b: number) => number {
     const { key, value, label, rank } = axis;
     const custom = level.definition?.sort;
     let textRank: Map<string, number> | null = null;
-    if (!custom && (level.type === 'string' || !level.type)) {
+    if (!custom && (level.type === 'string' || level.type === 'number' || !level.type)) {
         // the distinct labels of the level are ordered once, then nodes compare by rank
         const distinct = new Set<string>();
         for (let n = 1; n < axis.size; n++) if (axis.levels[axis.depth[n] - 1] === level) distinct.add(label[n]);
@@ -48,11 +62,8 @@ function naturalCompare(axis: PivotAxis, level: PivotLevel, locale: string | und
         switch (level.type) {
             case 'date':
                 return rank[a] - rank[b];
-            case 'number': {
-                const x = Number(value[a]);
-                const y = Number(value[b]);
-                return x === y ? 0 : x < y ? -1 : 1;
-            }
+            case 'number':
+                return compareNumbers(value[a], value[b]) || (textRank ? textRank.get(label[a])! - textRank.get(label[b])! : 0);
             case 'boolean':
                 return (key[a] === 'true' ? 1 : 0) - (key[b] === 'true' ? 1 : 0);
             default:
@@ -334,7 +345,8 @@ export function pivotNodeOf(axis: PivotAxis, path: readonly string[]): number {
 }
 
 /**
- * The largest and the smallest value shown in the cells of the last level of rows and columns, for a heat map; `rowNodes` null reads every row node.
+ * The largest and the smallest value shown in the cells of the last level of rows and columns, by value index, for a heat map. It reads only the
+ * cells that hold records, so its cost follows the records rather than rows × columns. `rowNodes` restricts it to some rows; null reads them all.
  * @group Method
  * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
@@ -342,21 +354,35 @@ export function pivotLeafRange(result: PivotResult, rowNodes: ArrayLike<number> 
     const out = new Map<number, { min: number; max: number }>();
     const lastRow = result.rows.levels.length;
     const lastColumn = result.columns.levels.length;
-    const count = rowNodes ? rowNodes.length : result.rows.size;
-    for (let i = 0; i < count; i++) {
-        const r = rowNodes ? rowNodes[i] : i;
-        if (result.rows.depth[r] !== lastRow) continue;
-        for (const column of columns) {
-            if (lastColumn > 0 && (column.kind !== 'leaf' || column.collapsed)) continue;
-            const v = shown(r, column.node, column.valueIndex);
+    // the value indexes of each column node of the last level
+    const valuesOf = new Map<number, number[]>();
+    for (const column of columns) {
+        if (lastColumn > 0 && (column.kind !== 'leaf' || column.collapsed)) continue;
+        if (lastColumn === 0 && column.node !== 0) continue;
+        let list = valuesOf.get(column.node);
+        if (!list) valuesOf.set(column.node, (list = []));
+        list.push(column.valueIndex);
+    }
+    let rowMask: Uint8Array | null = null;
+    if (rowNodes) {
+        rowMask = new Uint8Array(result.rows.size);
+        for (let i = 0; i < rowNodes.length; i++) rowMask[rowNodes[i]] = 1;
+    }
+    const depth = result.rows.depth;
+    result.forEachCell((r, c) => {
+        if (depth[r] !== lastRow || (rowMask && !rowMask[r])) return;
+        const list = valuesOf.get(c);
+        if (!list) return;
+        for (const valueIndex of list) {
+            const v = shown(r, c, valueIndex);
             if (v === null || !Number.isFinite(v)) continue;
-            const range = out.get(column.valueIndex);
-            if (!range) out.set(column.valueIndex, { min: v, max: v });
+            const range = out.get(valueIndex);
+            if (!range) out.set(valueIndex, { min: v, max: v });
             else {
                 if (v < range.min) range.min = v;
                 if (v > range.max) range.max = v;
             }
         }
-    }
+    });
     return out;
 }

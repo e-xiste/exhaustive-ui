@@ -1,5 +1,5 @@
 import type { PivotAggregate, PivotAxisField, PivotField, PivotFilter, PivotLayout, PivotShowAs, PivotValue } from '@exhaustive-ui/core/types/pivotgrid';
-import { createKeyReader, defaultDayParts, escapePivotKey, plainMemberKey, PIVOT_EMPTY_KEY, type PivotDayParts, type PivotKeyReader, type PivotLevel, resolvePivotLevel } from './members';
+import { createKeyReader, defaultDayParts, escapePivotKey, isPivotDateGroup, PIVOT_EMPTY_KEY, pivotFilterMemberKey, type PivotDayParts, type PivotKeyReader, type PivotLevel, resolvePivotLevel } from './members';
 
 /**
  * Options of {@link computePivot}.
@@ -71,8 +71,13 @@ export interface PivotResult<T = any> {
     value(row: number, column: number, valueIndex: number): number | null;
     /** Number of records of a row node by a column node. */
     count(row: number, column: number): number;
-    /** The records of a row node by a column node. */
+    /** The records of a row node by a column node, in the order of the data. */
     records(row: number, column: number): T[];
+    /**
+     * Calls `callback` for every row node and column node that hold records, totals included, in no particular order. Much faster than reading
+     * every pair of nodes when most of them are empty.
+     */
+    forEachCell(callback: (row: number, column: number) => void): void;
 }
 
 /**
@@ -83,11 +88,9 @@ class Store {
     capacity = 0;
     data = new Float64Array(0);
     readonly stride: number;
-    lists: number[][] | null = null;
 
-    constructor(valueCount: number, withLists: boolean) {
+    constructor(valueCount: number) {
         this.stride = 1 + 5 * valueCount;
-        if (withLists) this.lists = [];
     }
 
     ensure(size: number): void {
@@ -100,7 +103,11 @@ class Store {
     }
 }
 
-const DENSE_LIMIT = 262_144;
+/**
+ * Largest number of doubles of a dense store (32 MB): beyond it the cells go in a hash table that only holds the cells with records. A dense store
+ * holds every pair of nodes, so its size is rows × columns × (1 + 5 × values).
+ */
+const DENSE_DOUBLES = 4_194_304;
 
 /** Slots of the cells of a sparse pivot: an open addressing table of (row, column) pairs on typed arrays. */
 class SlotTable {
@@ -131,6 +138,12 @@ class SlotTable {
         this.slots[h] = slot;
     }
 
+    /** Calls `callback` with each pair of nodes and its slot. */
+    forEach(callback: (row: number, column: number, slot: number) => void): void {
+        const { rows, columns, slots } = this;
+        for (let i = 0; i < rows.length; i++) if (rows[i] >= 0) callback(rows[i], columns[i], slots[i]);
+    }
+
     get(r: number, c: number): number {
         let h = (Math.imul(r, 0x9e3779b1) ^ Math.imul(c, 0x85ebca77)) & this.mask;
         for (;;) {
@@ -158,9 +171,12 @@ class SlotTable {
     }
 }
 
-/** Whether a value counts as a value: not `null`, `undefined` nor `NaN`. */
+/**
+ * Whether a value counts as a value, for every aggregation: not `null` nor `undefined`, and when it is a number, a finite one (`NaN` and the
+ * infinities are left out, so `count` and `sum` agree on the records they read).
+ */
 function present(value: unknown): boolean {
-    return value !== null && value !== undefined && !(typeof value === 'number' && Number.isNaN(value));
+    return value !== null && value !== undefined && !(typeof value === 'number' && !Number.isFinite(value));
 }
 
 function kindOf(aggregate: PivotAggregate | undefined): AggregateKind {
@@ -182,19 +198,25 @@ function distinctKey(value: unknown): unknown {
 }
 
 /**
- * Aggregates a list of values with an aggregation, with the rules of the pivot (numbers only for `sum`, `avg`, `min` and `max`).
+ * Aggregates a list of values with an aggregation, with the rules of the pivot: `null`, `undefined`, `NaN` and the infinities are not values;
+ * `sum`, `avg`, `min` and `max` read the finite numbers, `count` and `distinctCount` every value. A custom aggregation receives the values and
+ * the records that hold them, in the same order: `records[i]` is the record of `values[i]`.
  * @param values - The values of the field.
- * @param records - The records, for a custom aggregation.
+ * @param records - The records of the values, one per value, for a custom aggregation.
  * @param aggregate - The aggregation.
  * @group Method
  */
 export function aggregatePivotValues<T>(values: readonly unknown[], records: readonly T[], aggregate: PivotAggregate | undefined): number | null {
     const kind = kindOf(aggregate);
     if (kind === 'custom') {
-        const result = (aggregate as (values: any[], records: T[]) => number | null | undefined)(
-            values.filter((value) => present(value)),
-            records as T[]
-        );
+        const kept: unknown[] = [];
+        const keptRecords: T[] = [];
+        for (let i = 0; i < values.length; i++) {
+            if (!present(values[i])) continue;
+            kept.push(values[i]);
+            keptRecords.push(records[i]);
+        }
+        const result = (aggregate as (values: any[], records: T[]) => number | null | undefined)(kept, keptRecords);
         return typeof result === 'number' && !Number.isNaN(result) ? result : null;
     }
     if (kind === 'count') return values.reduce<number>((n, value) => n + (present(value) ? 1 : 0), 0);
@@ -340,11 +362,6 @@ export function numberAxis(axis: PivotAxis): void {
     }
 }
 
-/** Normalized key of a member given in a filter. */
-function filterKey(value: unknown): string {
-    return typeof value === 'string' ? value : plainMemberKey(value);
-}
-
 function matchesLabel(text: string, condition: NonNullable<PivotFilter['label']>, locale: string | undefined): boolean {
     const a = text.toLocaleLowerCase(locale);
     const b = String(condition.value ?? '').toLocaleLowerCase(locale);
@@ -391,11 +408,16 @@ function matchesValue(total: number | null, condition: NonNullable<PivotFilter['
     }
 }
 
-/** The records kept by the filters, as a mask. */
+/**
+ * The records kept by the filters, as a mask. Every filter applies, the ones of fields that are not in the rows or columns included, in a fixed
+ * order: the levels of the rows, outermost first, then those of the columns, then the other keys in alphabetical order. The member lists and
+ * label conditions come first, then the conditions on the totals, each over the records the ones before it left.
+ */
 function applyFilters<T>(
     data: readonly T[],
     filters: Record<string, PivotFilter> | undefined,
     values: PivotValue<T>[],
+    axes: readonly PivotLevel[][],
     fields: readonly PivotField[] | undefined,
     dayParts: (value: unknown) => PivotDayParts | null,
     firstDayOfWeek: number,
@@ -404,22 +426,32 @@ function applyFilters<T>(
 ): Uint8Array {
     const keep = new Uint8Array(data.length).fill(1);
     if (!filters) return keep;
-    const entries = Object.entries(filters).filter(([, filter]) => !!filter);
-    if (!entries.length) return keep;
-    const prepared = entries.map(([key, filter]) => {
-        const colon = key.lastIndexOf(':');
-        const group = colon > 0 ? key.slice(colon + 1) : undefined;
-        const axisField: PivotAxisField = group && ['year', 'quarter', 'month', 'week', 'day'].includes(group) ? { field: key.slice(0, colon), dateGroup: group as PivotAxisField['dateGroup'] } : { field: key };
-        const level = resolvePivotLevel(axisField, fields, data as any[]);
+    const prepared: { filter: PivotFilter; level: PivotLevel; parent: PivotLevel | undefined; reader: PivotKeyReader; keys: string[] }[] = [];
+    const seen = new Set<string>();
+    const prepare = (level: PivotLevel, parent: PivotLevel | undefined) => {
+        const filter = filters[level.key];
+        if (!filter || seen.has(level.key)) return;
+        seen.add(level.key);
         const reader = createKeyReader(level, dayParts, firstDayOfWeek);
         const keys = new Array<string>(data.length);
         for (let i = 0; i < data.length; i++) keys[i] = reader.read(data[i]);
-        return { filter, level, reader, keys };
-    });
+        prepared.push({ filter, level, parent, reader, keys });
+    };
+    for (const levels of axes) levels.forEach((level, d) => prepare(level, d > 0 ? levels[d - 1] : undefined));
+    for (const key of Object.keys(filters).sort()) {
+        if (seen.has(key) || !filters[key]) continue;
+        const colon = key.lastIndexOf(':');
+        const group = colon > 0 ? key.slice(colon + 1) : undefined;
+        const axisField: PivotAxisField = isPivotDateGroup(group) ? { field: key.slice(0, colon), dateGroup: group } : { field: key };
+        const level = resolvePivotLevel(axisField, fields, data as any[]);
+        // a key that names a date field without its grouping reads it by year, but stays under its own key
+        prepare(level.key === key ? level : { ...level, key }, undefined);
+    }
+    if (!prepared.length) return keep;
     // member lists and label conditions first
-    for (const { filter, level, reader, keys } of prepared) {
-        const include = filter.include ? new Set(filter.include.map(filterKey)) : null;
-        const exclude = filter.exclude?.length ? new Set(filter.exclude.map(filterKey)) : null;
+    for (const { filter, level, parent, reader, keys } of prepared) {
+        const include = filter.include ? new Set(filter.include.map(pivotFilterMemberKey)) : null;
+        const exclude = filter.exclude?.length ? new Set(filter.exclude.map(pivotFilterMemberKey)) : null;
         const labelCache = filter.label ? new Map<string, boolean>() : null;
         for (let i = 0; i < data.length; i++) {
             if (!keep[i]) continue;
@@ -429,7 +461,8 @@ function applyFilters<T>(
             else if (labelCache) {
                 let ok = labelCache.get(key);
                 if (ok === undefined) {
-                    ok = matchesLabel(label(level, reader.value(key), key, undefined), filter.label!, locale);
+                    // the label as the grid shows it, under the level above it
+                    ok = matchesLabel(label(level, reader.value(key), key, parent), filter.label!, locale);
                     labelCache.set(key, ok);
                 }
                 if (!ok) keep[i] = 0;
@@ -508,7 +541,7 @@ export function computePivot<T = any>(data: readonly T[] | null | undefined, fie
     const columnLevels = resolvePivotLevels(layout.columns, defs, records);
     const values = (layout.values ?? []).filter((value) => !!value?.field) as PivotValue<T>[];
     const kinds = values.map((value) => kindOf(value.aggregate));
-    const keep = applyFilters(records, layout.filters, values, defs, dayParts, firstDayOfWeek, label, options.locale);
+    const keep = applyFilters(records, layout.filters, values, [rowLevels, columnLevels], defs, dayParts, firstDayOfWeek, label, options.locale);
 
     const rowReaders = rowLevels.map((level) => createKeyReader(level, dayParts, firstDayOfWeek));
     const columnReaders = columnLevels.map((level) => createKeyReader(level, dayParts, firstDayOfWeek));
@@ -534,9 +567,8 @@ export function computePivot<T = any>(data: readonly T[] | null | undefined, fie
     const columns = freezeAxis(columnBuilder, columnLevels, columnReaders, label);
     const R = rows.size;
     const C = columns.size;
-    const dense = R * C <= DENSE_LIMIT;
-    const needLists = kinds.some((kind) => kind === 'custom' || kind === 'distinctCount');
-    const store = new Store(values.length, needLists);
+    const store = new Store(values.length);
+    const dense = R * C * store.stride <= DENSE_DOUBLES;
     const slots = dense ? null : new SlotTable();
     if (dense) store.ensure(R * C);
     const slotOf = (r: number, c: number): number => {
@@ -556,7 +588,6 @@ export function computePivot<T = any>(data: readonly T[] | null | undefined, fie
     const numbers = new Float64Array(V);
     const isNumber = new Uint8Array(V);
     const isPresent = new Uint8Array(V);
-    const lists = store.lists;
     let acc = store.data;
     for (let i = 0; i < n; i++) {
         let r = rowLeaf[i];
@@ -586,7 +617,6 @@ export function computePivot<T = any>(data: readonly T[] | null | undefined, fie
                         acc = store.data;
                     }
                 }
-                if (lists) (lists[slot] ??= []).push(i);
                 const base = slot * stride;
                 acc[base]++;
                 for (let v = 0, o = base + 1; v < V; v++, o += 5) {
@@ -612,8 +642,41 @@ export function computePivot<T = any>(data: readonly T[] | null | undefined, fie
         }
     }
 
+    // the records ordered by the depth-first number of their row leaf, so that the records of a row group are one range: a cell reads the range
+    // of its row and keeps the records of its column group
+    let byRow: Int32Array | null = null;
+    let rowStart: Int32Array | null = null;
+    const indexRecords = () => {
+        const clocks = rows.size + 1;
+        const start = new Int32Array(clocks + 1);
+        for (let i = 0; i < n; i++) if (rowLeaf[i] >= 0) start[rows.enter[rowLeaf[i]] + 1]++;
+        for (let k = 0; k < clocks; k++) start[k + 1] += start[k];
+        const fill = start.slice(0, clocks);
+        const order = new Int32Array(recordCount);
+        for (let i = 0; i < n; i++) if (rowLeaf[i] >= 0) order[fill[rows.enter[rowLeaf[i]]]++] = i;
+        byRow = order;
+        rowStart = start;
+    };
+    /** Indexes of the records of a cell, in the order of the data. */
+    const recordsOf = (row: number, column: number): number[] => {
+        if (!byRow) indexRecords();
+        const ce = columns.enter[column];
+        const cx = columns.exit[column];
+        const out: number[] = [];
+        const all = column === 0;
+        for (let k = rowStart![rows.enter[row]], end = rowStart![rows.exit[row]]; k < end; k++) {
+            const i = byRow![k];
+            if (all) out.push(i);
+            else {
+                const ec = columns.enter[columnLeaf[i]];
+                if (ec >= ce && ec < cx) out.push(i);
+            }
+        }
+        // a group holds its leaves in depth-first order: back to the order of the data
+        return rows.depth[row] < rowLevels.length ? Array.from(Int32Array.from(out).sort()) : out;
+    };
+
     const lazy = values.map(() => new Map<number, number | null>());
-    const recordsOf = (slot: number): number[] => store.lists?.[slot] ?? [];
     const value = (row: number, column: number, valueIndex: number): number | null => {
         const slot = slotOf(row, column);
         if (slot < 0 || valueIndex < 0 || valueIndex >= values.length) return null;
@@ -634,7 +697,7 @@ export function computePivot<T = any>(data: readonly T[] | null | undefined, fie
             default: {
                 const cache = lazy[valueIndex];
                 if (cache.has(slot)) return cache.get(slot)!;
-                const indexes = recordsOf(slot);
+                const indexes = recordsOf(row, column);
                 const field = valueFields[valueIndex];
                 const cellRecords = indexes.map((i) => records[i]);
                 const result = aggregatePivotValues(
@@ -652,27 +715,18 @@ export function computePivot<T = any>(data: readonly T[] | null | undefined, fie
         return slot < 0 ? 0 : store.data[slot * stride];
     };
     const recordsAt = (row: number, column: number): T[] => {
-        if (row < 0 || column < 0 || row >= R || column >= C) return [];
-        const slot = slotOf(row, column);
-        if (slot >= 0 && store.lists) return recordsOf(slot).map((i) => records[i]);
-        if (slot < 0) return [];
-        const out: T[] = [];
-        const re = rows.enter[row];
-        const rx = rows.exit[row];
-        const ce = columns.enter[column];
-        const cx = columns.exit[column];
-        for (let i = 0; i < n; i++) {
-            const r = rowLeaf[i];
-            if (r < 0) continue;
-            const er = rows.enter[r];
-            if (er < re || er >= rx) continue;
-            const ec = columns.enter[columnLeaf[i]];
-            if (ec < ce || ec >= cx) continue;
-            out.push(records[i]);
-        }
-        return out;
+        if (slotOf(row, column) < 0) return [];
+        return recordsOf(row, column).map((i) => records[i]);
     };
-    return { rows, columns, values, recordCount, value, count, records: recordsAt };
+    const forEachCell = (callback: (row: number, column: number) => void): void => {
+        if (slots) {
+            slots.forEach((r, c) => callback(r, c));
+            return;
+        }
+        const d = store.data;
+        for (let r = 0, slot = 0; r < R; r++) for (let c = 0; c < C; c++, slot++) if (d[slot * stride] > 0) callback(r, c);
+    };
+    return { rows, columns, values, recordCount, value, count, records: recordsAt, forEachCell };
 }
 
 /**

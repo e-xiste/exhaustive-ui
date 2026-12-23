@@ -48,20 +48,21 @@ export function isPivotDateGroup(value: unknown): value is PivotDateGroup {
 }
 
 /**
- * Type of a field read from its first value that is not empty, among the first 64 records.
+ * Type of a field read from its values that are not empty, among the first 64 records: the type they all share, `string` when they mix types
+ * (numbers and texts, for instance) or when there is none.
  * @experimental A building block of the grid, exported for custom views and workers: its shape may change in a minor release.
  */
 export function inferFieldType(data: readonly any[], field: string): PivotFieldType {
     const n = Math.min(data.length, 64);
+    let found: PivotFieldType | null = null;
     for (let i = 0; i < n; i++) {
         const value = data[i]?.[field];
         if (value === null || value === undefined) continue;
-        if (typeof value === 'number') return 'number';
-        if (typeof value === 'boolean') return 'boolean';
-        if (value instanceof Date) return 'date';
-        return 'string';
+        const type: PivotFieldType = typeof value === 'number' ? 'number' : typeof value === 'boolean' ? 'boolean' : value instanceof Date ? 'date' : 'string';
+        if (found && found !== type) return 'string';
+        found = type;
     }
-    return 'string';
+    return found ?? 'string';
 }
 
 /**
@@ -197,6 +198,15 @@ export function plainMemberKey(value: unknown): string {
             if (value instanceof Date) return Number.isNaN(value.getTime()) ? PIVOT_EMPTY_KEY : value.toISOString();
             return String(value);
     }
+}
+
+/**
+ * Member key of a member given in a filter (`include` or `exclude`): a text is taken as a key as it is (the keys of the date groups are texts),
+ * any other value gives the key it has in the records.
+ * @group Method
+ */
+export function pivotFilterMemberKey(value: unknown): string {
+    return typeof value === 'string' ? value : plainMemberKey(value);
 }
 
 /**

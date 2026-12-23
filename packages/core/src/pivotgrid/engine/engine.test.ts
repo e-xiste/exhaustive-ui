@@ -1,8 +1,8 @@
 import type { PivotField, PivotLayout } from '@exhaustive-ui/core/types/pivotgrid';
 import { describe, expect, it } from 'vitest';
 import { aggregatePivotValues, computePivot, pivotShownValue } from './compute';
-import { defaultDayParts, parsePivotPathKey, PIVOT_EMPTY_KEY, pivotDateMember, pivotPathKey, pivotWeek, resolvePivotLevel } from './members';
-import { pivotColumnLayout, pivotLeafRange, pivotNodeOf, pivotPath, pivotPathLabels, pivotVisibleRows, sortPivotAxis } from './view';
+import { defaultDayParts, inferFieldType, parsePivotPathKey, PIVOT_EMPTY_KEY, pivotDateMember, pivotPathKey, pivotWeek, resolvePivotLevel } from './members';
+import { compareNumbers, pivotColumnLayout, pivotLeafRange, pivotNodeOf, pivotPath, pivotPathLabels, pivotVisibleRows, sortPivotAxis } from './view';
 
 interface Sale {
     region: string;
@@ -216,7 +216,8 @@ describe('computePivot', () => {
         expect(result.value(pivotNodeOf(result.rows, ['a']), 0, 0)).toBe(4);
         expect(result.value(0, 0, 0)).toBe(3);
         expect(result.value(pivotNodeOf(result.rows, ['b']), 0, 1)).toBe(1);
-        expect(seen.length).toBe(2);
+        // the record of b without a value is left out with its value
+        expect(seen.length).toBe(1);
     });
 
     it('puts the empty values in a blank member', () => {
@@ -547,5 +548,141 @@ describe('view', () => {
         const result = computePivot([{ g: 'a/b', x: 1 }], undefined, { rows: ['g'], columns: [], values: [{ field: 'x' }] });
         expect(result.rows.pathKey[1]).toBe('a%2Fb');
         expect(pivotPathLabels(result.rows, 1)).toEqual(['a/b']);
+    });
+});
+
+describe('regressions', () => {
+    const data = sales();
+
+    it('gives a custom aggregation the records of its values, in the same order', () => {
+        const records = [
+            { g: 'a', v: null, w: 5 },
+            { g: 'a', v: 10, w: 1 },
+            { g: 'a', v: Number.NaN, w: 7 },
+            { g: 'a', v: 2, w: 3 }
+        ];
+        const weighted = (values: number[], cellRecords: { w: number }[]) => values.reduce((s, x, i) => s + x * cellRecords[i].w, 0);
+        const result = computePivot(records, undefined, { rows: ['g'], columns: [], values: [{ field: 'v', aggregate: weighted }] });
+        expect(result.value(1, 0, 0)).toBe(16);
+        expect(aggregatePivotValues([null, 10, 2], records.slice(0, 2).concat(records[3]), weighted as any)).toBe(16);
+    });
+
+    it('leaves the infinities out of every aggregation alike', () => {
+        const records = [
+            { g: 'a', v: Number.POSITIVE_INFINITY },
+            { g: 'a', v: Number.NEGATIVE_INFINITY },
+            { g: 'a', v: 4 },
+            { g: 'a', v: 'x' }
+        ];
+        const aggregates = ['sum', 'count', 'avg', 'min', 'max', 'distinctCount'] as const;
+        const result = computePivot(records, undefined, { rows: ['g'], columns: [], values: aggregates.map((aggregate) => ({ field: 'v', aggregate })) });
+        expect(aggregates.map((_, i) => result.value(1, 0, i))).toEqual([4, 2, 4, 4, 4, 2]);
+        expect(
+            aggregates.map((aggregate) =>
+                aggregatePivotValues(
+                    records.map((r) => r.v),
+                    records,
+                    aggregate
+                )
+            )
+        ).toEqual([4, 2, 4, 4, 4, 2]);
+    });
+
+    it('applies the filters in a fixed order, whatever the order of their keys', () => {
+        const records = [
+            { a: 'p', b: 'x', v: 5 },
+            { a: 'p', b: 'y', v: 6 },
+            { a: 'q', b: 'x', v: 8 },
+            { a: 'r', b: 'y', v: 9 }
+        ];
+        const layout = { rows: ['a', 'b'], columns: [], values: [{ field: 'v' }] } as PivotLayout;
+        const one = computePivot(records, undefined, { ...layout, filters: { a: { top: { count: 1 } }, b: { top: { count: 1 } } } });
+        const two = computePivot(records, undefined, { ...layout, filters: { b: { top: { count: 1 } }, a: { top: { count: 1 } } } });
+        // the levels of the rows in order: a keeps p (11), then b keeps y (6) among what is left; b first would keep y (15), then r (9)
+        for (const result of [one, two]) {
+            expect(result.recordCount).toBe(1);
+            expect(result.records(0, 0)).toEqual([records[1]]);
+        }
+        // a filter of a field outside the rows and columns still applies
+        const offAxis = computePivot(records, undefined, { rows: ['a'], columns: [], values: [{ field: 'v' }], filters: { b: { exclude: ['y'] } } });
+        expect(offAxis.value(0, 0, 0)).toBe(13);
+    });
+
+    it('matches a label condition of a nested date level with the label the grid shows', () => {
+        const orders = [
+            { d: '2024-01-05', v: 1 },
+            { d: '2024-02-05', v: 1 },
+            { d: '2025-01-05', v: 1 }
+        ];
+        const label = (level: { dateGroup?: string }, value: any, key: string, parent: unknown) => (level.dateGroup === 'month' ? (parent ? `M${value.month}` : `M${value.month} ${value.year}`) : key);
+        const layout = {
+            rows: [
+                { field: 'd', dateGroup: 'year' },
+                { field: 'd', dateGroup: 'month' }
+            ],
+            columns: [],
+            values: [{ field: 'v' }]
+        } as PivotLayout;
+        expect(computePivot(orders, undefined, { ...layout, filters: { 'd:month': { label: { operator: 'equals', value: 'M1' } } } }, { label: label as any }).recordCount).toBe(2);
+        const flat = { ...layout, rows: [{ field: 'd', dateGroup: 'month' }] } as PivotLayout;
+        expect(computePivot(orders, undefined, { ...flat, filters: { 'd:month': { label: { operator: 'equals', value: 'M1 2024' } } } }, { label: label as any }).recordCount).toBe(1);
+    });
+
+    it('orders a number level with members that are not numbers consistently, finite numbers first', () => {
+        const fields: PivotField[] = [{ name: 'n', type: 'number' }];
+        const result = computePivot([{ n: 10 }, { n: 'N/A' }, { n: 9 }, { n: 'x' }, { n: 100 }, { n: Number.POSITIVE_INFINITY }], fields, { rows: ['n'], columns: [], values: [] });
+        const asc = sortPivotAxis(result.rows, { locale: 'en' });
+        expect(Array.from(asc.childList).map((n) => asc.label[n])).toEqual(['9', '10', '100', 'Infinity', 'N/A', 'x']);
+        const desc = sortPivotAxis(result.rows, { locale: 'en', directions: { n: 'desc' } });
+        expect(Array.from(desc.childList).map((n) => desc.label[n])).toEqual(['x', 'N/A', 'Infinity', '100', '10', '9']);
+        for (const [a, b] of [
+            [1, 'x'],
+            ['x', Number.NaN],
+            [2, 1]
+        ] as const)
+            expect(Math.sign(compareNumbers(a, b))).toBe(-Math.sign(compareNumbers(b, a)) || 0);
+        // the type of a field is read from more than its first value
+        expect(inferFieldType([{ n: 1 }, { n: 'N/A' }], 'n')).toBe('string');
+        expect(inferFieldType([{ n: null }, { n: 1 }, { n: 2 }], 'n')).toBe('number');
+    });
+
+    it('reads the heat map range from the cells that hold records, as a full scan does', () => {
+        for (const records of [data, Array.from({ length: 4000 }, (_, i) => ({ region: `r${i % 997}`, country: 'c', quarter: i % 991, revenue: i % 13 }))]) {
+            const result = computePivot(records as any[], undefined, { rows: ['region', 'country'], columns: ['quarter'], values: [{ field: 'revenue' }, { field: 'revenue', aggregate: 'count' }] });
+            const columns = pivotColumnLayout(result.columns, { valueCount: 2 }).columns;
+            const shown = (r: number, c: number, v: number) => pivotShownValue(result, r, c, v, v ? 'percentOfRowTotal' : 'value');
+            const expected = new Map<number, { min: number; max: number }>();
+            for (let r = 0; r < result.rows.size; r++) {
+                if (result.rows.depth[r] !== 2) continue;
+                for (const column of columns) {
+                    if (column.kind !== 'leaf') continue;
+                    const v = shown(r, column.node, column.valueIndex);
+                    if (v === null) continue;
+                    const range = expected.get(column.valueIndex) ?? { min: v, max: v };
+                    expected.set(column.valueIndex, { min: Math.min(range.min, v), max: Math.max(range.max, v) });
+                }
+            }
+            expect(pivotLeafRange(result, null, columns, shown)).toEqual(expected);
+            let cells = 0;
+            result.forEachCell((r, c) => {
+                cells++;
+                expect(result.count(r, c)).toBeGreaterThan(0);
+            });
+            expect(cells).toBeGreaterThan(result.rows.size);
+        }
+    });
+
+    it('lists the records of a group in the order of the data and keeps a dense store within its memory budget', () => {
+        const result = computePivot(data, FIELDS, { rows: ['region', 'country'], columns: ['quarter'], values: [{ field: 'revenue' }] });
+        const eu = pivotNodeOf(result.rows, ['EU']);
+        const records = result.records(eu, pivotNodeOf(result.columns, ['2']));
+        expect(records).toEqual(data.filter((r) => r.region === 'EU' && r.quarter === 2));
+        expect(result.records(0, 0)).toEqual(data);
+        // 600 × 600 cells with 10 values would take 175 MB dense: they go in the sparse table, with the same values
+        const wide = Array.from({ length: 3000 }, (_, i) => ({ r: `r${i % 599}`, c: `c${i % 601}`, x: i % 7 }));
+        const values = Array.from({ length: 10 }, () => ({ field: 'x' }));
+        const sparse = computePivot(wide, undefined, { rows: ['r'], columns: ['c'], values });
+        expect(sparse.value(0, 0, 9)).toBe(wide.reduce((s, w) => s + w.x, 0));
+        expect(sparse.value(pivotNodeOf(sparse.rows, ['r0']), pivotNodeOf(sparse.columns, ['c0']), 3)).toBe(0);
     });
 });

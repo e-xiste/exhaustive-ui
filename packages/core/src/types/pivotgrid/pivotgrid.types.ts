@@ -146,6 +146,10 @@ export interface PivotTopFilter {
  * Filter of a field, by key of the field (`name`, or `name:dateGroup` for a date group). The records it leaves out count nowhere, totals included.
  * Members are given as their values; `null` stands for the empty values, and the members of a date group as their keys (`2026`, `2026-Q1`,
  * `2026-03`, `2026-W09`, `2026-03-02`).
+ *
+ * A filter applies whether its field is in the rows, the columns or neither. The filters apply in a fixed order, whatever the order of their keys:
+ * the levels of the rows, outermost first, then those of the columns, then the other keys in alphabetical order; the conditions on the totals
+ * (`value`, `top`) of each are computed over the records the filters before it left.
  * @group Interface
  */
 export interface PivotFilter {
@@ -153,7 +157,7 @@ export interface PivotFilter {
     include?: unknown[];
     /** Members to leave out. */
     exclude?: unknown[];
-    /** Condition on the labels. */
+    /** Condition on the labels, as the grid shows them: a month under its year is `January`, a month on its own `January 2026`. */
     label?: PivotLabelCondition;
     /** Condition on the totals of the members, applied after the other filters. */
     value?: PivotValueCondition;
