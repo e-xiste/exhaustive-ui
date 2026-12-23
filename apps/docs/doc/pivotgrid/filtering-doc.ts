@@ -56,9 +56,13 @@ function sales(): Sale[] {
         <app-docsectiontext>
             <p>The filter button of a field in the panel opens a dialog with the list of its values, a search, and a condition on their labels. A filtered field is marked, and the totals only count the records that remain.</p>
             <p>
-                <i>layout.filters</i> holds the filters by field: <i>include</i> or <i>exclude</i> list the values, <i>label</i> is a condition on the labels (<i>contains</i>, <i>startsWith</i>, <i>equals</i>…), <i>value</i> keeps the members whose
-                total meets a condition (<i>greaterThan</i>, <i>between</i>…) and <i>top</i> keeps the first or last members by total. A filter can apply to a field that is not in the rows or the columns: here the Partners channel is left out, and
-                only the five countries with the largest revenue remain.
+                <i>layout.filters</i> holds the filters by field: <i>include</i> or <i>exclude</i> list the values, <i>label</i> is a condition on the labels as the grid shows them (a month under its year reads <i>January</i>), <i>value</i> keeps the
+                members whose total meets a condition (<i>greaterThan</i>, <i>between</i>…) and <i>top</i> keeps the first or last members by total. Filters apply in the order of the rows, then of the columns, then of the other fields by name, each
+                over the records the ones before it left.
+            </p>
+            <p>
+                A filter can apply to a field that is not in the rows or the columns: here the Partners channel is left out, and only the five countries with the largest revenue remain. Such a filter shows on its field in the list of available
+                fields, where its button changes or clears it. Removing a field from the rows or columns, or grouping a date another way, drops its filter.
             </p>
         </app-docsectiontext>
         <div class="card">
