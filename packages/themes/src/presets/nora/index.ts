@@ -89,6 +89,7 @@ import panelmenu from '@exhaustive-ui/themes/nora/panelmenu';
 import password from '@exhaustive-ui/themes/nora/password';
 import phoneinput from '@exhaustive-ui/themes/nora/phoneinput';
 import picklist from '@exhaustive-ui/themes/nora/picklist';
+import pivotgrid from '@exhaustive-ui/themes/nora/pivotgrid';
 import popover from '@exhaustive-ui/themes/nora/popover';
 import progressbar from '@exhaustive-ui/themes/nora/progressbar';
 import progresscircle from '@exhaustive-ui/themes/nora/progresscircle';
@@ -227,6 +228,7 @@ export default {
         panelmenu,
         phoneinput,
         picklist,
+        pivotgrid,
         progressbar,
         progresscircle,
         progressspinner,

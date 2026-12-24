@@ -135,6 +135,7 @@ export class RoadmapDemo {
                     'DiffViewer, a dependency-free text and code diff with split and unified views, word highlights, collapsed regions, a JSON mode and an accept or reject review of AI suggestions',
                     'Spreadsheet, a dependency-free spreadsheet with an Excel compatible formula engine, suggestions and colored references, rows and columns virtualized for 100,000 rows, frozen panes, clipboard interoperability with Excel and Google Sheets, fill, undo, and .xlsx and .csv import and export',
                     'Gantt, a dependency-free project planning chart with summary tasks, milestones, the four dependency types with lags, automatic scheduling on a working calendar, the critical path, drag and keyboard editing, undo, 10,000 virtualized tasks, and PNG and Excel exports',
+                    'PivotGrid, a dependency-free pivot table with a drag and drop field panel and keyboard equivalents, custom aggregates, subtotals, date grouping, filters, sorting by value, drill-down, a heat map, 100,000 records and an Excel export',
                     'Treemap, a dependency-free hierarchical chart with drill down, a breadcrumb, colors by group or by value with readable text on every tile, and keyboard and screen reader navigation as a tree',
                     'Signal Forms: no invalid style before the user interacts with a field',
                     'The inherited bugs that need a redesign: virtual lists taller than the browser limit, TreeTable rows with frozen columns, overlay width with virtual scroll',

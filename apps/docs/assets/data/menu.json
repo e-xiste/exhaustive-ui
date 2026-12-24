@@ -367,6 +367,10 @@
                             "routerLink": "/picklist"
                         },
                         {
+                            "name": "PivotGrid",
+                            "routerLink": "/pivotgrid"
+                        },
+                        {
                             "name": "Scheduler",
                             "routerLink": "/scheduler"
                         },

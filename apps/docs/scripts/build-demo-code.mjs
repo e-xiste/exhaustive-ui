@@ -201,6 +201,7 @@ const SELECTOR_TO_MODULE = {
     'p-sparkline': 'SparklineModule',
     'p-spreadsheet': 'SpreadsheetModule',
     'p-gantt': 'GanttModule',
+    'p-pivot-grid': 'PivotGridModule',
     'p-speed-dial': 'SpeedDialModule',
     'p-speech-to-text-button': 'SpeechToTextButtonModule',
     'p-inline-ai-assist': 'InlineAIAssistModule',
