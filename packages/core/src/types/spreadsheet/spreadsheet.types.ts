@@ -1,6 +1,7 @@
 import type { TemplateRef } from '@angular/core';
 import type { PassThrough, PassThroughOption } from '@exhaustive-ui/core/api';
 import type { ContextMenuPassThrough } from '@exhaustive-ui/core/types/contextmenu';
+import type { PivotSourceField } from '@exhaustive-ui/core/utils';
 
 /******************** Engine ********************/
 
@@ -306,6 +307,37 @@ export interface SpreadsheetCellClickEvent {
 }
 
 /**
+ * A range of the sheet as records and fields for a PivotGrid, given by `toPivotSource` and the `pivotRequest` event.
+ * @group Interface
+ */
+export interface SpreadsheetPivotSource {
+    /** One record per row of the range under the header, without the empty rows. */
+    data: Record<string, unknown>[];
+    /** The fields, one per column, named after the header row; number fields keep the number, currency or percent format of their column when it is the same for all its cells. */
+    fields: PivotSourceField[];
+    /** Number of cells left empty because their formula gives an error. */
+    skipped: number;
+    /** The range read. */
+    range: SpreadsheetRange;
+    /** A1 reference of the range, such as `A1:D20`. */
+    ref: string;
+}
+
+/**
+ * Event of the "Summarize in a pivot table" item of the context menu.
+ * @see {@link Spreadsheet.pivotRequest}
+ * @group Events
+ */
+export interface SpreadsheetPivotRequestEvent {
+    /** The range to summarize. */
+    range: SpreadsheetRange;
+    /** A1 reference of the range, such as `A1:D20`. */
+    ref: string;
+    /** The records and fields of the range. */
+    source: SpreadsheetPivotSource;
+}
+
+/**
  * Context of the `#cell` template.
  * @group Interface
  */
@@ -455,6 +487,10 @@ export interface SpreadsheetLabels {
     widenColumn: string;
     narrowColumn: string;
     autoFitColumn: string;
+    /** Item of the context menu shown with `showPivotAction`. */
+    summarizeInPivot: string;
+    /** {name} letter of a column without a header, as the name of its field in a pivot table. */
+    pivotColumn: string;
     // Announcements
     /** {range} reference of the range, {count} number of cells (ICU plural). */
     rangeSelected: string;

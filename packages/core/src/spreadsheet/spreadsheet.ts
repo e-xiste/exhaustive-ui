@@ -49,11 +49,13 @@ import type {
     SpreadsheetLabels,
     SpreadsheetMode,
     SpreadsheetPassThrough,
+    SpreadsheetPivotRequestEvent,
+    SpreadsheetPivotSource,
     SpreadsheetRange,
     SpreadsheetSelectionChangeEvent,
     SpreadsheetValue
 } from '@exhaustive-ui/core/types/spreadsheet';
-import { logicalArrowKey } from '@exhaustive-ui/core/utils';
+import { logicalArrowKey, pivotSourceFromCells } from '@exhaustive-ui/core/utils';
 import { downloadXlsx, readXlsx, type XlsxCell, type XlsxSheet } from '@exhaustive-ui/core/xlsx';
 import { uuid } from '@exhaustive-ui/utils';
 import { fromSerialDate } from './formula/dates';
@@ -207,6 +209,8 @@ export const SPREADSHEET_DEFAULT_LABELS: SpreadsheetLabels = {
     widenColumn: 'Widen column',
     narrowColumn: 'Narrow column',
     autoFitColumn: 'Fit column to contents',
+    summarizeInPivot: 'Summarize in a pivot table',
+    pivotColumn: 'Column {name}',
     rangeSelected: '{start} to {end} selected, {count, plural, one {# cell} other {# cells}}',
     cellCommitted: '{ref} set to {value}',
     cellsCleared: '{count, plural, one {# cell cleared} other {# cells cleared}}',
@@ -232,6 +236,41 @@ export const SPREADSHEET_DEFAULT_LABELS: SpreadsheetLabels = {
     invalidReference: '{ref} is not a cell or a range',
     cellError: '{ref}: {message}'
 };
+
+function isBlankCell(value: unknown): boolean {
+    return value === null || value === undefined || value === '';
+}
+
+function rangeRef(range: SpreadsheetRange): string {
+    const start = cellRef(range.top, range.left);
+    const end = cellRef(range.bottom, range.right);
+    return start === end ? start : `${start}:${end}`;
+}
+
+/** ISO text of a date serial number: the day, and the time with `withTime` when it is not midnight. */
+function isoOfSerial(serial: number, withTime: boolean): string | null {
+    if (!Number.isFinite(serial) || serial < 0 || serial > 2958465) return null;
+    const parts = fromSerialDate(serial);
+    const pad = (value: number, length = 2) => String(value).padStart(length, '0');
+    const day = `${pad(parts.year, 4)}-${pad(parts.month)}-${pad(parts.day)}`;
+    if (!withTime || (parts.hour === 0 && parts.minute === 0 && parts.second === 0)) return day;
+    return `${day}T${pad(parts.hour)}:${pad(parts.minute)}:${pad(parts.second)}`;
+}
+
+/** `Intl` options of the number, currency and percent cells, as the sheet shows them; none for the other cells. */
+function numberFormatOf(display: DisplayFormat): Intl.NumberFormatOptions | undefined {
+    const own = (display.format ?? {}) as Intl.NumberFormatOptions;
+    switch (display.type) {
+        case 'number':
+            return { maximumFractionDigits: 2, ...own };
+        case 'currency':
+            return { style: 'currency', currency: display.currency || 'USD', ...own };
+        case 'percent':
+            return { style: 'percent', maximumFractionDigits: 2, ...own };
+        default:
+            return undefined;
+    }
+}
 
 const ICONS = {
     undo: 'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
@@ -793,6 +832,13 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
      */
     readonly showStatusBar = input<boolean, unknown>(true, { transform: booleanAttribute });
     /**
+     * Whether the context menu has a "Summarize in a pivot table" item, which emits `pivotRequest` with the range around the selection as records and
+     * fields. The sheet does not show the pivot table itself: open a PivotGrid with them.
+     * @defaultValue false
+     * @group Props
+     */
+    readonly showPivotAction = input<boolean, unknown>(false, { transform: booleanAttribute });
+    /**
      * Whether the column letters and the row numbers are shown.
      * @defaultValue true
      * @group Props
@@ -892,6 +938,13 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
      * @group Emits
      */
     readonly cellClick = output<SpreadsheetCellClickEvent>();
+    /**
+     * Callback to invoke when "Summarize in a pivot table" is chosen in the context menu, shown with `showPivotAction`: the range, its reference and
+     * its records and fields, to give to a PivotGrid.
+     * @param {SpreadsheetPivotRequestEvent} event - Custom pivot event.
+     * @group Emits
+     */
+    readonly pivotRequest = output<SpreadsheetPivotRequestEvent>();
 
     /******************** Templates ********************/
 
@@ -2969,11 +3022,150 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
                 disabled: !editable,
                 items: FORMAT_TYPES.map((type) => ({ id: `format-${type}`, label: texts.formats[type], command: () => this.applyFormat(type) }))
             },
+            ...this.pivotMenuItems(),
             { separator: true },
             { id: 'widenColumn', label: texts.widenColumn, command: () => this.resizeColumns(16) },
             { id: 'narrowColumn', label: texts.narrowColumn, command: () => this.resizeColumns(-16) },
             { id: 'autoFitColumn', label: texts.autoFitColumn, command: () => this.autoFitColumn(range.left, range.right) }
         ];
+    }
+
+    /** The "Summarize in a pivot table" item and its separator, with `showPivotAction`. */
+    private pivotMenuItems(): MenuItem[] {
+        if (!this.showPivotAction()) return [];
+        const target = this.pivotRange();
+        const enabled = !!target && this.hasPivotData(target);
+        return [{ separator: true }, { id: 'pivot', label: this.texts().summarizeInPivot, disabled: !enabled, command: () => target && this.requestPivot(target) }];
+    }
+
+    private requestPivot(range: SpreadsheetRange): void {
+        const source = this.toPivotSource(range);
+        this.pivotRequest.emit({ range: source.range, ref: source.ref, source });
+    }
+
+    /** Whether a range has a header cell that is not empty and a row under it with a cell that is not empty. */
+    private hasPivotData(range: SpreadsheetRange): boolean {
+        if (range.bottom <= range.top) return false;
+        let header = false;
+        for (let col = range.left; col <= range.right && !header; col++) header = !isBlankCell(this.engine.getCell(range.top, col));
+        if (!header) return false;
+        for (let row = range.top + 1; row <= range.bottom; row++) {
+            for (let col = range.left; col <= range.right; col++) if (!isBlankCell(this.engine.getCell(row, col))) return true;
+        }
+        return false;
+    }
+
+    /**
+     * The range given to a pivot table, within the cells that hold data: the range given, or the selection when it spans two rows or more, or else the
+     * current region around the active cell.
+     */
+    private pivotRange(range?: string | SpreadsheetRange): SpreadsheetRange | null {
+        let target: SpreadsheetRange | null;
+        if (range !== undefined) target = typeof range === 'string' ? parseRangeRef(range) : normalizeRange(range);
+        else {
+            const selection = this.range();
+            target = selection.bottom > selection.top ? selection : this.currentRegion(this.active().row, this.active().col);
+        }
+        if (!target) return null;
+        const bottom = Math.min(target.bottom, this.engine.rowCount - 1);
+        const right = Math.min(target.right, this.engine.columnCount - 1);
+        if (bottom < target.top || right < target.left) return null;
+        return { top: target.top, left: target.left, bottom, right };
+    }
+
+    /**
+     * The current region around a cell, as Ctrl+A selects it in a spreadsheet: the smallest rectangle that holds the cell and that no cell that is not
+     * empty touches from outside, diagonals included.
+     */
+    private currentRegion(row: number, col: number): SpreadsheetRange {
+        const maxRow = this.engine.rowCount - 1;
+        const maxCol = this.engine.columnCount - 1;
+        const filled = (r: number, c: number) => r >= 0 && c >= 0 && r <= maxRow && c <= maxCol && !isBlankCell(this.engine.getCell(r, c));
+        const rowFilled = (r: number, left: number, right: number) => {
+            for (let c = left; c <= right; c++) if (filled(r, c)) return true;
+            return false;
+        };
+        const colFilled = (c: number, top: number, bottom: number) => {
+            for (let r = top; r <= bottom; r++) if (filled(r, c)) return true;
+            return false;
+        };
+        let top = row;
+        let bottom = row;
+        let left = col;
+        let right = col;
+        for (let size = -1; size !== bottom - top + right - left;) {
+            size = bottom - top + right - left;
+            while (top > 0 && rowFilled(top - 1, left - 1, right + 1)) top--;
+            while (bottom < maxRow && rowFilled(bottom + 1, left - 1, right + 1)) bottom++;
+            while (left > 0 && colFilled(left - 1, top - 1, bottom + 1)) left--;
+            while (right < maxCol && colFilled(right + 1, top - 1, bottom + 1)) right++;
+        }
+        return { top, left, bottom, right };
+    }
+
+    /**
+     * A range as records and fields for a PivotGrid. The range is the one given, or the selection when it spans two rows or more, or else the current
+     * region around the active cell (the block of cells that are not empty around it). The first row names the fields, unless `headerRow` is false;
+     * the other rows give the records, with the computed values of the formulas: a cell whose formula gives an error is left empty and counted in
+     * `skipped`, dates become ISO dates (`2026-03-01`), and a number field keeps the number, currency or percent format of its column when all its
+     * cells share it. The sheet does not load the PivotGrid: bind `data` and `fields` to it.
+     * @param range - A reference such as `A1:D20`, or a range object.
+     * @param options - `headerRow: false` names the fields after the letters of the columns.
+     * @group Method
+     */
+    toPivotSource(range?: string | SpreadsheetRange, options: { headerRow?: boolean } = {}): SpreadsheetPivotSource {
+        const target = this.pivotRange(range);
+        if (!target) {
+            const empty = typeof range === 'string' ? parseRangeRef(range) : range ? normalizeRange(range) : null;
+            const at = empty ?? { top: this.active().row, left: this.active().col, bottom: this.active().row, right: this.active().col };
+            return { data: [], fields: [], skipped: 0, range: at, ref: rangeRef(at) };
+        }
+        const headerRow = options.headerRow ?? true;
+        const width = target.right - target.left + 1;
+        const cells: unknown[][] = [];
+        const formatKeys: (string | undefined)[] = new Array(width).fill(undefined);
+        const numberFormats: (Intl.NumberFormatOptions | undefined)[] = new Array(width).fill(undefined);
+        const mixed: boolean[] = new Array(width).fill(false);
+        let skipped = 0;
+        for (let row = target.top; row <= target.bottom; row++) {
+            const line: unknown[] = new Array(width);
+            const header = headerRow && row === target.top;
+            for (let i = 0; i < width; i++) {
+                const col = target.left + i;
+                const value = this.engine.getValue(row, col);
+                if (header) {
+                    line[i] = value === null || value instanceof SpreadsheetError ? null : this.displayText(row, col);
+                    continue;
+                }
+                if (value instanceof SpreadsheetError) {
+                    skipped++;
+                    line[i] = null;
+                } else if (typeof value === 'number') {
+                    const display = this.displayOf(row, col, value);
+                    if (display.type === 'date' || display.type === 'datetime') line[i] = isoOfSerial(value, display.type === 'datetime');
+                    else {
+                        line[i] = value;
+                        if (!mixed[i]) {
+                            const format = numberFormatOf(display);
+                            const key = format ? JSON.stringify(format) : '';
+                            if (formatKeys[i] === undefined) {
+                                formatKeys[i] = key;
+                                numberFormats[i] = format;
+                            } else if (formatKeys[i] !== key) mixed[i] = true;
+                        }
+                    }
+                } else line[i] = value;
+            }
+            cells.push(line);
+        }
+        const texts = this.texts();
+        const locale = this.messageLocale();
+        const source = pivotSourceFromCells(cells, {
+            headerRow,
+            columnLabel: (index) => formatMessage(texts.pivotColumn, { name: columnLetters(target.left + index) }, locale),
+            formats: numberFormats.map((format, i) => (mixed[i] ? undefined : format))
+        });
+        return { data: source.data, fields: source.fields, skipped, range: target, ref: rangeRef(target) };
     }
 
     /******************** Columns ********************/

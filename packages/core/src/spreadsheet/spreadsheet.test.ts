@@ -12,6 +12,7 @@ import type {
     SpreadsheetFormats,
     SpreadsheetLabels,
     SpreadsheetPassThrough,
+    SpreadsheetPivotRequestEvent,
     SpreadsheetSelectionChangeEvent
 } from '@exhaustive-ui/core/types/spreadsheet';
 import { createXlsx, readXlsx } from '@exhaustive-ui/core/xlsx';
@@ -65,6 +66,8 @@ const COLUMNS: SpreadsheetColumn[] = [
                 [showHeaders]="showHeaders()"
                 [showGridlines]="showGridlines()"
                 [scrollHeight]="scrollHeight()"
+                [showPivotAction]="showPivot()"
+                (pivotRequest)="pivots.push($event)"
                 (cellChange)="changes.push($event)"
                 (selectionChange)="selections.push($event)"
                 (cellEditStart)="onEditStart($event)"
@@ -97,6 +100,8 @@ class TestHost {
     showHeaders = signal(true);
     showGridlines = signal(true);
     scrollHeight = signal('24rem');
+    showPivot = signal(false);
+    pivots: SpreadsheetPivotRequestEvent[] = [];
     dir = signal<'ltr' | 'rtl'>('ltr');
     changes: SpreadsheetCellChangeEvent[] = [];
     selections: SpreadsheetSelectionChangeEvent[] = [];
@@ -776,6 +781,114 @@ describe('Spreadsheet', () => {
             expect(sheet.menuItems().find((item) => item.id === 'deleteRows')!.label).toBe('Delete row');
             sheet.select('A1:A3');
             expect(sheet.buildMenu().find((item) => item.id === 'deleteRows')!.label).toBe('Delete 3 rows');
+            sheet.contextMenu()?.hide();
+        });
+    });
+
+    describe('pivot table', () => {
+        const SALES: SpreadsheetData = [
+            ['Region', 'Product', 'Amount', 'Date', null, 'Other'],
+            ['North', 'Tea', 120, new Date(2026, 0, 15), null, 1],
+            ['South', 'Coffee', '=C2*2', new Date(2026, 1, 3)],
+            ['North', 'Coffee', '=1/0', new Date(2026, 2, 9)],
+            ['East', 'Tea', 80, new Date(2026, 3, 1)]
+        ];
+
+        beforeEach(async () => {
+            host.columns.set(undefined);
+            host.data.set(SALES.map((row) => [...row]));
+            host.formats.set({ C2: { type: 'currency', currency: 'EUR' }, C3: { type: 'currency', currency: 'EUR' }, C4: { type: 'currency', currency: 'EUR' }, C5: { type: 'currency', currency: 'EUR' } });
+            await render();
+        });
+
+        it('reads the current region around the active cell, with computed values, ISO dates and the uniform format', async () => {
+            sheet.select('B2');
+            const source = sheet.toPivotSource();
+            expect(source.ref).toBe('A1:D5');
+            expect(source.range).toEqual({ top: 0, left: 0, bottom: 4, right: 3 });
+            expect(source.fields).toEqual([
+                { name: 'region', header: 'Region', type: 'string' },
+                { name: 'product', header: 'Product', type: 'string' },
+                { name: 'amount', header: 'Amount', type: 'number', format: { style: 'currency', currency: 'EUR' } },
+                { name: 'date', header: 'Date', type: 'date' }
+            ]);
+            expect(source.data).toEqual([
+                { region: 'North', product: 'Tea', amount: 120, date: '2026-01-15' },
+                { region: 'South', product: 'Coffee', amount: 240, date: '2026-02-03' },
+                { region: 'North', product: 'Coffee', amount: null, date: '2026-03-09' },
+                { region: 'East', product: 'Tea', amount: 80, date: '2026-04-01' }
+            ]);
+            expect(source.skipped).toBe(1);
+        });
+
+        it('reads the selection when it spans two rows, or a range given, and names the columns without a header row', async () => {
+            sheet.select('A1:C3');
+            expect(sheet.toPivotSource().ref).toBe('A1:C3');
+            expect(sheet.toPivotSource().data.length).toBe(2);
+            const plain = sheet.toPivotSource('B2:C3', { headerRow: false });
+            expect(plain.fields.map((field) => [field.name, field.header, field.type])).toEqual([
+                ['colA', 'Column B', 'string'],
+                ['colB', 'Column C', 'number']
+            ]);
+            expect(sheet.toPivotSource({ top: 0, left: 5, bottom: 30, right: 9 }).ref).toBe('F1:F5');
+            host.data.set([...SALES.map((row) => [...row]), [null, null, null, null], ['West', 'Tea', 5, new Date(2026, 4, 1)]]);
+            await render();
+            const gap = sheet.toPivotSource('A1:D7');
+            expect(gap.data.length).toBe(5);
+            expect(gap.data[4]).toEqual({ region: 'West', product: 'Tea', amount: 5, date: '2026-05-01' });
+            sheet.select('A2');
+            expect(sheet.toPivotSource().ref).toBe('A1:D5');
+            expect(sheet.toPivotSource('Z50:Z60')).toEqual({ data: [], fields: [], skipped: 0, range: { top: 49, left: 25, bottom: 59, right: 25 }, ref: 'Z50:Z60' });
+        });
+
+        it('keeps no format when the cells of a column differ', async () => {
+            host.formats.set({ C2: { type: 'currency', currency: 'EUR' }, C3: { type: 'percent' } });
+            await render();
+            sheet.select('A1');
+            expect(sheet.toPivotSource().fields[2].format).toBeUndefined();
+        });
+
+        it('offers "Summarize in a pivot table" with showPivotAction, and emits pivotRequest', async () => {
+            sheet.select('B3');
+            expect(sheet.buildMenu().some((item) => item.id === 'pivot')).toBe(false);
+            host.showPivot.set(true);
+            await render();
+            const items = sheet.buildMenu();
+            const index = items.findIndex((item) => item.id === 'pivot');
+            expect(items[index - 1].separator).toBe(true);
+            expect(items[index - 2].id).toBe('format');
+            expect(items[index + 1].separator).toBe(true);
+            const pivot = items[index];
+            expect(pivot.label).toBe('Summarize in a pivot table');
+            expect(pivot.disabled).toBe(false);
+            pivot.command!({} as any);
+            expect(host.pivots.length).toBe(1);
+            expect(host.pivots[0].ref).toBe('A1:D5');
+            expect(host.pivots[0].source.fields.length).toBe(4);
+            expect(host.pivots[0].range).toEqual(host.pivots[0].source.range);
+        });
+
+        it('disables the item without a header and a data row', async () => {
+            host.showPivot.set(true);
+            await render();
+            sheet.select('H12');
+            expect(sheet.buildMenu().find((item) => item.id === 'pivot')!.disabled).toBe(true);
+            sheet.select('F1:F1');
+            expect(sheet.buildMenu().find((item) => item.id === 'pivot')!.disabled).toBe(false);
+            host.data.set([['Only', 'Header']]);
+            await render();
+            sheet.select('A1');
+            expect(sheet.buildMenu().find((item) => item.id === 'pivot')!.disabled).toBe(true);
+        });
+
+        it('opens the menu with Shift+F10 and translates the item', async () => {
+            host.showPivot.set(true);
+            host.labels.set({ summarizeInPivot: 'Tableau croisé' });
+            await render();
+            sheet.select('A2');
+            await key('F10', { shiftKey: true });
+            await flush(50);
+            expect(sheet.menuItems().find((item) => item.id === 'pivot')!.label).toBe('Tableau croisé');
             sheet.contextMenu()?.hide();
         });
     });
