@@ -827,6 +827,21 @@ describe('PivotGrid', () => {
             expect(pivot.toCells().length).toBe(1 + 4);
             expect(pivot.toCells({ expandAll: true }).length).toBe(1 + 13);
         });
+
+        it('gives the number formats of the cells with withFormats, percentages as fractions', async () => {
+            const { cells, formats } = pivot.toCells({ withFormats: true });
+            expect(formats.length).toBe(cells.length);
+            expect(formats[0].every((format) => format === null)).toBe(true);
+            const last = cells.length - 1;
+            expect(formats[last][0]).toBeNull();
+            expect(formats[last][1]).toEqual({ style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+            host.layout.set({ ...mockupLayout(), showAs: 'percentOfGrandTotal' });
+            await render();
+            const shares = pivot.toCells({ withFormats: true });
+            const grand = shares.cells[shares.cells.length - 1];
+            expect(grand[grand.length - 1]).toBeCloseTo(1);
+            expect(shares.formats[shares.cells.length - 1][1]).toEqual({ style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        });
     });
 
     describe('regressions', () => {
