@@ -43,7 +43,7 @@ export interface PivotSourceColumn {
 export interface PivotSourceFromRowsOptions {
     /** Number formats of the number fields, by field. */
     formats?: Record<string, Intl.NumberFormatOptions | undefined>;
-    /** Number of rows whose keys give the fields when there are no columns, 100 by default. */
+    /** Number of rows whose keys give the fields when no column has a field, 100 by default (and when not a positive number). */
     sampleSize?: number;
 }
 
@@ -58,9 +58,25 @@ export interface PivotSourceFromCellsOptions {
     columnLabel?: (index: number) => string;
     /** Number formats of the number fields, by index of the column. */
     formats?: readonly (Intl.NumberFormatOptions | undefined)[];
+    /**
+     * Stem of the `name` of a field whose header has no letter or digit, from the index of its column in the cells: `colA`, `colB`... by default. A
+     * sheet passes the letters of its own columns (`colC` for column C), so that the names do not change when the range moves or grows.
+     */
+    columnKey?: (index: number) => string;
 }
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+
+/** Whether a text is an ISO date of a real day, with a real time when it has one: `2026-02-30` and `2026-13-01T25:00` are not. */
+function isIsoDate(text: string): boolean {
+    const match = ISO_DATE.exec(text);
+    if (!match) return false;
+    const [year, month, day] = [+match[1], +match[2], +match[3]];
+    if (month < 1 || month > 12 || day < 1) return false;
+    const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    if (day > days) return false;
+    return match[4] === undefined || (+match[4] < 24 && +match[5] < 60 && (match[6] === undefined || +match[6] < 60));
+}
 
 function isEmpty(value: unknown): boolean {
     return value === null || value === undefined || value === '' || (typeof value === 'number' && Number.isNaN(value)) || (value instanceof Date && Number.isNaN(value.getTime()));
@@ -77,7 +93,7 @@ class TypeReader {
         if (isEmpty(value)) return;
         this.seen = true;
         if (this.number && !(typeof value === 'number' && Number.isFinite(value))) this.number = false;
-        if (this.date && !(value instanceof Date || (typeof value === 'string' && ISO_DATE.test(value)))) this.date = false;
+        if (this.date && !(value instanceof Date || (typeof value === 'string' && isIsoDate(value)))) this.date = false;
         if (this.boolean && typeof value !== 'boolean') this.boolean = false;
     }
 
@@ -94,7 +110,7 @@ class TypeReader {
 
 /**
  * Type of a field from its values: `number` when every value that is not empty is a finite number, `date` when every one is a `Date` or an ISO
- * date (`2026-03-01`, with or without a time), `boolean` when every one is a boolean, `string` otherwise and for a field without values. Empty values
+ * date of a real day (`2026-03-01`, with or without a time; `2026-02-30` is a text), `boolean` when every one is a boolean, `string` otherwise and for a field without values. Empty values
  * are `null`, `undefined`, `''`, `NaN` and invalid dates. Texts of numbers stay texts, and `Infinity` makes a field a text.
  * @param values - The values of the field.
  * @group Method
@@ -132,10 +148,10 @@ function isPlainValue(value: unknown): boolean {
 /**
  * Records and fields for a PivotGrid from the rows of a table.
  *
- * The fields are the `columns` that have a field, in their order and with their headers, or else the keys of the first rows whose values are not
- * objects. A field with a dotted path such as `customer.name` is read like the Table reads it; as the PivotGrid reads plain properties, each row is
- * then copied (`{ ...row }`) with the value of the path as an own property named `customer.name`. Without dotted fields the rows are returned as they
- * are. The type of each field is read from all its values, see {@link inferPivotSourceType}.
+ * The fields are the `columns` that have a field, in their order and with their headers, or else (no column has a field) the keys of the first
+ * `sampleSize` rows whose values are not objects. A column field with a dotted path such as `customer.name` is read like the Table reads it; as the
+ * PivotGrid reads plain properties, each row is then copied (`{ ...row }`) with the value of the path as an own property named `customer.name`. Keys
+ * read from the rows are taken as they are, even with a dot. Without dotted column fields the rows are returned as they are. The type of each field is read from all its values, see {@link inferPivotSourceType}.
  * @param rows - The rows.
  * @param columns - The columns of the table, without the ones that have no field.
  * @param options - Number formats by field.
@@ -144,15 +160,17 @@ function isPlainValue(value: unknown): boolean {
 export function pivotSourceFromRows<T = any>(rows: readonly T[], columns?: readonly PivotSourceColumn[] | null, options: PivotSourceFromRowsOptions = {}): PivotSource<T> {
     const names: string[] = [];
     const headers = new Map<string, string | undefined>();
-    if (columns?.length) {
-        for (const column of columns) {
-            const field = column?.field;
-            if (typeof field !== 'string' || !field || headers.has(field)) continue;
-            names.push(field);
-            headers.set(field, column.header);
-        }
-    } else {
-        const sample = Math.min(rows.length, options.sampleSize ?? 100);
+    for (const column of columns ?? []) {
+        const field = column?.field;
+        if (typeof field !== 'string' || !field || headers.has(field)) continue;
+        names.push(field);
+        headers.set(field, column.header);
+    }
+    // paths are resolved for the fields of the columns only: the own keys of the rows are read as they are, dots included
+    const paths = names.filter((name) => name.indexOf('.') >= 0);
+    if (!names.length) {
+        const size = options.sampleSize && options.sampleSize > 0 ? Math.floor(options.sampleSize) || 1 : 100;
+        const sample = Math.min(rows.length, size);
         const objects = new Set<string>();
         for (let i = 0; i < sample; i++) {
             const row = rows[i] as any;
@@ -167,14 +185,13 @@ export function pivotSourceFromRows<T = any>(rows: readonly T[], columns?: reado
         }
         for (let i = names.length - 1; i >= 0; i--) if (objects.has(names[i])) names.splice(i, 1);
     }
-    const dotted = names.filter((name) => name.indexOf('.') >= 0);
     let data = rows as T[];
-    if (dotted.length) {
+    if (paths.length) {
         data = new Array(rows.length);
         for (let i = 0; i < rows.length; i++) {
             const row = rows[i] as any;
             const copy = row !== null && typeof row === 'object' ? { ...row } : {};
-            for (const name of dotted) copy[name] = ObjectUtils.resolveFieldData(row, name);
+            for (const name of paths) copy[name] = ObjectUtils.resolveFieldData(row, name);
             data[i] = copy;
         }
     }
@@ -199,8 +216,9 @@ export function pivotSourceFromRows<T = any>(rows: readonly T[], columns?: reado
  *
  * With `headerRow` (the default) the first row gives the fields: the text of a header cell, trimmed, is the header of its field, `columnLabel` names
  * the columns without a header, and a header met again gets a number (`Amount (2)`). The `name` of each field is a key made of the letters and
- * digits of its header (`Unit price` gives `unitPrice`), or `colA`, `colB`... when the header has none, made unique the same way: it stays the same
- * as long as the headers do, so a saved layout can be applied again. Rows whose cells are all empty are skipped, and empty texts become `null`.
+ * digits of its header (`Unit price` gives `unitPrice`), or `columnKey` of the column (`colA`, `colB`... by default) when the header has none, made unique
+ * with `2`, `3`...: it stays the same as long as the headers (and, for the columns without one, their keys) do, so a saved layout can be applied
+ * again. Rows whose cells are all empty are skipped, and empty texts become `null`.
  * @param cells - The rows of cells, the header first.
  * @param options - Header row, names of the columns and number formats.
  * @group Method
@@ -210,6 +228,7 @@ export function pivotSourceFromCells(cells: readonly (readonly unknown[])[], opt
     let width = 0;
     for (const row of cells) width = Math.max(width, row?.length ?? 0);
     const label = options.columnLabel ?? ((index: number) => `Column ${columnLetters(index)}`);
+    const key = options.columnKey ?? ((index: number) => `col${columnLetters(index)}`);
     const header = headerRow ? (cells[0] ?? []) : [];
     const headers: string[] = [];
     const names: string[] = [];
@@ -223,7 +242,7 @@ export function pivotSourceFromCells(cells: readonly (readonly unknown[])[], opt
         for (let n = 2; usedHeaders.has(title); n++) title = `${base} (${n})`;
         usedHeaders.add(title);
         headers.push(title);
-        const stem = safeKey(text) || `col${columnLetters(c)}`;
+        const stem = safeKey(text) || key(c);
         let name = stem;
         for (let n = 2; usedNames.has(name); n++) name = `${stem}${n}`;
         usedNames.add(name);

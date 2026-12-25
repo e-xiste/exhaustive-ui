@@ -25,6 +25,13 @@ describe('inferPivotSourceType', () => {
         expect(inferPivotSourceType([new Date(2026, 0, 1), 3])).toBe('string');
     });
 
+    it('makes a text of impossible ISO dates', () => {
+        expect(inferPivotSourceType(['2026-13-45'])).toBe('string');
+        expect(inferPivotSourceType(['2026-01-01', '2026-02-30'])).toBe('string');
+        expect(inferPivotSourceType(['2026-01-01T24:00'])).toBe('string');
+        expect(inferPivotSourceType(['2024-02-29', '2026-12-31T23:59:59'])).toBe('date');
+    });
+
     it('makes a text of a field without values', () => {
         expect(inferPivotSourceType([])).toBe('string');
         expect(inferPivotSourceType([null, undefined, ''])).toBe('string');
@@ -87,6 +94,22 @@ describe('pivotSourceFromRows', () => {
         expect(source.fields[1].format).toBeUndefined();
     });
 
+    it('reads the own keys of the rows as they are, dots included', () => {
+        const source = pivotSourceFromRows([{ 'customer.name': 'Acme', amount: 5 }]);
+        expect(source.fields.map((f) => [f.name, f.type])).toEqual([
+            ['customer.name', 'string'],
+            ['amount', 'number']
+        ]);
+        expect((source.data[0] as any)['customer.name']).toBe('Acme');
+    });
+
+    it('reads the keys of the rows when no column has a field, and samples at least one row', () => {
+        expect(pivotSourceFromRows(rows, [{ field: '', header: 'Actions' }]).fields.map((f) => f.name)).toEqual(['id', 'amount', 'date', 'paid', 'note']);
+        expect(pivotSourceFromRows(rows, null, { sampleSize: 0 }).fields.length).toBe(5);
+        expect(pivotSourceFromRows(rows, null, { sampleSize: -3 }).fields.length).toBe(5);
+        expect(pivotSourceFromRows([{ a: 1 }, { b: 2 }], null, { sampleSize: 1 }).fields.map((f) => f.name)).toEqual(['a']);
+    });
+
     it('returns no fields for no rows', () => {
         expect(pivotSourceFromRows([])).toEqual({ data: [], fields: [] });
     });
@@ -146,6 +169,17 @@ describe('pivotSourceFromCells', () => {
             ['colB', 'Column B', 'number']
         ]);
         expect(source.data.length).toBe(2);
+    });
+
+    it('takes the stem of the names of columns without a header from columnKey', () => {
+        const source = pivotSourceFromCells(
+            [
+                ['', 'Amount', null],
+                ['a', 1, 2]
+            ],
+            { columnKey: (index) => `col${'CDE'[index]}` }
+        );
+        expect(source.fields.map((f) => f.name)).toEqual(['colC', 'amount', 'colE']);
     });
 
     it('skips the empty rows, fills short rows and turns empty texts to null', () => {
