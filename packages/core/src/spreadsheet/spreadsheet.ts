@@ -247,9 +247,12 @@ function rangeRef(range: SpreadsheetRange): string {
     return start === end ? start : `${start}:${end}`;
 }
 
-/** ISO text of a date serial number: the day, and the time with `withTime` when it is not midnight. */
+/**
+ * ISO text of a date serial number: the day, and the time with `withTime` when it is not midnight. `null` for a serial that is not a real day: out of
+ * range, below 1 (the 0 January 1900 of Excel, or a time alone) or 60 (the 29 February 1900 that Excel keeps for compatibility).
+ */
 function isoOfSerial(serial: number, withTime: boolean): string | null {
-    if (!Number.isFinite(serial) || serial < 0 || serial > 2958465) return null;
+    if (!Number.isFinite(serial) || serial < 1 || serial >= 2958466 || Math.floor(serial) === 60) return null;
     const parts = fromSerialDate(serial);
     const pad = (value: number, length = 2) => String(value).padStart(length, '0');
     const day = `${pad(parts.year, 4)}-${pad(parts.month)}-${pad(parts.day)}`;
@@ -1536,6 +1539,32 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         const address = typeof refOrRow === 'string' ? this.addressOf(refOrRow) : { row: refOrRow, col: colOrValue as number };
         const raw = typeof refOrRow === 'string' ? (colOrValue as SpreadsheetCellInput) : (value ?? null);
         this.applyCells([{ ...address, value: raw }]);
+    }
+
+    /**
+     * Writes a block of cells from a top-left cell, as one change that one undo reverts, such as the result of `toCells()` of a PivotGrid. `formats`
+     * gives the formats of the cells, in the same shape (`null` or `undefined` keeps a format as it is). The sheet grows to hold the block, up to
+     * `maxRows` and `maxCols`; cells beyond are dropped.
+     * @param ref - The top-left cell, such as `G1`, or its zero-based address.
+     * @param values - Rows of raw values.
+     * @param formats - Rows of formats, matching `values`.
+     * @group Method
+     */
+    setCells(ref: string | { row: number; col: number }, values: readonly (readonly SpreadsheetCellInput[])[], formats?: readonly (readonly (SpreadsheetCellFormat | null | undefined)[])[]): void {
+        const origin = typeof ref === 'string' ? this.addressOf(ref) : ref;
+        const changes: { row: number; col: number; value: SpreadsheetCellInput }[] = [];
+        const formatChanges: Record<string, SpreadsheetCellFormat | undefined> = {};
+        values.forEach((line, r) =>
+            line.forEach((value, c) => {
+                const row = origin.row + r;
+                const col = origin.col + c;
+                if (row < 0 || col < 0 || row >= this.maxRows() || col >= this.maxCols()) return;
+                changes.push({ row, col, value: value ?? null });
+                const format = formats?.[r]?.[c];
+                if (format) formatChanges[cellRef(row, col)] = format;
+            })
+        );
+        this.applyCells(changes, formatChanges);
     }
 
     /**
@@ -3107,7 +3136,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
      * A range as records and fields for a PivotGrid. The range is the one given, or the selection when it spans two rows or more, or else the current
      * region around the active cell (the block of cells that are not empty around it). The first row names the fields, unless `headerRow` is false;
      * the other rows give the records, with the computed values of the formulas: a cell whose formula gives an error is left empty and counted in
-     * `skipped`, dates become ISO dates (`2026-03-01`), and a number field keeps the number, currency or percent format of its column when all its
+     * `skipped`, dates become ISO dates (`2026-03-01`, or empty for a serial that is not a real day such as 0 or 60), and a number field keeps the number, currency or percent format of its column when all its
      * cells share it. The sheet does not load the PivotGrid: bind `data` and `fields` to it.
      * @param range - A reference such as `A1:D20`, or a range object.
      * @param options - `headerRow: false` names the fields after the letters of the columns.
@@ -3163,6 +3192,7 @@ export class Spreadsheet extends BaseEditableHolder<SpreadsheetPassThrough> {
         const source = pivotSourceFromCells(cells, {
             headerRow,
             columnLabel: (index) => formatMessage(texts.pivotColumn, { name: columnLetters(target.left + index) }, locale),
+            columnKey: (index) => `col${columnLetters(target.left + index)}`,
             formats: numberFormats.map((format, i) => (mixed[i] ? undefined : format))
         });
         return { data: source.data, fields: source.fields, skipped, range: target, ref: rangeRef(target) };

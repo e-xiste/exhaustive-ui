@@ -827,8 +827,8 @@ describe('Spreadsheet', () => {
             expect(sheet.toPivotSource().data.length).toBe(2);
             const plain = sheet.toPivotSource('B2:C3', { headerRow: false });
             expect(plain.fields.map((field) => [field.name, field.header, field.type])).toEqual([
-                ['colA', 'Column B', 'string'],
-                ['colB', 'Column C', 'number']
+                ['colB', 'Column B', 'string'],
+                ['colC', 'Column C', 'number']
             ]);
             expect(sheet.toPivotSource({ top: 0, left: 5, bottom: 30, right: 9 }).ref).toBe('F1:F5');
             host.data.set([...SALES.map((row) => [...row]), [null, null, null, null], ['West', 'Tea', 5, new Date(2026, 4, 1)]]);
@@ -839,6 +839,52 @@ describe('Spreadsheet', () => {
             sheet.select('A2');
             expect(sheet.toPivotSource().ref).toBe('A1:D5');
             expect(sheet.toPivotSource('Z50:Z60')).toEqual({ data: [], fields: [], skipped: 0, range: { top: 49, left: 25, bottom: 59, right: 25 }, ref: 'Z50:Z60' });
+        });
+
+        it('writes a block of cells with formats as one undo step with setCells', async () => {
+            sheet.setCells(
+                'G1',
+                [
+                    ['Channel', 'Total'],
+                    ['Tea', 200],
+                    ['Share', 0.25]
+                ],
+                [
+                    [null, null],
+                    [null, { type: 'currency', currency: 'EUR' }],
+                    [null, { type: 'percent' }]
+                ]
+            );
+            await render();
+            expect(sheet.getValue('G1')).toBe('Channel');
+            expect(sheet.getValue('H2')).toBe(200);
+            expect(host.formats()['H2']).toEqual({ type: 'currency', currency: 'EUR' });
+            expect(host.formats()['H3']).toEqual({ type: 'percent' });
+            expect((sheet as any).displayText(2, 7)).toBe('25%');
+            sheet.undo();
+            await render();
+            expect(sheet.getValue('G1')).toBeNull();
+            expect(sheet.getValue('H2')).toBeNull();
+            expect(host.formats()['H2']).toBeUndefined();
+            sheet.setCells({ row: 0, col: 0 }, [['x']]);
+            expect(sheet.getValue('A1')).toBe('x');
+        });
+
+        it('names a column without a header after its letter in the sheet', async () => {
+            const source = sheet.toPivotSource('E1:F2');
+            expect(source.fields.map((field) => [field.name, field.header])).toEqual([
+                ['colE', 'Column E'],
+                ['other', 'Other']
+            ]);
+        });
+
+        it('leaves empty the date serials that are not real days', async () => {
+            host.data.set([['When'], [0], [60], [61], [0.5]]);
+            host.formats.set({ A2: { type: 'date' }, A3: { type: 'date' }, A4: { type: 'date' }, A5: { type: 'date' } });
+            await render();
+            const source = sheet.toPivotSource('A1:A5');
+            expect(source.data.map((record) => record['when'])).toEqual(['1900-03-01']);
+            expect(source.fields[0].type).toBe('date');
         });
 
         it('keeps no format when the cells of a column differ', async () => {
