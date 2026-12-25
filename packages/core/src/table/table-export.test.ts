@@ -388,6 +388,10 @@ describe('Table toPivotSource', () => {
         expect(table.toPivotSource().data.map((row) => row.code)).toEqual(['B2', 'A1']);
         expect(table.toPivotSource({ scope: 'all' }).data.length).toBe(4);
         expect(table.toPivotSource({ scope: 'selection' }).data.map((row) => row.code)).toEqual(['C3']);
+        fixture.componentInstance.selection.set([PRODUCTS[2], PRODUCTS[0], PRODUCTS[1]]);
+        await fixture.whenStable();
+        // the shown rows in the order of the table, then the selected rows filtered out
+        expect(table.toPivotSource({ scope: 'selection' }).data.map((row) => row.code)).toEqual(['B2', 'A1', 'C3']);
         fixture.componentInstance.selection.set([]);
         await fixture.whenStable();
         expect(table.toPivotSource({ scope: 'selection' }).data).toEqual([]);
@@ -404,6 +408,16 @@ describe('Table toPivotSource', () => {
         expect(source.data.map((row: any) => row['meta.supplier'])).toEqual(['Acme', 'Globex', null, null]);
         expect(source.fields[1]).toEqual({ name: 'price', header: 'Price', type: 'number', format: { style: 'currency', currency: 'EUR' } });
         expect((PRODUCTS[0] as any)['meta.supplier']).toBeUndefined();
+    });
+
+    it('reads own keys with a dot as they are without columns', async () => {
+        fixture = await mount();
+        fixture.componentInstance.cols.set(undefined as any);
+        fixture.componentInstance.products.set([{ code: 'X1', 'meta.supplier': 'Acme' } as any]);
+        await fixture.whenStable();
+        const source = fixture.componentInstance.table().toPivotSource();
+        expect(source.fields.map((field) => field.name)).toEqual(['code', 'meta.supplier']);
+        expect((source.data[0] as any)['meta.supplier']).toBe('Acme');
     });
 
     it('reads the keys of the rows without columns', async () => {

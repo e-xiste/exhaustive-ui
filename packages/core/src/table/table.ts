@@ -2690,10 +2690,12 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
     }
 
     /**
-     * Records and fields to give to a PivotGrid: the rows as filtered and sorted in the table by default, or every value, or the selection. The fields
-     * are the `columns` that have a field, with their headers, or the keys of the rows without `columns`; their types are read from the values. A dotted
-     * field such as `customer.name` is copied as an own property of copies of the rows, as the PivotGrid reads plain properties. The table does not
-     * load the PivotGrid: bind the result to its `data` and `fields`.
+     * Records and fields to give to a PivotGrid: the rows as filtered and sorted in the table by default, or every value, or the selected rows (in the
+     * order of the table, then the selected rows it does not show). With `lazy`, the table only holds the loaded rows, so `processed` and `all` give the
+     * current page: build the source from your server data instead, with `pivotSourceFromRows`. The fields are the `columns` that have a field, with
+     * their headers, or the keys of the rows without them; their types are read from the values. A dotted column field such as `customer.name` is
+     * copied as an own property of copies of the rows, as the PivotGrid reads plain properties. The table does not load the PivotGrid: bind the result
+     * to its `data` and `fields`.
      * @param options - The rows to give and the number formats of the number fields.
      * @group Method
      */
@@ -2702,7 +2704,20 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         let rows: RowData[];
         if (scope === 'selection') {
             const selection = this.selection();
-            rows = Array.isArray(selection) ? selection : selection ? [selection] : [];
+            const selected: RowData[] = Array.isArray(selection) ? selection : selection ? [selection] : [];
+            // in the order of the table, then the selected rows it does not show (filtered out, or not loaded)
+            const dataKey = this.dataKey();
+            const keyOf = (row: RowData) => (dataKey ? ObjectUtils.resolveFieldData(row, dataKey) : row);
+            const pending = new Map<unknown, RowData>(selected.map((row) => [keyOf(row), row]));
+            rows = [];
+            for (const row of this.processedData()) {
+                const key = keyOf(row);
+                if (pending.has(key)) {
+                    rows.push(row);
+                    pending.delete(key);
+                }
+            }
+            rows.push(...pending.values());
         } else if (scope === 'all') rows = this._value() || [];
         else rows = this.processedData();
         const columns = ((this._columns() as any[]) || []).filter((column) => column && typeof column.field === 'string' && column.field);

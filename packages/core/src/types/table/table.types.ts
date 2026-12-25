@@ -580,7 +580,7 @@ export interface ExportExcelOptions {
 export interface TablePivotSourceOptions {
     /**
      * Rows to give: `processed` (the default) the rows as filtered and sorted in the table, `all` every value ignoring the filters, `selection` the
-     * selected rows.
+     * selected rows in the order of the table. With `lazy`, only the loaded rows are known.
      */
     scope?: 'processed' | 'all' | 'selection';
     /**
