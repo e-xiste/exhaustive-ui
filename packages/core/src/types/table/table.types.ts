@@ -574,6 +574,21 @@ export interface ExportExcelOptions {
     autoFilter?: boolean;
 }
 /**
+ * Options of `toPivotSource`, which gives the rows of the table to a PivotGrid.
+ * @group Interface
+ */
+export interface TablePivotSourceOptions {
+    /**
+     * Rows to give: `processed` (the default) the rows as filtered and sorted in the table, `all` every value ignoring the filters, `selection` the
+     * selected rows.
+     */
+    scope?: 'processed' | 'all' | 'selection';
+    /**
+     * Number formats of the number fields, by field, such as `{ price: { style: 'currency', currency: 'USD' } }`.
+     */
+    formats?: Record<string, Intl.NumberFormatOptions | undefined>;
+}
+/**
  * Context of the templates that receive the columns: header, headergrouped, footer, footergrouped and colgroup.
  * @group Interface
  */

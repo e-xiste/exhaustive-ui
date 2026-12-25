@@ -90,6 +90,7 @@ import {
     TableLoadingBodyTemplateContext,
     TableRowGroupTemplateContext,
     TablePageEvent,
+    TablePivotSourceOptions,
     TablePassThrough,
     TableRowCollapseEvent,
     TableRowExpandEvent,
@@ -100,7 +101,7 @@ import {
     TableSortIconTemplateContext
 } from '@exhaustive-ui/core/types/table';
 import type { XlsxWorkbook } from '@exhaustive-ui/core/xlsx';
-import { compareText, ObjectUtils, UniqueComponentId, ZIndexUtils } from '@exhaustive-ui/core/utils';
+import { compareText, ObjectUtils, pivotSourceFromRows, type PivotSource, UniqueComponentId, ZIndexUtils } from '@exhaustive-ui/core/utils';
 import { Subject, Subscription } from 'rxjs';
 import { TableStyle } from './style/tablestyle';
 
@@ -2686,6 +2687,26 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         const { downloadXlsx } = await import('@exhaustive-ui/core/xlsx');
         // The dates are written with the date and time of the display zone of the DateAdapter
         await downloadXlsx(workbook, options?.filename ?? this.exportFilename(), { dateAdapter: this.dateAdapter });
+    }
+
+    /**
+     * Records and fields to give to a PivotGrid: the rows as filtered and sorted in the table by default, or every value, or the selection. The fields
+     * are the `columns` that have a field, with their headers, or the keys of the rows without `columns`; their types are read from the values. A dotted
+     * field such as `customer.name` is copied as an own property of copies of the rows, as the PivotGrid reads plain properties. The table does not
+     * load the PivotGrid: bind the result to its `data` and `fields`.
+     * @param options - The rows to give and the number formats of the number fields.
+     * @group Method
+     */
+    public toPivotSource(options: TablePivotSourceOptions = {}): PivotSource<RowData> {
+        const scope = options.scope ?? 'processed';
+        let rows: RowData[];
+        if (scope === 'selection') {
+            const selection = this.selection();
+            rows = Array.isArray(selection) ? selection : selection ? [selection] : [];
+        } else if (scope === 'all') rows = this._value() || [];
+        else rows = this.processedData();
+        const columns = ((this._columns() as any[]) || []).filter((column) => column && typeof column.field === 'string' && column.field);
+        return pivotSourceFromRows(rows, columns, { formats: options.formats });
     }
 
     onLazyItemLoad(event: LazyLoadMeta) {

@@ -811,6 +811,22 @@ describe('PivotGrid', () => {
             expect(pivot.toXlsxSheet({}).rows.length).toBe(1 + 4);
             expect(pivot.toXlsxSheet({ expandAll: true }).rows.length).toBe(1 + 13);
         });
+
+        it('gives the pivot as shown as rows of plain cells, the matrix of the export', async () => {
+            const cells = pivot.toCells();
+            const sheet = pivot.toXlsxSheet({});
+            expect(cells.length).toBe(sheet.rows.length);
+            expect(cells[0][0]).toBe((sheet.rows[0][0] as any).value);
+            expect(cells.every((row) => row.every((cell) => cell === null || typeof cell === 'string' || typeof cell === 'number'))).toBe(true);
+            const grand = cells[cells.length - 1];
+            expect(grand[0]).toBe('Grand total');
+            expect(grand[grand.length - 1]).toBe(pivot.result().value(0, 0, 0));
+            expect(cells.some((row) => typeof row[0] === 'string' && row[0].startsWith('    '))).toBe(true);
+            pivot.collapseAll();
+            await render();
+            expect(pivot.toCells().length).toBe(1 + 4);
+            expect(pivot.toCells({ expandAll: true }).length).toBe(1 + 13);
+        });
     });
 
     describe('regressions', () => {

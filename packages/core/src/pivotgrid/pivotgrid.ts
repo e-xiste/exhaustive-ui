@@ -3102,6 +3102,22 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
         };
     }
 
+    /**
+     * The pivot as shown, as rows of cells: the header rows (a merged header cell gives its text to its first cell, the others are `null`), then a row
+     * per visible row with its label (indented by four spaces a level) and its values, totals included, as numbers. It is the matrix that
+     * {@link exportXlsx} writes, without the styles, to paste in a Spreadsheet with `setCell` or to copy elsewhere.
+     * @param options - `expandAll` gives every row and column group expanded.
+     * @group Method
+     */
+    toCells(options: { expandAll?: boolean } = {}): (string | number | null)[][] {
+        return (this.toXlsxSheet(options).rows as (XlsxCell | string | number | null)[][]).map((row) =>
+            row.map((cell) => {
+                const value = cell !== null && typeof cell === 'object' ? cell.value : cell;
+                return value === null || value === undefined ? null : typeof value === 'number' || typeof value === 'string' ? value : String(value);
+            })
+        );
+    }
+
     /** Excel number format of a value, from its `Intl` options. */
     private excelFormat(value: PivotValue, showAs: PivotShowAs): string | undefined {
         if (showAs !== 'value') return '0.0%';

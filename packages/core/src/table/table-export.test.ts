@@ -351,3 +351,70 @@ describe('Table exportExcel', () => {
         expect(text.split('\n').length).toBe(5);
     });
 });
+
+describe('Table toPivotSource', () => {
+    let fixture: ComponentFixture<ExportTableComponent> | undefined;
+
+    afterEach(() => {
+        fixture?.nativeElement.remove();
+        fixture?.destroy();
+        fixture = undefined;
+    });
+
+    it('gives the columns with a field as typed fields, and the rows', async () => {
+        fixture = await mount();
+        const source = fixture.componentInstance.table().toPivotSource();
+        expect(source.fields).toEqual([
+            { name: 'code', header: 'Code', type: 'string' },
+            { name: 'name', header: 'Name', type: 'string' },
+            { name: 'price', header: 'Price', type: 'number' },
+            { name: 'quantity', header: 'Quantity', type: 'number' },
+            { name: 'since', header: 'Since', type: 'date' }
+        ]);
+        expect(source.data).toEqual(PRODUCTS);
+        expect(source.data[0]).toBe(PRODUCTS[0]);
+    });
+
+    it('gives the filtered rows in their sorted order, all the values, or the selection', async () => {
+        fixture = await mount();
+        fixture.componentInstance.sortField.set('price');
+        fixture.componentInstance.sortOrder.set(-1);
+        fixture.componentInstance.selection.set([PRODUCTS[2]]);
+        await fixture.whenStable();
+        const table = fixture.componentInstance.table();
+        table.filter('Watch', 'name', 'contains');
+        await tick(10);
+        await fixture.whenStable();
+        expect(table.toPivotSource().data.map((row) => row.code)).toEqual(['B2', 'A1']);
+        expect(table.toPivotSource({ scope: 'all' }).data.length).toBe(4);
+        expect(table.toPivotSource({ scope: 'selection' }).data.map((row) => row.code)).toEqual(['C3']);
+        fixture.componentInstance.selection.set([]);
+        await fixture.whenStable();
+        expect(table.toPivotSource({ scope: 'selection' }).data).toEqual([]);
+    });
+
+    it('copies nested fields as own properties, and keeps number formats', async () => {
+        fixture = await mount();
+        fixture.componentInstance.cols.set([
+            { field: 'meta.supplier', header: 'Supplier' },
+            { field: 'price', header: 'Price' }
+        ]);
+        await fixture.whenStable();
+        const source = fixture.componentInstance.table().toPivotSource({ formats: { price: { style: 'currency', currency: 'EUR' } } });
+        expect(source.data.map((row: any) => row['meta.supplier'])).toEqual(['Acme', 'Globex', null, null]);
+        expect(source.fields[1]).toEqual({ name: 'price', header: 'Price', type: 'number', format: { style: 'currency', currency: 'EUR' } });
+        expect((PRODUCTS[0] as any)['meta.supplier']).toBeUndefined();
+    });
+
+    it('reads the keys of the rows without columns', async () => {
+        fixture = await mount();
+        fixture.componentInstance.cols.set(undefined as any);
+        await fixture.whenStable();
+        expect(
+            fixture.componentInstance
+                .table()
+                .toPivotSource()
+                .fields.map((field) => field.name)
+        ).toEqual(['code', 'name', 'price', 'quantity', 'since']);
+    });
+});
