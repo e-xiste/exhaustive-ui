@@ -6,7 +6,7 @@ import { ButtonModule } from '@exhaustive-ui/core/button';
 import { DrawerModule } from '@exhaustive-ui/core/drawer';
 import { SvgIcon } from '@exhaustive-ui/core/icon';
 import { PivotField, PivotGrid, PivotGridModule, PivotLayout } from '@exhaustive-ui/core/pivotgrid';
-import { Spreadsheet, SpreadsheetColumn, SpreadsheetData, SpreadsheetFormats, SpreadsheetModule, SpreadsheetPivotRequestEvent, SpreadsheetPivotSource, SpreadsheetRange } from '@exhaustive-ui/core/spreadsheet';
+import { Spreadsheet, SpreadsheetCellFormat, SpreadsheetColumn, SpreadsheetData, SpreadsheetFormats, SpreadsheetModule, SpreadsheetPivotRequestEvent, SpreadsheetPivotSource, SpreadsheetRange } from '@exhaustive-ui/core/spreadsheet';
 import { chartBar, copy } from '@exhaustive-ui/icons/round';
 
 /** Marketing spend of 2026 by month, channel and region, with a header row. */
@@ -36,6 +36,15 @@ function spendFormats(): SpreadsheetFormats {
     return out;
 }
 
+/** The format of a sheet cell that shows a number as the pivot does. */
+function sheetFormat(format: Intl.NumberFormatOptions | null): SpreadsheetCellFormat | null {
+    if (!format) return null;
+    const { style, currency, ...rest } = format;
+    if (style === 'currency') return { type: 'currency', currency, format: rest };
+    if (style === 'percent') return { type: 'percent', format: rest };
+    return { type: 'number', format: rest };
+}
+
 @Component({
     selector: 'pivot-doc',
     standalone: true,
@@ -49,8 +58,8 @@ function spendFormats(): SpreadsheetFormats {
             </p>
             <p>
                 <i>toPivotSource(range?, options?)</i> gives the same source from code, as the button above the sheet does. Dates become ISO dates, a cell whose formula gives an error is left empty and counted in <i>skipped</i>, and a number field
-                keeps the currency, percent or number format of its column when all its cells share it. In the other direction, <i>toCells()</i> of the PivotGrid gives the pivot as shown, which "Copy to sheet" writes next to the data with
-                <i>setCell</i>.
+                keeps the currency, percent or number format of its column when all its cells share it. In the other direction, <i>toCells({{ '{' }} withFormats: true {{ '}' }})</i> of the PivotGrid gives the pivot as shown, with raw numbers and the
+                number format of each value; "Copy to sheet" writes it next to the data with <i>setCells</i>, as one change that one undo reverts.
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col gap-4">
@@ -58,7 +67,7 @@ function spendFormats(): SpreadsheetFormats {
                 <p-button [icon]="chartBar" label="Summarize the data" severity="secondary" (onClick)="open(sheet.toPivotSource())" />
             </div>
             <p-spreadsheet #sheet [(data)]="data" [columns]="columns" [(formats)]="formats" [rowCount]="40" [colCount]="14" showPivotAction (pivotRequest)="onPivotRequest($event)" scrollHeight="22rem" ariaLabel="Marketing spend" />
-            <p-drawer [(visible)]="visible" position="right" [header]="title()" styleClass="w-full! md:w-[44rem]!">
+            <p-drawer [(visible)]="visible" position="right" [header]="title()" [style]="{ width: 'min(48rem, 100vw)' }">
                 @if (visible()) {
                     <div class="flex flex-col gap-3">
                         <p-pivot-grid [data]="pivotData()" [fields]="fields()" [(layout)]="layout" [showFieldPanel]="false" scrollHeight="28rem" ariaLabel="Spend by channel and region" />
@@ -113,11 +122,16 @@ export class PivotDoc {
     }
 
     copyToSheet(sheet: Spreadsheet) {
-        const cells = this.pivot()?.toCells() ?? [];
+        const pivot = this.pivot();
         const range = this.range();
-        if (!range) return;
-        const left = range.right + 2;
-        cells.forEach((row, r) => row.forEach((value, c) => sheet.setCell(range.top + r, left + c, typeof value === 'string' ? value.trim() : value)));
+        if (!pivot || !range) return;
+        const { cells, formats } = pivot.toCells({ withFormats: true });
+        const values = cells.map((row) => row.map((value) => (typeof value === 'string' ? value.trim() : value)));
+        sheet.setCells(
+            { row: range.top, col: range.right + 2 },
+            values,
+            formats.map((row) => row.map(sheetFormat))
+        );
         this.visible.set(false);
     }
 }

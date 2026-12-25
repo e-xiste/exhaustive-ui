@@ -51,7 +51,8 @@ function orders(): Order[] {
             <p>
                 <i>toPivotSource()</i> gives the rows of the table to a <a routerLink="/pivotgrid">PivotGrid</a> as <i>data</i> and <i>fields</i>: the <i>columns</i> that have a field become the fields, with their headers and a type read from the
                 values (numbers, dates, booleans or texts). The rows are the ones the table shows, filtered and sorted, so a filter applied in the table is what the pivot sees. <i>scope: 'all'</i> ignores the filters and
-                <i>scope: 'selection'</i> takes the selected rows; <i>formats</i> gives the number fields a format.
+                <i>scope: 'selection'</i> takes the selected rows, in the order of the table; <i>formats</i> gives the number fields a format. A <i>lazy</i> table only holds the rows it has loaded, so build the source from your server data instead,
+                with <i>pivotSourceFromRows(rows, columns)</i> from <i>@exhaustive-ui/core/pivotgrid</i>.
             </p>
             <p>
                 A nested field such as <i>customer.name</i> is read as the table reads it and copied as an own property of copies of the rows, since the PivotGrid reads plain properties. The table does not load the PivotGrid: import it where you show
@@ -96,9 +97,9 @@ function orders(): Order[] {
                     </tr>
                 </ng-template>
             </p-table>
-            <p-dialog [(visible)]="visible" [header]="title()" [modal]="true" [style]="{ width: '60rem' }" [breakpoints]="{ '960px': '95vw' }" appendTo="body">
+            <p-dialog [(visible)]="visible" [header]="title()" [modal]="true" [style]="{ width: 'min(64rem, 95vw)' }" appendTo="body">
                 @if (visible()) {
-                    <p-pivot-grid [data]="data()" [fields]="fields()" [(layout)]="layout" scrollHeight="24rem" ariaLabel="Orders by region and category" />
+                    <p-pivot-grid [data]="data()" [fields]="fields()" [(layout)]="layout" [showFieldPanel]="false" scrollHeight="24rem" ariaLabel="Orders by region and category" />
                 }
             </p-dialog>
         </div>

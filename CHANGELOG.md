@@ -9,8 +9,8 @@ Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-u
 ### Features
 
 - **table:** `toPivotSource()` gives the rows of the table, as filtered and sorted (or all of them, or the selection), as `data` and `fields` for a PivotGrid, with the headers of the columns, types read from the values and nested fields such as `customer.name`. The table does not load the PivotGrid.
-- **spreadsheet:** `toPivotSource()` gives a range, the selection or the current region as records and fields with computed values, ISO dates and the uniform number format of each column; `showPivotAction` adds a "Summarize in a pivot table" item to the context menu that emits `pivotRequest`. The sheet does not load the PivotGrid.
-- **pivotgrid:** `toCells()` gives the pivot as shown as rows of cells, the matrix of the Excel export; `pivotSourceFromRows`, `pivotSourceFromCells` and `inferPivotSourceType` convert other records and cells.
+- **spreadsheet:** `toPivotSource()` gives a range, the selection or the current region as records and fields with computed values, ISO dates and the uniform number format of each column; `showPivotAction` adds a "Summarize in a pivot table" item to the context menu that emits `pivotRequest`. The sheet does not load the PivotGrid. `setCells(ref, values, formats?)` writes a block of cells as one undo step.
+- **pivotgrid:** `toCells()` gives the pivot as shown as rows of cells, the matrix of the Excel export, with the number format of each value through `withFormats`; `pivotSourceFromRows`, `pivotSourceFromCells` and `inferPivotSourceType` convert other records and cells.
 
 ## 22.24.0 (2026-12-24)
 
