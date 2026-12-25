@@ -1568,6 +1568,8 @@
       "widenColumn": "توسيع العمود",
       "narrowColumn": "تضييق العمود",
       "autoFitColumn": "احتواء العمود تلقائيًا",
+      "summarizeInPivot": "تلخيص في جدول محوري",
+      "pivotColumn": "العمود {name}",
       "rangeSelected": "تم تحديد {start} إلى {end}، {count, plural, zero {لا توجد خلايا} one {خلية واحدة} two {خليتان} few {# خلايا} many {# خلية} other {# خلية}}",
       "cellCommitted": "تم تعيين {ref} إلى {value}",
       "cellsCleared": "{count, plural, zero {لم يتم مسح أي خلية} one {تم مسح خلية واحدة} two {تم مسح خليتين} few {تم مسح # خلايا} many {تم مسح # خلية} other {تم مسح # خلية}}",

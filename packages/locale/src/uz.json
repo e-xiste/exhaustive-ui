@@ -1568,6 +1568,8 @@
       "widenColumn": "Ustunni kengaytirish",
       "narrowColumn": "Ustunni toraytirish",
       "autoFitColumn": "Ustunni tarkibga moslash",
+      "summarizeInPivot": "Yigʻma jadvalda umumlashtirish",
+      "pivotColumn": "{name} ustuni",
       "rangeSelected": "{start} dan {end} gacha tanlandi, {count, plural, one {# ta katak} other {# ta katak}}",
       "cellCommitted": "{ref} qiymati {value} qilib belgilandi",
       "cellsCleared": "{count, plural, one {# ta katak tozalandi} other {# ta katak tozalandi}}",

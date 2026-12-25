@@ -1568,6 +1568,8 @@
       "widenColumn": "Widen column",
       "narrowColumn": "Narrow column",
       "autoFitColumn": "Fit column to contents",
+      "summarizeInPivot": "Summarise in a pivot table",
+      "pivotColumn": "Column {name}",
       "rangeSelected": "{start} to {end} selected, {count, plural, one {# cell} other {# cells}}",
       "cellCommitted": "{ref} set to {value}",
       "cellsCleared": "{count, plural, one {# cell cleared} other {# cells cleared}}",

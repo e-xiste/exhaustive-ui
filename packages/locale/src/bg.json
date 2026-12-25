@@ -1568,6 +1568,8 @@
       "widenColumn": "Разширяване на колоната",
       "narrowColumn": "Стесняване на колоната",
       "autoFitColumn": "Автопобиране на колоната",
+      "summarizeInPivot": "Обобщаване в обобщена таблица",
+      "pivotColumn": "Колона {name}",
       "rangeSelected": "Избрано от {start} до {end}, {count, plural, one {# клетка} other {# клетки}}",
       "cellCommitted": "{ref} е зададена на {value}",
       "cellsCleared": "{count, plural, one {# клетка е изчистена} other {# клетки са изчистени}}",

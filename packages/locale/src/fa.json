@@ -1568,6 +1568,8 @@
       "widenColumn": "پهن‌تر کردن ستون",
       "narrowColumn": "باریک‌تر کردن ستون",
       "autoFitColumn": "تنظیم عرض ستون بر اساس محتوا",
+      "summarizeInPivot": "خلاصه در جدول محوری",
+      "pivotColumn": "ستون {name}",
       "rangeSelected": "{start} تا {end} انتخاب شد، {count, plural, one {# سلول} other {# سلول}}",
       "cellCommitted": "مقدار {ref} به {value} تغییر کرد",
       "cellsCleared": "{count, plural, one {# سلول پاک شد} other {# سلول پاک شد}}",

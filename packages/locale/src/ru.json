@@ -1568,6 +1568,8 @@
       "widenColumn": "Расширить столбец",
       "narrowColumn": "Сузить столбец",
       "autoFitColumn": "Подогнать ширину столбца по содержимому",
+      "summarizeInPivot": "Обобщить в сводной таблице",
+      "pivotColumn": "Столбец {name}",
       "rangeSelected": "Выделено с {start} по {end}, {count, plural, one {# ячейка} few {# ячейки} many {# ячеек} other {# ячейки}}",
       "cellCommitted": "{ref}: задано значение {value}",
       "cellsCleared": "{count, plural, one {Очищена # ячейка} few {Очищено # ячейки} many {Очищено # ячеек} other {Очищено # ячейки}}",

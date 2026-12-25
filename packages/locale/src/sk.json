@@ -1568,6 +1568,8 @@
       "widenColumn": "Rozšíriť stĺpec",
       "narrowColumn": "Zúžiť stĺpec",
       "autoFitColumn": "Prispôsobiť stĺpec obsahu",
+      "summarizeInPivot": "Zhrnúť v kontingenčnej tabuľke",
+      "pivotColumn": "Stĺpec {name}",
       "rangeSelected": "Vybraté {start} až {end}, {count, plural, one {# bunka} few {# bunky} many {# bunky} other {# buniek}}",
       "cellCommitted": "{ref} nastavená na {value}",
       "cellsCleared": "{count, plural, one {Vymazaná # bunka} few {Vymazané # bunky} many {Vymazané: # bunky} other {Vymazaných # buniek}}",

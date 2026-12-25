@@ -1568,6 +1568,8 @@
       "widenColumn": "کالم چوڑا کریں",
       "narrowColumn": "کالم تنگ کریں",
       "autoFitColumn": "کالم کو مواد کے مطابق کریں",
+      "summarizeInPivot": "پیوٹ ٹیبل میں خلاصہ کریں",
+      "pivotColumn": "کالم {name}",
       "rangeSelected": "{start} سے {end} تک منتخب، {count, plural, one {# سیل} other {# سیلز}}",
       "cellCommitted": "{ref} کو {value} پر سیٹ کیا گیا",
       "cellsCleared": "{count, plural, one {# سیل صاف ہو گیا} other {# سیلز صاف ہو گئے}}",

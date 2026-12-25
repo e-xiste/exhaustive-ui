@@ -1568,6 +1568,8 @@
       "widenColumn": "加寬欄",
       "narrowColumn": "縮窄欄",
       "autoFitColumn": "自動調整欄寬",
+      "summarizeInPivot": "在樞紐分析表中摘要",
+      "pivotColumn": "欄 {name}",
       "rangeSelected": "已選取 {start} 至 {end}，{count, plural, other {# 個儲存格}}",
       "cellCommitted": "{ref} 已設為 {value}",
       "cellsCleared": "{count, plural, other {已清除 # 個儲存格}}",

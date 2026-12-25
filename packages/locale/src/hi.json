@@ -1568,6 +1568,8 @@
       "widenColumn": "स्तंभ चौड़ा करें",
       "narrowColumn": "स्तंभ संकरा करें",
       "autoFitColumn": "स्तंभ को सामग्री के अनुसार समायोजित करें",
+      "summarizeInPivot": "पिवट तालिका में सारांशित करें",
+      "pivotColumn": "स्तंभ {name}",
       "rangeSelected": "{start} से {end} तक चयनित, {count, plural, one {# सेल} other {# सेल}}",
       "cellCommitted": "{ref} को {value} पर सेट किया गया",
       "cellsCleared": "{count, plural, one {# सेल साफ़ किया गया} other {# सेल साफ़ किए गए}}",
