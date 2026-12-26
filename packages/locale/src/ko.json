@@ -1568,6 +1568,8 @@
       "widenColumn": "열 너비 늘리기",
       "narrowColumn": "열 너비 줄이기",
       "autoFitColumn": "열 너비를 내용에 맞추기",
+      "summarizeInPivot": "피벗 테이블로 요약",
+      "pivotColumn": "{name} 열",
       "rangeSelected": "{start}부터 {end}까지 선택됨, {count, plural, other {셀 #개}}",
       "cellCommitted": "{ref}을(를) {value}(으)로 설정함",
       "cellsCleared": "{count, plural, other {셀 #개 지움}}",

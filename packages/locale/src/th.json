@@ -1568,6 +1568,8 @@
       "widenColumn": "ขยายคอลัมน์",
       "narrowColumn": "ลดความกว้างคอลัมน์",
       "autoFitColumn": "ปรับคอลัมน์ให้พอดีกับเนื้อหา",
+      "summarizeInPivot": "สรุปในตารางสาระสำคัญ",
+      "pivotColumn": "คอลัมน์ {name}",
       "rangeSelected": "เลือก {start} ถึง {end} แล้ว {count, plural, other {# เซลล์}}",
       "cellCommitted": "ตั้งค่า {ref} เป็น {value} แล้ว",
       "cellsCleared": "{count, plural, other {ล้าง # เซลล์แล้ว}}",

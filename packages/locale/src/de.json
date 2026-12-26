@@ -1568,6 +1568,8 @@
       "widenColumn": "Spalte verbreitern",
       "narrowColumn": "Spalte verschmälern",
       "autoFitColumn": "Spaltenbreite an Inhalt anpassen",
+      "summarizeInPivot": "In Pivot-Tabelle zusammenfassen",
+      "pivotColumn": "Spalte {name}",
       "rangeSelected": "{start} bis {end} ausgewählt, {count, plural, one {# Zelle} other {# Zellen}}",
       "cellCommitted": "{ref} auf {value} gesetzt",
       "cellsCleared": "{count, plural, one {# Zelle geleert} other {# Zellen geleert}}",

@@ -39,6 +39,7 @@ import type {
     PivotAggregate,
     PivotAxisField,
     PivotCellEvent,
+    PivotCells,
     PivotCellTemplateContext,
     PivotDateGroup,
     PivotDateMember,
@@ -3047,7 +3048,7 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
      * @group Method
      */
     toXlsxSheet(options: { expandAll?: boolean } = {}): XlsxSheet {
-        const layout = options.expandAll ? pivotColumnLayout(this.sortedColumns(), { collapsed: new Set(), valueCount: this.result().values.length, subtotals: this.showSubtotals(), grandTotal: this.showColumnTotals() }) : this.columnLayout();
+        const layout = this.exportColumnLayout(options);
         const rowsAxis = this.sortedRows();
         const visible = options.expandAll ? pivotVisibleRows(rowsAxis, new Set(), this.showRowTotals()) : this.visibleRows();
         const columns = this.sortedColumns();
@@ -3100,6 +3101,46 @@ export class PivotGrid<T = any> extends BaseComponent<PivotGridPassThrough> {
             rightToLeft: rtl,
             columns: [{ width: 36 }, ...layout.columns.map(() => ({ width: 16 }))]
         };
+    }
+
+    /** The columns of an export: as shown, or every group expanded. */
+    private exportColumnLayout(options: { expandAll?: boolean }) {
+        return options.expandAll ? pivotColumnLayout(this.sortedColumns(), { collapsed: new Set(), valueCount: this.result().values.length, subtotals: this.showSubtotals(), grandTotal: this.showColumnTotals() }) : this.columnLayout();
+    }
+
+    /**
+     * The pivot as shown, as rows of cells: the header rows (a merged header cell gives its text to its first cell, the others are `null`), then a row
+     * per visible row with its label (indented by four spaces a level) and its values, totals included. It is the matrix that {@link exportXlsx}
+     * writes, without the styles, to paste in a Spreadsheet or to copy elsewhere. Values are raw numbers: a value shown as a percentage is a fraction
+     * (`0.25` for 25%) and a currency a plain number. With `withFormats`, the result also holds `formats`, a matrix of the same size with the `Intl`
+     * number options each value is shown with (`null` for texts, empty cells and values written by a format function).
+     * @param options - `expandAll` gives every row and column group expanded; `withFormats` adds the number formats.
+     * @group Method
+     */
+    toCells(options?: { expandAll?: boolean; withFormats?: false }): (string | number | null)[][];
+    toCells(options: { expandAll?: boolean; withFormats: true }): PivotCells;
+    toCells(options: { expandAll?: boolean; withFormats?: boolean } = {}): (string | number | null)[][] | PivotCells {
+        const cells = (this.toXlsxSheet(options).rows as (XlsxCell | string | number | null)[][]).map((row) =>
+            row.map((cell) => {
+                const value = cell !== null && typeof cell === 'object' ? cell.value : cell;
+                return value === null || value === undefined ? null : typeof value === 'number' || typeof value === 'string' ? value : String(value);
+            })
+        );
+        if (!options.withFormats) return cells;
+        const columns = this.exportColumnLayout(options).columns;
+        const showAs = this.showAsOf();
+        const byValue = this.result().values.map((value, i) => this.cellFormat(value, showAs[i]));
+        const formats = cells.map((row) => row.map((cell, c) => (c > 0 && typeof cell === 'number' ? (byValue[columns[c - 1]?.valueIndex] ?? null) : null)));
+        return { cells, formats };
+    }
+
+    /** `Intl` number options a value is shown with, `null` when a function writes it. */
+    private cellFormat(value: PivotValue, showAs: PivotShowAs): Intl.NumberFormatOptions | null {
+        if (showAs !== 'value') return { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 };
+        const format = this.valueFormat(value);
+        if (typeof format === 'function') return null;
+        const counting = value.aggregate === 'count' || value.aggregate === 'distinctCount';
+        return { ...(format ?? { maximumFractionDigits: counting ? 0 : 2 }) };
     }
 
     /** Excel number format of a value, from its `Intl` options. */

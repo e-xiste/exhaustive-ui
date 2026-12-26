@@ -1568,6 +1568,8 @@
       "widenColumn": "Gjør kolonnen bredere",
       "narrowColumn": "Gjør kolonnen smalere",
       "autoFitColumn": "Tilpass kolonnen til innholdet",
+      "summarizeInPivot": "Oppsummer i en pivottabell",
+      "pivotColumn": "Kolonne {name}",
       "rangeSelected": "{start} til {end} merket, {count, plural, one {# celle} other {# celler}}",
       "cellCommitted": "{ref} satt til {value}",
       "cellsCleared": "{count, plural, one {# celle tømt} other {# celler tømt}}",

@@ -1568,6 +1568,8 @@
       "widenColumn": "Proširi kolonu",
       "narrowColumn": "Suzi kolonu",
       "autoFitColumn": "Prilagodi kolonu sadržaju",
+      "summarizeInPivot": "Sažmi u zaokretnu tabelu",
+      "pivotColumn": "Kolona {name}",
       "rangeSelected": "Odabrano od {start} do {end}, {count, plural, one {# ćelija} few {# ćelije} other {# ćelija}}",
       "cellCommitted": "{ref} postavljena na {value}",
       "cellsCleared": "{count, plural, one {Obrisana je # ćelija} few {Obrisane su # ćelije} other {Obrisano je # ćelija}}",

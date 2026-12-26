@@ -1568,6 +1568,8 @@
       "widenColumn": "列の幅を広げる",
       "narrowColumn": "列の幅を狭める",
       "autoFitColumn": "列の幅を内容に合わせる",
+      "summarizeInPivot": "ピボットテーブルで集計",
+      "pivotColumn": "列 {name}",
       "rangeSelected": "{start} から {end} を選択、{count, plural, other {# 個のセル}}",
       "cellCommitted": "{ref} を {value} に設定しました",
       "cellsCleared": "{count, plural, other {# 個のセルをクリアしました}}",

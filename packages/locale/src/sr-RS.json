@@ -1568,6 +1568,8 @@
       "widenColumn": "Прошири колону",
       "narrowColumn": "Сузи колону",
       "autoFitColumn": "Прилагоди колону садржају",
+      "summarizeInPivot": "Сажми у обртну табелу",
+      "pivotColumn": "Колона {name}",
       "rangeSelected": "Изабрано од {start} до {end}, {count, plural, one {# ћелија} few {# ћелије} other {# ћелија}}",
       "cellCommitted": "{ref} постављено на {value}",
       "cellsCleared": "{count, plural, one {Обрисана је # ћелија} few {Обрисане су # ћелије} other {Обрисано је # ћелија}}",

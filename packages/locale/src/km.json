@@ -1568,6 +1568,8 @@
       "widenColumn": "ពង្រីកជួរឈរ",
       "narrowColumn": "បង្រួមជួរឈរ",
       "autoFitColumn": "សម្រួលជួរឈរតាមមាតិកា",
+      "summarizeInPivot": "សង្ខេបក្នុងតារាងជំនួយ",
+      "pivotColumn": "ជួរឈរ {name}",
       "rangeSelected": "បានជ្រើសរើសពី {start} ដល់ {end}, {count, plural, other {ក្រឡា #}}",
       "cellCommitted": "{ref} ត្រូវបានកំណត់ជា {value}",
       "cellsCleared": "{count, plural, other {បានជម្រះក្រឡា #}}",

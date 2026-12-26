@@ -1568,6 +1568,8 @@
       "widenColumn": "Бағанды кеңейту",
       "narrowColumn": "Бағанды тарылту",
       "autoFitColumn": "Бағанды мазмұнға сәйкестендіру",
+      "summarizeInPivot": "Жиынтық кестеде қорыту",
+      "pivotColumn": "{name} бағаны",
       "rangeSelected": "{start} мен {end} аралығы таңдалды, {count, plural, one {# ұяшық} other {# ұяшық}}",
       "cellCommitted": "{ref} мәні {value} болып орнатылды",
       "cellsCleared": "{count, plural, one {# ұяшық тазаланды} other {# ұяшық тазаланды}}",

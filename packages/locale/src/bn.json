@@ -1568,6 +1568,8 @@
       "widenColumn": "কলাম চওড়া করুন",
       "narrowColumn": "কলাম সরু করুন",
       "autoFitColumn": "কনটেন্ট অনুযায়ী কলাম মানানসই করুন",
+      "summarizeInPivot": "পিভট টেবিলে সারসংক্ষেপ করুন",
+      "pivotColumn": "কলাম {name}",
       "rangeSelected": "{start} থেকে {end} নির্বাচিত, {count, plural, one {#টি সেল} other {#টি সেল}}",
       "cellCommitted": "{ref}-এর মান {value} সেট করা হয়েছে",
       "cellsCleared": "{count, plural, one {#টি সেল মোছা হয়েছে} other {#টি সেল মোছা হয়েছে}}",

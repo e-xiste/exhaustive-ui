@@ -1568,6 +1568,8 @@
       "widenColumn": "Praplatinti stulpelį",
       "narrowColumn": "Susiaurinti stulpelį",
       "autoFitColumn": "Pritaikyti stulpelį prie turinio",
+      "summarizeInPivot": "Apibendrinti suvestinėje lentelėje",
+      "pivotColumn": "Stulpelis {name}",
       "rangeSelected": "Pažymėta nuo {start} iki {end}, {count, plural, one {# langelis} few {# langeliai} many {# langelio} other {# langelių}}",
       "cellCommitted": "{ref} nustatyta reikšmė {value}",
       "cellsCleared": "{count, plural, one {Išvalytas # langelis} few {Išvalyti # langeliai} many {Išvalyta # langelio} other {Išvalyta # langelių}}",

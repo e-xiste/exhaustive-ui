@@ -1568,6 +1568,8 @@
       "widenColumn": "Elaji kolòn nan",
       "narrowColumn": "Retresi kolòn nan",
       "autoFitColumn": "Ajiste kolòn nan ak kontni an",
+      "summarizeInPivot": "Rezime nan yon tablo pivo",
+      "pivotColumn": "Kolòn {name}",
       "rangeSelected": "{start} rive {end} chwazi, {count, plural, one {# selil} other {# selil}}",
       "cellCommitted": "{ref} mete sou {value}",
       "cellsCleared": "{count, plural, one {# selil efase} other {# selil efase}}",

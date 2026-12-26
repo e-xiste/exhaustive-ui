@@ -1568,6 +1568,8 @@
       "widenColumn": "Laienda veergu",
       "narrowColumn": "Kitsenda veergu",
       "autoFitColumn": "Sobita veerg sisuga",
+      "summarizeInPivot": "Võta kokku pivottabelis",
+      "pivotColumn": "Veerg {name}",
       "rangeSelected": "Valitud {start} kuni {end}, {count, plural, one {# lahter} other {# lahtrit}}",
       "cellCommitted": "{ref} väärtuseks seati {value}",
       "cellsCleared": "{count, plural, one {# lahter tühjendatud} other {# lahtrit tühjendatud}}",

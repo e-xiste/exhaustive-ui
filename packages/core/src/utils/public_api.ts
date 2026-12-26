@@ -6,3 +6,4 @@ import { isRtl, logicalArrowKey } from './rtl';
 
 export { ZIndexUtils, UniqueComponentId, ObjectUtils, transformToNumber, transformToBoolean, isRtl, logicalArrowKey };
 export * from './intl';
+export * from './pivotsource';

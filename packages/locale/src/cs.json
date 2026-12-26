@@ -1568,6 +1568,8 @@
       "widenColumn": "Rozšířit sloupec",
       "narrowColumn": "Zúžit sloupec",
       "autoFitColumn": "Přizpůsobit sloupec obsahu",
+      "summarizeInPivot": "Shrnout v kontingenční tabulce",
+      "pivotColumn": "Sloupec {name}",
       "rangeSelected": "Vybráno {start} až {end}, {count, plural, one {# buňka} few {# buňky} many {# buňky} other {# buněk}}",
       "cellCommitted": "{ref} nastavena na {value}",
       "cellsCleared": "{count, plural, one {Vymazána # buňka} few {Vymazány # buňky} many {Vymazáno # buňky} other {Vymazáno # buněk}}",

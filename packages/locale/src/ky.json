@@ -1568,6 +1568,8 @@
       "widenColumn": "Мамычаны кеңейтүү",
       "narrowColumn": "Мамычаны кууштуруу",
       "autoFitColumn": "Мамычаны мазмунга ылайыктоо",
+      "summarizeInPivot": "Жыйынтык таблицада кыскача чогултуу",
+      "pivotColumn": "{name} мамычасы",
       "rangeSelected": "{start} – {end} тандалды, {count, plural, one {# уяча} other {# уяча}}",
       "cellCommitted": "{ref} мааниси {value} болуп коюлду",
       "cellsCleared": "{count, plural, one {# уяча тазаланды} other {# уяча тазаланды}}",

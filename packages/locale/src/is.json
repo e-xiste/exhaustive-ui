@@ -1568,6 +1568,8 @@
       "widenColumn": "Breikka dálk",
       "narrowColumn": "Mjókka dálk",
       "autoFitColumn": "Laga dálk að innihaldi",
+      "summarizeInPivot": "Taka saman í pivot-töflu",
+      "pivotColumn": "Dálkur {name}",
       "rangeSelected": "{start} til {end} valið, {count, plural, one {# hólf} other {# hólf}}",
       "cellCommitted": "{ref} stillt á {value}",
       "cellsCleared": "{count, plural, one {# hólf hreinsað} other {# hólf hreinsuð}}",
