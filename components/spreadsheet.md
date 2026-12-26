@@ -377,6 +377,134 @@ export class SpreadsheetFilesDemo {
 }
 ```
 
+## Pivot Table
+
+With showPivotAction , the context menu of the cells has a "Summarize in a pivot table" item. It takes the selection when it spans two rows or more, or else the block of filled cells around the active cell, and emits pivotRequest with the range, its reference and its source : the first row names the fields, the other rows are the records, with the results of the formulas. The sheet does not show the pivot table itself and does not load the PivotGrid : open one where it suits your application, here in a drawer. The menu also opens with the keyboard, with Shift+F10 or the context menu key. toPivotSource(range?, options?) gives the same source from code, as the button above the sheet does. Dates become ISO dates, a cell whose formula gives an error is left empty and counted in skipped , and a number field keeps the currency, percent or number format of its column when all its cells share it. In the other direction, toCells({{ '{' }} withFormats: true {{ '}' }}) of the PivotGrid gives the pivot as shown, with raw numbers and the number format of each value; "Copy to sheet" writes it next to the data with setCells , as one change that one undo reverts.
+
+```typescript
+import { Component, signal, viewChild } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { ButtonModule } from '@exhaustive-ui/core/button';
+import { DrawerModule } from '@exhaustive-ui/core/drawer';
+import { SvgIcon } from '@exhaustive-ui/core/icon';
+import { PivotField, PivotGrid, PivotGridModule, PivotLayout } from '@exhaustive-ui/core/pivotgrid';
+import { Spreadsheet, SpreadsheetCellFormat, SpreadsheetColumn, SpreadsheetData, SpreadsheetFormats, SpreadsheetModule, SpreadsheetPivotRequestEvent, SpreadsheetPivotSource, SpreadsheetRange } from '@exhaustive-ui/core/spreadsheet';
+import { chartBar, copy } from '@exhaustive-ui/icons/round';
+
+/** Marketing spend of 2026 by month, channel and region, with a header row. */
+function spend(): SpreadsheetData {
+    const rows: SpreadsheetData = [['Month', 'Channel', 'Region', 'Spend', 'Leads']];
+    const channels = ['Search', 'Social', 'Email'];
+    let seed = 5;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let month = 0; month < 6; month++) {
+        for (const [c, channel] of channels.entries()) {
+            for (const region of ['Europe', 'Americas']) {
+                const amount = Math.round(([12, 8, 2.5][c] * 1000 * (0.8 + random() * 0.4)) / 10) * 10;
+                rows.push([new Date(2026, month, 1), channel, region, amount, Math.round(amount / [40, 55, 25][c])]);
+            }
+        }
+    }
+    return rows;
+}
+
+/** Dates in column A and dollars in column D, under the header row. */
+function spendFormats(): SpreadsheetFormats {
+    const out: SpreadsheetFormats = { A1: { bold: true }, B1: { bold: true }, C1: { bold: true }, D1: { bold: true }, E1: { bold: true } };
+    for (let row = 2; row <= 37; row++) {
+        out[`A${row}`] = { type: 'date' };
+        out[`D${row}`] = { type: 'currency', currency: 'USD' };
+    }
+    return out;
+}
+
+/** The format of a sheet cell that shows a number as the pivot does. */
+function sheetFormat(format: Intl.NumberFormatOptions | null): SpreadsheetCellFormat | null {
+    if (!format) return null;
+    const { style, currency, ...rest } = format;
+    if (style === 'currency') return { type: 'currency', currency, format: rest };
+    if (style === 'percent') return { type: 'percent', format: rest };
+    return { type: 'number', format: rest };
+}
+
+@Component({
+    template: `
+        <div class="card flex flex-col gap-4">
+            <div class="flex flex-wrap gap-2">
+                <p-button [icon]="chartBar" label="Summarize the data" severity="secondary" (onClick)="open(sheet.toPivotSource())" />
+            </div>
+            <p-spreadsheet #sheet [(data)]="data" [columns]="columns" [(formats)]="formats" [rowCount]="40" [colCount]="14" showPivotAction (pivotRequest)="onPivotRequest($event)" scrollHeight="22rem" ariaLabel="Marketing spend" />
+            <p-drawer [(visible)]="visible" position="right" [header]="title()" [style]="{ width: 'min(48rem, 100vw)' }">
+                @if (visible()) {
+                    <div class="flex flex-col gap-3">
+                        <p-pivot-grid [data]="pivotData()" [fields]="fields()" [(layout)]="layout" [showFieldPanel]="false" scrollHeight="28rem" ariaLabel="Spend by channel and region" />
+                        <p-button [icon]="copy" label="Copy to sheet" severity="secondary" (onClick)="copyToSheet(sheet)" />
+                    </div>
+                }
+            </p-drawer>
+        </div>
+    `,
+    standalone: true,
+    imports: [SpreadsheetModule, PivotGridModule, DrawerModule, ButtonModule, SvgIcon, RouterModule]
+})
+export class SpreadsheetPivotDemo {
+    chartBar = chartBar;
+
+    copy = copy;
+
+    pivot = viewChild(PivotGrid);
+
+    columns: SpreadsheetColumn[] = [{ width: 120 }, { width: 120 }, { width: 120 }, { width: 120 }, { width: 96 }];
+
+    formats = signal<SpreadsheetFormats>(spendFormats());
+
+    data = signal<SpreadsheetData>(spend());
+
+    visible = signal(false);
+
+    title = signal('');
+
+    pivotData = signal<Record<string, unknown>[]>([]);
+
+    fields = signal<PivotField[]>([]);
+
+    range = signal<SpreadsheetRange | null>(null);
+
+    layout = signal<PivotLayout>({ rows: ['channel'], columns: ['region'], values: [{ field: 'spend' }] });
+
+    onPivotRequest(event: SpreadsheetPivotRequestEvent) {
+        this.open(event.source);
+    }
+
+    open(source: SpreadsheetPivotSource) {
+        if (!source.data.length) return;
+        this.pivotData.set(source.data);
+        this.fields.set(source.fields);
+        this.range.set(source.range);
+        const names = source.fields.map((field) => field.name);
+        const pick = (preferred: string, index: number) => (names.includes(preferred) ? preferred : names[index]);
+        const number = source.fields.find((field) => field.type === 'number');
+        this.layout.set({ rows: [pick('channel', 0)], columns: names.length > 2 ? [pick('region', 1)] : [], values: number ? [{ field: number.name }] : [{ field: names[0], aggregate: 'count' }] });
+        this.title.set(`Pivot of ${source.ref}${source.skipped ? `, ${source.skipped} errors skipped` : ''}`);
+        this.visible.set(true);
+    }
+
+    copyToSheet(sheet: Spreadsheet) {
+        const pivot = this.pivot();
+        const range = this.range();
+        if (!pivot || !range) return;
+        const { cells, formats } = pivot.toCells({ withFormats: true });
+        const values = cells.map((row) => row.map((value) => (typeof value === 'string' ? value.trim() : value)));
+        sheet.setCells(
+            { row: range.top, col: range.right + 2 },
+            values,
+            formats.map((row) => row.map(sheetFormat))
+        );
+        this.visible.set(false);
+    }
+}
+```
+
 ## Large Data
 
 Rows and columns are both virtualized: only the visible cells and a few around them are in the page, so a sheet of 100,000 rows and 50 columns opens and scrolls as fast as a small one. The active cell is followed with aria-activedescendant and aria-rowcount , aria-colcount , aria-rowindex and aria-colindex give screen readers the real size and position. Ctrl with an arrow jumps to the edge of the data.
@@ -769,6 +897,7 @@ and Signal Forms.
 | showToolbar | boolean | true | Whether the toolbar is shown. |
 | showFormulaBar | boolean | true | Whether the formula bar is shown. |
 | showStatusBar | boolean | true | Whether the status bar is shown. |
+| showPivotAction | boolean | false | Whether the context menu has a "Summarize in a pivot table" item, which emits  `pivotRequest`  with the range around the selection as records and fields. The sheet does not show the pivot table itself: open a PivotGrid with them. |
 | showHeaders | boolean | true | Whether the column letters and the row numbers are shown. |
 | readonly | boolean | false | When present, the cells can be selected and copied but not changed. |
 | size | "small" \| "large" | - | Size of the component: rows of 26px when small, 32px by default, 38px when large. |
@@ -791,6 +920,7 @@ and Signal Forms.
 | cellEditStart | event: SpreadsheetCellEditStartEvent | Callback to invoke before a cell is edited;  `event.preventDefault()`  keeps the cell from being edited. |
 | cellEditEnd | event: SpreadsheetCellEditEndEvent | Callback to invoke when the editing of a cell ends;  `event.preventDefault()`  rejects the value and keeps editing. |
 | cellClick | event: SpreadsheetCellClickEvent | Callback to invoke when a cell is clicked. |
+| pivotRequest | event: SpreadsheetPivotRequestEvent | Callback to invoke when "Summarize in a pivot table" is chosen in the context menu, shown with  `showPivotAction` : the range, its reference and its records and fields, to give to a PivotGrid. |
 
 ### Templates
 
@@ -807,6 +937,7 @@ and Signal Forms.
 | getCell | ref: string | void | The raw value of a cell: what was typed or given, such as  `=SUM(A1:A3)` . |
 | getValue | ref: string | void | The computed value of a cell. Dates are serial numbers, errors are  `SpreadsheetError`  values. |
 | setCell | ref: string, value: SpreadsheetCellInput | void | Changes a cell, as typing would, with undo. |
+| setCells | ref: string \| { row: number; col: number }, values: readonly (readonly SpreadsheetCellInput[])[], formats: readonly (readonly SpreadsheetCellFormat[])[] | void | Writes a block of cells from a top-left cell, as one change that one undo reverts, such as the result of  `toCells()`  of a PivotGrid.  `formats`  gives the formats of the cells, in the same shape ( `null`  or  `undefined`  keeps a format as it is). The sheet grows to hold the block, up to  `maxRows`  and  `maxCols` ; cells beyond are dropped. |
 | select | range: string \| SpreadsheetRange | void | Selects a range, such as  `B2:D5` , a cell, or a range object, and scrolls it into view. |
 | undo |  | void | Undoes the last change. |
 | redo |  | void | Redoes the last undone change. |
@@ -822,6 +953,7 @@ and Signal Forms.
 | toCsv | separator: string | void | The sheet as CSV text of the displayed values. |
 | importCsv | source: string \| Blob, separator: string | void | Replaces the sheet with CSV data: numbers, dates, percentages and formulas are read with the locale. Undo brings the previous sheet back. |
 | focus |  | void | Moves the focus to the grid. |
+| toPivotSource | range: string \| SpreadsheetRange, options: { headerRow?: boolean } | void | A range as records and fields for a PivotGrid. The range is the one given, or the selection when it spans two rows or more, or else the current region around the active cell (the block of cells that are not empty around it). The first row names the fields, unless  `headerRow`  is false; the other rows give the records, with the computed values of the formulas: a cell whose formula gives an error is left empty and counted in  `skipped` , dates become ISO dates ( `2026-03-01` , or empty for a serial that is not a real day such as 0 or 60), and a number field keeps the number, currency or percent format of its column when all its cells share it. The sheet does not load the PivotGrid: bind  `data`  and  `fields`  to it. |
 
 ## Pass Through Options
 
