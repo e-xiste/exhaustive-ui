@@ -212,7 +212,7 @@
       "backgroundColor": "Warna Latar",
       "textAlign": "Perataan Teks",
       "orderedList": "Daftar Bernomor",
-      "unorderedList": "Daftar berbutir",
+      "unorderedList": "Daftar berpoin",
       "insertLink": "Sisipkan Tautan",
       "insertImage": "Sisipkan Gambar",
       "insertCodeBlock": "Sisipkan Blok Kode",
@@ -800,8 +800,8 @@
       "lastMonth": "Bulan lalu",
       "thisYear": "Tahun ini",
       "lastYear": "Tahun lalu",
-      "monthToDate": "Bulan berjalan",
-      "yearToDate": "Tahun berjalan",
+      "monthToDate": "Sejak awal bulan",
+      "yearToDate": "Sejak awal tahun",
       "rangeSelectedMessage": "Rentang terpilih: {0} sampai {1}",
       "presetSelectedMessage": "{2}: {0} sampai {1}",
       "startSelectedMessage": "Tanggal awal {0} terpilih, pilih tanggal akhir",
@@ -1366,7 +1366,7 @@
       "showAsChanged": "Tampilkan sebagai: {mode}",
       "heatmapShown": "Peta panas ditampilkan",
       "heatmapHidden": "Peta panas disembunyikan",
-      "keyboardHelp": "Tombol panah untuk berpindah antar sel. Pada header baris, panah kanan dan kiri memperluas dan menciutkan grup. Enter menampilkan rekaman dari sel nilai atau mengurutkan menurut header kolom, Spasi memilih sel, Shift + tombol panah memperluas seleksi, Ctrl+C menyalinnya, Shift+F10 membuka tindakan.",
+      "keyboardHelp": "Tombol panah untuk berpindah antar sel. Pada header baris, panah kanan dan kiri memperluas dan menciutkan grup. Enter menampilkan data dari sel nilai atau mengurutkan menurut header kolom, Spasi memilih sel, Shift + tombol panah memperluas seleksi, Ctrl+C menyalinnya, Shift+F10 membuka tindakan.",
       "dragHint": "Seret bidang antar zona, atau gunakan tombol pada setiap bidang."
     },
     "qrCode": {
@@ -1457,7 +1457,7 @@
     },
     "spreadsheet": {
       "spreadsheet": "Lembar sebar",
-      "toolbar": "Alat spreadsheet",
+      "toolbar": "Alat lembar sebar",
       "undo": "Urungkan",
       "redo": "Ulangi",
       "format": "Format",
