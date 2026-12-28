@@ -1568,6 +1568,8 @@
       "widenColumn": "Lărgește coloana",
       "narrowColumn": "Îngustează coloana",
       "autoFitColumn": "Potrivește coloana la conținut",
+      "summarizeInPivot": "Rezumă într-un tabel pivot",
+      "pivotColumn": "Coloana {name}",
       "rangeSelected": "{start} - {end} selectat, {count, plural, one {# celulă} few {# celule} other {# de celule}}",
       "cellCommitted": "{ref} setată la {value}",
       "cellsCleared": "{count, plural, one {# celulă golită} few {# celule golite} other {# de celule golite}}",

@@ -1568,6 +1568,8 @@
       "widenColumn": "Mở rộng cột",
       "narrowColumn": "Thu hẹp cột",
       "autoFitColumn": "Vừa cột với nội dung",
+      "summarizeInPivot": "Tóm tắt trong bảng tổng hợp",
+      "pivotColumn": "Cột {name}",
       "rangeSelected": "Đã chọn {start} đến {end}, {count, plural, other {# ô}}",
       "cellCommitted": "Đã đặt {ref} thành {value}",
       "cellsCleared": "{count, plural, other {Đã xóa # ô}}",

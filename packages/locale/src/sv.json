@@ -1568,6 +1568,8 @@
       "widenColumn": "Bredda kolumn",
       "narrowColumn": "Smalna av kolumn",
       "autoFitColumn": "Anpassa kolumn till innehåll",
+      "summarizeInPivot": "Sammanfatta i en pivottabell",
+      "pivotColumn": "Kolumn {name}",
       "rangeSelected": "{start} till {end} markerat, {count, plural, one {# cell} other {# celler}}",
       "cellCommitted": "{ref} har värdet {value}",
       "cellsCleared": "{count, plural, one {# cell rensad} other {# celler rensade}}",

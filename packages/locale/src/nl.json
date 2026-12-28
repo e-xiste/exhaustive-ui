@@ -1568,6 +1568,8 @@
       "widenColumn": "Kolom verbreden",
       "narrowColumn": "Kolom versmallen",
       "autoFitColumn": "Kolombreedte aan inhoud aanpassen",
+      "summarizeInPivot": "Samenvatten in een draaitabel",
+      "pivotColumn": "Kolom {name}",
       "rangeSelected": "{start} tot {end} geselecteerd, {count, plural, one {# cel} other {# cellen}}",
       "cellCommitted": "{ref} ingesteld op {value}",
       "cellsCleared": "{count, plural, one {# cel gewist} other {# cellen gewist}}",

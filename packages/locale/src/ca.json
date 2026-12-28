@@ -1568,6 +1568,8 @@
       "widenColumn": "Eixampla la columna",
       "narrowColumn": "Estreny la columna",
       "autoFitColumn": "Ajusta la columna al contingut",
+      "summarizeInPivot": "Resumeix en una taula dinàmica",
+      "pivotColumn": "Columna {name}",
       "rangeSelected": "De {start} a {end} seleccionat, {count, plural, one {# cel·la} many {# cel·les} other {# cel·les}}",
       "cellCommitted": "{ref} s'ha establert a {value}",
       "cellsCleared": "{count, plural, one {S'ha esborrat # cel·la} many {S'han esborrat # cel·les} other {S'han esborrat # cel·les}}",
