@@ -1568,6 +1568,8 @@
       "widenColumn": "Alargar coluna",
       "narrowColumn": "Estreitar coluna",
       "autoFitColumn": "Ajustar coluna ao conteúdo",
+      "summarizeInPivot": "Resumir numa tabela dinâmica",
+      "pivotColumn": "Coluna {name}",
       "rangeSelected": "{start} a {end} selecionado, {count, plural, one {# célula} many {# de células} other {# células}}",
       "cellCommitted": "{ref} definida como {value}",
       "cellsCleared": "{count, plural, one {# célula limpa} many {# de células limpas} other {# células limpas}}",

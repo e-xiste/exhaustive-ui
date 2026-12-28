@@ -1568,6 +1568,8 @@
       "widenColumn": "Poszerz kolumnę",
       "narrowColumn": "Zwęź kolumnę",
       "autoFitColumn": "Dopasuj kolumnę do zawartości",
+      "summarizeInPivot": "Podsumuj w tabeli przestawnej",
+      "pivotColumn": "Kolumna {name}",
       "rangeSelected": "Zaznaczono od {start} do {end}, {count, plural, one {# komórka} few {# komórki} many {# komórek} other {# komórki}}",
       "cellCommitted": "{ref} ustawiono na {value}",
       "cellsCleared": "{count, plural, one {Wyczyszczono # komórkę} few {Wyczyszczono # komórki} many {Wyczyszczono # komórek} other {Wyczyszczono # komórki}}",

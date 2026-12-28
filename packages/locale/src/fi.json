@@ -1568,6 +1568,8 @@
       "widenColumn": "Levennä saraketta",
       "narrowColumn": "Kavenna saraketta",
       "autoFitColumn": "Sovita sarake sisältöön",
+      "summarizeInPivot": "Tee yhteenveto pivot-taulukkoon",
+      "pivotColumn": "Sarake {name}",
       "rangeSelected": "{start}–{end} valittu, {count, plural, one {# solu} other {# solua}}",
       "cellCommitted": "Solun {ref} arvoksi asetettiin {value}",
       "cellsCleared": "{count, plural, one {# solu tyhjennetty} other {# solua tyhjennetty}}",

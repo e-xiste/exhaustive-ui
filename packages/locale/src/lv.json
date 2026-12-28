@@ -1568,6 +1568,8 @@
       "widenColumn": "Paplašināt kolonnu",
       "narrowColumn": "Sašaurināt kolonnu",
       "autoFitColumn": "Pielāgot kolonnu saturam",
+      "summarizeInPivot": "Apkopot rakurstabulā",
+      "pivotColumn": "Kolonna {name}",
       "rangeSelected": "Atlasīts no {start} līdz {end}, {count, plural, zero {# šūnu} one {# šūna} other {# šūnas}}",
       "cellCommitted": "{ref} iestatīts uz {value}",
       "cellsCleared": "{count, plural, zero {Notīrītas # šūnu} one {Notīrīta # šūna} other {Notīrītas # šūnas}}",
