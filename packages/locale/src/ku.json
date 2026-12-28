@@ -1568,6 +1568,8 @@
       "widenColumn": "Stûnê fireh bike",
       "narrowColumn": "Stûnê teng bike",
       "autoFitColumn": "Stûnê li gorî naverokê eyar bike",
+      "summarizeInPivot": "Di tabloya pîvot de kurt bike",
+      "pivotColumn": "Stûna {name}",
       "rangeSelected": "{start} heta {end} hate hilbijartin, {count, plural, one {# şane} other {# şane}}",
       "cellCommitted": "{ref} wek {value} hate danîn",
       "cellsCleared": "{count, plural, one {# şane hate paqijkirin} other {# şane hatin paqijkirin}}",

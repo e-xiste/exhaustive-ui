@@ -1568,6 +1568,8 @@
       "widenColumn": "Zgjero kolonën",
       "narrowColumn": "Ngushto kolonën",
       "autoFitColumn": "Përshtat kolonën me përmbajtjen",
+      "summarizeInPivot": "Përmblidh në një tabelë pivot",
+      "pivotColumn": "Kolona {name}",
       "rangeSelected": "U përzgjodh nga {start} deri në {end}, {count, plural, one {# qelizë} other {# qeliza}}",
       "cellCommitted": "{ref} u caktua në {value}",
       "cellsCleared": "{count, plural, one {U pastrua # qelizë} other {U pastruan # qeliza}}",

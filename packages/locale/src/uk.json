@@ -1568,6 +1568,8 @@
       "widenColumn": "Розширити стовпець",
       "narrowColumn": "Звузити стовпець",
       "autoFitColumn": "Підібрати ширину стовпця за вмістом",
+      "summarizeInPivot": "Підсумувати у зведеній таблиці",
+      "pivotColumn": "Стовпець {name}",
       "rangeSelected": "Виділено від {start} до {end}, {count, plural, one {# клітинка} few {# клітинки} many {# клітинок} other {# клітинки}}",
       "cellCommitted": "{ref}: установлено значення {value}",
       "cellsCleared": "{count, plural, one {Очищено # клітинку} few {Очищено # клітинки} many {Очищено # клітинок} other {Очищено # клітинки}}",

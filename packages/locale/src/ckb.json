@@ -1568,6 +1568,8 @@
       "widenColumn": "فراوانکردنی ستوون",
       "narrowColumn": "تەسککردنی ستوون",
       "autoFitColumn": "گونجاندنی ستوون لەگەڵ ناوەڕۆک",
+      "summarizeInPivot": "کورتکردنەوە لە خشتەی پێڤۆتدا",
+      "pivotColumn": "ستوونی {name}",
       "rangeSelected": "{start} تا {end} هەڵبژێردراوە، {count, plural, one {# خانە} other {# خانە}}",
       "cellCommitted": "{ref} کرایە {value}",
       "cellsCleared": "{count, plural, one {# خانە پاککرایەوە} other {# خانە پاککرانەوە}}",

@@ -1568,6 +1568,8 @@
       "widenColumn": "הרחב עמודה",
       "narrowColumn": "צמצם עמודה",
       "autoFitColumn": "התאם עמודה לתוכן",
+      "summarizeInPivot": "סכם בטבלת ציר",
+      "pivotColumn": "עמודה {name}",
       "rangeSelected": "נבחרו {start} עד {end}, {count, plural, one {תא אחד} two {שני תאים} other {# תאים}}",
       "cellCommitted": "{ref} הוגדר לערך {value}",
       "cellsCleared": "{count, plural, one {תא אחד נוקה} two {שני תאים נוקו} other {# תאים נוקו}}",

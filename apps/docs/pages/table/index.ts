@@ -16,6 +16,7 @@ import { DynamicDoc } from '@/doc/table/dynamic-doc';
 import { ExpandableRowGroupDoc } from '@/doc/table/expandablerowgroup-doc';
 import { ExportDoc } from '@/doc/table/export-doc';
 import { ExportExcelDoc } from '@/doc/table/exportexcel-doc';
+import { PivotDoc } from '@/doc/table/pivot-doc';
 import { FilterAdvancedDoc } from '@/doc/table/filter-advanced-doc';
 import { FilterBasicDoc } from '@/doc/table/filterbasic-doc';
 import { FlexibleScrollDoc } from '@/doc/table/flexiblescroll-doc';
@@ -345,6 +346,11 @@ export class TableDemo {
             id: 'export-excel',
             label: 'Export to Excel',
             component: ExportExcelDoc
+        },
+        {
+            id: 'pivot',
+            label: 'Analyze in a Pivot Table',
+            component: PivotDoc
         },
         {
             id: 'context-menu',

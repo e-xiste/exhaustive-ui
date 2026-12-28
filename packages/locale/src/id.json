@@ -1568,6 +1568,8 @@
       "widenColumn": "Lebarkan kolom",
       "narrowColumn": "Sempitkan kolom",
       "autoFitColumn": "Sesuaikan kolom dengan isi",
+      "summarizeInPivot": "Ringkas dalam tabel pivot",
+      "pivotColumn": "Kolom {name}",
       "rangeSelected": "{start} sampai {end} dipilih, {count, plural, other {# sel}}",
       "cellCommitted": "{ref} diatur ke {value}",
       "cellsCleared": "{count, plural, other {# sel dikosongkan}}",
