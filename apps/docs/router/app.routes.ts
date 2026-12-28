@@ -275,6 +275,7 @@ export const routes: Routes = [
             { path: 'sparkline', loadChildren: () => import('@/pages/sparkline/routes') },
             { path: 'spreadsheet', loadChildren: () => import('@/pages/spreadsheet/routes') },
             { path: 'gantt', loadChildren: () => import('@/pages/gantt/routes') },
+            { path: 'pivotgrid', loadChildren: () => import('@/pages/pivotgrid/routes') },
             {
                 path: 'speeddial',
                 loadChildren: () => import('@/pages/speeddial/routes')

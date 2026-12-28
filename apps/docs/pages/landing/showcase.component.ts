@@ -5,15 +5,15 @@ import { Button } from '@exhaustive-ui/core/button';
 import { CalendarHeatmap, CalendarHeatmapDatum } from '@exhaustive-ui/core/calendarheatmap';
 import { DiffViewer } from '@exhaustive-ui/core/diffviewer';
 import { EmojiPicker, EmojiPickerLoader, EmojiPickerSelectEvent } from '@exhaustive-ui/core/emojipicker';
-import { createMemoryFileProvider, FileManagerModule } from '@exhaustive-ui/core/filemanager';
 import { GanttColumn, GanttDependency, GanttModule, GanttTask } from '@exhaustive-ui/core/gantt';
 import { MediaPlayer, MediaPlayerSource, MediaPlayerTrack } from '@exhaustive-ui/core/mediaplayer';
+import { PivotField, PivotGridModule, PivotLayout } from '@exhaustive-ui/core/pivotgrid';
 import { SpreadsheetColumn, SpreadsheetData, SpreadsheetModule } from '@exhaustive-ui/core/spreadsheet';
 import { Treemap, TreemapNode } from '@exhaustive-ui/core/treemap';
 import { HomeCodeCard } from './codecard.component';
 import { NEW_COMPONENTS, NewComponent } from './newcomponents.data';
 
-type ShowcaseId = 'gantt' | 'spreadsheet' | 'diffviewer' | 'mediaplayer' | 'emojipicker' | 'treemap' | 'calendarheatmap' | 'animatednumber' | 'filemanager';
+type ShowcaseId = 'pivotgrid' | 'gantt' | 'spreadsheet' | 'diffviewer' | 'mediaplayer' | 'emojipicker' | 'treemap' | 'calendarheatmap' | 'animatednumber';
 
 interface Snippet {
     fileName: string;
@@ -42,6 +42,38 @@ const component = (id: string): NewComponent => {
 
 /** The tabs of the showcase, with the snippets of their right column: written against the real inputs and outputs. */
 const TABS: ShowcaseTab[] = [
+    {
+        id: 'pivotgrid',
+        component: component('pivotgrid'),
+        description:
+            'Flat records summarized in a cross table: rows and columns grouped by fields, subtotals and grand totals, sums, averages, distinct counts or your own aggregate, values shown as shares, a heat map. Fields move between zones with the mouse or the keyboard; virtualized, with an Excel export and no dependency.',
+        snippets: [
+            {
+                fileName: 'sales.component.html',
+                language: 'html',
+                code: `<p-pivot-grid
+  [data]="sales"
+  [fields]="fields"
+  [(layout)]="layout"
+  (drillDown)="open($event.records)"
+/>`
+            },
+            {
+                fileName: 'sales.component.ts',
+                language: 'ts',
+                code: `fields: PivotField[] = [
+  { name: 'region', header: 'Region' },
+  { name: 'quarter', header: 'Quarter' },
+  { name: 'revenue', header: 'Revenue', type: 'number' }
+];
+layout = signal<PivotLayout>({
+  rows: ['region'],
+  columns: ['quarter'],
+  values: [{ field: 'revenue', aggregate: 'sum' }]
+});`
+            }
+        ]
+    },
     {
         id: 'gantt',
         component: component('gantt'),
@@ -263,31 +295,6 @@ refresh() {
 }`
             }
         ]
-    },
-    {
-        id: 'filemanager',
-        component: component('filemanager'),
-        description: 'A file explorer on top of your own backend: tree, breadcrumb, details and grid views, drag and drop, uploads and inline rename, all usable from the keyboard. Implement only list() to start.',
-        snippets: [
-            {
-                fileName: 'files.component.html',
-                language: 'html',
-                code: `<p-file-manager
-  [provider]="provider"
-  [(path)]="path"
-  (onFileOpen)="preview($event)"
-/>`
-            },
-            {
-                fileName: 'files.component.ts',
-                language: 'ts',
-                code: `// Your backend, behind a small adapter.
-provider: FileManagerProvider = {
-  list: (path) => this.http.get<FileItem[]>('/api/files', { params: { path } }),
-  rename: (item, name) => this.http.patch('/api/files', { item, name })
-};`
-            }
-        ]
     }
 ];
 
@@ -295,7 +302,7 @@ provider: FileManagerProvider = {
 @Component({
     selector: 'showcase-section',
     standalone: true,
-    imports: [RouterModule, AnimatedNumber, Button, CalendarHeatmap, DiffViewer, EmojiPicker, FileManagerModule, GanttModule, MediaPlayer, SpreadsheetModule, Treemap, HomeCodeCard],
+    imports: [RouterModule, AnimatedNumber, Button, CalendarHeatmap, DiffViewer, EmojiPicker, GanttModule, MediaPlayer, PivotGridModule, SpreadsheetModule, Treemap, HomeCodeCard],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <section class="home-section home-showcase" aria-labelledby="showcase-title">
@@ -335,6 +342,23 @@ provider: FileManagerProvider = {
                             @defer (on viewport) {
                                 <div class="home-showcase-demo">
                                     @switch (tab.id) {
+                                        @case ('pivotgrid') {
+                                            <p-pivot-grid
+                                                [data]="pivotSales"
+                                                [fields]="pivotFields"
+                                                [(layout)]="pivotLayout"
+                                                [showFieldPanel]="false"
+                                                [showToolbar]="false"
+                                                [showStatusBar]="false"
+                                                [heatmap]="true"
+                                                [rowHeaderWidth]="150"
+                                                [columnWidth]="96"
+                                                scrollHeight="100%"
+                                                size="small"
+                                                locale="en-US"
+                                                ariaLabel="Revenue by region and quarter"
+                                            />
+                                        }
                                         @case ('gantt') {
                                             <p-gantt
                                                 [(tasks)]="plan"
@@ -414,9 +438,6 @@ provider: FileManagerProvider = {
                                                 <p-button class="self-center" label="Next month" severity="secondary" [outlined]="true" (onClick)="nextMonth()" />
                                             </div>
                                         }
-                                        @case ('filemanager') {
-                                            <p-file-manager class="block h-full" style="height: 100%" [provider]="files" [(path)]="filePath" ariaLabel="Release files" />
-                                        }
                                     }
                                 </div>
                             } @placeholder {
@@ -442,7 +463,18 @@ export class ShowcaseSection {
 
     readonly total = NEW_COMPONENTS.length;
 
-    readonly active = signal<ShowcaseId>('gantt');
+    readonly active = signal<ShowcaseId>('pivotgrid');
+
+    readonly pivotSales = pivotSales();
+
+    readonly pivotFields: PivotField[] = [
+        { name: 'region', header: 'Region' },
+        { name: 'country', header: 'Country' },
+        { name: 'quarter', header: 'Quarter', type: 'number', format: (quarter) => `Q${quarter}` },
+        { name: 'revenue', header: 'Revenue', type: 'number', format: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 } }
+    ];
+
+    readonly pivotLayout = signal<PivotLayout>({ rows: ['region', 'country'], columns: ['quarter'], values: [{ field: 'revenue', aggregate: 'sum' }] });
 
     readonly plan = signal<GanttTask[]>([
         { id: 'discovery', name: 'Discovery', start: planDay(0) },
@@ -486,28 +518,6 @@ export class ShowcaseSection {
         ['Email', 2500, 2300, '=SUM(B3:C3)', '=D3/$D$5'],
         ['Events', 6000, 9500, '=SUM(B4:C4)', '=D4/$D$5'],
         ['Total', '=SUM(B1:B4)', '=SUM(C1:C4)', '=SUM(D1:D4)', '=SUM(E1:E4)']
-    ]);
-
-    readonly filePath = signal('/');
-
-    readonly files = createMemoryFileProvider([
-        {
-            name: 'Release 22.16',
-            children: [
-                { name: 'notes.md', content: '# 22.16', modified: '2026-12-03' },
-                { name: 'audit.json', size: 18_400, modified: '2026-12-03' }
-            ]
-        },
-        {
-            name: 'Design',
-            children: [
-                { name: 'mountain.jpg', size: 320_400, thumbnail: '/demo/galleria/galleria1s.jpg', modified: '2026-11-12' },
-                { name: 'lake.jpg', size: 298_000, thumbnail: '/demo/galleria/galleria2s.jpg', modified: '2026-11-13' }
-            ]
-        },
-        { name: 'Contracts', children: [{ name: 'support-plan.pdf', size: 1_254_000, modified: '2026-10-14' }] },
-        { name: 'roadmap.xlsx', size: 42_800, modified: '2026-11-28' },
-        { name: 'readme.md', content: '# ExhaustiveUI', modified: '2026-12-01' }
     ]);
 
     readonly diffBefore = `import { load } from './api';
@@ -664,4 +674,17 @@ function summarize(days: CalendarHeatmapDatum[]): { label: string; value: string
 function planDay(offset: number): Date {
     const today = new Date();
     return new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7) - 7 + offset);
+}
+
+/** Revenue of 6 countries over the 4 quarters, for the PivotGrid tab: stable from one visit to the next. */
+function pivotSales(): { region: string; country: string; quarter: number; revenue: number }[] {
+    const countries: [string, string, number][] = [
+        ['Europe', 'France', 182],
+        ['Europe', 'Germany', 214],
+        ['Americas', 'United States', 296],
+        ['Americas', 'Canada', 121],
+        ['Asia-Pacific', 'Japan', 168],
+        ['Asia-Pacific', 'Australia', 97]
+    ];
+    return countries.flatMap(([region, country, base], c) => [1, 2, 3, 4].map((quarter) => ({ region, country, quarter, revenue: Math.round(base * (0.84 + quarter * 0.07 + ((c * 5 + quarter * 3) % 7) * 0.025)) * 1000 })));
 }

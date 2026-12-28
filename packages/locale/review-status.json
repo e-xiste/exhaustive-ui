@@ -85,7 +85,7 @@
     },
     "fr": {
         "status": "reviewed-by-maintainer",
-        "notes": "Reviewed by the maintainer, a native speaker (#105)."
+        "notes": "Reviewed by the maintainer, a native speaker (#105). The spreadsheet and gantt sections were added after this review and still need one (#120)."
     },
     "gl": {
         "status": "translated-needs-native-review",
@@ -112,8 +112,8 @@
         "notes": "Complete machine translation with CLDR plural forms; needs a native review."
     },
     "id": {
-        "status": "translated-needs-native-review",
-        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+        "status": "reviewed-by-maintainer",
+        "notes": "Native review of the Indonesian translation (#69): natural wording, consistent terminology across Gantt, aria and PivotGrid, dd/mm/yy date format, Monday as first day."
     },
     "is": {
         "status": "translated-needs-native-review",
@@ -212,8 +212,8 @@
         "notes": "Complete machine translation with CLDR plural forms; needs a native review."
     },
     "th": {
-        "status": "translated-needs-native-review",
-        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+        "status": "reviewed-by-maintainer",
+        "notes": "Native review of the Thai translation (#94): natural wording, consistent terminology, dd/mm/yy date format, Sunday as first day."
     },
     "tl": {
         "status": "translated-needs-native-review",
@@ -241,10 +241,10 @@
     },
     "zh-CN": {
         "status": "reviewed-by-maintainer",
-        "notes": "Native review by @lb1192176991-lab (#104): consistent filter and sort terms, Monday as first day, natural wording."
+        "notes": "Native review by @lb1192176991-lab (#104): consistent filter and sort terms, Monday as first day, natural wording. The spreadsheet and gantt sections were added after this review and still need one (#121)."
     },
     "zh-TW": {
-        "status": "translated-needs-native-review",
-        "notes": "Traditional Chinese with Taiwan terminology, translated from the English source; needs a native review."
+        "status": "reviewed-by-maintainer",
+        "notes": "Native review by @yrctw (#102): Taiwan terminology throughout (週 for the week, 列/欄 for rows and columns, 裁切, 送出, 操作), consistent terms for redo and colours, Sunday as first day, natural accessibility wording."
     }
 }

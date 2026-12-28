@@ -4,6 +4,38 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## 22.25.1 (2026-12-28)
+
+Seven translations reviewed by native speakers.
+
+### Bug Fixes
+
+- **locale:** native review of Traditional Chinese (`zh-TW`): Taiwan terminology throughout (週 for the week, 列/欄 for table rows and columns, 送出, 裁切), the same terms for redo and colours across the components, and fixed mistranslations such as "up one level" in the FileManager ([#129](https://github.com/e-xiste/exhaustive-ui/pull/129), thanks [@yrctw](https://github.com/yrctw)).
+- **locale:** native review of Indonesian (`id`): 264 texts across the whole file, with natural wording, consistent terms for expand and collapse, records and tiles, and Yes/No for accept and reject ([#137](https://github.com/e-xiste/exhaustive-ui/pull/137), thanks [@getramaworks-ai](https://github.com/getramaworks-ai)).
+- **locale:** Arabic (`ar`): clear, reject and upload used wrong or ambiguous words, count messages no longer break plural agreement, and dates are day/month/year ([#131](https://github.com/e-xiste/exhaustive-ui/pull/131), thanks [@mohmad-dev](https://github.com/mohmad-dev)).
+- **locale:** Uzbek (`uz`), Russian (`ru`), Turkish (`tr`) and Kazakh (`kk`): screen-reader announcements phrased as states instead of commands, filter operators such as "starts with" and "ends with", Yes/No for accept and reject, and consistent Gantt terms ([#132](https://github.com/e-xiste/exhaustive-ui/pull/132), [#133](https://github.com/e-xiste/exhaustive-ui/pull/133), [#134](https://github.com/e-xiste/exhaustive-ui/pull/134), [#135](https://github.com/e-xiste/exhaustive-ui/pull/135), thanks [@johnprox](https://github.com/johnprox)).
+
+`zh-TW` and `id` are now marked `reviewed-by-maintainer` in `review-status.json`.
+
+## 22.25.0 (2026-12-26)
+
+Bridges to the PivotGrid: open a Table's filtered rows or a Spreadsheet range in a pivot table, and copy a pivot back into a sheet with its formats.
+
+### Features
+
+- **table:** `toPivotSource()` gives the rows of the table, as filtered and sorted (or all of them, or the selection), as `data` and `fields` for a PivotGrid, with the headers of the columns, types read from the values and nested fields such as `customer.name`. The table does not load the PivotGrid.
+- **spreadsheet:** `toPivotSource()` gives a range, the selection or the current region as records and fields with computed values, ISO dates and the uniform number format of each column; `showPivotAction` adds a "Summarize in a pivot table" item to the context menu that emits `pivotRequest`. The sheet does not load the PivotGrid. `setCells(ref, values, formats?)` writes a block of cells as one undo step.
+- **pivotgrid:** `toCells()` gives the pivot as shown as rows of cells, the matrix of the Excel export, with the number format of each value through `withFormats`; `pivotSourceFromRows`, `pivotSourceFromCells` and `inferPivotSourceType` convert other records and cells.
+
+## 22.24.0 (2026-12-24)
+
+A new PivotGrid component: records summarized in a cross table with subtotals and grand totals, values shown as shares, a heat map, drill-down to the records, a field panel usable from the keyboard, virtualized rendering and an Excel export, with no dependency.
+
+### Features
+
+- **pivotgrid:** new PivotGrid component, a dependency-free pivot table: rows and columns grouped by fields with subtotals and grand totals, sums, averages, counts, distinct counts, minimums, maximums or custom aggregates, several values, values shown as shares, date grouping by year, quarter, month, week or day in the locale, filters by values, labels, totals and top N, sorting by label or by the values of a column, drill-down to the records, a heat map, a field panel with drag and drop and a keyboard equivalent for every move, an APG treegrid with virtualized rows and columns (100,000 records aggregated in about 200 ms), and an Excel export with merged headers. The aggregation engine is exported as a pure function, `computePivot`.
+- **xlsx:** sheets accept `merges`, ranges of merged cells such as `A1:C1`.
+
 ## 22.23.0 (2026-12-19)
 
 A new Gantt component: automatic scheduling on a working calendar, the critical path, a keyboard equivalent for every drag, 10,000 virtualized tasks, and PNG and Excel exports, with no dependency.

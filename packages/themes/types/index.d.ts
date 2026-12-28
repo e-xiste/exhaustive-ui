@@ -92,6 +92,7 @@ import type { PanelMenuDesignTokens } from './panelmenu';
 import type { PasswordDesignTokens } from './password';
 import type { PhoneInputDesignTokens } from './phoneinput';
 import type { PickListDesignTokens } from './picklist';
+import type { PivotGridDesignTokens } from './pivotgrid';
 import type { PopoverDesignTokens } from './popover';
 import type { ProgressBarDesignTokens } from './progressbar';
 import type { ProgressCircleDesignTokens } from './progresscircle';
@@ -265,6 +266,7 @@ export interface ComponentsDesignTokens {
     password?: PasswordDesignTokens;
     phoneinput?: PhoneInputDesignTokens;
     picklist?: PickListDesignTokens;
+    pivotgrid?: PivotGridDesignTokens;
     popover?: PopoverDesignTokens;
     progressbar?: ProgressBarDesignTokens;
     progresscircle?: ProgressCircleDesignTokens;
