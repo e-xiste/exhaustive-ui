@@ -717,6 +717,7 @@
         "chat.edit",
         "commandPalette.escapeKey",
         "diagram.diagram",
+        "editor.edit",
         "editor.font",
         "editor.monospace",
         "editor.normal",
@@ -724,6 +725,7 @@
         "editor.serif",
         "fileManager.folder",
         "filterBuilder.operatorPlaceholder",
+        "formBuilder.dateFormatHint",
         "formBuilder.json",
         "formBuilder.labelProp",
         "formBuilder.minimumProp",
@@ -764,7 +766,8 @@
         "stampDesigner.font",
         "stampDesigner.fontSans",
         "stampDesigner.fontSerif",
-        "stampDesigner.oval"
+        "stampDesigner.oval",
+        "treemap.treemap"
     ],
     "is": [
         "commandPalette.escapeKey",

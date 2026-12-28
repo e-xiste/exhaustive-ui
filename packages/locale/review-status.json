@@ -112,8 +112,8 @@
         "notes": "Complete machine translation with CLDR plural forms; needs a native review."
     },
     "id": {
-        "status": "translated-needs-native-review",
-        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+        "status": "reviewed-by-maintainer",
+        "notes": "Native review of the Indonesian translation (#69): natural wording, consistent terminology across Gantt, aria and PivotGrid, dd/mm/yy date format, Monday as first day."
     },
     "is": {
         "status": "translated-needs-native-review",
