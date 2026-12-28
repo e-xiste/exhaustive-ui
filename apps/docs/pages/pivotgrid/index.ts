@@ -15,6 +15,7 @@ import { RtlDoc } from '@/doc/pivotgrid/rtl-doc';
 import { ShowAsDoc } from '@/doc/pivotgrid/showas-doc';
 import { SizeDoc } from '@/doc/pivotgrid/size-doc';
 import { SortingDoc } from '@/doc/pivotgrid/sorting-doc';
+import { SourcesDoc } from '@/doc/pivotgrid/sources-doc';
 import { StateDoc } from '@/doc/pivotgrid/state-doc';
 import { TemplateDoc } from '@/doc/pivotgrid/template-doc';
 import { TotalsDoc } from '@/doc/pivotgrid/totals-doc';
@@ -42,6 +43,7 @@ export class PivotGridDemo {
         { id: 'import', label: 'Import', component: ImportDoc },
         { id: 'basic', label: 'Basic', component: BasicDoc },
         { id: 'fields', label: 'Fields and Layout', component: FieldsDoc },
+        { id: 'sources', label: 'From a Table or a Spreadsheet', component: SourcesDoc },
         { id: 'aggregations', label: 'Aggregations', component: AggregationsDoc },
         { id: 'values', label: 'Several Values', component: ValuesDoc },
         { id: 'showas', label: 'Show As', component: ShowAsDoc },

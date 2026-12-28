@@ -1568,6 +1568,8 @@
       "widenColumn": "Διεύρυνση στήλης",
       "narrowColumn": "Στένεμα στήλης",
       "autoFitColumn": "Προσαρμογή στήλης στο περιεχόμενο",
+      "summarizeInPivot": "Σύνοψη σε συγκεντρωτικό πίνακα",
+      "pivotColumn": "Στήλη {name}",
       "rangeSelected": "Επιλέχθηκε από {start} έως {end}, {count, plural, one {# κελί} other {# κελιά}}",
       "cellCommitted": "Το {ref} ορίστηκε σε {value}",
       "cellsCleared": "{count, plural, one {Απαλείφθηκε # κελί} other {Απαλείφθηκαν # κελιά}}",

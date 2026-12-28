@@ -57,6 +57,17 @@ export type PivotValueFormat = Intl.NumberFormatOptions | ((value: number, local
 export type PivotFieldFormat = Intl.NumberFormatOptions | Intl.DateTimeFormatOptions | ((value: any, locale: string) => string);
 
 /**
+ * The pivot as rows of cells with the number formats of its values, given by `toCells({ withFormats: true })`.
+ * @group Interface
+ */
+export interface PivotCells {
+    /** The cells: texts for the headers and labels, raw numbers for the values (fractions for percentages), `null` for empty cells. */
+    cells: (string | number | null)[][];
+    /** For each cell, the `Intl` number options its value is shown with; `null` for texts, empty cells and values written by a format function. */
+    formats: (Intl.NumberFormatOptions | null)[][];
+}
+
+/**
  * A field of the records that the user can place in the rows, the columns or the values.
  * @group Interface
  */

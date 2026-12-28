@@ -1568,6 +1568,8 @@
       "widenColumn": "ကော်လံ ချဲ့ရန်",
       "narrowColumn": "ကော်လံ ကျဉ်းရန်",
       "autoFitColumn": "ကော်လံကို အကြောင်းအရာနှင့် ကိုက်ညီအောင် ပြုလုပ်ရန်",
+      "summarizeInPivot": "ပီဗော့တ်ဇယားတွင် အနှစ်ချုပ်ရန်",
+      "pivotColumn": "ကော်လံ {name}",
       "rangeSelected": "{start} မှ {end} အထိ ရွေးထားသည်၊ {count, plural, other {ဆဲလ် # ခု}}",
       "cellCommitted": "{ref} ကို {value} သို့ သတ်မှတ်ပြီးပါပြီ",
       "cellsCleared": "{count, plural, other {ဆဲလ် # ခု ရှင်းလင်းပြီးပါပြီ}}",

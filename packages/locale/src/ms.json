@@ -1568,6 +1568,8 @@
       "widenColumn": "Lebarkan lajur",
       "narrowColumn": "Sempitkan lajur",
       "autoFitColumn": "Muatkan lajur dengan kandungan",
+      "summarizeInPivot": "Ringkaskan dalam jadual pangsi",
+      "pivotColumn": "Lajur {name}",
       "rangeSelected": "{start} hingga {end} dipilih, {count, plural, other {# sel}}",
       "cellCommitted": "{ref} ditetapkan kepada {value}",
       "cellsCleared": "{count, plural, other {# sel dikosongkan}}",

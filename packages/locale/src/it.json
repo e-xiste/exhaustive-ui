@@ -1568,6 +1568,8 @@
       "widenColumn": "Allarga colonna",
       "narrowColumn": "Restringi colonna",
       "autoFitColumn": "Adatta colonna al contenuto",
+      "summarizeInPivot": "Riepiloga in una tabella pivot",
+      "pivotColumn": "Colonna {name}",
       "rangeSelected": "Selezionato da {start} a {end}, {count, plural, one {# cella} many {# di celle} other {# celle}}",
       "cellCommitted": "{ref} impostata su {value}",
       "cellsCleared": "{count, plural, one {# cella cancellata} many {# di celle cancellate} other {# celle cancellate}}",
