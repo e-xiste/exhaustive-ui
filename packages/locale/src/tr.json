@@ -1568,6 +1568,8 @@
       "widenColumn": "Sütunu genişlet",
       "narrowColumn": "Sütunu daralt",
       "autoFitColumn": "Sütunu içeriğe sığdır",
+      "summarizeInPivot": "Özet tabloda özetle",
+      "pivotColumn": "{name} sütunu",
       "rangeSelected": "{start} ile {end} arası seçildi, {count, plural, one {# hücre} other {# hücre}}",
       "cellCommitted": "{ref} değeri {value} olarak ayarlandı",
       "cellsCleared": "{count, plural, one {# hücre temizlendi} other {# hücre temizlendi}}",

@@ -811,6 +811,37 @@ describe('PivotGrid', () => {
             expect(pivot.toXlsxSheet({}).rows.length).toBe(1 + 4);
             expect(pivot.toXlsxSheet({ expandAll: true }).rows.length).toBe(1 + 13);
         });
+
+        it('gives the pivot as shown as rows of plain cells, the matrix of the export', async () => {
+            const cells = pivot.toCells();
+            const sheet = pivot.toXlsxSheet({});
+            expect(cells.length).toBe(sheet.rows.length);
+            expect(cells[0][0]).toBe((sheet.rows[0][0] as any).value);
+            expect(cells.every((row) => row.every((cell) => cell === null || typeof cell === 'string' || typeof cell === 'number'))).toBe(true);
+            const grand = cells[cells.length - 1];
+            expect(grand[0]).toBe('Grand total');
+            expect(grand[grand.length - 1]).toBe(pivot.result().value(0, 0, 0));
+            expect(cells.some((row) => typeof row[0] === 'string' && row[0].startsWith('    '))).toBe(true);
+            pivot.collapseAll();
+            await render();
+            expect(pivot.toCells().length).toBe(1 + 4);
+            expect(pivot.toCells({ expandAll: true }).length).toBe(1 + 13);
+        });
+
+        it('gives the number formats of the cells with withFormats, percentages as fractions', async () => {
+            const { cells, formats } = pivot.toCells({ withFormats: true });
+            expect(formats.length).toBe(cells.length);
+            expect(formats[0].every((format) => format === null)).toBe(true);
+            const last = cells.length - 1;
+            expect(formats[last][0]).toBeNull();
+            expect(formats[last][1]).toEqual({ style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+            host.layout.set({ ...mockupLayout(), showAs: 'percentOfGrandTotal' });
+            await render();
+            const shares = pivot.toCells({ withFormats: true });
+            const grand = shares.cells[shares.cells.length - 1];
+            expect(grand[grand.length - 1]).toBeCloseTo(1);
+            expect(shares.formats[shares.cells.length - 1][1]).toEqual({ style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        });
     });
 
     describe('regressions', () => {

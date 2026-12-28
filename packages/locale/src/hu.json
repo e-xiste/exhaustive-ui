@@ -1568,6 +1568,8 @@
       "widenColumn": "Oszlop szélesítése",
       "narrowColumn": "Oszlop keskenyítése",
       "autoFitColumn": "Oszlop igazítása a tartalomhoz",
+      "summarizeInPivot": "Összegzés kimutatásban",
+      "pivotColumn": "{name} oszlop",
       "rangeSelected": "{start}–{end} kijelölve, {count, plural, one {# cella} other {# cella}}",
       "cellCommitted": "{ref} új értéke: {value}",
       "cellsCleared": "{count, plural, one {# cella törölve} other {# cella törölve}}",
