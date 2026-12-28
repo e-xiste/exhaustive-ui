@@ -1568,6 +1568,8 @@
       "widenColumn": "Palaparin ang column",
       "narrowColumn": "Paliitin ang column",
       "autoFitColumn": "Ibagay ang column sa laman",
+      "summarizeInPivot": "Ibuod sa talahanayang pivot",
+      "pivotColumn": "Hanay {name}",
       "rangeSelected": "Napili ang {start} hanggang {end}, {count, plural, one {# cell} other {# cell}}",
       "cellCommitted": "Itinakda ang {ref} sa {value}",
       "cellsCleared": "{count, plural, one {Na-clear ang # cell} other {Na-clear ang # cell}}",

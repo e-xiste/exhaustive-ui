@@ -1568,6 +1568,8 @@
       "widenColumn": "Proširi stupac",
       "narrowColumn": "Suzi stupac",
       "autoFitColumn": "Prilagodi stupac sadržaju",
+      "summarizeInPivot": "Sažmi u zaokretnu tablicu",
+      "pivotColumn": "Stupac {name}",
       "rangeSelected": "Odabrano od {start} do {end}, {count, plural, one {# ćelija} few {# ćelije} other {# ćelija}}",
       "cellCommitted": "{ref} postavljeno na {value}",
       "cellsCleared": "{count, plural, one {Očišćena je # ćelija} few {Očišćene su # ćelije} other {Očišćeno je # ćelija}}",

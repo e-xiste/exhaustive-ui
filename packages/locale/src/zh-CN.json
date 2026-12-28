@@ -1568,6 +1568,8 @@
       "widenColumn": "加宽列",
       "narrowColumn": "缩窄列",
       "autoFitColumn": "自动调整列宽",
+      "summarizeInPivot": "在数据透视表中汇总",
+      "pivotColumn": "列 {name}",
       "rangeSelected": "已选择 {start} 至 {end}，{count, plural, other {# 个单元格}}",
       "cellCommitted": "{ref} 已设为 {value}",
       "cellsCleared": "{count, plural, other {已清除 # 个单元格}}",

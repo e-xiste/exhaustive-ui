@@ -1568,6 +1568,8 @@
       "widenColumn": "Élargir la colonne",
       "narrowColumn": "Rétrécir la colonne",
       "autoFitColumn": "Ajuster la colonne au contenu",
+      "summarizeInPivot": "Synthétiser dans un tableau croisé dynamique",
+      "pivotColumn": "Colonne {name}",
       "rangeSelected": "{start} à {end} sélectionnées, {count, plural, one {# cellule} many {# de cellules} other {# cellules}}",
       "cellCommitted": "{ref} définie sur {value}",
       "cellsCleared": "{count, plural, one {# cellule effacée} many {# de cellules effacées} other {# cellules effacées}}",

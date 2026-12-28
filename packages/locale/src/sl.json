@@ -1568,6 +1568,8 @@
       "widenColumn": "Razširi stolpec",
       "narrowColumn": "Zoži stolpec",
       "autoFitColumn": "Prilagodi stolpec vsebini",
+      "summarizeInPivot": "Povzemi v vrtilni tabeli",
+      "pivotColumn": "Stolpec {name}",
       "rangeSelected": "Izbrano od {start} do {end}, {count, plural, one {# celica} two {# celici} few {# celice} other {# celic}}",
       "cellCommitted": "{ref} nastavljena na {value}",
       "cellsCleared": "{count, plural, one {Počiščena # celica} two {Počiščeni # celici} few {Počiščene # celice} other {Počiščenih # celic}}",
