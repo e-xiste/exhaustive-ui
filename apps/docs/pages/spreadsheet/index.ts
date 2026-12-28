@@ -8,6 +8,7 @@ import { FilesDoc } from '@/doc/spreadsheet/files-doc';
 import { FormulasDoc } from '@/doc/spreadsheet/formulas-doc';
 import { FrozenDoc } from '@/doc/spreadsheet/frozen-doc';
 import { ImportDoc } from '@/doc/spreadsheet/import-doc';
+import { PivotDoc } from '@/doc/spreadsheet/pivot-doc';
 import { LargeDataDoc } from '@/doc/spreadsheet/largedata-doc';
 import { LocaleDoc } from '@/doc/spreadsheet/locale-doc';
 import { ReactiveFormsDoc } from '@/doc/spreadsheet/reactiveforms-doc';
@@ -48,6 +49,7 @@ export class SpreadsheetDemo {
         { id: 'readonly', label: 'Readonly and Disabled', component: ReadonlyDoc },
         { id: 'clipboard', label: 'Clipboard and Fill', component: ClipboardDoc },
         { id: 'files', label: 'Import and Export', component: FilesDoc },
+        { id: 'pivot-table', label: 'Pivot Table', component: PivotDoc },
         { id: 'largedata', label: 'Large Data', component: LargeDataDoc },
         {
             id: 'forms',

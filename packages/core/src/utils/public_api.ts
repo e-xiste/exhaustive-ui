@@ -7,3 +7,4 @@ import { closeTopLayer, openInTopLayer, supportsTopLayer, topLayerStyle } from '
 
 export { ZIndexUtils, UniqueComponentId, ObjectUtils, transformToNumber, transformToBoolean, isRtl, logicalArrowKey, supportsTopLayer, openInTopLayer, closeTopLayer, topLayerStyle };
 export * from './intl';
+export * from './pivotsource';

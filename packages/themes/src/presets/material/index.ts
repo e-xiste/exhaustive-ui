@@ -89,6 +89,7 @@ import panelmenu from '@exhaustive-ui/themes/material/panelmenu';
 import password from '@exhaustive-ui/themes/material/password';
 import phoneinput from '@exhaustive-ui/themes/material/phoneinput';
 import picklist from '@exhaustive-ui/themes/material/picklist';
+import pivotgrid from '@exhaustive-ui/themes/material/pivotgrid';
 import popover from '@exhaustive-ui/themes/material/popover';
 import progressbar from '@exhaustive-ui/themes/material/progressbar';
 import progresscircle from '@exhaustive-ui/themes/material/progresscircle';
@@ -227,6 +228,7 @@ export default {
         panelmenu,
         phoneinput,
         picklist,
+        pivotgrid,
         progressbar,
         progresscircle,
         progressspinner,

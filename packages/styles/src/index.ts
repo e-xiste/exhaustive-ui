@@ -266,6 +266,9 @@ export * as PhoneInputStyle from '@exhaustive-ui/styles/phoneinput';
 // PickList
 export * as PickListStyle from '@exhaustive-ui/styles/picklist';
 
+// PivotGrid
+export * as PivotGridStyle from '@exhaustive-ui/styles/pivotgrid';
+
 // Popover
 export * as PopoverStyle from '@exhaustive-ui/styles/popover';
 
