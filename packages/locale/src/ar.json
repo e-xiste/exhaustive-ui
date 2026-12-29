@@ -992,7 +992,7 @@
       "expand": "توسيع",
       "collapse": "طي",
       "splitter": "تغيير حجم قائمة المهام",
-      "durationShort": "{count, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+      "durationShort": "{count, plural, zero {# ي} one {# ي} two {# ي} few {# ي} many {# ي} other {# ي}}",
       "workingDays": "{count, plural, zero {لا أيام عمل} one {يوم عمل واحد} two {يوما عمل} few {# أيام عمل} many {# يوم عمل} other {# يوم عمل}}",
       "calendarDays": "{count, plural, zero {لا أيام} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
       "percentDone": "تم إنجاز {percent}",
