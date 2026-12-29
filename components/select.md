@@ -558,6 +558,10 @@ export class SelectLazyvirtualscrollDemo {
 }
 ```
 
+## Top Layer
+
+By default the overlay is positioned in the page: an ancestor with overflow: hidden or a transform clips it unless appendTo moves it to the body, and an element with a higher z-index, such as a sticky header or a component of another library, covers it. With the topLayer option of the configuration, the overlay is shown in the browser top layer instead, above the rest of the page and without appendTo or z-index. Use it when Selects are inside clipping or scrolling containers, Dialogs or the overlays of another library. Popover, ConfirmPopup, Tooltip, Toast, the Image preview, the Galleria full screen and Tour are not in the top layer yet. The option is experimental and applies to every overlay of the application, see the Configuration .
+
 ## Filled
 
 Specify the variant property as filled to display the component with a higher visual emphasis than the default outlined style.

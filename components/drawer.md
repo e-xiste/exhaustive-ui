@@ -221,6 +221,10 @@ export class DrawerTemplateDemo {
 }
 ```
 
+## Top Layer
+
+With the topLayer option of the configuration, the Drawer and its mask are shown in the browser top layer, in a native dialog element opened in place: with showModal() when it is modal, which makes the rest of the page inert, or as a popover otherwise. It is never clipped, and it shows above the page, a sticky header or a component of another library whatever its z-index, and above the dialogs opened before it. appendTo , autoZIndex and baseZIndex are not used then. Popover, ConfirmPopup, Tooltip, Toast, the Image preview, the Galleria full screen and Tour are not in the top layer yet: one opened from a modal Drawer is hidden behind it. The option is experimental and applies to the whole application, see the Configuration .
+
 ## Headless
 
 Headless mode allows you to customize the entire user interface instead of the default elements.

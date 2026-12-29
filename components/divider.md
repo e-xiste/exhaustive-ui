@@ -224,7 +224,7 @@ Divider is used to separate contents.
 | ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | layout | "vertical" \| "horizontal" | 'horizontal' | Specifies the orientation. |
 | type | "dashed" \| "solid" \| "dotted" | 'solid' | Border style type. |
-| align | "top" \| "bottom" \| "center" \| "left" \| "right" | - | Alignment of the content. |
+| align | "center" \| "top" \| "bottom" \| "left" \| "right" | - | Alignment of the content. |
 
 ## Pass Through Options
 

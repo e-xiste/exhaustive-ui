@@ -311,6 +311,10 @@ export class DialogOverlaysinsideDemo implements OnInit {
 }
 ```
 
+## Top Layer
+
+With the topLayer option of the configuration, the Dialog and its mask are shown in the browser top layer, in a native dialog element opened in place: with showModal() when it is modal, which makes the rest of the page inert, or as a popover otherwise. It is never clipped, and it shows above the page, a sticky header or a component of another library whatever its z-index, and above the dialogs opened before it. appendTo , autoZIndex and baseZIndex are not used then. Popover, ConfirmPopup, Tooltip, Toast, the Image preview, the Galleria full screen and Tour are not in the top layer yet: one opened from a modal Dialog is hidden behind it. The option is experimental and applies to the whole application, see the Configuration .
+
 ## Without Modal
 
 Mask layer behind the Dialog is configured with the modal property. By default, no modal layer is added.
@@ -504,7 +508,7 @@ Dialog is a container to display content in an overlay window.
     } | Used to pass all properties of the ButtonProps to the Button component. |
 | visible | boolean | false | Specifies the visibility of the dialog. Emits  `visibleChange`  with the new value to notify changes in the visibility state of the component. |
 | style | { [key: string]: any } | - | Inline style of the component. |
-| position | "top" \| "bottom" \| "center" \| "left" \| "right" \| "topleft" \| "bottomleft" \| "topright" \| "bottomright" | - | Position of the dialog. |
+| position | "center" \| "top" \| "bottom" \| "left" \| "right" \| "topleft" \| "bottomleft" \| "topright" \| "bottomright" | - | Position of the dialog. |
 | ariaLabelledBy | string | - | Identifier of the element that labels the dialog. Defaults to the id of the generated header title. |
 | appendTo | any | 'self' | Target element to attach the overlay, valid values are "body" or a local ng-template variable of another element (note: use binding with brackets for template variables, e.g. [appendTo]="mydiv" for a div element having #mydiv as variable name). |
 | headerTemplate | TemplateRef<DialogHeaderTemplateContext> | - | Header template passed as an input, for a template defined outside the dialog. A <ng-template #header> inside the dialog takes precedence. |

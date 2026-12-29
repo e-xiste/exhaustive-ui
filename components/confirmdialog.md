@@ -341,7 +341,7 @@ ConfirmDialog uses a Dialog UI that is integrated with the Confirmation API.
 | breakpoints | { [maxWidth: string]: string } | - | Object literal to define widths per screen size. |
 | modal | boolean | true | Defines if background should be blocked when dialog is displayed. |
 | visible | boolean | - | Current visible state as a boolean. Emits  `visibleChange`  with the new value when the dialog is shown or hidden. |
-| position | "top" \| "bottom" \| "center" \| "left" \| "right" \| "topleft" \| "bottomleft" \| "topright" \| "bottomright" | 'center' | Allows getting the position of the component. |
+| position | "center" \| "top" \| "bottom" \| "left" \| "right" \| "topleft" \| "bottomleft" \| "topright" \| "bottomright" | 'center' | Allows getting the position of the component. |
 | draggable | boolean | true | Enables dragging to change the position using header. |
 
 ### Emits
