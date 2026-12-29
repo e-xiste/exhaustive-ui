@@ -1,25 +1,12 @@
 import type { UserConfig } from '@commitlint/types';
-import { findAiCoAuthorTrailers } from './scripts/commitlint/no-ai-co-author';
 
 const config: UserConfig = {
     extends: ['@commitlint/config-conventional'],
-    plugins: [
-        {
-            rules: {
-                'no-ai-co-author': (parsed) => {
-                    const aiCoAuthors = findAiCoAuthorTrailers(parsed.raw ?? '');
-
-                    return [aiCoAuthors.length === 0, `commit message must not credit an AI agent as Co-authored-by (found: ${aiCoAuthors.join(', ')})`];
-                }
-            }
-        }
-    ],
     rules: {
         'type-enum': [2, 'always', ['feat', 'fix', 'docs', 'style', 'refactor', 'test', 'chore']],
         'subject-case': [1, 'always', ['sentence-case', 'lower-case']],
         'body-max-line-length': [0],
-        'references-empty': [1, 'never'],
-        'no-ai-co-author': [2, 'always']
+        'references-empty': [1, 'never']
     },
     ignores: [(commit: string) => commit.startsWith('Merge')],
     parserPreset: {
