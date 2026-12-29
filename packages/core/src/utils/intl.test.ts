@@ -14,6 +14,12 @@ describe('foldText', () => {
         expect(foldText('é', 'fr', true)).toBe('é');
     });
 
+    it('removes the invisible bidirectional formatting characters', () => {
+        expect(foldText('\u2068Front-end\u2069 \u2192 \u2068QA\u2069', 'en')).toBe('front-end \u2192 qa');
+        expect(foldText('\u200Fשלום\u200E', 'he', true)).toBe('שלום');
+        expect(foldText('\u202Babc\u202C', 'en')).toBe('abc');
+    });
+
     it('reads ß as ss', () => {
         expect(foldText('Straße', 'de')).toBe('strasse');
         expect(foldText('STRASSE', 'de')).toBe('strasse');

@@ -18,6 +18,7 @@ import type {
     GanttViewMode
 } from '@exhaustive-ui/core/types/gantt';
 import { readXlsx } from '@exhaustive-ui/core/xlsx';
+import { createTextMatcher } from '@exhaustive-ui/core/utils';
 import Aura from '@exhaustive-ui/themes/aura';
 import Lara from '@exhaustive-ui/themes/lara';
 import Material from '@exhaustive-ui/themes/material';
@@ -612,6 +613,26 @@ describe('Gantt', () => {
             await render();
             expect(gantt.linkDialog()!.error).toContain('cycle');
             gantt.closeLinkDialog();
+        });
+
+        it('isolates task names around the arrow in an RTL dependency menu label', async () => {
+            host.dir.set('rtl');
+            host.labels.set({ dependencyItem: '{from} ← {to}' });
+            await render();
+            const remove = gantt.buildMenu(indexOf('b3')).find((item) => item.id === 'removeDependency')!;
+            const labels = remove.items!.map((item) => item.label);
+            expect(labels).toContain('\u2068Front-end development\u2069 ← \u2068QA and accessibility\u2069');
+        });
+
+        it('keeps type-ahead on the isolated task names of the dependency menu', async () => {
+            await render();
+            const remove = gantt.buildMenu(indexOf('b3')).find((item) => item.id === 'removeDependency')!;
+            const matcher = createTextMatcher('en-US');
+            for (const item of remove.items!) {
+                const label = item.label as string;
+                expect(label.startsWith('\u2068')).toBe(true);
+                expect(matcher.startsWith(label, label.replace(/[\u2066-\u2069]/g, '').charAt(0))).toBe(true);
+            }
         });
 
         it('removes a dependency from the context menu', async () => {
