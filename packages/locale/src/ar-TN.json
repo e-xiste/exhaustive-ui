@@ -1037,7 +1037,7 @@
       "dependencyCycle": "رُفض الارتباط: سيُنشئ حلقة عبر {tasks}",
       "dependencyExists": "هذا الارتباط موجود بالفعل",
       "dependencyCancelled": "تم إلغاء الارتباط",
-      "dependencyBroken": "{name} للقراءة فقط وتحتفظ بتواريخها: هناك تبعية غير مستوفاة",
+      "dependencyBroken": "{name} للقراءة فقط وتحتفظ بتواريخها: هناك ارتباط غير محقق",
       "dependencyNotMet": "هناك ارتباط غير محقق",
       "expanded": "تم توسيع {name}",
       "collapsed": "تم طي {name}",
