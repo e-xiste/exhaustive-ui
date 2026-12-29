@@ -1,3 +1,4 @@
+import { TopLayerDoc } from '@/doc/dialog/toplayer-doc';
 import { AccessibilityDoc } from '@/doc/dialog/accessibility-doc';
 import { BasicDoc } from '@/doc/dialog/basic-doc';
 import { HeadlessDoc } from '@/doc/dialog/headless-doc';
@@ -58,6 +59,12 @@ export class DialogDemo {
             id: 'overlaysinside',
             label: 'Overlays Inside',
             component: OverlaysInsideDoc
+        },
+        {
+            id: 'toplayer',
+            label: 'Top Layer',
+            component: TopLayerDoc,
+            stability: 'experimental'
         },
         {
             id: 'withoutmodal',

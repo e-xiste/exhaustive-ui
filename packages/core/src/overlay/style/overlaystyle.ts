@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { BaseStyle } from '@exhaustive-ui/core/base';
 
 const inlineStyles = {
-    root: () => ({ position: 'absolute', top: '0' })
+    root: ({ instance }: { instance: any }) => ({ position: instance.$popover?.() ? 'fixed' : 'absolute', top: '0' })
 };
 
 const style = /*css*/ `
@@ -15,6 +15,26 @@ const style = /*css*/ `
     inset-inline-start: 0;
     width: 100%;
     height: 100%;
+}
+
+/*
+ * Top layer (topLayer option): undo the box the browser gives to a popover. Zero specificity, so the classes of the
+ * overlay (modal mask, pass-through, theme) still apply; author styles beat the browser ones whatever their specificity.
+ */
+:where(.p-overlay[popover])::backdrop {
+    display: none;
+}
+
+:where(.p-overlay[popover]) {
+    inset: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    overflow: visible;
+    color: inherit;
+    background: transparent;
 }
 
 .p-overlay-content {

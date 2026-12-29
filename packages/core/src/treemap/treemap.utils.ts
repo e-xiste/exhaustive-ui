@@ -81,7 +81,7 @@ export function buildTreemapHierarchy<T = any>(nodes: TreemapNode<T>[] | null | 
     return nodes
         .filter((node) => node != null && typeof node === 'object')
         .map((node, index) => {
-            let own = String(node.key ?? index).replace(/\//g, '\\/');
+            let own = String(node.key ?? index).replace(/[\\/]/g, '\\$&');
 
             if (used.has(own)) own = `${own}~${index}`;
             used.add(own);

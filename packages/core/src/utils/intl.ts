@@ -44,6 +44,8 @@ export interface TextMatcher {
 }
 
 const COMBINING_MARKS = /\p{M}/gu;
+/** Invisible bidirectional formatting characters: marks, embeddings, overrides and isolates. */
+const BIDI_CONTROLS = /[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
 
 /** A locale that `Intl` accepts, or undefined for the default locale of the runtime. */
 function supportedLocale(locale: string | null | undefined): string | undefined {
@@ -65,7 +67,7 @@ function lowerCase(text: string, locale: string | undefined): string {
 
 /**
  * Folds a text for case-insensitive matching: lower case with the rules of the locale, `ß` as `ss`, and, unless `keepAccents` is set, accents removed (`é` reads `e`).
- * The text is normalized, so that a composed `é` and an `e` followed by a combining accent fold the same.
+ * The text is normalized, so that a composed `é` and an `e` followed by a combining accent fold the same, and the invisible bidirectional formatting characters, such as the isolates around a name in a label, are removed.
  * @param text - The text to fold. Null and undefined fold to an empty text.
  * @param locale - The locale of the case rules, such as `tr` for the dotted and dotless i.
  * @param keepAccents - Whether to keep the accents.
@@ -73,7 +75,7 @@ function lowerCase(text: string, locale: string | undefined): string {
  */
 export function foldText(text: unknown, locale?: string | null, keepAccents = false): string {
     if (text === null || text === undefined) return '';
-    const lower = lowerCase(String(text), supportedLocale(locale)).replace(/ß/g, 'ss');
+    const lower = lowerCase(String(text).replace(BIDI_CONTROLS, ''), supportedLocale(locale)).replace(/ß/g, 'ss');
     return keepAccents ? lower.normalize('NFC') : lower.normalize('NFD').replace(COMBINING_MARKS, '');
 }
 

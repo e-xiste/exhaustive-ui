@@ -1,3 +1,4 @@
+import { TopLayerDoc } from '@/doc/configuration/toplayer-doc';
 import { CspDoc } from '@/doc/configuration/csp-doc';
 import { DynamicDoc } from '@/doc/configuration/dynamic-doc';
 import { FilterLocaleDoc } from '@/doc/configuration/filterlocale-doc';
@@ -50,6 +51,12 @@ export class ConfigurationDemo {
             id: 'overlayappendto',
             label: 'OverlayAppendTo',
             component: OverlayAppendToDoc
+        },
+        {
+            id: 'toplayer',
+            label: 'TopLayer',
+            component: TopLayerDoc,
+            stability: 'experimental'
         },
         {
             id: 'zIndex',

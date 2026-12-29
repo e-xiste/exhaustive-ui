@@ -7,7 +7,7 @@ import { Subject } from 'rxjs';
 import { DynamicDialog } from './dynamicdialog';
 import { DynamicDialogConfig } from './dynamicdialog-config';
 import { DynamicDialogRef } from './dynamicdialog-ref';
-import { Exhaustive } from '@exhaustive-ui/core/config';
+import { Exhaustive, provideExhaustive } from '@exhaustive-ui/core/config';
 
 // Test components to be used in dynamic dialogs
 @Component({
@@ -858,5 +858,30 @@ describe('DynamicDialog translation', () => {
         TestBed.inject(Exhaustive).setTranslation({ aria: { close: 'Fermer' } });
 
         expect(label()).toBe('Fermer');
+    });
+});
+
+describe('DynamicDialog in the top layer (topLayer option)', () => {
+    it('should open the dialog in a modal native <dialog> and leave it on close', async () => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideExhaustive({ topLayer: true })] });
+        const appRef = TestBed.inject(ApplicationRef);
+        const hostRef = createComponent(FeatureHostComponent, { environmentInjector: createEnvironmentInjector([FeatureService], TestBed.inject(EnvironmentInjector)) });
+        appRef.attachView(hostRef.hostView);
+        await appRef.whenStable();
+
+        const ref = hostRef.instance.dialogService.open(FeatureDialogContentComponent, { header: 'Top layer' });
+        await appRef.whenStable();
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        const dialog = document.querySelector('dialog.p-top-layer') as HTMLDialogElement;
+
+        expect(dialog.matches(':modal')).toBe(true);
+        expect(dialog.querySelector('.feature-dialog-content')).toBeTruthy();
+
+        ref?.close();
+        await appRef.whenStable();
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        expect(document.querySelector('dialog.p-top-layer')).toBeNull();
+        hostRef.destroy();
     });
 });
