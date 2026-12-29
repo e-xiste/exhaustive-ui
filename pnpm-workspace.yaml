@@ -80,7 +80,8 @@ overrides:
   source-map-js@1: ^1.2.2
   # Advisories (high/moderate) in the build and lint tooling only, nothing published: domutils (6 advisories) through
   # @angular/ssr, es-toolkit through commitlint, minimatch through typescript-eslint, semver 6 through eslint-plugin-import.
+  # TypeDoc keeps minimatch 10: with 11 the generated API docs lose the context types of the templates.
   domutils@4: ^4.0.3
   es-toolkit@1: ^1.53.1
-  minimatch@>=7.0.0 <11.0.8: ^11.0.8
+  '@typescript-eslint/typescript-estree>minimatch': ^11.0.8
   semver@6: ^6.3.2
