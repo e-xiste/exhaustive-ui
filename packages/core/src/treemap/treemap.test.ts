@@ -114,6 +114,13 @@ describe('Treemap utilities', () => {
         expect(keys.map((item) => item.key)).toEqual(['0', '1', 'x', 'x~3', 'a\\/b']);
         expect(keys[4].children[0].key).toBe('a\\/b/0');
         expect(findTreemapItem(keys, 'a\\/b/0')!.node.label).toBe('F');
+        const slashes = buildTreemapHierarchy([
+            { key: 'a\\', label: 'I', children: [{ key: 'b', label: 'J', value: 1 }] },
+            { key: 'a/b', label: 'K', value: 1 }
+        ]);
+
+        expect(slashes[0].children[0].key).not.toBe(slashes[1].key);
+        expect(findTreemapItem(slashes, slashes[1].key)!.node.label).toBe('K');
         expect(buildTreemapHierarchy(null)).toEqual([]);
         expect(buildTreemapHierarchy([{ label: 'G', value: 99, children: [{ label: 'H', value: -1 }] }])[0].value).toBe(0);
     });

@@ -61,7 +61,7 @@ overrides:
   fast-uri: ^3.1.7
   # Advisories (high/critical) in the HTTP transport dependencies of @modelcontextprotocol/sdk;
   # @exhaustive-ui/mcp only uses the stdio transport, but pnpm audit --prod still flags them.
-  hono: ^4.12.25
+  hono: ^4.13.26
   ip-address: ^10.3.1
   proxy-addr: ^2.0.8
   body-parser@>=2.0.0: ^2.4.0
@@ -78,3 +78,9 @@ overrides:
   follow-redirects@1: ^1.16.2
   tmp@0.2: ^0.2.6
   source-map-js@1: ^1.2.2
+  # Advisories (high/moderate) in the build and lint tooling only, nothing published: domutils (6 advisories) through
+  # @angular/ssr, es-toolkit through commitlint, minimatch through typescript-eslint, semver 6 through eslint-plugin-import.
+  domutils@4: ^4.0.3
+  es-toolkit@1: ^1.53.1
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
+  semver@6: ^6.3.2
