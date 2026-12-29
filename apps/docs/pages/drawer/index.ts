@@ -1,3 +1,4 @@
+import { TopLayerDoc } from '@/doc/drawer/toplayer-doc';
 import { AppDoc } from '@/components/doc/app.doc';
 import { AccessibilityDoc } from '@/doc/drawer/accessibility-doc';
 import { BasicDoc } from '@/doc/drawer/basic-doc';
@@ -50,6 +51,12 @@ export class DrawerDemo {
             id: 'template',
             label: 'Template',
             component: TemplateDoc
+        },
+        {
+            id: 'toplayer',
+            label: 'Top Layer',
+            component: TopLayerDoc,
+            stability: 'experimental'
         },
         {
             id: 'headless',

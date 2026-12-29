@@ -1,3 +1,4 @@
+import { provideExhaustive } from '@exhaustive-ui/core/config';
 import { ChangeDetectionStrategy, Component, provideZonelessChangeDetection, inject as inject_1, signal, TemplateRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -2001,5 +2002,44 @@ describe('IconData icons', () => {
         expect(el.querySelector('.p-confirmdialog-accept-button svg[data-pi] path')?.getAttribute('d')).toBe(check.d);
         expect(el.querySelector('.p-confirmdialog-reject-button svg[data-pi] path')?.getAttribute('d')).toBe(check.d);
         expect(el.innerHTML).not.toContain('[object Object]');
+    });
+});
+
+@Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: true,
+    imports: [ConfirmDialog],
+    template: `<p-confirmdialog />`,
+    providers: [ConfirmationService]
+})
+class TestTopLayerConfirmDialogComponent {
+    confirmationService = inject_1(ConfirmationService);
+}
+
+describe('ConfirmDialog in the top layer (topLayer option)', () => {
+    it('should show the confirmation in a modal native <dialog> and accept it', async () => {
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TestTopLayerConfirmDialogComponent],
+            providers: [provideZonelessChangeDetection(), provideExhaustive({ topLayer: true })]
+        }).compileComponents();
+        const fixture = TestBed.createComponent(TestTopLayerConfirmDialogComponent);
+        await fixture.whenStable();
+        let accepted = false;
+
+        fixture.componentInstance.confirmationService.confirm({ message: 'Sure?', header: 'Confirm', accept: () => (accepted = true) });
+        await fixture.whenStable();
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        const dialog = fixture.nativeElement.querySelector('dialog.p-top-layer') as HTMLDialogElement;
+        const accept = dialog.querySelector('.p-confirmdialog-accept-button') as HTMLButtonElement;
+
+        expect(dialog.matches(':modal')).toBe(true);
+
+        accept.click();
+        await fixture.whenStable();
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        expect(accepted).toBe(true);
+        expect(document.querySelector('dialog.p-top-layer')).toBeNull();
+        fixture.destroy();
     });
 });
