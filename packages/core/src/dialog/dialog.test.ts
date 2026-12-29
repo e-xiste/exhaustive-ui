@@ -2776,6 +2776,25 @@ describe('Dialog in the top layer (topLayer option)', () => {
         expect(dialog.matches(':modal')).toBe(true);
     });
 
+    it('should keep what is shown from it above it when the browser closes the native dialog', async () => {
+        await create(undefined, { closeOnEscape: false });
+        const { dialog } = await open();
+        const popover = document.createElement('div');
+        popover.setAttribute('popover', 'manual');
+        popover.style.cssText = 'position: fixed; inset: 0; margin: 0; width: 40px; height: 40px;';
+        dialog.append(popover);
+        popover.showPopover();
+        expect(document.elementFromPoint(10, 10)).toBe(popover);
+
+        dialog.close();
+        await wait(50);
+        await fixture.whenStable();
+
+        expect(dialog.matches(':modal')).toBe(true);
+        expect(popover.matches(':popover-open')).toBe(true);
+        expect(document.elementFromPoint(10, 10)).toBe(popover);
+    });
+
     it('should not open a second native dialog when reopened during its leave motion', async () => {
         await create([]);
         await open();

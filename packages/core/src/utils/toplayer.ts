@@ -38,6 +38,11 @@ export function openInTopLayer(element: HTMLElement, modal: boolean, onClose: ()
         // still connected: closed by the browser, not by closeTopLayer
         if (dialog.isConnected) {
             dialog.showModal();
+            // opened again last, it covers what was shown from it: put these back above it
+            dialog.querySelectorAll<HTMLElement>(':popover-open').forEach((popover) => {
+                popover.hidePopover();
+                popover.showPopover();
+            });
             dialog.focus({ preventScroll: true });
             focused instanceof HTMLElement && dialog.contains(focused) && focused.focus();
             onClose();
