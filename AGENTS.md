@@ -72,6 +72,7 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [Checkbox](https://exhaustive-ui.com/llms/cards/checkbox.md): Checkbox is an extension to standard checkbox element with theming.
 - [Chip](https://exhaustive-ui.com/llms/cards/chip.md): Chip represents entities using icons, labels and images.
 - [ClassNames](https://exhaustive-ui.com/llms/cards/classnames.md): ClassNames provides extended class binding functionality that is not possible with the native Angular directives.
+- [Code Editor](https://exhaustive-ui.com/llms/cards/codeeditor.md): CodeEditor edits JSON, SQL, TypeScript, HTML, CSS, Markdown or a language of your own in a form: syntax colors, completion from your data, a SQL or a JSON schema, problems listed under the code, search and replace, formatting, and an AI assistant whose proposals are reviewed line by line before they are applied.
 - [ColorPicker](https://exhaustive-ui.com/llms/cards/colorpicker.md): ColorPicker is an input component to select a color.
 - [Command Palette](https://exhaustive-ui.com/llms/cards/commandpalette.md): CommandPalette is a command menu opened with Ctrl+K or ⌘K: a search input above a list of commands filtered with fuzzy matching, with groups, nested pages, recent commands, async search and full keyboard support, in a modal dialog or in place.
 - [ConfirmDialog](https://exhaustive-ui.com/llms/cards/confirmdialog.md): ConfirmDialog is backed by a service utilizing Observables to display confirmation windows easily that can be shared by multiple actions on the same component.
