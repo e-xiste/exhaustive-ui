@@ -57,7 +57,10 @@ import { Code } from '@/domain/code';
                 </table>
             </div>
         }
-        <p>On a Mac, use Command in place of Ctrl, except for Ctrl+Space.</p>
+        <p>
+            On a Mac, use Command in place of Ctrl and Option in place of Alt, except for these keys: <i>Shift+Option+M</i> switches the Tab key, <i>Ctrl+Space</i> or <i>Option+I</i> opens the completion list, <i>Shift+Command+Z</i> redoes,
+            <i>Command+Option+[</i> and <i>Command+Option+]</i> fold and unfold the block, and <i>Ctrl+Option+[</i> and <i>Ctrl+Option+]</i> everything.
+        </p>
     </div>`
 })
 export class AccessibilityDoc {
@@ -78,6 +81,7 @@ export class AccessibilityDoc {
             keys: [
                 ['tab / shift + tab', 'Indent or dedent the selected lines; accept the selected entry when the completion list is open.'],
                 ['escape, then tab / shift + tab', 'Leave the editor, forwards or backwards.'],
+                ['escape during an AI request or review', 'Stop the request, or discard the proposal.'],
                 ['ctrl + m', 'Make Tab move the focus, or indent again.'],
                 ['alt + F10', 'Move the focus to the toolbar.'],
                 ['ctrl + space', 'Open the completion list.'],

@@ -20,7 +20,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <app-docsectiontext>
             <p>
                 CodeMirror is loaded in the browser when the first editor is rendered, in chunks of its own, and each language when it is first used, so none of it is in the initial bundle. During server-side rendering, and until it is loaded, the
-                code is shown as plain text of the same size. If a package is missing, the console names it and the value can still be edited in a plain text field.
+                code is shown as plain text of the same size. If CodeMirror cannot be loaded, the value can still be edited in a plain text field: the console names the missing package, or, when the network failed, a button tries again. A language
+                that cannot be loaded is shown as plain text.
             </p>
         </app-docsectiontext>
     `

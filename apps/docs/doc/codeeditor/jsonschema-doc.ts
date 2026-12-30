@@ -18,6 +18,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 list, <i>description</i>. The others are ignored, in particular <i>$ref</i>, <i>oneOf</i>, <i>anyOf</i>, <i>allOf</i>, <i>not</i>, <i>const</i>, <i>format</i>, <i>patternProperties</i>, <i>exclusiveMinimum</i>,
                 <i>exclusiveMaximum</i>, <i>multipleOf</i>, <i>minItems</i>, <i>maxItems</i> and <i>uniqueItems</i>: for a schema that needs them, run a full validator in <i>validator</i>.
             </p>
+            <p><i>pattern</i> is run as a JavaScript regular expression on what the user types, without a time limit: some expressions, such as <i>^(a+)+$</i>, can block the page. Use schemas that you wrote or trust, not ones sent by other users.</p>
         </app-docsectiontext>
         <div class="card">
             <p-code-editor [(value)]="code" [jsonSchema]="schema" ariaLabel="Payment settings" />

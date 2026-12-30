@@ -14,6 +14,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <b>Find</b>, or <i>Ctrl+F</i> (<i>⌘F</i> on a Mac), opens the search bar with the selected text. <i>Enter</i> and <i>Shift+Enter</i> go through the matches, which are counted, with options for the case, whole words and regular
                 expressions; the second line replaces one match or all of them. <i>Escape</i> returns to the code.
             </p>
+            <p>
+                Line breaks in the selected text are shown as <i>\\n</i> in the field. Regular expressions run in the page, a moment after the typing stops: one with nested repetitions, such as <i>(a+)+$</i>, can block the tab of the person who typed
+                it on a long line.
+            </p>
             <p>The component has methods for your own buttons: <i>openSearch</i>, <i>goTo</i>, <i>insertText</i>, <i>getSelection</i>, <i>format</i>, <i>undo</i>, <i>redo</i> and <i>focus</i>.</p>
         </app-docsectiontext>
         <div class="card flex flex-col gap-3">
