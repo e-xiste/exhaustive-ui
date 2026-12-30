@@ -132,16 +132,17 @@ function createHighlighter({ language, highlight }: CodeMirrorModules) {
         { tag: [t.keyword, t.operatorKeyword, t.modifier, t.controlKeyword, t.definitionKeyword, t.moduleKeyword, t.bool, t.null, t.atom, t.self, t.tagName, t.processingInstruction], color: color('keyword') },
         { tag: [t.string, t.special(t.string), t.regexp, t.character, t.attributeValue, t.monospace], color: color('string') },
         { tag: [t.number, t.unit, t.color, t.escape], color: color('number') },
-        { tag: [t.comment, t.meta, t.documentMeta], color: color('comment') },
-        { tag: t.comment, fontStyle: 'italic' },
+        // one entry per tag: a second one would replace the first
+        { tag: t.comment, color: color('comment'), fontStyle: 'italic' },
+        { tag: [t.meta, t.documentMeta], color: color('comment') },
         { tag: [t.propertyName, t.attributeName, t.labelName, t.definition(t.propertyName)], color: color('property') },
-        { tag: [t.function(t.variableName), t.function(t.propertyName), t.definition(t.function(t.variableName)), t.standard(t.function(t.variableName)), t.macroName, t.link, t.url], color: color('function') },
+        { tag: [t.function(t.variableName), t.function(t.propertyName), t.definition(t.function(t.variableName)), t.standard(t.function(t.variableName)), t.macroName, t.url], color: color('function') },
         { tag: [t.typeName, t.className, t.namespace, t.standard(t.name)], color: color('type') },
         { tag: t.heading, color: color('keyword'), fontWeight: '700' },
         { tag: t.strong, fontWeight: '700' },
         { tag: t.emphasis, fontStyle: 'italic' },
         { tag: t.strikethrough, textDecoration: 'line-through' },
-        { tag: t.link, textDecoration: 'underline' },
+        { tag: t.link, color: color('function'), textDecoration: 'underline' },
         { tag: t.invalid, color: dt('codeeditor.problem.error.color') }
     ]);
 }

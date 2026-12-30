@@ -474,6 +474,21 @@ describe('CodeEditor', () => {
             expect(component.engine()!.getValue()).toBe('# Title');
         });
 
+        it('should color every kind of text from its token', async () => {
+            await create({ language: 'typescript', value: "// note\nconst a: Name = call('b', 1, c.d);" });
+            const rules = (element: Element) =>
+                Array.from(document.styleSheets)
+                    .flatMap((sheet) => Array.from(sheet.cssRules))
+                    .filter((rule) => rule instanceof CSSStyleRule && Array.from(element.classList).some((name) => rule.selectorText === `.${name}`))
+                    .map((rule) => rule.cssText)
+                    .join();
+            const kinds: Record<string, string> = { '// note': 'comment', const: 'keyword', Name: 'type', call: 'function', "'b'": 'string', '1': 'number', d: 'property' };
+            const spans = Array.from(el().querySelectorAll('.cm-line span'));
+            for (const [content, kind] of Object.entries(kinds)) {
+                expect(rules(spans.find((span) => span.textContent === content)!), content).toContain(`syntax-${kind}-color`);
+            }
+        });
+
         it('should offer the languages and load one of the application', async () => {
             const load = vi.fn(async () => EditorState.languageData.of(() => []));
             const component = await create({ languages: ['json', 'ts', { name: 'liquid', label: 'Liquid', load }, 'text'] });
@@ -831,7 +846,7 @@ describe('CodeEditor', () => {
 
             component.insertText('no');
             expect(component.value()).toBe(code);
-            expect(item('format')).toBeNull();
+            expect(component.tabHelp()).toContain('moves to the next control');
 
             button('Apply').click();
             await stable();

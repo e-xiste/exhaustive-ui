@@ -218,7 +218,7 @@ function codeInstructions(language: string, prompt: string, whole: boolean): str
         }
 
         @if (searchOpen()) {
-            <div [class]="cx('searchBar')" role="search" [id]="uid + '_search'" [attr.aria-label]="labelOf('find')" (keydown)="onSearchKeydown($event)" [pBind]="ptm('searchBar')">
+            <div [class]="cx('searchBar')" role="group" [id]="uid + '_search'" [attr.aria-label]="labelOf('find')" (keydown)="onSearchKeydown($event)" [pBind]="ptm('searchBar')">
                 <div [class]="cx('barRow')">
                     <input
                         #searchInput
@@ -395,7 +395,7 @@ function codeInstructions(language: string, prompt: string, whole: boolean): str
         }
 
         @if (panelOpen()) {
-            <div [class]="cx('problems')" role="region" [id]="uid + '_problems'" [attr.aria-label]="labelOf('problems')" [pBind]="ptm('problems')">
+            <div [class]="cx('problems')" role="group" [id]="uid + '_problems'" [attr.aria-label]="labelOf('problems')" [pBind]="ptm('problems')">
                 @for (problem of listedProblems(); track $index) {
                     <button type="button" [class]="cx('problem')" (click)="goToProblem(problem)" [pBind]="ptm('problem')">
                         <svg
@@ -849,7 +849,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
         return !this.search().search ? '' : index ? this.message('matchIndex', { index, count }) : this.message('matches', { count });
     });
 
-    readonly tabMoves = computed(() => this.readonly() || this.$disabled() || (this.tabBehavior() === 'focus') !== this.tabReversed());
+    readonly tabMoves = computed(() => this.readonly() || this.$disabled() || this.aiLocked() || (this.tabBehavior() === 'focus') !== this.tabReversed());
 
     readonly tabHelp = computed(() => {
         const names = this.keyNames();
@@ -900,6 +900,8 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
         set('aria-invalid', this.$invalid() && 'true');
         set('aria-required', this.required() && 'true');
         set('aria-disabled', this.$disabled() && 'true');
+        // editable content is focusable without it, but the tools that check pages do not all know
+        set('tabindex', !this.$disabled() && '0');
         return attributes;
     });
 
@@ -1621,7 +1623,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
             format: () => void this.format(),
             focusToolbar: () => this.focusToolbar(),
             toggleTab: () => {
-                if (!this.readonly()) {
+                if (!this.locked()) {
                     this.tabReversed.update((reversed) => !reversed);
                     this.announce(this.tabHelp());
                 }
