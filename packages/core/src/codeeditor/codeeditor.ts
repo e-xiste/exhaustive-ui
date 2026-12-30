@@ -296,7 +296,7 @@ function codeInstructions(language: string, prompt: string, whole: boolean): str
                                 (input)="aiPrompt.set($any($event.target).value)"
                                 [pBind]="ptm('input')"
                             />
-                            <button type="submit" [class]="cx('button', { primary: true })" [disabled]="!aiPrompt().trim()" [pBind]="ptm('button')">{{ labelOf('suggest') }}</button>
+                            <button type="submit" [class]="cx('button', { primary: true })" [pBind]="ptm('button')">{{ labelOf('suggest') }}</button>
                             <button type="button" [class]="cx('button')" (click)="closeAI()" [pBind]="ptm('button')">{{ labelOf('close') }}</button>
                         }
                         @case ('error') {
@@ -1326,7 +1326,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
         // the editor is often inside the form of the application
         event.stopPropagation();
         if (this.aiStatus() === 'ask') {
-            this.askAI();
+            this.aiPrompt().trim() ? this.askAI() : this.aiInputEl()?.nativeElement.focus();
         }
     }
 

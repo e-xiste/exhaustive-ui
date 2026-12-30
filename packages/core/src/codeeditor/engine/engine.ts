@@ -290,8 +290,8 @@ export class CodeEditorEngine {
         }
         const change = this.minimalChange(current, value);
         const { history } = this.compartments;
-        this.view.dispatch({ effects: history.reconfigure([]), annotations: this.silent.of(true) });
-        this.view.dispatch({ changes: change, effects: history.reconfigure(this.cm.commands.history()), annotations: this.silent.of(true) });
+        this.view.dispatch({ changes: change, effects: history.reconfigure([]), annotations: this.silent.of(true) });
+        this.view.dispatch({ effects: history.reconfigure(this.cm.commands.history()), annotations: this.silent.of(true) });
     }
 
     private minimalChange(current: string, value: string) {
@@ -324,7 +324,7 @@ export class CodeEditorEngine {
         const { state, view, language } = this.cm;
         switch (key) {
             case 'readonly':
-                return state.EditorState.readOnly.of(config.readonly || config.disabled);
+                return config.readonly ? state.EditorState.readOnly.of(true) : [];
             case 'disabled':
                 return [view.EditorView.editable.of(!config.disabled), config.disabled ? state.EditorState.readOnly.of(true) : []];
             case 'wrap':
@@ -591,7 +591,19 @@ export class CodeEditorEngine {
         if (!result || (result.from === context.pos && !context.explicit)) {
             return null;
         }
-        return { from: result.from, to: result.to, options: result.options.map((option) => this.toCompletion(option)), validFor: JSON_TOKEN };
+        // CodeMirror compares the entries with the text up to the end of the result: it stops at the caret, and what follows of the value,
+        // such as a closing quote, is replaced with it
+        const tail = Math.max(0, result.to - context.pos);
+        const { insertCompletionText, pickedCompletion } = this.cm.autocomplete;
+        const options = result.options.map((option): Completion => {
+            const completion = this.toCompletion(option);
+            const text = option.insert ?? option.label;
+            return {
+                ...completion,
+                apply: (view, picked, from, to) => view.dispatch({ ...insertCompletionText(view.state, text, from, Math.min(to + tail, view.state.doc.length)), annotations: pickedCompletion.of(picked) })
+            };
+        });
+        return { from: result.from, options, validFor: JSON_TOKEN };
     };
 
     private toCompletion(option: string | CodeEditorCompletion): Completion {

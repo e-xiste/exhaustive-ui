@@ -2,7 +2,6 @@ import type { CodeEditorDesignTokens, CodeEditorTokenSections } from '@exhaustiv
 
 export const root: CodeEditorTokenSections.Root = {
     background: '{form.field.background}',
-    disabledBackground: '{form.field.disabled.background}',
     filledBackground: '{form.field.filled.background}',
     color: '{text.color}',
     borderColor: '{form.field.border.color}',
@@ -99,6 +98,9 @@ export const statusBar: CodeEditorTokenSections.StatusBar = {
 
 export const colorScheme: CodeEditorTokenSections.ColorScheme = {
     light: {
+        root: {
+            disabledBackground: '{surface.100}'
+        },
         panel: {
             background: '{surface.50}',
             mutedColor: '{surface.600}'
@@ -120,8 +122,8 @@ export const colorScheme: CodeEditorTokenSections.ColorScheme = {
             background: 'color-mix(in srgb, {surface.900}, transparent 96%)'
         },
         selection: {
-            background: 'color-mix(in srgb, {violet.500}, transparent 78%)',
-            matchBackground: 'color-mix(in srgb, {violet.500}, transparent 88%)'
+            background: 'color-mix(in srgb, {violet.500}, transparent 82%)',
+            matchBackground: 'color-mix(in srgb, {violet.500}, transparent 90%)'
         },
         bracket: {
             borderColor: '{surface.500}'
@@ -136,7 +138,7 @@ export const colorScheme: CodeEditorTokenSections.ColorScheme = {
         },
         removed: {
             background: 'color-mix(in srgb, {red.500}, transparent 90%)',
-            color: '{red.700}'
+            color: '{red.900}'
         },
         overlay: {
             selectedBackground: '{surface.200}',
@@ -144,23 +146,26 @@ export const colorScheme: CodeEditorTokenSections.ColorScheme = {
         },
         problem: {
             errorColor: '{red.700}',
-            warningColor: '{amber.700}',
-            infoColor: '{sky.700}'
+            warningColor: '{amber.950}',
+            infoColor: '{sky.900}'
         },
         statusBar: {
             color: '{surface.600}'
         },
         syntax: {
-            keywordColor: '{purple.700}',
-            stringColor: '{pink.700}',
-            numberColor: '{blue.700}',
+            keywordColor: '{purple.800}',
+            stringColor: '{pink.900}',
+            numberColor: '{blue.900}',
             commentColor: '{surface.600}',
-            propertyColor: '{indigo.700}',
-            functionColor: '{sky.700}',
-            typeColor: '{cyan.800}'
+            propertyColor: '{indigo.800}',
+            functionColor: '{sky.900}',
+            typeColor: '{cyan.900}'
         }
     },
     dark: {
+        root: {
+            disabledBackground: '{surface.900}'
+        },
         panel: {
             background: '{surface.900}',
             mutedColor: '{surface.400}'
@@ -173,23 +178,23 @@ export const colorScheme: CodeEditorTokenSections.ColorScheme = {
             placeholderColor: '{surface.400}'
         },
         code: {
-            placeholderColor: '{surface.400}'
+            placeholderColor: 'color-mix(in srgb, {surface.300}, {surface.400})'
         },
         gutter: {
-            color: '{surface.400}'
+            color: 'color-mix(in srgb, {surface.300}, {surface.400})'
         },
         activeLine: {
             background: 'color-mix(in srgb, {surface.0}, transparent 95%)'
         },
         selection: {
-            background: 'color-mix(in srgb, {violet.400}, transparent 65%)',
-            matchBackground: 'color-mix(in srgb, {violet.400}, transparent 80%)'
+            background: 'color-mix(in srgb, {violet.400}, transparent 76%)',
+            matchBackground: 'color-mix(in srgb, {violet.400}, transparent 86%)'
         },
         bracket: {
             borderColor: '{surface.400}'
         },
         search: {
-            matchBackground: '{amber.800}',
+            matchBackground: '{amber.950}',
             matchColor: '{surface.0}'
         },
         added: {
@@ -213,12 +218,12 @@ export const colorScheme: CodeEditorTokenSections.ColorScheme = {
             color: '{surface.400}'
         },
         syntax: {
-            keywordColor: '{purple.300}',
-            stringColor: '{rose.300}',
-            numberColor: '{blue.300}',
-            commentColor: '{surface.400}',
-            propertyColor: '{indigo.300}',
-            functionColor: '{sky.300}',
+            keywordColor: '{purple.200}',
+            stringColor: '{pink.200}',
+            numberColor: '{blue.200}',
+            commentColor: 'color-mix(in srgb, {surface.300}, {surface.400})',
+            propertyColor: '{indigo.200}',
+            functionColor: '{sky.200}',
             typeColor: '{cyan.200}'
         }
     }
