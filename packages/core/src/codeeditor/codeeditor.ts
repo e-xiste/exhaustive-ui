@@ -57,7 +57,7 @@ import { uuid } from '@exhaustive-ui/utils';
 import type { Subscription } from 'rxjs';
 import { CODEEDITOR_DEFAULT_LABELS } from './codeeditor.labels';
 import type { CodeEditorEngine, EngineConfig, EngineHost, SearchOptions, SearchState } from './engine/engine';
-import { CODEMIRROR_PACKAGES, loadCodeMirror } from './engine/modules';
+import { CODEMIRROR_PACKAGES, isMissingPackage, loadCodeMirror } from './engine/modules';
 import { CodeEditorStyle } from './style/codeeditorstyle';
 
 export { CODEEDITOR_DEFAULT_LABELS } from './codeeditor.labels';
@@ -84,6 +84,7 @@ const ICONS = {
     next: 'M6 9l6 6 6-6',
     caseSensitive: 'M3 17L7.5 6 12 17M4.5 13.5h6M21 17v-6.5M21 13.75a3 3.25 0 1 1-6 0a3 3.25 0 1 1 6 0',
     wholeWord: 'M3 15v3h18v-3M5 11.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M10 9v5M14 5v9M14 11.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',
+    close: 'M6 6l12 12M18 6L6 18',
     regexp: 'M15 4v9M11.1 6.25l7.8 4.5M18.9 6.25l-7.8 4.5M5 17.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0',
     error: 'M12 5v8M12 18v.5',
     warning: 'M12 4L3 20h18zM12 10v4',
@@ -107,18 +108,53 @@ type SearchOption = 'caseSensitive' | 'wholeWord' | 'regexp';
 
 const normalizeCode = (value: unknown): string => (value === null || value === undefined ? '' : String(value).replace(/\r\n?/g, '\n'));
 
-/** The code of an answer, without the Markdown fence that models often add, and with the same line break at the end as the original. */
-export function cleanCodeEditorProposal(answer: string, original: string): string {
+const FENCE = /^ {0,3}(`{3,}|~{3,})([^`]*)$/;
+
+/** The code inside the Markdown fence of an answer, or the answer as it is when it has none, or several: they may be part of the code. */
+function withoutFence(answer: string): string {
+    const lines = answer.split('\n');
+    const fences = lines.flatMap((line, index) => (FENCE.test(line) ? [index] : []));
+    if (!fences.length || fences.length > 2) {
+        return answer;
+    }
+    const [open, close] = fences;
+    if (close === undefined) {
+        // an answer cut before its end
+        return lines.slice(0, open).some((line) => line.trim()) ? answer : lines.slice(open + 1).join('\n');
+    }
+    const [, mark] = FENCE.exec(lines[open])!;
+    const [, end, info] = FENCE.exec(lines[close])!;
+    return end.startsWith(mark) && !info.trim() ? lines.slice(open + 1, close).join('\n') : answer;
+}
+
+/**
+ * The code of an answer, with the same line break at the end as the original, and without the Markdown fence that models often add, nor
+ * the sentences around it. The fences are kept in Markdown, and when the original has some.
+ */
+export function cleanCodeEditorProposal(answer: string, original: string, language = 'text'): string {
     let code = normalizeCode(answer);
-    const fence = /^\s*(`{3,}|~{3,})[^\n]*\n([\s\S]*?)(?:\n?\1\s*)?$/.exec(code);
-    if (fence && !original.trimStart().startsWith(fence[1])) {
-        code = fence[2];
+    if (language !== 'markdown' && !original.split('\n').some((line) => FENCE.test(line))) {
+        code = withoutFence(code);
+    }
+    if (!code.trim()) {
+        return '';
     }
     if (original.endsWith('\n')) {
-        return code.endsWith('\n') || !code ? code : `${code}\n`;
+        return code.endsWith('\n') ? code : `${code}\n`;
     }
-    return original ? code.replace(/\n+$/, '') : code;
+    let end = code.length;
+    while (original && code[end - 1] === '\n') {
+        end--;
+    }
+    return code.slice(0, end);
 }
+
+const sameProblems = (a: CodeEditorProblem[], b: CodeEditorProblem[]): boolean =>
+    a.length === b.length &&
+    a.every((problem, index) => {
+        const other = b[index];
+        return problem.from === other.from && problem.to === other.to && problem.line === other.line && problem.column === other.column && problem.severity === other.severity && problem.message === other.message && problem.source === other.source;
+    });
 
 function codeInstructions(language: string, prompt: string, whole: boolean): string {
     return [
@@ -219,44 +255,47 @@ function codeInstructions(language: string, prompt: string, whole: boolean): str
 
         @if (searchOpen()) {
             <div [class]="cx('searchBar')" role="group" [id]="uid + '_search'" [attr.aria-label]="labelOf('find')" (keydown)="onSearchKeydown($event)" [pBind]="ptm('searchBar')">
-                <div [class]="cx('barRow')">
-                    <input
-                        #searchInput
-                        type="text"
-                        [class]="cx('input')"
-                        autocomplete="off"
-                        autocapitalize="off"
-                        spellcheck="false"
-                        [attr.aria-label]="labelOf('find')"
-                        [placeholder]="labelOf('find')"
-                        [value]="search().search"
-                        [attr.aria-invalid]="matches().valid ? null : 'true'"
-                        [attr.aria-describedby]="uid + '_matches'"
-                        (input)="updateSearch({ search: $any($event.target).value })"
-                        [pBind]="ptm('input')"
-                    />
-                    @for (option of searchOptions; track option.name) {
-                        <button
-                            type="button"
-                            [class]="cx('button', { active: search()[option.name], iconOnly: true })"
-                            [attr.aria-label]="labelOf(option.label)"
-                            [attr.title]="labelOf(option.label)"
-                            [attr.aria-pressed]="search()[option.name]"
-                            (click)="toggleSearchOption(option.name)"
-                            [pBind]="ptm('button')"
-                        >
-                            <ng-container *ngTemplateOutlet="icon; context: { $implicit: icons[option.name] }" />
+                <div [class]="cx('barRow', { fixed: true })">
+                    <div [class]="cx('barGroup')">
+                        <input
+                            #searchInput
+                            type="text"
+                            [class]="cx('input')"
+                            autocomplete="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                            [attr.aria-label]="labelOf('find')"
+                            [placeholder]="labelOf('find')"
+                            [value]="search().search"
+                            [attr.aria-invalid]="matches().valid ? null : 'true'"
+                            [attr.aria-describedby]="uid + '_matches'"
+                            (input)="updateSearch({ search: $any($event.target).value })"
+                            [pBind]="ptm('input')"
+                        />
+                        @for (option of searchOptions; track option.name) {
+                            <button
+                                type="button"
+                                [class]="cx('button', { active: search()[option.name], iconOnly: true })"
+                                [attr.aria-label]="labelOf(option.label)"
+                                [attr.title]="labelOf(option.label)"
+                                [attr.aria-pressed]="search()[option.name]"
+                                (click)="toggleSearchOption(option.name)"
+                                [pBind]="ptm('button')"
+                            >
+                                <ng-container *ngTemplateOutlet="icon; context: { $implicit: icons[option.name] }" />
+                            </button>
+                        }
+                        <button type="button" [class]="cx('button', { iconOnly: true })" [attr.aria-label]="labelOf('previousMatch')" [attr.title]="labelOf('previousMatch')" (click)="findMatch(-1)" [pBind]="ptm('button')">
+                            <ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.previous }" />
                         </button>
-                    }
-                    <button type="button" [class]="cx('button', { iconOnly: true })" [attr.aria-label]="labelOf('previousMatch')" [attr.title]="labelOf('previousMatch')" (click)="findMatch(-1)" [pBind]="ptm('button')">
-                        <ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.previous }" />
+                        <button type="button" [class]="cx('button', { iconOnly: true })" [attr.aria-label]="labelOf('nextMatch')" [attr.title]="labelOf('nextMatch')" (click)="findMatch(1)" [pBind]="ptm('button')">
+                            <ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.next }" />
+                        </button>
+                        <span [class]="cx('matchCount')" [id]="uid + '_matches'" role="status" [pBind]="ptm('matchCount')">{{ matchText() }}</span>
+                    </div>
+                    <button type="button" [class]="cx('button', { iconOnly: true })" [attr.aria-label]="labelOf('close')" [attr.title]="labelOf('close')" (click)="closeSearch()" [pBind]="ptm('button')">
+                        <ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.close }" />
                     </button>
-                    <button type="button" [class]="cx('button', { iconOnly: true })" [attr.aria-label]="labelOf('nextMatch')" [attr.title]="labelOf('nextMatch')" (click)="findMatch(1)" [pBind]="ptm('button')">
-                        <ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.next }" />
-                    </button>
-                    <span [class]="cx('matchCount')" [id]="uid + '_matches'" role="status" [pBind]="ptm('matchCount')">{{ matchText() }}</span>
-                    <span [class]="cx('spacer')"></span>
-                    <button type="button" [class]="cx('button')" (click)="closeSearch()" [pBind]="ptm('button')">{{ labelOf('close') }}</button>
                 </div>
                 @if (!locked()) {
                     <div [class]="cx('barRow')">
@@ -357,7 +396,7 @@ function codeInstructions(language: string, prompt: string, whole: boolean): str
                     [placeholder]="placeholder() ?? ''"
                     [readOnly]="readonly()"
                     [disabled]="$disabled()"
-                    [value]="value()"
+                    [value]="code()"
                     spellcheck="false"
                     autocapitalize="off"
                     autocomplete="off"
@@ -388,7 +427,9 @@ function codeInstructions(language: string, prompt: string, whole: boolean): str
         @if (failed()) {
             <div [class]="cx('loadError')" role="status" [pBind]="ptm('loadError')">
                 <span>{{ labelOf('loadError') }}</span>
-                @if (installCommand) {
+                @if (!packageMissing()) {
+                    <button type="button" [class]="cx('button', { outlined: true })" [attr.aria-disabled]="loading() ? 'true' : null" (click)="createEngine()" [pBind]="ptm('button')">{{ labelOf('retry') }}</button>
+                } @else if (installCommand) {
                     <code dir="ltr">{{ installCommand }}</code>
                 }
             </div>
@@ -456,6 +497,7 @@ function codeInstructions(language: string, prompt: string, whole: boolean): str
         '[class]': "cx('root')",
         '[style.height]': 'height() || null',
         '[attr.data-p]': 'dataP()',
+        '(focusin)': 'onHostFocusIn()',
         '(focusout)': 'onHostFocusOut($event)'
     },
     hostDirectives: [Bind]
@@ -701,7 +743,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
      */
     readonly onAIApply = output<CodeEditorAIEvent>();
     /**
-     * Callback to invoke when an AI proposal is discarded.
+     * Callback to invoke when an AI proposal is discarded: by the user, or because the code was changed from outside or became disabled or read-only during the review.
      * @param {CodeEditorAIEvent} event - Custom AI event.
      * @group Emits
      */
@@ -760,6 +802,14 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
 
     readonly failed = signal(false);
 
+    /** Whether the editor failed because a package is not installed: trying again is of no use. */
+    readonly packageMissing = signal(false);
+
+    readonly loading = signal(false);
+
+    /** The value as the editor holds it, also when the application gives null. */
+    readonly code = computed(() => normalizeCode(this.value()));
+
     readonly focused = signal(false);
 
     readonly position = signal({ line: 1, column: 1 });
@@ -774,7 +824,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
 
     readonly searchOpen = signal(false);
 
-    readonly search = signal<SearchOptions>({ search: '', replace: '', caseSensitive: false, wholeWord: false, regexp: false });
+    readonly search = signal<SearchOptions>({ search: '', replace: '', caseSensitive: false, wholeWord: false, regexp: false, escaped: false });
 
     readonly matches = signal<SearchState>({ count: 0, index: 0, valid: true });
 
@@ -833,7 +883,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
 
     readonly locked = computed(() => this.$disabled() || this.readonly() || this.aiLocked());
 
-    readonly toolbarContext = computed<CodeEditorToolbarTemplateContext>(() => ({ $implicit: this.value(), locked: this.locked() }));
+    readonly toolbarContext = computed<CodeEditorToolbarTemplateContext>(() => ({ $implicit: this.code(), locked: this.locked() }));
 
     readonly listedProblems = computed(() => this.problems().slice(0, MAX_LISTED_PROBLEMS));
 
@@ -856,9 +906,9 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
         return this.message(this.tabMoves() || this.escaping() ? 'tabMoves' : 'tabIndents', { tab: names.tab, escape: names.escape });
     });
 
-    readonly plainCode = computed(() => (this.engine() ? '' : this.value() || this.placeholder() || '\u200b') + (this.value().endsWith('\n') ? '\u200b' : ''));
+    readonly plainCode = computed(() => (this.engine() ? '' : this.code() || this.placeholder() || '\u200b') + (this.code().endsWith('\n') ? '\u200b' : ''));
 
-    readonly plainNumbers = computed(() => (this.engine() || !this.lineNumbers() || this.wrap() ? '' : Array.from({ length: this.value().split('\n').length }, (_, index) => index + 1).join('\n')));
+    readonly plainNumbers = computed(() => (this.engine() || !this.lineNumbers() || this.wrap() ? '' : Array.from({ length: this.code().split('\n').length }, (_, index) => index + 1).join('\n')));
 
     readonly $variant = computed(() => this.variant() || this.config.inputVariant());
 
@@ -909,6 +959,22 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
 
     private focusWhenReady = false;
 
+    /** Whether the focus is in the component, or was until the element that had it was removed. */
+    private focusInside = false;
+
+    /** What was typed in the search bar and not searched yet. */
+    private searchPending = false;
+
+    /** The language in use: its name, its SQL schema and its loader. */
+    private loadedLanguage: unknown[] = [];
+
+    private readonly languageRequest = computed(() => {
+        const name = this.languageName();
+        const languages = this.customLanguages();
+        const sqlSchema = this.sqlSchema() ?? null;
+        return { name, languages, sqlSchema, key: [name, name === 'sql' ? sqlSchema : null, languages.find((language) => language.name === name)?.load] };
+    });
+
     private announceTimer: ReturnType<typeof setTimeout> | undefined;
 
     private countTimer: ReturnType<typeof setTimeout> | undefined;
@@ -927,7 +993,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
 
         // a value given by the application
         effect(() => {
-            const value = normalizeCode(this.value());
+            const value = this.code();
             const engine = this.engine();
             untracked(() => {
                 this.writeModelValue(value);
@@ -956,19 +1022,19 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
             untracked(() => this.tabReversed.set(false));
         });
 
-        // the first language is loaded with the editor
-        let loaded: unknown[] = [];
+        // the first language is loaded with the editor, which says which one it was
         effect(() => {
-            const name = this.languageName();
-            const languages = this.customLanguages();
-            const sqlSchema = this.sqlSchema() ?? null;
+            const { name, languages, sqlSchema, key } = this.languageRequest();
             const engine = this.engine();
-            const next = [name, name === 'sql' ? sqlSchema : null, languages.find((language) => language.name === name)?.load];
-            if (engine && next.some((item, index) => item !== loaded[index])) {
-                loaded = next;
-                untracked(() => engine.setLanguage(name, languages, sqlSchema, () => loaded === next));
-            } else if (!engine) {
-                loaded = next;
+            if (engine && key.some((item, index) => item !== this.loadedLanguage[index])) {
+                this.loadedLanguage = key;
+                untracked(() => engine.setLanguage(name, languages, sqlSchema, () => this.loadedLanguage === key));
+            }
+        });
+
+        effect(() => {
+            if (this.readonly() || this.$disabled()) {
+                untracked(() => this.cancelAI());
             }
         });
 
@@ -1066,8 +1132,8 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
         if (!engine) {
             return;
         }
-        this.search.set(engine.openSearch());
         this.searchOpen.set(true);
+        this.search.set(engine.openSearch(this.search()));
         this.countMatches();
         this.focusAfterRender(() => this.searchInputEl(), true);
     }
@@ -1077,6 +1143,8 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
      * @group Method
      */
     closeSearch() {
+        clearTimeout(this.countTimer);
+        this.applySearch();
         this.engine()?.closeSearch();
         this.searchOpen.set(false);
         this.focus();
@@ -1132,7 +1200,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
     async copy(): Promise<void> {
         let text: string;
         try {
-            await writeToClipboard(this.document, this.engine()?.getValue() ?? this.value());
+            await writeToClipboard(this.document, this.engine()?.getValue() ?? this.code());
             text = this.labelOf('copied');
         } catch {
             text = this.labelOf('copyFailed');
@@ -1239,9 +1307,24 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
     }
 
     updateSearch(change: Partial<SearchOptions>) {
-        this.search.update((search) => ({ ...search, ...change }));
-        this.engine()?.setSearch(this.search());
-        this.countMatches();
+        const typed = change.search !== undefined;
+        this.search.update((search) => ({ ...search, ...change, escaped: search.escaped && (!typed || change.search!.includes('\\')) }));
+        this.searchPending = true;
+        // an expression being typed can be very slow to run: only the finished one is
+        typed && this.search().regexp ? this.scheduleCount(250) : this.countMatches();
+    }
+
+    /** Hands the search to the editor, if it was not done yet. */
+    private applySearch() {
+        if (this.searchPending) {
+            this.searchPending = false;
+            this.engine()?.setSearch(this.search());
+        }
+    }
+
+    private scheduleCount(delay = 150) {
+        clearTimeout(this.countTimer);
+        this.countTimer = setTimeout(() => this.countMatches(), delay);
     }
 
     toggleSearchOption(option: SearchOption) {
@@ -1249,11 +1332,13 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
     }
 
     findMatch(direction: 1 | -1) {
+        this.applySearch();
         this.engine()?.find(direction);
         this.countMatches();
     }
 
     replaceMatch() {
+        this.applySearch();
         if (this.engine()?.replaceMatch()) {
             this.say(this.message('replaced', { count: 1 }));
         }
@@ -1261,6 +1346,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
     }
 
     replaceMatches() {
+        this.applySearch();
         const count = this.engine()?.replaceMatches() ?? 0;
         if (count) {
             this.say(this.message('replaced', { count }));
@@ -1287,6 +1373,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
 
     private countMatches() {
         clearTimeout(this.countTimer);
+        this.applySearch();
         const engine = this.engine();
         if (engine) {
             this.matches.set(engine.searchState());
@@ -1300,7 +1387,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
     }
 
     private receiveProblems(problems: CodeEditorProblem[]) {
-        if (!problems.length && !this.problems().length) {
+        if (sameProblems(problems, this.problems())) {
             return;
         }
         this.problems.set(problems);
@@ -1319,6 +1406,9 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
 
     toggleAI() {
         if (this.aiStatus() === 'closed') {
+            if (this.locked()) {
+                return;
+            }
             this.aiStatus.set('ask');
             this.focusAfterRender(() => this.aiInputEl(), true);
         } else {
@@ -1360,6 +1450,8 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
         this.aiStatus.set('loading');
         this.announce(this.labelOf('generating'));
         this.focusAfterRender(() => this.aiButtonEl());
+        // an answer without any text is not the same as an empty one, which deletes the code
+        let answered = false;
         this.request = runAIAssist(adapter, {
             task: 'inline',
             text: original,
@@ -1368,6 +1460,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
         }).subscribe({
             next: (update) => {
                 if (!update.done) {
+                    answered = true;
                     this.aiText.set(update.text);
                     this.aiStatus.set('streaming');
                     return;
@@ -1375,29 +1468,30 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
                 this.request = null;
                 if (engine.getValue() !== code) {
                     // the application wrote another code in the meantime: the answer is about the old one
-                    this.endAI();
+                    this.endAI(this.hasFocus());
+                    this.say(this.labelOf('discarded'));
                     return;
                 }
-                const proposal = cleanCodeEditorProposal(update.text, original);
-                const lines = update.text.trim() ? engine.review(before + proposal + after) : null;
+                const proposal = cleanCodeEditorProposal(update.text, original, language);
+                const lines = answered ? engine.review(before + proposal + after) : null;
                 if (!lines) {
                     this.aiStatus.set('ask');
                     this.say(this.labelOf('noChange'));
-                    this.focusAfterRender(() => this.aiInputEl(), true);
+                    this.keepFocus(() => this.aiInputEl(), true);
                     return;
                 }
                 this.proposal = { prompt, original, proposal };
                 this.aiStatus.set('review');
                 this.status.set('');
                 this.announce(this.message('proposalReady', lines));
-                this.focusAfterRender(() => this.aiButtonEl());
+                this.keepFocus(() => this.aiButtonEl());
             },
             error: (error) => {
                 console.error('The AI adapter of CodeEditor failed.', error);
                 this.request = null;
                 this.aiStatus.set('error');
                 this.announce(this.labelOf('aiError'));
-                this.focusAfterRender(() => this.aiButtonEl());
+                this.keepFocus(() => this.aiButtonEl());
             }
         });
         if (this.aiStatus() !== 'loading' && this.aiStatus() !== 'streaming') {
@@ -1418,6 +1512,10 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
         const { proposal } = this;
         const engine = this.engine();
         if (!proposal || !engine) {
+            return;
+        }
+        if (this.readonly() || this.$disabled()) {
+            this.cancelAI();
             return;
         }
         this.proposal = null;
@@ -1449,11 +1547,32 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
         this.endAI();
     }
 
-    private endAI() {
+    private endAI(focus = true) {
         this.aiStatus.set('closed');
         this.aiPrompt.set('');
         this.aiText.set('');
-        this.focus();
+        if (focus) {
+            this.focus();
+        }
+    }
+
+    /** Ends what the AI is doing without the user: the code can no longer be changed, or was changed from outside. */
+    private cancelAI() {
+        if (this.aiStatus() === 'closed') {
+            return;
+        }
+        const { proposal, request } = this;
+        this.request = null;
+        this.proposal = null;
+        request?.unsubscribe();
+        this.engine()?.discardReview();
+        this.endAI(this.hasFocus());
+        if (proposal) {
+            this.say(this.labelOf('discarded'));
+            this.onAIDiscard.emit(proposal);
+        } else if (request) {
+            this.say(this.labelOf('stopped'));
+        }
     }
 
     /******************** Focus and fallback ********************/
@@ -1478,16 +1597,65 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
     }
 
     onEditorBlur(event: FocusEvent) {
-        if (!this.editorEl().nativeElement.contains(event.relatedTarget as Node | null)) {
+        this.whenLeft(event, this.editorEl().nativeElement, () => {
             this.focused.set(false);
             this.onBlur.emit(event);
-        }
+        });
+    }
+
+    onHostFocusIn() {
+        this.focusInside = true;
     }
 
     /** The field is touched when the focus leaves the component, not when it moves to its toolbar. */
     onHostFocusOut(event: FocusEvent) {
-        if (!(this.el.nativeElement as HTMLElement).contains(event.relatedTarget as Node | null)) {
+        this.whenLeft(event, this.el.nativeElement, () => {
+            this.focusInside = false;
             this.onModelTouched();
+        });
+    }
+
+    /** Calls back when the focus leaves an element, and not when what had it is removed and the focus comes back, as when CodeMirror replaces the plain text. */
+    private whenLeft(event: FocusEvent, container: HTMLElement, left: () => void) {
+        const next = event.relatedTarget as Node | null;
+        if (container.contains(next)) {
+            return;
+        }
+        if (next) {
+            left();
+            return;
+        }
+        // some browsers send the event before they remove the element: whether it was removed is only known afterwards
+        queueMicrotask(() => {
+            if (this.destroyed) {
+                return;
+            }
+            if ((event.target as Node).isConnected) {
+                left();
+                return;
+            }
+            setTimeout(() => {
+                if (!this.destroyed && !container.contains(this.activeElement())) {
+                    left();
+                }
+            });
+        });
+    }
+
+    private activeElement(): Element | null {
+        return ((this.el.nativeElement as HTMLElement).getRootNode() as Document | ShadowRoot).activeElement ?? null;
+    }
+
+    /** Whether the focus is in the component, or nowhere because the element of the component that had it was removed. */
+    private hasFocus(): boolean {
+        const active = this.activeElement();
+        return (this.el.nativeElement as HTMLElement).contains(active) || (this.focusInside && (!active || active === this.document.body));
+    }
+
+    /** Moves the focus once rendered, unless the user has left the component: for what happens without the user asking at that moment. */
+    private keepFocus(target: () => ElementRef<HTMLElement> | undefined, select = false) {
+        if (this.hasFocus()) {
+            this.focusAfterRender(target, select);
         }
     }
 
@@ -1539,48 +1707,70 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
         return Promise.all([import('./engine/engine'), import('./engine/languages'), loadCodeMirror()]);
     }
 
-    private async createEngine() {
-        if (!isPlatformBrowser(this.platformId)) {
+    /** @internal Creates the editor, or tries again after a failure. */
+    async createEngine() {
+        if (!isPlatformBrowser(this.platformId) || this.loading()) {
             return;
         }
+        this.loading.set(true);
         let engine: CodeEditorEngine;
         try {
             const [{ CodeEditorEngine }, { loadLanguage }, modules] = await this.loadEngine();
-            const name = this.languageName();
-            const language = await loadLanguage(name, this.customLanguages(), this.sqlSchema() ?? null);
+            const { name, languages, sqlSchema, key } = this.languageRequest();
+            const language = await loadLanguage(name, languages, sqlSchema);
             if (this.destroyed) {
                 return;
             }
-            engine = new CodeEditorEngine(modules, this.createHost(), {
-                parent: this.editorEl().nativeElement,
-                value: normalizeCode(this.value()),
-                nonce: this.config?.csp?.()?.nonce,
-                unstyled: this.$unstyled(),
-                config: this.engineConfig(),
-                language: name === this.languageName() ? language : []
-            });
+            const build = (extension: Extension) =>
+                new CodeEditorEngine(modules, this.createHost(), {
+                    parent: this.editorEl().nativeElement,
+                    value: this.code(),
+                    nonce: this.config?.csp?.()?.nonce,
+                    unstyled: this.$unstyled(),
+                    config: this.engineConfig(),
+                    language: extension
+                });
+            try {
+                engine = build(language);
+            } catch (error) {
+                // a language that CodeMirror refuses must not take the editor away; anything else fails again
+                engine = build([]);
+                console.error(`CodeEditor could not use the language "${name}".`, error);
+            }
+            // the language may have changed while it was loading: the effect loads the new one
+            this.loadedLanguage = key;
         } catch (error) {
             if (!this.destroyed) {
                 console.error((error as Error)?.message ?? error);
-                this.failed.set(true);
-                this.focusFallback();
+                const again = this.failed();
+                this.loading.set(false);
+                this.packageMissing.set(isMissingPackage(error));
+                this.swapEditor(() => this.failed.set(true));
+                if (again) {
+                    this.announce(this.labelOf('loadError'));
+                }
             }
             return;
         }
         engine.tabChanged = (escaping) => this.escaping.set(escaping);
-        const focus = this.focusWhenReady || this.document.activeElement === this.plainTextEl()?.nativeElement;
-        this.engine.set(engine);
-        this.cd.detectChanges();
-        if (focus) {
-            engine.focus();
-        }
+        this.loading.set(false);
+        this.swapEditor(() => {
+            this.failed.set(false);
+            this.engine.set(engine);
+        });
         this.onReady.emit({ view: engine.view });
     }
 
-    private focusFallback() {
-        if (this.focusWhenReady) {
-            this.focusAfterRender(() => this.textareaEl());
+    /** Replaces what shows the code, and gives the focus to the new element when the old one had it. */
+    private swapEditor(swap: () => void) {
+        const host = this.el.nativeElement as HTMLElement;
+        const inside = host.contains(this.activeElement());
+        swap();
+        this.cd.detectChanges();
+        if (this.focusWhenReady || (inside && !host.contains(this.activeElement()))) {
+            this.focus();
         }
+        this.focusWhenReady = false;
     }
 
     private createHost(): EngineHost {
@@ -1594,12 +1784,11 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
             changed: (value) => {
                 this.status.set('');
                 this.receive(value);
-                if (this.searchOpen()) {
-                    clearTimeout(this.countTimer);
-                    this.countTimer = setTimeout(() => this.countMatches(), 150);
-                }
             },
             moved: (line, column) => {
+                if (untracked(this.searchOpen)) {
+                    this.scheduleCount();
+                }
                 const position = untracked(this.position);
                 if (position.line !== line || position.column !== column) {
                     this.position.set({ line, column });
@@ -1609,14 +1798,22 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
             searchChanged: (open) => {
                 if (open && !this.searchOpen()) {
                     // opened by a key of CodeMirror, such as F3 without a search
-                    queueMicrotask(() => this.openSearch());
+                    queueMicrotask(() => {
+                        if (!this.searchOpen() && this.engine()?.searchIsOpen()) {
+                            this.openSearch();
+                        }
+                    });
                 } else if (!open) {
                     this.searchOpen.set(false);
                 }
             },
-            reviewLost: () => {
-                this.proposal = null;
-                this.aiStatus.set('closed');
+            reviewLost: () => untracked(() => this.cancelAI()),
+            escape: () => {
+                if (!this.aiLocked()) {
+                    return false;
+                }
+                this.aiStatus() === 'review' ? this.discardAI() : this.stopAI();
+                return true;
             },
             announce: (text) => this.announce(text),
             openSearch: () => this.openSearch(),

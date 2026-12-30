@@ -1,5 +1,6 @@
 import type { Extension } from '@codemirror/state';
 import type { CodeEditorLanguage, CodeEditorSqlSchema } from '@exhaustive-ui/core/types/codeeditor';
+import { isUnresolved } from './modules';
 
 const BUILT_IN = ['json', 'sql', 'typescript', 'javascript', 'html', 'css', 'markdown'];
 
@@ -40,7 +41,8 @@ async function loadBuiltIn(name: string, sqlSchema: CodeEditorSqlSchema | null |
         }
     } catch (error) {
         const file = name === 'typescript' ? 'javascript' : name;
-        throw new Error(`CodeEditor could not load the language "${name}". Install its optional peer dependency: npm install @codemirror/lang-${file} (${(error as Error)?.message ?? error})`);
+        const hint = isUnresolved(error) ? ` Install its optional peer dependency: npm install @codemirror/lang-${file}` : '';
+        throw new Error(`CodeEditor could not load the language "${name}".${hint} (${(error as Error)?.message ?? error})`);
     }
     return [];
 }

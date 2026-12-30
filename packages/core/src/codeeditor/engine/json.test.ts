@@ -93,6 +93,23 @@ describe('CodeEditor JSON', () => {
             expect(problems('{"a": 1, "a": 2}')).toEqual(['1:10 warning The property "a" is defined twice']);
         });
 
+        it('should accept valid values nested very deep, and still report a bracket that is missing there', () => {
+            const deep = (levels: number) => '[{"a":'.repeat(levels) + '1' + '}]'.repeat(levels);
+            expect(problems(deep(300))).toEqual([]);
+            expect(problems(deep(5000))).toEqual([]);
+            expect(problems(`[${'['.repeat(600)}${']'.repeat(600)}, 1 2]`)).toEqual([expect.stringContaining('A comma is missing here')]);
+            expect(problems('['.repeat(600) + ']'.repeat(599))[0]).toContain('"[" is not closed');
+            expect(problems('['.repeat(600) + '}' + ']'.repeat(600))).toEqual([expect.stringContaining('not expected here')]);
+        });
+
+        it('should format a text with many empty lines at once', () => {
+            const start = performance.now();
+            expect(formatCodeEditorJson(`{"a":1${'\n'.repeat(200000)}}`)).toBe('{\n  "a": 1\n}');
+            expect(performance.now() - start).toBeLessThan(1000);
+            expect(formatCodeEditorJson('[]\n  ')).toBe('[]\n');
+            expect(formatCodeEditorJson('\n[]')).toBe('[]');
+        });
+
         it('should survive a very deep text', () => {
             expect(() => problems('['.repeat(100000))).not.toThrow();
         });

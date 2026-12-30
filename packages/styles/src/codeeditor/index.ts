@@ -38,10 +38,6 @@ export const style = /*css*/ `
         outline-offset: dt('codeeditor.focus.ring.offset');
     }
 
-    .p-codeeditor-focus .p-codeeditor-editor {
-        box-shadow: inset 0 0 0 1px dt('codeeditor.focus.border.color');
-    }
-
     .p-codeeditor.p-invalid {
         border-color: dt('codeeditor.invalid.border.color');
     }
@@ -223,6 +219,24 @@ export const style = /*css*/ `
         align-items: center;
         gap: dt('codeeditor.toolbar.gap');
         min-height: dt('codeeditor.button.height');
+    }
+
+    .p-codeeditor-bar-row-fixed {
+        flex-wrap: nowrap;
+        align-items: flex-start;
+    }
+
+    .p-codeeditor-bar-group {
+        display: flex;
+        flex: 1 1 0;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: dt('codeeditor.toolbar.gap');
+        min-width: 0;
+    }
+
+    .p-codeeditor-bar-row-fixed > .p-codeeditor-button {
+        flex: none;
     }
 
     .p-codeeditor-match-count,

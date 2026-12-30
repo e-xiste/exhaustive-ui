@@ -53,6 +53,8 @@ export interface EngineHost {
     searchChanged(open: boolean): void;
     /** The review ended without the component asking for it: the code was changed from outside. */
     reviewLost(): void;
+    /** Escape in the code: returns whether it ended a request or a review of the AI. */
+    escape(): boolean;
     announce(text: string): void;
     openSearch(): void;
     format(): void;
@@ -75,6 +77,8 @@ export interface SearchOptions {
     caseSensitive: boolean;
     wholeWord: boolean;
     regexp: boolean;
+    /** Whether \n and \\ stand for a line break and a backslash, as when a selection of several lines is searched. */
+    escaped: boolean;
 }
 
 export interface SearchState {
@@ -390,8 +394,15 @@ export class CodeEditorEngine {
     /** Loads a language and uses it, unless another one was asked for in the meantime. */
     async setLanguage(name: string, languages: readonly CodeEditorLanguage[], sqlSchema: CodeEditorSqlSchema | null, isCurrent: () => boolean): Promise<void> {
         const extension = await loadLanguage(name, languages, sqlSchema);
-        if (!this.destroyed && isCurrent()) {
-            this.view.dispatch({ effects: this.compartments.language.reconfigure(extension) });
+        if (this.destroyed || !isCurrent()) {
+            return;
+        }
+        const use = (language: Extension) => this.view.dispatch({ effects: this.compartments.language.reconfigure(language) });
+        try {
+            use(extension);
+        } catch (error) {
+            console.error(`CodeEditor could not use the language "${name}".`, error);
+            use([]);
         }
     }
 
@@ -403,6 +414,7 @@ export class CodeEditorEngine {
             { key: 'Tab', run: (view) => autocomplete.acceptCompletion(view) || this.indent(view), shift: commands.indentLess },
             { key: 'Ctrl-m', mac: 'Shift-Alt-m', run: () => (this.host.toggleTab(), true) },
             { key: 'Mod-f', run: () => (this.host.openSearch(), true) },
+            { key: 'Escape', run: () => this.host.escape() },
             { key: 'F8', run: () => this.moveToProblem(1), shift: () => this.moveToProblem(-1) },
             { key: 'Shift-Alt-f', run: () => (this.host.format(), true) },
             { key: 'Alt-F10', run: () => this.host.focusToolbar() }
@@ -810,10 +822,23 @@ export class CodeEditorEngine {
 
     /******************** Search ********************/
 
-    openSearch(): SearchOptions {
+    /** Opens the search, with the selected text when it is short. Returns what is searched. */
+    openSearch(previous: SearchOptions): SearchOptions {
+        const { text } = this.selection();
+        let options = previous;
+        if (text && text.length <= 100) {
+            // the field has a single line
+            const escaped = !previous.regexp && text.includes('\n');
+            const escape = previous.regexp ? /[\\^$.*+?()[\]{}|]/g : escaped ? /\\/g : null;
+            options = { ...previous, escaped, search: (escape ? text.replace(escape, '\\$&') : text).replace(/\n/g, '\\n') };
+        }
         this.cm.search.openSearchPanel(this.view);
-        const { search, replace, caseSensitive, wholeWord, regexp } = this.cm.search.getSearchQuery(this.view.state);
-        return { search, replace, caseSensitive, wholeWord, regexp };
+        this.setSearch(options);
+        return options;
+    }
+
+    searchIsOpen(): boolean {
+        return this.cm.search.searchPanelOpen(this.view.state);
     }
 
     closeSearch(): void {
@@ -822,7 +847,10 @@ export class CodeEditorEngine {
 
     setSearch(options: SearchOptions): void {
         // literal: what is typed is searched as it is, without reading \n or \t as line breaks
-        const query = new this.cm.search.SearchQuery({ ...options, literal: !options.regexp });
+        const { search, caseSensitive, wholeWord, regexp } = options;
+        const escaped = options.escaped && !regexp;
+        const replace = escaped ? options.replace.replace(/\\/g, '\\\\') : options.replace;
+        const query = new this.cm.search.SearchQuery({ search, replace, caseSensitive, wholeWord, regexp, literal: !regexp && !escaped });
         this.view.dispatch({ effects: this.cm.search.setSearchQuery.of(query) });
     }
 
@@ -960,6 +988,8 @@ export class CodeEditorEngine {
             }
             index--;
             const lines = after.slice(newLine - 1, newLine - 1 + come);
+            // the empty line that remains when everything is deleted is not an addition
+            const shown = code ? lines : [];
             const start = oldLine <= doc.lines ? doc.line(oldLine).from : doc.length;
             if (first < 0) {
                 first = start;
@@ -984,14 +1014,14 @@ export class CodeEditorEngine {
                 }
                 // after the removed lines, or after the line above; before the first line when there is none
                 const above = oldLine + gone - 1;
-                lines.forEach((_line, i) => {
+                shown.forEach((_line, i) => {
                     const widget = this.addedLine(rendered[newLine - 1 + i]);
-                    decorations.push(cmView.Decoration.widget({ widget, block: true, side: above ? i + 1 : i - lines.length }).range(above ? doc.line(above).to : 0));
+                    decorations.push(cmView.Decoration.widget({ widget, block: true, side: above ? i + 1 : i - shown.length }).range(above ? doc.line(above).to : 0));
                 });
             }
             oldLine += gone;
             newLine += come;
-            added += come;
+            added += shown.length;
             removed += gone;
         }
         return { decorations: cmView.Decoration.set(decorations, true), gutter: cmState.RangeSet.of(removedLines), numbers, changes, added, removed, first: Math.max(0, first) };

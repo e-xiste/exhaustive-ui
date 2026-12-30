@@ -44,7 +44,7 @@ interface JsonIssue {
 
 const MAX_ISSUES = 200;
 
-/** Deeper values are not checked, so that a hostile text cannot exhaust the stack. */
+/** In deeper values only the brackets are checked, so that a hostile text cannot exhaust the stack. */
 const MAX_DEPTH = 500;
 
 const WORD = /[^\s{}[\],:"]+/y;
@@ -148,8 +148,7 @@ class JsonParser {
             return null;
         }
         if (depth > MAX_DEPTH) {
-            this.index = this.tokens.length;
-            return null;
+            return this.skip(token);
         }
         if (token.type === '{') {
             return this.object(token, depth);
@@ -171,6 +170,33 @@ class JsonParser {
             return { type: 'null', from, to, value: null };
         }
         return word === 'true' || word === 'false' ? { type: 'boolean', from, to, value: word === 'true' } : { type: 'number', from, to, value: Number(word) };
+    }
+
+    /** Reads a value without its content, except for the brackets. */
+    private skip(first: Token): JsonNode {
+        const opened: Token[] = [];
+        let to = first.to;
+        do {
+            const token = this.token();
+            const open = opened[opened.length - 1];
+            if (!token) {
+                this.report('jsonUnclosed', open, { 0: open.type });
+                to = this.text.length;
+                break;
+            }
+            this.index++;
+            to = token.to;
+            if (token.type === '{' || token.type === '[') {
+                opened.push(token);
+            } else if (token.type === '}' || token.type === ']') {
+                if (open.type === (token.type === '}' ? '{' : '[')) {
+                    opened.pop();
+                } else {
+                    this.report('jsonUnexpected', token);
+                }
+            }
+        } while (opened.length);
+        return { type: 'unknown', from: first.from, to };
     }
 
     private object(open: Token, depth: number): JsonNode {
@@ -486,7 +512,8 @@ export function formatCodeEditorJson(text: string, tabSize = 2): string | null {
                 parts.push(text.slice(token.from, token.to));
         }
     });
-    return parts.join('') + (/\n\s*$/.test(text) ? '\n' : '');
+    // what follows the last token is only white space
+    return parts.join('') + (text.includes('\n', tokens[tokens.length - 1].to) ? '\n' : '');
 }
 
 interface Frame {

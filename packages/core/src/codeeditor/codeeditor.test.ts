@@ -16,6 +16,7 @@ import Nora from '@exhaustive-ui/themes/nora';
 import { Observable, Subject } from 'rxjs';
 import { userEvent } from 'vitest/browser';
 import { cleanCodeEditorProposal, CodeEditor } from './codeeditor';
+import { isUnresolved } from './engine/modules';
 
 const waitFor = async (predicate: () => unknown, what = 'condition', timeout = 4000) => {
     const start = Date.now();
@@ -76,6 +77,14 @@ class FormFieldHost {
 class TemplateHost {
     readonly editor = viewChild.required(CodeEditor);
     readonly code = signal('abc');
+}
+
+@Component({ standalone: true, imports: [CodeEditor, ReactiveFormsModule], template: `<input id="other" /><p-code-editor [formControl]="control" language="text" [aiAssist]="ai" />` })
+class AIHost {
+    readonly editor = viewChild.required(CodeEditor);
+    control = new FormControl('a');
+    answers = new Subject<string>();
+    ai = () => this.answers;
 }
 
 const JSON_CODE = '{\n  "name": "Hook",\n  "level": 2\n}';
@@ -259,7 +268,7 @@ describe('CodeEditor', () => {
         it('should fall back to a textarea when the packages are missing', async () => {
             const error = vi.spyOn(console, 'error').mockImplementation(() => {});
             const component = await create({ value: 'abc', ariaLabel: 'Script' }, (created) => {
-                created.loadEngine = () => Promise.reject(new Error('npm install @codemirror/state'));
+                created.loadEngine = () => import('./engine/modules').then(({ rejectLoad }) => rejectLoad(new TypeError('Failed to resolve module specifier "@codemirror/state"')));
             });
             const changes: string[] = [];
             component.onChange.subscribe(({ value }) => changes.push(value));
@@ -268,7 +277,8 @@ describe('CodeEditor', () => {
             expect(textarea.getAttribute('aria-label')).toBe('Script');
             expect(text('.p-codeeditor-load-error')).toContain('could not be loaded');
             expect(text('.p-codeeditor-load-error')).toContain('npm install @codemirror/state');
-            expect(error).toHaveBeenCalled();
+            expect(button('Try again')).toBeUndefined();
+            expect(String(error.mock.calls[0][0])).toContain('npm install @codemirror/state');
             expect(Array.from(el().querySelectorAll('[data-item]')).map((control) => control.getAttribute('data-item'))).toEqual(['copy']);
             expect($('.p-codeeditor-status-bar')).toBeNull();
             textarea.value = 'abcd';
@@ -277,6 +287,111 @@ describe('CodeEditor', () => {
             expect(changes).toEqual(['abcd']);
             component.focus();
             expect(document.activeElement).toBe(textarea);
+        });
+    });
+
+    describe('Loading', () => {
+        const colored = () => $('.cm-line span:not(.cm-matchingBracket)');
+
+        const failOnce = (component: CodeEditor) => {
+            const load = component.loadEngine.bind(component);
+            let calls = 0;
+            component.loadEngine = () => (calls++ ? load() : Promise.reject(new TypeError('Failed to fetch dynamically imported module')));
+        };
+
+        it('should try again after a failure, with what was typed meanwhile, and not blame the packages', async () => {
+            const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+            const component = await create({ value: 'abc', language: 'text' }, failOnce);
+            expect(text('.p-codeeditor-load-error')).not.toContain('npm install');
+            expect(String(error.mock.calls[0][0])).not.toContain('npm install');
+            const textarea = $<HTMLTextAreaElement>('textarea');
+            textarea.value = 'abcd';
+            textarea.dispatchEvent(new Event('input'));
+            button('Try again').focus();
+            button('Try again').click();
+            await waitFor(() => component.engine(), 'the editor');
+            await stable();
+            expect(component.failed()).toBe(false);
+            expect($('textarea')).toBeNull();
+            expect(component.engine()!.getValue()).toBe('abcd');
+            expect(document.activeElement).toBe($('.cm-content'));
+        });
+
+        it('should tell a missing package from a network failure', () => {
+            expect(isUnresolved(new TypeError('Failed to resolve module specifier "@codemirror/state"'))).toBe(true);
+            expect(isUnresolved(new Error("Cannot find module '@codemirror/state'"))).toBe(true);
+            expect(isUnresolved(new TypeError('Failed to fetch dynamically imported module: https://a.b/c.js'))).toBe(false);
+            expect(isUnresolved(new TypeError('Importing a module script failed.'))).toBe(false);
+        });
+
+        it('should keep the focus when the editor cannot be loaded', async () => {
+            vi.spyOn(console, 'error').mockImplementation(() => {});
+            let fail!: () => void;
+            const created = TestBed.createComponent(CodeEditor);
+            fixture = created;
+            document.body.appendChild(created.nativeElement);
+            created.componentInstance.loadEngine = () => new Promise((_resolve, reject) => (fail = () => reject(new Error('down'))));
+            await stable();
+            $('.p-codeeditor-plain').focus();
+            fail();
+            await waitFor(() => created.componentInstance.failed(), 'the failure');
+            expect(document.activeElement).toBe($('textarea'));
+        });
+
+        it('should show plain text when CodeMirror refuses a language, at first or later', async () => {
+            const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+            const languages = [{ name: 'bad', load: async () => ({ foreign: true }) }, 'json'];
+            const component = await create({ value: '{"a": 1}', language: 'bad', languages });
+            expect(component.failed()).toBe(false);
+            expect(component.engine()!.getValue()).toBe('{"a": 1}');
+            expect(String(error.mock.calls[0][0])).toContain('"bad"');
+            fixture.componentRef.setInput('language', 'json');
+            await waitFor(() => colored(), 'the colors');
+            error.mockClear();
+            fixture.componentRef.setInput('language', 'bad');
+            await waitFor(() => error.mock.calls.length, 'the error');
+            await waitFor(() => !colored(), 'plain text');
+        });
+
+        it('should use the language chosen while another one was loading', async () => {
+            let release!: (extension: []) => void;
+            const slow = { name: 'slow', load: () => new Promise<[]>((resolve) => (release = resolve)) };
+            const created = TestBed.createComponent(CodeEditor);
+            fixture = created;
+            document.body.appendChild(created.nativeElement);
+            Object.entries({ value: '{"a": 1}', language: 'slow', languages: [slow, 'json'] }).forEach(([name, value]) => created.componentRef.setInput(name, value));
+            await waitFor(() => release, 'the first language');
+            created.componentRef.setInput('language', 'json');
+            await stable();
+            release([]);
+            await waitFor(() => colored(), 'the colors');
+        });
+
+        it('should use the SQL schema received while SQL was loading', async () => {
+            const created = TestBed.createComponent(CodeEditor);
+            fixture = created;
+            document.body.appendChild(created.nativeElement);
+            created.componentRef.setInput('language', 'sql');
+            const component = created.componentInstance;
+            const load = component.loadEngine.bind(component);
+            let calls = 0;
+            component.loadEngine = async () => {
+                const [engine, languages, modules] = await load();
+                const loadLanguage: typeof languages.loadLanguage = async (...parameters) => {
+                    const extension = await languages.loadLanguage(...parameters);
+                    if (!calls++) {
+                        created.componentRef.setInput('sqlSchema', { orders: ['id'] });
+                        await stable();
+                    }
+                    return extension;
+                };
+                return [engine, { ...languages, loadLanguage }, modules];
+            };
+            await waitFor(() => component.engine(), 'the editor');
+            await stable();
+            await new Promise((resolve) => setTimeout(resolve, 100));
+            await type(component, 'ord');
+            await waitFor(() => Array.from(document.querySelectorAll('.cm-tooltip-autocomplete li')).some((option) => option.textContent!.includes('orders')), 'the table');
         });
     });
 
@@ -321,7 +436,53 @@ describe('CodeEditor', () => {
             item('copy').focus();
             expect(control.touched).toBe(false);
             item('copy').blur();
+            await Promise.resolve();
             expect(control.touched).toBe(true);
+        });
+
+        it('should not be touched when what had the focus is removed', async () => {
+            const host = await createHost(AIHost);
+            let blurs = 0;
+            host.editor().onBlur.subscribe(() => blurs++);
+            const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
+            item('ai').click();
+            await stable();
+            await userEvent.keyboard('Do{Enter}');
+            await stable();
+            await settle();
+            expect(document.activeElement).toBe(button('Stop'));
+            expect(host.control.touched).toBe(false);
+            $('#other').focus();
+            expect(host.control.touched).toBe(true);
+            expect(blurs).toBe(0);
+        });
+
+        it('should not be touched when CodeMirror replaces the plain text', async () => {
+            const created = TestBed.createComponent(AIHost);
+            fixture = created;
+            document.body.appendChild(created.nativeElement);
+            created.detectChanges();
+            const editor = created.componentInstance.editor();
+            let blurs = 0;
+            editor.onBlur.subscribe(() => blurs++);
+            $('.p-codeeditor-plain').focus();
+            await waitFor(() => editor.engine(), 'the editor');
+            await new Promise((resolve) => setTimeout(resolve, 30));
+            expect(document.activeElement).toBe($('.cm-content'));
+            expect(created.componentInstance.control.touched).toBe(false);
+            expect(editor.focused()).toBe(true);
+            expect(blurs).toBe(0);
+        });
+
+        it('should show nothing for a null value, before and after CodeMirror is loaded', async () => {
+            const created = TestBed.createComponent(CodeEditor);
+            fixture = created;
+            document.body.appendChild(created.nativeElement);
+            created.componentRef.setInput('value', null);
+            created.detectChanges();
+            expect($('.p-codeeditor-plain-gutter').textContent).toBe('1');
+            await waitFor(() => created.componentInstance.engine(), 'the editor');
+            expect(created.componentInstance.engine()!.getValue()).toBe('');
         });
 
         it('should work with Signal Forms', async () => {
@@ -645,6 +806,21 @@ describe('CodeEditor', () => {
             expect(component.problems().map(({ message }) => message)).toEqual(['New']);
         });
 
+        it('should not tell the same problems twice', async () => {
+            const component = await create({ language: 'text', value: 'a\nb', diagnostics: [{ line: 1, message: 'm' }] });
+            await new Promise((resolve) => setTimeout(resolve, 30));
+            const told: unknown[] = [];
+            component.onDiagnosticsChange.subscribe((problems) => told.push(problems));
+            view(component).dispatch({ changes: { from: 3, insert: 'x' } });
+            fixture.componentRef.setInput('diagnostics', [{ line: 1, message: 'm' }]);
+            await stable();
+            await new Promise((resolve) => setTimeout(resolve, 60));
+            expect(told).toEqual([]);
+            fixture.componentRef.setInput('diagnostics', [{ line: 1, message: 'm', severity: 'warning' }]);
+            await stable();
+            expect(told.length).toBe(1);
+        });
+
         it('should survive a validator that throws', async () => {
             const error = vi.spyOn(console, 'error').mockImplementation(() => {});
             const component = await create({
@@ -751,8 +927,87 @@ describe('CodeEditor', () => {
             component.toggleSearchOption('regexp');
             expect(component.matches().count).toBe(2);
             component.updateSearch({ search: '(' });
+            await waitFor(() => text('.p-codeeditor-match-count') === 'Invalid expression', 'the message');
+        });
+
+        it('should find a selection with line breaks, tabs and backslashes', async () => {
+            for (const selected of ['foo\nbar', 'a\tb', 'C:\\new', 'x\\\ny']) {
+                const component = await create({ language: 'text', value: `${selected} ${selected}` });
+                view(component).dispatch({ selection: { anchor: 0, head: selected.length } });
+                component.openSearch();
+                await stable();
+                expect(component.matches(), selected).toEqual({ count: 2, index: 1, valid: true });
+                component.updateSearch({ replace: '\\new' });
+                component.replaceMatches();
+                expect(component.value()).toBe('\\new \\new');
+                component.undo();
+                component.toggleSearchOption('regexp');
+                view(component).dispatch({ selection: { anchor: 0, head: selected.length } });
+                component.openSearch();
+                expect(component.matches().count, `${selected} as an expression`).toBe(2);
+                // typed as it is, without line breaks
+                component.toggleSearchOption('regexp');
+                component.updateSearch({ search: 'C:' });
+                component.updateSearch({ search: 'C:\\new' });
+                expect(component.matches().count).toBe(selected === 'C:\\new' ? 2 : 0);
+                fixture.destroy();
+                fixture.nativeElement.remove();
+            }
+        });
+
+        it('should stay closed when it is opened and closed at once', async () => {
+            const component = await create({ language: 'text', value: 'x' });
+            component.openSearch();
+            component.closeSearch();
             await stable();
-            expect(text('.p-codeeditor-match-count')).toBe('Invalid expression');
+            await new Promise((resolve) => setTimeout(resolve, 20));
+            expect(component.searchOpen()).toBe(false);
+        });
+
+        it('should take the new selection when it is already open, and count again after a change from outside', async () => {
+            const component = await create({ language: 'text', value: 'one two one two two' });
+            view(component).dispatch({ selection: { anchor: 0, head: 3 } });
+            await openSearch(component);
+            expect(component.matches().count).toBe(2);
+            view(component).dispatch({ selection: { anchor: 4, head: 7 } });
+            await openSearch(component);
+            expect($<HTMLInputElement>('.p-codeeditor-search input').value).toBe('two');
+            expect(component.matches().count).toBe(3);
+            component.writeValue('two');
+            await waitFor(() => component.matches().count === 1, 'the count');
+        });
+
+        it('should not run an expression while it is typed, but before it moves', async () => {
+            const component = await create({ language: 'text', value: 'aab' });
+            component.openSearch();
+            component.toggleSearchOption('regexp');
+            const count = vi.spyOn(component.engine()!, 'searchState');
+            const set = vi.spyOn(component.engine()!, 'setSearch');
+            for (const search of ['(', '(a', '(a+', '(a+)']) {
+                component.updateSearch({ search });
+            }
+            expect(count).not.toHaveBeenCalled();
+            expect(set).not.toHaveBeenCalled();
+            component.findMatch(1);
+            expect(set).toHaveBeenCalledTimes(1);
+            expect(component.getSelection().text).toBe('aa');
+            component.updateSearch({ search: 'b' });
+            await waitFor(() => component.matches().count === 1 && set.mock.calls.length === 2, 'the count');
+        });
+
+        it('should close with an icon button at the end of the first row', async () => {
+            const component = await create({ language: 'text', value: 'x' });
+            (fixture.nativeElement as HTMLElement).style.width = '530px';
+            component.openSearch();
+            await stable();
+            const close = button('Close');
+            expect(close.textContent!.trim()).toBe('');
+            expect(close.title).toBe('Close');
+            const field = $('.p-codeeditor-search input').getBoundingClientRect();
+            expect(Math.abs(close.getBoundingClientRect().top - field.top)).toBeLessThan(2);
+            close.click();
+            await stable();
+            expect(component.searchOpen()).toBe(false);
         });
 
         it('should replace one match, then all', async () => {
@@ -986,6 +1241,167 @@ describe('CodeEditor', () => {
             expect(cleanCodeEditorProposal('a\n', 'b')).toBe('a');
             expect(cleanCodeEditorProposal('a', 'b\n')).toBe('a\n');
             expect(cleanCodeEditorProposal('```js\na\n```', '```js\nb\n```')).toBe('```js\na\n```');
+        });
+
+        it('should drop a single fence and the sentences around it, and no other fence', () => {
+            expect(cleanCodeEditorProposal('Here it is:\n\n```js\n  a\n\n  b\n```\nI renamed it.', 'c', 'javascript')).toBe('  a\n\n  b');
+            const two = '```sh\nnpm i\n```\nthen\n```sh\nnpm t\n```';
+            expect(cleanCodeEditorProposal(two, 'npm i')).toBe(two);
+            expect(cleanCodeEditorProposal('```sh\nnpm i\n```', 'npm i', 'markdown')).toBe('```sh\nnpm i\n```');
+            expect(cleanCodeEditorProposal('```\n```', 'a\n')).toBe('');
+        });
+
+        it('should clean a long answer at once', () => {
+            const start = performance.now();
+            cleanCodeEditorProposal(`a${'\n'.repeat(200000)}b`, 'x');
+            expect(performance.now() - start).toBeLessThan(1000);
+        });
+
+        it('should keep the fences of a Markdown proposal', async () => {
+            const component = await create({ language: 'md', value: 'npm i', aiAssist: async () => '```sh\nnpm i\n```' });
+            await ask();
+            await waitFor(() => component.aiStatus() === 'review', 'the proposal');
+            component.applyAI();
+            expect(component.value()).toBe('```sh\nnpm i\n```');
+        });
+
+        it('should not write a proposal in a control disabled or made read-only during the review', async () => {
+            const host = await createHost(AIHost);
+            const discarded: unknown[] = [];
+            host.editor().onAIDiscard.subscribe((event) => discarded.push(event));
+            await ask();
+            host.answers.next('b');
+            host.answers.complete();
+            await waitFor(() => host.editor().aiStatus() === 'review', 'the proposal');
+            await stable();
+            host.control.disable();
+            // before the page is updated
+            host.editor().applyAI();
+            await stable();
+            expect(host.control.value).toBe('a');
+            expect(host.editor().aiStatus()).toBe('closed');
+            expect($('ins')).toBeNull();
+            expect(discarded.length).toBe(1);
+
+            fixture.destroy();
+            fixture.nativeElement.remove();
+            const component = await create({ language: 'text', value: 'a', aiAssist: async () => 'b' });
+            await ask();
+            await waitFor(() => component.aiStatus() === 'review', 'the proposal');
+            fixture.componentRef.setInput('readonly', true);
+            await stable();
+            expect($('.p-codeeditor-ai')).toBeNull();
+            expect($('ins')).toBeNull();
+            expect(component.value()).toBe('a');
+        });
+
+        it('should cancel the request and close the bar when the control is disabled', async () => {
+            const host = await createHost(AIHost);
+            await ask();
+            expect(host.answers.observed).toBe(true);
+            host.control.disable();
+            await stable();
+            expect(host.answers.observed).toBe(false);
+            expect($('.p-codeeditor-ai')).toBeNull();
+            host.control.enable();
+            await stable();
+            item('ai').click();
+            await stable();
+            host.control.disable();
+            await stable();
+            expect($('.p-codeeditor-ai')).toBeNull();
+        });
+
+        it('should leave the focus where the user moved it when the answer comes', async () => {
+            vi.spyOn(console, 'error').mockImplementation(() => {});
+            const host = await createHost(AIHost);
+            const other = $('#other');
+            const settle = async () => {
+                await stable();
+                await new Promise((resolve) => setTimeout(resolve, 60));
+            };
+            await ask();
+            other.focus();
+            host.answers.next('b');
+            host.answers.complete();
+            await waitFor(() => host.editor().aiStatus() === 'review', 'the proposal');
+            await settle();
+            expect(document.activeElement).toBe(other);
+            expect(host.editor().announcement()).toContain('Suggested change ready');
+            await userEvent.keyboard(' ');
+            expect(host.control.value).toBe('a');
+            host.editor().discardAI();
+            await stable();
+
+            host.answers = new Subject();
+            await ask();
+            other.focus();
+            host.answers.error(new Error('down'));
+            await settle();
+            expect(host.editor().aiStatus()).toBe('error');
+            expect(document.activeElement).toBe(other);
+            host.editor().closeAI();
+            await stable();
+
+            host.answers = new Subject();
+            await ask();
+            other.focus();
+            host.control.setValue('c');
+            host.answers.complete();
+            await settle();
+            expect(host.editor().aiStatus()).toBe('closed');
+            expect(host.editor().announcement()).toBe('Suggestion discarded');
+            expect(document.activeElement).toBe(other);
+        });
+
+        it('should tell that a review ended by another value, and give the focus back to the code', async () => {
+            const component = await create({ language: 'text', value: 'a', aiAssist: async () => 'b' });
+            const discarded: unknown[] = [];
+            component.onAIDiscard.subscribe((event) => discarded.push(event));
+            await ask();
+            await waitFor(() => component.aiStatus() === 'review', 'the proposal');
+            await stable();
+            component.writeValue('c');
+            await stable();
+            await waitFor(() => component.announcement() === 'Suggestion discarded', 'the announcement');
+            expect(document.activeElement).toBe($('.cm-content'));
+            expect(discarded).toEqual([{ prompt: 'Rename', original: 'a', proposal: 'b' }]);
+            expect(component.aiPrompt()).toBe('');
+        });
+
+        it('should review an empty answer as a deletion, and not the lack of an answer', async () => {
+            let answer: string | null = '';
+            const component = await create({ language: 'text', value: 'a\nb', aiAssist: async () => answer as string });
+            await ask('Delete all');
+            await waitFor(() => component.aiStatus() === 'review', 'the proposal');
+            await stable();
+            await waitFor(() => component.announcement().includes('Lines added: 0, lines removed: 2'), 'the announcement');
+            expect($('ins')).toBeNull();
+            button('Apply').click();
+            await stable();
+            expect(component.value()).toBe('');
+            component.undo();
+            expect(component.value()).toBe('a\nb');
+            answer = null;
+            await ask('Delete all');
+            await waitFor(() => component.status() === 'No change suggested', 'the status');
+            expect(component.aiStatus()).toBe('ask');
+        });
+
+        it('should discard with Escape in the code, and keep it from the dialog around the editor', async () => {
+            let outside = 0;
+            const component = await create({ language: 'text', value: 'one two', aiAssist: async () => 'x' });
+            el().addEventListener('keydown', (event) => event.key === 'Escape' && outside++);
+            view(component).dispatch({ selection: { anchor: 0, head: 3 } });
+            await ask();
+            await waitFor(() => component.aiStatus() === 'review', 'the proposal');
+            await stable();
+            component.focus();
+            await userEvent.keyboard('{Escape}');
+            await stable();
+            expect(component.aiStatus()).toBe('closed');
+            expect(component.value()).toBe('one two');
+            expect(outside).toBe(0);
         });
     });
 

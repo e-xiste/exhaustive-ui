@@ -20,7 +20,23 @@ const missing = (error: unknown): never => {
     throw error;
 };
 
-/** Loads CodeMirror. Rejects when a package is not installed, and says what to install. */
+/** Whether an import failed because its package is not installed, in the words of the browsers and the bundlers, and not because of the network. */
+export const isUnresolved = (error: unknown): boolean => /specifier|resolve|cannot find (?:module|package)/i.test(String((error as Error)?.message ?? error));
+
+class MissingPackageError extends Error {}
+
+export const isMissingPackage = (error: unknown): boolean => error instanceof MissingPackageError;
+
+/** Throws what stopped the loading, with what to install when a package is missing. */
+export function rejectLoad(error: unknown): never {
+    const reason = (error as Error)?.message ?? error;
+    if (isUnresolved(error)) {
+        throw new MissingPackageError(`CodeEditor could not load CodeMirror. Install its optional peer dependencies, all MIT licensed: npm install ${CODEMIRROR_PACKAGES.join(' ')} (${reason})`);
+    }
+    throw new Error(`CodeEditor could not load CodeMirror (${reason})`);
+}
+
+/** Loads CodeMirror. Rejects with the reason, and says what to install when a package is missing. */
 export async function loadCodeMirror(): Promise<CodeMirrorModules> {
     try {
         const [state, view, language, commands, autocomplete, lint, search, highlight] = await Promise.all([
@@ -35,6 +51,6 @@ export async function loadCodeMirror(): Promise<CodeMirrorModules> {
         ]);
         return { state, view, language, commands, autocomplete, lint, search, highlight };
     } catch (error) {
-        throw new Error(`CodeEditor could not load CodeMirror. Install its optional peer dependencies, all MIT licensed: npm install ${CODEMIRROR_PACKAGES.join(' ')} (${(error as Error)?.message ?? error})`);
+        return rejectLoad(error);
     }
 }
