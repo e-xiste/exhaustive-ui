@@ -420,7 +420,9 @@ function codeInstructions(language: string, prompt: string, whole: boolean): str
             </div>
         }
 
-        @if (showStatusBar()) {
+        @if (failed()) {
+            <!-- no caret, problem or Tab key to tell about -->
+        } @else if (showStatusBar()) {
             <div [class]="cx('statusBar')" [pBind]="ptm('statusBar')">
                 <span [class]="cx('position')" [pBind]="ptm('position')">{{ message('position', position()) }}</span>
                 @if (problems().length) {
@@ -1170,7 +1172,8 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
     /******************** Toolbar ********************/
 
     hasItem(item: CodeEditorToolbarItem): boolean {
-        return (this.toolbar() ?? CODEEDITOR_DEFAULT_TOOLBAR).includes(item);
+        // the textarea that replaces an editor that cannot be loaded has no more than its text
+        return (!this.failed() || item === 'copy') && (this.toolbar() ?? CODEEDITOR_DEFAULT_TOOLBAR).includes(item);
     }
 
     /** The controls of the toolbar are one stop of the Tab key: the last one used, or the first one. */

@@ -2,11 +2,34 @@ import type { Extension } from '@codemirror/state';
 import { dt } from '@exhaustive-ui/styled';
 import type { CodeMirrorModules } from './modules';
 
+/** One theme and one highlighter for all the editors: CodeMirror adds the rules of each one to the page and never removes them. */
+const themes = new WeakMap<object, Extension>();
+
+const highlighters = new WeakMap<object, ReturnType<typeof createHighlighter>>();
+
+/** Theme of the parts drawn by CodeMirror. */
+export function editorTheme({ view }: CodeMirrorModules): Extension {
+    let theme = themes.get(view.EditorView);
+    if (!theme) {
+        themes.set(view.EditorView, (theme = createTheme(view)));
+    }
+    return theme;
+}
+
+/** Colours of the code. */
+export function editorHighlighter(cm: CodeMirrorModules) {
+    let highlighter = highlighters.get(cm.language.HighlightStyle);
+    if (!highlighter) {
+        highlighters.set(cm.language.HighlightStyle, (highlighter = createHighlighter(cm)));
+    }
+    return highlighter;
+}
+
 /**
  * Look of the parts drawn by CodeMirror, from the design tokens. It is a CodeMirror theme rather than a rule of the style sheet of the
  * component because CodeMirror adds its own rules to the page out of any cascade layer: they would win over a style sheet in a layer.
  */
-export function editorTheme({ view }: CodeMirrorModules): Extension {
+function createTheme(view: CodeMirrorModules['view']): Extension {
     const squiggle = (color: string) => ({ backgroundImage: 'none', paddingBottom: '0', textDecoration: `underline wavy ${color}`, textDecorationSkipInk: 'none', textUnderlineOffset: '3px' });
     const mask = (path: string, color: string) => {
         const url = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='${path}'/></svg>`)}")`;
@@ -102,7 +125,7 @@ export function editorTheme({ view }: CodeMirrorModules): Extension {
 }
 
 /** Colours of the code, from the design tokens. */
-export function editorHighlighter({ language, highlight }: CodeMirrorModules) {
+function createHighlighter({ language, highlight }: CodeMirrorModules) {
     const { tags: t } = highlight;
     const color = (name: string) => dt(`codeeditor.syntax.${name}.color`);
     return language.HighlightStyle.define([

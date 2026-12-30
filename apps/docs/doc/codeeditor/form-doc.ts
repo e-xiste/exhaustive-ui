@@ -27,7 +27,7 @@ function json(control: AbstractControl<string>): ValidationErrors | null {
         <p-toast />
         <div class="card">
             <form [formGroup]="form" (ngSubmit)="save()" class="flex flex-col gap-4">
-                <p-form-field label="Default filters" hint="A JSON object, applied when the page opens." [messages]="{ required: 'The filters are required.', json: 'Fix the errors of the JSON first.' }" class="w-full">
+                <p-form-field label="Default filters" hint="A JSON object, applied when the page opens." [errorMessages]="{ required: 'The filters are required.', json: 'Fix the errors of the JSON first.' }" class="w-full">
                     <p-code-editor formControlName="filters" [toolbar]="['format', 'copy']" />
                 </p-form-field>
                 <button pButton type="submit" severity="secondary" class="self-start"><span pButtonLabel>Save</span></button>

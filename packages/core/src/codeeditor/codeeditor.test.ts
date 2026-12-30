@@ -269,6 +269,8 @@ describe('CodeEditor', () => {
             expect(text('.p-codeeditor-load-error')).toContain('could not be loaded');
             expect(text('.p-codeeditor-load-error')).toContain('npm install @codemirror/state');
             expect(error).toHaveBeenCalled();
+            expect(Array.from(el().querySelectorAll('[data-item]')).map((control) => control.getAttribute('data-item'))).toEqual(['copy']);
+            expect($('.p-codeeditor-status-bar')).toBeNull();
             textarea.value = 'abcd';
             textarea.dispatchEvent(new Event('input'));
             expect(component.value()).toBe('abcd');
@@ -980,6 +982,16 @@ describe('CodeEditor', () => {
             created.destroy();
             await new Promise((resolve) => setTimeout(resolve, 200));
             expect(created.componentInstance.engine()).toBeNull();
+        });
+
+        it('should add its styles to the page once for all the editors', async () => {
+            const rules = () => Array.from(document.styleSheets).reduce((count, sheet) => count + sheet.cssRules.length, 0) + document.adoptedStyleSheets.reduce((count, sheet) => count + sheet.cssRules.length, 0);
+            await create();
+            const before = rules();
+            fixture.destroy();
+            fixture.nativeElement.remove();
+            await create();
+            expect(rules()).toBe(before);
         });
 
         it('should remove the view and cancel the checks', async () => {

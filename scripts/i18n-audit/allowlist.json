@@ -1,126 +1,29 @@
 [
-    {
-        "file": "packages/core/src/barcode/barcode.ts",
-        "text": "nothing to export.",
-        "reason": "Message of an Error thrown to the developer by toDataURL(), not shown in the page."
-    },
-    {
-        "file": "packages/core/src/barcode/barcodeencode.ts",
-        "reason": "Names of the symbologies (Code 128, Code 39) and messages of BarcodeEncodeError for the developer; the component shows the reason through its labels."
-    },
-    {
-        "file": "packages/core/src/datepicker/datepicker.ts",
-        "text": "DD, d MM yy",
-        "reason": "Date format pattern, its names come from the translation."
-    },
-    {
-        "file": "packages/core/src/daterangepicker/daterangepicker.ts",
-        "text": "DD, d MM yy",
-        "reason": "Date format pattern, its names come from the translation."
-    },
-    {
-        "file": "packages/core/src/formrenderer/formrenderer.utils.ts",
-        "reason": "Problems of formSchemaValidate(), documented as English messages for the developer who writes the schema."
-    },
-    {
-        "file": "packages/core/src/inlineaiassist/inlineaiassist.ts",
-        "reason": "Instructions of the prompt sent to the model, which is told to keep the language of the text; never shown."
-    },
-    {
-        "file": "packages/core/src/smartpastebutton/smartpaste.utils.ts",
-        "reason": "Instructions of the prompt sent to the model; never shown."
-    },
-    {
-        "file": "packages/core/src/smarttextarea/smarttextarea.ts",
-        "reason": "Instructions of the prompt sent to the model; never shown."
-    },
-    {
-        "file": "packages/core/src/markdown/markdown.parser.ts",
-        "text": " rel=\"noopener noreferrer\"",
-        "reason": "HTML attribute written in the rendered markup."
-    },
-    {
-        "file": "packages/core/src/phoneinput/phoneinput.metadata.ts",
-        "reason": "Country metadata (calling codes, English names used as a last fallback behind Intl.DisplayNames, number formats)."
-    },
-    {
-        "file": "packages/core/src/signaturepad/signaturepad.ts",
-        "text": "Control+Y Control+Shift+Z",
-        "reason": "Value of aria-keyshortcuts, whose key names are defined in English by ARIA."
-    },
-    {
-        "file": "packages/core/src/stampdesigner/stampdesigner.ts",
-        "reason": "Date format patterns offered by StampDesigner."
-    },
-    {
-        "file": "packages/core/src/stampdesigner/stamprender.ts",
-        "reason": "Fallback font names behind the fontSans... labels, and sample content of the Company template, which the user edits."
-    },
-    {
-        "file": "packages/core/src/basecomponent/basecomponent.ts",
-        "text": "UnknownComponent",
-        "reason": "Internal component name for the pass-through hooks."
-    },
-    {
-        "file": "packages/core/src/xlsx/xlsx.ts",
-        "text": "m/d/yyyy h:mm",
-        "reason": "Excel number format code, localized by Excel."
-    },
-    {
-        "file": "packages/core/src/xlsx/xlsx-read.ts",
-        "reason": "Built-in Excel number format codes of the specification, read from files and never shown."
-    },
-    {
-        "file": "packages/core/src/spreadsheet/formula/parser.ts",
-        "reason": "Messages of FormulaSyntaxError for the developer; the cell shows the #ERROR! code and the translated errors.error label."
-    },
-    {
-        "file": "packages/core/src/spreadsheet/spreadsheet.ts",
-        "text": "fx",
-        "reason": "Universal function symbol of the formula bar, hidden from assistive technologies; the input is labelled by the formulaBar label."
-    },
-    {
-        "file": "packages/core/src/spreadsheet/spreadsheet.ts",
-        "text": "m/d/yyyy h:mm",
-        "reason": "Excel number format code written in exported files, localized by Excel."
-    },
-    {
-        "file": "packages/core/src/codeeditor/codeeditor.ts",
-        "text": "It is a part of a longer code: the context gives what comes before and after it.",
-        "reason": "Instructions sent to the model, never shown."
-    },
-    {
-        "file": "packages/core/src/codeeditor/codeeditor.ts",
-        "text": "Answer with the new code only, in full, in place of the given one: no explanation, no Markdown code fence.",
-        "reason": "Instructions sent to the model, never shown."
-    },
-    {
-        "file": "packages/core/src/codeeditor/codeeditor.ts",
-        "text": "Keep the indentation, and leave what does not have to change as it is.",
-        "reason": "Instructions sent to the model, never shown."
-    },
-    {
-        "file": "packages/core/src/codeeditor/engine/engine.ts",
-        "text": "Fold line",
-        "reason": "Key of a CodeMirror phrase, replaced by a label."
-    },
-    {
-        "file": "packages/core/src/codeeditor/engine/engine.ts",
-        "text": "Unfold line",
-        "reason": "Key of a CodeMirror phrase, replaced by a label."
-    },
-    {
-        "file": "packages/core/src/codeeditor/engine/engine.ts",
-        "text": "Selection deleted",
-        "reason": "Key of a CodeMirror phrase, replaced by a label."
-    },
-    {
-        "file": "packages/core/src/codeeditor/engine/engine.ts",
-        "text": "Control character",
-        "reason": "Key of a CodeMirror phrase, replaced by a label."
-    },
-    {
-        "file": "packages/core/src/codeeditor/engine/theme.ts",
-        "reason": "CSS of the CodeMirror theme: selectors and values, no text."
-    }
+    { "file": "packages/core/src/barcode/barcode.ts", "text": "nothing to export.", "reason": "Message of an Error thrown to the developer by toDataURL(), not shown in the page." },
+    { "file": "packages/core/src/barcode/barcodeencode.ts", "reason": "Names of the symbologies (Code 128, Code 39) and messages of BarcodeEncodeError for the developer; the component shows the reason through its labels." },
+    { "file": "packages/core/src/datepicker/datepicker.ts", "text": "DD, d MM yy", "reason": "Date format pattern, its names come from the translation." },
+    { "file": "packages/core/src/daterangepicker/daterangepicker.ts", "text": "DD, d MM yy", "reason": "Date format pattern, its names come from the translation." },
+    { "file": "packages/core/src/formrenderer/formrenderer.utils.ts", "reason": "Problems of formSchemaValidate(), documented as English messages for the developer who writes the schema." },
+    { "file": "packages/core/src/inlineaiassist/inlineaiassist.ts", "reason": "Instructions of the prompt sent to the model, which is told to keep the language of the text; never shown." },
+    { "file": "packages/core/src/smartpastebutton/smartpaste.utils.ts", "reason": "Instructions of the prompt sent to the model; never shown." },
+    { "file": "packages/core/src/smarttextarea/smarttextarea.ts", "reason": "Instructions of the prompt sent to the model; never shown." },
+    { "file": "packages/core/src/markdown/markdown.parser.ts", "text": " rel=\"noopener noreferrer\"", "reason": "HTML attribute written in the rendered markup." },
+    { "file": "packages/core/src/phoneinput/phoneinput.metadata.ts", "reason": "Country metadata (calling codes, English names used as a last fallback behind Intl.DisplayNames, number formats)." },
+    { "file": "packages/core/src/signaturepad/signaturepad.ts", "text": "Control+Y Control+Shift+Z", "reason": "Value of aria-keyshortcuts, whose key names are defined in English by ARIA." },
+    { "file": "packages/core/src/stampdesigner/stampdesigner.ts", "reason": "Date format patterns offered by StampDesigner." },
+    { "file": "packages/core/src/stampdesigner/stamprender.ts", "reason": "Fallback font names behind the fontSans... labels, and sample content of the Company template, which the user edits." },
+    { "file": "packages/core/src/basecomponent/basecomponent.ts", "text": "UnknownComponent", "reason": "Internal component name for the pass-through hooks." },
+    { "file": "packages/core/src/xlsx/xlsx.ts", "text": "m/d/yyyy h:mm", "reason": "Excel number format code, localized by Excel." },
+    { "file": "packages/core/src/xlsx/xlsx-read.ts", "reason": "Built-in Excel number format codes of the specification, read from files and never shown." },
+    { "file": "packages/core/src/spreadsheet/formula/parser.ts", "reason": "Messages of FormulaSyntaxError for the developer; the cell shows the #ERROR! code and the translated errors.error label." },
+    { "file": "packages/core/src/spreadsheet/spreadsheet.ts", "text": "fx", "reason": "Universal function symbol of the formula bar, hidden from assistive technologies; the input is labelled by the formulaBar label." },
+    { "file": "packages/core/src/spreadsheet/spreadsheet.ts", "text": "m/d/yyyy h:mm", "reason": "Excel number format code written in exported files, localized by Excel." },
+    { "file": "packages/core/src/codeeditor/codeeditor.ts", "text": "It is a part of a longer code: the context gives what comes before and after it.", "reason": "Instructions sent to the model, never shown." },
+    { "file": "packages/core/src/codeeditor/codeeditor.ts", "text": "Answer with the new code only, in full, in place of the given one: no explanation, no Markdown code fence.", "reason": "Instructions sent to the model, never shown." },
+    { "file": "packages/core/src/codeeditor/codeeditor.ts", "text": "Keep the indentation, and leave what does not have to change as it is.", "reason": "Instructions sent to the model, never shown." },
+    { "file": "packages/core/src/codeeditor/engine/engine.ts", "text": "Fold line", "reason": "Key of a CodeMirror phrase, replaced by a label." },
+    { "file": "packages/core/src/codeeditor/engine/engine.ts", "text": "Unfold line", "reason": "Key of a CodeMirror phrase, replaced by a label." },
+    { "file": "packages/core/src/codeeditor/engine/engine.ts", "text": "Selection deleted", "reason": "Key of a CodeMirror phrase, replaced by a label." },
+    { "file": "packages/core/src/codeeditor/engine/engine.ts", "text": "Control character", "reason": "Key of a CodeMirror phrase, replaced by a label." },
+    { "file": "packages/core/src/codeeditor/engine/theme.ts", "reason": "CSS of the CodeMirror theme: selectors and values, no text." }
 ]
