@@ -235,6 +235,11 @@ export const style = /*css*/ `
         min-width: 0;
     }
 
+    .p-codeeditor-bar-group > .p-codeeditor-input {
+        flex: 1 1 8rem;
+        max-width: 17.5rem;
+    }
+
     .p-codeeditor-bar-row-fixed > .p-codeeditor-button {
         flex: none;
     }

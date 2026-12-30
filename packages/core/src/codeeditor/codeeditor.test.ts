@@ -1014,7 +1014,10 @@ describe('CodeEditor', () => {
             const close = button('Close');
             expect(close.textContent!.trim()).toBe('');
             expect(close.title).toBe('Close');
+            component.updateSearch({ search: 'x' });
+            await stable();
             const field = $('.p-codeeditor-search input').getBoundingClientRect();
+            expect($('.p-codeeditor-match-count').getBoundingClientRect().top).toBeLessThan(field.bottom);
             expect(Math.abs(close.getBoundingClientRect().top - field.top)).toBeLessThan(2);
             close.click();
             await stable();
