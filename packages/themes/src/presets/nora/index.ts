@@ -18,6 +18,7 @@ import cascadeselect from '@exhaustive-ui/themes/nora/cascadeselect';
 import chat from '@exhaustive-ui/themes/nora/chat';
 import checkbox from '@exhaustive-ui/themes/nora/checkbox';
 import chip from '@exhaustive-ui/themes/nora/chip';
+import codeeditor from '@exhaustive-ui/themes/nora/codeeditor';
 import colorpicker from '@exhaustive-ui/themes/nora/colorpicker';
 import commandpalette from '@exhaustive-ui/themes/nora/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/nora/confirmdialog';
@@ -159,6 +160,7 @@ export default {
         chat,
         checkbox,
         chip,
+        codeeditor,
         colorpicker,
         commandpalette,
         confirmdialog,

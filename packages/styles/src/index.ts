@@ -55,6 +55,9 @@ export * as CheckboxGroupStyle from '@exhaustive-ui/styles/checkboxgroup';
 // Chip
 export * as ChipStyle from '@exhaustive-ui/styles/chip';
 
+// CodeEditor
+export * as CodeEditorStyle from '@exhaustive-ui/styles/codeeditor';
+
 // ColorPicker
 export * as ColorPickerStyle from '@exhaustive-ui/styles/colorpicker';
 

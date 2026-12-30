@@ -138,6 +138,10 @@ export interface Translation {
      */
     chat?: TranslationSection;
     /**
+     * Texts of CodeEditor, by key of `CodeEditorLabels`; missing keys fall back to English.
+     */
+    codeEditor?: TranslationSection;
+    /**
      * Texts of CommandPalette, by key of `CommandPaletteLabels`; missing keys fall back to English.
      */
     commandPalette?: TranslationSection;

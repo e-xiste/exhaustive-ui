@@ -18,6 +18,7 @@ import cascadeselect from '@exhaustive-ui/themes/material/cascadeselect';
 import chat from '@exhaustive-ui/themes/material/chat';
 import checkbox from '@exhaustive-ui/themes/material/checkbox';
 import chip from '@exhaustive-ui/themes/material/chip';
+import codeeditor from '@exhaustive-ui/themes/material/codeeditor';
 import colorpicker from '@exhaustive-ui/themes/material/colorpicker';
 import commandpalette from '@exhaustive-ui/themes/material/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/material/confirmdialog';
@@ -159,6 +160,7 @@ export default {
         chat,
         checkbox,
         chip,
+        codeeditor,
         colorpicker,
         commandpalette,
         confirmdialog,

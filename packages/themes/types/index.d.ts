@@ -21,6 +21,7 @@ import type { CascadeSelectDesignTokens } from './cascadeselect';
 import type { ChatDesignTokens } from './chat';
 import type { CheckboxDesignTokens } from './checkbox';
 import type { ChipDesignTokens } from './chip';
+import type { CodeEditorDesignTokens } from './codeeditor';
 import type { ColorPickerDesignTokens } from './colorpicker';
 import type { CommandPaletteDesignTokens } from './commandpalette';
 import type { ConfirmDialogDesignTokens } from './confirmdialog';
@@ -195,6 +196,7 @@ export interface ComponentsDesignTokens {
     chat?: ChatDesignTokens;
     checkbox?: CheckboxDesignTokens;
     chip?: ChipDesignTokens;
+    codeeditor?: CodeEditorDesignTokens;
     colorpicker?: ColorPickerDesignTokens;
     commandpalette?: CommandPaletteDesignTokens;
     confirmdialog?: ConfirmDialogDesignTokens;

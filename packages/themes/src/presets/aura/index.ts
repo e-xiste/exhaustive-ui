@@ -18,6 +18,7 @@ import cascadeselect from '@exhaustive-ui/themes/aura/cascadeselect';
 import chat from '@exhaustive-ui/themes/aura/chat';
 import checkbox from '@exhaustive-ui/themes/aura/checkbox';
 import chip from '@exhaustive-ui/themes/aura/chip';
+import codeeditor from '@exhaustive-ui/themes/aura/codeeditor';
 import colorpicker from '@exhaustive-ui/themes/aura/colorpicker';
 import commandpalette from '@exhaustive-ui/themes/aura/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/aura/confirmdialog';
@@ -157,6 +158,7 @@ export default {
         chat,
         checkbox,
         chip,
+        codeeditor,
         colorpicker,
         commandpalette,
         confirmdialog,

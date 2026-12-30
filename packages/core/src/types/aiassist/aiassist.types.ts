@@ -1,13 +1,13 @@
 import type { Observable } from 'rxjs';
 
 /**
- * What a component asks the model to do: `inline` rewrites a text (InlineAIAssist), `smart-paste` extracts the values of form fields from a text (SmartPasteButton), `completion` continues a text (SmartTextarea).
+ * What a component asks the model to do: `inline` rewrites a text (InlineAIAssist, CodeEditor), `smart-paste` extracts the values of form fields from a text (SmartPasteButton), `completion` continues a text (SmartTextarea).
  * @group Types
  */
 export type AIAssistTask = 'inline' | 'smart-paste' | 'completion';
 
 /**
- * Context of an `inline` request, sent by InlineAIAssist.
+ * Context of an `inline` request, sent by InlineAIAssist and CodeEditor.
  * @group Interface
  */
 export interface AIAssistInlineContext {
@@ -31,6 +31,10 @@ export interface AIAssistInlineContext {
      * Whether the whole field is rewritten, rather than a selection.
      */
     wholeField: boolean;
+    /**
+     * Language of the code, such as `json` or `sql`, when the text is code (CodeEditor).
+     */
+    language?: string;
 }
 
 /**
@@ -147,7 +151,7 @@ interface AIAssistRequestBase {
 }
 
 /**
- * Request of InlineAIAssist.
+ * Request of InlineAIAssist and CodeEditor.
  * @group Interface
  */
 export interface AIAssistInlineRequest extends AIAssistRequestBase {

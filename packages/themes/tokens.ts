@@ -26,6 +26,7 @@ export interface Tokens {
     chat: TokenMetaData;
     checkbox: TokenMetaData;
     chip: TokenMetaData;
+    codeeditor: TokenMetaData;
     colorpicker: TokenMetaData;
     commandpalette: TokenMetaData;
     confirmdialog: TokenMetaData;
@@ -4149,6 +4150,545 @@ export default {
                 token: 'chip.remove.icon.color',
                 variable: '--p-chip-remove-icon-color',
                 description: 'Color of remove icon'
+            }
+        ]
+    },
+    codeeditor: {
+        description: 'CodeEditor Design Tokens',
+        tokens: [
+            {
+                name: 'codeeditor.root.background',
+                token: 'codeeditor.background',
+                variable: '--p-codeeditor-background',
+                description: 'Background'
+            },
+            {
+                name: 'codeeditor.root.disabledBackground',
+                token: 'codeeditor.disabled.background',
+                variable: '--p-codeeditor-disabled-background',
+                description: 'Background in disabled state'
+            },
+            {
+                name: 'codeeditor.root.filledBackground',
+                token: 'codeeditor.filled.background',
+                variable: '--p-codeeditor-filled-background',
+                description: 'Background of the filled variant'
+            },
+            {
+                name: 'codeeditor.root.color',
+                token: 'codeeditor.color',
+                variable: '--p-codeeditor-color',
+                description: 'Text color of the code without a syntax color, and of the interface'
+            },
+            {
+                name: 'codeeditor.root.borderColor',
+                token: 'codeeditor.border.color',
+                variable: '--p-codeeditor-border-color',
+                description: 'Border color'
+            },
+            {
+                name: 'codeeditor.root.hoverBorderColor',
+                token: 'codeeditor.hover.border.color',
+                variable: '--p-codeeditor-hover-border-color',
+                description: 'Hover border color'
+            },
+            {
+                name: 'codeeditor.root.focusBorderColor',
+                token: 'codeeditor.focus.border.color',
+                variable: '--p-codeeditor-focus-border-color',
+                description: 'Border color while the code or a text field has the focus'
+            },
+            {
+                name: 'codeeditor.root.invalidBorderColor',
+                token: 'codeeditor.invalid.border.color',
+                variable: '--p-codeeditor-invalid-border-color',
+                description: 'Border color in invalid state'
+            },
+            {
+                name: 'codeeditor.root.borderRadius',
+                token: 'codeeditor.border.radius',
+                variable: '--p-codeeditor-border-radius',
+                description: 'Border radius'
+            },
+            {
+                name: 'codeeditor.root.shadow',
+                token: 'codeeditor.shadow',
+                variable: '--p-codeeditor-shadow',
+                description: 'Shadow'
+            },
+            {
+                name: 'codeeditor.root.transitionDuration',
+                token: 'codeeditor.transition.duration',
+                variable: '--p-codeeditor-transition-duration',
+                description: 'Transition duration'
+            },
+            {
+                name: 'codeeditor.root.focusRing.width',
+                token: 'codeeditor.focus.ring.width',
+                variable: '--p-codeeditor-focus-ring-width',
+                description: 'Focus ring of the component while the code has the focus, width'
+            },
+            {
+                name: 'codeeditor.root.focusRing.style',
+                token: 'codeeditor.focus.ring.style',
+                variable: '--p-codeeditor-focus-ring-style',
+                description: 'Focus ring of the component while the code has the focus, style'
+            },
+            {
+                name: 'codeeditor.root.focusRing.color',
+                token: 'codeeditor.focus.ring.color',
+                variable: '--p-codeeditor-focus-ring-color',
+                description: 'Focus ring of the component while the code has the focus, color'
+            },
+            {
+                name: 'codeeditor.root.focusRing.offset',
+                token: 'codeeditor.focus.ring.offset',
+                variable: '--p-codeeditor-focus-ring-offset',
+                description: 'Focus ring of the component while the code has the focus, offset'
+            },
+            {
+                name: 'codeeditor.root.focusRing.shadow',
+                token: 'codeeditor.focus.ring.shadow',
+                variable: '--p-codeeditor-focus-ring-shadow',
+                description: 'Focus ring of the component while the code has the focus, shadow'
+            },
+            {
+                name: 'codeeditor.toolbar.background',
+                token: 'codeeditor.toolbar.background',
+                variable: '--p-codeeditor-toolbar-background',
+                description: 'Background of the toolbar'
+            },
+            {
+                name: 'codeeditor.toolbar.padding',
+                token: 'codeeditor.toolbar.padding',
+                variable: '--p-codeeditor-toolbar-padding',
+                description: 'Padding of the toolbar and of the bars under it'
+            },
+            {
+                name: 'codeeditor.toolbar.gap',
+                token: 'codeeditor.toolbar.gap',
+                variable: '--p-codeeditor-toolbar-gap',
+                description: 'Gap between the controls of the bars'
+            },
+            {
+                name: 'codeeditor.panel.background',
+                token: 'codeeditor.panel.background',
+                variable: '--p-codeeditor-panel-background',
+                description: 'Background of the search bar, the AI bar and the problems panel'
+            },
+            {
+                name: 'codeeditor.panel.mutedColor',
+                token: 'codeeditor.panel.muted.color',
+                variable: '--p-codeeditor-panel-muted-color',
+                description: 'Color of the secondary texts of the bars and of the problems panel'
+            },
+            {
+                name: 'codeeditor.button.height',
+                token: 'codeeditor.button.height',
+                variable: '--p-codeeditor-button-height',
+                description: 'Height of the buttons and of the text fields'
+            },
+            {
+                name: 'codeeditor.button.paddingX',
+                token: 'codeeditor.button.padding.x',
+                variable: '--p-codeeditor-button-padding-x',
+                description: 'Horizontal padding of the buttons and of the text fields'
+            },
+            {
+                name: 'codeeditor.button.borderRadius',
+                token: 'codeeditor.button.border.radius',
+                variable: '--p-codeeditor-button-border-radius',
+                description: 'Border radius of the buttons and of the text fields'
+            },
+            {
+                name: 'codeeditor.button.color',
+                token: 'codeeditor.button.color',
+                variable: '--p-codeeditor-button-color',
+                description: 'Text color of a button'
+            },
+            {
+                name: 'codeeditor.button.hoverBackground',
+                token: 'codeeditor.button.hover.background',
+                variable: '--p-codeeditor-button-hover-background',
+                description: 'Hover background of a button'
+            },
+            {
+                name: 'codeeditor.button.activeBackground',
+                token: 'codeeditor.button.active.background',
+                variable: '--p-codeeditor-button-active-background',
+                description: 'Background of a pressed button'
+            },
+            {
+                name: 'codeeditor.button.activeColor',
+                token: 'codeeditor.button.active.color',
+                variable: '--p-codeeditor-button-active-color',
+                description: 'Text color of a pressed button'
+            },
+            {
+                name: 'codeeditor.button.disabledColor',
+                token: 'codeeditor.button.disabled.color',
+                variable: '--p-codeeditor-button-disabled-color',
+                description: 'Text color of a disabled button'
+            },
+            {
+                name: 'codeeditor.button.fontSize',
+                token: 'codeeditor.button.font.size',
+                variable: '--p-codeeditor-button-font-size',
+                description: 'Font size of the buttons and of the bars'
+            },
+            {
+                name: 'codeeditor.button.iconSize',
+                token: 'codeeditor.button.icon.size',
+                variable: '--p-codeeditor-button-icon-size',
+                description: 'Icon size of a button'
+            },
+            {
+                name: 'codeeditor.button.primaryBackground',
+                token: 'codeeditor.button.primary.background',
+                variable: '--p-codeeditor-button-primary-background',
+                description: 'Background of the main button of the AI bar'
+            },
+            {
+                name: 'codeeditor.button.primaryHoverBackground',
+                token: 'codeeditor.button.primary.hover.background',
+                variable: '--p-codeeditor-button-primary-hover-background',
+                description: 'Hover background of the main button of the AI bar'
+            },
+            {
+                name: 'codeeditor.button.primaryColor',
+                token: 'codeeditor.button.primary.color',
+                variable: '--p-codeeditor-button-primary-color',
+                description: 'Text color of the main button of the AI bar'
+            },
+            {
+                name: 'codeeditor.button.focusRing.width',
+                token: 'codeeditor.button.focus.ring.width',
+                variable: '--p-codeeditor-button-focus-ring-width',
+                description: 'Focus ring of a button, width'
+            },
+            {
+                name: 'codeeditor.button.focusRing.style',
+                token: 'codeeditor.button.focus.ring.style',
+                variable: '--p-codeeditor-button-focus-ring-style',
+                description: 'Focus ring of a button, style'
+            },
+            {
+                name: 'codeeditor.button.focusRing.color',
+                token: 'codeeditor.button.focus.ring.color',
+                variable: '--p-codeeditor-button-focus-ring-color',
+                description: 'Focus ring of a button, color'
+            },
+            {
+                name: 'codeeditor.button.focusRing.offset',
+                token: 'codeeditor.button.focus.ring.offset',
+                variable: '--p-codeeditor-button-focus-ring-offset',
+                description: 'Focus ring of a button, offset'
+            },
+            {
+                name: 'codeeditor.button.focusRing.shadow',
+                token: 'codeeditor.button.focus.ring.shadow',
+                variable: '--p-codeeditor-button-focus-ring-shadow',
+                description: 'Focus ring of a button, shadow'
+            },
+            {
+                name: 'codeeditor.input.background',
+                token: 'codeeditor.input.background',
+                variable: '--p-codeeditor-input-background',
+                description: 'Background of the text fields of the bars'
+            },
+            {
+                name: 'codeeditor.input.color',
+                token: 'codeeditor.input.color',
+                variable: '--p-codeeditor-input-color',
+                description: 'Text color of the text fields of the bars'
+            },
+            {
+                name: 'codeeditor.input.borderColor',
+                token: 'codeeditor.input.border.color',
+                variable: '--p-codeeditor-input-border-color',
+                description: 'Border color of the text fields of the bars'
+            },
+            {
+                name: 'codeeditor.input.placeholderColor',
+                token: 'codeeditor.input.placeholder.color',
+                variable: '--p-codeeditor-input-placeholder-color',
+                description: 'Placeholder color of the text fields of the bars'
+            },
+            {
+                name: 'codeeditor.code.fontFamily',
+                token: 'codeeditor.code.font.family',
+                variable: '--p-codeeditor-code-font-family',
+                description: 'Font family of the code'
+            },
+            {
+                name: 'codeeditor.code.fontSize',
+                token: 'codeeditor.code.font.size',
+                variable: '--p-codeeditor-code-font-size',
+                description: 'Font size of the code'
+            },
+            {
+                name: 'codeeditor.code.lineHeight',
+                token: 'codeeditor.code.line.height',
+                variable: '--p-codeeditor-code-line-height',
+                description: 'Line height of the code, without a unit'
+            },
+            {
+                name: 'codeeditor.code.paddingX',
+                token: 'codeeditor.code.padding.x',
+                variable: '--p-codeeditor-code-padding-x',
+                description: 'Padding at the end of a line'
+            },
+            {
+                name: 'codeeditor.code.paddingY',
+                token: 'codeeditor.code.padding.y',
+                variable: '--p-codeeditor-code-padding-y',
+                description: 'Padding above and below the code'
+            },
+            {
+                name: 'codeeditor.code.minHeight',
+                token: 'codeeditor.code.min.height',
+                variable: '--p-codeeditor-code-min-height',
+                description: 'Minimum height of the code area'
+            },
+            {
+                name: 'codeeditor.code.cursorColor',
+                token: 'codeeditor.code.cursor.color',
+                variable: '--p-codeeditor-code-cursor-color',
+                description: 'Color of the caret'
+            },
+            {
+                name: 'codeeditor.code.placeholderColor',
+                token: 'codeeditor.code.placeholder.color',
+                variable: '--p-codeeditor-code-placeholder-color',
+                description: 'Placeholder color of the code'
+            },
+            {
+                name: 'codeeditor.code.sm.fontSize',
+                token: 'codeeditor.code.sm.font.size',
+                variable: '--p-codeeditor-code-sm-font-size',
+                description: 'Font size of the code in small size'
+            },
+            {
+                name: 'codeeditor.code.lg.fontSize',
+                token: 'codeeditor.code.lg.font.size',
+                variable: '--p-codeeditor-code-lg-font-size',
+                description: 'Font size of the code in large size'
+            },
+            {
+                name: 'codeeditor.gutter.color',
+                token: 'codeeditor.gutter.color',
+                variable: '--p-codeeditor-gutter-color',
+                description: 'Color of the line numbers'
+            },
+            {
+                name: 'codeeditor.gutter.activeColor',
+                token: 'codeeditor.gutter.active.color',
+                variable: '--p-codeeditor-gutter-active-color',
+                description: 'Color of the number of the active line'
+            },
+            {
+                name: 'codeeditor.activeLine.background',
+                token: 'codeeditor.active.line.background',
+                variable: '--p-codeeditor-active-line-background',
+                description: 'Background of the active line'
+            },
+            {
+                name: 'codeeditor.selection.background',
+                token: 'codeeditor.selection.background',
+                variable: '--p-codeeditor-selection-background',
+                description: 'Background of the selection'
+            },
+            {
+                name: 'codeeditor.selection.matchBackground',
+                token: 'codeeditor.selection.match.background',
+                variable: '--p-codeeditor-selection-match-background',
+                description: 'Background of the texts equal to the selection'
+            },
+            {
+                name: 'codeeditor.bracket.background',
+                token: 'codeeditor.bracket.background',
+                variable: '--p-codeeditor-bracket-background',
+                description: 'Background of the pair of the bracket next to the caret'
+            },
+            {
+                name: 'codeeditor.bracket.borderColor',
+                token: 'codeeditor.bracket.border.color',
+                variable: '--p-codeeditor-bracket-border-color',
+                description: 'Border color of the pair of the bracket next to the caret'
+            },
+            {
+                name: 'codeeditor.search.matchBackground',
+                token: 'codeeditor.search.match.background',
+                variable: '--p-codeeditor-search-match-background',
+                description: 'Background of a match of the search'
+            },
+            {
+                name: 'codeeditor.search.matchColor',
+                token: 'codeeditor.search.match.color',
+                variable: '--p-codeeditor-search-match-color',
+                description: 'Text color of a match of the search'
+            },
+            {
+                name: 'codeeditor.added.background',
+                token: 'codeeditor.added.background',
+                variable: '--p-codeeditor-added-background',
+                description: 'Background of a line added by a proposal'
+            },
+            {
+                name: 'codeeditor.added.color',
+                token: 'codeeditor.added.color',
+                variable: '--p-codeeditor-added-color',
+                description: 'Color of the sign of a line added by a proposal'
+            },
+            {
+                name: 'codeeditor.removed.background',
+                token: 'codeeditor.removed.background',
+                variable: '--p-codeeditor-removed-background',
+                description: 'Background of a line removed by a proposal'
+            },
+            {
+                name: 'codeeditor.removed.color',
+                token: 'codeeditor.removed.color',
+                variable: '--p-codeeditor-removed-color',
+                description: 'Color of the sign of a line removed by a proposal'
+            },
+            {
+                name: 'codeeditor.overlay.background',
+                token: 'codeeditor.overlay.background',
+                variable: '--p-codeeditor-overlay-background',
+                description: 'Background of the completion list and of the tooltips'
+            },
+            {
+                name: 'codeeditor.overlay.color',
+                token: 'codeeditor.overlay.color',
+                variable: '--p-codeeditor-overlay-color',
+                description: 'Text color of the completion list and of the tooltips'
+            },
+            {
+                name: 'codeeditor.overlay.borderColor',
+                token: 'codeeditor.overlay.border.color',
+                variable: '--p-codeeditor-overlay-border-color',
+                description: 'Border color of the completion list and of the tooltips'
+            },
+            {
+                name: 'codeeditor.overlay.borderRadius',
+                token: 'codeeditor.overlay.border.radius',
+                variable: '--p-codeeditor-overlay-border-radius',
+                description: 'Border radius of the completion list and of the tooltips'
+            },
+            {
+                name: 'codeeditor.overlay.shadow',
+                token: 'codeeditor.overlay.shadow',
+                variable: '--p-codeeditor-overlay-shadow',
+                description: 'Shadow of the completion list and of the tooltips'
+            },
+            {
+                name: 'codeeditor.overlay.selectedBackground',
+                token: 'codeeditor.overlay.selected.background',
+                variable: '--p-codeeditor-overlay-selected-background',
+                description: 'Background of the selected entry of the completion list'
+            },
+            {
+                name: 'codeeditor.overlay.selectedColor',
+                token: 'codeeditor.overlay.selected.color',
+                variable: '--p-codeeditor-overlay-selected-color',
+                description: 'Text color of the selected entry of the completion list'
+            },
+            {
+                name: 'codeeditor.overlay.detailColor',
+                token: 'codeeditor.overlay.detail.color',
+                variable: '--p-codeeditor-overlay-detail-color',
+                description: 'Color of the detail of an entry of the completion list'
+            },
+            {
+                name: 'codeeditor.problem.errorColor',
+                token: 'codeeditor.problem.error.color',
+                variable: '--p-codeeditor-problem-error-color',
+                description: 'Color of an error'
+            },
+            {
+                name: 'codeeditor.problem.warningColor',
+                token: 'codeeditor.problem.warning.color',
+                variable: '--p-codeeditor-problem-warning-color',
+                description: 'Color of a warning'
+            },
+            {
+                name: 'codeeditor.problem.infoColor',
+                token: 'codeeditor.problem.info.color',
+                variable: '--p-codeeditor-problem-info-color',
+                description: 'Color of an information'
+            },
+            {
+                name: 'codeeditor.problem.panelMaxHeight',
+                token: 'codeeditor.problem.panel.max.height',
+                variable: '--p-codeeditor-problem-panel-max-height',
+                description: 'Maximum height of the problems panel'
+            },
+            {
+                name: 'codeeditor.statusBar.gap',
+                token: 'codeeditor.status.bar.gap',
+                variable: '--p-codeeditor-status-bar-gap',
+                description: 'Gap between the texts of the status bar'
+            },
+            {
+                name: 'codeeditor.statusBar.padding',
+                token: 'codeeditor.status.bar.padding',
+                variable: '--p-codeeditor-status-bar-padding',
+                description: 'Padding of the status bar'
+            },
+            {
+                name: 'codeeditor.statusBar.color',
+                token: 'codeeditor.status.bar.color',
+                variable: '--p-codeeditor-status-bar-color',
+                description: 'Text color of the status bar'
+            },
+            {
+                name: 'codeeditor.statusBar.fontSize',
+                token: 'codeeditor.status.bar.font.size',
+                variable: '--p-codeeditor-status-bar-font-size',
+                description: 'Font size of the status bar'
+            },
+            {
+                name: 'codeeditor.syntax.keywordColor',
+                token: 'codeeditor.syntax.keyword.color',
+                variable: '--p-codeeditor-syntax-keyword-color',
+                description: 'Color of keywords, tags and constants'
+            },
+            {
+                name: 'codeeditor.syntax.stringColor',
+                token: 'codeeditor.syntax.string.color',
+                variable: '--p-codeeditor-syntax-string-color',
+                description: 'Color of texts'
+            },
+            {
+                name: 'codeeditor.syntax.numberColor',
+                token: 'codeeditor.syntax.number.color',
+                variable: '--p-codeeditor-syntax-number-color',
+                description: 'Color of numbers'
+            },
+            {
+                name: 'codeeditor.syntax.commentColor',
+                token: 'codeeditor.syntax.comment.color',
+                variable: '--p-codeeditor-syntax-comment-color',
+                description: 'Color of comments'
+            },
+            {
+                name: 'codeeditor.syntax.propertyColor',
+                token: 'codeeditor.syntax.property.color',
+                variable: '--p-codeeditor-syntax-property-color',
+                description: 'Color of properties and attributes'
+            },
+            {
+                name: 'codeeditor.syntax.functionColor',
+                token: 'codeeditor.syntax.function.color',
+                variable: '--p-codeeditor-syntax-function-color',
+                description: 'Color of functions and links'
+            },
+            {
+                name: 'codeeditor.syntax.typeColor',
+                token: 'codeeditor.syntax.type.color',
+                variable: '--p-codeeditor-syntax-type-color',
+                description: 'Color of types'
             }
         ]
     },

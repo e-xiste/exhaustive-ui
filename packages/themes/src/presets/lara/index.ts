@@ -18,6 +18,7 @@ import cascadeselect from '@exhaustive-ui/themes/lara/cascadeselect';
 import chat from '@exhaustive-ui/themes/lara/chat';
 import checkbox from '@exhaustive-ui/themes/lara/checkbox';
 import chip from '@exhaustive-ui/themes/lara/chip';
+import codeeditor from '@exhaustive-ui/themes/lara/codeeditor';
 import colorpicker from '@exhaustive-ui/themes/lara/colorpicker';
 import commandpalette from '@exhaustive-ui/themes/lara/commandpalette';
 import confirmdialog from '@exhaustive-ui/themes/lara/confirmdialog';
@@ -159,6 +160,7 @@ export default {
         chat,
         checkbox,
         chip,
+        codeeditor,
         colorpicker,
         commandpalette,
         confirmdialog,

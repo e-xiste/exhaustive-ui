@@ -17,6 +17,7 @@ import type { CascadeSelectPassThrough } from '@exhaustive-ui/core/types/cascade
 import type { ChatPassThrough } from '@exhaustive-ui/core/types/chat';
 import type { CheckboxPassThrough } from '@exhaustive-ui/core/types/checkbox';
 import type { ChipPassThrough } from '@exhaustive-ui/core/types/chip';
+import type { CodeEditorPassThrough } from '@exhaustive-ui/core/types/codeeditor';
 import type { ColorPickerPassThrough } from '@exhaustive-ui/core/types/colorpicker';
 import type { CommandPalettePassThrough } from '@exhaustive-ui/core/types/commandpalette';
 import type { ConfirmDialogPassThrough } from '@exhaustive-ui/core/types/confirmdialog';
@@ -159,6 +160,7 @@ export interface GlobalPassThrough {
     chat?: ChatPassThrough;
     checkbox?: CheckboxPassThrough;
     chip?: ChipPassThrough;
+    codeEditor?: CodeEditorPassThrough;
     colorPicker?: ColorPickerPassThrough;
     columnFilter?: ColumnFilterPassThrough;
     commandPalette?: CommandPalettePassThrough;
