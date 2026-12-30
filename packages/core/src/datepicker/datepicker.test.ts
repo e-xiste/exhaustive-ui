@@ -2693,6 +2693,47 @@ describe('DatePicker Optimus UI bug fixes', () => {
         expect(picker.currentMonth()).toBe(4);
     });
 
+    it('keeps the focus on the same day with Shift+PageUp/PageDown', async () => {
+        fixture.componentRef.setInput('inline', true);
+        fixture.componentRef.setInput('defaultDate', new Date(2026, 4, 10));
+        await render();
+        await panelShown();
+
+        dayCell(13).focus();
+        keydown(dayCell(13), 'PageUp', 33, { shiftKey: true });
+        await render();
+        await new Promise((resolve) => setTimeout(resolve, 10));
+        expect(picker.currentYear()).toBe(2025);
+        expect(document.activeElement).toBe(dayCell(13));
+
+        keydown(dayCell(13), 'PageDown', 34, { shiftKey: true });
+        await render();
+        await new Promise((resolve) => setTimeout(resolve, 10));
+        expect(picker.currentYear()).toBe(2026);
+        expect(document.activeElement).toBe(dayCell(13));
+    });
+
+    it.each([
+        { name: 'PageUp from March 31', from: new Date(2026, 2, 31), key: 'PageUp', which: 33, shiftKey: false, to: [2026, 1, 28] },
+        { name: 'PageDown from January 31', from: new Date(2026, 0, 31), key: 'PageDown', which: 34, shiftKey: false, to: [2026, 1, 28] },
+        { name: 'Shift+PageUp from February 29', from: new Date(2028, 1, 29), key: 'PageUp', which: 33, shiftKey: true, to: [2027, 1, 28] },
+        { name: 'Shift+PageDown from February 29', from: new Date(2028, 1, 29), key: 'PageDown', which: 34, shiftKey: true, to: [2029, 1, 28] }
+    ])('focuses the last day of the month when it has no such day: $name', async ({ from, key, which, shiftKey, to: [year, month, day] }) => {
+        fixture.componentRef.setInput('inline', true);
+        fixture.componentRef.setInput('defaultDate', from);
+        await render();
+        await panelShown();
+
+        const cell = dayCell(from.getDate());
+        cell.focus();
+        keydown(cell, key, which, { shiftKey });
+        await render();
+        await new Promise((resolve) => setTimeout(resolve, 10));
+
+        expect([picker.currentYear(), picker.currentMonth()]).toEqual([year, month]);
+        expect(document.activeElement).toBe(dayCell(day));
+    });
+
     it('changes the year and the decade with PageUp/PageDown in the month and year views (optimus-ui#898)', async () => {
         fixture.componentRef.setInput('inline', true);
         fixture.componentRef.setInput('defaultDate', new Date(2026, 4, 10));
