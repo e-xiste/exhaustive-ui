@@ -2157,6 +2157,13 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         return new Date(dateMeta.year, dateMeta.month, dateMeta.day);
     }
 
+    // the same day of another month, or its last day when that month is shorter
+    private addMonths(date: Date, months: number): Date {
+        const target = new Date(date.getFullYear(), date.getMonth() + months, 1);
+        target.setDate(Math.min(date.getDate(), this.getDaysCountInMonth(target.getMonth(), target.getFullYear())));
+        return target;
+    }
+
     formatDateKey(date: Date): string {
         return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
     }
@@ -2771,7 +2778,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             // page up (shift: previous year)
             case 33: {
                 cellContent.tabIndex = '-1';
-                const dateToFocus = event.shiftKey ? new Date(currentDate.getFullYear() - 1, currentDate.getMonth(), currentDate.getDate()) : new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, currentDate.getDate());
+                const dateToFocus = this.addMonths(currentDate, event.shiftKey ? -12 : -1);
                 const focusKey = `span[data-date='${this.formatDateKey(dateToFocus)}']:not(.p-disabled):not(.p-ink)`;
                 if (event.shiftKey) this.navigateToYear(true, focusKey);
                 else this.navigateToMonth(true, groupIndex, focusKey);
@@ -2782,7 +2789,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             // page down (shift: next year)
             case 34: {
                 cellContent.tabIndex = '-1';
-                const dateToFocus = event.shiftKey ? new Date(currentDate.getFullYear() + 1, currentDate.getMonth(), currentDate.getDate()) : new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, currentDate.getDate());
+                const dateToFocus = this.addMonths(currentDate, event.shiftKey ? 12 : 1);
                 const focusKey = `span[data-date='${this.formatDateKey(dateToFocus)}']:not(.p-disabled):not(.p-ink)`;
                 if (event.shiftKey) this.navigateToYear(false, focusKey);
                 else this.navigateToMonth(false, groupIndex, focusKey);
@@ -3048,6 +3055,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
 
         this.onMonthChange.emit({ month: this.currentMonth() + 1, year: this.currentYear() });
         this.createMonths(this.currentMonth(), this.currentYear());
+        setTimeout(() => this.updateFocus(), 1);
     }
 
     updateFocus() {
