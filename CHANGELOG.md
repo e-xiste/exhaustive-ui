@@ -4,6 +4,12 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **codeeditor:** new CodeEditor component, a code editor for forms built on CodeMirror 6, an optional peer dependency loaded only when an editor is shown: JSON, SQL, TypeScript, JavaScript, HTML, CSS, Markdown or a language of your own, completion from a list, a function, a SQL schema or a JSON schema, JSON errors in the language of the user, your own synchronous or asynchronous validator, a problems panel, search and replace, formatting, and an AI assistant that proposes added and removed lines and writes nothing until the user applies them, as a single undo step. It works with `ngModel`, reactive forms, Signal Forms and FormField, and Escape then Tab leaves the editor.
+
 ## 22.26.1 (2026-12-30)
 
 The Turkish translation is fully reviewed by a native speaker, and the DatePicker keeps the keyboard focus when changing month or year.

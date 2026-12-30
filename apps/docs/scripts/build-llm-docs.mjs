@@ -365,6 +365,7 @@ function toHyphenatedName(name) {
         infinitescroll: 'infinite-scroll',
         fileupload: 'file-upload',
         richtexteditor: 'rich-text-editor',
+        codeeditor: 'code-editor',
         progressbar: 'progress-bar',
         progresscircle: 'progress-circle',
         progressspinner: 'progress-spinner',

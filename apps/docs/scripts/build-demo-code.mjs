@@ -184,6 +184,7 @@ const SELECTOR_TO_MODULE = {
     'p-rating': 'RatingModule',
     'p-rich-text-editor': 'RichTextEditorModule',
     'p-richtexteditor': 'RichTextEditorModule',
+    'p-code-editor': 'CodeEditorModule',
     'p-ripple': 'RippleModule',
     'p-scheduler': 'SchedulerModule',
     'p-scroll-panel': 'ScrollPanelModule',

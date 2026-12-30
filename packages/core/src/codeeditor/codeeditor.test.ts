@@ -544,7 +544,7 @@ describe('CodeEditor', () => {
             await waitFor(() => options().length === 2, 'the properties');
             await new Promise((resolve) => setTimeout(resolve, 120));
             await userEvent.keyboard('{Enter}');
-            expect(component.value()).toMatch(/^\{\n  "(retry|mode)": \n\}$/);
+            expect(component.value()).toMatch(/^\{\n {2}"(retry|mode)": \n\}$/);
         });
     });
 

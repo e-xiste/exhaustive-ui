@@ -9,6 +9,14 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'codeeditor',
+        name: 'CodeEditor',
+        route: '/codeeditor',
+        since: '22.27',
+        summary:
+            'A code editor for forms: JSON, SQL, TypeScript, HTML, CSS and Markdown, completion from your data or a schema, problems listed under the code, search and replace, formatting, and AI proposals reviewed line by line before they are applied.'
+    },
+    {
         id: 'pivotgrid',
         name: 'PivotGrid',
         route: '/pivotgrid',

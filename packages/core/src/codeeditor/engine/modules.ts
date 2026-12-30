@@ -15,18 +15,23 @@ export interface CodeMirrorModules {
 
 export const CODEMIRROR_PACKAGES = ['@codemirror/state', '@codemirror/view', '@codemirror/language', '@codemirror/commands', '@codemirror/autocomplete', '@codemirror/lint', '@codemirror/search', '@lezer/highlight'];
 
-/** Loads CodeMirror. Rejects when a package is not installed: the imports are in a try block so that bundlers let the application build without them. */
+/** Rejects with the reason. A catch right after every import() is what lets bundlers build an application where the package is not installed. */
+const missing = (error: unknown): never => {
+    throw error;
+};
+
+/** Loads CodeMirror. Rejects when a package is not installed, and says what to install. */
 export async function loadCodeMirror(): Promise<CodeMirrorModules> {
     try {
         const [state, view, language, commands, autocomplete, lint, search, highlight] = await Promise.all([
-            import('@codemirror/state'),
-            import('@codemirror/view'),
-            import('@codemirror/language'),
-            import('@codemirror/commands'),
-            import('@codemirror/autocomplete'),
-            import('@codemirror/lint'),
-            import('@codemirror/search'),
-            import('@lezer/highlight')
+            import('@codemirror/state').catch(missing),
+            import('@codemirror/view').catch(missing),
+            import('@codemirror/language').catch(missing),
+            import('@codemirror/commands').catch(missing),
+            import('@codemirror/autocomplete').catch(missing),
+            import('@codemirror/lint').catch(missing),
+            import('@codemirror/search').catch(missing),
+            import('@lezer/highlight').catch(missing)
         ]);
         return { state, view, language, commands, autocomplete, lint, search, highlight };
     } catch (error) {

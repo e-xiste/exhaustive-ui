@@ -153,6 +153,10 @@
                             "routerLink": "/checkbox"
                         },
                         {
+                            "name": "CodeEditor",
+                            "routerLink": "/codeeditor"
+                        },
+                        {
                             "name": "ColorPicker",
                             "routerLink": "/colorpicker"
                         },

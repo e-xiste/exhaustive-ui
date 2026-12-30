@@ -236,6 +236,45 @@ importers:
       '@angular/ssr':
         specifier: catalog:angular22
         version: 22.3.0(889155c8fc2302dc15e0065ad6c2cc67)
+      '@codemirror/autocomplete':
+        specifier: 6.20.4
+        version: 6.20.4
+      '@codemirror/commands':
+        specifier: 6.11.2
+        version: 6.11.2
+      '@codemirror/lang-css':
+        specifier: 6.3.1
+        version: 6.3.1
+      '@codemirror/lang-html':
+        specifier: 6.4.12
+        version: 6.4.12
+      '@codemirror/lang-javascript':
+        specifier: 6.2.5
+        version: 6.2.5
+      '@codemirror/lang-json':
+        specifier: 6.0.2
+        version: 6.0.2
+      '@codemirror/lang-markdown':
+        specifier: 6.5.3
+        version: 6.5.3
+      '@codemirror/lang-sql':
+        specifier: 6.10.0
+        version: 6.10.0
+      '@codemirror/language':
+        specifier: 6.13.1
+        version: 6.13.1
+      '@codemirror/lint':
+        specifier: 6.9.8
+        version: 6.9.8
+      '@codemirror/search':
+        specifier: 6.7.3
+        version: 6.7.3
+      '@codemirror/state':
+        specifier: 6.7.6
+        version: 6.7.6
+      '@codemirror/view':
+        specifier: 6.44.5
+        version: 6.44.5
       '@exhaustive-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -245,6 +284,9 @@ importers:
       '@exhaustive-ui/themes':
         specifier: workspace:*
         version: link:../../packages/themes
+      '@lezer/highlight':
+        specifier: 1.2.5
+        version: 1.2.5
       '@stackblitz/sdk':
         specifier: 1.11.1
         version: 1.11.1
