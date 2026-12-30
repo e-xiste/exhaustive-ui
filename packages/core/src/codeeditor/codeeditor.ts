@@ -57,7 +57,7 @@ import { uuid } from '@exhaustive-ui/utils';
 import type { Subscription } from 'rxjs';
 import { CODEEDITOR_DEFAULT_LABELS } from './codeeditor.labels';
 import type { CodeEditorEngine, EngineConfig, EngineHost, SearchOptions, SearchState } from './engine/engine';
-import { CODEMIRROR_PACKAGES, isMissingPackage, loadCodeMirror } from './engine/modules';
+import { CODEMIRROR_PACKAGES, importAgain, isMissingPackage, loadCodeMirror } from './engine/modules';
 import { CodeEditorStyle } from './style/codeeditorstyle';
 
 export { CODEEDITOR_DEFAULT_LABELS } from './codeeditor.labels';
@@ -1704,7 +1704,7 @@ export class CodeEditor extends BaseEditableHolder<CodeEditorPassThrough> implem
 
     /** @internal Loads CodeMirror and the engine, each as chunks of their own. */
     loadEngine() {
-        return Promise.all([import('./engine/engine'), import('./engine/languages'), loadCodeMirror()]);
+        return Promise.all([import('./engine/engine').catch(importAgain), import('./engine/languages').catch(importAgain), loadCodeMirror()]);
     }
 
     /** @internal Creates the editor, or tries again after a failure. */

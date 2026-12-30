@@ -15,8 +15,22 @@ export interface CodeMirrorModules {
 
 export const CODEMIRROR_PACKAGES = ['@codemirror/state', '@codemirror/view', '@codemirror/language', '@codemirror/commands', '@codemirror/autocomplete', '@codemirror/lint', '@codemirror/search', '@lezer/highlight'];
 
-/** Rejects with the reason. A catch right after every import() is what lets bundlers build an application where the package is not installed. */
-const missing = (error: unknown): never => {
+const failures = new Map<string, number>();
+
+/**
+ * What to do when an import() fails: reject with the reason, and when the same file failed before, ask for it under another address.
+ * Chromium remembers a failure for as long as the page is open, even once the network is back.
+ * A catch right after every import() is also what lets bundlers build an application where the package is not installed.
+ */
+export const importAgain = async (error: unknown): Promise<never> => {
+    const address = /dynamically imported module: (https?:\/\/\S+)$/.exec(String((error as Error)?.message))?.[1];
+    if (address) {
+        const count = failures.get(address) ?? 0;
+        failures.set(address, count + 1);
+        if (count) {
+            return import(/* @vite-ignore */ /* webpackIgnore: true */ `${address}${address.includes('?') ? '&' : '?'}retry=${count}`) as Promise<never>;
+        }
+    }
     throw error;
 };
 
@@ -40,14 +54,14 @@ export function rejectLoad(error: unknown): never {
 export async function loadCodeMirror(): Promise<CodeMirrorModules> {
     try {
         const [state, view, language, commands, autocomplete, lint, search, highlight] = await Promise.all([
-            import('@codemirror/state').catch(missing),
-            import('@codemirror/view').catch(missing),
-            import('@codemirror/language').catch(missing),
-            import('@codemirror/commands').catch(missing),
-            import('@codemirror/autocomplete').catch(missing),
-            import('@codemirror/lint').catch(missing),
-            import('@codemirror/search').catch(missing),
-            import('@lezer/highlight').catch(missing)
+            import('@codemirror/state').catch(importAgain),
+            import('@codemirror/view').catch(importAgain),
+            import('@codemirror/language').catch(importAgain),
+            import('@codemirror/commands').catch(importAgain),
+            import('@codemirror/autocomplete').catch(importAgain),
+            import('@codemirror/lint').catch(importAgain),
+            import('@codemirror/search').catch(importAgain),
+            import('@lezer/highlight').catch(importAgain)
         ]);
         return { state, view, language, commands, autocomplete, lint, search, highlight };
     } catch (error) {

@@ -1,6 +1,6 @@
 import type { Extension } from '@codemirror/state';
 import type { CodeEditorLanguage, CodeEditorSqlSchema } from '@exhaustive-ui/core/types/codeeditor';
-import { isUnresolved } from './modules';
+import { importAgain, isUnresolved } from './modules';
 
 const BUILT_IN = ['json', 'sql', 'typescript', 'javascript', 'html', 'css', 'markdown'];
 
@@ -20,24 +20,24 @@ function sqlNamespace(schema: CodeEditorSqlSchema) {
     );
 }
 
-/** Loads one of the built-in languages. Each package is imported in a try block, so that an application only installs those of the languages it uses. */
+/** Loads one of the built-in languages. Each import() has a catch, so that an application only installs those of the languages it uses. */
 async function loadBuiltIn(name: string, sqlSchema: CodeEditorSqlSchema | null | undefined): Promise<Extension> {
     try {
         switch (name) {
             case 'json':
-                return (await import('@codemirror/lang-json')).json();
+                return (await import('@codemirror/lang-json').catch(importAgain)).json();
             case 'sql':
-                return (await import('@codemirror/lang-sql')).sql({ upperCaseKeywords: true, ...(sqlSchema ? { schema: sqlNamespace(sqlSchema) } : {}) });
+                return (await import('@codemirror/lang-sql').catch(importAgain)).sql({ upperCaseKeywords: true, ...(sqlSchema ? { schema: sqlNamespace(sqlSchema) } : {}) });
             case 'typescript':
-                return (await import('@codemirror/lang-javascript')).javascript({ typescript: true });
+                return (await import('@codemirror/lang-javascript').catch(importAgain)).javascript({ typescript: true });
             case 'javascript':
-                return (await import('@codemirror/lang-javascript')).javascript({ jsx: true });
+                return (await import('@codemirror/lang-javascript').catch(importAgain)).javascript({ jsx: true });
             case 'html':
-                return (await import('@codemirror/lang-html')).html();
+                return (await import('@codemirror/lang-html').catch(importAgain)).html();
             case 'css':
-                return (await import('@codemirror/lang-css')).css();
+                return (await import('@codemirror/lang-css').catch(importAgain)).css();
             case 'markdown':
-                return (await import('@codemirror/lang-markdown')).markdown();
+                return (await import('@codemirror/lang-markdown').catch(importAgain)).markdown();
         }
     } catch (error) {
         const file = name === 'typescript' ? 'javascript' : name;

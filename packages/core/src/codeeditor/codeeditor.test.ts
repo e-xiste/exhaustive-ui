@@ -16,7 +16,7 @@ import Nora from '@exhaustive-ui/themes/nora';
 import { Observable, Subject } from 'rxjs';
 import { userEvent } from 'vitest/browser';
 import { cleanCodeEditorProposal, CodeEditor } from './codeeditor';
-import { isUnresolved } from './engine/modules';
+import { importAgain, isUnresolved } from './engine/modules';
 
 const waitFor = async (predicate: () => unknown, what = 'condition', timeout = 4000) => {
     const start = Date.now();
@@ -322,6 +322,17 @@ describe('CodeEditor', () => {
             expect(isUnresolved(new Error("Cannot find module '@codemirror/state'"))).toBe(true);
             expect(isUnresolved(new TypeError('Failed to fetch dynamically imported module: https://a.b/c.js'))).toBe(false);
             expect(isUnresolved(new TypeError('Importing a module script failed.'))).toBe(false);
+        });
+
+        it('should ask for a file that failed twice under another address', async () => {
+            const address = `${location.origin}/missing-chunk.js`;
+            const failure = new TypeError(`Failed to fetch dynamically imported module: ${address}`);
+            await expect(importAgain(failure)).rejects.toBe(failure);
+            await expect(importAgain(failure)).rejects.toThrow('retry=1');
+            await expect(importAgain(failure)).rejects.toThrow('retry=2');
+            const other = new Error('down');
+            await expect(importAgain(other)).rejects.toBe(other);
+            await expect(importAgain(other)).rejects.toBe(other);
         });
 
         it('should keep the focus when the editor cannot be loaded', async () => {
