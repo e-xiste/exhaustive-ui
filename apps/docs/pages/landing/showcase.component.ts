@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChildren } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { AIAssistAdapter, fakeAIAssistAdapter } from '@exhaustive-ui/core/aiassist';
 import { AnimatedNumber, AnimatedNumberFormat } from '@exhaustive-ui/core/animatednumber';
 import { Button } from '@exhaustive-ui/core/button';
 import { CalendarHeatmap, CalendarHeatmapDatum } from '@exhaustive-ui/core/calendarheatmap';
+import { CodeEditorModule, CodeEditorSqlSchema } from '@exhaustive-ui/core/codeeditor';
 import { DiffViewer } from '@exhaustive-ui/core/diffviewer';
 import { EmojiPicker, EmojiPickerLoader, EmojiPickerSelectEvent } from '@exhaustive-ui/core/emojipicker';
 import { GanttColumn, GanttDependency, GanttModule, GanttTask } from '@exhaustive-ui/core/gantt';
@@ -13,7 +15,7 @@ import { Treemap, TreemapNode } from '@exhaustive-ui/core/treemap';
 import { HomeCodeCard } from './codecard.component';
 import { NEW_COMPONENTS, NewComponent } from './newcomponents.data';
 
-type ShowcaseId = 'pivotgrid' | 'gantt' | 'spreadsheet' | 'diffviewer' | 'mediaplayer' | 'emojipicker' | 'treemap' | 'calendarheatmap' | 'animatednumber';
+type ShowcaseId = 'codeeditor' | 'pivotgrid' | 'gantt' | 'spreadsheet' | 'diffviewer' | 'mediaplayer' | 'emojipicker' | 'treemap' | 'calendarheatmap' | 'animatednumber';
 
 interface Snippet {
     fileName: string;
@@ -42,6 +44,38 @@ const component = (id: string): NewComponent => {
 
 /** The tabs of the showcase, with the snippets of their right column: written against the real inputs and outputs. */
 const TABS: ShowcaseTab[] = [
+    {
+        id: 'codeeditor',
+        component: component('codeeditor'),
+        description:
+            'A code editor that is a form field: completion from your data or a schema, problems explained in the language of the user, search and formatting. Ask AI proposes added and removed lines, and only Apply writes them. CodeMirror is loaded only when an editor is shown.',
+        snippets: [
+            {
+                fileName: 'report.component.html',
+                language: 'html',
+                code: `<p-code-editor
+  [(value)]="query"
+  language="sql"
+  [sqlSchema]="schema"
+  [aiAssist]="adapter"
+  ariaLabel="Report query"
+/>`
+            },
+            {
+                fileName: 'report.component.ts',
+                language: 'ts',
+                code: `// Tables and columns are suggested as you type.
+schema: CodeEditorSqlSchema = {
+  orders: ['id', 'customer_id', 'total', 'status'],
+  customers: ['id', 'name', 'country']
+};
+// Your model, behind your own endpoint.
+adapter: AIAssistAdapter = {
+  complete: (request) => this.ai.suggest(request)
+};`
+            }
+        ]
+    },
     {
         id: 'pivotgrid',
         component: component('pivotgrid'),
@@ -302,7 +336,7 @@ refresh() {
 @Component({
     selector: 'showcase-section',
     standalone: true,
-    imports: [RouterModule, AnimatedNumber, Button, CalendarHeatmap, DiffViewer, EmojiPicker, GanttModule, MediaPlayer, PivotGridModule, SpreadsheetModule, Treemap, HomeCodeCard],
+    imports: [RouterModule, AnimatedNumber, Button, CalendarHeatmap, CodeEditorModule, DiffViewer, EmojiPicker, GanttModule, MediaPlayer, PivotGridModule, SpreadsheetModule, Treemap, HomeCodeCard],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <section class="home-section home-showcase" aria-labelledby="showcase-title">
@@ -342,6 +376,9 @@ refresh() {
                             @defer (on viewport) {
                                 <div class="home-showcase-demo">
                                     @switch (tab.id) {
+                                        @case ('codeeditor') {
+                                            <p-code-editor [(value)]="query" language="sql" [sqlSchema]="querySchema" [aiAssist]="queryAdapter" ariaLabel="Report query" />
+                                        }
                                         @case ('pivotgrid') {
                                             <p-pivot-grid
                                                 [data]="pivotSales"
@@ -463,7 +500,20 @@ export class ShowcaseSection {
 
     readonly total = NEW_COMPONENTS.length;
 
-    readonly active = signal<ShowcaseId>('pivotgrid');
+    readonly active = signal<ShowcaseId>('codeeditor');
+
+    readonly query = signal(`SELECT c.name, SUM(o.total) AS revenue
+FROM orders o
+JOIN customers c ON c.id = o.customer_id
+GROUP BY c.name
+ORDER BY revenue DESC;`);
+
+    readonly querySchema: CodeEditorSqlSchema = { orders: ['id', 'customer_id', 'total', 'status'], customers: ['id', 'name', 'country'] };
+
+    /** Answers offline: whatever is asked, it keeps the paid orders and the first ten customers. */
+    readonly queryAdapter: AIAssistAdapter = fakeAIAssistAdapter({
+        respond: ({ text }) => text.replace('customer_id\nGROUP', "customer_id\nWHERE o.status = 'paid'\nGROUP").replace('revenue DESC;', 'revenue DESC\nLIMIT 10;')
+    });
 
     readonly pivotSales = pivotSales();
 
