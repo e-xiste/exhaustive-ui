@@ -220,8 +220,8 @@
         "notes": "Complete machine translation with CLDR plural forms; needs a native review."
     },
     "tr": {
-        "status": "translated-needs-native-review",
-        "notes": "Complete machine translation with CLDR plural forms; needs a native review."
+        "status": "reviewed-by-maintainer",
+        "notes": "Native review of the Turkish translation (#96), in two parts (#142, #145): natural wording, object endings on labels with a name or number, consistent terminology across the components."
     },
     "uk": {
         "status": "translated-needs-native-review",

@@ -4,6 +4,19 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## 22.26.1 (2026-12-30)
+
+The Turkish translation is fully reviewed by a native speaker, and the DatePicker keeps the keyboard focus when changing month or year.
+
+### Bug Fixes
+
+- **datepicker:** PageUp and PageDown no longer lose the keyboard focus when the new month is shorter: from March 31, PageUp goes to the last day of February. Shift+PageUp and Shift+PageDown, which change the year, now keep the focus on the day too ([#146](https://github.com/e-xiste/exhaustive-ui/pull/146), thanks [@sekkarous](https://github.com/sekkarous)).
+- **locale:** native review of Turkish (`tr`) in two parts, covering the whole file: labels that contain a name or a number are now complete sentences, the keyboard help of the Gantt and the Spreadsheet reads naturally, and password, remove, cancel and actions use the same words across the components ([#142](https://github.com/e-xiste/exhaustive-ui/pull/142), [#145](https://github.com/e-xiste/exhaustive-ui/pull/145), thanks [@sekkarous](https://github.com/sekkarous)).
+- **locale:** Arabic (`ar`, `ar-TN`): native review of the Gantt texts, with natural terms for milestone and lag, correct gender agreement and texts for zero ([#138](https://github.com/e-xiste/exhaustive-ui/pull/138), thanks [@mohmad-dev](https://github.com/mohmad-dev)).
+- **locale:** Kyrgyz (`ky`): the "no results" message and the password prompt use the same words as the rest of the file ([#143](https://github.com/e-xiste/exhaustive-ui/pull/143), thanks [@Sukun088](https://github.com/Sukun088)).
+
+`tr` is now marked `reviewed-by-maintainer` in `review-status.json`.
+
 ## 22.26.0 (2026-12-29)
 
 A new experimental `topLayer` option: dialogs, drawers and overlays shown in the browser top layer, above the page without `appendTo` or z-index.
