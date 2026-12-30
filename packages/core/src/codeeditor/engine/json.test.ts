@@ -189,7 +189,7 @@ describe('CodeEditor JSON', () => {
         /** Completes at the | of the text. */
         const complete = (text: string) => {
             const position = text.indexOf('|');
-            const result = jsonCompletion(text.replace('|', ''), position, SCHEMA);
+            const result = jsonCompletion(text.replaceAll('|', ''), position, SCHEMA);
             return result && { ...result, labels: result.options.map((option) => option.label) };
         };
 
