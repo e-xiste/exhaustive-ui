@@ -40,6 +40,6 @@ export async function greeting(id: number) {
 `);
 
     adapter = fakeAIAssistAdapter({
-        respond: ({ text }) => text.replace('greeting(id: number) {', 'greeting(id: number): Promise<string> {').replace("  return 'Hello ' + customer.name;", "  if (!customer) {\n    return 'Hello';\n  }\n  return `Hello ${customer.name}`;")
+        respond: ({ text }) => text.replace('greeting(id: number)', 'greeting(id: number): Promise<string>').replace("  return 'Hello ' + customer.name;", "  if (!customer) {\n    return 'Hello';\n  }\n  return `Hello ${customer.name}`;")
     });
 }
