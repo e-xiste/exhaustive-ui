@@ -144,8 +144,10 @@ export const style = /*css*/ `
     .p-docklayout-tab-badge {
         flex: 0 0 auto;
         box-sizing: border-box;
-        min-width: 1.125rem;
-        padding: 0 0.3125rem;
+        /* logical: a rail button may be written from top to bottom */
+        min-inline-size: 1.125rem;
+        padding-block: 0;
+        padding-inline: 0.3125rem;
         background: dt('docklayout.tab.badge.background');
         color: dt('docklayout.tab.badge.color');
         border-radius: 0.5625rem;
@@ -239,7 +241,7 @@ export const style = /*css*/ `
 
     @media (pointer: coarse) {
         .p-docklayout-separator[tabindex]::before {
-            inset: calc((100% - 2.75rem) / 2);
+            inset: calc((100% - 44px) / 2);
         }
 
         .p-docklayout-separator-vertical[tabindex]::before {
@@ -441,22 +443,22 @@ export const style = /*css*/ `
     /* large enough for a finger */
     @media (pointer: coarse) {
         .p-docklayout {
-            --docklayout-header-height: max(dt('docklayout.header.height'), 2.75rem);
-            --docklayout-handle-size: max(dt('docklayout.resize.handle.size'), 2.75rem);
+            --docklayout-header-height: max(dt('docklayout.header.height'), 44px);
+            --docklayout-handle-size: max(dt('docklayout.resize.handle.size'), 44px);
         }
 
         .p-docklayout-button {
-            width: max(dt('docklayout.button.size'), 2.75rem);
-            height: max(dt('docklayout.button.size'), 2.75rem);
+            width: max(dt('docklayout.button.size'), 44px);
+            height: max(dt('docklayout.button.size'), 44px);
         }
 
         .p-docklayout-rail-button {
-            height: max(dt('docklayout.rail.size'), 2.75rem);
+            height: max(dt('docklayout.rail.size'), 44px);
         }
 
         .p-docklayout-rail-start > .p-docklayout-rail-button,
         .p-docklayout-rail-end > .p-docklayout-rail-button {
-            width: max(dt('docklayout.rail.size'), 2.75rem);
+            width: max(dt('docklayout.rail.size'), 44px);
             height: auto;
         }
     }
