@@ -21,65 +21,6 @@ interface Problem extends CodeEditorDiagnostic {
     line: number;
 }
 
-const SOURCES: Record<string, string> = {
-    'order-form.ts': `import { Component, computed, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { Button } from '@exhaustive-ui/core/button';
-import { InputNumber } from '@exhaustive-ui/core/inputnumber';
-import { orderTotal } from './pricing';
-
-@Component({
-  selector: 'app-order-form',
-  imports: [FormsModule, Button, InputNumber],
-  templateUrl: './order-form.html',
-  styleUrl: './order-form.css'
-})
-export class OrderForm {
-  private coupon = '';
-
-  readonly quantity = signal(2);
-  readonly total = computed(() => orderTotal(this.quantity()));
-
-  place() {
-    console.log('order placed', this.total());
-  }
-}`,
-    'order-form.html': `<form class="order" (ngSubmit)="place()">
-  <img src="/beans.webp" width="64" height="64">
-
-  <label for="quantity">Quantity</label>
-  <p-inputnumber
-    inputId="quantity"
-    name="quantity"
-    [(ngModel)]="quantity"
-    [min]="1"
-    [showButtons]="true"
-  />
-
-  <p class="total">{{ total() | currency: 'EUR' }}</p>
-  <p-button type="submit" label="Place the order" />
-</form>`,
-    'order-form.css': `.order {
-  display: grid;
-  gap: 1rem;
-  max-width: 20rem;
-}
-
-.total {
-  font-size: 1.5rem;
-  font-weight: 600;
-}`,
-    'pricing.ts': `const UNIT_PRICE = 12.5;
-const BULK_FROM = 10;
-const BULK_RATE = 0.9;
-
-/** Total in euros, with 10% off from 10 bags. */
-export function orderTotal(quantity: number): number {
-  const total = quantity * UNIT_PRICE;
-  return quantity >= BULK_FROM ? total * BULK_RATE : total;
-}`
-};
-
 const LAYOUTS: Record<string, DockLayoutState> = {
     Code: {
         version: 1,
@@ -142,7 +83,7 @@ const LAYOUTS: Record<string, DockLayoutState> = {
                 <label for="dock-workspace-layout" class="p-hidden-accessible">Layout</label>
                 <p-select inputId="dock-workspace-layout" [options]="layoutNames()" [ngModel]="layoutName()" (ngModelChange)="choose($event)" size="small" class="w-48" />
                 <p-menu #menu [model]="panelItems()" popup appendTo="body" />
-                <p-button label="Panels" size="small" severity="secondary" outlined (onClick)="menu.toggle($event)" ariaHasPopup="menu" />
+                <button type="button" pButton size="small" severity="secondary" outlined aria-haspopup="menu" (click)="menu.toggle($event)"><span pButtonLabel>Panels</span></button>
                 <p-button label="Save layout" size="small" severity="secondary" outlined (onClick)="save()" />
                 <span class="text-sm text-muted-color" role="status">{{ status() }}</span>
             </div>
@@ -372,3 +313,66 @@ export class WorkspaceDoc {
         this.status.set('Layout saved');
     }
 }
+
+/** What the editors show at first. */
+const SOURCES: Record<string, string> = {
+    'order-form.ts': `import { CurrencyPipe } from '@angular/common';
+import { Component, computed, signal } from '@angular/core';
+import { Button } from '@exhaustive-ui/core/button';
+import { orderTotal } from './pricing';
+
+@Component({
+  imports: [Button, CurrencyPipe],
+  templateUrl: './order-form.html',
+  styleUrl: './order-form.css'
+})
+export class OrderForm {
+  private coupon = '';
+
+  readonly quantity = signal(2);
+  readonly total = computed(() => orderTotal(this.quantity()));
+
+  change(event: Event) {
+    this.quantity.set((event.target as HTMLInputElement).valueAsNumber);
+  }
+
+  place(event: Event) {
+    event.preventDefault();
+    console.log('order placed', this.total());
+  }
+}`,
+    'order-form.html': `<form class="order" (submit)="place($event)">
+  <img src="/beans.webp" width="64" height="64">
+
+  <label for="quantity">Quantity</label>
+  <input
+    id="quantity"
+    type="number"
+    min="1"
+    [value]="quantity()"
+    (input)="change($event)"
+  >
+
+  <p class="total">{{ total() | currency: 'EUR' }}</p>
+  <p-button type="submit" label="Place the order" />
+</form>`,
+    'order-form.css': `.order {
+  display: grid;
+  gap: 1rem;
+  max-width: 20rem;
+}
+
+.total {
+  font-size: 1.5rem;
+  font-weight: 600;
+}`,
+    'pricing.ts': `const UNIT_PRICE = 12.5;
+const BULK_FROM = 10;
+const BULK_RATE = 0.9;
+
+/** Total in euros, with 10% off from 10 bags. */
+export function orderTotal(quantity: number): number {
+  const total = quantity * UNIT_PRICE;
+  return quantity >= BULK_FROM ? total * BULK_RATE : total;
+}`
+};

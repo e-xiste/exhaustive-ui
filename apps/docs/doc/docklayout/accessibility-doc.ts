@@ -16,8 +16,8 @@ import { Code } from '@/domain/code';
                 divides, and its position as a percentage. Name the layout itself with <i>ariaLabel</i> or <i>ariaLabelledBy</i>: it is then a region of the page.
             </p>
             <p>
-                Everything the pointer does has an equivalent in the menu of the group: move to a side, split, join the next group, order the tabs, float, dock, minimize, maximize, resize, close, and move or resize a window. A polite live region says what happened
-                and where: "Preview moved below order.ts", "Console minimized", "Width: 40%, height: 100%".
+                Everything the pointer does has an equivalent in the menu of the group: move to a side, split, join the next group, order the tabs, float, dock, minimize, maximize, resize, close, and move or resize a window. A polite live region says
+                what happened and where: "Preview moved below order.ts", "Console minimized", "Width: 40%, height: 100%".
             </p>
             <p>
                 The panels never move in the document, so an <i>iframe</i> is not reloaded and a field keeps its text, but the Tab key and screen readers follow the layout as it is on screen. The panels behind a tab or a maximized group cannot take
