@@ -578,6 +578,17 @@ describe('DockLayout behavior', () => {
             expect(host.dock().view().floating.at(-1)!.panels).toEqual(['c']);
             expect(host.dock().activePanel()).toBe('c');
         });
+
+        it('should see the focus go from an iframe to another', async () => {
+            await create();
+            host.dock().minimize('c');
+            host.dock().activate('c');
+            await settled(fixture);
+            await enter('.frame-c', tab('c'));
+            find('.frame-a').focus();
+            await until(() => host.dock().overlay() === null);
+            expect(document.activeElement).toBe(find('.frame-a'));
+        });
     });
 
     describe('a page that is scaled', () => {

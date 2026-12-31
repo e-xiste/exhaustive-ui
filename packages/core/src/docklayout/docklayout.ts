@@ -1136,6 +1136,8 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
 
     private destroyed = false;
 
+    private frameTimer: ReturnType<typeof setTimeout> | undefined;
+
     /** Where the layout is saved. */
     private readonly storageKey = computed(() => (this.stateKey() ? `${this.stateStorage()} ${this.stateKey()}` : null));
 
@@ -1247,6 +1249,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
 
     onDestroy() {
         this.destroyed = true;
+        clearTimeout(this.frameTimer);
         this.dropGesture?.();
         this.stopWatchingScroll?.();
         this.resizeObserver?.disconnect();
@@ -2338,9 +2341,15 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
     }
 
     /** A press in an iframe is not seen from here, only the focus that it takes. */
-    private onFrameFocus() {
+    private onFrameFocus(before: Element | null = null) {
         const frame = this.document.activeElement;
+        clearTimeout(this.frameTimer);
         if (this.destroyed || frame?.tagName !== 'IFRAME') {
+            return;
+        }
+        // no event says that the focus goes from an iframe to another
+        this.frameTimer = setTimeout(() => this.onFrameFocus(frame), 200);
+        if (frame === before) {
             return;
         }
         const child = this.slots?.childOf(frame) ?? null;
