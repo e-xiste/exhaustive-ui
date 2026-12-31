@@ -468,7 +468,7 @@ describe('DockLayout behavior', () => {
             expect(document.activeElement).not.toBe(document.body);
         });
 
-        it('should not close a minimized panel of a locked layout, nor one that is not closable', async () => {
+        it('should close a minimized panel of a locked layout as a docked one, but not one that is not closable', async () => {
             await create((instance) => instance.closable.set(false));
             host.dock().minimize('c');
             host.dock().minimize('b');
@@ -476,13 +476,17 @@ describe('DockLayout behavior', () => {
             key(rail('b'), 'Delete');
             host.locked.set(true);
             await settled(fixture);
-            key(rail('c'), 'Delete');
-            rail('c').click();
+            rail('b').click();
             await settled(fixture);
-            expect(tab('c').closest('[data-p-group]')!.querySelector('[data-p-close]')).toBeNull();
-            key(tab('c'), 'Delete');
+            expect(tab('b').closest('[data-p-group]')!.querySelector('[data-p-close]')).toBeNull();
+            key(tab('b'), 'Delete');
             await settled(fixture);
             expect(host.closes).toEqual([]);
+            rail('c').click();
+            await settled(fixture);
+            tab('c').closest('[data-p-group]')!.querySelector<HTMLElement>('[data-p-close]')!.click();
+            await settled(fixture);
+            expect(host.closes).toEqual(['c']);
         });
     });
 

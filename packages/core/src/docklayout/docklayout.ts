@@ -468,7 +468,7 @@ export class DockPanelItemTemplate<T = any> {
                                 <ng-container *ngTemplateOutlet="icon; context: { $implicit: maximized ? icons.restore : icons.maximize }" />
                             </button>
                         }
-                        @if (canClose(region.group.active, region.kind)) {
+                        @if (canClose(region.group.active)) {
                             <button
                                 type="button"
                                 [class]="cx('button')"
@@ -1478,9 +1478,9 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         return region.kind === 'floating' ? !this.locked() : region.kind === 'docked' && region.group.panels.every((id) => this.canMove(id));
     }
 
-    /** A locked layout keeps its closing buttons, except over a minimized panel. */
-    protected canClose(id: string, kind: RegionKind): boolean {
-        return this.panelOf(id).closable && (kind !== 'overlay' || !this.locked());
+    /** Locked or not: `locked` fixes the arrangement, `closable` decides on the closing. */
+    protected canClose(id: string): boolean {
+        return this.panelOf(id).closable;
     }
 
     protected canMaximize(region: Region): boolean {
@@ -2527,7 +2527,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         const child = this.slots?.childOf(target) ?? null;
         const minimized = target.getAttribute('data-p-rail');
         if (minimized !== null && event.key === 'Delete' && !event.ctrlKey && !event.altKey && !event.metaKey && this.railButtonOf(minimized) === target) {
-            const closes = this.canClose(minimized, 'overlay');
+            const closes = this.canClose(minimized);
             closes && void this.requestClose(minimized, event);
             return closes;
         }
@@ -2585,7 +2585,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             return false;
         }
         if (event.key === 'Delete') {
-            const closes = this.canClose(id, region.kind);
+            const closes = this.canClose(id);
             closes && void this.requestClose(id, event);
             return closes;
         }

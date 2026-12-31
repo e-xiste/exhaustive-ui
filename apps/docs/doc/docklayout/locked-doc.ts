@@ -12,8 +12,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     template: `
         <app-docsectiontext>
             <p>
-                <i>locked</i> fixes the arrangement: nothing can be moved, floated, minimized or resized, with the pointer, the keyboard or the methods. Tabs, closing and maximizing keep working, but a minimized panel cannot be closed. Add
-                <i>resizable</i> to let the separators move, as here.
+                <i>locked</i> fixes the arrangement: nothing can be moved, floated, minimized or resized, with the pointer, the keyboard or the methods. Tabs, closing and maximizing keep working. Add <i>resizable</i> to let the separators move, as
+                here.
             </p>
             <p>
                 For a single panel, <i>[movable]="false"</i> keeps it in its group and <i>[closable]="false"</i> keeps it open. <i>[floatable]="false"</i>, <i>[minimizable]="false"</i> and <i>[maximizable]="false"</i> remove these actions from the
