@@ -99,7 +99,7 @@ import { DockLayoutStyle } from './style/docklayoutstyle';
 export { DOCKLAYOUT_DEFAULT_LABELS } from './docklayout.labels';
 
 const ICONS = {
-    menu: 'M5 12h.01M12 12h.01M19 12h.01',
+    menu: 'M5.8 12a.8.8 0 1 1-1.6 0 .8.8 0 0 1 1.6 0M12.8 12a.8.8 0 1 1-1.6 0 .8.8 0 0 1 1.6 0M19.8 12a.8.8 0 1 1-1.6 0 .8.8 0 0 1 1.6 0',
     maximize: 'M14 4h6v6M10 20H4v-6',
     restore: 'M10 4v6H4M14 20v-6h6',
     close: 'M6 6l12 12M18 6L6 18',
@@ -121,6 +121,9 @@ const MENU_ICONS = {
     float: icon('float', 'M4 4h11v11H4zM9 20h11V9'),
     dock: icon('dock', 'M4 4h16v16H4zM4 14h16'),
     minimize: icon('minimize', 'M5 19h14'),
+    maximize: icon('maximize', ICONS.maximize),
+    restore: icon('restore', ICONS.restore),
+    close: icon('close', ICONS.close),
     group: icon('group', 'M4 8h16v11H4zM4 8V5h7v3'),
     size: icon('size', 'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4'),
     window: icon('window', 'M12 4v16M4 12h16M9 7l3-3 3 3M9 17l3 3 3-3M7 9l-3 3 3 3M17 9l3 3-3 3')
@@ -1738,7 +1741,12 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             return;
         }
         this.menuFor.set({ panel: id, region: region.key });
-        this.menu().show({ currentTarget: button, relatedTarget: this.tabOf(id) });
+        const menu = this.menu();
+        // the menu keeps its last target until it has faded out
+        menu.target.set(button);
+        menu.show({ currentTarget: button, relatedTarget: this.tabOf(id) });
+        // the menu takes the focus once it has faded in: too late for a key pressed at once
+        afterNextRender(() => menu.rootmenu()?.sublistViewChild()?.nativeElement?.focus({ preventScroll: true }), { injector: this.injector });
     }
 
     protected onMenuHide() {
@@ -1833,6 +1841,11 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
                 items: [item('wider', undefined, row, resize('row', 1)), item('narrower', undefined, row, resize('row', -1)), item('taller', undefined, column, resize('column', 1)), item('shorter', undefined, column, resize('column', -1))]
             });
         }
+        // also here, since a narrow header leaves its room to the tabs
+        if (this.canMaximize(region)) {
+            const maximized = view.maximized === group.id;
+            items.push(item(maximized ? 'restoreSize' : 'maximize', maximized ? MENU_ICONS.restore : MENU_ICONS.maximize, true, () => this.act(() => (maximized ? this.restore() : this.maximize(id)))));
+        }
         if (floating && !this.locked()) {
             const by = (x: number, y: number) => () => this.shiftWindow(group.id, x * WINDOW_MENU_STEP * (rtl ? -1 : 1), y * WINDOW_MENU_STEP);
             items.push({
@@ -1841,6 +1854,9 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
                 escape: true,
                 items: [item('windowLeft', undefined, true, by(-1, 0)), item('windowRight', undefined, true, by(1, 0)), item('windowUp', undefined, true, by(0, -1)), item('windowDown', undefined, true, by(0, 1))]
             });
+        }
+        if (this.panelOf(id).closable) {
+            items.push({ ...item('close', MENU_ICONS.close, true, () => void this.requestClose(id)), label: this.message('close', { panel: this.panelOf(id).header }) });
         }
         return items;
     }

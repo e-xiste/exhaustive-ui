@@ -181,6 +181,43 @@ class NestedHost {
     outer = viewChild.required<DockLayout>('outer');
 }
 
+let checks = 0;
+
+@Component({
+    standalone: true,
+    imports: [DockLayoutModule],
+    template: `
+        <div style="width: 1600px; height: 900px">
+            <p-dock-layout [layout]="layout" [panels]="items">
+                <ng-template [pDockPanelItem]="items" let-item
+                    ><p>{{ check(item.header) }}</p>
+                    @for (row of rows; track row) {
+                        <p>Row {{ row }}</p>
+                    }
+                </ng-template>
+            </p-dock-layout>
+        </div>
+    `
+})
+class LargeHost {
+    rows = Array.from({ length: 40 }, (_, index) => index);
+    items: DockPanelItem[] = Array.from({ length: 30 }, (_, index) => ({ id: `p${index}`, header: `Panel ${index}` }));
+    layout: DockLayoutState = {
+        version: 1,
+        root: {
+            direction: 'row',
+            children: Array.from({ length: 5 }, (_, column) => ({
+                direction: 'column' as const,
+                children: [0, 1].map((row) => ({ panels: [0, 1, 2].map((tab) => `p${column * 6 + row * 3 + tab}`) }))
+            }))
+        }
+    };
+    check(text: string) {
+        checks++;
+        return text;
+    }
+}
+
 describe('DockLayout', () => {
     let fixture: ComponentFixture<Host>;
     let host: Host;
@@ -637,6 +674,21 @@ describe('DockLayout', () => {
             }
         });
 
+        it('should give the menu the keyboard at once, and take it back', async () => {
+            await create();
+            tab('html').focus();
+            key(tab('html'), 'ContextMenu');
+            await fixture.whenStable();
+            const list = document.activeElement!;
+            expect(list.getAttribute('role')).toBe('menu');
+            key(list, 'ArrowDown', { code: 'ArrowDown' });
+            await settled(fixture);
+            expect(document.getElementById(list.getAttribute('aria-activedescendant')!)!.textContent!.trim()).toBe('Move to the left side');
+            key(list, 'Escape', { code: 'Escape' });
+            await settled(fixture);
+            expect(document.activeElement).toBe(tab('html'));
+        });
+
         it('should offer every move of the pointer in the menu', async () => {
             await create();
             await choose('html', 'Move to the right side');
@@ -646,9 +698,15 @@ describe('DockLayout', () => {
             expect(groups()[0]).toContain('html');
             await choose('html', 'Split below');
             expect(groups()[1]).toEqual(['html']);
+            await choose('html', 'Maximize');
+            expect(shown()).toEqual(['html']);
+            await choose('html', 'Restore size');
             await choose('html', 'Open in a floating window');
             expect(host.layout()!.floating).toHaveLength(1);
             expect(document.activeElement).toBe(tab('html'));
+            await choose('html', 'Close order.html');
+            expect(host.dock().isOpen('html')).toBe(false);
+            expect(root.contains(document.activeElement)).toBe(true);
         });
     });
 
@@ -982,6 +1040,50 @@ describe('DockLayout', () => {
             pointer(document, 'pointerup', box.left - 47, 200);
             await settled(fixture);
             expect(group('files').getBoundingClientRect().width).toBeCloseTo(width + 50, 0);
+        });
+    });
+
+    describe('performance', () => {
+        it('should neither check the content nor read a position while the pointer moves', async () => {
+            const large = TestBed.createComponent(LargeHost);
+            document.body.appendChild(large.nativeElement);
+            await settled(large);
+            const element: HTMLElement = large.nativeElement;
+            expect(element.querySelectorAll('[data-p-group]')).toHaveLength(10);
+            const original = Element.prototype.getBoundingClientRect;
+            let reads = 0;
+            const moves = async (source: Element, from: readonly [number, number]) => {
+                pointer(source, 'pointerdown', ...from);
+                pointer(document, 'pointermove', from[0] + 10, from[1] + 10);
+                await settled(large);
+                checks = 0;
+                reads = 0;
+                Element.prototype.getBoundingClientRect = function () {
+                    reads++;
+                    return original.call(this);
+                };
+                try {
+                    for (let step = 0; step < 30; step++) {
+                        pointer(document, 'pointermove', from[0] + step * 12, from[1] + step * 8);
+                        await frame();
+                    }
+                } finally {
+                    Element.prototype.getBoundingClientRect = original;
+                }
+                expect(checks).toBe(0);
+                expect(reads).toBe(0);
+                key(document.body, 'Escape');
+                pointer(document, 'pointerup', 0, 0);
+                await settled(large);
+            };
+            const separator = element.querySelector('[role="separator"]')!;
+            const box = separator.getBoundingClientRect();
+            await moves(separator, [box.left + 2, box.top + 100]);
+            const first = element.querySelector('[data-p-tab="p1"]')!;
+            const start = first.getBoundingClientRect();
+            await moves(first, [start.left + 10, start.top + 10]);
+            large.destroy();
+            element.remove();
         });
     });
 

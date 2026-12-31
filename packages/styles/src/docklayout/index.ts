@@ -18,6 +18,7 @@ export const style = /*css*/ `
         color: dt('docklayout.group.color');
         border: var(--docklayout-border-width) solid dt('docklayout.group.border.color');
         border-radius: dt('docklayout.group.border.radius');
+        container: p-docklayout-group / inline-size;
     }
 
     .p-docklayout-group-active:not(.p-docklayout-group-stack),
@@ -48,6 +49,14 @@ export const style = /*css*/ `
         border-start-start-radius: calc(dt('docklayout.group.border.radius') - var(--docklayout-border-width));
         border-start-end-radius: calc(dt('docklayout.group.border.radius') - var(--docklayout-border-width));
         user-select: none;
+    }
+
+    /* a narrow group leaves the room to its tabs: its menu has these two actions */
+    @container p-docklayout-group (max-width: 15rem) {
+        .p-docklayout-header:has([data-p-menu]) > [data-p-maximize],
+        .p-docklayout-header:has([data-p-menu]) > [data-p-close] {
+            display: none;
+        }
     }
 
     .p-docklayout-header-draggable {
@@ -427,6 +436,38 @@ export const style = /*css*/ `
 
     .p-docklayout[data-p-busy='grabbing'] * {
         cursor: grabbing;
+    }
+
+    /* large enough for a finger */
+    @media (pointer: coarse) {
+        .p-docklayout {
+            --docklayout-header-height: max(dt('docklayout.header.height'), 2.75rem);
+            --docklayout-handle-size: max(dt('docklayout.resize.handle.size'), 2.75rem);
+        }
+
+        .p-docklayout-button {
+            width: max(dt('docklayout.button.size'), 2.75rem);
+            height: max(dt('docklayout.button.size'), 2.75rem);
+        }
+
+        .p-docklayout-rail-button {
+            height: max(dt('docklayout.rail.size'), 2.75rem);
+        }
+
+        .p-docklayout-rail-start > .p-docklayout-rail-button,
+        .p-docklayout-rail-end > .p-docklayout-rail-button {
+            width: max(dt('docklayout.rail.size'), 2.75rem);
+            height: auto;
+        }
+    }
+
+    @container p-docklayout-group (max-width: 20rem) {
+        @media (pointer: coarse) {
+            .p-docklayout-header:has([data-p-menu]) > [data-p-maximize],
+            .p-docklayout-header:has([data-p-menu]) > [data-p-close] {
+                display: none;
+            }
+        }
     }
 
     @media (forced-colors: active) {
