@@ -27,6 +27,7 @@ export interface Layout extends DockLayoutState {
     maximized: string | null;
     closed: string[];
     places: DockLayoutPlace[];
+    missing: string[];
 }
 
 export type Target =
@@ -51,6 +52,10 @@ export interface Rect {
 /** Places remembered for the panels that are not in the layout. */
 const MAX_PLACES = 100;
 
+/** Panels kept in the layout although nobody declares them any more, and closed panels in the same case. */
+export const MAX_MISSING = 200;
+const MAX_CLOSED = 500;
+
 const MAX_DEPTH = 32;
 
 /** Share of the layout, and of the group, that a panel dropped on a side takes. */
@@ -63,8 +68,11 @@ const round = (value: number) => Math.round(value * 1e5) / 1e5;
 
 /** Shares that add up to 1, short enough to be read in a saved layout. */
 export function shares(values: readonly number[]): number[] {
-    const sum = values.reduce((total, value) => total + value, 0);
-    const result = values.map((value) => round(value / sum));
+    const most = Math.max(...values);
+    // nothing to compare: equal shares. Divided by the largest first, for a sum that is a number whatever was saved
+    const parts = most > 0 ? values.map((value) => value / most) : values.map(() => 1);
+    const sum = parts.reduce((total, value) => total + value, 0);
+    const result = parts.map((value) => round(value / sum));
     const largest = result.indexOf(Math.max(...result));
     result[largest] = round(1 - result.reduce((total, value, index) => (index === largest ? total : total + value), 0));
     return result;
@@ -160,11 +168,11 @@ const finite = (value: unknown, fallback: number, min: number): number => (typeo
 
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 
-export const emptyLayout = (): Layout => ({ version: 1, root: null, floating: [], minimized: [], maximized: null, closed: [], places: [] });
+export const emptyLayout = (): Layout => ({ version: 1, root: null, floating: [], minimized: [], maximized: null, closed: [], places: [], missing: [] });
 
 /**
  * Reads a layout given by the application or by the storage. What cannot be read is left out: a panel already seen, a group without
- * panel, a size that is not a positive number. It never throws, and what it returns is normalised.
+ * panel, a size that is not a number or is negative. It never throws, and what it returns is normalised.
  */
 export function readLayout(input: unknown): Layout {
     const layout = emptyLayout();
@@ -201,19 +209,19 @@ export function readLayout(input: unknown): Layout {
         if (!Array.isArray(value['children'])) {
             return readGroup(value);
         }
-        const given = list(value['sizes']).map((size) => (typeof size === 'number' && Number.isFinite(size) && size > 0 ? size : 0));
+        const given = list(value['sizes']).map((size) => (typeof size === 'number' && Number.isFinite(size) && size >= 0 ? size : null));
         const children: Node[] = [];
-        const sizes: number[] = [];
+        const sizes: (number | null)[] = [];
         value['children'].forEach((child, index) => {
             const node = readNode(child, depth + 1);
             if (node) {
                 children.push(node);
-                sizes.push(given[index] ?? 0);
+                sizes.push(given[index] ?? null);
             }
         });
-        const known = sizes.filter((size) => size > 0);
-        const average = known.length ? known.reduce((total, size) => total + size, 0) / known.length : 1;
-        return children.length ? { direction: value['direction'] === 'column' ? 'column' : 'row', sizes: sizes.map((size) => size || average), children } : null;
+        const known = sizes.filter((size) => size !== null);
+        const average = known.reduce((total, size) => total + size / known.length, 0) || 1;
+        return children.length ? { direction: value['direction'] === 'column' ? 'column' : 'row', sizes: sizes.map((size) => size ?? average), children } : null;
     };
 
     const root = readNode(input['root'], 0);
@@ -221,7 +229,7 @@ export function readLayout(input: unknown): Layout {
         const group = isObject(value) && readGroup(value);
         if (group) {
             // the same object, so that it gets its id below
-            layout.floating.push(Object.assign(group, { x: finite(value['x'], 0, 0), y: finite(value['y'], 0, 0), width: finite(value['width'], 420, 1), height: finite(value['height'], 260, 1) }));
+            layout.floating.push(Object.assign(group, readBounds(value)));
         }
     }
     for (const value of list(input['minimized'])) {
@@ -241,11 +249,20 @@ export function readLayout(input: unknown): Layout {
     layout.root = normalize(root);
     layout.closed = [...new Set(list(input['closed']).filter((panel): panel is string => isId(panel) && !seen.has(panel)))];
     layout.places = readPlaces(input['places'], new Set(panelsOf(layout.root)));
+    layout.missing = [...new Set(list(input['missing']).filter((panel): panel is string => isId(panel) && seen.has(panel)))];
     if (groupsOf(layout.root).some((group) => group.id === input['maximized'])) {
         layout.maximized = input['maximized'] as string;
     }
     return layout;
 }
+
+/** A position and a size that can be used, whatever was given. */
+export const readBounds = (value: { [key in keyof DockLayoutBounds]?: unknown }, fallback: DockLayoutBounds = { x: 0, y: 0, width: 420, height: 260 }): DockLayoutBounds => ({
+    x: finite(value.x, fallback.x, 0),
+    y: finite(value.y, fallback.y, 0),
+    width: finite(value.width, fallback.width, 1),
+    height: finite(value.height, fallback.height, 1)
+});
 
 function readPlaces(input: unknown, docked: ReadonlySet<string>): DockLayoutPlace[] {
     const places = new Map<string, DockLayoutPlace>();
@@ -254,19 +271,13 @@ function readPlaces(input: unknown, docked: ReadonlySet<string>): DockLayoutPlac
             continue;
         }
         const place: DockLayoutPlace = { panel: value['panel'], group: value['group'], panels: list(value['panels']).filter(isId) };
-        if (typeof value['active'] === 'boolean') {
-            place.active = value['active'];
-        }
-        if (value['minimized'] === 'start' || value['minimized'] === 'end' || value['minimized'] === 'bottom') {
-            place.minimized = value['minimized'];
-        }
         const beside = list(value['beside']).filter(isId);
         const size = value['size'];
         const bounds = value['bounds'];
-        if (beside.length && ['start', 'end', 'top', 'bottom'].includes(value['side'] as string) && typeof size === 'number' && size > 0 && size < 1) {
+        if (beside.length && ['start', 'end', 'top', 'bottom'].includes(value['side'] as string) && typeof size === 'number' && size >= 0 && size < 1) {
             Object.assign(place, { beside, side: value['side'], size });
         } else if (isObject(bounds)) {
-            place.bounds = { x: finite(bounds['x'], 0, 0), y: finite(bounds['y'], 0, 0), width: finite(bounds['width'], 420, 1), height: finite(bounds['height'], 260, 1) };
+            place.bounds = readBounds(bounds);
         }
         places.set(place.panel, place);
     }
@@ -309,7 +320,7 @@ function tabIndex(tabs: readonly string[], { panel, panels }: DockLayoutPlace): 
 }
 
 /** Takes a panel out of wherever it is. `remember` keeps its place, so that it can come back. */
-export function takeOut(layout: Layout, panel: string, remember = false, active?: boolean): Layout {
+export function takeOut(layout: Layout, panel: string, remember = false): Layout {
     if (layout.minimized.some((item) => item.panel === panel)) {
         // the place it had before it was minimized is still remembered
         return { ...layout, minimized: layout.minimized.filter((item) => item.panel !== panel) };
@@ -323,9 +334,6 @@ export function takeOut(layout: Layout, panel: string, remember = false, active?
         // with the tabs that already left the group, so that they come back in order whichever is first
         const panels = places.reduce((tabs, other) => (other.group !== group.id || tabs.includes(other.panel) ? tabs : insertAt(tabs, tabIndex(tabs, other), other.panel)), group.panels);
         const place: DockLayoutPlace = { panel, group: group.id, panels };
-        if (active !== undefined) {
-            place.active = active;
-        }
         places = [...places.filter((other) => other.panel !== panel), place].slice(-MAX_PLACES);
     }
     if (group.panels.length === 1) {
@@ -480,20 +488,11 @@ function largestGroup(node: Node | null): Group | null {
     return (best as { group: Group; area: number } | null)?.group ?? null;
 }
 
-/** Puts a panel back where it was, or else in the group with the most room. */
-export function putBack(layout: Layout, panel: string, activate = true): Layout {
+/** Puts a panel back where it was, or else in the group with the most room, among those with a panel of `shown` if there is one. */
+export function putBack(layout: Layout, panel: string, activate = true, shown?: ReadonlySet<string>): Layout {
     const known = layout.places.find((other) => other.panel === panel);
     const cleared = takeOut(layout, panel);
     const activeOf = (group: Group) => (activate ? panel : group.active);
-    if (known?.minimized) {
-        const { minimized: side, ...rest } = known;
-        return {
-            ...cleared,
-            closed: cleared.closed.filter((other) => other !== panel),
-            places: cleared.places.map((other) => (other === known ? rest : other)),
-            minimized: [...cleared.minimized, { panel, side }]
-        };
-    }
     if (known) {
         const group = groupById(cleared, known.group);
         if (group) {
@@ -512,7 +511,8 @@ export function putBack(layout: Layout, panel: string, activate = true): Layout 
             return { ...forget(cleared, [panel]), root: normalize(addBeside(cleared.root, beside, known.side!, added, known.size!)) };
         }
     }
-    const group = largestGroup(cleared.root);
+    const seen = shown && largestGroup(visibleLayout(cleared, shown).root);
+    const group = (seen && groupById(cleared, seen.id)) ?? largestGroup(cleared.root);
     return group ? place(cleared, [panel], { kind: 'group', group: group.id }, activeOf(group)) : { ...forget(cleared, [panel]), root: { id: newGroupId(cleared), panels: [panel], active: panel } };
 }
 
@@ -545,44 +545,123 @@ export function closePanel(layout: Layout, panel: string): Layout {
     return { ...next, closed: [...next.closed, panel] };
 }
 
-/**
- * Makes the layout match the panels the application declares. A panel that is not declared leaves the layout, and its place is
- * remembered. A declared panel that the layout says nothing about is opened: none is ever lost.
- * @param seen - The panels declared so far: one that goes away and comes back is not closed any more.
- * @param targets - Where to put the panels that appear, when it was asked before they did.
+/******************** Panels that are not there ********************/
+
+/*
+ * A layout holds more panels than those the application declares: files that are still loading, a panel behind a condition. They stay
+ * in it, at their place, and only the visible layout leaves them out. So whatever arrives late, in any order, finds the arrangement as
+ * it was saved, and what is saved meanwhile is whole.
  */
-export function settle(layout: Layout, declared: readonly string[], seen: ReadonlySet<string>, targets: ReadonlyMap<string, (layout: Layout) => Target | null> = new Map()): Layout {
+
+const nearestShown = (group: Group, panels: readonly string[]): string => {
+    const index = group.panels.indexOf(group.active);
+    return panels.includes(group.active) ? group.active : (group.panels.slice(index).find((panel) => panels.includes(panel)) ?? panels[panels.length - 1]);
+};
+
+/** The layout with the known panels only. The same object when there is nothing to leave out. */
+export function visibleLayout(layout: Layout, known: ReadonlySet<string>, maximizable = true): Layout {
+    const whole = openPanels(layout).every((panel) => known.has(panel));
+    if (whole && (maximizable || !layout.maximized)) {
+        return layout;
+    }
+    const filter = <G extends Group>(group: G): G => {
+        const panels = group.panels.filter((panel) => known.has(panel));
+        return panels.length === group.panels.length ? group : { ...group, panels, active: nearestShown(group, panels) };
+    };
+    const root = whole ? layout.root : normalize(mapGroups(layout.root, filter));
+    return {
+        ...layout,
+        root,
+        floating: layout.floating.map(filter).filter((group) => group.panels.length),
+        minimized: layout.minimized.filter((item) => known.has(item.panel)),
+        maximized: maximizable && groupsOf(root).some((group) => group.id === layout.maximized) ? layout.maximized : null
+    };
+}
+
+/** The place in a group of the whole layout of a tab counted among the visible ones. */
+export function wholeIndex(layout: Layout, id: string, known: ReadonlySet<string>, index: number | undefined): number | undefined {
+    const group = groupById(layout, id);
+    if (index === undefined || !group) {
+        return undefined;
+    }
+    const shown = group.panels.filter((panel) => known.has(panel));
+    return index < shown.length ? group.panels.indexOf(shown[Math.max(0, index)]) : shown.length ? group.panels.indexOf(shown[shown.length - 1]) + 1 : group.panels.length;
+}
+
+/** The panels that were not there the last time, and whether they come in front. */
+export interface Arrivals {
+    /** Those that the layout says nothing about: they are opened. */
+    added: string[];
+    /** Those that have their place in it. */
+    returning: string[];
+    activate: boolean;
+}
+
+/**
+ * @param seen - The panels declared so far.
+ * @param present - Those declared the last time.
+ */
+export function arrivals(layout: Layout, declared: readonly string[], seen: ReadonlySet<string>, present: ReadonlySet<string>): Arrivals {
+    const inside = new Set(openPanels(layout));
+    const coming = declared.filter((panel) => !present.has(panel));
+    const returning = coming.filter((panel) => inside.has(panel));
+    const added = declared.filter((panel) => !inside.has(panel) && !layout.closed.includes(panel));
+    // the panels of a saved layout, or several that come back together, are a page that loads: the tabs in front stay as saved
+    const loading = returning.some((panel) => !seen.has(panel)) || (returning.length > 0 && coming.length > 1);
+    return { added, returning, activate: seen.size > 0 && !loading };
+}
+
+/**
+ * Makes the layout hold the panels the application declares. A declared panel that the layout says nothing about is opened: none is
+ * ever lost. One that is not declared keeps its place.
+ * @param targets - Where to put panels that appear, when it was asked before they did.
+ */
+export function settle(layout: Layout, declared: readonly string[], seen: ReadonlySet<string> = new Set(), present: ReadonlySet<string> = new Set(), targets: ReadonlyMap<string, (layout: Layout) => Target | null> = new Map()): Layout {
     const known = new Set(declared);
     let next = layout;
-    for (const panel of openPanels(layout)) {
-        if (known.has(panel)) {
-            continue;
-        }
-        const side = layout.minimized.find((item) => item.panel === panel)?.side;
-        // read from a saved layout: it comes back in front only if it was
-        const group = seen.has(panel) ? undefined : groupOf(layout, panel);
-        next = takeOut(next, panel, true, group && group.active === panel);
-        if (side) {
-            const before = next.places.find((other) => other.panel === panel) ?? { panel, group: newGroupId(next), panels: [panel] };
-            next = { ...next, places: [...next.places.filter((other) => other.panel !== panel), { ...before, minimized: side }].slice(-MAX_PLACES) };
-        }
-    }
+    // closed, then gone: it is not closed any more when it comes back
     const closed = next.closed.filter((panel) => known.has(panel) || !seen.has(panel));
-    if (closed.length !== next.closed.length) {
-        next = { ...next, closed };
+    const missing = next.missing.filter((panel) => !known.has(panel));
+    if (closed.length !== next.closed.length || missing.length !== next.missing.length) {
+        next = { ...next, closed, missing };
     }
-    const open = new Set(openPanels(next));
-    for (const panel of declared) {
-        if (open.has(panel) || (next.closed.includes(panel) && !targets.has(panel))) {
-            continue;
+    const { added, returning, activate } = arrivals(next, declared, seen, present);
+    if (activate) {
+        returning.forEach((panel) => (next = activatePanel(next, panel)));
+    }
+    for (const panel of added) {
+        if (!targets.has(panel)) {
+            next = putBack(next, panel, activate, known);
         }
-        const target = targets.get(panel)?.(next);
-        const placed = target ? place(next, [panel], target) : next;
-        const activate = targets.has(panel) || (next.places.find((other) => other.panel === panel)?.active ?? seen.size > 0);
-        next = placed !== next ? placed : putBack(next, panel, activate);
-        open.add(panel);
     }
+    targets.forEach((find, panel) => {
+        if (known.has(panel)) {
+            const target = find(next);
+            const placed = target ? place(next, [panel], target) : next;
+            next = activatePanel(placed === next && !openPanels(next).includes(panel) ? putBack(next, panel, true, known) : placed, panel);
+        }
+    });
     return next;
+}
+
+/**
+ * Notes which panels are missing when a layout is written. Those that never come back would pile up: past a number, the oldest leave,
+ * but only if they were already missing the time before, so that a long layout that is still loading loses nothing.
+ */
+export function noteMissing(layout: Layout, declared: readonly string[]): Layout {
+    const known = new Set(declared);
+    const absent = openPanels(layout).filter((panel) => !known.has(panel));
+    const before = layout.missing.filter((panel) => absent.includes(panel));
+    const all = [...before, ...absent.filter((panel) => !before.includes(panel))];
+    const leaving = before.slice(0, Math.max(0, all.length - MAX_MISSING));
+    const missing = all.slice(leaving.length);
+    const lost = layout.closed.filter((panel) => !known.has(panel));
+    const forgotten = lost.slice(0, Math.max(0, lost.length - MAX_CLOSED));
+    if (!leaving.length && !forgotten.length && missing.length === layout.missing.length && missing.every((panel, index) => panel === layout.missing[index])) {
+        return layout;
+    }
+    const next = leaving.reduce((result, panel) => takeOut(result, panel), layout);
+    return { ...next, missing, closed: next.closed.filter((panel) => !forgotten.includes(panel)) };
 }
 
 /******************** Small changes ********************/
@@ -619,14 +698,32 @@ export function nodeAt(root: Node | null, path: readonly number[]): Node | null 
     return path.reduce<Node | null>((node, index) => (node && !isGroup(node) ? (node.children[index] ?? null) : null), root);
 }
 
-export function setSizes(root: Node, path: readonly number[], sizes: number[]): Node {
-    if (isGroup(root)) {
-        return root;
-    }
-    if (!path.length) {
-        return { ...root, sizes };
-    }
-    return { ...root, children: root.children.map((child, index) => (index === path[0] ? setSizes(child, path.slice(1), sizes) : child)) };
+/**
+ * Gives the children of a visible split new shares, in the whole layout. There, missing panels can stand between them and hold some of
+ * the children in splits of their own: what is missing keeps its share.
+ */
+export function setSizes(root: Node, shown: Split, sizes: readonly number[]): Node {
+    const childOf = new Map(shown.children.flatMap((child, index) => panelsOf(child).map((panel) => [panel, index] as const)));
+    const visit = (node: Node): Node => {
+        if (isGroup(node)) {
+            return node;
+        }
+        const held = node.children.map((child) => [...new Set(panelsOf(child).flatMap((panel) => childOf.get(panel) ?? []))]);
+        const holders = held.filter((children) => children.length);
+        // inside one child of the visible split, or outside of it
+        if (new Set(held.flat()).size < 2) {
+            return node;
+        }
+        const children = node.children.map((child, index) => (held[index].length ? visit(child) : child));
+        if (holders.length === 1 || node.direction !== shown.direction) {
+            return { ...node, children };
+        }
+        const sum = (indexes: readonly number[]) => indexes.reduce((total, index) => total + sizes[index], 0);
+        const total = sum(holders.flat()) || 1;
+        const room = node.sizes.reduce((all, size, index) => (held[index].length ? all + size : all), 0) || 1;
+        return { ...node, children, sizes: shares(node.sizes.map((size, index) => (held[index].length ? (room * sum(held[index])) / total : size))) };
+    };
+    return visit(root);
 }
 
 /** The nearest split in a direction that a group belongs to, and which of its children holds the group. */
@@ -809,7 +906,7 @@ function boxOf(root: Node, path: readonly number[]): Box {
     return box;
 }
 
-/** Moves a separator: `now` is the share of its first side in the two it separates, in the tree as it is shown. */
+/** Moves a separator: `now` is the share of its first side in the two it separates, in the tree as it is shown. `root` is the whole one. */
 export function moveSeparator(root: Node, separator: Pick<Separator, 'path' | 'index'>, now: number, shown = root): Node {
     const split = nodeAt(shown, separator.path);
     if (!split || isGroup(split) || separator.index >= split.children.length - 1) {
@@ -819,7 +916,7 @@ export function moveSeparator(root: Node, separator: Pick<Separator, 'path' | 'i
     const sizes = [...split.sizes];
     sizes[separator.index] = share * now;
     sizes[separator.index + 1] = share * (1 - now);
-    return setSizes(root, separator.path, shares(sizes));
+    return setSizes(root, split, shares(sizes));
 }
 
 /** A floating window as it is shown: inside the layout, or with enough of its header there to take hold of it. */

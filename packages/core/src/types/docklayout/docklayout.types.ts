@@ -238,10 +238,6 @@ export interface DockLayoutPlace {
      */
     panels: string[];
     /**
-     * Whether it was in front.
-     */
-    active?: boolean;
-    /**
      * Panels next to its group, when the group went away with it.
      */
     beside?: string[];
@@ -257,10 +253,6 @@ export interface DockLayoutPlace {
      * Position of its group, when it was a floating window.
      */
     bounds?: DockLayoutBounds;
-    /**
-     * Edge it was minimized to.
-     */
-    minimized?: DockLayoutMinimizedSide;
 }
 
 /**
@@ -296,6 +288,10 @@ export interface DockLayoutState {
      * Places to go back to. Written by the component, it can be left out.
      */
     places?: DockLayoutPlace[];
+    /**
+     * Panels of the layout that were not declared when it was written, the oldest first. They keep their place until they are. Written by the component, it can be left out.
+     */
+    missing?: string[];
 }
 
 /**

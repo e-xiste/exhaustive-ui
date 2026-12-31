@@ -1016,7 +1016,7 @@ describe('DockLayout', () => {
             tab('ts').click();
             await settled(fixture);
             expect(shown()).toEqual(['ts']);
-            expect(root.querySelector('[data-p-menu], [data-p-close]')).toBeNull();
+            expect(root.querySelector('[data-p-menu], [data-p-maximize]')).toBeNull();
             expect(host.layout()).toBe(before);
             host.width.set(1200);
             await settled(fixture);
@@ -1147,7 +1147,7 @@ describe('DockLayout', () => {
     selector: 'dock-ssr-root',
     imports: [DockLayoutModule],
     template: `
-        <p-dock-layout [layout]="layout">
+        <p-dock-layout [layout]="layout" stateKey="dock-ssr">
             <ng-template pDockPanel="a" header="A"><p>First</p></ng-template>
             <ng-template pDockPanel="b" header="B"><p>Second</p></ng-template>
         </p-dock-layout>
@@ -1170,40 +1170,66 @@ describe('DockLayout on the server', () => {
         domClasses.forEach(([name, value]) => globalThis[name] !== value && (globalThis[name] = value));
     };
 
-    afterEach(restore);
-
-    it('should render the layout with percentages', async () => {
-        const html = await renderApplication((context) => bootstrapApplication(ServerHost, { providers: [provideZonelessChangeDetection(), provideServerRendering(), provideClientHydration()] }, context), {
-            document: '<html><head></head><body><dock-ssr-root></dock-ssr-root></body></html>',
-            url: '/'
-        });
-        const body = new DOMParser().parseFromString(html, 'text/html').body;
-        const rendered = Array.from(body.querySelectorAll('[data-p-group]'), (item) => item.getAttribute('style')!);
-        expect(rendered).toHaveLength(2);
-        expect(rendered[0]).toContain('25%');
-        expect(rendered[1]).toContain('75%');
-        expect(body.textContent).toContain('First');
-        expect(body.textContent).toContain('Second');
-        expect(html).toContain('ngh=');
-
-        // the browser takes this page over as it is
+    afterEach(() => {
         restore();
-        const errors = vi.spyOn(console, 'error');
-        const added = Array.from(body.childNodes, (node) => document.body.appendChild(document.importNode(node, true)));
-        const group = document.querySelector('dock-ssr-root [data-p-group]')!;
-        const width = group.getBoundingClientRect().width;
-        const app = await bootstrapApplication(ServerHost, { providers: [provideZonelessChangeDetection(), provideClientHydration()] });
-        try {
-            await app.whenStable();
-            await frame();
-            await frame();
-            expect(document.querySelector('dock-ssr-root [data-p-group]')).toBe(group);
-            expect(group.getBoundingClientRect().width).toBeCloseTo(width, 0);
-            expect(errors).not.toHaveBeenCalled();
-        } finally {
-            app.destroy();
-            errors.mockRestore();
-            added.forEach((node) => node.remove());
-        }
+        sessionStorage.removeItem('dock-ssr');
     });
+
+    for (const saved of [false, true]) {
+        it(`should render the layout with percentages, and take the page over${saved ? ', then read the saved layout' : ''}`, async () => {
+            const html = await renderApplication((context) => bootstrapApplication(ServerHost, { providers: [provideZonelessChangeDetection(), provideServerRendering(), provideClientHydration()] }, context), {
+                document: '<html><head></head><body><dock-ssr-root></dock-ssr-root></body></html>',
+                url: '/'
+            });
+            const body = new DOMParser().parseFromString(html, 'text/html').body;
+            const rendered = Array.from(body.querySelectorAll('[data-p-group]'), (item) => item.getAttribute('style')!);
+            expect(rendered).toHaveLength(2);
+            expect(rendered[0]).toContain('25%');
+            expect(rendered[1]).toContain('75%');
+            expect(body.textContent).toContain('First');
+            expect(body.textContent).toContain('Second');
+            expect(html).toContain('ngh=');
+
+            // the browser takes this page over as it is
+            restore();
+            saved &&
+                sessionStorage.setItem(
+                    'dock-ssr',
+                    JSON.stringify({
+                        version: 1,
+                        root: {
+                            direction: 'row',
+                            sizes: [0.6, 0.4],
+                            children: [
+                                { id: 'second', panels: ['b'] },
+                                { id: 'first', panels: ['a'] }
+                            ]
+                        }
+                    })
+                );
+            const errors = vi.spyOn(console, 'error');
+            const added = Array.from(body.childNodes, (node) => document.body.appendChild(document.importNode(node, true)));
+            const group = document.querySelector('dock-ssr-root [data-p-group]')!;
+            const width = group.getBoundingClientRect().width;
+            const app = await bootstrapApplication(ServerHost, { providers: [provideZonelessChangeDetection(), provideClientHydration()] });
+            try {
+                await app.whenStable();
+                await frame();
+                await frame();
+                const first = document.querySelector('dock-ssr-root [data-p-group]')!;
+                if (saved) {
+                    expect(first.querySelector('[data-p-tab]')!.getAttribute('data-p-tab')).toBe('b');
+                    expect(first.getBoundingClientRect().width).toBeGreaterThan(width);
+                } else {
+                    expect(first).toBe(group);
+                    expect(group.getBoundingClientRect().width).toBeCloseTo(width, 0);
+                }
+                expect(errors).not.toHaveBeenCalled();
+            } finally {
+                app.destroy();
+                errors.mockRestore();
+                added.forEach((node) => node.remove());
+            }
+        });
+    }
 });

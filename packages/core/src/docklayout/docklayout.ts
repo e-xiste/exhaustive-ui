@@ -11,6 +11,7 @@ import {
     Directive,
     effect,
     ElementRef,
+    ErrorHandler,
     inject,
     input,
     linkedSignal,
@@ -58,6 +59,7 @@ import { uuid } from '@exhaustive-ui/utils';
 import { DOCKLAYOUT_DEFAULT_LABELS } from './docklayout.labels';
 import {
     activatePanel,
+    arrivals,
     bringToFront,
     Box,
     closePanel,
@@ -77,12 +79,16 @@ import {
     Length,
     Limits,
     moveSeparator,
+    Node as LayoutNode,
     nearestEdge,
+    noteMissing,
     openPanels,
     place,
     putBack,
     reachable,
+    readBounds,
     readLayout,
+    Separator,
     separatorKey,
     separatorRange,
     setBounds,
@@ -90,7 +96,9 @@ import {
     Size,
     splitAround,
     Target,
-    toRect
+    toRect,
+    visibleLayout,
+    wholeIndex
 } from './docklayout.model';
 import { followPointer, PointerGesture } from './docklayout.pointer';
 import { SlotOrder } from './docklayout.slots';
@@ -139,6 +147,12 @@ const WINDOW_KEY_STEP = 16;
 const WINDOW_MENU_STEP = 40;
 
 const WINDOW_SIZE = { width: 420, height: 260 };
+
+/** Width, in pixels, of the fade at the end of a list of tabs that has more. The style sheet has the same. */
+const FADE = 24;
+
+/** Keys that go somewhere else, or that mean nothing on their own. */
+const PASSING_KEYS = new Set(['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'F6', 'Escape']);
 
 const KEYS = new Set(['F6', 'F10', 'Escape', 'ContextMenu', 'Delete', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
 
@@ -392,6 +406,7 @@ export class DockPanelItemTemplate<T = any> {
                     [style.width]="region.box.width"
                     [style.height]="region.box.height"
                     [style.visibility]="region.visible ? null : 'hidden'"
+                    [style.clip-path]="region.visible ? null : hiddenClip"
                     [style.z-index]="region.z"
                     [pBind]="ptm('group')"
                 >
@@ -453,7 +468,7 @@ export class DockPanelItemTemplate<T = any> {
                                 <ng-container *ngTemplateOutlet="icon; context: { $implicit: maximized ? icons.restore : icons.maximize }" />
                             </button>
                         }
-                        @if (active.closable && (region.kind === 'docked' || region.kind === 'floating')) {
+                        @if (canClose(region.group.active, region.kind)) {
                             <button
                                 type="button"
                                 [class]="cx('button')"
@@ -488,11 +503,12 @@ export class DockPanelItemTemplate<T = any> {
                     [style.width]="host.box.width"
                     [style.height]="host.box.height"
                     [style.visibility]="host.shown ? null : 'hidden'"
+                    [style.clip-path]="host.shown ? null : hiddenClip"
                     [style.z-index]="host.z"
                     [pBind]="ptm('panel', { context: { panel: host.id, active: host.shown } })"
                 >
                     @let panel = panelOf(host.id);
-                    @if (panel.template && (host.shown || (panel.keepAlive && displayed().has(host.id)))) {
+                    @if (panel.template && (panel.keepAlive ? displayed().has(host.id) : host.shown)) {
                         <ng-container *ngTemplateOutlet="panel.template; context: { $implicit: panel.item ?? panel.id, data: panel.item?.data, active: host.shown }" />
                     }
                 </div>
@@ -610,6 +626,11 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
     _componentStyle = inject(DockLayoutStyle);
 
     private readonly zone = inject(NgZone);
+
+    private readonly errorHandler = inject(ErrorHandler);
+
+    /** Whether the server rendered this element: what it holds then has to match at first. Read before the view is created. */
+    private readonly hydrating = (inject(ElementRef).nativeElement as HTMLElement).hasChildNodes();
 
     /******************** Inputs ********************/
 
@@ -760,6 +781,9 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
 
     protected readonly headerLength = HEADER;
 
+    /** A hidden panel can hold content with `visibility: visible`, which would show through. */
+    protected readonly hiddenClip = 'inset(100%)';
+
     readonly uid = uuid('pn_id_');
 
     /**
@@ -840,16 +864,24 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
     /** The panels declared since the component exists. */
     private readonly seen = new Set<string>();
 
+    /** The panels declared the last time the layout was brought up to date. */
+    private present: ReadonlySet<string> = new Set();
+
     /** Panels asked for with `open` before they are declared. */
     private readonly requests = signal<ReadonlyMap<string, Request>>(new Map());
 
-    /**
-     * The layout in use: what the application or the user asked for, with the panels that exist.
-     */
-    readonly view = computed<Layout>(() => {
+    private readonly known = computed<ReadonlySet<string>>(() => new Set(this.declared()));
+
+    /** The whole layout, with the panels that are not declared yet, or not any more. This is what is changed, written and saved. */
+    private readonly whole = computed<Layout>(() => {
         const requests = this.requests();
-        return settle(this.state(), this.declared(), this.seen, new Map([...requests].map(([id, request]) => [id, (layout: Layout) => this.targetOf(layout, request)])));
+        return settle(this.state(), this.declared(), this.seen, this.present, new Map([...requests].map(([id, request]) => [id, (layout: Layout) => this.targetOf(layout, request)])));
     });
+
+    /**
+     * The layout as it is shown: with the panels that exist.
+     */
+    readonly view = computed<Layout>(() => visibleLayout(this.whole(), this.known(), this.maximizable()));
 
     private readonly openIds = computed<readonly string[]>(() => openPanels(this.view()), { equal: sameList });
 
@@ -963,7 +995,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         });
     });
 
-    /** The panels shown at least once since they are open: their content exists. */
+    /** The panels shown at least once since they are open: their content exists. Read at every render: one that is not would be missed. */
     protected readonly displayed = linkedSignal<{ shown: string[]; open: readonly string[] }, ReadonlySet<string>>({
         source: () => ({
             shown: this.hosts()
@@ -1081,7 +1113,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
     private gesturing = false;
 
     /** Positions read once at the start of a drag. */
-    private dropContext: (DropContext & { origin: DOMRect; rtl: boolean }) | null = null;
+    private dropContext: (DropContext & { origin: DOMRect; scale: { x: number; y: number }; rtl: boolean }) | null = null;
 
     /** Whether something scrolled since the positions were read. */
     private contextStale = false;
@@ -1104,8 +1136,17 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
 
     private destroyed = false;
 
-    /** Whether the saved layout was looked for. */
-    private restored = false;
+    /** Where the layout is saved. */
+    private readonly storageKey = computed(() => (this.stateKey() ? `${this.stateStorage()} ${this.stateKey()}` : null));
+
+    /** The place whose saved layout was looked for: nothing is written anywhere else. Undefined before the first time. */
+    private loadedKey: string | null | undefined;
+
+    /** Why the layout was changed from an effect, to tell the application once the page is up to date. A null action tells nothing. */
+    private reason: { action: DockLayoutChangeAction | null; panel?: string } | null = null;
+
+    /** The panel used last while everything was in one group. */
+    private usedInStack: string | null = null;
 
     /** Whether an action of the user runs: the focus follows it. */
     private userAction = false;
@@ -1120,10 +1161,10 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
 
         // the panels that come and go change the layout: written once the page is up to date, never during a change detection
         afterRenderEffect(() => {
-            const view = this.view();
+            const whole = this.whole();
             this.declared();
             this.requests();
-            untracked(() => this.adopt(view));
+            untracked(() => this.adopt(whole));
         });
 
         afterRenderEffect(() => {
@@ -1155,8 +1196,28 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
 
         // the tab in front is always in sight
         afterRenderEffect(() => {
-            const active = this.regions().map((region) => region.group.active);
-            untracked(() => active.forEach((id) => this.revealTab(id)));
+            this.regions();
+            this.panelMap();
+            this.metrics();
+            untracked(() => this.revealTabs());
+        });
+
+        // another key: the layout saved under it, before the next render
+        effect(() => {
+            const key = this.storageKey();
+            untracked(() => this.loadedKey !== undefined && key !== this.loadedKey && this.changeKey());
+        });
+
+        // out of the single group, the panel in use stays in front
+        effect(() => {
+            const stacked = this.stacked();
+            untracked(() => !stacked && this.leaveStack());
+        });
+
+        // a panel that went away takes its pending request to close with it
+        effect(() => {
+            const open = this.openIds();
+            untracked(() => [...this.closing().keys()].forEach((id) => !open.includes(id) && this.setClosing(id, null)));
         });
 
         // a panel shown over the layout goes away when the user presses elsewhere
@@ -1179,7 +1240,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
 
     onInit() {
         // the server cannot read the storage: with a page it rendered, the saved layout comes after the first render, that has to match
-        if (isPlatformBrowser(this.platformId) && this.stateKey() && !(this.el.nativeElement as HTMLElement).hasChildNodes()) {
+        if (isPlatformBrowser(this.platformId) && !this.hydrating) {
             this.restoreState();
         }
     }
@@ -1212,9 +1273,10 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         if (openPanels(view).includes(id)) {
             this.showPanel(id, 'activate');
         } else {
-            const target = this.targetOf(view, request);
-            const placed = target ? place(view, [id], target) : view;
-            const next = activatePanel(placed === view ? putBack(view, id) : placed, id);
+            const whole = this.whole();
+            const target = this.targetOf(whole, request);
+            const placed = target ? place(whole, [id], target) : whole;
+            const next = activatePanel(placed === whole ? putBack(whole, id, true, this.known()) : placed, id);
             this.lastUsed.set(id);
             this.commit(next, 'open', id);
             this.announce(this.message('opened', { panel: this.panelOf(id).header }));
@@ -1259,7 +1321,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
     move(id: string, target: DockLayoutTarget): boolean {
         const view = this.view();
         const resolved = this.targetOf(view, { ...target, side: this.logicalSide(target.side) });
-        return !!resolved && this.canMove(id) && openPanels(view).includes(id) && this.commitMove(place(view, [id], resolved), 'move', [id], resolved);
+        return !!resolved && this.canMove(id) && openPanels(view).includes(id) && this.commitMove('move', [id], resolved);
     }
 
     /**
@@ -1285,7 +1347,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         if (!this.minimizable() || !this.canMove(id) || !openPanels(view).includes(id)) {
             return false;
         }
-        const next = place(view, [id], { kind: 'minimized', side: side ?? this.edgeNear(id) });
+        const next = place(this.whole(), [id], { kind: 'minimized', side: side ?? this.edgeNear(id) });
         const hadFocus = this.hasFocus();
         if (!this.commit(next, 'minimize', id)) {
             return false;
@@ -1309,7 +1371,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             return false;
         }
         this.lastUsed.set(id);
-        this.commit({ ...activatePanel(view, id), maximized: group.id }, 'maximize', id);
+        this.commit({ ...activatePanel(this.whole(), id), maximized: group.id }, 'maximize', id);
         this.announce(this.message('maximized', { panel: this.panelOf(id).header }));
         return true;
     }
@@ -1320,21 +1382,20 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
      * @group Method
      */
     restore(): boolean {
-        const view = this.view();
-        if (!view.maximized) {
+        if (!this.view().maximized) {
             return false;
         }
-        this.commit({ ...view, maximized: null }, 'restore');
+        this.commit({ ...this.whole(), maximized: null }, 'restore');
         this.announce(this.labelOf('restored'));
         return true;
     }
 
     /**
-     * Goes back to the first layout that was given, or to a single group. The panels it does not close are opened again.
+     * Goes back to the first layout that was given, or to a single group. The panels it does not close are opened again, and those it closes are closed without onBeforeClose.
      * @group Method
      */
     reset() {
-        const next = settle(readLayout(this.initial), this.declared(), new Set());
+        const next = settle(readLayout(this.initial), this.declared());
         this.lastUsed.set(null);
         this.commit(next, 'reset');
         this.announce(this.labelOf('resetDone'));
@@ -1408,6 +1469,11 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         return region.kind === 'floating' ? !this.locked() : region.kind === 'docked' && region.group.panels.every((id) => this.canMove(id));
     }
 
+    /** A locked layout keeps its closing buttons, except over a minimized panel. */
+    protected canClose(id: string, kind: RegionKind): boolean {
+        return this.panelOf(id).closable && (kind !== 'overlay' || !this.locked());
+    }
+
     protected canMaximize(region: Region): boolean {
         return region.kind === 'docked' && this.maximizable() && (this.geometry().groups.length > 1 || !!this.view().maximized);
     }
@@ -1435,31 +1501,39 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         return side ? { kind: 'edge', side, size } : null;
     }
 
-    /** Takes the panels that came and went into the layout, and tells the application. */
-    private adopt(view: Layout) {
-        if (!this.restored) {
+    /** Takes the panels that came into the layout, and tells the application. */
+    private adopt(whole: Layout) {
+        if (this.loadedKey === undefined) {
             // a page rendered by the server: the saved layout comes now, before anything is written over it
             this.restoreState();
-            if (this.view() !== view) {
+            if (this.whole() !== whole) {
                 return;
             }
         }
         const declared = this.declared();
         const first = !this.adopted;
         this.adopted = true;
-        const added = declared.filter((id) => !this.seen.has(id));
-        const appeared = first ? [] : openPanels(view).filter((id) => !openPanels(this.state()).includes(id));
+        const { added, returning, activate } = arrivals(this.state(), declared, this.seen, this.present);
         const requests = [...this.requests()].filter(([id]) => declared.includes(id));
-        added.forEach((id) => this.seen.add(id));
+        declared.forEach((id) => this.seen.add(id));
+        this.present = this.known();
         if (requests.length) {
             this.requests.update((all) => new Map([...all].filter(([id]) => !declared.includes(id))));
         }
-        const front = [...appeared, ...requests.map(([id]) => id)].filter((id) => groupOf(view, id)?.active === id).at(-1);
+        const { reason } = this;
+        this.reason = null;
+        const appeared = first || reason ? [] : activate ? [...added, ...returning] : added;
+        const asked = requests.map(([id]) => id);
+        const front = [...(activate ? appeared : []), ...asked].filter((id) => groupOf(whole, id)?.active === id).at(-1);
         if (front) {
             this.lastUsed.set(front);
         }
-        if (view !== this.read) {
-            this.publish(front && !first ? activatePanel(view, front) : view, first ? null : 'panels', front);
+        if (whole !== this.read) {
+            this.publish(front && !first ? activatePanel(whole, front) : whole, reason ? reason.action : first ? null : 'panels', reason?.panel ?? front);
+        }
+        const minimized = asked.find((id) => this.view().minimized.some((item) => item.panel === id));
+        if (minimized) {
+            this.showPanel(minimized, 'activate');
         }
         if (appeared.length) {
             this.announce(this.message('opened', { panel: this.names(appeared) }));
@@ -1472,24 +1546,58 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
 
     /** Makes a layout the current one. Returns false when it already is. */
     private commit(next: Layout, action: DockLayoutChangeAction, panel?: string): boolean {
-        if (next === this.view()) {
+        if (next === this.whole()) {
             return false;
         }
-        this.publish(next, action, panel);
+        // the maximized group is left with panels that are missing: they would hide everything when they come
+        const over = this.view().maximized && next.maximized && !visibleLayout(next, this.known()).maximized;
+        this.publish(over ? { ...next, maximized: null } : next, action, panel);
         return true;
     }
 
-    private publish(next: Layout, action: DockLayoutChangeAction | null, panel?: string) {
+    private publish(given: Layout, action: DockLayoutChangeAction | null, panel?: string) {
+        const next = action ? noteMissing(given, this.declared()) : given;
         this.zone.run(() => {
             this.written = next;
             this.read = next;
             this.layout.set(next);
             this.state.set(next);
-            this.saveState(next);
+            // what the component works out by itself at the start is not worth a write: it does the same the next time
             if (action) {
+                this.saveState(next);
                 this.onLayoutChange.emit({ layout: next, action, ...(panel === undefined ? {} : { panel }) });
             }
         });
+    }
+
+    /**
+     * What the user works with stays in front: a missing panel of the same group, or a missing maximized group, does not cover it when
+     * it arrives.
+     */
+    private keepInFront(region: Region | undefined) {
+        const whole = this.whole();
+        if (region && (region.kind === 'docked' || region.kind === 'floating') && whole !== this.view()) {
+            const id = region.group.active;
+            this.zone.run(() => this.commit(activatePanel(whole, id), 'activate', id));
+        }
+    }
+
+    private leaveStack() {
+        const id = this.usedInStack;
+        this.usedInStack = null;
+        if (!id || !this.openIds().includes(id)) {
+            return;
+        }
+        this.lastUsed.set(id);
+        if (this.view().minimized.some((item) => item.panel === id)) {
+            this.overlay.set(id);
+            return;
+        }
+        const next = activatePanel(this.whole(), id);
+        if (next !== this.whole()) {
+            this.reason = { action: 'activate', panel: id };
+            this.state.set(next);
+        }
     }
 
     private get storage(): Storage | undefined {
@@ -1499,7 +1607,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
 
     private saveState(layout: Layout) {
         const key = this.stateKey();
-        if (!key || !isPlatformBrowser(this.platformId)) {
+        if (!key || this.loadedKey !== this.storageKey() || !isPlatformBrowser(this.platformId)) {
             return;
         }
         try {
@@ -1509,8 +1617,9 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         }
     }
 
-    private restoreState() {
-        this.restored = true;
+    /** Reads the layout saved under the key. Returns whether there is one. */
+    private restoreState(): boolean {
+        this.loadedKey = this.storageKey();
         const key = this.stateKey();
         try {
             const saved = key && this.storage?.getItem(key);
@@ -1520,40 +1629,71 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
                 this.state();
                 this.state.set(readLayout(value));
                 this.read = null;
+                return true;
             }
         } catch {
             // not a layout, or no access to the storage
         }
+        return false;
+    }
+
+    /** The key changed: its own layout, or else the one of the application, never the one that was saved under the other key. */
+    private changeKey() {
+        const before = this.loadedKey;
+        const given = this.layout();
+        const together = !!given && given !== this.written;
+        if (together) {
+            this.initial = given;
+        }
+        const found = this.restoreState();
+        if (!found && (!before || !this.loadedKey) && !together) {
+            // no key until now, or none from now on: the layout in use stays
+            return;
+        }
+        this.state.set(settle(found ? this.state() : readLayout(this.initial), this.declared()));
+        this.read = null;
+        this.reason = { action: null };
+        this.lastUsed.set(null);
+        this.overlay.set(null);
     }
 
     private showPanel(id: string, action: DockLayoutChangeAction) {
         const view = this.view();
         this.lastUsed.set(id);
         if (this.stacked()) {
+            this.usedInStack = id;
             return;
         }
         if (view.minimized.some((item) => item.panel === id)) {
             this.overlay.set(id);
             return;
         }
-        this.commit(activatePanel(view, id), action, id);
+        this.commit(activatePanel(this.whole(), id), action, id);
     }
 
-    /** Commits a move, gives the focus to the tab, and says where it went. */
-    private commitMove(next: Layout, action: DockLayoutChangeAction, panels: string[], target: Target, other?: string): boolean {
+    /** Moves panels, gives the focus to the tab, and says where it went. */
+    private commitMove(action: DockLayoutChangeAction, panels: readonly string[], target: Target): boolean {
         const before = this.view();
+        const source = groupOf(before, panels[0]);
+        const active = panels.length > 1 ? (source?.active ?? panels[0]) : panels[0];
+        if (place(before, panels, target, active) === before) {
+            return false;
+        }
+        const whole = this.whole();
+        // everything the user sees of a group moves: what is missing of it goes along
+        const all = source && source.panels.length === panels.length && source.panels.every((id) => panels.includes(id)) ? groupOf(whole, panels[0])!.panels : panels;
+        const destination = target.kind === 'group' ? { ...target, index: wholeIndex(whole, target.group, this.known(), target.index) } : target;
         const hadFocus = this.hasFocus();
-        const active = panels.length > 1 ? (groupOf(before, panels[0])?.active ?? panels[0]) : panels[0];
-        if (!this.commit(next, action, active)) {
+        if (!this.commit(place(whole, all, destination, active), action, active)) {
             return false;
         }
         this.lastUsed.set(active);
-        this.announce(this.moveMessage(before, next, panels, target, other));
+        this.announce(this.moveMessage(before, this.view(), panels, target));
         hadFocus && this.focusLater(() => this.tabOf(active));
         return true;
     }
 
-    private moveMessage(before: Layout, next: Layout, panels: string[], target: Target, given?: string): string {
+    private moveMessage(before: Layout, next: Layout, panels: readonly string[], target: Target): string {
         const panel = this.names(panels);
         const rtl = isRtl(this.el.nativeElement);
         const visible = 'side' in target ? (target.side === 'start' ? (rtl ? 'Right' : 'Left') : target.side === 'end' ? (rtl ? 'Left' : 'Right') : target.side) : '';
@@ -1566,7 +1706,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
                 const tabs = groupOf(next, panels[0])!.panels;
                 return this.message('reordered', { panel, index: tabs.indexOf(panels[0]) + 1, count: tabs.length });
             }
-            const neighbour = given ?? [...groupsOf(before.root), ...before.floating].find((group) => group.id === target.group)?.panels.filter((id) => !panels.includes(id))[0];
+            const neighbour = [...groupsOf(before.root), ...before.floating].find((group) => group.id === target.group)?.panels.filter((id) => !panels.includes(id))[0];
             const active = neighbour && (groupOf(next, neighbour)?.active ?? neighbour);
             const other = this.panelOf(active && !panels.includes(active) ? active : (neighbour ?? '')).header;
             const key = target.kind === 'group' ? 'joined' : ({ Left: 'placedLeft', Right: 'placedRight', top: 'placedAbove', bottom: 'placedBelow' } as const)[visible as 'Left' | 'Right' | 'top' | 'bottom'];
@@ -1596,18 +1736,13 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         }
         const area = this.metrics() ?? { width: 1000, height: 600 };
         const min = this.limits().of({ id: '', panels, active: panels[0] });
-        const width = Math.max(min.width, Math.min(given.width ?? WINDOW_SIZE.width, area.width));
-        const height = Math.max(min.height, Math.min(given.height ?? WINDOW_SIZE.height, area.height));
+        const size = readBounds(given, { x: 0, y: 0, ...WINDOW_SIZE });
+        const width = Math.round(Math.max(min.width, Math.min(size.width, area.width)));
+        const height = Math.round(Math.max(min.height, Math.min(size.height, area.height)));
         const shift = view.floating.length * 28;
-        const bounds: DockLayoutBounds = {
-            x: Math.max(0, Math.round(given.x ?? (area.width - width) / 2 + shift)),
-            y: Math.max(0, Math.round(given.y ?? (area.height - height) / 4 + shift)),
-            width: Math.round(width),
-            height: Math.round(height)
-        };
-        const target: Target = { kind: 'floating', bounds };
-        const active = panels.length > 1 ? source!.active : panels[0];
-        return this.commitMove(place(view, panels, target, active), 'float', panels, target);
+        const middle = { x: Math.max(0, Math.round((area.width - width) / 2 + shift)), y: Math.max(0, Math.round((area.height - height) / 4 + shift)), width, height };
+        const { x, y } = readBounds(given, middle);
+        return this.commitMove('float', panels, { kind: 'floating', bounds: { x, y, width, height } });
     }
 
     private edgeNear(id: string): DockLayoutMinimizedSide {
@@ -1629,30 +1764,54 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         if (!openPanels(this.view()).includes(id) || !this.panelOf(id).closable) {
             return Promise.resolve(false);
         }
+        const from = this.document.activeElement;
+        const inside = this.hasFocus();
         let prevented = false;
         const answers: Promise<boolean>[] = [];
-        this.zone.run(() => this.onBeforeClose.emit({ panel: id, ...(originalEvent ? { originalEvent } : {}), preventDefault: () => (prevented = true), waitUntil: (answer) => answers.push(answer) }));
-        if (prevented) {
+        const failed = this.emitBeforeClose({ panel: id, ...(originalEvent ? { originalEvent } : {}), preventDefault: () => (prevented = true), waitUntil: (answer) => answers.push(answer) });
+        if (prevented || failed) {
             answers.forEach((answer) => Promise.resolve(answer).catch(() => {}));
             return Promise.resolve(false);
         }
         if (!answers.length) {
             this.finishClose(id, originalEvent);
+            inside && this.focusLater(() => this.fallbackFocus());
             return Promise.resolve(true);
         }
-        const answer = Promise.all(answers)
+        const answer: Promise<boolean> = Promise.all(answers)
             .then((values) => values.every((value) => value === true))
             .catch(() => false)
             .then((accepted) => {
-                if (this.destroyed) {
+                // the panel went away meanwhile: one that has its identifier now was not asked about
+                if (this.destroyed || this.closing().get(id) !== answer) {
                     return false;
                 }
                 this.setClosing(id, null);
-                accepted && this.finishClose(id, originalEvent);
-                return accepted;
+                const closes = accepted && this.isOpen(id) && this.panelOf(id).closable;
+                closes && this.finishClose(id, originalEvent);
+                inside && this.focusAfterAnswer(from, () => (closes ? this.fallbackFocus() : this.tabOf(id)));
+                return closes;
             });
         this.setClosing(id, answer);
         return answer;
+    }
+
+    /** Asks the application. Returns whether a listener threw: Angular reports the error to the ErrorHandler, and `emit` says nothing of it. */
+    private emitBeforeClose(event: DockLayoutBeforeCloseEvent): boolean {
+        const handler = this.errorHandler;
+        const own = Object.getOwnPropertyDescriptor(handler, 'handleError');
+        const report = handler.handleError;
+        let failed = false;
+        handler.handleError = (error) => {
+            failed = true;
+            report.call(handler, error);
+        };
+        try {
+            this.zone.run(() => this.onBeforeClose.emit(event));
+        } finally {
+            own ? Object.defineProperty(handler, 'handleError', own) : delete (handler as Partial<ErrorHandler>).handleError;
+        }
+        return failed;
     }
 
     private setClosing(id: string, answer: Promise<boolean> | null) {
@@ -1668,16 +1827,21 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         }
         const header = this.panelOf(id).header;
         const group = groupOf(view, id);
-        const next = closePanel(view, id);
-        // the neighbour of its tab, or the group that takes its place
-        const left = group && [...groupsOf(next.root), ...next.floating].find((other) => other.id === group.id);
-        if (left && this.activePanel() === id) {
-            this.lastUsed.set(left.active);
+        const next = closePanel(this.whole(), id);
+        if (this.activePanel() === id) {
+            // the neighbour of its tab, or the group that takes its place
+            const shown = visibleLayout(next, this.known());
+            const left = group && [...groupsOf(shown.root), ...shown.floating].find((other) => other.id === group.id);
+            const tabs = this.openIds();
+            const index = tabs.indexOf(id);
+            const neighbour = this.stacked() ? (tabs[index + 1] ?? tabs[index - 1]) : left?.active;
+            if (neighbour) {
+                this.lastUsed.set(neighbour);
+                this.usedInStack = this.stacked() ? neighbour : null;
+            }
         }
-        const hadFocus = this.hasFocus();
         this.commit(next, 'close', id);
         this.announce(this.message('closed', { panel: header }));
-        hadFocus && this.focusLater(() => this.fallbackFocus());
         this.zone.run(() => this.onClose.emit({ panel: id, ...(originalEvent ? { originalEvent } : {}) }));
     }
 
@@ -1720,9 +1884,10 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             return;
         }
         const side = view.minimized.find((item) => item.panel === id)?.side ?? 'bottom';
-        const known = view.places.some((other) => other.panel === id && (other.beside || other.bounds || [...groupsOf(view.root), ...view.floating].some((group) => group.id === other.group)));
+        const whole = this.whole();
+        const known = whole.places.some((other) => other.panel === id && (other.beside || other.bounds || [...groupsOf(whole.root), ...whole.floating].some((group) => group.id === other.group)));
         this.lastUsed.set(id);
-        this.commit(activatePanel(known ? putBack(view, id) : place(view, [id], { kind: 'edge', side }), id), 'move', id);
+        this.commit(activatePanel(known ? putBack(whole, id, true, this.known()) : place(whole, [id], { kind: 'edge', side }), id), 'move', id);
         this.announce(this.message('docked', { panel: this.panelOf(id).header }));
         this.focusLater(() => this.tabOf(id));
     }
@@ -1775,7 +1940,9 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         const item = (label: keyof DockLayoutLabels, menuIcon: IconData | undefined, enabled: boolean, command: () => void): MenuItem => ({ label: this.labelOf(label), icon: menuIcon, escape: true, disabled: !enabled, command });
         const movable = this.canMove(id);
         const index = group.panels.indexOf(id);
-        const nextGroup = docked[(docked.findIndex((other) => other.id === group.id) + 1) % (docked.length || 1)];
+        // the windows after the docked groups, in an order that does not depend on the one in front
+        const all = [...docked, ...[...view.floating].sort((a, b) => (a.id < b.id ? -1 : 1))];
+        const nextGroup = all[(all.findIndex((other) => other.id === group.id) + 1) % all.length];
         const elsewhere = floating || docked.length > 1;
 
         const moves = (panels: string[], enabled: boolean): MenuItem[] => {
@@ -1819,13 +1986,13 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
                 items.push(item('minimize', MENU_ICONS.minimize, movable, () => this.act(() => this.minimize(id))));
             }
             if (!alone) {
-                const all = whole.every((panel) => this.canMove(panel));
+                const free = whole.every((panel) => this.canMove(panel));
                 items.push({
                     label: this.labelOf('wholeGroup'),
                     icon: MENU_ICONS.group,
                     escape: true,
-                    disabled: !all,
-                    items: [...moves(whole, all), next(whole, all), ...(this.floatable() && !floating ? [float(whole, all)] : [])]
+                    disabled: !free,
+                    items: [...moves(whole, free), next(whole, free), ...(this.floatable() && !floating ? [float(whole, free)] : [])]
                 });
             }
         }
@@ -1876,9 +2043,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         if (!panels.every((id) => this.canMove(id) && openPanels(view).includes(id))) {
             return;
         }
-        const list = [...panels];
-        const active = list.length > 1 ? (groupOf(view, list[0])?.active ?? list[0]) : list[0];
-        this.act(() => this.commitMove(place(view, list, target, active), 'move', list, target));
+        this.act(() => this.commitMove('move', panels, target));
     }
 
     private shiftTab(id: string, by: number) {
@@ -1897,7 +2062,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             return;
         }
         this.lastUsed.set(group.active);
-        this.commit(dockGroup(view, id), 'move', group.active);
+        this.commit(dockGroup(this.whole(), id), 'move', group.active);
         this.announce(this.message('docked', { panel: this.names(group.panels) }));
         this.focusLater(() => this.tabOf(group.active));
     }
@@ -1925,10 +2090,15 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             const separator = this.geometry().separators.find((other) => other.index === index && sameList(other.path.map(String), around.path.map(String)))!;
             const range = separatorRange(root, separator, metrics, this.limits());
             const now = Math.max(range.min, Math.min(range.max, range.now + ((last ? -sign : sign) * MENU_STEP) / range.share));
-            this.commit({ ...view, root: moveSeparator(view.root!, separator, now, root) }, 'resize', group.active);
+            this.commit(this.withSeparator(separator, now, root), 'resize', group.active);
         }
         this.announceSize(id);
         this.focusLater(() => this.tabOf(group.active));
+    }
+
+    private withSeparator(separator: Pick<Separator, 'path' | 'index'>, now: number, shown: LayoutNode): Layout {
+        const whole = this.whole();
+        return { ...whole, root: moveSeparator(whole.root!, separator, now, shown) };
     }
 
     private announceSize(id: string) {
@@ -1955,7 +2125,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         }
         const next = reachable(bounds, metrics, metrics.header, this.limits().of(group));
         const rounded = { x: Math.round(next.x), y: Math.round(next.y), width: Math.round(next.width), height: Math.round(next.height) };
-        this.commit(setBounds(this.view(), id, rounded), bounds.width === group.width && bounds.height === group.height ? 'move' : 'resize', group.active);
+        this.commit(setBounds(this.whole(), id, rounded), bounds.width === group.width && bounds.height === group.height ? 'move' : 'resize', group.active);
     }
 
     private shiftWindow(id: string, x: number, y: number, focusTab = true) {
@@ -1991,26 +2161,55 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         return buttons.find((button) => button.getAttribute('data-p-rail') === id) ?? null;
     }
 
-    private revealTab(id: string) {
-        const tab = this.tabOf(id);
-        const list = tab?.parentElement;
-        if (!tab || !list || list.scrollWidth <= list.clientWidth) {
-            return;
+    /** The lists of tabs of this layout, not those of a layout in a panel. */
+    private tabLists(): HTMLElement[] {
+        return Array.from(this.areaEl().nativeElement.children).flatMap((child) => (child.hasAttribute('data-p-group') ? ((child.firstElementChild?.firstElementChild as HTMLElement | null) ?? []) : []));
+    }
+
+    /** Scrolls each list to its active tab, and marks the sides where it goes on. */
+    private revealTabs() {
+        const lists = this.tabLists().filter((list) => list.scrollWidth > list.clientWidth);
+        const scale = lists.length ? this.scale() : null;
+        for (const list of lists) {
+            const tab = Array.from(list.children).find((child) => child.getAttribute('aria-selected') === 'true');
+            if (tab) {
+                // the list only: scrollIntoView would also scroll the page
+                const [outer, inner] = [list.getBoundingClientRect(), tab.getBoundingClientRect()];
+                const margin = Math.max(0, Math.min(FADE * scale!.x, (outer.width - inner.width) / 2));
+                const before = outer.left + margin - inner.left;
+                const after = inner.right - outer.right + margin;
+                const by = inner.width > outer.width ? (isRtl(list) ? after : -before) : before > 0 ? -before : after > 0 ? after : 0;
+                if (Math.abs(by) > 0.5) {
+                    list.scrollLeft += by / scale!.x;
+                }
+            }
         }
-        // the list only: scrollIntoView would also scroll the page
-        const [outer, inner] = [list.getBoundingClientRect(), tab.getBoundingClientRect()];
-        if (inner.left < outer.left) {
-            list.scrollLeft -= outer.left - inner.left;
-        } else if (inner.right > outer.right) {
-            list.scrollLeft += Math.min(inner.right - outer.right, inner.left - outer.left);
-        }
+        this.tabLists().forEach((list) => this.markOverflow(list));
+    }
+
+    private markOverflow(list: HTMLElement) {
+        const hidden = list.scrollWidth - list.clientWidth;
+        const left = hidden > 1 ? (isRtl(list) ? hidden + list.scrollLeft : list.scrollLeft) : 0;
+        const more = [left > 1 ? 'left' : '', hidden - left > 1 ? 'right' : ''].filter(Boolean).join(' ');
+        more ? list.setAttribute('data-p-more', more) : list.removeAttribute('data-p-more');
+    }
+
+    /** How much the page shrinks or enlarges the layout, with a transform or a zoom. */
+    private scale(): { x: number; y: number } {
+        const area = this.areaEl().nativeElement;
+        const { width, height } = area.getBoundingClientRect();
+        return { x: width / area.offsetWidth || 1, y: height / area.offsetHeight || 1 };
     }
 
     /******************** Focus ********************/
 
     private hasFocus(): boolean {
         const active = this.document.activeElement;
-        return this.userAction || (!!active && active !== this.document.body && (this.el.nativeElement as HTMLElement).contains(active)) || this.focusLost();
+        if (!active || active === this.document.body) {
+            // or it is on its way: with zone.js, two calls in a row have a render between them
+            return this.userAction || this.focusPlanned || this.focusLost();
+        }
+        return this.userAction || (this.el.nativeElement as HTMLElement).contains(active);
     }
 
     /** Whether the element that had the focus is gone, and nothing took it. */
@@ -2031,6 +2230,35 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             },
             { injector: this.injector }
         );
+    }
+
+    /**
+     * The answer to a request to close came. It was given in a dialog most of the time, that goes away after this and leaves the focus
+     * nowhere: it comes back here then. The user who went elsewhere meanwhile stays there.
+     */
+    private focusAfterAnswer(from: Element | null, find: () => HTMLElement | null) {
+        const active = this.document.activeElement;
+        if (!active || active === this.document.body || active === from) {
+            this.focusLater(find);
+            return;
+        }
+        const dialog = active.closest('dialog, [role="dialog"], [role="alertdialog"]');
+        if (!dialog || dialog.contains(this.el.nativeElement)) {
+            return;
+        }
+        // no event says that an element with the focus is gone
+        const wait = () => {
+            const current = this.document.activeElement;
+            if (this.destroyed) {
+                return;
+            }
+            if (current && dialog.contains(current)) {
+                requestAnimationFrame(wait);
+            } else if (!current || current === this.document.body) {
+                find()?.focus({ preventScroll: true });
+            }
+        };
+        this.zone.runOutsideAngular(() => requestAnimationFrame(wait));
     }
 
     private fallbackFocus(): HTMLElement | null {
@@ -2088,7 +2316,8 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             listen<PointerEvent>(area, 'pointerdown', (event) => this.onPointerDown(event));
             listen<MouseEvent>(area, 'dblclick', (event) => this.onDoubleClick(event));
             listen<MouseEvent>(area, 'contextmenu', (event) => this.onContextMenu(event));
-            listen(area, 'scroll', (event) => this.slots?.onScroll(event.target), { capture: true, passive: true });
+            listen(area, 'scroll', (event) => this.onScroll(event), { capture: true, passive: true });
+            listen(this.document.defaultView!, 'blur', () => setTimeout(() => this.onFrameFocus()));
             listen<KeyboardEvent>(host, 'keydown', (event) => this.onKeydown(event));
             listen<FocusEvent>(host, 'focusin', (event) => this.onFocusIn(event));
             listen<FocusEvent>(host, 'focusout', (event) => this.onFocusOut(event));
@@ -2096,6 +2325,34 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             if (typeof ResizeObserver !== 'undefined') {
                 this.resizeObserver = new ResizeObserver(() => this.measure());
                 this.resizeObserver.observe(area);
+            }
+        });
+    }
+
+    private onScroll(event: Event) {
+        this.slots?.onScroll(event.target);
+        const list = event.target as HTMLElement;
+        if (list.parentElement?.parentElement?.parentElement === this.areaEl().nativeElement && list.getAttribute('role') === 'tablist') {
+            this.markOverflow(list);
+        }
+    }
+
+    /** A press in an iframe is not seen from here, only the focus that it takes. */
+    private onFrameFocus() {
+        const frame = this.document.activeElement;
+        if (this.destroyed || frame?.tagName !== 'IFRAME') {
+            return;
+        }
+        const child = this.slots?.childOf(frame) ?? null;
+        const overlay = this.overlay();
+        const region = this.regionOf(child);
+        this.zone.run(() => {
+            if (overlay && child?.getAttribute('data-p-panel') !== overlay) {
+                this.closeOverlay(false);
+            }
+            if (region) {
+                this.lastUsed.set(region.group.active);
+                region.kind === 'floating' ? this.commit(activatePanel(this.whole(), region.group.active), 'activate', region.group.active) : this.keepInFront(region);
             }
         });
     }
@@ -2139,6 +2396,9 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         const active = this.regionOf(child)?.group.active;
         if (active && active !== this.activePanel()) {
             this.zone.run(() => this.lastUsed.set(active));
+        }
+        if (active && this.stacked()) {
+            this.usedInStack = active;
         }
     }
 
@@ -2211,6 +2471,9 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         if (event.defaultPrevented) {
             return;
         }
+        if (!PASSING_KEYS.has(event.key) && this.whole() !== this.view()) {
+            this.keepInFront(this.regionOf(this.slots?.childOf(event.target as Element) ?? null));
+        }
         // the other keys are for the content, which does not need a change detection here
         const child = KEYS.has(event.key) ? this.slots?.childOf(event.target as Element) : null;
         if (!KEYS.has(event.key) || (child?.hasAttribute('data-p-panel') && event.key !== 'F6' && event.key !== 'Escape')) {
@@ -2229,7 +2492,16 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         }
         const target = event.target as HTMLElement;
         const child = this.slots?.childOf(target) ?? null;
+        const minimized = target.getAttribute('data-p-rail');
+        if (minimized !== null && event.key === 'Delete' && !event.ctrlKey && !event.altKey && !event.metaKey && this.railButtonOf(minimized) === target) {
+            const closes = this.canClose(minimized, 'overlay');
+            closes && void this.requestClose(minimized, event);
+            return closes;
+        }
         if (event.key === 'Escape') {
+            if (this.coveredByOverlay(target)) {
+                return false;
+            }
             if (this.overlay()) {
                 this.closeOverlay(true);
                 return true;
@@ -2251,6 +2523,23 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         return !!id && this.onTabKey(event, id, this.regionOf(child)!);
     }
 
+    /**
+     * Whether something is open over the layout: a dialog, a popover, a calendar. Escape is for it. Those that listen to the document
+     * only close after this, so that they cannot say it with `preventDefault`.
+     */
+    private coveredByOverlay(target: Element): boolean {
+        const host = this.el.nativeElement as HTMLElement;
+        const near = target.closest('dialog, [role="dialog"], [role="alertdialog"]');
+        if (near && host.contains(near)) {
+            return true;
+        }
+        // the overlays of the library have a z-index in their style, unlike a banner that is there all the time
+        return Array.from(this.document.querySelectorAll<HTMLElement>('dialog[open], [popover], [role][style*="z-index"]')).some((element) => {
+            const overlay = element.tagName === 'DIALOG' || (element.hasAttribute('popover') && element.matches(':popover-open')) || ['dialog', 'alertdialog', 'complementary'].includes(element.getAttribute('role')!);
+            return overlay && !element.contains(host) && !!element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden';
+        });
+    }
+
     private onTabKey(event: KeyboardEvent, id: string, region: Region): boolean {
         const { panels } = region.group;
         const index = panels.indexOf(id);
@@ -2263,11 +2552,9 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             return false;
         }
         if (event.key === 'Delete') {
-            if (region.kind !== 'docked' && region.kind !== 'floating') {
-                return false;
-            }
-            void this.requestClose(id, event);
-            return true;
+            const closes = this.canClose(id, region.kind);
+            closes && void this.requestClose(id, event);
+            return closes;
         }
         const step = key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0;
         if (step && event.shiftKey) {
@@ -2308,8 +2595,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         const range = separatorRange(root, separator, metrics, this.limits());
         const now = Math.max(range.min, Math.min(range.max, value(range)));
         if (Math.abs(now - range.now) > 1e-6) {
-            const view = this.view();
-            this.commit({ ...view, root: moveSeparator(view.root!, separator, now, root) }, 'resize');
+            this.commit(this.withSeparator(separator, now, root), 'resize');
         }
     }
 
@@ -2360,7 +2646,10 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         const holder = child ?? this.slots?.childOf(event.target as Element) ?? null;
         const region = this.regionOf(holder);
         if (region?.kind === 'floating' && this.view().floating.at(-1)?.id !== region.key) {
-            this.zone.run(() => this.commit(bringToFront(this.view(), region.key), 'activate', region.group.active));
+            this.zone.run(() => this.commit(bringToFront(this.whole(), region.key), 'activate', region.group.active));
+        }
+        if (holder?.hasAttribute('data-p-panel')) {
+            this.keepInFront(region);
         }
         if (!child || event.button !== 0 || this.gesturing) {
             return;
@@ -2417,6 +2706,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         event.preventDefault();
         element.focus({ preventScroll: true });
         const row = separator.direction === 'row';
+        const scale = this.scale();
         const sign = row && isRtl(this.el.nativeElement) ? -1 : 1;
         const limits = this.limits();
         const range = separatorRange(root, separator, metrics, limits);
@@ -2427,16 +2717,15 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             immediate: true,
             start: () => this.setBusy(row ? 'col-resize' : 'row-resize'),
             move: (move) => {
-                const delta = sign * (row ? move.clientX - event.clientX : move.clientY - event.clientY);
+                const delta = sign * (row ? (move.clientX - event.clientX) / scale.x : (move.clientY - event.clientY) / scale.y);
                 now = Math.max(range.min, Math.min(range.max, range.now + delta / (range.room || 1)));
                 show(now);
                 element.setAttribute('aria-valuenow', String(Math.round(now * 100)));
             },
             end: (committed) => {
-                const view = this.view();
                 const stillThere = this.geometry().separators.find((other) => separatorKey(other) === key && other.direction === separator.direction);
                 if (committed && now !== range.now && stillThere && this.canResize()) {
-                    this.zone.run(() => this.commit({ ...view, root: moveSeparator(view.root!, separator, now, this.fitted()!) }, 'resize'));
+                    this.zone.run(() => this.commit(this.withSeparator(separator, now, this.fitted()!), 'resize'));
                 } else {
                     this.showSizes(this.fitted(), this.boxElements());
                     element.setAttribute('aria-valuenow', String(Math.round(range.now * 100)));
@@ -2482,6 +2771,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             return;
         }
         const elements = this.boxElements();
+        const scale = this.scale();
         const sign = isRtl(this.el.nativeElement) ? -1 : 1;
         const min = this.limits().of(region.group);
         const show = (next: DockLayoutBounds) => {
@@ -2502,15 +2792,15 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             immediate: resize,
             start: () => this.setBusy(resize ? 'nwse-resize' : 'move'),
             move: (move) => {
-                const x = Math.round(sign * (move.clientX - event.clientX));
-                const y = Math.round(move.clientY - event.clientY);
+                const x = Math.round((sign * (move.clientX - event.clientX)) / scale.x);
+                const y = Math.round((move.clientY - event.clientY) / scale.y);
                 const wanted = resize ? { ...bounds, width: Math.min(bounds.width + x, metrics.width - bounds.x), height: Math.min(bounds.height + y, metrics.height - bounds.y) } : { ...bounds, x: bounds.x + x, y: bounds.y + y };
                 next = reachable(wanted, metrics, metrics.header, min);
                 show(next);
             },
             end: (committed) => {
                 if (committed && this.boundsOf(region.key)) {
-                    this.zone.run(() => this.commit(setBounds(this.view(), region.key, next), resize ? 'resize' : 'move', region.group.active));
+                    this.zone.run(() => this.commit(setBounds(this.whole(), region.key, next), resize ? 'resize' : 'move', region.group.active));
                 } else {
                     show(this.boundsOf(region.key) ?? bounds);
                 }
@@ -2564,7 +2854,9 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         const area = this.areaEl().nativeElement;
         const origin = area.getBoundingClientRect();
         const rtl = isRtl(area);
-        const start = (rect: DOMRect) => (rtl ? origin.right - rect.right : rect.left - origin.left);
+        // in the pixels of the layout, when the page scales it
+        const scale = this.scale();
+        const start = (rect: DOMRect) => (rtl ? origin.right - rect.right : rect.left - origin.left) / scale.x;
         const elements = this.boxElements();
         const groups = this.regions()
             .filter((region) => region.visible && (region.kind === 'docked' || region.kind === 'floating'))
@@ -2577,21 +2869,21 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
                 const rect = element.getBoundingClientRect();
                 const tabs = Array.from(header.querySelectorAll('[data-p-tab]'), (tab) => {
                     const box = tab.getBoundingClientRect();
-                    return { start: start(box), end: start(box) + box.width };
+                    return { start: start(box), end: start(box) + box.width / scale.x };
                 });
                 return [
                     {
                         id: region.key,
                         panels: region.group.panels,
                         floating: region.kind === 'floating',
-                        rect: { x: start(rect), y: rect.top - origin.top, width: rect.width, height: rect.height },
-                        header: header.getBoundingClientRect().height,
+                        rect: { x: start(rect), y: (rect.top - origin.top) / scale.y, width: rect.width / scale.x, height: rect.height / scale.y },
+                        header: header.getBoundingClientRect().height / scale.y,
                         tabs
                     }
                 ];
             });
         this.contextStale = false;
-        this.dropContext = { size: { width: origin.width, height: origin.height }, groups, origin, rtl };
+        this.dropContext = { size: { width: origin.width / scale.x, height: origin.height / scale.y }, groups, origin, scale, rtl };
         this.showDrop();
     }
 
@@ -2605,8 +2897,8 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         if (!context || !lastMove || !drag) {
             return;
         }
-        const left = lastMove.clientX - context.origin.left;
-        const y = lastMove.clientY - context.origin.top;
+        const left = (lastMove.clientX - context.origin.left) / context.scale.x;
+        const y = (lastMove.clientY - context.origin.top) / context.scale.y;
         const hit = dropAt(context, drag.panels, context.rtl ? context.size.width - left : left, y);
         this.hit = hit;
         const indicator = this.childWith('data-p-drop', '');

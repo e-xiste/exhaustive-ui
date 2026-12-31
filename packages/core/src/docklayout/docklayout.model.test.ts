@@ -15,9 +15,11 @@ import {
     isGroup,
     Layout,
     Limits,
+    MAX_MISSING,
     moveSeparator,
     nearestEdge,
     Node,
+    noteMissing,
     openPanels,
     panelsOf,
     place,
@@ -28,7 +30,9 @@ import {
     settle,
     setBounds,
     Target,
-    toRect
+    toRect,
+    visibleLayout,
+    wholeIndex
 } from './docklayout.model';
 
 /** A small generator, so that a failure can be played again. */
@@ -44,15 +48,47 @@ function randomFrom(seed: number) {
 }
 
 const AREA = { width: 1200, height: 800 };
+/** Asks for a random layout by moving panels around. */
+function randomLayout({ next, pick }: ReturnType<typeof randomFrom>, panels: readonly string[]): Layout {
+    let layout = settle(emptyLayout(), panels);
+    const side = () => pick(['start', 'end', 'top', 'bottom'] as const);
+    for (let step = 0; step < 25; step++) {
+        const panel = pick(panels);
+        const groups = [...groupsOf(layout.root), ...layout.floating];
+        const separators = geometryOf(layout.root).separators;
+        const choice = next();
+        if (choice < 0.55) {
+            const target: Target = groups.length && next() < 0.7 ? { kind: 'split', group: pick(groups).id, side: side() } : { kind: 'edge', side: side() };
+            layout = openPanels(layout).includes(panel) ? place(layout, [panel], target) : putBack(layout, panel);
+        } else if (choice < 0.65 && separators.length) {
+            layout = { ...layout, root: moveSeparator(layout.root!, pick(separators), 0.1 + next() * 0.8) };
+        } else if (choice < 0.75) {
+            layout = place(layout, [panel], { kind: 'floating', bounds: { x: Math.floor(next() * 500), y: 10, width: 300, height: 200 } });
+        } else if (choice < 0.83) {
+            layout = place(layout, [panel], { kind: 'minimized', side: pick(['start', 'end', 'bottom']) });
+        } else if (choice < 0.88) {
+            layout = closePanel(layout, panel);
+        } else if (openPanels(layout).includes(panel)) {
+            layout = activatePanel(layout, panel);
+        }
+    }
+    const docked = groupsOf(layout.root);
+    return docked.length && next() < 0.4 ? { ...layout, maximized: pick(docked).id } : { ...layout, maximized: null };
+}
+
+const reload = (layout: Layout) => readLayout(JSON.parse(JSON.stringify(layout)));
+
 const LIMITS: Limits = { gap: 6, of: () => ({ width: 0, height: 0 }) };
 
 const group = (id: string, ...panels: string[]): Group => ({ id, panels, active: panels[0] });
 
 /** What has to be true of every layout, whatever was done to it. */
-function check(layout: Layout, declared: readonly string[]) {
+function check(whole: Layout, declared: readonly string[]) {
+    const all = openPanels(whole);
+    expect(new Set(all).size).toBe(all.length);
+    const layout = visibleLayout(whole, new Set(declared));
     const open = openPanels(layout);
-    expect(new Set(open).size).toBe(open.length);
-    expect([...open, ...layout.closed].sort()).toEqual([...declared].sort());
+    expect([...open, ...layout.closed.filter((panel) => declared.includes(panel))].sort()).toEqual([...declared].sort());
     const groups = [...groupsOf(layout.root), ...layout.floating];
     expect(new Set(groups.map((item) => item.id)).size).toBe(groups.length);
     groups.forEach((item) => {
@@ -98,6 +134,7 @@ describe('DockLayout model', () => {
             const panels = Array.from({ length: 12 }, (_, index) => `p${index}`);
             let declared = panels.slice(0, 8);
             const seen = new Set(declared);
+            let present = new Set(declared);
             let layout = settle(emptyLayout(), declared, new Set());
             for (let step = 0; step < 200; step++) {
                 const panel = pick(declared);
@@ -154,8 +191,9 @@ describe('DockLayout model', () => {
                     default:
                         declared = panels.filter((id) => (declared.includes(id) ? next() > 0.1 : next() > 0.8));
                         declared.length || (declared = ['p0']);
-                        layout = settle(layout, declared, seen);
+                        layout = settle(layout, declared, seen, present);
                         declared.forEach((id) => seen.add(id));
+                        present = new Set(declared);
                 }
                 check(layout, declared);
                 // a saved layout reads back the same, and reading it twice changes nothing
@@ -190,6 +228,15 @@ describe('DockLayout model', () => {
         it('should give missing sizes an equal share, and flatten nested splits', () => {
             const layout = readLayout({ root: { direction: 'row', children: [{ panels: ['a'] }, { direction: 'row', children: [{ panels: ['b'] }, { panels: ['c'] }] }] } });
             expect(layout.root).toEqual(expect.objectContaining({ direction: 'row', sizes: [0.5, 0.25, 0.25] }));
+        });
+
+        it('should keep a side that was reduced to nothing', () => {
+            const layout = readLayout({ root: { direction: 'row', sizes: [1, 0], children: [group('a', '1'), group('b', '2')] } });
+            expect((layout.root as any).sizes).toEqual([1, 0]);
+            const none = readLayout({ root: { direction: 'row', sizes: [0, 0], children: [group('a', '1'), group('b', '2')] } });
+            expect((none.root as any).sizes).toEqual([0.5, 0.5]);
+            const huge = readLayout({ root: { direction: 'row', sizes: [Number.MAX_VALUE, Number.MAX_VALUE], children: [group('a', '1'), group('b', '2')] } });
+            expect((huge.root as any).sizes).toEqual([0.5, 0.5]);
         });
 
         it('should stop at a depth no layout has', () => {
@@ -245,15 +292,103 @@ describe('DockLayout model', () => {
         });
 
         it('should keep the place of a panel that is declared later', () => {
-            const without = settle(layout, ['files', 'changes', 'ts', 'html', 'css', 'console'], new Set());
-            expect(openPanels(without)).not.toContain('preview');
-            expect(settle(readLayout(JSON.parse(JSON.stringify(without))), panelsOf(layout.root), new Set()).root).toEqual(layout.root);
+            const declared = ['files', 'changes', 'ts', 'html', 'css', 'console'];
+            const without = settle(layout, declared);
+            expect(without).toBe(layout);
+            const visible = visibleLayout(without, new Set(declared));
+            expect(openPanels(visible)).toEqual(declared);
+            expect((visible.root as any).sizes[0]).toBeCloseTo(0.2 / 0.7, 5);
+            expect(settle(reload(without), panelsOf(layout.root)).root).toEqual(layout.root);
         });
 
         it('should open a panel nobody mentions, and leave a closed one closed', () => {
             const next = settle(closePanel(layout, 'css'), [...panelsOf(layout.root), 'new'], new Set());
             expect(groupOf(next, 'new')!.id).toBe('main');
             expect(next.closed).toEqual(['css']);
+        });
+    });
+
+    describe('panels that arrive late', () => {
+        it('should give the saved layout back, whatever comes late and in any order', () => {
+            for (let seed = 1; seed <= 400; seed++) {
+                const random = randomFrom(seed);
+                const { next } = random;
+                const panels = Array.from({ length: 3 + Math.floor(next() * 9) }, (_, index) => `p${index}`);
+                const saved = randomLayout(random, panels);
+                const late = panels.filter(() => next() < 0.6);
+                let declared = panels.filter((panel) => !late.includes(panel));
+                const seen = new Set<string>();
+                let present = new Set<string>();
+                let layout = reload(saved);
+                const arrive = () => {
+                    layout = settle(layout, declared, seen, present);
+                    declared.forEach((panel) => seen.add(panel));
+                    present = new Set(declared);
+                    check(layout, declared);
+                    // what is written meanwhile is as good as the one before
+                    layout = reload(noteMissing(layout, declared));
+                    expect({ ...layout, missing: [] }, `seed ${seed}`).toEqual(saved);
+                };
+                arrive();
+                while (late.length) {
+                    const batch = Array.from({ length: Math.min(late.length, 1 + Math.floor(next() * 3)) }, () => late.splice(Math.floor(next() * late.length), 1)[0]);
+                    declared = next() < 0.5 ? [...declared, ...batch] : [...batch, ...declared];
+                    arrive();
+                }
+                expect(layout, `seed ${seed}`).toEqual(saved);
+                expect(visibleLayout(layout, present)).toBe(layout);
+            }
+        });
+
+        it('should change only what is seen when a separator moves', () => {
+            for (let seed = 1; seed <= 200; seed++) {
+                const random = randomFrom(seed);
+                const panels = Array.from({ length: 9 }, (_, index) => `p${index}`);
+                const layout = randomLayout(random, panels);
+                const known = new Set(panels.filter(() => random.next() < 0.6));
+                const visible = visibleLayout(layout, known);
+                const separators = geometryOf(visible.root).separators;
+                if (!separators.length) {
+                    continue;
+                }
+                const separator = random.pick(separators);
+                const now = 0.1 + random.next() * 0.8;
+                const next = { ...layout, root: moveSeparator(layout.root!, separator, now, visible.root!) };
+                const expected = geometryOf(moveSeparator(visible.root!, separator, now)).groups.map(({ box }) => toRect(box, AREA, 0));
+                const result = geometryOf(visibleLayout(next, known).root).groups.map(({ box }) => toRect(box, AREA, 0));
+                expect(openPanels(next)).toEqual(openPanels(layout));
+                result.forEach((rect, index) => (['x', 'y', 'width', 'height'] as const).forEach((side) => expect(Math.abs(rect[side] - expected[index][side]), `seed ${seed}`).toBeLessThan(1)));
+            }
+        });
+
+        it('should count the tabs that are seen', () => {
+            const layout = readLayout({ root: group('g', 'a', 'late', 'b', 'late2') });
+            const known = new Set(['a', 'b']);
+            expect([0, 1, 2, undefined].map((index) => wholeIndex(layout, 'g', known, index))).toEqual([0, 2, 3, undefined]);
+        });
+
+        it('should show the next tab while the one in front is missing, and ignore a maximized group nobody sees', () => {
+            const layout = readLayout({ maximized: 'b', root: { direction: 'row', children: [{ id: 'a', panels: ['1', '2', '3'], active: '2' }, group('b', '4')] } });
+            const visible = visibleLayout(layout, new Set(['1', '3']));
+            expect(visible.root).toEqual({ id: 'a', panels: ['1', '3'], active: '3' });
+            expect(visible.maximized).toBeNull();
+            expect(visibleLayout(layout, new Set(['1', '2', '3', '4']), false).maximized).toBeNull();
+        });
+
+        it('should open an unknown panel where it is seen', () => {
+            const layout = readLayout({ root: { direction: 'row', sizes: [0.8, 0.2], children: [group('big', 'late'), group('small', 'a')] } });
+            expect(groupOf(settle(layout, ['a', 'new']), 'new')!.id).toBe('small');
+        });
+
+        it('should forget the oldest of the panels that never come back, but none of a layout that loads', () => {
+            const many = Array.from({ length: MAX_MISSING + 50 }, (_, index) => `old${index}`);
+            const first = noteMissing(settle(readLayout({ root: group('g', 'a', ...many) }), ['a']), ['a']);
+            expect(openPanels(first)).toHaveLength(MAX_MISSING + 51);
+            const second = noteMissing(reload(first), ['a']);
+            expect(openPanels(second)).toEqual(['a', ...many.slice(50)]);
+            expect(second.missing).toHaveLength(MAX_MISSING);
+            expect(settle(second, ['a', 'old60']).missing).not.toContain('old60');
+            expect(noteMissing(second, ['a'])).toBe(second);
         });
     });
 
