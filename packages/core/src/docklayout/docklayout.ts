@@ -1138,6 +1138,11 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
 
     private frameTimer: ReturnType<typeof setTimeout> | undefined;
 
+    /** The iframe that has the focus, as last seen, and whether the pointer is over one. */
+    private focusedFrame: Element | null = null;
+
+    private overFrame = false;
+
     /** Where the layout is saved. */
     private readonly storageKey = computed(() => (this.stateKey() ? `${this.stateStorage()} ${this.stateKey()}` : null));
 
@@ -1255,6 +1260,7 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         this.resizeObserver?.disconnect();
         this.stopListening.forEach((stop) => stop());
         clearTimeout(this.announceTimer);
+        clearTimeout(this.frameTimer);
     }
 
     /******************** Methods ********************/
@@ -2320,7 +2326,18 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
             listen<MouseEvent>(area, 'dblclick', (event) => this.onDoubleClick(event));
             listen<MouseEvent>(area, 'contextmenu', (event) => this.onContextMenu(event));
             listen(area, 'scroll', (event) => this.onScroll(event), { capture: true, passive: true });
-            listen(this.document.defaultView!, 'blur', () => setTimeout(() => this.onFrameFocus()));
+            listen(this.document.defaultView!, 'blur', () => {
+                this.focusedFrame = null;
+                setTimeout(() => this.watchFrames());
+            });
+            listen(this.document, 'focusin', (event) => (event.target as Element).tagName !== 'IFRAME' && (this.focusedFrame = null));
+            listen(this.document, 'pointerover', (event) => {
+                const over = (event.target as Element).tagName === 'IFRAME';
+                if (over !== this.overFrame) {
+                    this.overFrame = over;
+                    over && this.watchFrames();
+                }
+            });
             listen<KeyboardEvent>(host, 'keydown', (event) => this.onKeydown(event));
             listen<FocusEvent>(host, 'focusin', (event) => this.onFocusIn(event));
             listen<FocusEvent>(host, 'focusout', (event) => this.onFocusOut(event));
@@ -2340,16 +2357,23 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         }
     }
 
-    /** A press in an iframe is not seen from here, only the focus that it takes. */
-    private onFrameFocus(before: Element | null = null) {
-        const frame = this.document.activeElement;
+    /**
+     * A press in an iframe is not seen from here, only the focus that it takes. The window loses the focus then, but Firefox does not
+     * say it, and no browser says that the focus goes from an iframe to another: this looks again while one has it or is under the pointer.
+     */
+    private watchFrames() {
         clearTimeout(this.frameTimer);
-        if (this.destroyed || frame?.tagName !== 'IFRAME') {
+        if (this.destroyed) {
             return;
         }
-        // no event says that the focus goes from an iframe to another
-        this.frameTimer = setTimeout(() => this.onFrameFocus(frame), 200);
-        if (frame === before) {
+        const active = this.document.activeElement;
+        const frame = active?.tagName === 'IFRAME' ? active : null;
+        const before = this.focusedFrame;
+        this.focusedFrame = frame;
+        if (frame || this.overFrame) {
+            this.frameTimer = setTimeout(() => this.watchFrames(), 200);
+        }
+        if (!frame || frame === before) {
             return;
         }
         const child = this.slots?.childOf(frame) ?? null;

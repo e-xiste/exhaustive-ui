@@ -579,6 +579,23 @@ describe('DockLayout behavior', () => {
             expect(host.dock().activePanel()).toBe('c');
         });
 
+        it('should see it without a blur of the window, as in Firefox', async () => {
+            await create();
+            host.dock().minimize('c');
+            host.dock().activate('c');
+            await settled(fixture);
+            tab('c').focus();
+            const silent = (event: Event) => event.stopImmediatePropagation();
+            window.addEventListener('blur', silent, true);
+            try {
+                pointer(find('.frame-a'), 'pointerover', 0, 0);
+                find('.frame-a').focus();
+                await until(() => host.dock().overlay() === null);
+            } finally {
+                window.removeEventListener('blur', silent, true);
+            }
+        });
+
         it('should see the focus go from an iframe to another', async () => {
             await create();
             host.dock().minimize('c');
