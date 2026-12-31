@@ -13,7 +13,12 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <app-docsectiontext>
             <p>
                 Below <i>stackBelow</i>, 576 pixels by default, every open panel is a tab of a single group: splits would be too narrow to use. It is the width of the component that counts, not the one of the screen. The layout itself does not
-                change, so it comes back when there is room again. <i>stackBelow="0"</i> never does it.
+                change, so it comes back when there is room again, with the panel used last in front. <i>stackBelow="0"</i> never does it.
+            </p>
+            <p>Panels can be closed there, with the button or the <i>Delete</i> key, but not moved: the menu of the group is not shown.</p>
+            <p>
+                The server does not know the width. A page it renders shows the splits first, then the single group as soon as the page runs on a small screen. If that matters, render the layout in the browser only, with <i>&#64;defer</i> and a
+                placeholder of the same height.
             </p>
             <p>With a finger, a swipe scrolls the tabs, and a long press takes one to move it. Tabs that do not fit scroll too, and the active one is always in view.</p>
         </app-docsectiontext>

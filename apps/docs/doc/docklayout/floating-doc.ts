@@ -12,7 +12,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <app-docsectiontext>
             <p>
                 <b>Open in a floating window</b> in the menu of a group takes a panel out of the layout, and so does the <i>float</i> method, with a position and a size in pixels. Drag its header to move the window, its corner to resize it, and a tab
-                to dock it somewhere. <b>Dock the window</b> puts its panels back where they were.
+                to dock it somewhere. <b>Dock the window</b> puts its panels back where they were. <b>Move to the next group</b> goes through the windows too, after the docked groups.
             </p>
             <p>A window stays inside the layout and within reach when the layout shrinks. The one that is used last is in front. <i>minSize</i> sets the smallest size of a panel, docked or floating.</p>
         </app-docsectiontext>

@@ -16,12 +16,18 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
             <p>
                 To save it elsewhere, store the value of <i>layout</i> and give it back later. <i>onLayoutChange</i> is emitted once per action, at the end of a drag, with the <i>layout</i> and the <i>action</i>: <i>activate</i>, a tab that comes in
-                front, is one you may want to skip. <i>reset</i> goes back to the first layout the application gave.
+                front, is one you may want to skip. <i>reset</i> goes back to the first layout the application gave. It closes the panels that this layout closes, and so does a new value of <i>layout</i>, without <i>onBeforeClose</i>: ask before you
+                call it if there can be unsaved changes.
             </p>
             <p>
                 A saved layout can be older than the application. A panel it does not mention opens in the largest group, so a new panel is never hidden; a panel that no longer exists is left out, and its place kept in case it comes back. Duplicates,
                 sizes that are not positive numbers and anything that is not a layout are ignored without an error.
             </p>
+            <p>
+                The panels can also come later than the layout, when they depend on a request for example. In any order, each one finds its place, its size and its tab, and what is saved in the meantime is complete. If the user moves something
+                before, what is missing stays where it was, except in a group that is moved as a whole: all its panels go with it. The places of 200 missing panels are kept; past that, the oldest are forgotten.
+            </p>
+            <p>When <i>stateKey</i> changes, the layout saved under the new key is loaded, or the first layout the application gave if there is none. A page rendered on the server shows that first layout until the browser reads the saved one.</p>
         </app-docsectiontext>
         <div class="card">
             <p-button label="Reset the layout" size="small" severity="secondary" (onClick)="dock().reset()" class="block mb-4" />

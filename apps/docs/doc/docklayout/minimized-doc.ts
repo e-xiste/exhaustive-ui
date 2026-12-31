@@ -12,7 +12,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <app-docsectiontext>
             <p>
                 <b>Minimize to the edge</b>, or the <i>minimize</i> method, leaves only the name of a panel on the nearest edge. Its button shows the panel over the layout, until you press Escape or go elsewhere; <b>Keep open</b> docks it where it
-                was. The three edges are <i>start</i>, <i>end</i> and <i>bottom</i>.
+                was, and the cross, or <i>Delete</i> on its button, closes it. The three edges are <i>start</i>, <i>end</i> and <i>bottom</i>.
             </p>
             <p><b>Maximize</b> gives the whole layout to a group, until <b>Restore size</b> or Escape. The other panels stay as they are behind it, with their content, and nothing in them can take the focus.</p>
         </app-docsectiontext>

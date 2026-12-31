@@ -522,7 +522,7 @@ export interface DockLayoutBeforeCloseEvent {
      */
     preventDefault: () => void;
     /**
-     * Waits for an answer: the panel is closed when it is true, and stays open when it is false or when it fails.
+     * Waits for an answer: the panel is closed when it is true, and stays open when it is false or when it fails. There is no time limit: a promise that never settles leaves the panel waiting.
      */
     waitUntil: (answer: Promise<boolean>) => void;
 }

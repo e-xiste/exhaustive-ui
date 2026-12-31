@@ -12,8 +12,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     template: `
         <app-docsectiontext>
             <p>
-                A preset is a layout like any other: write it to <i>layout</i>, and the panels go to their new places with their content. List the panels that a preset leaves out in <i>closed</i>; the others would open. The choice of presets belongs
-                to your application, so it uses your own controls.
+                A preset is a layout like any other: write it to <i>layout</i>, and the panels go to their new places with their content. List the panels that a preset leaves out in <i>closed</i>; the others would open. The panels it closes are
+                closed at once, without <i>onBeforeClose</i>. The choice of presets belongs to your application, so it uses your own controls.
             </p>
         </app-docsectiontext>
         <div class="card">

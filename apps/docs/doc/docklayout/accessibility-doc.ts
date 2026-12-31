@@ -21,7 +21,7 @@ import { Code } from '@/domain/code';
             </p>
             <p>
                 The panels never move in the document, so an <i>iframe</i> is not reloaded and a field keeps its text, but the Tab key and screen readers follow the layout as it is on screen. The panels behind a tab or a maximized group cannot take
-                the focus. When a panel closes, the focus goes to the tab that takes its place.
+                the focus. When a panel closes, the focus goes to the tab that takes its place, also after a question in a dialog.
             </p>
             <p>
                 The place where a panel lands has a border as well as a color. The marks remain visible in forced colors mode, and the transitions stop when the user asks for reduced motion. Every text comes from the labels, or for the whole
@@ -68,7 +68,7 @@ export class AccessibilityDoc {
             keys: [
                 ['tab / shift + tab', 'Move through the active tab, the buttons of its group, its panel, then the separator and the next group.'],
                 ['F6 / shift + F6', 'Go to the next or the previous group, from anywhere in the layout. Turn it off with groupNavigation.'],
-                ['escape', 'Give a maximized group its size back, or put a minimized panel away and return to its button. During a drag, cancel it.']
+                ['escape', 'Give a maximized group its size back, or put a minimized panel away and return to its button. A dialog or a list open over the layout closes first. During a drag, cancel it.']
             ]
         },
         {
@@ -107,7 +107,10 @@ export class AccessibilityDoc {
         },
         {
             title: 'Minimized Panel Keyboard Support',
-            keys: [['enter / space', 'Show the panel over the layout and go to it, or put it away.']]
+            keys: [
+                ['enter / space', 'Show the panel over the layout and go to it, or put it away.'],
+                ['delete', 'Close the panel, if it can be closed.']
+            ]
         }
     ];
 }

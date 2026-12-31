@@ -18,6 +18,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <i>unsaved</i> puts a mark on the tab, read as "Unsaved changes". <i>onBeforeClose</i> is emitted before a panel closes, from its button, the <i>Delete</i> key or the <i>close</i> method: call <i>preventDefault()</i> to keep it open,
                 or <i>waitUntil(promise)</i> to ask first. The panel closes when the promise gives <i>true</i>, and stays open for anything else, a rejection included. A second request during the wait gets the same answer.
             </p>
+            <p>
+                A promise that never settles leaves the panel open and waiting, and it cannot be closed any more: if yours depends on the network, give it a time limit. An answer that comes after the panel is gone, or after it became impossible to
+                close, does nothing. <i>reset</i> and a new value of <i>layout</i> do not ask.
+            </p>
             <p>A panel with <i>[closable]="false"</i> has no close button, and nothing closes it. <i>badge</i> adds a short text to the tab, such as a count.</p>
         </app-docsectiontext>
         <div class="card">
