@@ -82,6 +82,7 @@ export const routes: Routes = [
             { path: 'cookieconsent', loadChildren: () => import('@/pages/cookieconsent/routes') },
             { path: 'copybutton', loadChildren: () => import('@/pages/copybutton/routes') },
             { path: 'dashboardgrid', loadChildren: () => import('@/pages/dashboardgrid/routes') },
+            { path: 'docklayout', loadChildren: () => import('@/pages/docklayout/routes') },
             { path: 'diagram', loadChildren: () => import('@/pages/diagram/routes') },
             {
                 path: 'dataview',

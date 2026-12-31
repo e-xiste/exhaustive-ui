@@ -9,6 +9,13 @@ export interface NewComponent {
 /** The components ExhaustiveUI added on top of the PrimeNG v21 set, newest first: the landing page and the docs menu use them. */
 export const NEW_COMPONENTS: NewComponent[] = [
     {
+        id: 'docklayout',
+        name: 'DockLayout',
+        route: '/docklayout',
+        since: '22.28',
+        summary: 'A workspace whose panels the user arranges: tabs, splits, floating windows, panels minimized to the edges, all from the keyboard too. The content of a panel is kept when it moves, and the layout is plain JSON to save and restore.'
+    },
+    {
         id: 'codeeditor',
         name: 'CodeEditor',
         route: '/codeeditor',

@@ -95,6 +95,8 @@ const SELECTOR_TO_MODULE = {
     'p-copybutton': 'CopyButtonModule',
     'p-dashboard-grid': 'DashboardGridModule',
     'p-dashboardgrid': 'DashboardGridModule',
+    'p-dock-layout': 'DockLayoutModule',
+    'p-docklayout': 'DockLayoutModule',
     'p-data-view': 'DataViewModule',
     'p-date-picker': 'DatePickerModule',
     'p-diagram': 'DiagramModule',
