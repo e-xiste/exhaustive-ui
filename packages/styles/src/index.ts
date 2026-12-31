@@ -108,6 +108,9 @@ export * as DividerStyle from '@exhaustive-ui/styles/divider';
 // Dock
 export * as DockStyle from '@exhaustive-ui/styles/dock';
 
+// DockLayout
+export * as DockLayoutStyle from '@exhaustive-ui/styles/docklayout';
+
 // Drawer
 export * as DrawerStyle from '@exhaustive-ui/styles/drawer';
 
