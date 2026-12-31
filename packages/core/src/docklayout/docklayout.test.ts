@@ -1,5 +1,8 @@
-import { Component, provideZonelessChangeDetection, signal, viewChild } from '@angular/core';
+import { ɵgetDOM, ɵsetRootDomAdapter } from '@angular/common';
+import { Component, provideZonelessChangeDetection, signal, viewChild, ɵgetDocument, ɵsetDocument } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { bootstrapApplication, provideClientHydration } from '@angular/platform-browser';
+import { provideServerRendering, renderApplication } from '@angular/platform-server';
 import { Exhaustive } from '@exhaustive-ui/core/config';
 import type { DockLayoutBeforeCloseEvent, DockLayoutChangeEvent, DockLayoutCloseEvent, DockLayoutState, DockPanelItem } from '@exhaustive-ui/core/types/docklayout';
 import { DockLayout, DockLayoutModule } from './docklayout';
@@ -1110,5 +1113,97 @@ describe('DockLayout', () => {
             nested.destroy();
             element.remove();
         });
+    });
+
+    describe('two layouts on a page', () => {
+        it('should keep to themselves', async () => {
+            await create();
+            const other = TestBed.createComponent(Host);
+            document.body.appendChild(other.nativeElement);
+            await settled(other);
+            const element: HTMLElement = other.nativeElement;
+            const mine = groups();
+            const theirs = other.componentInstance.layout();
+            const target = element.querySelector('[data-p-panel="preview"]')!.getBoundingClientRect();
+            // dropped on the other layout: nowhere to land
+            await drag(tab('html'), target.left + target.width / 2, target.top + target.height / 2);
+            expect(groups()).toEqual(mine);
+            expect(other.componentInstance.layout()).toBe(theirs);
+            tab('html').focus();
+            key(tab('html'), 'Delete');
+            await settled(fixture);
+            await settled(other);
+            expect(host.dock().isOpen('html')).toBe(false);
+            expect(other.componentInstance.dock().isOpen('html')).toBe(true);
+            const ids = Array.from(document.querySelectorAll('[data-p-tab], [data-p-panel]'), (item) => item.id);
+            expect(new Set(ids).size).toBe(ids.length);
+            other.destroy();
+            element.remove();
+        });
+    });
+});
+
+@Component({
+    selector: 'dock-ssr-root',
+    imports: [DockLayoutModule],
+    template: `
+        <p-dock-layout [layout]="layout">
+            <ng-template pDockPanel="a" header="A"><p>First</p></ng-template>
+            <ng-template pDockPanel="b" header="B"><p>Second</p></ng-template>
+        </p-dock-layout>
+    `
+})
+class ServerHost {
+    layout: DockLayoutState = { version: 1, root: { direction: 'row', sizes: [0.25, 0.75], children: [{ panels: ['a'] }, { panels: ['b'] }] } };
+}
+
+describe('DockLayout on the server', () => {
+    // the server platform sets the global document and DOM classes, which every test file shares
+    const domAdapter = ɵgetDOM();
+    const doc = ɵgetDocument();
+    const domClasses = Object.getOwnPropertyNames(globalThis)
+        .map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)?.value] as const)
+        .filter(([, value]) => typeof value === 'function');
+    const restore = () => {
+        ɵsetRootDomAdapter(domAdapter);
+        ɵsetDocument(doc);
+        domClasses.forEach(([name, value]) => globalThis[name] !== value && (globalThis[name] = value));
+    };
+
+    afterEach(restore);
+
+    it('should render the layout with percentages', async () => {
+        const html = await renderApplication((context) => bootstrapApplication(ServerHost, { providers: [provideZonelessChangeDetection(), provideServerRendering(), provideClientHydration()] }, context), {
+            document: '<html><head></head><body><dock-ssr-root></dock-ssr-root></body></html>',
+            url: '/'
+        });
+        const body = new DOMParser().parseFromString(html, 'text/html').body;
+        const rendered = Array.from(body.querySelectorAll('[data-p-group]'), (item) => item.getAttribute('style')!);
+        expect(rendered).toHaveLength(2);
+        expect(rendered[0]).toContain('25%');
+        expect(rendered[1]).toContain('75%');
+        expect(body.textContent).toContain('First');
+        expect(body.textContent).toContain('Second');
+        expect(html).toContain('ngh=');
+
+        // the browser takes this page over as it is
+        restore();
+        const errors = vi.spyOn(console, 'error');
+        const added = Array.from(body.childNodes, (node) => document.body.appendChild(document.importNode(node, true)));
+        const group = document.querySelector('dock-ssr-root [data-p-group]')!;
+        const width = group.getBoundingClientRect().width;
+        const app = await bootstrapApplication(ServerHost, { providers: [provideZonelessChangeDetection(), provideClientHydration()] });
+        try {
+            await app.whenStable();
+            await frame();
+            await frame();
+            expect(document.querySelector('dock-ssr-root [data-p-group]')).toBe(group);
+            expect(group.getBoundingClientRect().width).toBeCloseTo(width, 0);
+            expect(errors).not.toHaveBeenCalled();
+        } finally {
+            app.destroy();
+            errors.mockRestore();
+            added.forEach((node) => node.remove());
+        }
     });
 });
