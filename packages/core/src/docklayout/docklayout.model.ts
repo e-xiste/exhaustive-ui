@@ -865,7 +865,8 @@ export interface DropHit {
 
 /** How near the outer edge a full-height or full-width panel starts, and how far out of the layout it still counts. */
 const EDGE = 14;
-const TOP_EDGE = 4;
+/** Thinner where there are tabs, for a panel to go before the first one. */
+const TAB_EDGE = 4;
 const OUTSIDE = 20;
 
 const holds = (rect: Rect, x: number, y: number) => x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height;
@@ -897,7 +898,9 @@ export function dropAt(context: DropContext, moving: readonly string[], x: numbe
     if (!docked.length) {
         return { target: { kind: 'edge', side: 'start' }, rect: { x: 0, y: 0, ...size }, between: false };
     }
-    const edge: DockLayoutLogicalSide | null = x < EDGE ? 'start' : x > size.width - EDGE ? 'end' : y > size.height - EDGE ? 'bottom' : y < TOP_EDGE ? 'top' : null;
+    const group = docked.find((other) => holds(other.rect, x, y));
+    const depth = group && y < group.rect.y + group.header ? TAB_EDGE : EDGE;
+    const edge: DockLayoutLogicalSide | null = x < depth ? 'start' : x > size.width - depth ? 'end' : y > size.height - EDGE ? 'bottom' : y < TAB_EDGE ? 'top' : null;
     if (edge) {
         if (docked.length === 1 && own(docked[0])) {
             return null;
@@ -906,7 +909,6 @@ export function dropAt(context: DropContext, moving: readonly string[], x: numbe
         const height = edge === 'top' || edge === 'bottom' ? size.height * EDGE_SIZE : size.height;
         return { target: { kind: 'edge', side: edge }, rect: { x: edge === 'end' ? size.width - width : 0, y: edge === 'bottom' ? size.height - height : 0, width, height }, between: false };
     }
-    const group = docked.find((other) => holds(other.rect, x, y));
     if (!group || own(group) || y < group.rect.y + group.header) {
         return group ? inside(group) : null;
     }
