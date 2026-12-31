@@ -142,6 +142,8 @@ const KEYS = new Set(['F6', 'F10', 'Escape', 'ContextMenu', 'Delete', 'Home', 'E
 const GAP = 'var(--docklayout-gap, 6px)';
 const HEADER = 'var(--docklayout-header-height, 2.375rem)';
 const BORDER = 'var(--docklayout-border-width, 1px)';
+const OVERLAY_WIDTH = 'var(--docklayout-overlay-width, 18.75rem)';
+const OVERLAY_HEIGHT = 'var(--docklayout-overlay-height, 16.25rem)';
 const HANDLE = 'var(--docklayout-handle-size, 1.5rem)';
 
 /** A panel, declared by a template or by the `panels` input. */
@@ -931,8 +933,8 @@ export class DockLayout<T = any> extends BaseComponent<DockLayoutPassThrough> {
         const overlay = this.overlay();
         const minimized = overlay && view.minimized.find((item) => item.panel === overlay);
         if (minimized) {
-            const width = 'min(var(--docklayout-overlay-width, 18.75rem), 100%)';
-            const height = 'min(var(--docklayout-overlay-height, 16.25rem), 100%)';
+            const width = `min(${OVERLAY_WIDTH}, 100%)`;
+            const height = `min(${OVERLAY_HEIGHT}, 100%)`;
             const box: CssBox = minimized.side === 'bottom' ? { start: '0px', top: `calc(100% - ${height})`, width: '100%', height } : { start: minimized.side === 'start' ? '0px' : `calc(100% - ${width})`, top: '0px', width, height: '100%' };
             regions.push({ key: ' overlay', kind: 'overlay', group: { id: ' overlay', panels: [overlay], active: overlay }, box, z: 10 + view.floating.length, visible: true });
         }
