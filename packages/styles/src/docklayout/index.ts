@@ -83,6 +83,21 @@ export const style = /*css*/ `
         display: none;
     }
 
+    /* there are more tabs on this side, as the user sees it */
+    .p-docklayout-tab-list[data-p-more] {
+        --docklayout-fade-left: 0px;
+        --docklayout-fade-right: 0px;
+        mask-image: linear-gradient(to right, transparent, #000 var(--docklayout-fade-left), #000 calc(100% - var(--docklayout-fade-right)), transparent);
+    }
+
+    .p-docklayout-tab-list[data-p-more~='left'] {
+        --docklayout-fade-left: 24px;
+    }
+
+    .p-docklayout-tab-list[data-p-more~='right'] {
+        --docklayout-fade-right: 24px;
+    }
+
     .p-docklayout-tab {
         display: inline-flex;
         flex: 0 0 auto;
