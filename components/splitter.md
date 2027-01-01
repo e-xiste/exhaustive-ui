@@ -128,6 +128,10 @@ export class SplitterNestedDemo {
 }
 ```
 
+## Which One to Choose
+
+Three components arrange content in an area. See also DashboardGrid and DockLayout . DashboardGrid , for widgets on a page that grows and scrolls: tiles of a set height on columns, that the user can move and resize. Splitter , with Tabs if needed, for a fixed split: you decide which panels are there and where, and the user only changes their sizes. DockLayout , when the user arranges the panels of a workspace that fills its area: tabs, splits, floating windows and minimized panels, saved for the next visit.
+
 ## Accessibility
 
 Screen Reader Splitter bar defines separator as the role with aria-orientation set to either horizontal or vertical. Keyboard Support Key Function tab Moves focus through the splitter bar. down arrow Moves a vertical splitter down. up arrow Moves a vertical splitter up. left arrow Moves a vertical splitter to the left. right arrow Moves a vertical splitter to the right.

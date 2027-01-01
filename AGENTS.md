@@ -89,6 +89,7 @@ Icons: `@exhaustive-ui/icons` (SVG, no font). Import a constant from `@exhaustiv
 - [DiffViewer](https://exhaustive-ui.com/llms/cards/diffviewer.md): DiffViewer compares two texts line by line, side by side or in one column, with the changed words highlighted, collapsed unchanged regions, a JSON mode, optional syntax highlighting and a review mode to accept or reject each change of an AI suggestion.
 - [Divider](https://exhaustive-ui.com/llms/cards/divider.md): Divider is used to separate contents.
 - [Dock](https://exhaustive-ui.com/llms/cards/dock.md): Dock is a navigation component consisting of menuitems.
+- [Dock Layout](https://exhaustive-ui.com/llms/cards/docklayout.md): DockLayout is a workspace whose panels the user arranges: tabs, splits, floating windows, minimized and maximized panels, with the pointer, by touch or with the keyboard.
 - [Drag and Drop](https://exhaustive-ui.com/llms/cards/dragdrop.md): pDraggable and pDroppable directives apply drag-drop behaviors to any element.
 - [Drawer](https://exhaustive-ui.com/llms/cards/drawer.md): Drawer is a container component displayed as an overlay.
 - [Dynamic Dialog](https://exhaustive-ui.com/llms/cards/dynamicdialog.md): Dialogs can be created dynamically with any component as the content using a DialogService.

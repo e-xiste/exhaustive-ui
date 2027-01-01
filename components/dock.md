@@ -4,12 +4,13 @@ Dock is a navigation component consisting of menuitems.
 
 ## Basic
 
-Dock requires a collection of menuitems as its model . Default location is bottom and other sides are also available when defined with the position property. Content of the dock component is defined by item template.
+Dock requires a collection of menuitems as its model . Default location is bottom and other sides are also available when defined with the position property. Content of the dock component is defined by item template. Dock is a bar of icons that opens applications or pages; to let the user arrange the panels of a workspace, see DockLayout .
 
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { MenuItem } from '@exhaustive-ui/core/api';
 import { DockModule } from '@exhaustive-ui/core/dock';
 import { RadioButtonModule } from '@exhaustive-ui/core/radiobutton';
@@ -34,7 +35,7 @@ import { TooltipModule } from '@exhaustive-ui/core/tooltip';
         </div>
     `,
     standalone: true,
-    imports: [CommonModule, FormsModule, DockModule, RadioButtonModule, TooltipModule]
+    imports: [CommonModule, FormsModule, DockModule, RadioButtonModule, TooltipModule, RouterLink]
 })
 export class DockBasicDemo implements OnInit {
     items: MenuItem[] | undefined;
