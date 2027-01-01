@@ -10,7 +10,7 @@ date,
 
 | | ExhaustiveUI | PrimeNG | Optimus UI | Angular Material |
 | --- | --- | --- | --- | --- |
-| Version | 22.27.0 | 22.1.6 | 2.2.0 | 22.3.2 |
+| Version | 22.28.0 | 22.1.6 | 2.2.0 | 22.3.2 |
 | License | MIT | MIT up to v21, then commercial with a free tier under conditions | MIT | MIT |
 | Angular | 22 | 22, from 22.1 | 22, from 22.2.1 | 22 and 23 |
 | Maintained by | e-xiste and the community | PrimeTek, a company | OpenNG and the community | The Angular team at Google |
@@ -25,7 +25,7 @@ Versions, licenses and Angular ranges are those published on npm.
 ### PrimeNG
 
 PrimeNG 22 and later are [no longer released as open source](https://primeui.dev/nextchapter). A commercial license is perpetual, per developer, with a year of
-updates: $599 until 2026-12-31, then $799 ([pricing](https://primeui.dev/pricing)). The
+updates: $799 ([pricing](https://primeui.dev/pricing)). The
 [Community license](https://primeui.dev/licenses/community) is free for individuals and students on their own projects, and for organizations with fewer than 5
 developers, fewer than 10 employees, less than $1M of annual revenue and no more than $3M of outside capital, public bodies and schools excluded. The versions up to 21 stay MIT and
 [receive security fixes](https://github.com/primefaces/primeng).
