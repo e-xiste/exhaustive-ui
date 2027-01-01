@@ -6,16 +6,18 @@ import { Button } from '@exhaustive-ui/core/button';
 import { CalendarHeatmap, CalendarHeatmapDatum } from '@exhaustive-ui/core/calendarheatmap';
 import { CodeEditorModule, CodeEditorSqlSchema } from '@exhaustive-ui/core/codeeditor';
 import { DiffViewer } from '@exhaustive-ui/core/diffviewer';
+import { DockLayoutModule, DockLayoutState } from '@exhaustive-ui/core/docklayout';
 import { EmojiPicker, EmojiPickerLoader, EmojiPickerSelectEvent } from '@exhaustive-ui/core/emojipicker';
 import { GanttColumn, GanttDependency, GanttModule, GanttTask } from '@exhaustive-ui/core/gantt';
 import { MediaPlayer, MediaPlayerSource, MediaPlayerTrack } from '@exhaustive-ui/core/mediaplayer';
 import { PivotField, PivotGridModule, PivotLayout } from '@exhaustive-ui/core/pivotgrid';
 import { SpreadsheetColumn, SpreadsheetData, SpreadsheetModule } from '@exhaustive-ui/core/spreadsheet';
+import { Textarea } from '@exhaustive-ui/core/textarea';
 import { Treemap, TreemapNode } from '@exhaustive-ui/core/treemap';
 import { HomeCodeCard } from './codecard.component';
 import { NEW_COMPONENTS, NewComponent } from './newcomponents.data';
 
-type ShowcaseId = 'codeeditor' | 'pivotgrid' | 'gantt' | 'spreadsheet' | 'diffviewer' | 'mediaplayer' | 'emojipicker' | 'treemap' | 'calendarheatmap' | 'animatednumber';
+type ShowcaseId = 'docklayout' | 'codeeditor' | 'pivotgrid' | 'gantt' | 'spreadsheet' | 'diffviewer' | 'mediaplayer' | 'emojipicker' | 'treemap' | 'calendarheatmap' | 'animatednumber';
 
 interface Snippet {
     fileName: string;
@@ -44,6 +46,45 @@ const component = (id: string): NewComponent => {
 
 /** The tabs of the showcase, with the snippets of their right column: written against the real inputs and outputs. */
 const TABS: ShowcaseTab[] = [
+    {
+        id: 'docklayout',
+        component: component('docklayout'),
+        description:
+            'A workspace whose panels the user arranges: drag a tab to split a group, float a panel or minimize it to an edge. What is inside a panel stays as it was, wherever it goes. Every move is also in a menu and works from the keyboard.',
+        snippets: [
+            {
+                fileName: 'support.component.html',
+                language: 'html',
+                code: `<p-dock-layout [(layout)]="layout" stateKey="support">
+  <ng-template pDockPanel="inbox" header="Inbox">
+    <app-inbox />
+  </ng-template>
+  <ng-template pDockPanel="reply" header="Reply">
+    <app-reply />
+  </ng-template>
+  <ng-template pDockPanel="order" header="Order">
+    <app-order />
+  </ng-template>
+</p-dock-layout>`
+            },
+            {
+                fileName: 'support.component.ts',
+                language: 'ts',
+                code: `// Plain JSON: save it, restore it, offer presets.
+layout = signal<DockLayoutState | undefined>({
+  version: 1,
+  root: {
+    direction: 'row',
+    sizes: [0.4, 0.6],
+    children: [
+      { panels: ['inbox'] },
+      { panels: ['reply', 'order'] }
+    ]
+  }
+});`
+            }
+        ]
+    },
     {
         id: 'codeeditor',
         component: component('codeeditor'),
@@ -336,7 +377,7 @@ refresh() {
 @Component({
     selector: 'showcase-section',
     standalone: true,
-    imports: [RouterModule, AnimatedNumber, Button, CalendarHeatmap, CodeEditorModule, DiffViewer, EmojiPicker, GanttModule, MediaPlayer, PivotGridModule, SpreadsheetModule, Treemap, HomeCodeCard],
+    imports: [RouterModule, AnimatedNumber, Button, CalendarHeatmap, CodeEditorModule, DiffViewer, DockLayoutModule, EmojiPicker, GanttModule, MediaPlayer, PivotGridModule, SpreadsheetModule, Textarea, Treemap, HomeCodeCard],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
         <section class="home-section home-showcase" aria-labelledby="showcase-title">
@@ -376,6 +417,35 @@ refresh() {
                             @defer (on viewport) {
                                 <div class="home-showcase-demo">
                                     @switch (tab.id) {
+                                        @case ('docklayout') {
+                                            <p-dock-layout [(layout)]="desk" [stackBelow]="480" ariaLabel="Support desk">
+                                                <ng-template pDockPanel="inbox" header="Inbox" [badge]="deskMessages.length">
+                                                    <ul class="list-none m-0 p-3 flex flex-col gap-3 text-sm">
+                                                        @for (message of deskMessages; track message.from) {
+                                                            <li>
+                                                                <span class="block font-medium">{{ message.from }}</span>
+                                                                <span class="block text-muted-color">{{ message.subject }}</span>
+                                                            </li>
+                                                        }
+                                                    </ul>
+                                                </ng-template>
+                                                <ng-template pDockPanel="reply" header="Reply">
+                                                    <div class="p-3">
+                                                        <label for="showcase-reply" class="block mb-2 text-sm">Reply to Nora Lind</label>
+                                                        <textarea pTextarea id="showcase-reply" rows="3" class="w-full text-sm" placeholder="Type here, then move this panel"></textarea>
+                                                    </div>
+                                                </ng-template>
+                                                <ng-template pDockPanel="notes" header="Notes"><p class="m-0 p-3 text-sm">Prefers a pickup point near the station.</p></ng-template>
+                                                <ng-template pDockPanel="order" header="Order">
+                                                    <dl class="m-0 p-3 grid grid-cols-2 gap-2 text-sm">
+                                                        <dt class="text-muted-color">Order</dt>
+                                                        <dd class="m-0">1042</dd>
+                                                        <dt class="text-muted-color">Status</dt>
+                                                        <dd class="m-0">On its way</dd>
+                                                    </dl>
+                                                </ng-template>
+                                            </p-dock-layout>
+                                        }
                                         @case ('codeeditor') {
                                             <p-code-editor [(value)]="query" language="sql" [sqlSchema]="querySchema" [aiAssist]="queryAdapter" ariaLabel="Report query" />
                                         }
@@ -500,7 +570,22 @@ export class ShowcaseSection {
 
     readonly total = NEW_COMPONENTS.length;
 
-    readonly active = signal<ShowcaseId>('codeeditor');
+    readonly active = signal<ShowcaseId>('docklayout');
+
+    readonly deskMessages = [
+        { from: 'Nora Lind', subject: 'Where is my parcel?' },
+        { from: 'Paul Mercier', subject: 'Change of address' },
+        { from: 'Aya Tanaka', subject: 'Invoice for March' }
+    ];
+
+    readonly desk = signal<DockLayoutState | undefined>({
+        version: 1,
+        root: {
+            direction: 'row',
+            sizes: [0.38, 0.62],
+            children: [{ panels: ['inbox'] }, { direction: 'column', sizes: [0.58, 0.42], children: [{ panels: ['reply', 'notes'] }, { panels: ['order'] }] }]
+        }
+    });
 
     readonly query = signal(`SELECT c.name, SUM(o.total) AS revenue
 FROM orders o

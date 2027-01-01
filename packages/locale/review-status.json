@@ -113,7 +113,7 @@
     },
     "id": {
         "status": "reviewed-by-maintainer",
-        "notes": "Native review of the Indonesian translation (#69): natural wording, consistent terminology across Gantt, aria and PivotGrid, dd/mm/yy date format, Monday as first day. The codeEditor section was added after this review and still needs one (#151)."
+        "notes": "Native review of the Indonesian translation (#69): natural wording, consistent terminology across Gantt, aria and PivotGrid, dd/mm/yy date format, Monday as first day. The codeEditor and dockLayout sections were added after this review and still need one (#151)."
     },
     "is": {
         "status": "translated-needs-native-review",
@@ -213,7 +213,7 @@
     },
     "th": {
         "status": "reviewed-by-maintainer",
-        "notes": "Native review of the Thai translation (#94): natural wording, consistent terminology, dd/mm/yy date format, Sunday as first day. The codeEditor section was added after this review and still needs one (#152)."
+        "notes": "Native review of the Thai translation (#94): natural wording, consistent terminology, dd/mm/yy date format, Sunday as first day. The codeEditor and dockLayout sections were added after this review and still need one (#152)."
     },
     "tl": {
         "status": "translated-needs-native-review",
@@ -221,7 +221,7 @@
     },
     "tr": {
         "status": "reviewed-by-maintainer",
-        "notes": "Native review of the Turkish translation (#96), in two parts (#142, #145): natural wording, object endings on labels with a name or number, consistent terminology across the components. The codeEditor section was added after this review and still needs one (#153)."
+        "notes": "Native review of the Turkish translation (#96), in two parts (#142, #145): natural wording, object endings on labels with a name or number, consistent terminology across the components. The codeEditor section was reviewed afterwards (#153, #157). The dockLayout section was added later and still needs a review."
     },
     "uk": {
         "status": "translated-needs-native-review",
@@ -245,6 +245,6 @@
     },
     "zh-TW": {
         "status": "reviewed-by-maintainer",
-        "notes": "Native review by @yrctw (#102): Taiwan terminology throughout (週 for the week, 列/欄 for rows and columns, 裁切, 送出, 操作), consistent terms for redo and colours, Sunday as first day, natural accessibility wording. The codeEditor section was added after this review and still needs one (#154)."
+        "notes": "Native review by @yrctw (#102): Taiwan terminology throughout (週 for the week, 列/欄 for rows and columns, 裁切, 送出, 操作), consistent terms for redo and colours, Sunday as first day, natural accessibility wording. The codeEditor and dockLayout sections were added after this review and still need one (#154)."
     }
 }

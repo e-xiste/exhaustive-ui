@@ -11,7 +11,7 @@ import { RouterModule } from '@angular/router';
             <h3>PrimeNG</h3>
             <p>
                 PrimeNG 22 and later are <a href="https://primeui.dev/nextchapter" target="_blank" rel="noopener noreferrer" class="doc-link">no longer released as open source</a>. A commercial license is perpetual, per developer, with a year of
-                updates: $599 until 2026-12-31, then $799 (<a href="https://primeui.dev/pricing" target="_blank" rel="noopener noreferrer" class="doc-link">pricing</a>). The
+                updates: $799 (<a href="https://primeui.dev/pricing" target="_blank" rel="noopener noreferrer" class="doc-link">pricing</a>). The
                 <a href="https://primeui.dev/licenses/community" target="_blank" rel="noopener noreferrer" class="doc-link">Community license</a> is free for individuals and students on their own projects, and for organizations with fewer than 5
                 developers, fewer than 10 employees, less than $1M of annual revenue and no more than $3M of outside capital, public bodies and schools excluded. The versions up to 21 stay MIT and
                 <a href="https://github.com/primefaces/primeng" target="_blank" rel="noopener noreferrer" class="doc-link">receive security fixes</a>.
