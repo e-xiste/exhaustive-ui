@@ -4,11 +4,18 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
-## Unreleased
+## 22.28.0 (2027-01-01)
 
 ### Features
 
 - **docklayout:** new DockLayout component, a workspace whose panels the user arranges in tabs, splits, floating windows, edges and a maximized group, with the pointer, by touch or with the keyboard. The content of a panel is kept when it moves, an `iframe` included; the layout is plain JSON to save, restore or replace with a preset; panels can be opened on demand, marked as unsaved, refuse to close, or be locked; and the texts are translated in every language.
+
+### Bug Fixes
+
+- **locale:** Kyrgyz (`ky`): clearer CodeEditor texts ([#156](https://github.com/e-xiste/exhaustive-ui/pull/156), thanks [@Sukun088](https://github.com/Sukun088)).
+- **locale:** Turkish (`tr`): native review of the CodeEditor texts ([#157](https://github.com/e-xiste/exhaustive-ui/pull/157), thanks [@bicakciberk](https://github.com/bicakciberk)).
+- **locale:** Indonesian (`id`): six CodeEditor texts, on search and error messages, are easier to understand ([#159](https://github.com/e-xiste/exhaustive-ui/pull/159), thanks [@Reckbeg](https://github.com/Reckbeg)).
+- **locale:** Thai (`th`): four CodeEditor texts say more precisely that lines wrap automatically and that an AI proposal is not used ([#152](https://github.com/e-xiste/exhaustive-ui/issues/152), thanks [@Thakonkert](https://github.com/Thakonkert)).
 
 ## 22.27.0 (2026-12-30)
 
