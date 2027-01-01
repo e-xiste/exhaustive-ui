@@ -359,6 +359,7 @@ function toHyphenatedName(name) {
         confirmpopup: 'confirm-popup',
         dynamicdialog: 'dynamic-dialog',
         dashboardgrid: 'dashboard-grid',
+        docklayout: 'dock-layout',
         fileinput: 'file-input',
         filterbuilder: 'filter-builder',
         filemanager: 'file-manager',

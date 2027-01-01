@@ -166,6 +166,10 @@ export interface Translation {
      */
     diffViewer?: TranslationSection;
     /**
+     * Texts of DockLayout, by key of `DockLayoutLabels`; missing keys fall back to English.
+     */
+    dockLayout?: TranslationSection;
+    /**
      * Texts of FileInput, by key of `FileInputLabels`; missing keys fall back to English.
      */
     fileInput?: TranslationSection;

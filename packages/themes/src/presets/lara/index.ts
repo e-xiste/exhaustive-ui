@@ -36,6 +36,7 @@ import dialog from '@exhaustive-ui/themes/lara/dialog';
 import diffviewer from '@exhaustive-ui/themes/lara/diffviewer';
 import divider from '@exhaustive-ui/themes/lara/divider';
 import dock from '@exhaustive-ui/themes/lara/dock';
+import docklayout from '@exhaustive-ui/themes/lara/docklayout';
 import drawer from '@exhaustive-ui/themes/lara/drawer';
 import editor from '@exhaustive-ui/themes/lara/editor';
 import emojipicker from '@exhaustive-ui/themes/lara/emojipicker';
@@ -175,6 +176,7 @@ export default {
         diffviewer,
         divider,
         dock,
+        docklayout,
         drawer,
         editor,
         emojipicker,

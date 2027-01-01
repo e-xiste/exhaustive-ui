@@ -1,3 +1,4 @@
+import { ChooseDoc } from '@/doc/dashboardgrid/choose-doc';
 import { AccessibilityDoc } from '@/doc/dashboardgrid/accessibility-doc';
 import { AddRemoveDoc } from '@/doc/dashboardgrid/addremove-doc';
 import { BasicDoc } from '@/doc/dashboardgrid/basic-doc';
@@ -35,6 +36,11 @@ export class DashboardGridDemo {
         { id: 'responsive', label: 'Responsive', component: ResponsiveDoc },
         { id: 'addremove', label: 'Add and Remove', component: AddRemoveDoc },
         { id: 'persist', label: 'Saving the Layout', component: PersistDoc },
+        {
+            id: 'choose',
+            label: 'Which One to Choose',
+            component: ChooseDoc
+        },
         { id: 'accessibility', label: 'Accessibility', component: AccessibilityDoc }
     ];
 }

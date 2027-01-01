@@ -36,6 +36,7 @@ import dialog from '@exhaustive-ui/themes/nora/dialog';
 import diffviewer from '@exhaustive-ui/themes/nora/diffviewer';
 import divider from '@exhaustive-ui/themes/nora/divider';
 import dock from '@exhaustive-ui/themes/nora/dock';
+import docklayout from '@exhaustive-ui/themes/nora/docklayout';
 import drawer from '@exhaustive-ui/themes/nora/drawer';
 import editor from '@exhaustive-ui/themes/nora/editor';
 import emojipicker from '@exhaustive-ui/themes/nora/emojipicker';
@@ -175,6 +176,7 @@ export default {
         diffviewer,
         divider,
         dock,
+        docklayout,
         drawer,
         editor,
         emojipicker,
