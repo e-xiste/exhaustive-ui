@@ -36,6 +36,7 @@ import dialog from '@exhaustive-ui/themes/material/dialog';
 import diffviewer from '@exhaustive-ui/themes/material/diffviewer';
 import divider from '@exhaustive-ui/themes/material/divider';
 import dock from '@exhaustive-ui/themes/material/dock';
+import docklayout from '@exhaustive-ui/themes/material/docklayout';
 import drawer from '@exhaustive-ui/themes/material/drawer';
 import editor from '@exhaustive-ui/themes/material/editor';
 import emojipicker from '@exhaustive-ui/themes/material/emojipicker';
@@ -175,6 +176,7 @@ export default {
         diffviewer,
         divider,
         dock,
+        docklayout,
         drawer,
         editor,
         emojipicker,

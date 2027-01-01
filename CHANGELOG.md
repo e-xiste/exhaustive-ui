@@ -4,6 +4,12 @@ All notable changes to the `@exhaustive-ui/*` packages. They are released togeth
 
 Each version also has a [GitHub release](https://github.com/e-xiste/exhaustive-ui/releases). The [update guide](https://exhaustive-ui.com/migration/update) explains how to move between versions.
 
+## Unreleased
+
+### Features
+
+- **docklayout:** new DockLayout component, a workspace whose panels the user arranges in tabs, splits, floating windows, edges and a maximized group, with the pointer, by touch or with the keyboard. The content of a panel is kept when it moves, an `iframe` included; the layout is plain JSON to save, restore or replace with a preset; panels can be opened on demand, marked as unsaved, refuse to close, or be locked; and the texts are translated in every language.
+
 ## 22.27.0 (2026-12-30)
 
 ### Features

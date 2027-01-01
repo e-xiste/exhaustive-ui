@@ -37,6 +37,7 @@ import dialog from '@exhaustive-ui/themes/aura/dialog';
 import diffviewer from '@exhaustive-ui/themes/aura/diffviewer';
 import divider from '@exhaustive-ui/themes/aura/divider';
 import dock from '@exhaustive-ui/themes/aura/dock';
+import docklayout from '@exhaustive-ui/themes/aura/docklayout';
 import drawer from '@exhaustive-ui/themes/aura/drawer';
 import editor from '@exhaustive-ui/themes/aura/editor';
 import emojipicker from '@exhaustive-ui/themes/aura/emojipicker';
@@ -176,6 +177,7 @@ export default {
         diffviewer,
         divider,
         dock,
+        docklayout,
         drawer,
         editor,
         emojipicker,

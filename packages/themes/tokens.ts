@@ -44,6 +44,7 @@ export interface Tokens {
     diffviewer: TokenMetaData;
     divider: TokenMetaData;
     dock: TokenMetaData;
+    docklayout: TokenMetaData;
     drawer: TokenMetaData;
     editor: TokenMetaData;
     emojipicker: TokenMetaData;
@@ -8800,6 +8801,359 @@ export default {
                 token: 'dock.item.focus.ring.shadow',
                 variable: '--p-dock-item-focus-ring-shadow',
                 description: 'Focus ring shadow of item'
+            }
+        ]
+    },
+    docklayout: {
+        description: 'DockLayout Design Tokens',
+        tokens: [
+            {
+                name: 'docklayout.root.transitionDuration',
+                token: 'docklayout.transition.duration',
+                variable: '--p-docklayout-transition-duration',
+                description: 'Transition duration'
+            },
+            {
+                name: 'docklayout.root.gap',
+                token: 'docklayout.gap',
+                variable: '--p-docklayout-gap',
+                description: 'Space between the groups, when the gap input is not set'
+            },
+            {
+                name: 'docklayout.root.focusRing.width',
+                token: 'docklayout.focus.ring.width',
+                variable: '--p-docklayout-focus-ring-width',
+                description: 'Focus ring width of the tabs, buttons, separators and panels'
+            },
+            {
+                name: 'docklayout.root.focusRing.style',
+                token: 'docklayout.focus.ring.style',
+                variable: '--p-docklayout-focus-ring-style',
+                description: 'Focus ring style'
+            },
+            {
+                name: 'docklayout.root.focusRing.color',
+                token: 'docklayout.focus.ring.color',
+                variable: '--p-docklayout-focus-ring-color',
+                description: 'Focus ring color'
+            },
+            {
+                name: 'docklayout.root.focusRing.offset',
+                token: 'docklayout.focus.ring.offset',
+                variable: '--p-docklayout-focus-ring-offset',
+                description: 'Focus ring offset'
+            },
+            {
+                name: 'docklayout.root.focusRing.shadow',
+                token: 'docklayout.focus.ring.shadow',
+                variable: '--p-docklayout-focus-ring-shadow',
+                description: 'Focus ring shadow'
+            },
+            {
+                name: 'docklayout.group.background',
+                token: 'docklayout.group.background',
+                variable: '--p-docklayout-group-background',
+                description: 'Background of a group'
+            },
+            {
+                name: 'docklayout.group.borderColor',
+                token: 'docklayout.group.border.color',
+                variable: '--p-docklayout-group-border-color',
+                description: 'Border color of a group'
+            },
+            {
+                name: 'docklayout.group.activeBorderColor',
+                token: 'docklayout.group.active.border.color',
+                variable: '--p-docklayout-group-active-border-color',
+                description: 'Border color of the group used last, and of the floating windows'
+            },
+            {
+                name: 'docklayout.group.borderRadius',
+                token: 'docklayout.group.border.radius',
+                variable: '--p-docklayout-group-border-radius',
+                description: 'Border radius of a group'
+            },
+            {
+                name: 'docklayout.group.color',
+                token: 'docklayout.group.color',
+                variable: '--p-docklayout-group-color',
+                description: 'Text color of a group'
+            },
+            {
+                name: 'docklayout.group.floatingShadow',
+                token: 'docklayout.group.floating.shadow',
+                variable: '--p-docklayout-group-floating-shadow',
+                description: 'Shadow of a floating window'
+            },
+            {
+                name: 'docklayout.group.overlayShadow',
+                token: 'docklayout.group.overlay.shadow',
+                variable: '--p-docklayout-group-overlay-shadow',
+                description: 'Shadow of a minimized panel shown over the layout'
+            },
+            {
+                name: 'docklayout.header.height',
+                token: 'docklayout.header.height',
+                variable: '--p-docklayout-header-height',
+                description: 'Height of the header of a group'
+            },
+            {
+                name: 'docklayout.header.background',
+                token: 'docklayout.header.background',
+                variable: '--p-docklayout-header-background',
+                description: 'Background of the header of a group'
+            },
+            {
+                name: 'docklayout.header.borderColor',
+                token: 'docklayout.header.border.color',
+                variable: '--p-docklayout-header-border-color',
+                description: 'Border color under the header'
+            },
+            {
+                name: 'docklayout.tab.padding',
+                token: 'docklayout.tab.padding',
+                variable: '--p-docklayout-tab-padding',
+                description: 'Padding of a tab'
+            },
+            {
+                name: 'docklayout.tab.gap',
+                token: 'docklayout.tab.gap',
+                variable: '--p-docklayout-tab-gap',
+                description: 'Gap between the icon, the label and the badge of a tab'
+            },
+            {
+                name: 'docklayout.tab.maxWidth',
+                token: 'docklayout.tab.max.width',
+                variable: '--p-docklayout-tab-max-width',
+                description: 'Largest width of a tab'
+            },
+            {
+                name: 'docklayout.tab.fontSize',
+                token: 'docklayout.tab.font.size',
+                variable: '--p-docklayout-tab-font-size',
+                description: 'Font size of a tab'
+            },
+            {
+                name: 'docklayout.tab.color',
+                token: 'docklayout.tab.color',
+                variable: '--p-docklayout-tab-color',
+                description: 'Text color of a tab'
+            },
+            {
+                name: 'docklayout.tab.hoverColor',
+                token: 'docklayout.tab.hover.color',
+                variable: '--p-docklayout-tab-hover-color',
+                description: 'Text color of a tab on hover'
+            },
+            {
+                name: 'docklayout.tab.hoverBackground',
+                token: 'docklayout.tab.hover.background',
+                variable: '--p-docklayout-tab-hover-background',
+                description: 'Background of a tab on hover'
+            },
+            {
+                name: 'docklayout.tab.activeBackground',
+                token: 'docklayout.tab.active.background',
+                variable: '--p-docklayout-tab-active-background',
+                description: 'Background of the active tab'
+            },
+            {
+                name: 'docklayout.tab.activeColor',
+                token: 'docklayout.tab.active.color',
+                variable: '--p-docklayout-tab-active-color',
+                description: 'Text color of the active tab'
+            },
+            {
+                name: 'docklayout.tab.activeFontWeight',
+                token: 'docklayout.tab.active.font.weight',
+                variable: '--p-docklayout-tab-active-font-weight',
+                description: 'Font weight of the active tab'
+            },
+            {
+                name: 'docklayout.tab.borderColor',
+                token: 'docklayout.tab.border.color',
+                variable: '--p-docklayout-tab-border-color',
+                description: 'Border color between the tabs'
+            },
+            {
+                name: 'docklayout.tab.iconSize',
+                token: 'docklayout.tab.icon.size',
+                variable: '--p-docklayout-tab-icon-size',
+                description: 'Size of the icon of a tab'
+            },
+            {
+                name: 'docklayout.tab.badgeBackground',
+                token: 'docklayout.tab.badge.background',
+                variable: '--p-docklayout-tab-badge-background',
+                description: 'Background of the badge of a tab'
+            },
+            {
+                name: 'docklayout.tab.badgeColor',
+                token: 'docklayout.tab.badge.color',
+                variable: '--p-docklayout-tab-badge-color',
+                description: 'Text color of the badge of a tab'
+            },
+            {
+                name: 'docklayout.tab.unsavedColor',
+                token: 'docklayout.tab.unsaved.color',
+                variable: '--p-docklayout-tab-unsaved-color',
+                description: 'Color of the mark of the unsaved changes'
+            },
+            {
+                name: 'docklayout.button.size',
+                token: 'docklayout.button.size',
+                variable: '--p-docklayout-button-size',
+                description: 'Size of the buttons of a header'
+            },
+            {
+                name: 'docklayout.button.iconSize',
+                token: 'docklayout.button.icon.size',
+                variable: '--p-docklayout-button-icon-size',
+                description: 'Size of the icons of the buttons'
+            },
+            {
+                name: 'docklayout.button.borderRadius',
+                token: 'docklayout.button.border.radius',
+                variable: '--p-docklayout-button-border-radius',
+                description: 'Border radius of the buttons'
+            },
+            {
+                name: 'docklayout.button.color',
+                token: 'docklayout.button.color',
+                variable: '--p-docklayout-button-color',
+                description: 'Color of the buttons'
+            },
+            {
+                name: 'docklayout.button.hoverColor',
+                token: 'docklayout.button.hover.color',
+                variable: '--p-docklayout-button-hover-color',
+                description: 'Color of the buttons on hover'
+            },
+            {
+                name: 'docklayout.button.hoverBackground',
+                token: 'docklayout.button.hover.background',
+                variable: '--p-docklayout-button-hover-background',
+                description: 'Background of the buttons on hover'
+            },
+            {
+                name: 'docklayout.separator.hoverBackground',
+                token: 'docklayout.separator.hover.background',
+                variable: '--p-docklayout-separator-hover-background',
+                description: 'Background of a separator on hover and while it moves'
+            },
+            {
+                name: 'docklayout.separator.borderRadius',
+                token: 'docklayout.separator.border.radius',
+                variable: '--p-docklayout-separator-border-radius',
+                description: 'Border radius of a separator'
+            },
+            {
+                name: 'docklayout.resizeHandle.size',
+                token: 'docklayout.resize.handle.size',
+                variable: '--p-docklayout-resize-handle-size',
+                description: 'Size of the resize handle of a floating window'
+            },
+            {
+                name: 'docklayout.resizeHandle.color',
+                token: 'docklayout.resize.handle.color',
+                variable: '--p-docklayout-resize-handle-color',
+                description: 'Color of the resize handle'
+            },
+            {
+                name: 'docklayout.resizeHandle.hoverColor',
+                token: 'docklayout.resize.handle.hover.color',
+                variable: '--p-docklayout-resize-handle-hover-color',
+                description: 'Color of the resize handle on hover'
+            },
+            {
+                name: 'docklayout.dropIndicator.background',
+                token: 'docklayout.drop.indicator.background',
+                variable: '--p-docklayout-drop-indicator-background',
+                description: 'Background of the mark that shows where a panel lands'
+            },
+            {
+                name: 'docklayout.dropIndicator.borderColor',
+                token: 'docklayout.drop.indicator.border.color',
+                variable: '--p-docklayout-drop-indicator-border-color',
+                description: 'Border color of the mark that shows where a panel lands'
+            },
+            {
+                name: 'docklayout.dropIndicator.borderWidth',
+                token: 'docklayout.drop.indicator.border.width',
+                variable: '--p-docklayout-drop-indicator-border-width',
+                description: 'Border width of the mark that shows where a panel lands'
+            },
+            {
+                name: 'docklayout.dragPreview.background',
+                token: 'docklayout.drag.preview.background',
+                variable: '--p-docklayout-drag-preview-background',
+                description: 'Background of the name that follows the pointer'
+            },
+            {
+                name: 'docklayout.dragPreview.color',
+                token: 'docklayout.drag.preview.color',
+                variable: '--p-docklayout-drag-preview-color',
+                description: 'Text color of the name that follows the pointer'
+            },
+            {
+                name: 'docklayout.dragPreview.borderColor',
+                token: 'docklayout.drag.preview.border.color',
+                variable: '--p-docklayout-drag-preview-border-color',
+                description: 'Border color of the name that follows the pointer'
+            },
+            {
+                name: 'docklayout.dragPreview.shadow',
+                token: 'docklayout.drag.preview.shadow',
+                variable: '--p-docklayout-drag-preview-shadow',
+                description: 'Shadow of the name that follows the pointer'
+            },
+            {
+                name: 'docklayout.rail.size',
+                token: 'docklayout.rail.size',
+                variable: '--p-docklayout-rail-size',
+                description: 'Size of the edges that hold minimized panels'
+            },
+            {
+                name: 'docklayout.rail.gap',
+                token: 'docklayout.rail.gap',
+                variable: '--p-docklayout-rail-gap',
+                description: 'Gap between the minimized panels'
+            },
+            {
+                name: 'docklayout.rail.background',
+                token: 'docklayout.rail.background',
+                variable: '--p-docklayout-rail-background',
+                description: 'Background of a minimized panel'
+            },
+            {
+                name: 'docklayout.rail.activeBackground',
+                token: 'docklayout.rail.active.background',
+                variable: '--p-docklayout-rail-active-background',
+                description: 'Background of a minimized panel on hover and while it is shown'
+            },
+            {
+                name: 'docklayout.rail.borderColor',
+                token: 'docklayout.rail.border.color',
+                variable: '--p-docklayout-rail-border-color',
+                description: 'Border color of a minimized panel'
+            },
+            {
+                name: 'docklayout.rail.color',
+                token: 'docklayout.rail.color',
+                variable: '--p-docklayout-rail-color',
+                description: 'Text color of a minimized panel'
+            },
+            {
+                name: 'docklayout.overlay.width',
+                token: 'docklayout.overlay.width',
+                variable: '--p-docklayout-overlay-width',
+                description: 'Width of a panel shown from the start or the end edge'
+            },
+            {
+                name: 'docklayout.overlay.height',
+                token: 'docklayout.overlay.height',
+                variable: '--p-docklayout-overlay-height',
+                description: 'Height of a panel shown from the bottom edge'
             }
         ]
     },

@@ -31,6 +31,7 @@ import type { DialogPassThrough } from '@exhaustive-ui/core/types/dialog';
 import type { DiffViewerPassThrough } from '@exhaustive-ui/core/types/diffviewer';
 import type { DividerPassThrough } from '@exhaustive-ui/core/types/divider';
 import type { DockPassThrough } from '@exhaustive-ui/core/types/dock';
+import type { DockLayoutPassThrough } from '@exhaustive-ui/core/types/docklayout';
 import type { DrawerPassThrough } from '@exhaustive-ui/core/types/drawer';
 import type { EditorPassThrough } from '@exhaustive-ui/core/types/editor';
 import type { EmojiPickerPassThrough } from '@exhaustive-ui/core/types/emojipicker';
@@ -175,6 +176,7 @@ export interface GlobalPassThrough {
     diffViewer?: DiffViewerPassThrough;
     divider?: DividerPassThrough;
     dock?: DockPassThrough;
+    dockLayout?: DockLayoutPassThrough;
     map?: MapPassThrough;
     markdown?: MarkdownPassThrough;
     mediaPlayer?: MediaPlayerPassThrough;

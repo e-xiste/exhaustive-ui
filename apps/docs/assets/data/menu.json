@@ -436,6 +436,10 @@
                             "routerLink": "/scrollpanel"
                         },
                         {
+                            "name": "DockLayout",
+                            "routerLink": "/docklayout"
+                        },
+                        {
                             "name": "Splitter",
                             "routerLink": "/splitter"
                         },

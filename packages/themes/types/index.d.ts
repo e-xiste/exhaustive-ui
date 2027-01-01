@@ -39,6 +39,7 @@ import type { DialogDesignTokens } from './dialog';
 import type { DiffViewerDesignTokens } from './diffviewer';
 import type { DividerDesignTokens } from './divider';
 import type { DockDesignTokens } from './dock';
+import type { DockLayoutDesignTokens } from './docklayout';
 import type { DrawerDesignTokens } from './drawer';
 import type { EditorDesignTokens } from './editor';
 import type { EmojiPickerDesignTokens } from './emojipicker';
@@ -214,6 +215,7 @@ export interface ComponentsDesignTokens {
     diffviewer?: DiffViewerDesignTokens;
     divider?: DividerDesignTokens;
     dock?: DockDesignTokens;
+    docklayout?: DockLayoutDesignTokens;
     drawer?: DrawerDesignTokens;
     editor?: EditorDesignTokens;
     emojipicker?: EmojiPickerDesignTokens;

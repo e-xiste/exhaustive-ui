@@ -1,3 +1,4 @@
+import { ChooseDoc } from '@/doc/splitter/choose-doc';
 import { AccessibilityDoc } from '@/doc/splitter/accessibility-doc';
 import { HorizontalDoc } from '@/doc/splitter/horizontal-doc';
 import { ImportDoc } from '@/doc/splitter/import-doc';
@@ -48,6 +49,11 @@ export class SplitterDemo {
             id: 'nested',
             label: 'Nested',
             component: NestedDoc
+        },
+        {
+            id: 'choose',
+            label: 'Which One to Choose',
+            component: ChooseDoc
         },
         {
             id: 'accessibility',
